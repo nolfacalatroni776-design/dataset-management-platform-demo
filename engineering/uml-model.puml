@@ -1,0 +1,415 @@
+@startuml
+title Orient Data v2 - Global UML Canvas
+hide empty members
+' 此处列出对象关键逻辑字段、值域及约束。接口键名、持久化结构和完整生产契约以相应功能详细规格及联调为准。
+class DS as "数据集 DS" <<实体>> {
+  PK datasetId : 数据集 ID
+  DAT name : 字符串
+  FK owner : 用户 ID
+  DAT access : 访问范围枚举
+  DAT license : 许可证标识
+  REV/STATE version : 版本号
+  --
+  ! 创建数据集与导入首批数据()
+  + 查找数据集与编辑基本信息()
+}
+class VER as "数据集版本 VER" <<版本化记录>> {
+  PK datasetId + version : 复合标识（数据集 ID × 版本号）
+  DAT datasetVersionId : 版本 ID
+  REV/STATE state : 状态枚举
+  DAT publishedAt : 日期时间或空值
+  FK publishedBy : 用户 ID 或空值
+  DAT subsetSnapshot : 子集快照列表
+  REV/STATE fieldRevision : 子集字段定义的修订引用
+  DAT membersAndContent : 样本成员及内容快照
+  DAT cardSnapshot : 数据卡快照对象
+  DAT versionInfo : 名称与描述对象
+  --
+  ! 草稿、展示信息与发布()
+  + 版本对比()
+  ! 草稿变更回滚方案()
+}
+class SUB as "数据集子集 SUB" <<实体>> {
+  PK subsetId : 子集 ID
+  FK datasetId : 数据集 ID
+  DAT name : 字符串
+  REV/STATE schema : 字段规则标识
+  DAT splits : 划分 ID 列表
+  DAT fieldRules : 字段定义列表
+  --
+  ! 新建、复制与合并子集()
+  x 子集设置与删除()
+}
+class SPL as "数据划分 SPL" <<实体>> {
+  PK subsetId + splitId : 复合标识（子集 ID × 划分 ID）
+  FK subsetId : 子集 ID
+  DAT ratio : 比例数值
+  DAT seed : 随机种子
+  DAT members : 样本 ID 集合
+  --
+  ! 维护划分与比例()
+}
+class ITEM as "样本与修订 ITEM" <<实体>> {
+  PK item_id : 逻辑样本 ID
+  FK subsetId : 子集 ID
+  FK splitId : 划分 ID
+  REV/STATE revision : 修订标识
+  DAT fieldValues : 按字段键索引的值
+  DAT source : 来源标识或记录
+  DAT deleted : 布尔值
+  --
+  + 样本浏览与筛选()
+  ! 样本选取与抽样()
+  x 移动、删除与追加样本字段()
+}
+class RES as "资源引用 RES" <<记录>> {
+  PK itemRev + targetField + resourceVersion : 复合标识（样本修订 × 字段 × 资源版本）
+  FK item_id : 逻辑样本 ID
+  FK targetField : 字段键
+  REV/STATE resourceVersion : 对象版本或修订标识
+  DAT uri : URI 字符串
+  TBD access : 访问判定状态
+  --
+  + 在多个窗格中查看同一样本()
+  + 查看资源来源与访问状态()
+}
+class UNIT as "子样本 UNIT" <<派生>> {
+  PK parentItem + layer + locator : 复合定位（样本修订 × 层 × 定位）
+  FK parentItem : 父样本 ID 与修订
+  FK layer : 资源或结果层引用
+  DAT locator : 按对象类型区分的定位对象
+  DAT kind : 定位类型枚举
+  --
+  + 定位对象与片段()
+}
+class ACL as "访问授权 ACL" <<关系记录>> {
+  PK aclId : 授权记录 ID
+  FK scope : 授权作用域引用
+  TBD principal : 主体引用
+  DAT action : 操作权限枚举
+  DAT level : 授权范围或角色
+  DAT grantedAt : 日期时间
+  --
+  ! 共享与转移()
+  + API 与匿名预览()
+}
+class TRASH as "回收与清理记录 TRASH" <<记录>> {
+  PK trashId : 回收记录 ID
+  FK datasetId : 数据集 ID
+  DAT deletedAt : 日期时间
+  TBD retention : 时长或到期时间
+  REV/STATE state : 回收状态枚举
+  FK auditRef : 审计事件引用
+  --
+  x 删除、恢复与清理数据集()
+}
+class FIELD as "字段规则与布局 FIELD" <<配置>> {
+  PK fieldId : 字段逻辑 ID
+  FK subsetId : 子集 ID
+  DAT name : 字符串
+  DAT type : 字段类型枚举
+  DAT role : 字段角色枚举
+  FK targetField : 字段键或空值
+  REV/STATE revision : 字段规则修订标识
+  --
+  ! 定义字段类型和角色()
+  ! 展示布局配置()
+}
+class ONT as "标注本体及版本 ONT" <<版本化定义>> {
+  PK ontologyId + versionId : 复合标识（本体 ID × 版本 ID）
+  REV/STATE versionId : 版本 ID
+  DAT categories : 类别定义列表
+  DAT options : 按定义组织的选项列表
+  REV/STATE published : 发布标志
+  --
+  x 定义、发布与停用标注本体()
+  ! 绑定与按版本校验()
+}
+class ANN as "样本标注层 ANN" <<分层记录>> {
+  PK layerId : 标注层 ID
+  FK item_id : 逻辑样本 ID
+  FK targetField : 字段键
+  DAT source : 标注来源枚举
+  FK ontologyId : 本体及版本引用
+  REV/STATE revision : 标注层修订标识
+  --
+  ! 区分真值、导入标注与预测()
+}
+class PRED as "预标注方案及结果 PRED" <<配置与结果>> {
+  PK predictionId : 预测结果 ID
+  FK taskId : 任务 ID
+  FK item_id : 逻辑样本 ID
+  FK modelId : 服务及修订引用
+  REV/STATE resultVersion : 结果版本号
+  REV/STATE state : 结果状态枚举
+  --
+  o 预标注配置与执行()
+  o 查看与筛选预标注结果()
+}
+class DER as "派生结果版本 DER" <<结果>> {
+  PK scope + resultVersion + runId : 复合标识（范围 × 结果版本 × 运行 ID）
+  DAT scope : 范围对象
+  FK runId : 运行 ID
+  DAT schema : 派生字段定义列表
+  DAT values : 样本 ID 到派生值的映射
+  --
+  o 选择并运行质量检查()
+  o 重复检测、聚类与跨模态分析()
+  ! 解析文档与补写解析结果()
+  + 查看和使用历史结果版本()
+}
+class SRC as "数据源及修订 SRC" <<版本化配置>> {
+  PK sourceId + revision : 复合标识（数据源 ID × 修订）
+  REV/STATE revision : 修订标识
+  DAT type : 来源类型枚举
+  DAT provider : 服务商标识
+  DAT protocol : 接入协议或适配器类型
+  DAT connection : 类型化连接配置
+  FK owner : 主体引用
+  --
+  ! 登记、验证与复用数据源()
+  x 重命名、更新凭证和停用数据源()
+}
+class LOC as "授权对象存储位置 LOC" <<授权记录>> {
+  PK sourceId + locationId + revision : 复合标识（数据源 ID × 位置 ID × 修订）
+  FK sourceId : 数据源 ID
+  REV/STATE revision : 位置修订标识
+  DAT prefix : 路径前缀字符串
+  DAT permissions : 能力校验结果对象
+  --
+  ! 管理授权桶和前缀()
+  + 按确切范围读取远端文件与媒体()
+}
+class QUERY as "查询模板与输入快照 QUERY" <<配置与快照>> {
+  PK queryId : 查询配置 ID
+  FK sourceId : 数据源及修订引用
+  DAT template : 查询模板标识与版本
+  DAT params : 按模板键组织的参数对象
+  DAT snapshot : 查询输入快照对象
+  --
+  + 预览查询结果并确认导入范围()
+  + 再次查询与按目标去重()
+}
+class STORE as "存储策略与平台桶 STORE" <<配置与实体>> {
+  PK storeTargetId : 存储目标 ID
+  FK datasetId : 数据集 ID
+  FK bucket : 平台桶或客户桶引用
+  DAT path : 路径前缀字符串
+  TBD mode : 保存方式枚举
+  --
+  ! 设置平台存储桶或客户自有存储()
+}
+class FILE as "平台文件与对象位置索引 FILE" <<实体与记录>> {
+  PK fileId : 文件索引 ID
+  FK locationId : 存储位置引用
+  REV/STATE version : 文件版本标识
+  DAT bytes : 非负整数字节数
+  DAT kind : 资源归类枚举
+  --
+  + 查看资源目录与存储用量()
+}
+class MODEL as "模型服务与修订 MODEL" <<版本化配置>> {
+  PK serviceId + revision : 复合标识（服务 ID × 修订）
+  REV/STATE revision : 服务修订标识
+  DAT taskType : 推理任务类型枚举
+  DAT deployment : 部署配置或引用
+  TBD endpoint : 服务地址
+  --
+  ! 推理服务登记与选用()
+}
+class IMP as "导入任务与回执 IMP" <<任务>> {
+  PK taskId : 导入任务 ID
+  FK sourceId : 数据源修订引用或空值
+  FK queryId : 查询配置或快照引用或空值
+  FK draftVersion : 目标草稿引用
+  FK targetSubset : 目标子集 ID
+  REV/STATE state : 任务状态枚举
+  --
+  ! 选择导入来源()
+  + 读取仓库数据和对象存储文件()
+  ! 组织导入数据并检查()
+  + 查看导入结果与重试失败记录()
+  ! 通过 SDK、CLI 或 API 导入的说明()
+}
+class EXP as "导出任务与导出文件 EXP" <<任务与文件>> {
+  PK taskId : 导出任务 ID
+  DAT itemScope : 版本、范围和成员对象
+  DAT format : 导出格式枚举
+  DAT layout : 导出字段布局配置
+  REV/STATE state : 任务状态枚举
+  --
+  o 生成导出包()
+  ! 原件裁剪与外部交接()
+}
+class JOB as "处理任务及尝试 JOB" <<任务与尝试>> {
+  PK taskId + attempt : 复合标识（任务 ID × 尝试）
+  DAT attempt : 尝试标识
+  DAT family : 任务类别枚举
+  REV/STATE state : 任务或尝试状态枚举
+  DAT outputs : 产物引用列表
+  --
+  o 查看处理任务与恢复执行()
+}
+class AUD as "操作与访问记录 AUD" <<记录>> {
+  PK auditId : 审计事件 ID
+  FK principal : 主体引用
+  DAT scope : 操作范围对象
+  DAT action : 事件动作枚举
+  DAT source : 事件来源标识
+  FK taskId : 任务 ID 或空值
+  --
+  ! 操作与外部访问查阅()
+}
+class VIEW as "保存视图与样本名单 VIEW" <<配置与名单>> {
+  PK viewId : 保存视图或名单 ID
+  FK subsetId : 子集 ID
+  FK resultVersion : 结果版本引用或空值
+  DAT conditions : 查询条件树
+  DAT members : 样本 ID 集合或不适用
+  DAT seedIndexAndSimilarity : 召回来源对象
+  --
+  ! 保存条件与结果版本()
+  ! 保存并交接固定名单()
+}
+class IDX as "向量索引与二维画布 IDX" <<结果>> {
+  PK indexId : 索引 ID
+  FK subsetId : 子集 ID
+  FK inputFields : 字段键列表
+  FK modelId : 模型／服务修订引用
+  REV/STATE resultVersion : 结果版本号
+  DAT coverage : 覆盖计数与范围对象
+  --
+  o 配置索引与二维画布()
+  + 用文本、媒体或参考样本检索()
+}
+class EVAL as "难例发现任务与结果 EVAL" <<任务与结果>> {
+  PK taskId : 发现任务 ID
+  DAT inputScope : 版本、子集及名单对象
+  DAT evidenceSource : 证据来源枚举
+  FK gtLayer : 参考层引用或空值
+  FK predLayer : 预测层引用或空值
+  FK predictionSourceA / predictionSourceB : 两份预测来源引用
+  DAT qualityGate / semiHard : 门禁及区间配置
+  DAT config : 类型化规则配置
+  --
+  o 评估真值与预测()
+  ! 配置与复查难例任务()
+}
+class HARD as "难例候选清单与复核名单 HARD" <<派生名单>> {
+  PK candidateId : 候选记录 ID
+  FK runId : 运行 ID
+  FK item_id : 逻辑样本 ID
+  DAT reasons : 发现原因列表
+  DAT signals / nullableScore : 信号及可空指标对象
+  DAT reviewDecision / destination : 复核决定与可空去向
+  FK repairGate : 样本修订作用域组合
+  DAT seedSimilarity / diversityRepresentative : 召回和去重依据对象
+  --
+  o 分析与复核问题样本()
+  + 入池去重与对比()
+}
+class ENV as "环境版本 ENV" <<资产>> {
+  PK envId + version : 复合标识（环境 ID × 版本）
+  REV/STATE version : 环境版本号
+  DAT contract : 交互和终态契约对象
+  DAT assets : 运行资产引用列表
+  TBD runnable : 可运行状态
+  --
+  ! 验证评测环境()
+}
+class AGT as "Agent 版本 AGT" <<资产>> {
+  PK agentId + version : 复合标识（Agent ID × 版本）
+  REV/STATE version : Agent 版本号
+  DAT inputContract : 输入契约对象
+  DAT toolContract : 工具契约对象
+  DAT strategies : 策略标识列表
+  --
+  ! 选择固定 Agent 版本与登记远程 Agent()
+}
+class RUN as "Agent 评测运行 RUN" <<任务与输入清单>> {
+  PK runId : 评测运行 ID
+  FK envId : 环境及版本引用
+  FK agentId : Agent 及版本引用
+  DAT sampleList : 固定样本清单
+  DAT evalConfig : 多规则评价配置对象
+  FK refRunId : 原运行 ID 或空值
+  --
+  o 发起、取消与同条件复测()
+}
+class EP as "评测回合、执行尝试与轨迹 EP" <<运行记录>> {
+  PK episodeId + attemptId : 复合标识（回合 ID × 尝试 ID）
+  DAT attemptId : 执行尝试 ID
+  FK runId : 评测运行 ID
+  DAT finalReply : 回复文本或空值
+  DAT businessState : 结构化业务终态对象或空值
+  TBD trace : 有序事件列表或空值
+  --
+  + 查看与导出轨迹()
+}
+class DEC as "评分与复核决定 DEC" <<结果与记录>> {
+  PK decisionId : 评分或复核决定 ID
+  FK attemptId : 执行尝试 ID
+  DAT ruleScores : 逐规则结果列表
+  DAT review : 复核决定枚举
+  DAT reason : 原因文本
+  --
+  ! 重新评分与人工复核()
+}
+DS *-- VER : 管理版本 (所有权 1:0..N)
+VER ..> SUB : 冻结子集结构 (版本快照 N:M（逻辑子集跨版本）)
+SUB *-- SPL : 包含划分 (所有权 1:1..N)
+SPL --> ITEM : 将样本归入划分 (引用 1:0..N（每版）)
+VER ..> ITEM : 固定成员及修订 (版本快照 N:M)
+ITEM --> RES : 引用字段对应的资源 (引用 1:0..N)
+RES ..> UNIT : 定位局部对象或片段 (派生 1:0..N)
+DS *-- ACL : 记录数据集访问授权 (所有权 1:0..N)
+DS ..> TRASH : 进入回收清理 (派生 1:0..N（生命周期）)
+SUB *-- FIELD : 定义字段和展示布局 (所有权 1:0..N（含修订）)
+VER ..> FIELD : 固定字段修订 (版本快照 N:M)
+FIELD --> ONT : 绑定标注本体版本 (引用 N:0..1（每标注字段修订）)
+FIELD *-- ANN : 声明标注目标与类型 (所有权 1:0..N)
+ITEM *-- ANN : 保存样本的标注层 (所有权 1:0..N)
+ANN --> RES : 标注指定资源 (引用 N:1（每层）)
+ONT ..> PRED : 限定预标注的输出格式 (版本快照 1:0..N)
+MODEL ..> PRED : 为预标注任务提供推理 (版本快照 1:0..N)
+PRED ..> ANN : 提供可查看或评估的预测层 (派生 1:0..N)
+JOB ..> DER : 生成分析结果版本 (派生 1:0..N)
+DER --> ITEM : 按样本关联分析结果 (引用 N:M)
+SRC *-- LOC : 管理授权位置 (所有权 1:1..N（对象存储型）)
+SRC ..> QUERY : 提供查询所用的连接及修订 (版本快照 1:0..N（SQL 型）)
+LOC --> RES : 授予读取原件的权限 (引用 1:0..N)
+LOC --> STORE : 限定客户自有存储的写入范围 (引用 1:0..N)
+DS --> STORE : 声明默认存储策略 (引用 1:1（当前）)
+STORE *-- FILE : 保存写入的文件 (所有权 1:0..N（每具体位置）)
+RES --> FILE : 定位实际文件版本 (引用 N:0..1（每引用）)
+IMP ..> SRC : 锁定来源修订 (版本快照 N:0..1（本地/公开仓库可无登记）)
+IMP ..> QUERY : 保存提交时的查询配置 (版本快照 N:0..1)
+QUERY --> LOC : 可选核验媒体读取位置 (引用 N:0..1)
+IMP ..> VER : 固定导入所用的草稿版本 (版本快照 N:1)
+IMP ..> ITEM : 新增样本或样本修订 (派生 1:0..N)
+IMP ..> LOC : 记录来源的读取位置 (版本快照 N:0..1（导入来源）)
+EXP ..> ITEM : 固定导出的样本名单 (版本快照 N:M)
+EXP --> RES : 打包可读原件 (引用 N:M)
+JOB ..> AUD : 记录处理任务的状态变化 (派生 1:0..N)
+VIEW --> SUB : 记录视图所属的子集 (引用 N:1)
+VIEW ..> DER : 固定视图使用的结果版本 (版本快照 N:M)
+VIEW ..> ITEM : 保存名单中的样本 (版本快照 N:M)
+IDX --> FIELD : 绑定索引字段版本 (引用 N:M)
+IDX ..> ITEM : 覆盖已有可用向量的样本 (派生 N:M)
+JOB ..> IDX : 产生向量与投影 (派生 1:0..N)
+EVAL ..> ANN : 固定评估使用的标注依据 (版本快照 N:M（取决于评估模式）)
+EVAL ..> HARD : 提供可复核的候选信号与证据 (派生 1:0..N)
+HARD --> ITEM : 关联原样本及修订 (引用 N:1（每候选）)
+RUN ..> ENV : 固定运行使用的环境版本 (版本快照 N:1)
+RUN ..> AGT : 固定运行使用的 Agent 版本 (版本快照 N:1)
+RUN ..> ITEM : 锁定样本名单 (版本快照 N:M)
+RUN *-- EP : 执行并记录评测回合 (所有权 1:0..N)
+EP ..> DEC : 生成逐项规则命中与复核记录 (派生 1:0..N)
+DEC ..> HARD : 人工确认后加入难例库 (派生 N:0..1（同一失败事件去重）)
+RUN --> RUN : 引用原运行进行复测 (引用 N:0..1（本次运行 : 原运行）)
+ANN ..> UNIT : 提供对象级定位 (派生 1:0..N)
+IMP ..> AUD : 在操作记录中关联导入任务 (派生 1:0..N)
+SRC --> ACL : 按数据集提供使用授权 (引用 N:M)
+RUN --> ACL : 按授权发起运行和复核 (引用 N:M)
+IMP ..> STORE : 固定副本和产物的保存目标 (版本快照 N:0..1（新任务固定 1）)
+@enduml

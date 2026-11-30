@@ -1,0 +1,3303 @@
+{
+  "note": "研发全局 UML 画布：对象分类、关键逻辑字段、操作、关系与确定性布局，由 render.py 从 objects/object-fields/relations/functions/work-packages/function-list 生成。",
+  "attributeScope": "此处列出对象关键逻辑字段、值域及约束。接口键名、持久化结构和完整生产契约以相应功能详细规格及联调为准。",
+  "domains": {
+    "A": "资产、版本与访问",
+    "B": "结构、本体与标注",
+    "C": "外部接入与存储",
+    "D": "流转、任务与审计",
+    "E": "探索、评估与难例",
+    "F": "Agent 交互评测"
+  },
+  "crossCutting": [
+    "ACL",
+    "TRASH",
+    "JOB",
+    "AUD"
+  ],
+  "layout": {
+    "SRC": {
+      "x": 38,
+      "y": 55
+    },
+    "LOC": {
+      "x": 288,
+      "y": 55
+    },
+    "QUERY": {
+      "x": 38,
+      "y": 181
+    },
+    "STORE": {
+      "x": 288,
+      "y": 181
+    },
+    "FILE": {
+      "x": 38,
+      "y": 307
+    },
+    "MODEL": {
+      "x": 288,
+      "y": 307
+    },
+    "DS": {
+      "x": 588,
+      "y": 55
+    },
+    "VER": {
+      "x": 838,
+      "y": 55
+    },
+    "ACL": {
+      "x": 1088,
+      "y": 55
+    },
+    "SUB": {
+      "x": 588,
+      "y": 181
+    },
+    "SPL": {
+      "x": 838,
+      "y": 181
+    },
+    "ITEM": {
+      "x": 1088,
+      "y": 181
+    },
+    "TRASH": {
+      "x": 588,
+      "y": 307
+    },
+    "UNIT": {
+      "x": 838,
+      "y": 307
+    },
+    "RES": {
+      "x": 1088,
+      "y": 307
+    },
+    "VIEW": {
+      "x": 1388,
+      "y": 55
+    },
+    "IDX": {
+      "x": 1638,
+      "y": 55
+    },
+    "EVAL": {
+      "x": 1388,
+      "y": 181
+    },
+    "HARD": {
+      "x": 1638,
+      "y": 181
+    },
+    "IMP": {
+      "x": 38,
+      "y": 511
+    },
+    "JOB": {
+      "x": 288,
+      "y": 511
+    },
+    "EXP": {
+      "x": 38,
+      "y": 637
+    },
+    "AUD": {
+      "x": 288,
+      "y": 637
+    },
+    "FIELD": {
+      "x": 588,
+      "y": 511
+    },
+    "ONT": {
+      "x": 838,
+      "y": 511
+    },
+    "ANN": {
+      "x": 1088,
+      "y": 511
+    },
+    "DER": {
+      "x": 588,
+      "y": 637
+    },
+    "PRED": {
+      "x": 838,
+      "y": 637
+    },
+    "ENV": {
+      "x": 1388,
+      "y": 511
+    },
+    "AGT": {
+      "x": 1638,
+      "y": 511
+    },
+    "RUN": {
+      "x": 1388,
+      "y": 637
+    },
+    "EP": {
+      "x": 1638,
+      "y": 637
+    },
+    "DEC": {
+      "x": 1388,
+      "y": 763
+    }
+  },
+  "canvas": {
+    "width": 1880,
+    "height": 900
+  },
+  "objects": [
+    {
+      "id": "DS",
+      "name": "数据集",
+      "type": "实体",
+      "stereotype": "«实体»",
+      "domain": "A",
+      "workPackage": "W02",
+      "workPackages": [
+        "W01",
+        "W02",
+        "W05",
+        "W13"
+      ],
+      "boundary": "按权限修改或触发",
+      "identity": "datasetId；租户归属、负责人、访问范围；目录与数据卡是投影",
+      "crossCutting": false,
+      "fieldCount": 6,
+      "opCount": 2,
+      "x": 588,
+      "y": 55,
+      "attributes": [
+        {
+          "name": "datasetId",
+          "group": "PK",
+          "type": "数据集 ID",
+          "constraint": "稳定标识；删除恢复沿用原 ID。"
+        },
+        {
+          "name": "name",
+          "group": "DAT",
+          "type": "字符串",
+          "constraint": "数据卡显示名称；目录可按名称及 ID 查找。"
+        },
+        {
+          "name": "owner",
+          "group": "FK",
+          "type": "用户 ID",
+          "constraint": "负责人保有最低有效管理权；Demo 用示例用户名标识。"
+        },
+        {
+          "name": "access",
+          "group": "DAT",
+          "type": "访问范围枚举",
+          "constraint": "Demo 提供公开、租户内所有用户、指定用户；私有管理范围和跨租户扩展二期。"
+        },
+        {
+          "name": "license",
+          "group": "DAT",
+          "type": "许可证标识",
+          "constraint": "数据集级；确认后锁定，跳过选择时可稍后补充。"
+        },
+        {
+          "name": "version",
+          "group": "REV/STATE",
+          "type": "版本号",
+          "constraint": "当前查看的版本，不等同于最新发布版本。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-01",
+          "name": "创建数据集与导入首批数据",
+          "kind": "write",
+          "authorization": "管理员或有权建集身份",
+          "state": "运行",
+          "rf": [
+            "RF-DS-CREATE"
+          ]
+        },
+        {
+          "id": "F-02",
+          "name": "查找数据集与编辑基本信息",
+          "kind": "read",
+          "authorization": "可访问才列出；负责人/管理者修改",
+          "state": "运行",
+          "rf": [
+            "RF-DS-CATALOG",
+            "RF-DS-METADATA"
+          ]
+        }
+      ],
+      "ccBadges": [
+        "ACL",
+        "TRASH"
+      ]
+    },
+    {
+      "id": "VER",
+      "name": "数据集版本",
+      "type": "版本化记录",
+      "stereotype": "«版本化记录»",
+      "domain": "A",
+      "workPackage": "W02",
+      "workPackages": [
+        "W01",
+        "W02",
+        "W03",
+        "W05",
+        "W06",
+        "W08",
+        "W13"
+      ],
+      "boundary": "授权管理者修改草稿及展示信息；已发布成员和内容只读",
+      "identity": "datasetId + version；授权管理者可编辑至多一个草稿；发布后冻结成员、内容与结构依据。当前数据集访问权限仍按数据集级授权判定。",
+      "crossCutting": false,
+      "fieldCount": 10,
+      "opCount": 3,
+      "x": 838,
+      "y": 55,
+      "attributes": [
+        {
+          "name": "datasetId + version",
+          "group": "PK",
+          "type": "复合标识（数据集 ID × 版本号）",
+          "constraint": "同一数据集内版本唯一；不是物理表主键合同。"
+        },
+        {
+          "name": "datasetVersionId",
+          "group": "DAT",
+          "type": "版本 ID",
+          "constraint": "PRD 规定创建时分配独立版本标识，发布沿用；Demo 主要以数据集和版本号定位。"
+        },
+        {
+          "name": "state",
+          "group": "REV/STATE",
+          "type": "状态枚举",
+          "constraint": "一期为未发布（草稿）、已发布；一集至多一个草稿。PRD 的单版本回收站状态配合后续版本删除／恢复使用。"
+        },
+        {
+          "name": "publishedAt",
+          "group": "DAT",
+          "type": "日期时间或空值",
+          "constraint": "PRD 要求系统在发布成功时记录，草稿为 null。本机发布成功时保存实际提交时间，重开原版本保持相同；旧样例无记录时显示未记录。"
+        },
+        {
+          "name": "publishedBy",
+          "group": "FK",
+          "type": "用户 ID 或空值",
+          "constraint": "PRD 要求系统在发布成功时记录，草稿为 null。本机版字段与发布日志使用同一发布人；角色属于示例环境。"
+        },
+        {
+          "name": "subsetSnapshot",
+          "group": "DAT",
+          "type": "子集快照列表",
+          "constraint": "发布时固定子集、划分及已确认字段定义；Demo 位于 snapshotMeta[version].subsets。"
+        },
+        {
+          "name": "fieldRevision",
+          "group": "REV/STATE",
+          "type": "子集字段定义的修订引用",
+          "constraint": "随已发布子集快照固定；Demo 以子集 schema 标识和字段定义承载，不是独立的版本级字典。"
+        },
+        {
+          "name": "membersAndContent",
+          "group": "DAT",
+          "type": "样本成员及内容快照",
+          "constraint": "草稿继续变化；发布时固定纳入的样本及内容依据；Demo 位于 snapshots[version]。"
+        },
+        {
+          "name": "cardSnapshot",
+          "group": "DAT",
+          "type": "数据卡快照对象",
+          "constraint": "发布版保留当时的数据卡；当前展示或权限变化不改已存快照。"
+        },
+        {
+          "name": "versionInfo",
+          "group": "DAT",
+          "type": "名称与描述对象",
+          "constraint": "展示信息由数据集管理者编辑。PRD 明确已发布后仍可编辑展示名称、说明；编辑不得改变固定成员、字段定义与划分归属。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-03",
+          "name": "草稿、展示信息与发布",
+          "kind": "write",
+          "authorization": "数据集管理者",
+          "state": "运行",
+          "rf": [
+            "RF-DS-VERSION"
+          ]
+        },
+        {
+          "id": "F-04",
+          "name": "版本对比",
+          "kind": "read",
+          "authorization": "版本可访问范围",
+          "state": "运行",
+          "rf": [
+            "RF-DS-DIFF"
+          ]
+        },
+        {
+          "id": "F-05",
+          "name": "草稿变更回滚方案",
+          "kind": "write",
+          "authorization": "仅管理范围",
+          "state": "设计",
+          "rf": [
+            "RF-DS-ROLLBACK"
+          ]
+        }
+      ],
+      "ccBadges": []
+    },
+    {
+      "id": "SUB",
+      "name": "数据集子集",
+      "type": "实体",
+      "stereotype": "«实体»",
+      "domain": "A",
+      "workPackage": "W02",
+      "workPackages": [
+        "W02",
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "W07",
+        "W08"
+      ],
+      "boundary": "按权限修改或触发",
+      "identity": "数据集内 subsetId；版本内固定组织和字段规则；浏览不得跨子集",
+      "crossCutting": false,
+      "fieldCount": 6,
+      "opCount": 2,
+      "x": 588,
+      "y": 181,
+      "attributes": [
+        {
+          "name": "subsetId",
+          "group": "PK",
+          "type": "子集 ID",
+          "constraint": "在所属数据集内识别；发布快照固定子集定义。"
+        },
+        {
+          "name": "datasetId",
+          "group": "FK",
+          "type": "数据集 ID",
+          "constraint": "所属数据集。"
+        },
+        {
+          "name": "name",
+          "group": "DAT",
+          "type": "字符串",
+          "constraint": "同集草稿内校验名称冲突。"
+        },
+        {
+          "name": "schema",
+          "group": "REV/STATE",
+          "type": "字段规则标识",
+          "constraint": "Demo 为子集 schema 标识；生产版本兼容策略另行验收。"
+        },
+        {
+          "name": "splits",
+          "group": "DAT",
+          "type": "划分 ID 列表",
+          "constraint": "“全部划分”是查询范围，不是一条真实划分。"
+        },
+        {
+          "name": "fieldRules",
+          "group": "DAT",
+          "type": "字段定义列表",
+          "constraint": "一期确认后按兼容映射或建新子集；导入显式升版为二期设计。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-06",
+          "name": "新建、复制与合并子集",
+          "kind": "write",
+          "authorization": "数据集管理者，写入草稿",
+          "state": "运行",
+          "rf": [
+            "RF-SUB-CREATE-COPY",
+            "RF-SUB-MERGE-REMOVE"
+          ]
+        },
+        {
+          "id": "F-07",
+          "name": "子集设置与删除",
+          "kind": "protected",
+          "authorization": "草稿且可管理",
+          "state": "运行",
+          "rf": [
+            "RF-SUB-MERGE-REMOVE",
+            "RF-SUB-LAYOUT"
+          ]
+        }
+      ],
+      "ccBadges": []
+    },
+    {
+      "id": "SPL",
+      "name": "数据划分",
+      "type": "实体",
+      "stereotype": "«实体»",
+      "domain": "A",
+      "workPackage": "W02",
+      "workPackages": [
+        "W02",
+        "W03",
+        "W05",
+        "W06",
+        "W08"
+      ],
+      "boundary": "按权限修改或触发",
+      "identity": "subsetId + splitId；隶属单一子集；全部划分是查询范围",
+      "crossCutting": false,
+      "fieldCount": 5,
+      "opCount": 1,
+      "x": 838,
+      "y": 181,
+      "attributes": [
+        {
+          "name": "subsetId + splitId",
+          "group": "PK",
+          "type": "复合标识（子集 ID × 划分 ID）",
+          "constraint": "每条样本在当前子集中只属一个实际划分。"
+        },
+        {
+          "name": "subsetId",
+          "group": "FK",
+          "type": "子集 ID",
+          "constraint": "所有比例、移动、筛选均以当前子集为边界。"
+        },
+        {
+          "name": "ratio",
+          "group": "DAT",
+          "type": "比例数值",
+          "constraint": "仅比例分配使用；校验输入比例及合计。"
+        },
+        {
+          "name": "seed",
+          "group": "DAT",
+          "type": "随机种子",
+          "constraint": "仅需可复现分配时使用；生产存储编码待定。"
+        },
+        {
+          "name": "members",
+          "group": "DAT",
+          "type": "样本 ID 集合",
+          "constraint": "归属可从样本划分取回；不是可跨子集链接的全局名单。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-08",
+          "name": "维护划分与比例",
+          "kind": "write",
+          "authorization": "写入草稿，不跨子集",
+          "state": "运行",
+          "rf": [
+            "RF-SPL-MANAGE"
+          ]
+        }
+      ],
+      "ccBadges": []
+    },
+    {
+      "id": "ITEM",
+      "name": "样本与修订",
+      "type": "实体",
+      "stereotype": "«实体»",
+      "domain": "A",
+      "workPackage": "W03",
+      "workPackages": [
+        "W02",
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "W07",
+        "W08",
+        "W09",
+        "W10",
+        "W11",
+        "W12"
+      ],
+      "boundary": "按权限修改或触发",
+      "identity": "item_id 为逻辑样本；修订固定字段值和来源。样本编号不是主键",
+      "crossCutting": false,
+      "fieldCount": 7,
+      "opCount": 3,
+      "x": 1088,
+      "y": 181,
+      "attributes": [
+        {
+          "name": "item_id",
+          "group": "PK",
+          "type": "逻辑样本 ID",
+          "constraint": "Demo 多数对象用 row.id；显示序号不是身份。"
+        },
+        {
+          "name": "subsetId",
+          "group": "FK",
+          "type": "子集 ID",
+          "constraint": "所属子集随可写草稿组织变更，发布状态冻结。"
+        },
+        {
+          "name": "splitId",
+          "group": "FK",
+          "type": "划分 ID",
+          "constraint": "指向所属子集的实际划分。"
+        },
+        {
+          "name": "revision",
+          "group": "REV/STATE",
+          "type": "修订标识",
+          "constraint": "修订定位字段值和来源；不承诺 Demo 有生产级逐条修订账本。"
+        },
+        {
+          "name": "fieldValues",
+          "group": "DAT",
+          "type": "按字段键索引的值",
+          "constraint": "每个值遵从子集字段规则；缺失、空值与非法分开。"
+        },
+        {
+          "name": "source",
+          "group": "DAT",
+          "type": "来源标识或记录",
+          "constraint": "记录来源文件、导入或处理依据；不等同于资源 URI。"
+        },
+        {
+          "name": "deleted",
+          "group": "DAT",
+          "type": "布尔值",
+          "constraint": "表示草稿移出或软删；不能改既有发布成员。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-09",
+          "name": "样本浏览与筛选",
+          "kind": "read",
+          "authorization": "可访问版本和单子集",
+          "state": "运行",
+          "rf": [
+            "RF-BRW-FILTER"
+          ]
+        },
+        {
+          "id": "F-10",
+          "name": "样本选取与抽样",
+          "kind": "write",
+          "authorization": "读权限查看，写操作另校验",
+          "state": "运行",
+          "rf": [
+            "RF-BRW-SELECT"
+          ]
+        },
+        {
+          "id": "F-11",
+          "name": "移动、删除与追加样本字段",
+          "kind": "protected",
+          "authorization": "管理者，目标可写",
+          "state": "运行",
+          "rf": [
+            "RF-ITEM-MOVE",
+            "RF-ITEM-DELETE",
+            "RF-IMP-PAIR-MAP"
+          ]
+        }
+      ],
+      "ccBadges": []
+    },
+    {
+      "id": "RES",
+      "name": "资源引用",
+      "type": "记录",
+      "stereotype": "«记录»",
+      "domain": "A",
+      "workPackage": "W04",
+      "workPackages": [
+        "W04",
+        "W05",
+        "W10"
+      ],
+      "boundary": "版本或修订固定",
+      "identity": "样本修订 + 目标字段 + 资源版本；外部 URI 不是样本 ID",
+      "crossCutting": false,
+      "fieldCount": 6,
+      "opCount": 2,
+      "x": 1088,
+      "y": 307,
+      "attributes": [
+        {
+          "name": "itemRev + targetField + resourceVersion",
+          "group": "PK",
+          "type": "复合标识（样本修订 × 字段 × 资源版本）",
+          "constraint": "逻辑追溯组合；示例 URI 不是样本 ID。"
+        },
+        {
+          "name": "item_id",
+          "group": "FK",
+          "type": "逻辑样本 ID",
+          "constraint": "关联资源所属样本。"
+        },
+        {
+          "name": "targetField",
+          "group": "FK",
+          "type": "字段键",
+          "constraint": "指向实际资源列，多资源列不得串用。"
+        },
+        {
+          "name": "resourceVersion",
+          "group": "REV/STATE",
+          "type": "对象版本或修订标识",
+          "constraint": "可取到时固定版本；外部 URI 未验证不等于内容不可变。"
+        },
+        {
+          "name": "uri",
+          "group": "DAT",
+          "type": "URI 字符串",
+          "constraint": "可仅引用；能否查看由资源及数据集授权共同决定。"
+        },
+        {
+          "name": "access",
+          "group": "TBD",
+          "type": "访问判定状态",
+          "constraint": "可读、不可读、未验证等业务语义；生产枚举与错误码待定。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-12",
+          "name": "在多个窗格中查看同一样本",
+          "kind": "read",
+          "authorization": "按版本和资源授权读取",
+          "state": "运行",
+          "rf": [
+            "RF-BRW-VIEWER"
+          ]
+        },
+        {
+          "id": "F-13",
+          "name": "查看资源来源与访问状态",
+          "kind": "read",
+          "authorization": "按数据集和来源范围",
+          "state": "运行",
+          "rf": [
+            "RF-BRW-RESOURCE"
+          ]
+        }
+      ],
+      "ccBadges": []
+    },
+    {
+      "id": "UNIT",
+      "name": "子样本",
+      "type": "派生",
+      "stereotype": "«派生»",
+      "domain": "A",
+      "workPackage": "W04",
+      "workPackages": [
+        "W04",
+        "W10"
+      ],
+      "boundary": "读取或派生记录",
+      "identity": "父样本修订 + 资源/结果层 + 对象或片段定位；帧、页不自动成为独立样本",
+      "crossCutting": false,
+      "fieldCount": 5,
+      "opCount": 1,
+      "x": 838,
+      "y": 307,
+      "attributes": [
+        {
+          "name": "parentItem + layer + locator",
+          "group": "PK",
+          "type": "复合定位（样本修订 × 层 × 定位）",
+          "constraint": "识别一个对象或片段；帧、页本身不自动成为独立样本。"
+        },
+        {
+          "name": "parentItem",
+          "group": "FK",
+          "type": "父样本 ID 与修订",
+          "constraint": "可回跳至原样本和准确字段、时间点或区域。"
+        },
+        {
+          "name": "layer",
+          "group": "FK",
+          "type": "资源或结果层引用",
+          "constraint": "区分选择的目标字段和对应标注／结果层。"
+        },
+        {
+          "name": "locator",
+          "group": "DAT",
+          "type": "按对象类型区分的定位对象",
+          "constraint": "可为框、时间区间、页、行或其他定位；裁剪与二期长文拆样分开。"
+        },
+        {
+          "name": "kind",
+          "group": "DAT",
+          "type": "定位类型枚举",
+          "constraint": "按媒体或标注能力启用；全量生产枚举待定。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-14",
+          "name": "定位对象与片段",
+          "kind": "read",
+          "authorization": "能读父样本和层",
+          "state": "运行",
+          "rf": [
+            "RF-BRW-SUBSAMPLE"
+          ]
+        }
+      ],
+      "ccBadges": []
+    },
+    {
+      "id": "ACL",
+      "name": "访问授权",
+      "type": "关系记录",
+      "stereotype": "«关系记录»",
+      "domain": "A",
+      "workPackage": "W01",
+      "workPackages": [
+        "W01",
+        "W02",
+        "W05",
+        "W07",
+        "W08",
+        "W12",
+        "W13"
+      ],
+      "boundary": "治理授权",
+      "identity": "作用域、主体、访问动作；管理权和访问范围分开；演示身份非生产认证",
+      "crossCutting": true,
+      "fieldCount": 6,
+      "opCount": 2,
+      "x": 1088,
+      "y": 55,
+      "attributes": [
+        {
+          "name": "aclId",
+          "group": "PK",
+          "type": "授权记录 ID",
+          "constraint": "逻辑授权记录，不承诺 Demo 有持久授权服务。"
+        },
+        {
+          "name": "scope",
+          "group": "FK",
+          "type": "授权作用域引用",
+          "constraint": "租户、数据集、版本或资源范围分别检查。"
+        },
+        {
+          "name": "principal",
+          "group": "TBD",
+          "type": "主体引用",
+          "constraint": "成员或角色等主体；生产主体类型与跨租户校验另定。"
+        },
+        {
+          "name": "action",
+          "group": "DAT",
+          "type": "操作权限枚举",
+          "constraint": "可读、管理、执行等区分；每个写动作单独复核。"
+        },
+        {
+          "name": "level",
+          "group": "DAT",
+          "type": "授权范围或角色",
+          "constraint": "数据集访问范围和管理权分开；Demo 角色不代表生产身份。"
+        },
+        {
+          "name": "grantedAt",
+          "group": "DAT",
+          "type": "日期时间",
+          "constraint": "记录授予时间；生产格式及审计合同待定。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-15",
+          "name": "共享与转移",
+          "kind": "write",
+          "authorization": "负责人/管理员",
+          "state": "运行",
+          "rf": [
+            "RF-DS-SHARE",
+            "RF-DS-OWNER"
+          ]
+        },
+        {
+          "id": "F-16",
+          "name": "API 与匿名预览",
+          "kind": "read",
+          "authorization": "已发布且当前访问策略允许；草稿示例显式允许",
+          "state": "设计",
+          "rf": [
+            "RF-EXP-API",
+            "RF-EXP-PUBLIC"
+          ]
+        }
+      ],
+      "ccBadges": []
+    },
+    {
+      "id": "TRASH",
+      "name": "回收与清理记录",
+      "type": "记录",
+      "stereotype": "«记录»",
+      "domain": "A",
+      "workPackage": "W02",
+      "workPackages": [
+        "W01",
+        "W02",
+        "W05"
+      ],
+      "boundary": "治理授权",
+      "identity": "数据集 + 删除事件；从可恢复到清理，保留审计",
+      "crossCutting": true,
+      "fieldCount": 6,
+      "opCount": 1,
+      "x": 588,
+      "y": 307,
+      "attributes": [
+        {
+          "name": "trashId",
+          "group": "PK",
+          "type": "回收记录 ID",
+          "constraint": "标识删除事件，恢复不重建数据集。"
+        },
+        {
+          "name": "datasetId",
+          "group": "FK",
+          "type": "数据集 ID",
+          "constraint": "数据集回收和单一发布版本删除不是同一功能。"
+        },
+        {
+          "name": "deletedAt",
+          "group": "DAT",
+          "type": "日期时间",
+          "constraint": "删除发生时记录。"
+        },
+        {
+          "name": "retention",
+          "group": "TBD",
+          "type": "时长或到期时间",
+          "constraint": "保留期和物理清理 SLA 单独定义。"
+        },
+        {
+          "name": "state",
+          "group": "REV/STATE",
+          "type": "回收状态枚举",
+          "constraint": "可恢复、进入清理等；物理清理当前为本机模拟或生产待验。"
+        },
+        {
+          "name": "auditRef",
+          "group": "FK",
+          "type": "审计事件引用",
+          "constraint": "用于追溯删除、恢复或清理动作。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-17",
+          "name": "删除、恢复与清理数据集",
+          "kind": "protected",
+          "authorization": "数据集负责人或管理角色",
+          "state": "模拟",
+          "rf": [
+            "RF-DS-DELETE",
+            "RF-DS-RECYCLE-CLEANUP",
+            "RF-DS-RECYCLE-RESTORE"
+          ]
+        }
+      ],
+      "ccBadges": []
+    },
+    {
+      "id": "FIELD",
+      "name": "字段规则与布局",
+      "type": "配置",
+      "stereotype": "«配置»",
+      "domain": "B",
+      "workPackage": "W02",
+      "workPackages": [
+        "W02",
+        "W03",
+        "W04",
+        "W06",
+        "W07",
+        "W08",
+        "W09"
+      ],
+      "boundary": "按权限修改或触发",
+      "identity": "每个子集各有字段定义及修订，定义字段类型、角色和标注目标。展示布局属于配置。",
+      "crossCutting": false,
+      "fieldCount": 7,
+      "opCount": 2,
+      "x": 588,
+      "y": 511,
+      "attributes": [
+        {
+          "name": "fieldId",
+          "group": "PK",
+          "type": "字段逻辑 ID",
+          "constraint": "字段规则与展示布局分开；Demo 常以 name 作为字段键。"
+        },
+        {
+          "name": "subsetId",
+          "group": "FK",
+          "type": "子集 ID",
+          "constraint": "定义及展示只在目标子集上下文中使用。"
+        },
+        {
+          "name": "name",
+          "group": "DAT",
+          "type": "字符串",
+          "constraint": "用于映射及展示；改名和兼容影响按字段规则处理。"
+        },
+        {
+          "name": "type",
+          "group": "DAT",
+          "type": "字段类型枚举",
+          "constraint": "普通值与资源类型分开；不能从展示组件反推生产枚举全集。"
+        },
+        {
+          "name": "role",
+          "group": "DAT",
+          "type": "字段角色枚举",
+          "constraint": "一期普通内容／资源／元信息按 PRD；结构化外部标注映射二期。"
+        },
+        {
+          "name": "targetField",
+          "group": "FK",
+          "type": "字段键或空值",
+          "constraint": "需要资源绑定时才填；不能以任意同名字段替代目标。"
+        },
+        {
+          "name": "revision",
+          "group": "REV/STATE",
+          "type": "字段规则修订标识",
+          "constraint": "随发布快照固定；生产迁移契约另验。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-18",
+          "name": "定义字段类型和角色",
+          "kind": "write",
+          "authorization": "草稿管理，导入调整需确认",
+          "state": "运行",
+          "rf": [
+            "RF-SUB-SCHEMA",
+            "RF-IMP-PAIR-MAP"
+          ]
+        },
+        {
+          "id": "F-19",
+          "name": "展示布局配置",
+          "kind": "write",
+          "authorization": "可管理者保存；读者只读使用",
+          "state": "运行",
+          "rf": [
+            "RF-SUB-LAYOUT"
+          ]
+        }
+      ],
+      "ccBadges": []
+    },
+    {
+      "id": "ONT",
+      "name": "标注本体及版本",
+      "type": "版本化定义",
+      "stereotype": "«版本化定义»",
+      "domain": "B",
+      "workPackage": "W07",
+      "workPackages": [
+        "W06",
+        "W07",
+        "W08"
+      ],
+      "boundary": "版本或修订固定",
+      "identity": "ontologyId + versionId；定义、选项、发布版；类别稳定身份设计需细化",
+      "crossCutting": false,
+      "fieldCount": 5,
+      "opCount": 2,
+      "x": 838,
+      "y": 511,
+      "attributes": [
+        {
+          "name": "ontologyId + versionId",
+          "group": "PK",
+          "type": "复合标识（本体 ID × 版本 ID）",
+          "constraint": "本体编辑与已发布版本分离。"
+        },
+        {
+          "name": "versionId",
+          "group": "REV/STATE",
+          "type": "版本 ID",
+          "constraint": "标注配置和结果应追溯具体版本。"
+        },
+        {
+          "name": "categories",
+          "group": "DAT",
+          "type": "类别定义列表",
+          "constraint": "维护名称、类别和显示属性；生产稳定类别身份待细化。"
+        },
+        {
+          "name": "options",
+          "group": "DAT",
+          "type": "按定义组织的选项列表",
+          "constraint": "选项属于本体定义，不是某个样本上的标注实例。"
+        },
+        {
+          "name": "published",
+          "group": "REV/STATE",
+          "type": "发布标志",
+          "constraint": "仅已发布本体用于生产方案绑定；Demo 版本状态有自己的编码。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-20",
+          "name": "定义、发布与停用标注本体",
+          "kind": "protected",
+          "authorization": "本体管理角色",
+          "state": "运行",
+          "rf": [
+            "RF-ONT-MANAGE"
+          ]
+        },
+        {
+          "id": "F-21",
+          "name": "绑定与按版本校验",
+          "kind": "write",
+          "authorization": "关联数据集管理与本体权限",
+          "state": "运行",
+          "rf": [
+            "RF-IMP-PAIR-MAP",
+            "RF-ONT-BIND"
+          ]
+        }
+      ],
+      "ccBadges": []
+    },
+    {
+      "id": "ANN",
+      "name": "样本标注层",
+      "type": "分层记录",
+      "stereotype": "«分层记录»",
+      "domain": "B",
+      "workPackage": "W04",
+      "workPackages": [
+        "W02",
+        "W04",
+        "W06",
+        "W07",
+        "W08",
+        "W10",
+        "W11"
+      ],
+      "boundary": "按权限修改或触发",
+      "identity": "样本修订 + 目标字段 + 层来源与修订；真值、导入标注、预测不能互相替代",
+      "crossCutting": false,
+      "fieldCount": 6,
+      "opCount": 1,
+      "x": 1088,
+      "y": 511,
+      "attributes": [
+        {
+          "name": "layerId",
+          "group": "PK",
+          "type": "标注层 ID",
+          "constraint": "层记录定位到样本、字段和来源；不是本体定义 ID。"
+        },
+        {
+          "name": "item_id",
+          "group": "FK",
+          "type": "逻辑样本 ID",
+          "constraint": "结果回到指定样本及其修订。"
+        },
+        {
+          "name": "targetField",
+          "group": "FK",
+          "type": "字段键",
+          "constraint": "标注实例绑定的资源或内容字段。"
+        },
+        {
+          "name": "source",
+          "group": "DAT",
+          "type": "标注来源枚举",
+          "constraint": "参考、导入、预测等层独立，不能自动互相替代。"
+        },
+        {
+          "name": "ontologyId",
+          "group": "FK",
+          "type": "本体及版本引用",
+          "constraint": "有本体时追溯具体定义；不同来源可能没有本体绑定。"
+        },
+        {
+          "name": "revision",
+          "group": "REV/STATE",
+          "type": "标注层修订标识",
+          "constraint": "区分历史结果、已绑定的版本和正在编辑的内容。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-22",
+          "name": "区分真值、导入标注与预测",
+          "kind": "write",
+          "authorization": "按成员和层可读",
+          "state": "运行",
+          "rf": [
+            "RF-BRW-VIEWER"
+          ]
+        }
+      ],
+      "ccBadges": []
+    },
+    {
+      "id": "PRED",
+      "name": "预标注方案及结果",
+      "type": "配置与结果",
+      "stereotype": "«配置与结果»",
+      "domain": "B",
+      "workPackage": "W07",
+      "workPackages": [
+        "W07",
+        "W08",
+        "W11"
+      ],
+      "boundary": "读取或派生记录",
+      "identity": "方案可保存并复用参数；按任务和样本分别记录每次输出，预测结果独立于原始标注。",
+      "crossCutting": false,
+      "fieldCount": 6,
+      "opCount": 2,
+      "x": 838,
+      "y": 637,
+      "attributes": [
+        {
+          "name": "predictionId",
+          "group": "PK",
+          "type": "预测结果 ID",
+          "constraint": "方案身份与每次运行／结果身份分离。"
+        },
+        {
+          "name": "taskId",
+          "group": "FK",
+          "type": "任务 ID",
+          "constraint": "重新使用方案时绑定本次名单并产生新运行。"
+        },
+        {
+          "name": "item_id",
+          "group": "FK",
+          "type": "逻辑样本 ID",
+          "constraint": "一笔结果归属本次运行的一个样本。"
+        },
+        {
+          "name": "modelId",
+          "group": "FK",
+          "type": "服务及修订引用",
+          "constraint": "同名模型不能替代稳定服务身份。"
+        },
+        {
+          "name": "resultVersion",
+          "group": "REV/STATE",
+          "type": "结果版本号",
+          "constraint": "与数据集版本及方案版本分开。"
+        },
+        {
+          "name": "state",
+          "group": "REV/STATE",
+          "type": "结果状态枚举",
+          "constraint": "有效、正常空、失败等要区分；生产枚举待定。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-23",
+          "name": "预标注配置与执行",
+          "kind": "async",
+          "authorization": "授权数据集运营或管理员；模型服务可用才提交",
+          "state": "模拟",
+          "rf": [
+            "RF-PRE-CONFIG-RUN",
+            "RF-PRE-SCHEME"
+          ]
+        },
+        {
+          "id": "F-24",
+          "name": "查看与筛选预标注结果",
+          "kind": "async",
+          "authorization": "可访问任务和样本",
+          "state": "运行",
+          "rf": [
+            "RF-PRE-RESULTS"
+          ]
+        }
+      ],
+      "ccBadges": []
+    },
+    {
+      "id": "DER",
+      "name": "派生结果版本",
+      "type": "结果",
+      "stereotype": "«结果»",
+      "domain": "B",
+      "workPackage": "W09",
+      "workPackages": [
+        "W03",
+        "W08",
+        "W09",
+        "W11"
+      ],
+      "boundary": "读取或派生记录",
+      "identity": "范围 + result version + runId；分析派生字段独立于原 schema",
+      "crossCutting": false,
+      "fieldCount": 5,
+      "opCount": 4,
+      "x": 588,
+      "y": 637,
+      "attributes": [
+        {
+          "name": "scope + resultVersion + runId",
+          "group": "PK",
+          "type": "复合标识（范围 × 结果版本 × 运行 ID）",
+          "constraint": "本次运行的派生交付，历史依据保留。"
+        },
+        {
+          "name": "scope",
+          "group": "DAT",
+          "type": "范围对象",
+          "constraint": "至少定位数据集、版本和子集；按任务可细到划分与名单。"
+        },
+        {
+          "name": "runId",
+          "group": "FK",
+          "type": "运行 ID",
+          "constraint": "追溯产生派生结果的运行。"
+        },
+        {
+          "name": "schema",
+          "group": "DAT",
+          "type": "派生字段定义列表",
+          "constraint": "不等同于修改原样本字段规则；文档解析在原样本补写。"
+        },
+        {
+          "name": "values",
+          "group": "DAT",
+          "type": "样本 ID 到派生值的映射",
+          "constraint": "按指标类型保存；不可计分用 null，真实零保留数值 0。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-25",
+          "name": "选择并运行质量检查",
+          "kind": "async",
+          "authorization": "授权数据集操作",
+          "state": "运行",
+          "rf": [
+            "RF-EXP-QUALITY"
+          ]
+        },
+        {
+          "id": "F-26",
+          "name": "重复检测、聚类与跨模态分析",
+          "kind": "async",
+          "authorization": "范围可读，写回按操作权限",
+          "state": "模拟",
+          "rf": [
+            "RF-EXP-DUPLICATE",
+            "RF-EXP-CONSISTENCY"
+          ]
+        },
+        {
+          "id": "F-27",
+          "name": "解析文档与补写解析结果",
+          "kind": "write",
+          "authorization": "只写可管理草稿",
+          "state": "运行",
+          "rf": [
+            "RF-EXP-DOCPARSE"
+          ]
+        },
+        {
+          "id": "F-28",
+          "name": "查看和使用历史结果版本",
+          "kind": "read",
+          "authorization": "随数据集范围",
+          "state": "运行",
+          "rf": [
+            "RF-EXP-CONSISTENCY",
+            "RF-EXP-HISTORY"
+          ]
+        }
+      ],
+      "ccBadges": [
+        "JOB"
+      ]
+    },
+    {
+      "id": "SRC",
+      "name": "数据源及修订",
+      "type": "版本化配置",
+      "stereotype": "«版本化配置»",
+      "domain": "C",
+      "workPackage": "W05",
+      "workPackages": [
+        "W05",
+        "W06"
+      ],
+      "boundary": "治理授权",
+      "identity": "用数据源或连接编号及修订区分。数据集仓库、数据表和对象存储各使用对应的读取方式。",
+      "crossCutting": false,
+      "fieldCount": 7,
+      "opCount": 2,
+      "x": 38,
+      "y": 55,
+      "attributes": [
+        {
+          "name": "sourceId + revision",
+          "group": "PK",
+          "type": "复合标识（数据源 ID × 修订）",
+          "constraint": "任务保留实际使用的数据源修订。"
+        },
+        {
+          "name": "revision",
+          "group": "REV/STATE",
+          "type": "修订标识",
+          "constraint": "变更影响后续使用，不改历史回执。"
+        },
+        {
+          "name": "type",
+          "group": "DAT",
+          "type": "来源类型枚举",
+          "constraint": "仓库、对象存储及数据表等独立；SQL 生产接入二期。"
+        },
+        {
+          "name": "provider",
+          "group": "DAT",
+          "type": "服务商标识",
+          "constraint": "运营和归属描述，可为 AWS、其他服务商或自建；不得从兼容协议推定服务商。"
+        },
+        {
+          "name": "protocol",
+          "group": "DAT",
+          "type": "接入协议或适配器类型",
+          "constraint": "S3 兼容是 API 协议能力，必须独立配置和验证；其他协议不因名称相似继承权限。"
+        },
+        {
+          "name": "connection",
+          "group": "DAT",
+          "type": "类型化连接配置",
+          "constraint": "只保留可追溯配置，不把真实凭证写进回执。"
+        },
+        {
+          "name": "owner",
+          "group": "FK",
+          "type": "主体引用",
+          "constraint": "管理主体与数据集使用授权不是同一概念。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-29",
+          "name": "登记、验证与复用数据源",
+          "kind": "write",
+          "authorization": "管理员维护；运营限已有授权范围",
+          "state": "模拟",
+          "rf": [
+            "RF-INT-DATASOURCE"
+          ]
+        },
+        {
+          "id": "F-30",
+          "name": "重命名、更新凭证和停用数据源",
+          "kind": "protected",
+          "authorization": "管理员",
+          "state": "模拟",
+          "rf": [
+            "RF-INT-DATASOURCE"
+          ]
+        }
+      ],
+      "ccBadges": [
+        "ACL"
+      ]
+    },
+    {
+      "id": "LOC",
+      "name": "授权对象存储位置",
+      "type": "授权记录",
+      "stereotype": "«授权记录»",
+      "domain": "C",
+      "workPackage": "W05",
+      "workPackages": [
+        "W05",
+        "W06",
+        "W08"
+      ],
+      "boundary": "治理授权",
+      "identity": "用数据源编号、位置编号和修订标识。每个位置对应存储桶内的一个路径前缀，分别授权列目录、读取、写入后验证读取。",
+      "crossCutting": false,
+      "fieldCount": 5,
+      "opCount": 2,
+      "x": 288,
+      "y": 55,
+      "attributes": [
+        {
+          "name": "sourceId + locationId + revision",
+          "group": "PK",
+          "type": "复合标识（数据源 ID × 位置 ID × 修订）",
+          "constraint": "同一 S3 数据源可独立维护多个位置。"
+        },
+        {
+          "name": "sourceId",
+          "group": "FK",
+          "type": "数据源 ID",
+          "constraint": "位置属于已登记的客户 S3 数据源。"
+        },
+        {
+          "name": "revision",
+          "group": "REV/STATE",
+          "type": "位置修订标识",
+          "constraint": "新写和读复核当前修订，历史继续可追溯。"
+        },
+        {
+          "name": "prefix",
+          "group": "DAT",
+          "type": "路径前缀字符串",
+          "constraint": "需与桶共同限定；按对象键边界，不能匹配相邻同前缀目录。"
+        },
+        {
+          "name": "permissions",
+          "group": "DAT",
+          "type": "能力校验结果对象",
+          "constraint": "列目录、读取、写入后回读分别验证；无列举权不等同于无单对象读权。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-31",
+          "name": "管理授权桶和前缀",
+          "kind": "write",
+          "authorization": "管理员维护；有权操作只选可用位置",
+          "state": "模拟",
+          "rf": [
+            "RF-INT-S3-LOC"
+          ]
+        },
+        {
+          "id": "F-32",
+          "name": "按确切范围读取远端文件与媒体",
+          "kind": "read",
+          "authorization": "数据集 use 与位置读权同时成立；只有 list 权可浏览",
+          "state": "模拟",
+          "rf": [
+            "RF-IMP-REPO-OBJ",
+            "RF-INT-S3-LOC"
+          ]
+        }
+      ],
+      "ccBadges": []
+    },
+    {
+      "id": "QUERY",
+      "name": "查询模板与输入快照",
+      "type": "配置与快照",
+      "stereotype": "«配置与快照»",
+      "domain": "C",
+      "workPackage": "W06",
+      "workPackages": [
+        "W06",
+        "W08"
+      ],
+      "boundary": "治理授权",
+      "identity": "查询配置记录连接、表、模板版本和参数；任务提交时固定本次候选记录清单。",
+      "crossCutting": false,
+      "fieldCount": 5,
+      "opCount": 2,
+      "x": 38,
+      "y": 181,
+      "attributes": [
+        {
+          "name": "queryId",
+          "group": "PK",
+          "type": "查询配置 ID",
+          "constraint": "SQL 数据表接入本机可模拟，生产二期。"
+        },
+        {
+          "name": "sourceId",
+          "group": "FK",
+          "type": "数据源及修订引用",
+          "constraint": "源或位置授权变化时重验，不自动恢复旧凭证。"
+        },
+        {
+          "name": "template",
+          "group": "DAT",
+          "type": "查询模板标识与版本",
+          "constraint": "模板参数化；不能把任意 SQL 接入写成本机已验能力。"
+        },
+        {
+          "name": "params",
+          "group": "DAT",
+          "type": "按模板键组织的参数对象",
+          "constraint": "按模板约束校验；回看参数不恢复真实密钥。"
+        },
+        {
+          "name": "snapshot",
+          "group": "DAT",
+          "type": "查询输入快照对象",
+          "constraint": "固定记录清单、来源修订及范围；再次查询产生新输入。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-33",
+          "name": "预览查询结果并确认导入范围",
+          "kind": "read",
+          "authorization": "可用 SQL 连接；只有单独绑定读权且准确键匹配才展示本地合成媒体",
+          "state": "模拟",
+          "rf": [
+            "RF-IMP-SQL-PREP"
+          ]
+        },
+        {
+          "id": "F-34",
+          "name": "再次查询与按目标去重",
+          "kind": "read",
+          "authorization": "重新检查连接与媒体当前修订，不恢复失效授权",
+          "state": "模拟",
+          "rf": [
+            "RF-IMP-SQL-PREP",
+            "RF-IMP-SUBMIT",
+            "RF-IMP-HISTORY-RETRY",
+            "RF-IMP-HISTORY",
+            "RF-IMP-REQUERY"
+          ]
+        }
+      ],
+      "ccBadges": []
+    },
+    {
+      "id": "STORE",
+      "name": "存储策略与平台桶",
+      "type": "配置与实体",
+      "stereotype": "«配置与实体»",
+      "domain": "C",
+      "workPackage": "W05",
+      "workPackages": [
+        "W02",
+        "W05",
+        "W06",
+        "W08"
+      ],
+      "boundary": "治理授权",
+      "identity": "目标是平台桶或客户可写位置；平台桶独立于客户数据源",
+      "crossCutting": false,
+      "fieldCount": 5,
+      "opCount": 1,
+      "x": 288,
+      "y": 181,
+      "attributes": [
+        {
+          "name": "storeTargetId",
+          "group": "PK",
+          "type": "存储目标 ID",
+          "constraint": "能区分平台桶与客户可写位置。"
+        },
+        {
+          "name": "datasetId",
+          "group": "FK",
+          "type": "数据集 ID",
+          "constraint": "当前生效策略供新任务使用，旧任务保留目标快照。"
+        },
+        {
+          "name": "bucket",
+          "group": "FK",
+          "type": "平台桶或客户桶引用",
+          "constraint": "客户位置还需前缀及写入回读验证。"
+        },
+        {
+          "name": "path",
+          "group": "DAT",
+          "type": "路径前缀字符串",
+          "constraint": "任务输出目录与源侧读取位置分开。"
+        },
+        {
+          "name": "mode",
+          "group": "TBD",
+          "type": "保存方式枚举",
+          "constraint": "平台托管／客户自有；生产策略、配额和服务枚举待定。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-35",
+          "name": "设置平台存储桶或客户自有存储",
+          "kind": "write",
+          "authorization": "管理者配置；BYOS 按目标桶和前缀检查写入与读取权限",
+          "state": "模拟",
+          "rf": [
+            "RF-STO-BUCKET"
+          ]
+        }
+      ],
+      "ccBadges": []
+    },
+    {
+      "id": "FILE",
+      "name": "平台文件与对象位置索引",
+      "type": "实体与记录",
+      "stereotype": "«实体与记录»",
+      "domain": "C",
+      "workPackage": "W05",
+      "workPackages": [
+        "W02",
+        "W05"
+      ],
+      "boundary": "读取或派生记录",
+      "identity": "按位置/版本计量，区分自有、客户副本、外部引用与临时文件",
+      "crossCutting": false,
+      "fieldCount": 5,
+      "opCount": 1,
+      "x": 38,
+      "y": 307,
+      "attributes": [
+        {
+          "name": "fileId",
+          "group": "PK",
+          "type": "文件索引 ID",
+          "constraint": "不是某一次样本引用的 ID。"
+        },
+        {
+          "name": "locationId",
+          "group": "FK",
+          "type": "存储位置引用",
+          "constraint": "依据真实位置和版本核算。"
+        },
+        {
+          "name": "version",
+          "group": "REV/STATE",
+          "type": "文件版本标识",
+          "constraint": "相同路径的不同对象版本需要区分。"
+        },
+        {
+          "name": "bytes",
+          "group": "DAT",
+          "type": "非负整数字节数",
+          "constraint": "大小不可知与实际零字节区别；生产统计口径另验。"
+        },
+        {
+          "name": "kind",
+          "group": "DAT",
+          "type": "资源归类枚举",
+          "constraint": "自有、客户副本、外部引用、临时文件分别计量。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-36",
+          "name": "查看资源目录与存储用量",
+          "kind": "read",
+          "authorization": "有权管理/看到引用的资源",
+          "state": "模拟",
+          "rf": [
+            "RF-STO-USAGE",
+            "RF-STO-FILES"
+          ]
+        }
+      ],
+      "ccBadges": []
+    },
+    {
+      "id": "MODEL",
+      "name": "模型服务与修订",
+      "type": "版本化配置",
+      "stereotype": "«版本化配置»",
+      "domain": "C",
+      "workPackage": "W07",
+      "workPackages": [
+        "W07",
+        "W08"
+      ],
+      "boundary": "治理授权",
+      "identity": "service/deployment ID + revision；模型版本名不足以定位连接",
+      "crossCutting": false,
+      "fieldCount": 5,
+      "opCount": 1,
+      "x": 288,
+      "y": 307,
+      "attributes": [
+        {
+          "name": "serviceId + revision",
+          "group": "PK",
+          "type": "复合标识（服务 ID × 修订）",
+          "constraint": "服务或部署身份与模型显示名分开。"
+        },
+        {
+          "name": "revision",
+          "group": "REV/STATE",
+          "type": "服务修订标识",
+          "constraint": "运行固定使用的修订；停用限制新任务。"
+        },
+        {
+          "name": "taskType",
+          "group": "DAT",
+          "type": "推理任务类型枚举",
+          "constraint": "于模型配置选择与任务匹配的服务。"
+        },
+        {
+          "name": "deployment",
+          "group": "DAT",
+          "type": "部署配置或引用",
+          "constraint": "Hub 仓库和推理部署不是同一对象。"
+        },
+        {
+          "name": "endpoint",
+          "group": "TBD",
+          "type": "服务地址",
+          "constraint": "生产网关、鉴权和部署协议未验证；不记录密钥。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-37",
+          "name": "推理服务登记与选用",
+          "kind": "write",
+          "authorization": "管理员维护；使用按数据集；HF 当前会话凭证",
+          "state": "模拟",
+          "rf": [
+            "RF-INT-MODEL"
+          ]
+        }
+      ],
+      "ccBadges": []
+    },
+    {
+      "id": "IMP",
+      "name": "导入任务与回执",
+      "type": "任务",
+      "stereotype": "«任务»",
+      "domain": "D",
+      "workPackage": "W06",
+      "workPackages": [
+        "W01",
+        "W05",
+        "W06",
+        "W07",
+        "W08",
+        "W13"
+      ],
+      "boundary": "按权限修改或触发",
+      "identity": "任务编号标识一次导入。每次提交记录来源、记录范围、字段映射和保存目标；首批导入、向草稿追加和重试使用同一任务规则。",
+      "crossCutting": false,
+      "fieldCount": 6,
+      "opCount": 5,
+      "x": 38,
+      "y": 511,
+      "attributes": [
+        {
+          "name": "taskId",
+          "group": "PK",
+          "type": "导入任务 ID",
+          "constraint": "标识独立导入任务，重试保留历史尝试。"
+        },
+        {
+          "name": "sourceId",
+          "group": "FK",
+          "type": "数据源修订引用或空值",
+          "constraint": "登记来源需引用修订；本地文件无需数据源登记。"
+        },
+        {
+          "name": "queryId",
+          "group": "FK",
+          "type": "查询配置或快照引用或空值",
+          "constraint": "仅来自数据表的导入适用；生产二期。"
+        },
+        {
+          "name": "draftVersion",
+          "group": "FK",
+          "type": "目标草稿引用",
+          "constraint": "提交重新验证目标和当前权利；无写入不能修改历史快照。"
+        },
+        {
+          "name": "targetSubset",
+          "group": "FK",
+          "type": "目标子集 ID",
+          "constraint": "写入和去重限定于目标子集，划分另指定。"
+        },
+        {
+          "name": "state",
+          "group": "REV/STATE",
+          "type": "任务状态枚举",
+          "constraint": "全部跳过可完成且写入 0；不能把完成状态当成有实际写入。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-38",
+          "name": "选择导入来源",
+          "kind": "write",
+          "authorization": "读写权限与来源授权按步检查",
+          "state": "运行",
+          "rf": [
+            "RF-IMP-SOURCE-LOCAL",
+            "RF-IMP-REPO-OBJ"
+          ]
+        },
+        {
+          "id": "F-39",
+          "name": "读取仓库数据和对象存储文件",
+          "kind": "read",
+          "authorization": "公开仓库无需登记、受限仓库需授权；对象按位置",
+          "state": "模拟",
+          "rf": [
+            "RF-IMP-REPO-OBJ"
+          ]
+        },
+        {
+          "id": "F-40",
+          "name": "组织导入数据并检查",
+          "kind": "write",
+          "authorization": "目标须为可写草稿；导入标注时校验类型、目标资源、坐标与已配置词表",
+          "state": "运行",
+          "rf": [
+            "RF-IMP-SOURCE-LOCAL",
+            "RF-IMP-PAIR-MAP"
+          ]
+        },
+        {
+          "id": "F-41",
+          "name": "查看导入结果与重试失败记录",
+          "kind": "read",
+          "authorization": "提交和实际保存前重查适用来源与 BYOS 目标授权",
+          "state": "运行",
+          "rf": [
+            "RF-IMP-SUBMIT",
+            "RF-IMP-HISTORY-RETRY",
+            "RF-IMP-HISTORY",
+            "RF-IMP-REQUERY"
+          ]
+        },
+        {
+          "id": "F-42",
+          "name": "通过 SDK、CLI 或 API 导入的说明",
+          "kind": "write",
+          "authorization": "真实调用需服务鉴权",
+          "state": "设计",
+          "rf": [
+            "RF-IMP-PROGRAM"
+          ]
+        }
+      ],
+      "ccBadges": [
+        "AUD"
+      ]
+    },
+    {
+      "id": "EXP",
+      "name": "导出任务与导出文件",
+      "type": "任务与文件",
+      "stereotype": "«任务与文件»",
+      "domain": "D",
+      "workPackage": "W10",
+      "workPackages": [
+        "W03",
+        "W04",
+        "W10",
+        "W11"
+      ],
+      "boundary": "按权限修改或触发",
+      "identity": "任务编号标识一次导出。提交时固定样本范围、文件格式和字段布局；训练由外部系统完成。",
+      "crossCutting": false,
+      "fieldCount": 5,
+      "opCount": 2,
+      "x": 38,
+      "y": 637,
+      "attributes": [
+        {
+          "name": "taskId",
+          "group": "PK",
+          "type": "导出任务 ID",
+          "constraint": "回执关联固定范围及实际制品。"
+        },
+        {
+          "name": "itemScope",
+          "group": "DAT",
+          "type": "版本、范围和成员对象",
+          "constraint": "提交时固定范围；样本 ID 保持稳定。"
+        },
+        {
+          "name": "format",
+          "group": "DAT",
+          "type": "导出格式枚举",
+          "constraint": "一期 CSV／JSONL；扩展格式及原件包二期，Demo 可验证部分本地制品。"
+        },
+        {
+          "name": "layout",
+          "group": "DAT",
+          "type": "导出字段布局配置",
+          "constraint": "一期全字段；二期选择字段和格式映射。"
+        },
+        {
+          "name": "state",
+          "group": "REV/STATE",
+          "type": "任务状态枚举",
+          "constraint": "成功、部分缺项、失败应按结果及清单分别表达。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-43",
+          "name": "生成导出包",
+          "kind": "async",
+          "authorization": "有版本及下载权限",
+          "state": "运行",
+          "rf": [
+            "RF-EXP-EXPORT"
+          ]
+        },
+        {
+          "id": "F-44",
+          "name": "原件裁剪与外部交接",
+          "kind": "write",
+          "authorization": "原件二次授权；敏感参数不下载",
+          "state": "运行",
+          "rf": [
+            "RF-BRW-SUBSAMPLE",
+            "RF-EXP-EXPORT"
+          ]
+        }
+      ],
+      "ccBadges": []
+    },
+    {
+      "id": "JOB",
+      "name": "处理任务及尝试",
+      "type": "任务与尝试",
+      "stereotype": "«任务与尝试»",
+      "domain": "D",
+      "workPackage": "W08",
+      "workPackages": [
+        "W01",
+        "W07",
+        "W08",
+        "W09"
+      ],
+      "boundary": "按权限修改或触发",
+      "identity": "task ID + attempt；同一请求与失败重试的边界；不同家族持久化分开",
+      "crossCutting": true,
+      "fieldCount": 5,
+      "opCount": 1,
+      "x": 288,
+      "y": 511,
+      "attributes": [
+        {
+          "name": "taskId + attempt",
+          "group": "PK",
+          "type": "复合标识（任务 ID × 尝试）",
+          "constraint": "重试新增尝试，不覆盖已成功产物。"
+        },
+        {
+          "name": "attempt",
+          "group": "DAT",
+          "type": "尝试标识",
+          "constraint": "可能是序号或稳定 ID，不规定统一生产编码。"
+        },
+        {
+          "name": "family",
+          "group": "DAT",
+          "type": "任务类别枚举",
+          "constraint": "各家族仍按自身任务回执和历史追溯。"
+        },
+        {
+          "name": "state",
+          "group": "REV/STATE",
+          "type": "任务或尝试状态枚举",
+          "constraint": "防重、取消、部分完成及重试需分别验证。"
+        },
+        {
+          "name": "outputs",
+          "group": "DAT",
+          "type": "产物引用列表",
+          "constraint": "保存固定输入及可用产物；任务成功不等于下游已使用。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-45",
+          "name": "查看处理任务与恢复执行",
+          "kind": "async",
+          "authorization": "授权范围、通常由发起方或管理员操作",
+          "state": "模拟",
+          "rf": [
+            "RF-JOB-TRACK"
+          ]
+        }
+      ],
+      "ccBadges": [
+        "AUD"
+      ]
+    },
+    {
+      "id": "AUD",
+      "name": "操作与访问记录",
+      "type": "记录",
+      "stereotype": "«记录»",
+      "domain": "D",
+      "workPackage": "W01",
+      "workPackages": [
+        "W01",
+        "W02",
+        "W05",
+        "W06",
+        "W08",
+        "W13"
+      ],
+      "boundary": "治理授权",
+      "identity": "操作/访问事件关联主体、范围、动作、来源或任务；不等于任务状态",
+      "crossCutting": true,
+      "fieldCount": 6,
+      "opCount": 1,
+      "x": 288,
+      "y": 637,
+      "attributes": [
+        {
+          "name": "auditId",
+          "group": "PK",
+          "type": "审计事件 ID",
+          "constraint": "操作、外部访问和任务状态分开。"
+        },
+        {
+          "name": "principal",
+          "group": "FK",
+          "type": "主体引用",
+          "constraint": "以操作当时的主体追溯，匿名访问按专用口径。"
+        },
+        {
+          "name": "scope",
+          "group": "DAT",
+          "type": "操作范围对象",
+          "constraint": "可指数据集、版本、对象或任务范围。"
+        },
+        {
+          "name": "action",
+          "group": "DAT",
+          "type": "事件动作枚举",
+          "constraint": "区分发布、审批、访问等动作。"
+        },
+        {
+          "name": "source",
+          "group": "DAT",
+          "type": "事件来源标识",
+          "constraint": "导入提交方式与数据来源不同。"
+        },
+        {
+          "name": "taskId",
+          "group": "FK",
+          "type": "任务 ID 或空值",
+          "constraint": "非任务操作无需填写。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-46",
+          "name": "操作与外部访问查阅",
+          "kind": "write",
+          "authorization": "仅在授权数据集",
+          "state": "运行",
+          "rf": [
+            "RF-AUD-LOG"
+          ]
+        }
+      ],
+      "ccBadges": [
+        "JOB"
+      ]
+    },
+    {
+      "id": "VIEW",
+      "name": "保存视图与样本名单",
+      "type": "配置与名单",
+      "stereotype": "«配置与名单»",
+      "domain": "E",
+      "workPackage": "W03",
+      "workPackages": [
+        "W03",
+        "W09",
+        "W11"
+      ],
+      "boundary": "按权限修改或触发",
+      "identity": "版本和子集范围；保存条件/结果版本不同于固定成员名单",
+      "crossCutting": false,
+      "fieldCount": 6,
+      "opCount": 2,
+      "x": 1388,
+      "y": 55,
+      "attributes": [
+        {
+          "name": "viewId",
+          "group": "PK",
+          "type": "保存视图或名单 ID",
+          "constraint": "动态视图与固定名单不同，逻辑类型需区分。"
+        },
+        {
+          "name": "subsetId",
+          "group": "FK",
+          "type": "子集 ID",
+          "constraint": "同一子集内可查询全部划分；不可跨子集套用。"
+        },
+        {
+          "name": "resultVersion",
+          "group": "FK",
+          "type": "结果版本引用或空值",
+          "constraint": "视图可固定消费依据；无派生依据时可空。"
+        },
+        {
+          "name": "conditions",
+          "group": "DAT",
+          "type": "查询条件树",
+          "constraint": "动态查询重算；条件不等于固定成员。"
+        },
+        {
+          "name": "members",
+          "group": "DAT",
+          "type": "样本 ID 集合或不适用",
+          "constraint": "固定名单使用；动态视图可以没有存储成员。"
+        },
+        {
+          "name": "seedIndexAndSimilarity",
+          "group": "DAT",
+          "type": "召回来源对象",
+          "constraint": "含种子、相似度及索引修订；未召回或未覆盖样本不冒充得分。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-47",
+          "name": "保存条件与结果版本",
+          "kind": "write",
+          "authorization": "同版本子集；按数据集权限",
+          "state": "运行",
+          "rf": [
+            "RF-BRW-VIEW"
+          ]
+        },
+        {
+          "id": "F-48",
+          "name": "保存并交接固定名单",
+          "kind": "write",
+          "authorization": "读名单且能写目标才建子集",
+          "state": "运行",
+          "rf": [
+            "RF-BRW-VIEW",
+            "RF-MINE-REVIEW"
+          ]
+        }
+      ],
+      "ccBadges": []
+    },
+    {
+      "id": "IDX",
+      "name": "向量索引与二维画布",
+      "type": "结果",
+      "stereotype": "«结果»",
+      "domain": "E",
+      "workPackage": "W09",
+      "workPackages": [
+        "W03",
+        "W08",
+        "W09",
+        "W11"
+      ],
+      "boundary": "读取或派生记录",
+      "identity": "按版本、子集、输入字段、已覆盖样本、模型和结果编号区分；搜索可使用索引，无需生成二维画布。",
+      "crossCutting": false,
+      "fieldCount": 6,
+      "opCount": 2,
+      "x": 1638,
+      "y": 55,
+      "attributes": [
+        {
+          "name": "indexId",
+          "group": "PK",
+          "type": "索引 ID",
+          "constraint": "与二维投影和结果版本分开；可只使用索引。"
+        },
+        {
+          "name": "subsetId",
+          "group": "FK",
+          "type": "子集 ID",
+          "constraint": "按版本及子集管理有效索引。"
+        },
+        {
+          "name": "inputFields",
+          "group": "FK",
+          "type": "字段键列表",
+          "constraint": "与索引覆盖、模型和字段签名共同决定可用性。"
+        },
+        {
+          "name": "modelId",
+          "group": "FK",
+          "type": "模型／服务修订引用",
+          "constraint": "示例索引不证明生产召回性能。"
+        },
+        {
+          "name": "resultVersion",
+          "group": "REV/STATE",
+          "type": "结果版本号",
+          "constraint": "固定索引构建和结果来源。"
+        },
+        {
+          "name": "coverage",
+          "group": "DAT",
+          "type": "覆盖计数与范围对象",
+          "constraint": "未覆盖样本不参与排序；无二维图仍可用索引。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-49",
+          "name": "配置索引与二维画布",
+          "kind": "async",
+          "authorization": "授权构建；后端连接允许使用",
+          "state": "模拟",
+          "rf": [
+            "RF-EXP-INDEX",
+            "RF-EXP-CANVAS"
+          ]
+        },
+        {
+          "id": "F-50",
+          "name": "用文本、媒体或参考样本检索",
+          "kind": "read",
+          "authorization": "查询和索引使用范围一致",
+          "state": "运行",
+          "rf": [
+            "RF-BRW-SEARCH"
+          ]
+        }
+      ],
+      "ccBadges": [
+        "JOB"
+      ]
+    },
+    {
+      "id": "EVAL",
+      "name": "难例发现任务与结果",
+      "type": "任务与结果",
+      "stereotype": "«任务与结果»",
+      "domain": "E",
+      "workPackage": "W11",
+      "workPackages": [
+        "W03",
+        "W08",
+        "W11"
+      ],
+      "boundary": "按权限修改或触发",
+      "identity": "输入范围、证据来源（已有模型输出或运行记录）、可组合的结果/过程发现条件、双预测来源、质检门禁及半难区间；模型与规则用于追溯，不以总分排行榜为交付物；缺证据不抹掉其他已证实命中",
+      "crossCutting": false,
+      "fieldCount": 8,
+      "opCount": 2,
+      "x": 1388,
+      "y": 181,
+      "attributes": [
+        {
+          "name": "taskId",
+          "group": "PK",
+          "type": "发现任务 ID",
+          "constraint": "配置与结果可追溯，运行必须使用明确证据来源。"
+        },
+        {
+          "name": "inputScope",
+          "group": "DAT",
+          "type": "版本、子集及名单对象",
+          "constraint": "运行固定输入；范围分母和条件可判分母分列。"
+        },
+        {
+          "name": "evidenceSource",
+          "group": "DAT",
+          "type": "证据来源枚举",
+          "constraint": "已存模型输出／交互运行记录；同一统一入口分流。"
+        },
+        {
+          "name": "gtLayer",
+          "group": "FK",
+          "type": "参考层引用或空值",
+          "constraint": "无真值不伪造监督指标，可使用适用的结果条件。"
+        },
+        {
+          "name": "predLayer",
+          "group": "FK",
+          "type": "预测层引用或空值",
+          "constraint": "空预测、预测缺失和预测无效不等价。"
+        },
+        {
+          "name": "predictionSourceA / predictionSourceB",
+          "group": "FK",
+          "type": "两份预测来源引用",
+          "constraint": "双预测比较才配置，两侧独立检查覆盖与绑定。"
+        },
+        {
+          "name": "qualityGate / semiHard",
+          "group": "DAT",
+          "type": "门禁及区间配置",
+          "constraint": "半难阈值、质检门禁根据任务启用；暂无证据不能抹掉其他已确认命中。"
+        },
+        {
+          "name": "config",
+          "group": "DAT",
+          "type": "类型化规则配置",
+          "constraint": "本机 2D mAP 与二期生产指标合同区分；平台不训练。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-51",
+          "name": "评估真值与预测",
+          "kind": "async",
+          "authorization": "可读角色可查阅；保存检测结果须数据集管理权",
+          "state": "运行",
+          "rf": [
+            "RF-EVAL-METRIC"
+          ]
+        },
+        {
+          "id": "F-52",
+          "name": "配置与复查难例任务",
+          "kind": "write",
+          "authorization": "授权操作；变化需另提交",
+          "state": "模拟",
+          "rf": [
+            "RF-MINE-CONFIG"
+          ]
+        }
+      ],
+      "ccBadges": []
+    },
+    {
+      "id": "HARD",
+      "name": "难例候选清单与复核名单",
+      "type": "派生名单",
+      "stereotype": "«派生名单»",
+      "domain": "E",
+      "workPackage": "W11",
+      "workPackages": [
+        "W03",
+        "W11",
+        "W12"
+      ],
+      "boundary": "按权限修改或触发",
+      "identity": "交付「模型处理不好的数据清单」：同一样本同次运行命中多项合并展示原因，保留运行与失败步骤证据；低置信度/超时/标签存疑/无轨迹不自动判模型失败；人工复核分为真难例入库、送标修正或剔除、排除；记录种子来源、相似度和送标代表，本平台不执行训练。",
+      "crossCutting": false,
+      "fieldCount": 8,
+      "opCount": 2,
+      "x": 1638,
+      "y": 181,
+      "attributes": [
+        {
+          "name": "candidateId",
+          "group": "PK",
+          "type": "候选记录 ID",
+          "constraint": "同样本同次运行合并展示命中理由，保留证据来源。"
+        },
+        {
+          "name": "runId",
+          "group": "FK",
+          "type": "运行 ID",
+          "constraint": "保留原任务与规则版本的追溯。"
+        },
+        {
+          "name": "item_id",
+          "group": "FK",
+          "type": "逻辑样本 ID",
+          "constraint": "回到样本及实际版本／子集。"
+        },
+        {
+          "name": "reasons",
+          "group": "DAT",
+          "type": "发现原因列表",
+          "constraint": "低置信度、超时或标签存疑不自动等于模型失败。"
+        },
+        {
+          "name": "signals / nullableScore",
+          "group": "DAT",
+          "type": "信号及可空指标对象",
+          "constraint": "真正 0 保留；不可算用 null；没有平台统一难例分。"
+        },
+        {
+          "name": "reviewDecision / destination",
+          "group": "DAT",
+          "type": "复核决定与可空去向",
+          "constraint": "真难例入库、送修或剔除、排除等；复核不改原标签。"
+        },
+        {
+          "name": "repairGate",
+          "group": "FK",
+          "type": "样本修订作用域组合",
+          "constraint": "数据集、版本、子集、样本及修订定位送修门禁；4348 已独立验证通用移动提交拦截。"
+        },
+        {
+          "name": "seedSimilarity / diversityRepresentative",
+          "group": "DAT",
+          "type": "召回和去重依据对象",
+          "constraint": "区分种子、相似度及代表样本；生产向量协议未验。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-53",
+          "name": "分析与复核问题样本",
+          "kind": "async",
+          "authorization": "按数据集读、复核/入池另授权",
+          "state": "运行",
+          "rf": [
+            "RF-MINE-REVIEW",
+            "RF-AGT-REVIEW"
+          ]
+        },
+        {
+          "id": "F-54",
+          "name": "入池去重与对比",
+          "kind": "read",
+          "authorization": "授权复核与运行",
+          "state": "运行",
+          "rf": [
+            "RF-AGT-REVIEW"
+          ]
+        }
+      ],
+      "ccBadges": []
+    },
+    {
+      "id": "ENV",
+      "name": "环境版本",
+      "type": "资产",
+      "stereotype": "«资产»",
+      "domain": "F",
+      "workPackage": "W12",
+      "workPackages": [
+        "W08",
+        "W12"
+      ],
+      "boundary": "版本或修订固定",
+      "identity": "环境 ID、发布版本和契约；固定退款查询环境 `refund-desk@1` 为本机可执行示例，产出回复、业务终态与过程轨迹",
+      "crossCutting": false,
+      "fieldCount": 5,
+      "opCount": 1,
+      "x": 1388,
+      "y": 511,
+      "attributes": [
+        {
+          "name": "envId + version",
+          "group": "PK",
+          "type": "复合标识（环境 ID × 版本）",
+          "constraint": "环境发布固定契约，本机退款查询环境为示例。"
+        },
+        {
+          "name": "version",
+          "group": "REV/STATE",
+          "type": "环境版本号",
+          "constraint": "变更不影响历史运行配置。"
+        },
+        {
+          "name": "contract",
+          "group": "DAT",
+          "type": "交互和终态契约对象",
+          "constraint": "业务终态与自然语言最终回复分别保存。"
+        },
+        {
+          "name": "assets",
+          "group": "DAT",
+          "type": "运行资产引用列表",
+          "constraint": "远程资产登记不等于可执行。"
+        },
+        {
+          "name": "runnable",
+          "group": "TBD",
+          "type": "可运行状态",
+          "constraint": "本机夹具可运行；真实远程沙箱和通用契约待验证。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-55",
+          "name": "验证评测环境",
+          "kind": "write",
+          "authorization": "管理员验证；运营按授权使用",
+          "state": "运行",
+          "rf": [
+            "RF-AGT-ASSETS"
+          ]
+        }
+      ],
+      "ccBadges": []
+    },
+    {
+      "id": "AGT",
+      "name": "Agent 版本",
+      "type": "资产",
+      "stereotype": "«资产»",
+      "domain": "F",
+      "workPackage": "W12",
+      "workPackages": [
+        "W08",
+        "W12"
+      ],
+      "boundary": "版本或修订固定",
+      "identity": "Agent ID、版本、输入/工具契约（本机含 `@1/@2/@3` 三个固定策略）；远程资产与外部轨迹仅保留待接入说明",
+      "crossCutting": false,
+      "fieldCount": 5,
+      "opCount": 1,
+      "x": 1638,
+      "y": 511,
+      "attributes": [
+        {
+          "name": "agentId + version",
+          "group": "PK",
+          "type": "复合标识（Agent ID × 版本）",
+          "constraint": "本机固定策略和外部登记资产分开。"
+        },
+        {
+          "name": "version",
+          "group": "REV/STATE",
+          "type": "Agent 版本号",
+          "constraint": "评测固定实际版本。"
+        },
+        {
+          "name": "inputContract",
+          "group": "DAT",
+          "type": "输入契约对象",
+          "constraint": "提交前按环境、样本与 Agent 配对验收。"
+        },
+        {
+          "name": "toolContract",
+          "group": "DAT",
+          "type": "工具契约对象",
+          "constraint": "按工具输入输出与作用域校验。"
+        },
+        {
+          "name": "strategies",
+          "group": "DAT",
+          "type": "策略标识列表",
+          "constraint": "示例固定策略不等于对任意外部 Agent 已验。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-56",
+          "name": "选择固定 Agent 版本与登记远程 Agent",
+          "kind": "write",
+          "authorization": "登记由管理员维护",
+          "state": "模拟",
+          "rf": [
+            "RF-AGT-ASSETS"
+          ]
+        }
+      ],
+      "ccBadges": []
+    },
+    {
+      "id": "RUN",
+      "name": "Agent 评测运行",
+      "type": "任务与输入清单",
+      "stereotype": "«任务与输入清单»",
+      "domain": "F",
+      "workPackage": "W12",
+      "workPackages": [
+        "W08",
+        "W12"
+      ],
+      "boundary": "按权限修改或触发",
+      "identity": "每个运行编号对应一次评测，固定样本名单、配对试运行结果、环境、Agent 版本及启用的多维规则组合（`EvalConfig`）。复测产生新的运行编号。",
+      "crossCutting": false,
+      "fieldCount": 6,
+      "opCount": 1,
+      "x": 1388,
+      "y": 637,
+      "attributes": [
+        {
+          "name": "runId",
+          "group": "PK",
+          "type": "评测运行 ID",
+          "constraint": "重评产生新运行，不覆盖原运行。"
+        },
+        {
+          "name": "envId",
+          "group": "FK",
+          "type": "环境及版本引用",
+          "constraint": "本次运行固定环境版本。"
+        },
+        {
+          "name": "agentId",
+          "group": "FK",
+          "type": "Agent 及版本引用",
+          "constraint": "配对与试跑记录实际使用版本。"
+        },
+        {
+          "name": "sampleList",
+          "group": "DAT",
+          "type": "固定样本清单",
+          "constraint": "可追溯选择范围及成员，禁止用动态视图替代。"
+        },
+        {
+          "name": "evalConfig",
+          "group": "DAT",
+          "type": "多规则评价配置对象",
+          "constraint": "结果规则和过程规则独立配置，允许只评结果。"
+        },
+        {
+          "name": "refRunId",
+          "group": "FK",
+          "type": "原运行 ID 或空值",
+          "constraint": "重评或复用轨迹时引用；首次运行可空。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-57",
+          "name": "发起、取消与同条件复测",
+          "kind": "async",
+          "authorization": "授权数据集操作；取消本人任务或管理员",
+          "state": "运行",
+          "rf": [
+            "RF-AGT-RUN"
+          ]
+        }
+      ],
+      "ccBadges": [
+        "ACL"
+      ]
+    },
+    {
+      "id": "EP",
+      "name": "评测回合、执行尝试与轨迹",
+      "type": "运行记录",
+      "stereotype": "«运行记录»",
+      "domain": "F",
+      "workPackage": "W12",
+      "workPackages": [
+        "W11",
+        "W12"
+      ],
+      "boundary": "读取或派生记录",
+      "identity": "以回合编号、尝试编号和事件序号定位。同次运行产出最终回复、业务终态快照与过程轨迹；区分 Agent 业务/过程失败、技术故障与缺证据不可判定。",
+      "crossCutting": false,
+      "fieldCount": 6,
+      "opCount": 1,
+      "x": 1638,
+      "y": 637,
+      "attributes": [
+        {
+          "name": "episodeId + attemptId",
+          "group": "PK",
+          "type": "复合标识（回合 ID × 尝试 ID）",
+          "constraint": "事件用排序序号进一步定位；不同于具身 Episode 数据样本。"
+        },
+        {
+          "name": "attemptId",
+          "group": "DAT",
+          "type": "执行尝试 ID",
+          "constraint": "分开追踪故障、有效完成和重试。"
+        },
+        {
+          "name": "runId",
+          "group": "FK",
+          "type": "评测运行 ID",
+          "constraint": "标识回合所属运行。"
+        },
+        {
+          "name": "finalReply",
+          "group": "DAT",
+          "type": "回复文本或空值",
+          "constraint": "业务仍需看独立终态，不能从话术推定。"
+        },
+        {
+          "name": "businessState",
+          "group": "DAT",
+          "type": "结构化业务终态对象或空值",
+          "constraint": "终态由环境证据给出；技术故障与缺证据不得当作业务失败。"
+        },
+        {
+          "name": "trace",
+          "group": "TBD",
+          "type": "有序事件列表或空值",
+          "constraint": "原轨迹只读；本机事件结构可查，外部轨迹生产合同待定。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-58",
+          "name": "查看与导出轨迹",
+          "kind": "read",
+          "authorization": "授权才能看及导出",
+          "state": "运行",
+          "rf": [
+            "RF-AGT-TRACE"
+          ]
+        }
+      ],
+      "ccBadges": []
+    },
+    {
+      "id": "DEC",
+      "name": "评分与复核决定",
+      "type": "结果与记录",
+      "stereotype": "«结果与记录»",
+      "domain": "F",
+      "workPackage": "W12",
+      "workPackages": [
+        "W11",
+        "W12"
+      ],
+      "boundary": "按权限修改或触发",
+      "identity": "绑定 attempt 的逐项规则评分（每条规则绑定证据，缺证据报不可判定）与人工复核决定；复核带原因，不覆盖轨迹",
+      "crossCutting": false,
+      "fieldCount": 5,
+      "opCount": 1,
+      "x": 1388,
+      "y": 763,
+      "attributes": [
+        {
+          "name": "decisionId",
+          "group": "PK",
+          "type": "评分或复核决定 ID",
+          "constraint": "算法评分与人工决定可并列，原始轨迹保留。"
+        },
+        {
+          "name": "attemptId",
+          "group": "FK",
+          "type": "执行尝试 ID",
+          "constraint": "规则判定绑定实际观察证据。"
+        },
+        {
+          "name": "ruleScores",
+          "group": "DAT",
+          "type": "逐规则结果列表",
+          "constraint": "分开命中、失败、缺证据、不可判和实际数值。"
+        },
+        {
+          "name": "review",
+          "group": "DAT",
+          "type": "复核决定枚举",
+          "constraint": "人工决定与规则评分保留各自依据。"
+        },
+        {
+          "name": "reason",
+          "group": "DAT",
+          "type": "原因文本",
+          "constraint": "复核需原因，不能覆盖原话术、状态或标签。"
+        }
+      ],
+      "operations": [
+        {
+          "id": "F-59",
+          "name": "重新评分与人工复核",
+          "kind": "write",
+          "authorization": "复核权限（guard review）；读者仅可查看",
+          "state": "运行",
+          "rf": [
+            "RF-AGT-RESCORE",
+            "RF-AGT-REVIEW"
+          ]
+        }
+      ],
+      "ccBadges": []
+    }
+  ],
+  "relations": [
+    {
+      "id": "R-01",
+      "from": "DS",
+      "to": "VER",
+      "verb": "管理版本",
+      "type": "所有权",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-02",
+      "from": "VER",
+      "to": "SUB",
+      "verb": "冻结子集结构",
+      "type": "版本快照",
+      "cardinality": "N:M（逻辑子集跨版本）"
+    },
+    {
+      "id": "R-03",
+      "from": "SUB",
+      "to": "SPL",
+      "verb": "包含划分",
+      "type": "所有权",
+      "cardinality": "1:1..N"
+    },
+    {
+      "id": "R-04",
+      "from": "SPL",
+      "to": "ITEM",
+      "verb": "将样本归入划分",
+      "type": "引用",
+      "cardinality": "1:0..N（每版）"
+    },
+    {
+      "id": "R-05",
+      "from": "VER",
+      "to": "ITEM",
+      "verb": "固定成员及修订",
+      "type": "版本快照",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "R-06",
+      "from": "ITEM",
+      "to": "RES",
+      "verb": "引用字段对应的资源",
+      "type": "引用",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-07",
+      "from": "RES",
+      "to": "UNIT",
+      "verb": "定位局部对象或片段",
+      "type": "派生",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-08",
+      "from": "DS",
+      "to": "ACL",
+      "verb": "记录数据集访问授权",
+      "type": "所有权",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-09",
+      "from": "DS",
+      "to": "TRASH",
+      "verb": "进入回收清理",
+      "type": "派生",
+      "cardinality": "1:0..N（生命周期）"
+    },
+    {
+      "id": "R-10",
+      "from": "SUB",
+      "to": "FIELD",
+      "verb": "定义字段和展示布局",
+      "type": "所有权",
+      "cardinality": "1:0..N（含修订）"
+    },
+    {
+      "id": "R-11",
+      "from": "VER",
+      "to": "FIELD",
+      "verb": "固定字段修订",
+      "type": "版本快照",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "R-12",
+      "from": "FIELD",
+      "to": "ONT",
+      "verb": "绑定标注本体版本",
+      "type": "引用",
+      "cardinality": "N:0..1（每标注字段修订）"
+    },
+    {
+      "id": "R-13",
+      "from": "FIELD",
+      "to": "ANN",
+      "verb": "声明标注目标与类型",
+      "type": "所有权",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-14",
+      "from": "ITEM",
+      "to": "ANN",
+      "verb": "保存样本的标注层",
+      "type": "所有权",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-15",
+      "from": "ANN",
+      "to": "RES",
+      "verb": "标注指定资源",
+      "type": "引用",
+      "cardinality": "N:1（每层）"
+    },
+    {
+      "id": "R-16",
+      "from": "ONT",
+      "to": "PRED",
+      "verb": "限定预标注的输出格式",
+      "type": "版本快照",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-17",
+      "from": "MODEL",
+      "to": "PRED",
+      "verb": "为预标注任务提供推理",
+      "type": "版本快照",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-18",
+      "from": "PRED",
+      "to": "ANN",
+      "verb": "提供可查看或评估的预测层",
+      "type": "派生",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-19",
+      "from": "JOB",
+      "to": "DER",
+      "verb": "生成分析结果版本",
+      "type": "派生",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-20",
+      "from": "DER",
+      "to": "ITEM",
+      "verb": "按样本关联分析结果",
+      "type": "引用",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "R-21",
+      "from": "SRC",
+      "to": "LOC",
+      "verb": "管理授权位置",
+      "type": "所有权",
+      "cardinality": "1:1..N（对象存储型）"
+    },
+    {
+      "id": "R-22",
+      "from": "SRC",
+      "to": "QUERY",
+      "verb": "提供查询所用的连接及修订",
+      "type": "版本快照",
+      "cardinality": "1:0..N（SQL 型）"
+    },
+    {
+      "id": "R-23",
+      "from": "LOC",
+      "to": "RES",
+      "verb": "授予读取原件的权限",
+      "type": "引用",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-24",
+      "from": "LOC",
+      "to": "STORE",
+      "verb": "限定客户自有存储的写入范围",
+      "type": "引用",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-25",
+      "from": "DS",
+      "to": "STORE",
+      "verb": "声明默认存储策略",
+      "type": "引用",
+      "cardinality": "1:1（当前）"
+    },
+    {
+      "id": "R-26",
+      "from": "STORE",
+      "to": "FILE",
+      "verb": "保存写入的文件",
+      "type": "所有权",
+      "cardinality": "1:0..N（每具体位置）"
+    },
+    {
+      "id": "R-27",
+      "from": "RES",
+      "to": "FILE",
+      "verb": "定位实际文件版本",
+      "type": "引用",
+      "cardinality": "N:0..1（每引用）"
+    },
+    {
+      "id": "R-28",
+      "from": "IMP",
+      "to": "SRC",
+      "verb": "锁定来源修订",
+      "type": "版本快照",
+      "cardinality": "N:0..1（本地/公开仓库可无登记）"
+    },
+    {
+      "id": "R-29",
+      "from": "IMP",
+      "to": "QUERY",
+      "verb": "保存提交时的查询配置",
+      "type": "版本快照",
+      "cardinality": "N:0..1"
+    },
+    {
+      "id": "R-30",
+      "from": "QUERY",
+      "to": "LOC",
+      "verb": "可选核验媒体读取位置",
+      "type": "引用",
+      "cardinality": "N:0..1"
+    },
+    {
+      "id": "R-31",
+      "from": "IMP",
+      "to": "VER",
+      "verb": "固定导入所用的草稿版本",
+      "type": "版本快照",
+      "cardinality": "N:1"
+    },
+    {
+      "id": "R-32",
+      "from": "IMP",
+      "to": "ITEM",
+      "verb": "新增样本或样本修订",
+      "type": "派生",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-33",
+      "from": "IMP",
+      "to": "LOC",
+      "verb": "记录来源的读取位置",
+      "type": "版本快照",
+      "cardinality": "N:0..1（导入来源）"
+    },
+    {
+      "id": "R-34",
+      "from": "EXP",
+      "to": "ITEM",
+      "verb": "固定导出的样本名单",
+      "type": "版本快照",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "R-35",
+      "from": "EXP",
+      "to": "RES",
+      "verb": "打包可读原件",
+      "type": "引用",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "R-36",
+      "from": "JOB",
+      "to": "AUD",
+      "verb": "记录处理任务的状态变化",
+      "type": "派生",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-37",
+      "from": "VIEW",
+      "to": "SUB",
+      "verb": "记录视图所属的子集",
+      "type": "引用",
+      "cardinality": "N:1"
+    },
+    {
+      "id": "R-38",
+      "from": "VIEW",
+      "to": "DER",
+      "verb": "固定视图使用的结果版本",
+      "type": "版本快照",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "R-39",
+      "from": "VIEW",
+      "to": "ITEM",
+      "verb": "保存名单中的样本",
+      "type": "版本快照",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "R-40",
+      "from": "IDX",
+      "to": "FIELD",
+      "verb": "绑定索引字段版本",
+      "type": "引用",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "R-41",
+      "from": "IDX",
+      "to": "ITEM",
+      "verb": "覆盖已有可用向量的样本",
+      "type": "派生",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "R-42",
+      "from": "JOB",
+      "to": "IDX",
+      "verb": "产生向量与投影",
+      "type": "派生",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-43",
+      "from": "EVAL",
+      "to": "ANN",
+      "verb": "固定评估使用的标注依据",
+      "type": "版本快照",
+      "cardinality": "N:M（取决于评估模式）"
+    },
+    {
+      "id": "R-44",
+      "from": "EVAL",
+      "to": "HARD",
+      "verb": "提供可复核的候选信号与证据",
+      "type": "派生",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-45",
+      "from": "HARD",
+      "to": "ITEM",
+      "verb": "关联原样本及修订",
+      "type": "引用",
+      "cardinality": "N:1（每候选）"
+    },
+    {
+      "id": "R-46",
+      "from": "RUN",
+      "to": "ENV",
+      "verb": "固定运行使用的环境版本",
+      "type": "版本快照",
+      "cardinality": "N:1"
+    },
+    {
+      "id": "R-47",
+      "from": "RUN",
+      "to": "AGT",
+      "verb": "固定运行使用的 Agent 版本",
+      "type": "版本快照",
+      "cardinality": "N:1"
+    },
+    {
+      "id": "R-48",
+      "from": "RUN",
+      "to": "ITEM",
+      "verb": "锁定样本名单",
+      "type": "版本快照",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "R-49",
+      "from": "RUN",
+      "to": "EP",
+      "verb": "执行并记录评测回合",
+      "type": "所有权",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-50",
+      "from": "EP",
+      "to": "DEC",
+      "verb": "生成逐项规则命中与复核记录",
+      "type": "派生",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-51",
+      "from": "DEC",
+      "to": "HARD",
+      "verb": "人工确认后加入难例库",
+      "type": "派生",
+      "cardinality": "N:0..1（同一失败事件去重）"
+    },
+    {
+      "id": "R-52",
+      "from": "RUN",
+      "to": "RUN",
+      "verb": "引用原运行进行复测",
+      "type": "引用",
+      "cardinality": "N:0..1（本次运行 : 原运行）"
+    },
+    {
+      "id": "R-53",
+      "from": "ANN",
+      "to": "UNIT",
+      "verb": "提供对象级定位",
+      "type": "派生",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-54",
+      "from": "IMP",
+      "to": "AUD",
+      "verb": "在操作记录中关联导入任务",
+      "type": "派生",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-55",
+      "from": "SRC",
+      "to": "ACL",
+      "verb": "按数据集提供使用授权",
+      "type": "引用",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "R-56",
+      "from": "RUN",
+      "to": "ACL",
+      "verb": "按授权发起运行和复核",
+      "type": "引用",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "R-57",
+      "from": "IMP",
+      "to": "STORE",
+      "verb": "固定副本和产物的保存目标",
+      "type": "版本快照",
+      "cardinality": "N:0..1（新任务固定 1）"
+    }
+  ],
+  "legend": {
+    "types": {
+      "所有权": "深色实线 + 实心菱形起点",
+      "版本快照": "青蓝实线 + «snapshot» 标识",
+      "引用": "灰蓝实线箭头",
+      "派生": "紫色虚线箭头"
+    },
+    "fields": {
+      "PK": "逻辑主键",
+      "FK": "外键锚点",
+      "REV/STATE": "版本/修订/状态机",
+      "DAT": "业务载荷",
+      "TBD": "生产待确认"
+    },
+    "ops": {
+      "read": "读/查询",
+      "write": "同步写入/状态变更",
+      "async": "触发异步任务",
+      "protected": "删除/停用等受保护操作"
+    }
+  },
+  "mermaid": "classDiagram\n  %% 此处列出对象关键逻辑字段、值域及约束。接口键名、持久化结构和完整生产契约以相应功能详细规格及联调为准。\n  class DS {\n    <<实体>>\n    +datasetId : 数据集 ID [PK]\n    +name : 字符串 [DAT]\n    +owner : 用户 ID [FK]\n    +access : 访问范围枚举 [DAT]\n    +license : 许可证标识 [DAT]\n    +version : 版本号 [REV/STATE]\n    +创建数据集与导入首批数据() [运行]\n    +查找数据集与编辑基本信息() [运行]\n  }\n  class VER {\n    <<版本化记录>>\n    +datasetId + version : 复合标识（数据集 ID × 版本号） [PK]\n    +datasetVersionId : 版本 ID [DAT]\n    +state : 状态枚举 [REV/STATE]\n    +publishedAt : 日期时间或空值 [DAT]\n    +publishedBy : 用户 ID 或空值 [FK]\n    +subsetSnapshot : 子集快照列表 [DAT]\n    +fieldRevision : 子集字段定义的修订引用 [REV/STATE]\n    +membersAndContent : 样本成员及内容快照 [DAT]\n    +cardSnapshot : 数据卡快照对象 [DAT]\n    +versionInfo : 名称与描述对象 [DAT]\n    +草稿、展示信息与发布() [运行]\n    +版本对比() [运行]\n    +草稿变更回滚方案() [设计]\n  }\n  class SUB {\n    <<实体>>\n    +subsetId : 子集 ID [PK]\n    +datasetId : 数据集 ID [FK]\n    +name : 字符串 [DAT]\n    +schema : 字段规则标识 [REV/STATE]\n    +splits : 划分 ID 列表 [DAT]\n    +fieldRules : 字段定义列表 [DAT]\n    +新建、复制与合并子集() [运行]\n    +子集设置与删除() [运行]\n  }\n  class SPL {\n    <<实体>>\n    +subsetId + splitId : 复合标识（子集 ID × 划分 ID） [PK]\n    +subsetId : 子集 ID [FK]\n    +ratio : 比例数值 [DAT]\n    +seed : 随机种子 [DAT]\n    +members : 样本 ID 集合 [DAT]\n    +维护划分与比例() [运行]\n  }\n  class ITEM {\n    <<实体>>\n    +item_id : 逻辑样本 ID [PK]\n    +subsetId : 子集 ID [FK]\n    +splitId : 划分 ID [FK]\n    +revision : 修订标识 [REV/STATE]\n    +fieldValues : 按字段键索引的值 [DAT]\n    +source : 来源标识或记录 [DAT]\n    +deleted : 布尔值 [DAT]\n    +样本浏览与筛选() [运行]\n    +样本选取与抽样() [运行]\n    +移动、删除与追加样本字段() [运行]\n  }\n  class RES {\n    <<记录>>\n    +itemRev + targetField + resourceVersion : 复合标识（样本修订 × 字段 × 资源版本） [PK]\n    +item_id : 逻辑样本 ID [FK]\n    +targetField : 字段键 [FK]\n    +resourceVersion : 对象版本或修订标识 [REV/STATE]\n    +uri : URI 字符串 [DAT]\n    +access : 访问判定状态 [TBD]\n    +在多个窗格中查看同一样本() [运行]\n    +查看资源来源与访问状态() [运行]\n  }\n  class UNIT {\n    <<派生>>\n    +parentItem + layer + locator : 复合定位（样本修订 × 层 × 定位） [PK]\n    +parentItem : 父样本 ID 与修订 [FK]\n    +layer : 资源或结果层引用 [FK]\n    +locator : 按对象类型区分的定位对象 [DAT]\n    +kind : 定位类型枚举 [DAT]\n    +定位对象与片段() [运行]\n  }\n  class ACL {\n    <<关系记录>>\n    +aclId : 授权记录 ID [PK]\n    +scope : 授权作用域引用 [FK]\n    +principal : 主体引用 [TBD]\n    +action : 操作权限枚举 [DAT]\n    +level : 授权范围或角色 [DAT]\n    +grantedAt : 日期时间 [DAT]\n    +共享与转移() [运行]\n    +API 与匿名预览() [设计]\n  }\n  class TRASH {\n    <<记录>>\n    +trashId : 回收记录 ID [PK]\n    +datasetId : 数据集 ID [FK]\n    +deletedAt : 日期时间 [DAT]\n    +retention : 时长或到期时间 [TBD]\n    +state : 回收状态枚举 [REV/STATE]\n    +auditRef : 审计事件引用 [FK]\n    +删除、恢复与清理数据集() [模拟]\n  }\n  class FIELD {\n    <<配置>>\n    +fieldId : 字段逻辑 ID [PK]\n    +subsetId : 子集 ID [FK]\n    +name : 字符串 [DAT]\n    +type : 字段类型枚举 [DAT]\n    +role : 字段角色枚举 [DAT]\n    +targetField : 字段键或空值 [FK]\n    +revision : 字段规则修订标识 [REV/STATE]\n    +定义字段类型和角色() [运行]\n    +展示布局配置() [运行]\n  }\n  class ONT {\n    <<版本化定义>>\n    +ontologyId + versionId : 复合标识（本体 ID × 版本 ID） [PK]\n    +versionId : 版本 ID [REV/STATE]\n    +categories : 类别定义列表 [DAT]\n    +options : 按定义组织的选项列表 [DAT]\n    +published : 发布标志 [REV/STATE]\n    +定义、发布与停用标注本体() [运行]\n    +绑定与按版本校验() [运行]\n  }\n  class ANN {\n    <<分层记录>>\n    +layerId : 标注层 ID [PK]\n    +item_id : 逻辑样本 ID [FK]\n    +targetField : 字段键 [FK]\n    +source : 标注来源枚举 [DAT]\n    +ontologyId : 本体及版本引用 [FK]\n    +revision : 标注层修订标识 [REV/STATE]\n    +区分真值、导入标注与预测() [运行]\n  }\n  class PRED {\n    <<配置与结果>>\n    +predictionId : 预测结果 ID [PK]\n    +taskId : 任务 ID [FK]\n    +item_id : 逻辑样本 ID [FK]\n    +modelId : 服务及修订引用 [FK]\n    +resultVersion : 结果版本号 [REV/STATE]\n    +state : 结果状态枚举 [REV/STATE]\n    +预标注配置与执行() [模拟]\n    +查看与筛选预标注结果() [运行]\n  }\n  class DER {\n    <<结果>>\n    +scope + resultVersion + runId : 复合标识（范围 × 结果版本 × 运行 ID） [PK]\n    +scope : 范围对象 [DAT]\n    +runId : 运行 ID [FK]\n    +schema : 派生字段定义列表 [DAT]\n    +values : 样本 ID 到派生值的映射 [DAT]\n    +选择并运行质量检查() [运行]\n    +重复检测、聚类与跨模态分析() [模拟]\n    +解析文档与补写解析结果() [运行]\n    +查看和使用历史结果版本() [运行]\n  }\n  class SRC {\n    <<版本化配置>>\n    +sourceId + revision : 复合标识（数据源 ID × 修订） [PK]\n    +revision : 修订标识 [REV/STATE]\n    +type : 来源类型枚举 [DAT]\n    +provider : 服务商标识 [DAT]\n    +protocol : 接入协议或适配器类型 [DAT]\n    +connection : 类型化连接配置 [DAT]\n    +owner : 主体引用 [FK]\n    +登记、验证与复用数据源() [模拟]\n    +重命名、更新凭证和停用数据源() [模拟]\n  }\n  class LOC {\n    <<授权记录>>\n    +sourceId + locationId + revision : 复合标识（数据源 ID × 位置 ID × 修订） [PK]\n    +sourceId : 数据源 ID [FK]\n    +revision : 位置修订标识 [REV/STATE]\n    +prefix : 路径前缀字符串 [DAT]\n    +permissions : 能力校验结果对象 [DAT]\n    +管理授权桶和前缀() [模拟]\n    +按确切范围读取远端文件与媒体() [模拟]\n  }\n  class QUERY {\n    <<配置与快照>>\n    +queryId : 查询配置 ID [PK]\n    +sourceId : 数据源及修订引用 [FK]\n    +template : 查询模板标识与版本 [DAT]\n    +params : 按模板键组织的参数对象 [DAT]\n    +snapshot : 查询输入快照对象 [DAT]\n    +预览查询结果并确认导入范围() [模拟]\n    +再次查询与按目标去重() [模拟]\n  }\n  class STORE {\n    <<配置与实体>>\n    +storeTargetId : 存储目标 ID [PK]\n    +datasetId : 数据集 ID [FK]\n    +bucket : 平台桶或客户桶引用 [FK]\n    +path : 路径前缀字符串 [DAT]\n    +mode : 保存方式枚举 [TBD]\n    +设置平台存储桶或客户自有存储() [模拟]\n  }\n  class FILE {\n    <<实体与记录>>\n    +fileId : 文件索引 ID [PK]\n    +locationId : 存储位置引用 [FK]\n    +version : 文件版本标识 [REV/STATE]\n    +bytes : 非负整数字节数 [DAT]\n    +kind : 资源归类枚举 [DAT]\n    +查看资源目录与存储用量() [模拟]\n  }\n  class MODEL {\n    <<版本化配置>>\n    +serviceId + revision : 复合标识（服务 ID × 修订） [PK]\n    +revision : 服务修订标识 [REV/STATE]\n    +taskType : 推理任务类型枚举 [DAT]\n    +deployment : 部署配置或引用 [DAT]\n    +endpoint : 服务地址 [TBD]\n    +推理服务登记与选用() [模拟]\n  }\n  class IMP {\n    <<任务>>\n    +taskId : 导入任务 ID [PK]\n    +sourceId : 数据源修订引用或空值 [FK]\n    +queryId : 查询配置或快照引用或空值 [FK]\n    +draftVersion : 目标草稿引用 [FK]\n    +targetSubset : 目标子集 ID [FK]\n    +state : 任务状态枚举 [REV/STATE]\n    +选择导入来源() [运行]\n    +读取仓库数据和对象存储文件() [模拟]\n    +组织导入数据并检查() [运行]\n    +查看导入结果与重试失败记录() [运行]\n    +通过 SDK、CLI 或 API 导入的说明() [设计]\n  }\n  class EXP {\n    <<任务与文件>>\n    +taskId : 导出任务 ID [PK]\n    +itemScope : 版本、范围和成员对象 [DAT]\n    +format : 导出格式枚举 [DAT]\n    +layout : 导出字段布局配置 [DAT]\n    +state : 任务状态枚举 [REV/STATE]\n    +生成导出包() [运行]\n    +原件裁剪与外部交接() [运行]\n  }\n  class JOB {\n    <<任务与尝试>>\n    +taskId + attempt : 复合标识（任务 ID × 尝试） [PK]\n    +attempt : 尝试标识 [DAT]\n    +family : 任务类别枚举 [DAT]\n    +state : 任务或尝试状态枚举 [REV/STATE]\n    +outputs : 产物引用列表 [DAT]\n    +查看处理任务与恢复执行() [模拟]\n  }\n  class AUD {\n    <<记录>>\n    +auditId : 审计事件 ID [PK]\n    +principal : 主体引用 [FK]\n    +scope : 操作范围对象 [DAT]\n    +action : 事件动作枚举 [DAT]\n    +source : 事件来源标识 [DAT]\n    +taskId : 任务 ID 或空值 [FK]\n    +操作与外部访问查阅() [运行]\n  }\n  class VIEW {\n    <<配置与名单>>\n    +viewId : 保存视图或名单 ID [PK]\n    +subsetId : 子集 ID [FK]\n    +resultVersion : 结果版本引用或空值 [FK]\n    +conditions : 查询条件树 [DAT]\n    +members : 样本 ID 集合或不适用 [DAT]\n    +seedIndexAndSimilarity : 召回来源对象 [DAT]\n    +保存条件与结果版本() [运行]\n    +保存并交接固定名单() [运行]\n  }\n  class IDX {\n    <<结果>>\n    +indexId : 索引 ID [PK]\n    +subsetId : 子集 ID [FK]\n    +inputFields : 字段键列表 [FK]\n    +modelId : 模型／服务修订引用 [FK]\n    +resultVersion : 结果版本号 [REV/STATE]\n    +coverage : 覆盖计数与范围对象 [DAT]\n    +配置索引与二维画布() [模拟]\n    +用文本、媒体或参考样本检索() [运行]\n  }\n  class EVAL {\n    <<任务与结果>>\n    +taskId : 发现任务 ID [PK]\n    +inputScope : 版本、子集及名单对象 [DAT]\n    +evidenceSource : 证据来源枚举 [DAT]\n    +gtLayer : 参考层引用或空值 [FK]\n    +predLayer : 预测层引用或空值 [FK]\n    +predictionSourceA / predictionSourceB : 两份预测来源引用 [FK]\n    +qualityGate / semiHard : 门禁及区间配置 [DAT]\n    +config : 类型化规则配置 [DAT]\n    +评估真值与预测() [运行]\n    +配置与复查难例任务() [模拟]\n  }\n  class HARD {\n    <<派生名单>>\n    +candidateId : 候选记录 ID [PK]\n    +runId : 运行 ID [FK]\n    +item_id : 逻辑样本 ID [FK]\n    +reasons : 发现原因列表 [DAT]\n    +signals / nullableScore : 信号及可空指标对象 [DAT]\n    +reviewDecision / destination : 复核决定与可空去向 [DAT]\n    +repairGate : 样本修订作用域组合 [FK]\n    +seedSimilarity / diversityRepresentative : 召回和去重依据对象 [DAT]\n    +分析与复核问题样本() [运行]\n    +入池去重与对比() [运行]\n  }\n  class ENV {\n    <<资产>>\n    +envId + version : 复合标识（环境 ID × 版本） [PK]\n    +version : 环境版本号 [REV/STATE]\n    +contract : 交互和终态契约对象 [DAT]\n    +assets : 运行资产引用列表 [DAT]\n    +runnable : 可运行状态 [TBD]\n    +验证评测环境() [运行]\n  }\n  class AGT {\n    <<资产>>\n    +agentId + version : 复合标识（Agent ID × 版本） [PK]\n    +version : Agent 版本号 [REV/STATE]\n    +inputContract : 输入契约对象 [DAT]\n    +toolContract : 工具契约对象 [DAT]\n    +strategies : 策略标识列表 [DAT]\n    +选择固定 Agent 版本与登记远程 Agent() [模拟]\n  }\n  class RUN {\n    <<任务与输入清单>>\n    +runId : 评测运行 ID [PK]\n    +envId : 环境及版本引用 [FK]\n    +agentId : Agent 及版本引用 [FK]\n    +sampleList : 固定样本清单 [DAT]\n    +evalConfig : 多规则评价配置对象 [DAT]\n    +refRunId : 原运行 ID 或空值 [FK]\n    +发起、取消与同条件复测() [运行]\n  }\n  class EP {\n    <<运行记录>>\n    +episodeId + attemptId : 复合标识（回合 ID × 尝试 ID） [PK]\n    +attemptId : 执行尝试 ID [DAT]\n    +runId : 评测运行 ID [FK]\n    +finalReply : 回复文本或空值 [DAT]\n    +businessState : 结构化业务终态对象或空值 [DAT]\n    +trace : 有序事件列表或空值 [TBD]\n    +查看与导出轨迹() [运行]\n  }\n  class DEC {\n    <<结果与记录>>\n    +decisionId : 评分或复核决定 ID [PK]\n    +attemptId : 执行尝试 ID [FK]\n    +ruleScores : 逐规则结果列表 [DAT]\n    +review : 复核决定枚举 [DAT]\n    +reason : 原因文本 [DAT]\n    +重新评分与人工复核() [运行]\n  }\n  DS *-- VER : 管理版本 (所有权 1:0..N)\n  VER ..> SUB : 冻结子集结构 (版本快照 N:M（逻辑子集跨版本）)\n  SUB *-- SPL : 包含划分 (所有权 1:1..N)\n  SPL --> ITEM : 将样本归入划分 (引用 1:0..N（每版）)\n  VER ..> ITEM : 固定成员及修订 (版本快照 N:M)\n  ITEM --> RES : 引用字段对应的资源 (引用 1:0..N)\n  RES ..> UNIT : 定位局部对象或片段 (派生 1:0..N)\n  DS *-- ACL : 记录数据集访问授权 (所有权 1:0..N)\n  DS ..> TRASH : 进入回收清理 (派生 1:0..N（生命周期）)\n  SUB *-- FIELD : 定义字段和展示布局 (所有权 1:0..N（含修订）)\n  VER ..> FIELD : 固定字段修订 (版本快照 N:M)\n  FIELD --> ONT : 绑定标注本体版本 (引用 N:0..1（每标注字段修订）)\n  FIELD *-- ANN : 声明标注目标与类型 (所有权 1:0..N)\n  ITEM *-- ANN : 保存样本的标注层 (所有权 1:0..N)\n  ANN --> RES : 标注指定资源 (引用 N:1（每层）)\n  ONT ..> PRED : 限定预标注的输出格式 (版本快照 1:0..N)\n  MODEL ..> PRED : 为预标注任务提供推理 (版本快照 1:0..N)\n  PRED ..> ANN : 提供可查看或评估的预测层 (派生 1:0..N)\n  JOB ..> DER : 生成分析结果版本 (派生 1:0..N)\n  DER --> ITEM : 按样本关联分析结果 (引用 N:M)\n  SRC *-- LOC : 管理授权位置 (所有权 1:1..N（对象存储型）)\n  SRC ..> QUERY : 提供查询所用的连接及修订 (版本快照 1:0..N（SQL 型）)\n  LOC --> RES : 授予读取原件的权限 (引用 1:0..N)\n  LOC --> STORE : 限定客户自有存储的写入范围 (引用 1:0..N)\n  DS --> STORE : 声明默认存储策略 (引用 1:1（当前）)\n  STORE *-- FILE : 保存写入的文件 (所有权 1:0..N（每具体位置）)\n  RES --> FILE : 定位实际文件版本 (引用 N:0..1（每引用）)\n  IMP ..> SRC : 锁定来源修订 (版本快照 N:0..1（本地/公开仓库可无登记）)\n  IMP ..> QUERY : 保存提交时的查询配置 (版本快照 N:0..1)\n  QUERY --> LOC : 可选核验媒体读取位置 (引用 N:0..1)\n  IMP ..> VER : 固定导入所用的草稿版本 (版本快照 N:1)\n  IMP ..> ITEM : 新增样本或样本修订 (派生 1:0..N)\n  IMP ..> LOC : 记录来源的读取位置 (版本快照 N:0..1（导入来源）)\n  EXP ..> ITEM : 固定导出的样本名单 (版本快照 N:M)\n  EXP --> RES : 打包可读原件 (引用 N:M)\n  JOB ..> AUD : 记录处理任务的状态变化 (派生 1:0..N)\n  VIEW --> SUB : 记录视图所属的子集 (引用 N:1)\n  VIEW ..> DER : 固定视图使用的结果版本 (版本快照 N:M)\n  VIEW ..> ITEM : 保存名单中的样本 (版本快照 N:M)\n  IDX --> FIELD : 绑定索引字段版本 (引用 N:M)\n  IDX ..> ITEM : 覆盖已有可用向量的样本 (派生 N:M)\n  JOB ..> IDX : 产生向量与投影 (派生 1:0..N)\n  EVAL ..> ANN : 固定评估使用的标注依据 (版本快照 N:M（取决于评估模式）)\n  EVAL ..> HARD : 提供可复核的候选信号与证据 (派生 1:0..N)\n  HARD --> ITEM : 关联原样本及修订 (引用 N:1（每候选）)\n  RUN ..> ENV : 固定运行使用的环境版本 (版本快照 N:1)\n  RUN ..> AGT : 固定运行使用的 Agent 版本 (版本快照 N:1)\n  RUN ..> ITEM : 锁定样本名单 (版本快照 N:M)\n  RUN *-- EP : 执行并记录评测回合 (所有权 1:0..N)\n  EP ..> DEC : 生成逐项规则命中与复核记录 (派生 1:0..N)\n  DEC ..> HARD : 人工确认后加入难例库 (派生 N:0..1（同一失败事件去重）)\n  RUN --> RUN : 引用原运行进行复测 (引用 N:0..1（本次运行 : 原运行）)\n  ANN ..> UNIT : 提供对象级定位 (派生 1:0..N)\n  IMP ..> AUD : 在操作记录中关联导入任务 (派生 1:0..N)\n  SRC --> ACL : 按数据集提供使用授权 (引用 N:M)\n  RUN --> ACL : 按授权发起运行和复核 (引用 N:M)\n  IMP ..> STORE : 固定副本和产物的保存目标 (版本快照 N:0..1（新任务固定 1）)",
+  "plantuml": "@startuml\ntitle Orient Data v2 - Global UML Canvas\nhide empty members\n' 此处列出对象关键逻辑字段、值域及约束。接口键名、持久化结构和完整生产契约以相应功能详细规格及联调为准。\nclass DS as \"数据集 DS\" <<实体>> {\n  PK datasetId : 数据集 ID\n  DAT name : 字符串\n  FK owner : 用户 ID\n  DAT access : 访问范围枚举\n  DAT license : 许可证标识\n  REV/STATE version : 版本号\n  --\n  ! 创建数据集与导入首批数据()\n  + 查找数据集与编辑基本信息()\n}\nclass VER as \"数据集版本 VER\" <<版本化记录>> {\n  PK datasetId + version : 复合标识（数据集 ID × 版本号）\n  DAT datasetVersionId : 版本 ID\n  REV/STATE state : 状态枚举\n  DAT publishedAt : 日期时间或空值\n  FK publishedBy : 用户 ID 或空值\n  DAT subsetSnapshot : 子集快照列表\n  REV/STATE fieldRevision : 子集字段定义的修订引用\n  DAT membersAndContent : 样本成员及内容快照\n  DAT cardSnapshot : 数据卡快照对象\n  DAT versionInfo : 名称与描述对象\n  --\n  ! 草稿、展示信息与发布()\n  + 版本对比()\n  ! 草稿变更回滚方案()\n}\nclass SUB as \"数据集子集 SUB\" <<实体>> {\n  PK subsetId : 子集 ID\n  FK datasetId : 数据集 ID\n  DAT name : 字符串\n  REV/STATE schema : 字段规则标识\n  DAT splits : 划分 ID 列表\n  DAT fieldRules : 字段定义列表\n  --\n  ! 新建、复制与合并子集()\n  x 子集设置与删除()\n}\nclass SPL as \"数据划分 SPL\" <<实体>> {\n  PK subsetId + splitId : 复合标识（子集 ID × 划分 ID）\n  FK subsetId : 子集 ID\n  DAT ratio : 比例数值\n  DAT seed : 随机种子\n  DAT members : 样本 ID 集合\n  --\n  ! 维护划分与比例()\n}\nclass ITEM as \"样本与修订 ITEM\" <<实体>> {\n  PK item_id : 逻辑样本 ID\n  FK subsetId : 子集 ID\n  FK splitId : 划分 ID\n  REV/STATE revision : 修订标识\n  DAT fieldValues : 按字段键索引的值\n  DAT source : 来源标识或记录\n  DAT deleted : 布尔值\n  --\n  + 样本浏览与筛选()\n  ! 样本选取与抽样()\n  x 移动、删除与追加样本字段()\n}\nclass RES as \"资源引用 RES\" <<记录>> {\n  PK itemRev + targetField + resourceVersion : 复合标识（样本修订 × 字段 × 资源版本）\n  FK item_id : 逻辑样本 ID\n  FK targetField : 字段键\n  REV/STATE resourceVersion : 对象版本或修订标识\n  DAT uri : URI 字符串\n  TBD access : 访问判定状态\n  --\n  + 在多个窗格中查看同一样本()\n  + 查看资源来源与访问状态()\n}\nclass UNIT as \"子样本 UNIT\" <<派生>> {\n  PK parentItem + layer + locator : 复合定位（样本修订 × 层 × 定位）\n  FK parentItem : 父样本 ID 与修订\n  FK layer : 资源或结果层引用\n  DAT locator : 按对象类型区分的定位对象\n  DAT kind : 定位类型枚举\n  --\n  + 定位对象与片段()\n}\nclass ACL as \"访问授权 ACL\" <<关系记录>> {\n  PK aclId : 授权记录 ID\n  FK scope : 授权作用域引用\n  TBD principal : 主体引用\n  DAT action : 操作权限枚举\n  DAT level : 授权范围或角色\n  DAT grantedAt : 日期时间\n  --\n  ! 共享与转移()\n  + API 与匿名预览()\n}\nclass TRASH as \"回收与清理记录 TRASH\" <<记录>> {\n  PK trashId : 回收记录 ID\n  FK datasetId : 数据集 ID\n  DAT deletedAt : 日期时间\n  TBD retention : 时长或到期时间\n  REV/STATE state : 回收状态枚举\n  FK auditRef : 审计事件引用\n  --\n  x 删除、恢复与清理数据集()\n}\nclass FIELD as \"字段规则与布局 FIELD\" <<配置>> {\n  PK fieldId : 字段逻辑 ID\n  FK subsetId : 子集 ID\n  DAT name : 字符串\n  DAT type : 字段类型枚举\n  DAT role : 字段角色枚举\n  FK targetField : 字段键或空值\n  REV/STATE revision : 字段规则修订标识\n  --\n  ! 定义字段类型和角色()\n  ! 展示布局配置()\n}\nclass ONT as \"标注本体及版本 ONT\" <<版本化定义>> {\n  PK ontologyId + versionId : 复合标识（本体 ID × 版本 ID）\n  REV/STATE versionId : 版本 ID\n  DAT categories : 类别定义列表\n  DAT options : 按定义组织的选项列表\n  REV/STATE published : 发布标志\n  --\n  x 定义、发布与停用标注本体()\n  ! 绑定与按版本校验()\n}\nclass ANN as \"样本标注层 ANN\" <<分层记录>> {\n  PK layerId : 标注层 ID\n  FK item_id : 逻辑样本 ID\n  FK targetField : 字段键\n  DAT source : 标注来源枚举\n  FK ontologyId : 本体及版本引用\n  REV/STATE revision : 标注层修订标识\n  --\n  ! 区分真值、导入标注与预测()\n}\nclass PRED as \"预标注方案及结果 PRED\" <<配置与结果>> {\n  PK predictionId : 预测结果 ID\n  FK taskId : 任务 ID\n  FK item_id : 逻辑样本 ID\n  FK modelId : 服务及修订引用\n  REV/STATE resultVersion : 结果版本号\n  REV/STATE state : 结果状态枚举\n  --\n  o 预标注配置与执行()\n  o 查看与筛选预标注结果()\n}\nclass DER as \"派生结果版本 DER\" <<结果>> {\n  PK scope + resultVersion + runId : 复合标识（范围 × 结果版本 × 运行 ID）\n  DAT scope : 范围对象\n  FK runId : 运行 ID\n  DAT schema : 派生字段定义列表\n  DAT values : 样本 ID 到派生值的映射\n  --\n  o 选择并运行质量检查()\n  o 重复检测、聚类与跨模态分析()\n  ! 解析文档与补写解析结果()\n  + 查看和使用历史结果版本()\n}\nclass SRC as \"数据源及修订 SRC\" <<版本化配置>> {\n  PK sourceId + revision : 复合标识（数据源 ID × 修订）\n  REV/STATE revision : 修订标识\n  DAT type : 来源类型枚举\n  DAT provider : 服务商标识\n  DAT protocol : 接入协议或适配器类型\n  DAT connection : 类型化连接配置\n  FK owner : 主体引用\n  --\n  ! 登记、验证与复用数据源()\n  x 重命名、更新凭证和停用数据源()\n}\nclass LOC as \"授权对象存储位置 LOC\" <<授权记录>> {\n  PK sourceId + locationId + revision : 复合标识（数据源 ID × 位置 ID × 修订）\n  FK sourceId : 数据源 ID\n  REV/STATE revision : 位置修订标识\n  DAT prefix : 路径前缀字符串\n  DAT permissions : 能力校验结果对象\n  --\n  ! 管理授权桶和前缀()\n  + 按确切范围读取远端文件与媒体()\n}\nclass QUERY as \"查询模板与输入快照 QUERY\" <<配置与快照>> {\n  PK queryId : 查询配置 ID\n  FK sourceId : 数据源及修订引用\n  DAT template : 查询模板标识与版本\n  DAT params : 按模板键组织的参数对象\n  DAT snapshot : 查询输入快照对象\n  --\n  + 预览查询结果并确认导入范围()\n  + 再次查询与按目标去重()\n}\nclass STORE as \"存储策略与平台桶 STORE\" <<配置与实体>> {\n  PK storeTargetId : 存储目标 ID\n  FK datasetId : 数据集 ID\n  FK bucket : 平台桶或客户桶引用\n  DAT path : 路径前缀字符串\n  TBD mode : 保存方式枚举\n  --\n  ! 设置平台存储桶或客户自有存储()\n}\nclass FILE as \"平台文件与对象位置索引 FILE\" <<实体与记录>> {\n  PK fileId : 文件索引 ID\n  FK locationId : 存储位置引用\n  REV/STATE version : 文件版本标识\n  DAT bytes : 非负整数字节数\n  DAT kind : 资源归类枚举\n  --\n  + 查看资源目录与存储用量()\n}\nclass MODEL as \"模型服务与修订 MODEL\" <<版本化配置>> {\n  PK serviceId + revision : 复合标识（服务 ID × 修订）\n  REV/STATE revision : 服务修订标识\n  DAT taskType : 推理任务类型枚举\n  DAT deployment : 部署配置或引用\n  TBD endpoint : 服务地址\n  --\n  ! 推理服务登记与选用()\n}\nclass IMP as \"导入任务与回执 IMP\" <<任务>> {\n  PK taskId : 导入任务 ID\n  FK sourceId : 数据源修订引用或空值\n  FK queryId : 查询配置或快照引用或空值\n  FK draftVersion : 目标草稿引用\n  FK targetSubset : 目标子集 ID\n  REV/STATE state : 任务状态枚举\n  --\n  ! 选择导入来源()\n  + 读取仓库数据和对象存储文件()\n  ! 组织导入数据并检查()\n  + 查看导入结果与重试失败记录()\n  ! 通过 SDK、CLI 或 API 导入的说明()\n}\nclass EXP as \"导出任务与导出文件 EXP\" <<任务与文件>> {\n  PK taskId : 导出任务 ID\n  DAT itemScope : 版本、范围和成员对象\n  DAT format : 导出格式枚举\n  DAT layout : 导出字段布局配置\n  REV/STATE state : 任务状态枚举\n  --\n  o 生成导出包()\n  ! 原件裁剪与外部交接()\n}\nclass JOB as \"处理任务及尝试 JOB\" <<任务与尝试>> {\n  PK taskId + attempt : 复合标识（任务 ID × 尝试）\n  DAT attempt : 尝试标识\n  DAT family : 任务类别枚举\n  REV/STATE state : 任务或尝试状态枚举\n  DAT outputs : 产物引用列表\n  --\n  o 查看处理任务与恢复执行()\n}\nclass AUD as \"操作与访问记录 AUD\" <<记录>> {\n  PK auditId : 审计事件 ID\n  FK principal : 主体引用\n  DAT scope : 操作范围对象\n  DAT action : 事件动作枚举\n  DAT source : 事件来源标识\n  FK taskId : 任务 ID 或空值\n  --\n  ! 操作与外部访问查阅()\n}\nclass VIEW as \"保存视图与样本名单 VIEW\" <<配置与名单>> {\n  PK viewId : 保存视图或名单 ID\n  FK subsetId : 子集 ID\n  FK resultVersion : 结果版本引用或空值\n  DAT conditions : 查询条件树\n  DAT members : 样本 ID 集合或不适用\n  DAT seedIndexAndSimilarity : 召回来源对象\n  --\n  ! 保存条件与结果版本()\n  ! 保存并交接固定名单()\n}\nclass IDX as \"向量索引与二维画布 IDX\" <<结果>> {\n  PK indexId : 索引 ID\n  FK subsetId : 子集 ID\n  FK inputFields : 字段键列表\n  FK modelId : 模型／服务修订引用\n  REV/STATE resultVersion : 结果版本号\n  DAT coverage : 覆盖计数与范围对象\n  --\n  o 配置索引与二维画布()\n  + 用文本、媒体或参考样本检索()\n}\nclass EVAL as \"难例发现任务与结果 EVAL\" <<任务与结果>> {\n  PK taskId : 发现任务 ID\n  DAT inputScope : 版本、子集及名单对象\n  DAT evidenceSource : 证据来源枚举\n  FK gtLayer : 参考层引用或空值\n  FK predLayer : 预测层引用或空值\n  FK predictionSourceA / predictionSourceB : 两份预测来源引用\n  DAT qualityGate / semiHard : 门禁及区间配置\n  DAT config : 类型化规则配置\n  --\n  o 评估真值与预测()\n  ! 配置与复查难例任务()\n}\nclass HARD as \"难例候选清单与复核名单 HARD\" <<派生名单>> {\n  PK candidateId : 候选记录 ID\n  FK runId : 运行 ID\n  FK item_id : 逻辑样本 ID\n  DAT reasons : 发现原因列表\n  DAT signals / nullableScore : 信号及可空指标对象\n  DAT reviewDecision / destination : 复核决定与可空去向\n  FK repairGate : 样本修订作用域组合\n  DAT seedSimilarity / diversityRepresentative : 召回和去重依据对象\n  --\n  o 分析与复核问题样本()\n  + 入池去重与对比()\n}\nclass ENV as \"环境版本 ENV\" <<资产>> {\n  PK envId + version : 复合标识（环境 ID × 版本）\n  REV/STATE version : 环境版本号\n  DAT contract : 交互和终态契约对象\n  DAT assets : 运行资产引用列表\n  TBD runnable : 可运行状态\n  --\n  ! 验证评测环境()\n}\nclass AGT as \"Agent 版本 AGT\" <<资产>> {\n  PK agentId + version : 复合标识（Agent ID × 版本）\n  REV/STATE version : Agent 版本号\n  DAT inputContract : 输入契约对象\n  DAT toolContract : 工具契约对象\n  DAT strategies : 策略标识列表\n  --\n  ! 选择固定 Agent 版本与登记远程 Agent()\n}\nclass RUN as \"Agent 评测运行 RUN\" <<任务与输入清单>> {\n  PK runId : 评测运行 ID\n  FK envId : 环境及版本引用\n  FK agentId : Agent 及版本引用\n  DAT sampleList : 固定样本清单\n  DAT evalConfig : 多规则评价配置对象\n  FK refRunId : 原运行 ID 或空值\n  --\n  o 发起、取消与同条件复测()\n}\nclass EP as \"评测回合、执行尝试与轨迹 EP\" <<运行记录>> {\n  PK episodeId + attemptId : 复合标识（回合 ID × 尝试 ID）\n  DAT attemptId : 执行尝试 ID\n  FK runId : 评测运行 ID\n  DAT finalReply : 回复文本或空值\n  DAT businessState : 结构化业务终态对象或空值\n  TBD trace : 有序事件列表或空值\n  --\n  + 查看与导出轨迹()\n}\nclass DEC as \"评分与复核决定 DEC\" <<结果与记录>> {\n  PK decisionId : 评分或复核决定 ID\n  FK attemptId : 执行尝试 ID\n  DAT ruleScores : 逐规则结果列表\n  DAT review : 复核决定枚举\n  DAT reason : 原因文本\n  --\n  ! 重新评分与人工复核()\n}\nDS *-- VER : 管理版本 (所有权 1:0..N)\nVER ..> SUB : 冻结子集结构 (版本快照 N:M（逻辑子集跨版本）)\nSUB *-- SPL : 包含划分 (所有权 1:1..N)\nSPL --> ITEM : 将样本归入划分 (引用 1:0..N（每版）)\nVER ..> ITEM : 固定成员及修订 (版本快照 N:M)\nITEM --> RES : 引用字段对应的资源 (引用 1:0..N)\nRES ..> UNIT : 定位局部对象或片段 (派生 1:0..N)\nDS *-- ACL : 记录数据集访问授权 (所有权 1:0..N)\nDS ..> TRASH : 进入回收清理 (派生 1:0..N（生命周期）)\nSUB *-- FIELD : 定义字段和展示布局 (所有权 1:0..N（含修订）)\nVER ..> FIELD : 固定字段修订 (版本快照 N:M)\nFIELD --> ONT : 绑定标注本体版本 (引用 N:0..1（每标注字段修订）)\nFIELD *-- ANN : 声明标注目标与类型 (所有权 1:0..N)\nITEM *-- ANN : 保存样本的标注层 (所有权 1:0..N)\nANN --> RES : 标注指定资源 (引用 N:1（每层）)\nONT ..> PRED : 限定预标注的输出格式 (版本快照 1:0..N)\nMODEL ..> PRED : 为预标注任务提供推理 (版本快照 1:0..N)\nPRED ..> ANN : 提供可查看或评估的预测层 (派生 1:0..N)\nJOB ..> DER : 生成分析结果版本 (派生 1:0..N)\nDER --> ITEM : 按样本关联分析结果 (引用 N:M)\nSRC *-- LOC : 管理授权位置 (所有权 1:1..N（对象存储型）)\nSRC ..> QUERY : 提供查询所用的连接及修订 (版本快照 1:0..N（SQL 型）)\nLOC --> RES : 授予读取原件的权限 (引用 1:0..N)\nLOC --> STORE : 限定客户自有存储的写入范围 (引用 1:0..N)\nDS --> STORE : 声明默认存储策略 (引用 1:1（当前）)\nSTORE *-- FILE : 保存写入的文件 (所有权 1:0..N（每具体位置）)\nRES --> FILE : 定位实际文件版本 (引用 N:0..1（每引用）)\nIMP ..> SRC : 锁定来源修订 (版本快照 N:0..1（本地/公开仓库可无登记）)\nIMP ..> QUERY : 保存提交时的查询配置 (版本快照 N:0..1)\nQUERY --> LOC : 可选核验媒体读取位置 (引用 N:0..1)\nIMP ..> VER : 固定导入所用的草稿版本 (版本快照 N:1)\nIMP ..> ITEM : 新增样本或样本修订 (派生 1:0..N)\nIMP ..> LOC : 记录来源的读取位置 (版本快照 N:0..1（导入来源）)\nEXP ..> ITEM : 固定导出的样本名单 (版本快照 N:M)\nEXP --> RES : 打包可读原件 (引用 N:M)\nJOB ..> AUD : 记录处理任务的状态变化 (派生 1:0..N)\nVIEW --> SUB : 记录视图所属的子集 (引用 N:1)\nVIEW ..> DER : 固定视图使用的结果版本 (版本快照 N:M)\nVIEW ..> ITEM : 保存名单中的样本 (版本快照 N:M)\nIDX --> FIELD : 绑定索引字段版本 (引用 N:M)\nIDX ..> ITEM : 覆盖已有可用向量的样本 (派生 N:M)\nJOB ..> IDX : 产生向量与投影 (派生 1:0..N)\nEVAL ..> ANN : 固定评估使用的标注依据 (版本快照 N:M（取决于评估模式）)\nEVAL ..> HARD : 提供可复核的候选信号与证据 (派生 1:0..N)\nHARD --> ITEM : 关联原样本及修订 (引用 N:1（每候选）)\nRUN ..> ENV : 固定运行使用的环境版本 (版本快照 N:1)\nRUN ..> AGT : 固定运行使用的 Agent 版本 (版本快照 N:1)\nRUN ..> ITEM : 锁定样本名单 (版本快照 N:M)\nRUN *-- EP : 执行并记录评测回合 (所有权 1:0..N)\nEP ..> DEC : 生成逐项规则命中与复核记录 (派生 1:0..N)\nDEC ..> HARD : 人工确认后加入难例库 (派生 N:0..1（同一失败事件去重）)\nRUN --> RUN : 引用原运行进行复测 (引用 N:0..1（本次运行 : 原运行）)\nANN ..> UNIT : 提供对象级定位 (派生 1:0..N)\nIMP ..> AUD : 在操作记录中关联导入任务 (派生 1:0..N)\nSRC --> ACL : 按数据集提供使用授权 (引用 N:M)\nRUN --> ACL : 按授权发起运行和复核 (引用 N:M)\nIMP ..> STORE : 固定副本和产物的保存目标 (版本快照 N:0..1（新任务固定 1）)\n@enduml"
+}
