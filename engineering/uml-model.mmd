@@ -109,6 +109,7 @@ classDiagram
     +type : 字段类型枚举 [DAT]
     +role : 字段角色枚举 [DAT]
     +targetField : 字段键或空值 [FK]
+    +annotationUse : 预标注、真值或未指定 [DAT]
     +revision : 字段规则修订标识 [REV/STATE]
     +定义字段类型和角色() [运行]
     +展示布局配置() [运行]
@@ -173,6 +174,7 @@ classDiagram
     +sourceId + locationId + revision : 复合标识（数据源 ID × 位置 ID × 修订） [PK]
     +sourceId : 数据源 ID [FK]
     +revision : 位置修订标识 [REV/STATE]
+    +resource : 桶名或容器名 [DAT]
     +prefix : 路径前缀字符串 [DAT]
     +permissions : 能力校验结果对象 [DAT]
     +管理授权桶和前缀() [模拟]
@@ -282,7 +284,7 @@ classDiagram
   }
   class EVAL {
     <<任务与结果>>
-    +taskId : 发现任务 ID [PK]
+    +taskId : 难例挖掘任务 ID [PK]
     +inputScope : 版本、子集及名单对象 [DAT]
     +evidenceSource : 证据来源枚举 [DAT]
     +gtLayer : 参考层引用或空值 [FK]
@@ -291,7 +293,7 @@ classDiagram
     +qualityGate / semiHard : 门禁及区间配置 [DAT]
     +config : 类型化规则配置 [DAT]
     +评估真值与预测() [运行]
-    +配置与复查难例任务() [模拟]
+    +配置与复查样本难例挖掘任务() [模拟]
   }
   class HARD {
     <<派生名单>>
@@ -303,7 +305,7 @@ classDiagram
     +reviewDecision / destination : 复核决定与可空去向 [DAT]
     +repairGate : 样本修订作用域组合 [FK]
     +seedSimilarity / diversityRepresentative : 召回和去重依据对象 [DAT]
-    +分析与复核问题样本() [运行]
+    +复核难例候选并分流() [运行]
     +入池去重与对比() [运行]
   }
   class ENV {
