@@ -57,14 +57,6 @@
       "plainDefinition": "资源引用是按字段保存的文件地址和定位信息。例如一条记录的右侧道路图可以留在客户桶里，查看器获准后依地址打开。"
     },
     {
-      "id": "UNIT",
-      "domain": "A",
-      "name": "子样本",
-      "type": "派生",
-      "identity": "用父样本修订、资源或结果层及局部位置定位，如一张图里的单个检测框、视频的一段时间片段或 PDF 的某一页。局部内容不会自动创建一条独立样本。",
-      "plainDefinition": "子样本是依附于一条完整样本、用来定位或按局部浏览的内容，比如街景图上的一个车辆框、行车视频 00:05–00:12 的字幕片段，或 PDF 的第 2 页。它不会自动变成独立样本。"
-    },
-    {
       "id": "ACL",
       "domain": "A",
       "name": "访问授权",
@@ -445,15 +437,15 @@
     },
     {
       "id": "F-14",
-      "object": "UNIT",
-      "name": "定位对象与片段",
+      "object": "ANN",
+      "name": "在单样本内定位标注对象与时间片段",
       "state": "运行",
       "scenario": "一张街景有许多框，标注员要定位其中一辆车；文档也可定位某页。",
-      "io": "用父样本与局部位置打开目标、时间段或页；从查看器与候选列表都能回到相同局部。",
+      "io": "用父样本与局部位置打开目标、时间段或页；单样本查看器内检测框与对象列表双向定位。",
       "permissions": "能读父样本和层",
       "rules": "区分缺分与 0，真值不按预测阈值；帧页组合未全通",
       "acceptance": "264 框样例 P-017 读 7%；重叠框弹候选，同 ID 双向定位",
-      "evidence": "src/subsamples.js; src/workbench/Detect.jsx; AGY-AGENT",
+      "evidence": "src/viewer/MultimodalViewer.jsx; src/workbench/Detect.jsx; AGY-AGENT",
       "work": "W04"
     },
     {
@@ -596,7 +588,7 @@
       "permissions": "授权数据集操作",
       "rules": "未选项目不运行；非适用或未扫描单列；按范围隔离；按字段和检测项确认要执行的检查；字段类型可逐项查看中文用途，运行后回查所选项目。",
       "acceptance": "只选一个检测项，历史回执与派生列只出现该项",
-      "evidence": "src/explore/QualityConfigure.jsx; src/explore/QualityRunPanel.jsx; QA-QUALITY",
+      "evidence": "src/explore/qualityCatalog.js; src/explore/QualityRunPanel.jsx; QA-QUALITY",
       "work": "W09"
     },
     {
@@ -836,14 +828,14 @@
     {
       "id": "F-44",
       "object": "EXP",
-      "name": "原件裁剪与外部交接",
+      "name": "样本原件和外部交接",
       "state": "运行",
-      "scenario": "只导出图中某个对象或把一组样本交给外部团队。",
-      "io": "根据位置和输出设置生成裁剪或资源包，未取得原件时记录缺失；每次外部交接另对账。",
+      "scenario": "把一组完整样本交给外部团队。",
+      "io": "按当前范围和输出设置生成样本资源包，未取得原件时记录缺失；每次外部交接另对账。",
       "permissions": "原件二次授权；敏感参数不下载",
       "rules": "缺文件不作全包成功；外部审核/训练状态不同；明确列出当前筛选、全部子集和勾选名单；常用与专用格式分组，只有 COCO/YOLO 要求标签字段。",
       "acceptance": "缺原件报告与压缩包数量可核对；未调用外部服务",
-      "evidence": "src/exporters/originalAssets.js; src/exporters/objectCrops.js; R6",
+      "evidence": "src/exporters/originalAssets.js; src/exporters/originalAssets.js; R6",
       "work": "W10"
     },
     {
@@ -1538,7 +1530,7 @@
       "crossCutting": false,
       "fieldCount": 6,
       "opCount": 2,
-      "x": 1088,
+      "x": 838,
       "y": 307,
       "attributes": [
         {
@@ -1597,71 +1589,6 @@
           "state": "运行",
           "rf": [
             "RF-BRW-RESOURCE"
-          ]
-        }
-      ],
-      "ccBadges": []
-    },
-    {
-      "id": "UNIT",
-      "name": "子样本",
-      "type": "派生",
-      "stereotype": "«派生»",
-      "domain": "A",
-      "workPackage": "W04",
-      "workPackages": [
-        "W04",
-        "W10"
-      ],
-      "boundary": "读取或派生记录",
-      "identity": "用父样本修订、资源或结果层及局部位置定位，如一张图里的单个检测框、视频的一段时间片段或 PDF 的某一页。局部内容不会自动创建一条独立样本。",
-      "plainDefinition": "子样本是依附于一条完整样本、用来定位或按局部浏览的内容，比如街景图上的一个车辆框、行车视频 00:05–00:12 的字幕片段，或 PDF 的第 2 页。它不会自动变成独立样本。",
-      "crossCutting": false,
-      "fieldCount": 5,
-      "opCount": 1,
-      "x": 838,
-      "y": 307,
-      "attributes": [
-        {
-          "name": "parentItem + layer + locator",
-          "group": "PK",
-          "type": "复合定位（样本修订 × 层 × 定位）",
-          "constraint": "识别一个对象或片段；帧、页本身不自动成为独立样本。"
-        },
-        {
-          "name": "parentItem",
-          "group": "FK",
-          "type": "父样本 ID 与修订",
-          "constraint": "可回跳至原样本和准确字段、时间点或区域。"
-        },
-        {
-          "name": "layer",
-          "group": "FK",
-          "type": "资源或结果层引用",
-          "constraint": "区分选择的目标字段和对应标注／结果层。"
-        },
-        {
-          "name": "locator",
-          "group": "DAT",
-          "type": "按对象类型区分的定位对象",
-          "constraint": "可为框、时间区间、页、行或其他定位；裁剪与二期长文拆样分开。"
-        },
-        {
-          "name": "kind",
-          "group": "DAT",
-          "type": "定位类型枚举",
-          "constraint": "按媒体或标注能力启用；全量生产枚举待定。"
-        }
-      ],
-      "operations": [
-        {
-          "id": "F-14",
-          "name": "定位对象与片段",
-          "kind": "read",
-          "authorization": "能读父样本和层",
-          "state": "运行",
-          "rf": [
-            "RF-BRW-SUBSAMPLE"
           ]
         }
       ],
@@ -2018,7 +1945,6 @@
         "W06",
         "W07",
         "W08",
-        "W10",
         "W11"
       ],
       "boundary": "按权限修改或触发",
@@ -2026,7 +1952,7 @@
       "plainDefinition": "标注层是一份附着在资源上的答案或候选答案。例如同一前视图可同时保留人工车辆框、从文件交来的待核实框、模型重跑的预测框，查看时可分别开关。",
       "crossCutting": false,
       "fieldCount": 6,
-      "opCount": 1,
+      "opCount": 2,
       "x": 1088,
       "y": 511,
       "attributes": [
@@ -2068,6 +1994,16 @@
         }
       ],
       "operations": [
+        {
+          "id": "F-14",
+          "name": "在单样本内定位标注对象与时间片段",
+          "kind": "read",
+          "authorization": "能读父样本和层",
+          "state": "运行",
+          "rf": [
+            "RF-BRW-VIEWER"
+          ]
+        },
         {
           "id": "F-22",
           "name": "区分真值、导入标注与预测",
@@ -2845,7 +2781,6 @@
       "workPackage": "W10",
       "workPackages": [
         "W03",
-        "W04",
         "W10",
         "W11"
       ],
@@ -2902,12 +2837,11 @@
         },
         {
           "id": "F-44",
-          "name": "原件裁剪与外部交接",
+          "name": "样本原件和外部交接",
           "kind": "write",
           "authorization": "原件二次授权；敏感参数不下载",
           "state": "运行",
           "rf": [
-            "RF-BRW-SUBSAMPLE",
             "RF-EXP-EXPORT"
           ]
         }

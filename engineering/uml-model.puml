@@ -73,15 +73,6 @@ class RES as "资源引用 RES" <<记录>> {
   + 在多个窗格中查看同一样本()
   + 查看资源来源与访问状态()
 }
-class UNIT as "子样本 UNIT" <<派生>> {
-  PK parentItem + layer + locator : 复合定位（样本修订 × 层 × 定位）
-  FK parentItem : 父样本 ID 与修订
-  FK layer : 资源或结果层引用
-  DAT locator : 按对象类型区分的定位对象
-  DAT kind : 定位类型枚举
-  --
-  + 定位对象与片段()
-}
 class ACL as "访问授权 ACL" <<关系记录>> {
   PK aclId : 授权记录 ID
   FK scope : 授权作用域引用
@@ -134,6 +125,7 @@ class ANN as "样本标注层 ANN" <<分层记录>> {
   FK ontologyId : 本体及版本引用
   REV/STATE revision : 标注层修订标识
   --
+  + 在单样本内定位标注对象与时间片段()
   ! 区分真值、导入标注与预测()
 }
 class PRED as "预标注方案及结果 PRED" <<配置与结果>> {
@@ -241,7 +233,7 @@ class EXP as "导出任务与导出文件 EXP" <<任务与文件>> {
   REV/STATE state : 任务状态枚举
   --
   o 生成导出包()
-  ! 原件裁剪与外部交接()
+  ! 样本原件和外部交接()
 }
 class JOB as "处理任务及尝试 JOB" <<任务与尝试>> {
   PK taskId + attempt : 复合标识（任务 ID × 尝试）
@@ -363,7 +355,6 @@ SUB *-- SPL : 包含划分 (所有权 1:1..N)
 SPL --> ITEM : 将样本归入划分 (引用 1:0..N（每版）)
 VER ..> ITEM : 固定成员及修订 (版本快照 N:M)
 ITEM --> RES : 引用字段对应的资源 (引用 1:0..N)
-RES ..> UNIT : 定位局部对象或片段 (派生 1:0..N)
 DS *-- ACL : 记录数据集访问授权 (所有权 1:0..N)
 DS ..> TRASH : 进入回收清理 (派生 1:0..N（生命周期）)
 SUB *-- FIELD : 定义字段和展示布局 (所有权 1:0..N（含修订）)
@@ -409,7 +400,6 @@ RUN *-- EP : 执行并记录评测回合 (所有权 1:0..N)
 EP ..> DEC : 生成逐项规则命中与复核记录 (派生 1:0..N)
 DEC ..> HARD : 人工确认后加入难例库 (派生 N:0..1（同一失败事件去重）)
 RUN --> RUN : 引用原运行进行复测 (引用 N:0..1（本次运行 : 原运行）)
-ANN ..> UNIT : 提供对象级定位 (派生 1:0..N)
 IMP ..> AUD : 在操作记录中关联导入任务 (派生 1:0..N)
 SRC --> ACL : 按数据集提供使用授权 (引用 N:M)
 RUN --> ACL : 按授权发起运行和复核 (引用 N:M)

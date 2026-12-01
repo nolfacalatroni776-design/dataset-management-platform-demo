@@ -62,14 +62,6 @@
       "plainDefinition": "资源引用是按字段保存的文件地址和定位信息。例如一条记录的右侧道路图可以留在客户桶里，查看器获准后依地址打开。"
     },
     {
-      "id": "UNIT",
-      "domain": "A",
-      "name": "子样本",
-      "type": "派生",
-      "identity": "用父样本修订、资源或结果层及局部位置定位，如一张图里的单个检测框、视频的一段时间片段或 PDF 的某一页。局部内容不会自动创建一条独立样本。",
-      "plainDefinition": "子样本是依附于一条完整样本、用来定位或按局部浏览的内容，比如街景图上的一个车辆框、行车视频 00:05–00:12 的字幕片段，或 PDF 的第 2 页。它不会自动变成独立样本。"
-    },
-    {
       "id": "ACL",
       "domain": "A",
       "name": "访问授权",
@@ -338,16 +330,6 @@
       "type": "引用",
       "impact": "资源被停用/变化时显示不可访问；不得用新对象冒充当时版本",
       "evidence": "src/viewer/MultimodalViewer.jsx; PRD-STO §3"
-    },
-    {
-      "id": "R-07",
-      "from": "RES",
-      "verb": "定位局部对象或片段",
-      "to": "UNIT",
-      "cardinality": "1:0..N",
-      "type": "派生",
-      "impact": "切资源或修订后清旧对象选择；片段/页/帧稳定身份仍待验证",
-      "evidence": "src/subsamples.js; AGY-AGENT"
     },
     {
       "id": "R-08",
@@ -798,16 +780,6 @@
       "type": "引用",
       "impact": "复测新建运行并引用原运行。更改随机种子后不能作为同条件复测。",
       "evidence": "src/workbench/runs.js; AGY-AGENT"
-    },
-    {
-      "id": "R-53",
-      "from": "ANN",
-      "verb": "提供对象级定位",
-      "to": "UNIT",
-      "cardinality": "1:0..N",
-      "type": "派生",
-      "impact": "更换结果层与修订需更新定位键；不自动跨层配对",
-      "evidence": "src/subsamples.js; src/workbench/Detect.jsx"
     },
     {
       "id": "R-54",

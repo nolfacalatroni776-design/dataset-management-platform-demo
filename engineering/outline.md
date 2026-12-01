@@ -1,12 +1,12 @@
 # 平台对象与功能
 
-## 33 个对象分层阅读路线
+## 32 个对象分层阅读路线
 
 先读 6 个主干对象：[DS 数据集](#object-DS) → [VER 数据集版本](#object-VER) → [SUB 数据集子集](#object-SUB) → [ITEM 样本与修订](#object-ITEM) → [FIELD 字段规则与布局](#object-FIELD) → [ANN 样本标注层](#object-ANN)
 
-再按 5 个业务模块查其余 27 个对象：
+再按 5 个业务模块查其余 26 个对象：
 
-- **资产治理与标注配置**：[SPL](#object-SPL) · [RES](#object-RES) · [UNIT](#object-UNIT) · [ACL](#object-ACL) · [TRASH](#object-TRASH) · [ONT](#object-ONT) · [PRED](#object-PRED) · [DER](#object-DER)
+- **资产治理与标注配置**：[SPL](#object-SPL) · [RES](#object-RES) · [ACL](#object-ACL) · [TRASH](#object-TRASH) · [ONT](#object-ONT) · [PRED](#object-PRED) · [DER](#object-DER)
 - **外部连接、存储与模型**：[SRC](#object-SRC) · [LOC](#object-LOC) · [QUERY](#object-QUERY) · [STORE](#object-STORE) · [FILE](#object-FILE) · [MODEL](#object-MODEL)
 - **导入、导出、执行与审计**：[IMP](#object-IMP) · [EXP](#object-EXP) · [JOB](#object-JOB) · [AUD](#object-AUD)
 - **筛选、检索、评估与难例**：[VIEW](#object-VIEW) · [IDX](#object-IDX) · [EVAL](#object-EVAL) · [HARD](#object-HARD)
@@ -63,13 +63,6 @@
 - 在多个窗格中查看同一样本 · F-12
 - 查看资源来源与访问状态 · F-13
 
-<a id="object-UNIT"></a>
-
-### 子样本 · UNIT
-- 白话定义：子样本是依附于一条完整样本、用来定位或按局部浏览的内容，比如街景图上的一个车辆框、行车视频 00:05–00:12 的字幕片段，或 PDF 的第 2 页。它不会自动变成独立样本。
-- 对象分类：派生；用父样本修订、资源或结果层及局部位置定位，如一张图里的单个检测框、视频的一段时间片段或 PDF 的某一页。局部内容不会自动创建一条独立样本。
-- 定位对象与片段 · F-14
-
 <a id="object-ACL"></a>
 
 ### 访问授权 · ACL
@@ -108,6 +101,7 @@
 ### 样本标注层 · ANN
 - 白话定义：标注层是一份附着在资源上的答案或候选答案。例如同一前视图可同时保留人工车辆框、从文件交来的待核实框、模型重跑的预测框，查看时可分别开关。
 - 对象分类：分层记录；用样本修订、目标资源、结果层及其修订定位。人工真值、普通导入标注和模型预测各自存放；例如预测重跑生成另一层，既不覆盖人工车辆框，也不改写原导入标注。文件导入是来源，不自动决定用途。
+- 在单样本内定位标注对象与时间片段 · F-14
 - 区分真值、导入标注与预测 · F-22
 
 <a id="object-PRED"></a>
@@ -194,7 +188,7 @@
 - 白话定义：导出任务是一次把确定范围的数据交给其他人的操作。比如选定雨夜测试名单后生成 COCO ZIP，收件人可核对成员和缺失原件。
 - 对象分类：任务与文件；一个任务编号对应一次导出。记录固定名单、格式及布局，并生成交接文件；例如将已发布的日间样本导出为 COCO 包，后续训练由下游发起。
 - 生成导出包 · F-43
-- 原件裁剪与外部交接 · F-44
+- 样本原件和外部交接 · F-44
 
 <a id="object-JOB"></a>
 

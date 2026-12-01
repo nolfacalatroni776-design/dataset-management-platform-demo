@@ -1,6 +1,6 @@
 # 业务场景说明：Orient Data 帮算法与数据团队解决哪些问题
 
-构建：4384 研发说明候审
+版本：V2 · 32 个对象 · 55 条关系 · 64 项研发功能
 
 先用熟悉的工程概念认识数据对象和边界，再从全景及八个业务场景查操作。最后一章单列机器人采集数据的规划。平台负责数据管理、评估与难例挖掘；外部标注与下游训练对接属于未来规划。
 
@@ -131,9 +131,9 @@
 
 **截图看点：**分辨本地文件、仓库或数据库、对象存储三个入口，来源在此确定。
 
-![核对旧 OSS 授权：AK / SK](screenshots/cloud-oss-review.png)
+![核对旧授权 · Google Cloud Storage](screenshots/cloud-gcs-review.png)
 
-**截图看点：**原桶 acme-images 和 raw/city/ 不变。输入测试值后验证，SK 默认遮蔽。
+**截图看点：**归档连接保留待核对；填写演示项目和身份测试值，按原桶及前缀验证保存。
 
 ### 研发实现与交付边界
 
@@ -186,7 +186,7 @@
 
 ### 研发实现与交付边界
 
-以版本、子集和划分为查询范围。ITEM 是原样本，UNIT 是依附样本的局部，VIEW 分别存查询条件与固定 ID，IDX 只为已覆盖样本排序。同一浏览会话可实际操作；真实索引质量和大规模响应时间需生产验证。
+以版本、子集和划分为查询范围。ITEM 是原样本，查看器内定位标注框与时间段，VIEW 分别存查询条件与固定 ID，IDX 只为已覆盖样本排序。同一浏览会话可实际操作；真实索引质量和大规模响应时间需生产验证。
 
 **研发快速对照**
 
@@ -231,9 +231,9 @@ ONT 固定当前标签词典版本，ANN 隔离人工真值、导入的标注和
 
 **研发快速对照**
 
-- 核心对象：[ONT](index.html#uml/ONT) · [PRED](index.html#uml/PRED) · [ANN](index.html#uml/ANN) · [UNIT](index.html#uml/UNIT)
+- 核心对象：[ONT](index.html#uml/ONT) · [PRED](index.html#uml/PRED) · [ANN](index.html#uml/ANN)
 - 管理场景：[SC-04](index.html#scenarios/SC-04)
-- 功能清单：[RF-ONT-BIND](index.html#list/RF-ONT-BIND) · [RF-PRE-CONFIG-RUN](index.html#list/RF-PRE-CONFIG-RUN) · [RF-PRE-RESULTS](index.html#list/RF-PRE-RESULTS) · [RF-IMP-PAIR-MAP](index.html#list/RF-IMP-PAIR-MAP) · [RF-ONT-MANAGE](index.html#list/RF-ONT-MANAGE) · [RF-PRE-SCHEME](index.html#list/RF-PRE-SCHEME) · [RF-BRW-SUBSAMPLE](index.html#list/RF-BRW-SUBSAMPLE)
+- 功能清单：[RF-ONT-BIND](index.html#list/RF-ONT-BIND) · [RF-PRE-CONFIG-RUN](index.html#list/RF-PRE-CONFIG-RUN) · [RF-PRE-RESULTS](index.html#list/RF-PRE-RESULTS) · [RF-IMP-PAIR-MAP](index.html#list/RF-IMP-PAIR-MAP) · [RF-ONT-MANAGE](index.html#list/RF-ONT-MANAGE) · [RF-PRE-SCHEME](index.html#list/RF-PRE-SCHEME) · [RF-BRW-VIEWER](index.html#list/RF-BRW-VIEWER)
 - 现阶段边界：本机可配置本体、映射并查看叠加结果；模型执行与重试使用演示数据，生产推理服务和结果持久化待确认。
 
 <a id="guide-curate"></a>
@@ -252,11 +252,13 @@ ONT 固定当前标签词典版本，ANN 隔离人工真值、导入的标注和
 
 文档也有类似问题。`ds_documents_review` 的 `file` 有手册和回执，也有待补附件。解析可从可读文档提取正文或表格，先看预览，再补写草稿；原件保留，单独撤回这次写入时也不会抹掉后来的修改。
 
+数据质量扫描仅开放图片、视频、音频、自由文本和文档。同类字段的检测项一致；先勾选再运行。结果按单项显示测量覆盖与无法测量条数，直方图可用 Min / Max 调整区间，再按该次的指标值返回数据浏览复核。没有像素、轨道、文字层或可靠元数据时不补造测量值。
+
 ### 平台截图与看点
 
-![质量扫描及可选检查项](screenshots/quality.png)
+![质量扫描 · 分布与阈值筛查](screenshots/quality.png)
 
-**截图看点：**先选目标字段，再勾这次要运行的检查；未勾选的项目不执行。
+**截图看点：**图片指标跨数据集一致。清晰度按实际像素计算；琥珀色为当前阈值命中，拖动滑块或修改数字会实时重算。
 
 ![图文一致性与派生结果](screenshots/consistency.png)
 
@@ -273,7 +275,7 @@ ONT 固定当前标签词典版本，ANN 隔离人工真值、导入的标注和
 ### 一期与二期范围
 
 - **一期｜文档解析补写结果**：解析正文或结构后补写到原样本旁的派生字段，保留文件来源、页或段定位与任务归属；不自动生成独立样本。 验收：可从结果追到原文件和位置；重试只补未完成部分，撤回只移除此任务拥有且未被后续更改的值。
-- **二期｜长文切片并生成独立样本**：独立拆样任务固定原文版本，选择切片规则、目标可写草稿子集和划分，预览输出。每片生成独立样本身份，保留父样本、原文偏移或页段定位及规则版本。与原样本解析补写及媒体对象裁剪区分。 验收：重跑同一输入与规则能追查重复记录，无权写入或字段不兼容不得提交；验证历史原样本不变、切片可跳回原文、失败可按回执定位。Demo 无独立已验证提交入口。
+- **二期｜长文切片并生成独立样本**：独立拆样任务固定原文版本，选择切片规则、目标可写草稿子集和划分，预览输出。每片生成独立样本身份，保留父样本、原文偏移或页段定位及规则版本。与原样本解析补写及单样本内的媒体位置查看区分。 验收：重跑同一输入与规则能追查重复记录，无权写入或字段不兼容不得提交；验证历史原样本不变、切片可跳回原文、失败可按回执定位。Demo 无独立已验证提交入口。
 
 **研发快速对照**
 

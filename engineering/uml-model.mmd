@@ -71,15 +71,6 @@ classDiagram
     +在多个窗格中查看同一样本() [运行]
     +查看资源来源与访问状态() [运行]
   }
-  class UNIT {
-    <<派生>>
-    +parentItem + layer + locator : 复合定位（样本修订 × 层 × 定位） [PK]
-    +parentItem : 父样本 ID 与修订 [FK]
-    +layer : 资源或结果层引用 [FK]
-    +locator : 按对象类型区分的定位对象 [DAT]
-    +kind : 定位类型枚举 [DAT]
-    +定位对象与片段() [运行]
-  }
   class ACL {
     <<关系记录>>
     +aclId : 授权记录 ID [PK]
@@ -132,6 +123,7 @@ classDiagram
     +source : 标注来源枚举 [DAT]
     +ontologyId : 本体及版本引用 [FK]
     +revision : 标注层修订标识 [REV/STATE]
+    +在单样本内定位标注对象与时间片段() [运行]
     +区分真值、导入标注与预测() [运行]
   }
   class PRED {
@@ -239,7 +231,7 @@ classDiagram
     +layout : 导出字段布局配置 [DAT]
     +state : 任务状态枚举 [REV/STATE]
     +生成导出包() [运行]
-    +原件裁剪与外部交接() [运行]
+    +样本原件和外部交接() [运行]
   }
   class JOB {
     <<任务与尝试>>
@@ -361,7 +353,6 @@ classDiagram
   SPL --> ITEM : 将样本归入划分 (引用 1:0..N（每版）)
   VER ..> ITEM : 固定成员及修订 (版本快照 N:M)
   ITEM --> RES : 引用字段对应的资源 (引用 1:0..N)
-  RES ..> UNIT : 定位局部对象或片段 (派生 1:0..N)
   DS *-- ACL : 记录数据集访问授权 (所有权 1:0..N)
   DS ..> TRASH : 进入回收清理 (派生 1:0..N（生命周期）)
   SUB *-- FIELD : 定义字段和展示布局 (所有权 1:0..N（含修订）)
@@ -407,7 +398,6 @@ classDiagram
   EP ..> DEC : 生成逐项规则命中与复核记录 (派生 1:0..N)
   DEC ..> HARD : 人工确认后加入难例库 (派生 N:0..1（同一失败事件去重）)
   RUN --> RUN : 引用原运行进行复测 (引用 N:0..1（本次运行 : 原运行）)
-  ANN ..> UNIT : 提供对象级定位 (派生 1:0..N)
   IMP ..> AUD : 在操作记录中关联导入任务 (派生 1:0..N)
   SRC --> ACL : 按数据集提供使用授权 (引用 N:M)
   RUN --> ACL : 按授权发起运行和复核 (引用 N:M)
