@@ -5802,7 +5802,10 @@
         "1. 在「预标注记录」列表查看当前数据集所有预标注批次的任务类型、输入字段、模型、本体/结果名、状态与统计摘要，支持筛选与点击进入任务详情。",
         "2. 在预标注任务详情可执行本地演示队列、取消排队、资源恢复后重新排队、「仅重试失败 N 条」或「使用原配置重新执行」。",
         "3. 重试或执行前若原任务绑定了外部模型连接且连接已停用/失效，系统阻止执行并提示更新授权，同时完整保留历史配置与已有结果。",
-        "4. 音视频切分任务含有效片段时提供「导出片段清单（`<taskId>-clips.json`）」；有结果后支持点击「查看结果统计」进入标注分析页，并可在查看器叠加预测结果。"
+        "4. 音视频切分任务含有效片段时提供「导出片段清单（`<taskId>-clips.json`）」；有结果后支持点击「查看结果统计」进入标注分析页，并可在查看器叠加预测结果。",
+        "5. 将固定输入的标注层按实例投影为 Annotation Facts，保留 sample_id、instance_id、目标字段、来源层、类别、属性、几何或时长指标及样本上下文。运行状态按样本独立记录。",
+        "6. 无筛选与组合筛选共用 orient.annotation_stats.v1。instance_count 计实例，sample_count 在当前桶内按样本 ID 去重，不可相加。点击类别或属性后继续叠加天气、划分、置信度、尺度或片段时长。",
+        "7. 本体属性分别统计已标、missing_count 与 unknown_values；点击异常值可回到原样本。关系按命中任一端点的实际关系计数，端点均须存在于该样本同一层。"
       ],
       "inputs": [
         {
@@ -5828,6 +5831,13 @@
           "source": "`clipManifest(task)`",
           "whenAndUnit": "仅切分任务存在有效片段时可下载，包含源资源与起止时间引用，保持源资源不变。",
           "emptyOrFailure": "无有效片段时隐藏下载按钮。"
+        },
+        {
+          "name": "统计 JSON / 事实 JSONL",
+          "type": "可下载文件",
+          "source": "src/ontology/annotationStats.js",
+          "whenAndUnit": "JSON 记录当前筛选、固定输入覆盖、对象、属性、样本分类、关系及交叉表；JSONL 每个命中实例一行。",
+          "emptyOrFailure": "无命中时导出合法零计数 JSON 和空 JSONL，不将失败伪造成空标注。"
         }
       ],
       "permissionsAndExceptions": {
@@ -5847,7 +5857,10 @@
           "src/preannotation/Records.jsx",
           "src/ontology/Preannotation.jsx",
           "src/ontology/results.js",
-          "R5 CR-DS-07"
+          "R5 CR-DS-07",
+          "src/ontology/annotationStats.js",
+          "src/explore/AnnotationStats.jsx",
+          "docs/engineering-reference/annotation-stats-contract.md"
         ]
       },
       "acceptance": [
@@ -5858,6 +5871,14 @@
         {
           "type": "模型停用保护",
           "givenWhenThen": "当停用该任务关联的模型服务连接后尝试在任务详情重新执行时，系统应拒绝执行并提示连接不可用，同时原有结果记录保持可读。"
+        },
+        {
+          "type": "同图多实例与复核",
+          "givenWhenThen": "当在 PRE-ROAD-001 点击车辆的红色属性，再选雨天、部分遮挡与置信度下限 0.60 时，应定位两个样本；浏览列表的去重 ID 必须与 JSONL 相同，查看器应高亮相同任务层、相同实例并显示属性。"
+        },
+        {
+          "type": "异常与导出",
+          "givenWhenThen": "当筛查属性缺失或词典外值时，缺失不能计作未知；JSON 的 applied_filters 应完整可读，预览与下载一致；JSONL 的行数、去重 sample_id 数应等于 matched_instances、matched_samples；面板可点外部或 Esc 关闭。"
         }
       ],
       "reading": {
@@ -5871,6 +5892,14 @@
         },
         {
           "src": "screenshots/preannotation-records.png",
+          "kind": "操作界面"
+        },
+        {
+          "src": "screenshots/annotation-stats-red.png",
+          "kind": "操作界面"
+        },
+        {
+          "src": "screenshots/annotation-stats-json.png",
           "kind": "操作界面"
         }
       ],
@@ -10105,6 +10134,14 @@
     "screenshots/cloud-gcs-review.png": {
       "title": "核对旧授权 · Google Cloud Storage",
       "look": "归档连接保留待核对；填写演示项目和身份测试值，按原桶及前缀验证保存。"
+    },
+    "screenshots/annotation-stats-red.png": {
+      "title": "预标注结果分析：车辆 → 红色",
+      "look": "看左侧目标与样本双计数；上方筛选条与右侧颜色、遮挡、车型同步更新，14 辆车分布在 13 张图。"
+    },
+    "screenshots/annotation-stats-json.png": {
+      "title": "当前筛选的通用统计 JSON",
+      "look": "看 schema_version、来源层和 applied_filters；复制与下载共用本次计算的结果。"
     }
   }
 }
