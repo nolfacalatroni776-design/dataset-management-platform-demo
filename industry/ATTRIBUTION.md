@@ -1,0 +1,3 @@
+CT local slices: NoduleMNIST3D test volumes 0–11, axial index 14, from MedMNIST v2 (Yang et al., Scientific Data, 2023), derived from LIDC-IDRI. Source: https://zenodo.org/records/10519652/files/nodulemnist3d.npz . Dataset license CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Cropped 28×28 slices resampled for presentation. Bounding boxes, attributes, reports, and predictions in this application are illustrative fixtures, not original clinical annotations. No patient identifiers are included.
+
+Robot clips, road scene and synthesized English audio are local teaching fixtures. No uploaded files are transmitted during model playground runs.

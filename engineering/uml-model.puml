@@ -1,5 +1,5 @@
 @startuml
-title Orient Data v2 - Global UML Canvas
+title Tars v2 - Global UML Canvas
 hide empty members
 ' 此处列出对象关键逻辑字段、值域及约束。接口键名、持久化结构和完整生产契约以相应功能详细规格及联调为准。
 class DS as "数据集 DS" <<实体>> {

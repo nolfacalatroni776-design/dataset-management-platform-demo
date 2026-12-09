@@ -1,7 +1,7 @@
 {
   "build": "V2",
-  "version": "v2-batch2-4382 (2026-12-01)",
-  "baseline": "4376 权威 ZIP 8d3c27b0fb222a18 与 Batch 1 补丁 f62146c8b461f9341 合包；包含导入意图、字段说明及恢复入口。",
+  "version": "v2-4398 (2026-12-09)",
+  "baseline": "4396 冻结源包 e0bf63035870d798；4398 新增页面协作批注、分级本机提问、共享与实时协作三项。",
   "verificationLegend": {
     "本机可运行": "可在本机产品演示中实际完成操作与校验（可能使用随包示例数据，不代表生产已部署）。",
     "本机模拟": "有可操作流程，部分远端服务、对象存储探测或异步执行由本机模拟逻辑代替。",
@@ -68,6 +68,11 @@
       "id": "M12",
       "name": "通用任务与操作结果",
       "summary": "跨家族处理任务状态追踪、执行尝试历史、部分失败保护与仅重试未完成步骤。"
+    },
+    {
+      "id": "M13",
+      "name": "模型广场与行业演示",
+      "summary": "按部署边界发现、试用和登记模型；行业导览复用当前角色可读的数据与能力。"
     }
   ],
   "items": [
@@ -198,6 +203,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据集管理 PRD · 6.2.1 查找与进入数据集",
       "deliveryScope": []
     },
     {
@@ -359,6 +365,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据集管理 PRD · 5.2.3 编辑数据集元信息",
       "deliveryScope": []
     },
     {
@@ -556,6 +563,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据集管理 PRD · 4.1 数据集创建流程",
       "deliveryScope": []
     },
     {
@@ -741,6 +749,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据集管理 PRD · 4.2 数据集版本发布流程",
       "deliveryScope": []
     },
     {
@@ -881,6 +890,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据集管理 PRD · 5.1.2 查看版本信息与内容",
       "deliveryScope": []
     },
     {
@@ -1027,6 +1037,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据集管理 PRD · 5.2.4 分享与权限",
       "deliveryScope": [
         {
           "id": "PH-ACCESS",
@@ -1167,6 +1178,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据集管理 PRD · 5.2.6 转移负责人",
       "deliveryScope": [
         {
           "id": "PH-ACCESS",
@@ -1304,6 +1316,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据集管理 PRD · 5.2.5 删除与恢复数据集",
       "deliveryScope": []
     },
     {
@@ -1426,6 +1439,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据集管理 PRD · 6.2.3 删除数据集与恢复",
       "deliveryScope": []
     },
     {
@@ -1544,6 +1558,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据集管理 PRD · 6.2.3 删除数据集与恢复",
       "deliveryScope": []
     },
     {
@@ -1653,6 +1668,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据集管理 PRD · 5.1.6 版本回滚---一期暂不支持，先设计",
       "deliveryScope": []
     },
     {
@@ -1805,6 +1821,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据集管理 PRD · 5.3.2 复制子集",
       "deliveryScope": []
     },
     {
@@ -1949,6 +1966,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据集管理 PRD · 5.3.5 合并与拆分子集",
       "deliveryScope": []
     },
     {
@@ -2111,6 +2129,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据集管理 PRD · 6.4.3 字段定义与首次确认",
       "deliveryScope": [
         {
           "id": "PH-SCHEMA",
@@ -2283,6 +2302,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据集管理 PRD · 5.3.3 编辑子集设置",
       "deliveryScope": []
     },
     {
@@ -2447,6 +2467,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据集管理 PRD · 5.4 数据子集划分操作",
       "deliveryScope": []
     },
     {
@@ -2595,6 +2616,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据集管理 PRD · 5.3.7 调整子集内的数据",
       "deliveryScope": []
     },
     {
@@ -2713,6 +2735,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据集管理 PRD · 5.5.2 删除草稿数据",
       "deliveryScope": []
     },
     {
@@ -2904,6 +2927,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据探索与筛选 PRD · 3.3 基于数据属性筛选",
       "deliveryScope": []
     },
     {
@@ -3053,6 +3077,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据探索与筛选 PRD · 4.5 选中数据：手动选择与随机抽取",
       "deliveryScope": []
     },
     {
@@ -3238,6 +3263,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据探索与筛选 PRD · 7.2.6 统一搜索与组合查询",
       "deliveryScope": []
     },
     {
@@ -3384,6 +3410,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据探索与筛选 PRD · 3.3.4 筛选视图保存与展示",
       "deliveryScope": []
     },
     {
@@ -3558,6 +3585,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据探索与筛选 PRD · 7.16 单条明细：字段、资源、血缘与相似数据",
       "deliveryScope": [
         {
           "id": "PH-SCHEMA",
@@ -3646,7 +3674,7 @@
           "type": "系统只读状态输入",
           "required": "自动读取",
           "defaultValue": "随样本导入记录固定来源与位置",
-          "rulesAndVisibility": "在数据源启用/停用或切换演示身份后自动重新投影（监听 `orient-data-changed` 与 `storage` 事件）。"
+          "rulesAndVisibility": "在数据源启用/停用或切换演示身份后自动重新投影（监听 `tars-data-changed` 与 `storage` 事件）。"
         }
       ],
       "outputs": [
@@ -3700,6 +3728,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据探索与筛选 PRD · 3.1.5 单条明细视图",
       "deliveryScope": []
     },
     {
@@ -3802,7 +3831,7 @@
         "denialBehavior": "无权角色无文件选择控件与提交按钮。",
         "exceptionsAndRecovery": [
           "WebDataset `.tar` 与 `.txt` 混选：直接拒绝并提示 `.tar` 分片独立成批；仅选择 `.tar` 即可正常解码。",
-          "页面刷新或离开向导：未提交离开会触发 `window.confirm` 提醒；刷新后本地文件句柄不可保留，需重新选择。"
+          "页面刷新或离开向导：未提交离开会打开应用内确认对话框；刷新后本地文件句柄不可保留，需重新选择。"
         ]
       },
       "responsibilityAndEvidence": {
@@ -3845,6 +3874,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据导入需求说明 · 5.4 来源选择与本地文件页",
       "deliveryScope": []
     },
     {
@@ -4071,6 +4101,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据导入需求说明 · 2.1 一次导入的主流程",
       "deliveryScope": [
         {
           "id": "PH-SQL",
@@ -4243,6 +4274,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据导入需求说明 · 5.5 对象存储来源页",
       "deliveryScope": [
         {
           "id": "PH-S3",
@@ -4443,6 +4475,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据导入需求说明 · 5.7 新增数据的字段确认与映射页",
       "deliveryScope": [
         {
           "id": "PH-SCHEMA",
@@ -4625,6 +4658,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据导入需求说明 · 5.10 提交确认区",
       "deliveryScope": [
         {
           "id": "PH-S3",
@@ -4766,6 +4800,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据导入需求说明 · 5.11 任务进度与结果页",
       "deliveryScope": []
     },
     {
@@ -4889,6 +4924,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据导入需求说明 · 5.12 导入历史页",
       "deliveryScope": []
     },
     {
@@ -5014,6 +5050,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据导入需求说明 · 5.12 导入历史页",
       "deliveryScope": [
         {
           "id": "PH-SQL",
@@ -5128,6 +5165,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据导入需求说明 · 5.13 程序化导入帮助页与任务回看",
       "deliveryScope": [
         {
           "id": "PH-TERMS",
@@ -5282,6 +5320,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据集管理 PRD · 5.5.4 模型预标注",
       "deliveryScope": [
         {
           "id": "PH-SCHEMA",
@@ -5425,6 +5464,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据集管理 PRD · 5.5.4 模型预标注",
       "deliveryScope": []
     },
     {
@@ -5452,7 +5492,8 @@
           "ONT",
           "MODEL",
           "ITEM",
-          "JOB"
+          "JOB",
+          "MODEL"
         ],
         "relations": [
           "R-16",
@@ -5594,6 +5635,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据集管理 PRD · 5.5.4 模型预标注",
       "deliveryScope": []
     },
     {
@@ -5736,6 +5778,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据导入需求说明 · 5.8 导入后的模型预标注",
       "deliveryScope": []
     },
     {
@@ -5903,6 +5946,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据探索与筛选 PRD · 7.15 预标注结果统计",
       "deliveryScope": []
     },
     {
@@ -5958,7 +6002,8 @@
           "派生结果版本（DER）",
           "字段规则与布局（FIELD）",
           "样本与修订（ITEM）",
-          "处理任务及尝试（JOB）"
+          "处理任务及尝试（JOB）",
+          "模型服务与修订（MODEL）"
         ],
         "scopeBoundary": "仅图片、视频、音频、自由文本、文档；其它字段用字段统计。缺失原件或可靠元数据时标记无法测量；分布异常不等于数据错误。"
       },
@@ -6052,6 +6097,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据探索与筛选 PRD · 3.1.3 基于数据条目字段的统计视图",
       "deliveryScope": []
     },
     {
@@ -6187,6 +6233,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据探索与筛选 PRD · 3.1.5.5 查看语义相似和重复数据",
       "deliveryScope": []
     },
     {
@@ -6324,6 +6371,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据探索与筛选 PRD · 3.1.3 基于数据条目字段的统计视图",
       "deliveryScope": []
     },
     {
@@ -6483,6 +6531,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据集管理 PRD · 5.5.5 生成探索基础材料",
       "deliveryScope": []
     },
     {
@@ -6632,6 +6681,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据探索与筛选 PRD · 7.17 语义画布",
       "deliveryScope": []
     },
     {
@@ -6779,6 +6829,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据集管理 PRD · 5.5.1 查看单条数据详情",
       "deliveryScope": [
         {
           "id": "PH-PARSE",
@@ -6927,6 +6978,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据探索与筛选 PRD · 7.4 运行记录与已保存视图",
       "deliveryScope": []
     },
     {
@@ -7120,6 +7172,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据探索与筛选 PRD · 3.4.4 选择评价依据",
       "deliveryScope": [
         {
           "id": "PH-COVERAGE",
@@ -7385,6 +7438,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据探索与筛选 PRD · 3.4.2 选择数据范围与输入字段",
       "deliveryScope": [
         {
           "id": "PH-COVERAGE",
@@ -7603,6 +7657,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据探索与筛选 PRD · 3.4.8 查看统计与逐条复核",
       "deliveryScope": [
         {
           "id": "PH-COVERAGE",
@@ -7743,6 +7798,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据探索与筛选 PRD · 3.4.3 确定预测或 Agent 轨迹从哪里来",
       "deliveryScope": []
     },
     {
@@ -7935,6 +7991,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据探索与筛选 PRD · 3.4.6 检查配置、试运行与执行任务",
       "deliveryScope": [
         {
           "id": "PH-TERMS",
@@ -8073,6 +8130,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据探索与筛选 PRD · 3.4.8 查看统计与逐条复核",
       "deliveryScope": []
     },
     {
@@ -8189,6 +8247,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据探索与筛选 PRD · 3.4.10 修改配置后怎样继续",
       "deliveryScope": []
     },
     {
@@ -8330,6 +8389,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据探索与筛选 PRD · 3.4.9 选择数据、保存条件与后续使用",
       "deliveryScope": []
     },
     {
@@ -8488,6 +8548,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据导入需求说明 · 5.4 来源选择与本地文件页",
       "deliveryScope": [
         {
           "id": "PH-S3",
@@ -8670,6 +8731,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据存储 PRD · 4.2 客户存储连接页面",
       "deliveryScope": [
         {
           "id": "PH-S3",
@@ -8819,6 +8881,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据探索与筛选 PRD · 3.4.3 确定预测或 Agent 轨迹从哪里来",
       "deliveryScope": []
     },
     {
@@ -8969,6 +9032,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据存储 PRD · 4.1 平台存储桶页面",
       "deliveryScope": [
         {
           "id": "PH-S3",
@@ -9095,6 +9159,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据存储 PRD · 4.6 处理、导出与用量页面",
       "deliveryScope": []
     },
     {
@@ -9214,6 +9279,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据存储 PRD · 2.3 平台存储桶与资源文件夹",
       "deliveryScope": []
     },
     {
@@ -9397,6 +9463,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据集管理 PRD · 5.2.7 导出数据",
       "deliveryScope": [
         {
           "id": "PH-COVERAGE",
@@ -9549,6 +9616,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据集管理 PRD · 5.6 核心操作的 OpenAPI---一期暂不支持构建mcp，平台能力稳定后再考虑agent调用",
       "deliveryScope": [
         {
           "id": "PH-PRIVATE",
@@ -9673,6 +9741,7 @@
           "kind": "入口或相关界面"
         }
       ],
+      "prdSection": "数据集管理 PRD · 5.2.4 分享与权限",
       "deliveryScope": [
         {
           "id": "PH-PRIVATE",
@@ -9819,6 +9888,7 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据集管理 PRD · 3.1 用户职责与业务权限",
       "deliveryScope": []
     },
     {
@@ -9955,7 +10025,2165 @@
           "kind": "操作界面"
         }
       ],
+      "prdSection": "数据导入需求说明 · 5.11 任务进度与结果页",
       "deliveryScope": []
+    },
+    {
+      "id": "RF-MOD-CATALOG",
+      "module": "M13",
+      "name": "按来源、行业和模态检索模型",
+      "verification": [
+        "本机可运行"
+      ],
+      "relatedModules": [],
+      "relatedEntries": [],
+      "links": {
+        "functions": [
+          "F-37"
+        ],
+        "objects": [
+          "MODEL",
+          "ACL"
+        ],
+        "relations": [
+          "R-17"
+        ],
+        "workPackages": [
+          "W07"
+        ]
+      },
+      "roleScenarioGoal": {
+        "roles": "管理员、授权研发或只读成员",
+        "scenario": "选择推理资源时，供应商 API 与私有部署混在一起容易将敏感素材发错地方。",
+        "authorization": "仅有工作空间管理权限方可修改服务和默认值。",
+        "goal": "搜索别名、用途或引擎，在四组分面中交叉缩小范围；卡片与列表共用条件。",
+        "doneSignal": "搜索别名、用途或引擎，在四组分面中交叉缩小范围；卡片与列表共用条件。"
+      },
+      "entriesAndObjects": {
+        "entries": [
+          {
+            "nav": "按来源、行业和模态检索模型",
+            "url": "#studio",
+            "precondition": "仅有工作空间管理权限方可修改服务和默认值。"
+          }
+        ],
+        "managedObjects": [
+          "模型服务与修订（MODEL）",
+          "访问授权（ACL）"
+        ],
+        "scopeBoundary": "搜索别名、用途或引擎，在四组分面中交叉缩小范围；卡片与列表共用条件。 生产推理、跨租户调度与商业计费另行设计。"
+      },
+      "behavior": [
+        "搜索别名、用途或引擎，在四组分面中交叉缩小范围",
+        "卡片与列表共用条件。"
+      ],
+      "inputs": [
+        {
+          "name": "GET /models?mode&kind&industry&enabled&q",
+          "fieldKey": "GET /models?mode&kind&industry&enabled&q",
+          "type": "结构化请求",
+          "required": "是",
+          "defaultValue": "按当前上下文",
+          "rulesAndVisibility": "仅有工作空间管理权限方可修改服务和默认值。"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "按来源、行业和模态检索模型结果",
+          "type": "结构化结果",
+          "source": "GET /models?mode&kind&industry&enabled&q → items[{alias,mode,engine,enabled}]",
+          "whenAndUnit": "搜索别名、用途或引擎，在四组分面中交叉缩小范围；卡片与列表共用条件。",
+          "emptyOrFailure": "无匹配时展示清除筛选；只读用户可检索但不能改配置。"
+        }
+      ],
+      "permissionsAndExceptions": {
+        "entryVisibility": "仅有工作空间管理权限方可修改服务和默认值。",
+        "submitPermission": "仅有工作空间管理权限方可修改服务和默认值。",
+        "dataScope": "搜索别名、用途或引擎，在四组分面中交叉缩小范围；卡片与列表共用条件。 生产推理、跨租户调度与商业计费另行设计。",
+        "denialBehavior": "无匹配时展示清除筛选；只读用户可检索但不能改配置。",
+        "exceptionsAndRecovery": [
+          "无匹配时展示清除筛选；只读用户可检索但不能改配置。"
+        ]
+      },
+      "responsibilityAndEvidence": {
+        "frontend": "搜索别名、用途或引擎，在四组分面中交叉缩小范围；卡片与列表共用条件。",
+        "backendLocal": "GET /models?mode&kind&industry&enabled&q → items[{alias,mode,engine,enabled}]；工作区隔离，本机配置只保存在当前浏览器。",
+        "productionTbd": "上线前验证服务端权限与审计；一期演示不代表生产服务验证。",
+        "evidence": [
+          "src/studio/Studio.jsx",
+          "《客户Tars平台》· 模型广场；《模型list》· 策略；《tars平台功能讲解纪要》· 私有化一期"
+        ]
+      },
+      "acceptance": [
+        {
+          "type": "主路径",
+          "givenWhenThen": "搜索别名、用途或引擎，在四组分面中交叉缩小范围；卡片与列表共用条件。"
+        },
+        {
+          "type": "拒绝路径",
+          "givenWhenThen": "无匹配时展示清除筛选；只读用户可检索但不能改配置。"
+        }
+      ],
+      "reading": {
+        "example": "选择推理资源时，供应商 API 与私有部署混在一起容易将敏感素材发错地方。",
+        "flow": "搜索别名、用途或引擎，在四组分面中交叉缩小范围；卡片与列表共用条件。"
+      },
+      "screenshots": [
+        {
+          "src": "screenshots/studio-catalog.png",
+          "kind": "操作界面"
+        }
+      ],
+      "contract": "GET /models?mode&kind&industry&enabled&q → items[{alias,mode,engine,enabled}]",
+      "prdSection": "数据探索与筛选 PRD · 3.4.3 确定预测或 Agent 轨迹从哪里来；《客户Tars平台》· 运行记录+模型广场；《模型list》· 策略",
+      "deliveryScope": [
+        {
+          "id": "PH-MOD-CATALOG",
+          "phase": "一期",
+          "title": "按来源、行业和模态检索模型",
+          "rule": "搜索别名、用途或引擎，在四组分面中交叉缩小范围；卡片与列表共用条件。 生产推理、跨租户调度与商业计费另行设计。",
+          "acceptance": "无匹配时展示清除筛选；只读用户可检索但不能改配置。"
+        }
+      ]
+    },
+    {
+      "id": "RF-MOD-DETAIL",
+      "module": "M13",
+      "name": "查阅模型规格与启停状态",
+      "verification": [
+        "本机可运行"
+      ],
+      "relatedModules": [],
+      "relatedEntries": [],
+      "links": {
+        "functions": [
+          "F-37"
+        ],
+        "objects": [
+          "MODEL",
+          "ACL"
+        ],
+        "relations": [
+          "R-17"
+        ],
+        "workPackages": [
+          "W07"
+        ]
+      },
+      "roleScenarioGoal": {
+        "roles": "管理员、授权研发或只读成员",
+        "scenario": "算法接入人员需要确认谁托管模型，停用后是否影响过去的结果。",
+        "authorization": "仅有工作空间管理权限方可修改服务和默认值。",
+        "goal": "展示别名、部署框架或供应商、端点、许可与外调边界；停用立即从新任务候选中移除。",
+        "doneSignal": "展示别名、部署框架或供应商、端点、许可与外调边界；停用立即从新任务候选中移除。"
+      },
+      "entriesAndObjects": {
+        "entries": [
+          {
+            "nav": "查阅模型规格与启停状态",
+            "url": "#studio",
+            "precondition": "仅有工作空间管理权限方可修改服务和默认值。"
+          }
+        ],
+        "managedObjects": [
+          "模型服务与修订（MODEL）",
+          "访问授权（ACL）"
+        ],
+        "scopeBoundary": "展示别名、部署框架或供应商、端点、许可与外调边界；停用立即从新任务候选中移除。 生产推理、跨租户调度与商业计费另行设计。"
+      },
+      "behavior": [
+        "展示别名、部署框架或供应商、端点、许可与外调边界",
+        "停用立即从新任务候选中移除。"
+      ],
+      "inputs": [
+        {
+          "name": "PATCH /models/{alias} {enabled,expected_revision}",
+          "fieldKey": "PATCH /models/{alias} {enabled,expected_revision}",
+          "type": "结构化请求",
+          "required": "是",
+          "defaultValue": "按当前上下文",
+          "rulesAndVisibility": "仅有工作空间管理权限方可修改服务和默认值。"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "查阅模型规格与启停状态结果",
+          "type": "结构化结果",
+          "source": "PATCH /models/{alias} {enabled,expected_revision} → revision；历史任务保留快照",
+          "whenAndUnit": "展示别名、部署框架或供应商、端点、许可与外调边界；停用立即从新任务候选中移除。",
+          "emptyOrFailure": "修订冲突时拒绝覆盖；停用仍能查看规格。"
+        }
+      ],
+      "permissionsAndExceptions": {
+        "entryVisibility": "仅有工作空间管理权限方可修改服务和默认值。",
+        "submitPermission": "仅有工作空间管理权限方可修改服务和默认值。",
+        "dataScope": "展示别名、部署框架或供应商、端点、许可与外调边界；停用立即从新任务候选中移除。 生产推理、跨租户调度与商业计费另行设计。",
+        "denialBehavior": "修订冲突时拒绝覆盖；停用仍能查看规格。",
+        "exceptionsAndRecovery": [
+          "修订冲突时拒绝覆盖；停用仍能查看规格。"
+        ]
+      },
+      "responsibilityAndEvidence": {
+        "frontend": "展示别名、部署框架或供应商、端点、许可与外调边界；停用立即从新任务候选中移除。",
+        "backendLocal": "PATCH /models/{alias} {enabled,expected_revision} → revision；历史任务保留快照；工作区隔离，本机配置只保存在当前浏览器。",
+        "productionTbd": "上线前验证服务端权限与审计；一期演示不代表生产服务验证。",
+        "evidence": [
+          "src/studio/registry.js",
+          "《客户Tars平台》· 模型广场；《模型list》· 策略；《tars平台功能讲解纪要》· 私有化一期"
+        ]
+      },
+      "acceptance": [
+        {
+          "type": "主路径",
+          "givenWhenThen": "展示别名、部署框架或供应商、端点、许可与外调边界；停用立即从新任务候选中移除。"
+        },
+        {
+          "type": "拒绝路径",
+          "givenWhenThen": "修订冲突时拒绝覆盖；停用仍能查看规格。"
+        }
+      ],
+      "reading": {
+        "example": "算法接入人员需要确认谁托管模型，停用后是否影响过去的结果。",
+        "flow": "展示别名、部署框架或供应商、端点、许可与外调边界；停用立即从新任务候选中移除。"
+      },
+      "screenshots": [
+        {
+          "src": "screenshots/studio-catalog.png",
+          "kind": "操作界面"
+        }
+      ],
+      "contract": "PATCH /models/{alias} {enabled,expected_revision} → revision；历史任务保留快照",
+      "prdSection": "数据探索与筛选 PRD · 3.4.3 确定预测或 Agent 轨迹从哪里来；《客户Tars平台》· 运行记录+模型广场；《模型list》· 策略",
+      "deliveryScope": [
+        {
+          "id": "PH-MOD-DETAIL",
+          "phase": "一期",
+          "title": "查阅模型规格与启停状态",
+          "rule": "展示别名、部署框架或供应商、端点、许可与外调边界；停用立即从新任务候选中移除。 生产推理、跨租户调度与商业计费另行设计。",
+          "acceptance": "修订冲突时拒绝覆盖；停用仍能查看规格。"
+        }
+      ]
+    },
+    {
+      "id": "RF-MOD-TRY",
+      "module": "M13",
+      "name": "单条上传与模型试用",
+      "verification": [
+        "本机模拟"
+      ],
+      "relatedModules": [],
+      "relatedEntries": [],
+      "links": {
+        "functions": [
+          "F-37"
+        ],
+        "objects": [
+          "MODEL",
+          "ACL"
+        ],
+        "relations": [
+          "R-17"
+        ],
+        "workPackages": [
+          "W07"
+        ]
+      },
+      "roleScenarioGoal": {
+        "roles": "管理员、授权研发或只读成员",
+        "scenario": "采购或研发需要快速核对输入和返回格式，试用不应改动任何业务数据集。",
+        "authorization": "仅有工作空间管理权限方可修改服务和默认值。",
+        "goal": "按任务接收一张图、一段音频、单条文本或一对相似度输入；更换素材或参数即清空旧输出。",
+        "doneSignal": "按任务接收一张图、一段音频、单条文本或一对相似度输入；更换素材或参数即清空旧输出。"
+      },
+      "entriesAndObjects": {
+        "entries": [
+          {
+            "nav": "单条上传与模型试用",
+            "url": "#studio",
+            "precondition": "仅有工作空间管理权限方可修改服务和默认值。"
+          }
+        ],
+        "managedObjects": [
+          "模型服务与修订（MODEL）",
+          "访问授权（ACL）"
+        ],
+        "scopeBoundary": "按任务接收一张图、一段音频、单条文本或一对相似度输入；更换素材或参数即清空旧输出。 生产推理、跨租户调度与商业计费另行设计。"
+      },
+      "behavior": [
+        "按任务接收一张图、一段音频、单条文本或一对相似度输入",
+        "更换素材或参数即清空旧输出。"
+      ],
+      "inputs": [
+        {
+          "name": "POST /models/{alias}/try {input_ref,parameters,request_id}",
+          "fieldKey": "POST /models/{alias}/try {input_ref,parameters,request_id}",
+          "type": "结构化请求",
+          "required": "是",
+          "defaultValue": "按当前上下文",
+          "rulesAndVisibility": "仅有工作空间管理权限方可修改服务和默认值。"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "单条上传与模型试用结果",
+          "type": "结构化结果",
+          "source": "POST /models/{alias}/try {input_ref,parameters,request_id} → {result,elapsed_ms,alias}；一期本机模拟",
+          "whenAndUnit": "按任务接收一张图、一段音频、单条文本或一对相似度输入；更换素材或参数即清空旧输出。",
+          "emptyOrFailure": "拒绝空文件、类型不符与超过 25 MB 的输入；停用后不能运行。"
+        }
+      ],
+      "permissionsAndExceptions": {
+        "entryVisibility": "仅有工作空间管理权限方可修改服务和默认值。",
+        "submitPermission": "仅有工作空间管理权限方可修改服务和默认值。",
+        "dataScope": "按任务接收一张图、一段音频、单条文本或一对相似度输入；更换素材或参数即清空旧输出。 生产推理、跨租户调度与商业计费另行设计。",
+        "denialBehavior": "拒绝空文件、类型不符与超过 25 MB 的输入；停用后不能运行。",
+        "exceptionsAndRecovery": [
+          "拒绝空文件、类型不符与超过 25 MB 的输入；停用后不能运行。"
+        ]
+      },
+      "responsibilityAndEvidence": {
+        "frontend": "按任务接收一张图、一段音频、单条文本或一对相似度输入；更换素材或参数即清空旧输出。",
+        "backendLocal": "POST /models/{alias}/try {input_ref,parameters,request_id} → {result,elapsed_ms,alias}；一期本机模拟；工作区隔离，本机配置只保存在当前浏览器。",
+        "productionTbd": "上线前验证服务端权限与审计；一期演示不代表生产服务验证。",
+        "evidence": [
+          "src/studio/Studio.jsx",
+          "《客户Tars平台》· 模型广场；《模型list》· 策略；《tars平台功能讲解纪要》· 私有化一期"
+        ]
+      },
+      "acceptance": [
+        {
+          "type": "主路径",
+          "givenWhenThen": "按任务接收一张图、一段音频、单条文本或一对相似度输入；更换素材或参数即清空旧输出。"
+        },
+        {
+          "type": "拒绝路径",
+          "givenWhenThen": "拒绝空文件、类型不符与超过 25 MB 的输入；停用后不能运行。"
+        }
+      ],
+      "reading": {
+        "example": "采购或研发需要快速核对输入和返回格式，试用不应改动任何业务数据集。",
+        "flow": "按任务接收一张图、一段音频、单条文本或一对相似度输入；更换素材或参数即清空旧输出。"
+      },
+      "screenshots": [
+        {
+          "src": "screenshots/studio-trial.png",
+          "kind": "操作界面"
+        }
+      ],
+      "contract": "POST /models/{alias}/try {input_ref,parameters,request_id} → {result,elapsed_ms,alias}；一期本机模拟",
+      "prdSection": "数据探索与筛选 PRD · 3.4.3 确定预测或 Agent 轨迹从哪里来；《客户Tars平台》· 运行记录+模型广场；《模型list》· 策略",
+      "deliveryScope": [
+        {
+          "id": "PH-MOD-TRY",
+          "phase": "一期",
+          "title": "单条上传与模型试用",
+          "rule": "按任务接收一张图、一段音频、单条文本或一对相似度输入；更换素材或参数即清空旧输出。 生产推理、跨租户调度与商业计费另行设计。",
+          "acceptance": "拒绝空文件、类型不符与超过 25 MB 的输入；停用后不能运行。"
+        }
+      ]
+    },
+    {
+      "id": "RF-MOD-CONNECT",
+      "module": "M13",
+      "name": "登记部署端点或商业 API",
+      "verification": [
+        "本机可运行"
+      ],
+      "relatedModules": [],
+      "relatedEntries": [],
+      "links": {
+        "functions": [
+          "F-37"
+        ],
+        "objects": [
+          "MODEL",
+          "ACL"
+        ],
+        "relations": [
+          "R-17"
+        ],
+        "workPackages": [
+          "W07"
+        ]
+      },
+      "roleScenarioGoal": {
+        "roles": "管理员、授权研发或只读成员",
+        "scenario": "管理员需要将服务登记一次，避免集成管理与数据集任务维护两份不同配置。",
+        "authorization": "仅有工作空间管理权限方可修改服务和默认值。",
+        "goal": "先选择接入形态；部署填写区域、引擎与算力，商业 API 填厂商、密钥引用并确认外调边界。",
+        "doneSignal": "先选择接入形态；部署填写区域、引擎与算力，商业 API 填厂商、密钥引用并确认外调边界。"
+      },
+      "entriesAndObjects": {
+        "entries": [
+          {
+            "nav": "登记部署端点或商业 API",
+            "url": "#studio",
+            "precondition": "仅有工作空间管理权限方可修改服务和默认值。"
+          }
+        ],
+        "managedObjects": [
+          "模型服务与修订（MODEL）",
+          "访问授权（ACL）"
+        ],
+        "scopeBoundary": "先选择接入形态；部署填写区域、引擎与算力，商业 API 填厂商、密钥引用并确认外调边界。 生产推理、跨租户调度与商业计费另行设计。"
+      },
+      "behavior": [
+        "先选择接入形态",
+        "部署填写区域、引擎与算力，商业 API 填厂商、密钥引用并确认外调边界。"
+      ],
+      "inputs": [
+        {
+          "name": "POST /models {alias,mode,endpoint,kind,credential_ref}；workspace+alias 唯一，凭证只保存引用",
+          "fieldKey": "POST /models {alias,mode,endpoint,kind,credential_ref}；workspace+alias 唯一，凭证只保存引用",
+          "type": "结构化请求",
+          "required": "是",
+          "defaultValue": "按当前上下文",
+          "rulesAndVisibility": "仅有工作空间管理权限方可修改服务和默认值。"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "登记部署端点或商业 API结果",
+          "type": "结构化结果",
+          "source": "POST /models {alias,mode,endpoint,kind,credential_ref}；workspace+alias 唯一，凭证只保存引用",
+          "whenAndUnit": "先选择接入形态；部署填写区域、引擎与算力，商业 API 填厂商、密钥引用并确认外调边界。",
+          "emptyOrFailure": "重复别名、非 HTTPS、URL 携带凭证或缺少确认均阻止保存。"
+        }
+      ],
+      "permissionsAndExceptions": {
+        "entryVisibility": "仅有工作空间管理权限方可修改服务和默认值。",
+        "submitPermission": "仅有工作空间管理权限方可修改服务和默认值。",
+        "dataScope": "先选择接入形态；部署填写区域、引擎与算力，商业 API 填厂商、密钥引用并确认外调边界。 生产推理、跨租户调度与商业计费另行设计。",
+        "denialBehavior": "重复别名、非 HTTPS、URL 携带凭证或缺少确认均阻止保存。",
+        "exceptionsAndRecovery": [
+          "重复别名、非 HTTPS、URL 携带凭证或缺少确认均阻止保存。"
+        ]
+      },
+      "responsibilityAndEvidence": {
+        "frontend": "先选择接入形态；部署填写区域、引擎与算力，商业 API 填厂商、密钥引用并确认外调边界。",
+        "backendLocal": "POST /models {alias,mode,endpoint,kind,credential_ref}；workspace+alias 唯一，凭证只保存引用；工作区隔离，本机配置只保存在当前浏览器。",
+        "productionTbd": "上线前验证服务端权限与审计；一期演示不代表生产服务验证。",
+        "evidence": [
+          "src/studio/registry.js",
+          "《客户Tars平台》· 模型广场；《模型list》· 策略；《tars平台功能讲解纪要》· 私有化一期"
+        ]
+      },
+      "acceptance": [
+        {
+          "type": "主路径",
+          "givenWhenThen": "先选择接入形态；部署填写区域、引擎与算力，商业 API 填厂商、密钥引用并确认外调边界。"
+        },
+        {
+          "type": "拒绝路径",
+          "givenWhenThen": "重复别名、非 HTTPS、URL 携带凭证或缺少确认均阻止保存。"
+        }
+      ],
+      "reading": {
+        "example": "管理员需要将服务登记一次，避免集成管理与数据集任务维护两份不同配置。",
+        "flow": "先选择接入形态；部署填写区域、引擎与算力，商业 API 填厂商、密钥引用并确认外调边界。"
+      },
+      "screenshots": [
+        {
+          "src": "screenshots/studio-catalog.png",
+          "kind": "操作界面"
+        }
+      ],
+      "contract": "POST /models {alias,mode,endpoint,kind,credential_ref}；workspace+alias 唯一，凭证只保存引用",
+      "prdSection": "数据探索与筛选 PRD · 3.4.3 确定预测或 Agent 轨迹从哪里来；《客户Tars平台》· 运行记录+模型广场；《模型list》· 策略",
+      "deliveryScope": [
+        {
+          "id": "PH-MOD-CONNECT",
+          "phase": "一期",
+          "title": "登记部署端点或商业 API",
+          "rule": "先选择接入形态；部署填写区域、引擎与算力，商业 API 填厂商、密钥引用并确认外调边界。 生产推理、跨租户调度与商业计费另行设计。",
+          "acceptance": "重复别名、非 HTTPS、URL 携带凭证或缺少确认均阻止保存。"
+        }
+      ]
+    },
+    {
+      "id": "RF-MOD-DEFAULT",
+      "module": "M13",
+      "name": "设置工作空间默认模型",
+      "verification": [
+        "本机可运行"
+      ],
+      "relatedModules": [],
+      "relatedEntries": [],
+      "links": {
+        "functions": [
+          "F-37"
+        ],
+        "objects": [
+          "MODEL",
+          "ACL"
+        ],
+        "relations": [
+          "R-17"
+        ],
+        "workPackages": [
+          "W07"
+        ]
+      },
+      "roleScenarioGoal": {
+        "roles": "管理员、授权研发或只读成员",
+        "scenario": "项目成员每次新建任务都手选模型，容易用错模态或已停服务。",
+        "authorization": "仅有工作空间管理权限方可修改服务和默认值。",
+        "goal": "管理员按图像、视觉向量、多模态、文本与语音设置；新任务只取兼容且启用的服务。",
+        "doneSignal": "管理员按图像、视觉向量、多模态、文本与语音设置；新任务只取兼容且启用的服务。"
+      },
+      "entriesAndObjects": {
+        "entries": [
+          {
+            "nav": "设置工作空间默认模型",
+            "url": "#studio",
+            "precondition": "仅有工作空间管理权限方可修改服务和默认值。"
+          }
+        ],
+        "managedObjects": [
+          "模型服务与修订（MODEL）",
+          "访问授权（ACL）"
+        ],
+        "scopeBoundary": "管理员按图像、视觉向量、多模态、文本与语音设置；新任务只取兼容且启用的服务。 生产推理、跨租户调度与商业计费另行设计。"
+      },
+      "behavior": [
+        "管理员按图像、视觉向量、多模态、文本与语音设置",
+        "新任务只取兼容且启用的服务。"
+      ],
+      "inputs": [
+        {
+          "name": "PUT /workspaces/{id}/model-defaults/{kind} {alias}；工作空间与任务类型构成唯一键",
+          "fieldKey": "PUT /workspaces/{id}/model-defaults/{kind} {alias}；工作空间与任务类型构成唯一键",
+          "type": "结构化请求",
+          "required": "是",
+          "defaultValue": "按当前上下文",
+          "rulesAndVisibility": "仅有工作空间管理权限方可修改服务和默认值。"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "设置工作空间默认模型结果",
+          "type": "结构化结果",
+          "source": "PUT /workspaces/{id}/model-defaults/{kind} {alias}；工作空间与任务类型构成唯一键",
+          "whenAndUnit": "管理员按图像、视觉向量、多模态、文本与语音设置；新任务只取兼容且启用的服务。",
+          "emptyOrFailure": "默认服务停用时回退到可用候选，历史执行不重写。"
+        }
+      ],
+      "permissionsAndExceptions": {
+        "entryVisibility": "仅有工作空间管理权限方可修改服务和默认值。",
+        "submitPermission": "仅有工作空间管理权限方可修改服务和默认值。",
+        "dataScope": "管理员按图像、视觉向量、多模态、文本与语音设置；新任务只取兼容且启用的服务。 生产推理、跨租户调度与商业计费另行设计。",
+        "denialBehavior": "默认服务停用时回退到可用候选，历史执行不重写。",
+        "exceptionsAndRecovery": [
+          "默认服务停用时回退到可用候选，历史执行不重写。"
+        ]
+      },
+      "responsibilityAndEvidence": {
+        "frontend": "管理员按图像、视觉向量、多模态、文本与语音设置；新任务只取兼容且启用的服务。",
+        "backendLocal": "PUT /workspaces/{id}/model-defaults/{kind} {alias}；工作空间与任务类型构成唯一键；工作区隔离，本机配置只保存在当前浏览器。",
+        "productionTbd": "上线前验证服务端权限与审计；一期演示不代表生产服务验证。",
+        "evidence": [
+          "src/studio/registry.js",
+          "《客户Tars平台》· 模型广场；《模型list》· 策略；《tars平台功能讲解纪要》· 私有化一期"
+        ]
+      },
+      "acceptance": [
+        {
+          "type": "主路径",
+          "givenWhenThen": "管理员按图像、视觉向量、多模态、文本与语音设置；新任务只取兼容且启用的服务。"
+        },
+        {
+          "type": "拒绝路径",
+          "givenWhenThen": "默认服务停用时回退到可用候选，历史执行不重写。"
+        }
+      ],
+      "reading": {
+        "example": "项目成员每次新建任务都手选模型，容易用错模态或已停服务。",
+        "flow": "管理员按图像、视觉向量、多模态、文本与语音设置；新任务只取兼容且启用的服务。"
+      },
+      "screenshots": [
+        {
+          "src": "screenshots/studio-catalog.png",
+          "kind": "操作界面"
+        }
+      ],
+      "contract": "PUT /workspaces/{id}/model-defaults/{kind} {alias}；工作空间与任务类型构成唯一键",
+      "prdSection": "数据探索与筛选 PRD · 3.4.3 确定预测或 Agent 轨迹从哪里来；《客户Tars平台》· 运行记录+模型广场；《模型list》· 策略",
+      "deliveryScope": [
+        {
+          "id": "PH-MOD-DEFAULT",
+          "phase": "一期",
+          "title": "设置工作空间默认模型",
+          "rule": "管理员按图像、视觉向量、多模态、文本与语音设置；新任务只取兼容且启用的服务。 生产推理、跨租户调度与商业计费另行设计。",
+          "acceptance": "默认服务停用时回退到可用候选，历史执行不重写。"
+        }
+      ]
+    },
+    {
+      "id": "RF-SCENE-GUIDE",
+      "module": "M13",
+      "name": "按行业切换销售与研发导览",
+      "verification": [
+        "本机可运行"
+      ],
+      "relatedModules": [],
+      "relatedEntries": [],
+      "links": {
+        "functions": [
+          "F-02"
+        ],
+        "objects": [
+          "DS",
+          "ACL"
+        ],
+        "relations": [
+          "R-08"
+        ],
+        "workPackages": [
+          "W02"
+        ]
+      },
+      "roleScenarioGoal": {
+        "roles": "管理员、授权研发或只读成员",
+        "scenario": "客户无法判断演示工作空间里的哪一组数据与其业务有关。",
+        "authorization": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。",
+        "goal": "选择行业后默认聚焦代表集；导览可折叠、切换视角，或沿样本、统计、难例、模型路径跳转。",
+        "doneSignal": "选择行业后默认聚焦代表集；导览可折叠、切换视角，或沿样本、统计、难例、模型路径跳转。"
+      },
+      "entriesAndObjects": {
+        "entries": [
+          {
+            "nav": "按行业切换销售与研发导览",
+            "url": "#catalog",
+            "precondition": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。"
+          }
+        ],
+        "managedObjects": [
+          "DS（数据集）",
+          "ACL（访问授权）"
+        ],
+        "scopeBoundary": "选择行业后默认聚焦代表集；导览可折叠、切换视角，或沿样本、统计、难例、模型路径跳转。 不修改原始资源。"
+      },
+      "behavior": [
+        "选择行业后默认聚焦代表集",
+        "导览可折叠、切换视角，或沿样本、统计、难例、模型路径跳转。"
+      ],
+      "inputs": [
+        {
+          "name": "industry_id",
+          "fieldKey": "industry_id",
+          "type": "结构化请求",
+          "required": "是",
+          "defaultValue": "按当前上下文",
+          "rulesAndVisibility": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "按行业切换销售与研发导览结果",
+          "type": "结构化结果",
+          "source": "industry_id → dataset_ids[],model_alias,steps[]；显示名单与可读目录取交集",
+          "whenAndUnit": "选择行业后默认聚焦代表集；导览可折叠、切换视角，或沿样本、统计、难例、模型路径跳转。",
+          "emptyOrFailure": "无权访问的代表集不生成入口；全部行业恢复完整授权目录。"
+        }
+      ],
+      "permissionsAndExceptions": {
+        "entryVisibility": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。",
+        "submitPermission": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。",
+        "dataScope": "选择行业后默认聚焦代表集；导览可折叠、切换视角，或沿样本、统计、难例、模型路径跳转。 不修改原始资源。",
+        "denialBehavior": "无权访问的代表集不生成入口；全部行业恢复完整授权目录。",
+        "exceptionsAndRecovery": [
+          "无权访问的代表集不生成入口；全部行业恢复完整授权目录。"
+        ]
+      },
+      "responsibilityAndEvidence": {
+        "frontend": "选择行业后默认聚焦代表集；导览可折叠、切换视角，或沿样本、统计、难例、模型路径跳转。",
+        "backendLocal": "industry_id → dataset_ids[],model_alias,steps[]；显示名单与可读目录取交集；工作区隔离，本机配置只保存在当前浏览器。",
+        "productionTbd": "上线前验证服务端权限与审计；一期演示不代表生产服务验证。",
+        "evidence": [
+          "src/studio/industry.js",
+          "PRD-DS §5 · 按行业切换销售与研发导览"
+        ]
+      },
+      "acceptance": [
+        {
+          "type": "主路径",
+          "givenWhenThen": "选择行业后默认聚焦代表集；导览可折叠、切换视角，或沿样本、统计、难例、模型路径跳转。"
+        },
+        {
+          "type": "拒绝路径",
+          "givenWhenThen": "无权访问的代表集不生成入口；全部行业恢复完整授权目录。"
+        }
+      ],
+      "reading": {
+        "example": "客户无法判断演示工作空间里的哪一组数据与其业务有关。",
+        "flow": "选择行业后默认聚焦代表集；导览可折叠、切换视角，或沿样本、统计、难例、模型路径跳转。"
+      },
+      "screenshots": [
+        {
+          "src": "screenshots/industry-guide.png",
+          "kind": "操作界面"
+        }
+      ],
+      "contract": "industry_id → dataset_ids[],model_alias,steps[]；显示名单与可读目录取交集",
+      "prdSection": "数据探索与筛选 PRD · 2.1 一些工作场景例子",
+      "deliveryScope": [
+        {
+          "id": "PH-SCENE-GUIDE",
+          "phase": "一期",
+          "title": "按行业切换销售与研发导览",
+          "rule": "选择行业后默认聚焦代表集；导览可折叠、切换视角，或沿样本、统计、难例、模型路径跳转。 不修改原始资源。",
+          "acceptance": "无权访问的代表集不生成入口；全部行业恢复完整授权目录。"
+        }
+      ]
+    },
+    {
+      "id": "RF-SCENE-ROBOT",
+      "module": "M13",
+      "name": "双臂 Episode 回放与状态核对",
+      "verification": [
+        "本机可运行"
+      ],
+      "relatedModules": [],
+      "relatedEntries": [],
+      "links": {
+        "functions": [
+          "F-12",
+          "F-22",
+          "F-14"
+        ],
+        "objects": [
+          "RES",
+          "ANN",
+          "ITEM",
+          "FIELD"
+        ],
+        "relations": [
+          "R-06",
+          "R-14",
+          "R-15",
+          "R-18"
+        ],
+        "workPackages": [
+          "W04"
+        ]
+      },
+      "roleScenarioGoal": {
+        "roles": "管理员、授权研发或只读成员",
+        "scenario": "机器人数据工程师需要定位夹爪何时张开；仅凭任务结果无法找到掉落时刻。",
+        "authorization": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。",
+        "goal": "并排播放前视与腕部，拖动同一时间轴查看帧号与左右关节；按结果筛出掉落轨迹。",
+        "doneSignal": "并排播放前视与腕部，拖动同一时间轴查看帧号与左右关节；按结果筛出掉落轨迹。"
+      },
+      "entriesAndObjects": {
+        "entries": [
+          {
+            "nav": "双臂 Episode 回放与状态核对",
+            "url": "#browse?dataset=ds_embodied_episodes&subset=episodes",
+            "precondition": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。"
+          }
+        ],
+        "managedObjects": [
+          "资源引用（RES）",
+          "样本标注层（ANN）",
+          "样本与修订（ITEM）",
+          "字段规则与布局（FIELD）"
+        ],
+        "scopeBoundary": "并排播放前视与腕部，拖动同一时间轴查看帧号与左右关节；按结果筛出掉落轨迹。 不修改原始资源。"
+      },
+      "behavior": [
+        "并排播放前视与腕部，拖动同一时间轴查看帧号与左右关节",
+        "按结果筛出掉落轨迹。"
+      ],
+      "inputs": [
+        {
+          "name": "episode_index + frame_index",
+          "fieldKey": "episode_index + frame_index",
+          "type": "结构化请求",
+          "required": "是",
+          "defaultValue": "按当前上下文",
+          "rulesAndVisibility": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "双臂 Episode 回放与状态核对结果",
+          "type": "结构化结果",
+          "source": "episode_index + frame_index → timestamp,left_joint_rad,right_joint_rad,gripper；原始记录只读",
+          "whenAndUnit": "并排播放前视与腕部，拖动同一时间轴查看帧号与左右关节；按结果筛出掉落轨迹。",
+          "emptyOrFailure": "未记录的状态保留缺失值；此处预置 LeRobot 式字段，不提供通用机器人设备接入。"
+        }
+      ],
+      "permissionsAndExceptions": {
+        "entryVisibility": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。",
+        "submitPermission": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。",
+        "dataScope": "并排播放前视与腕部，拖动同一时间轴查看帧号与左右关节；按结果筛出掉落轨迹。 不修改原始资源。",
+        "denialBehavior": "未记录的状态保留缺失值；此处预置 LeRobot 式字段，不提供通用机器人设备接入。",
+        "exceptionsAndRecovery": [
+          "未记录的状态保留缺失值；此处预置 LeRobot 式字段，不提供通用机器人设备接入。"
+        ]
+      },
+      "responsibilityAndEvidence": {
+        "frontend": "并排播放前视与腕部，拖动同一时间轴查看帧号与左右关节；按结果筛出掉落轨迹。",
+        "backendLocal": "episode_index + frame_index → timestamp,left_joint_rad,right_joint_rad,gripper；原始记录只读；工作区隔离，本机配置只保存在当前浏览器。",
+        "productionTbd": "上线前验证服务端权限与审计；一期演示不代表生产服务验证。",
+        "evidence": [
+          "src/studio/industry.js",
+          "PRD-DS §5 · 双臂 Episode 回放与状态核对"
+        ]
+      },
+      "acceptance": [
+        {
+          "type": "主路径",
+          "givenWhenThen": "并排播放前视与腕部，拖动同一时间轴查看帧号与左右关节；按结果筛出掉落轨迹。"
+        },
+        {
+          "type": "拒绝路径",
+          "givenWhenThen": "未记录的状态保留缺失值；此处预置 LeRobot 式字段，不提供通用机器人设备接入。"
+        }
+      ],
+      "reading": {
+        "example": "机器人数据工程师需要定位夹爪何时张开；仅凭任务结果无法找到掉落时刻。",
+        "flow": "并排播放前视与腕部，拖动同一时间轴查看帧号与左右关节；按结果筛出掉落轨迹。"
+      },
+      "screenshots": [
+        {
+          "src": "screenshots/industry-robot.png",
+          "kind": "操作界面"
+        }
+      ],
+      "contract": "episode_index + frame_index → timestamp,left_joint_rad,right_joint_rad,gripper；原始记录只读",
+      "prdSection": "数据探索与筛选 PRD · 3.1.5 单条明细视图",
+      "deliveryScope": [
+        {
+          "id": "PH-SCENE-ROBOT",
+          "phase": "一期",
+          "title": "双臂 Episode 回放与状态核对",
+          "rule": "并排播放前视与腕部，拖动同一时间轴查看帧号与左右关节；按结果筛出掉落轨迹。 不修改原始资源。",
+          "acceptance": "未记录的状态保留缺失值；此处预置 LeRobot 式字段，不提供通用机器人设备接入。"
+        }
+      ]
+    },
+    {
+      "id": "RF-SCENE-CT",
+      "module": "M13",
+      "name": "复核脱敏 CT 局部切片与报告",
+      "verification": [
+        "本机可运行"
+      ],
+      "relatedModules": [],
+      "relatedEntries": [],
+      "links": {
+        "functions": [
+          "F-12",
+          "F-22",
+          "F-14"
+        ],
+        "objects": [
+          "RES",
+          "ANN",
+          "ITEM",
+          "FIELD"
+        ],
+        "relations": [
+          "R-06",
+          "R-14",
+          "R-15",
+          "R-18"
+        ],
+        "workPackages": [
+          "W04"
+        ]
+      },
+      "roleScenarioGoal": {
+        "roles": "管理员、授权研发或只读成员",
+        "scenario": "影像质检人员需要将缺失的预测框与真值、属性和报告逐一核对。",
+        "authorization": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。",
+        "goal": "打开切片叠加真值与预测，按病灶属性下钻；报告和框均明确为教学示例。",
+        "doneSignal": "打开切片叠加真值与预测，按病灶属性下钻；报告和框均明确为教学示例。"
+      },
+      "entriesAndObjects": {
+        "entries": [
+          {
+            "nav": "复核脱敏 CT 局部切片与报告",
+            "url": "#browse?dataset=ds_medical_ct_nodule&subset=nodules",
+            "precondition": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。"
+          }
+        ],
+        "managedObjects": [
+          "资源引用（RES）",
+          "样本标注层（ANN）",
+          "样本与修订（ITEM）",
+          "字段规则与布局（FIELD）"
+        ],
+        "scopeBoundary": "打开切片叠加真值与预测，按病灶属性下钻；报告和框均明确为教学示例。 不修改原始资源。"
+      },
+      "behavior": [
+        "打开切片叠加真值与预测，按病灶属性下钻",
+        "报告和框均明确为教学示例。"
+      ],
+      "inputs": [
+        {
+          "name": "sample_id",
+          "fieldKey": "sample_id",
+          "type": "结构化请求",
+          "required": "是",
+          "defaultValue": "按当前上下文",
+          "rulesAndVisibility": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "复核脱敏 CT 局部切片与报告结果",
+          "type": "结构化结果",
+          "source": "sample_id → slice_ref,report,nodule_reference,nodule_prediction；框为归一化 xywh",
+          "whenAndUnit": "打开切片叠加真值与预测，按病灶属性下钻；报告和框均明确为教学示例。",
+          "emptyOrFailure": "没有预测框仍保留真值和样本；无权用户不能访问。演示不提供临床判断。"
+        }
+      ],
+      "permissionsAndExceptions": {
+        "entryVisibility": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。",
+        "submitPermission": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。",
+        "dataScope": "打开切片叠加真值与预测，按病灶属性下钻；报告和框均明确为教学示例。 不修改原始资源。",
+        "denialBehavior": "没有预测框仍保留真值和样本；无权用户不能访问。演示不提供临床判断。",
+        "exceptionsAndRecovery": [
+          "没有预测框仍保留真值和样本；无权用户不能访问。演示不提供临床判断。"
+        ]
+      },
+      "responsibilityAndEvidence": {
+        "frontend": "打开切片叠加真值与预测，按病灶属性下钻；报告和框均明确为教学示例。",
+        "backendLocal": "sample_id → slice_ref,report,nodule_reference,nodule_prediction；框为归一化 xywh；工作区隔离，本机配置只保存在当前浏览器。",
+        "productionTbd": "上线前验证服务端权限与审计；一期演示不代表生产服务验证。",
+        "evidence": [
+          "src/studio/industry.js",
+          "PRD-DS §5 · 复核脱敏 CT 局部切片与报告"
+        ]
+      },
+      "acceptance": [
+        {
+          "type": "主路径",
+          "givenWhenThen": "打开切片叠加真值与预测，按病灶属性下钻；报告和框均明确为教学示例。"
+        },
+        {
+          "type": "拒绝路径",
+          "givenWhenThen": "没有预测框仍保留真值和样本；无权用户不能访问。演示不提供临床判断。"
+        }
+      ],
+      "reading": {
+        "example": "影像质检人员需要将缺失的预测框与真值、属性和报告逐一核对。",
+        "flow": "打开切片叠加真值与预测，按病灶属性下钻；报告和框均明确为教学示例。"
+      },
+      "screenshots": [
+        {
+          "src": "screenshots/industry-ct.png",
+          "kind": "操作界面"
+        }
+      ],
+      "contract": "sample_id → slice_ref,report,nodule_reference,nodule_prediction；框为归一化 xywh",
+      "prdSection": "数据探索与筛选 PRD · 3.1.4 预标注结果分析统计",
+      "deliveryScope": [
+        {
+          "id": "PH-SCENE-CT",
+          "phase": "一期",
+          "title": "复核脱敏 CT 局部切片与报告",
+          "rule": "打开切片叠加真值与预测，按病灶属性下钻；报告和框均明确为教学示例。 不修改原始资源。",
+          "acceptance": "没有预测框仍保留真值和样本；无权用户不能访问。演示不提供临床判断。"
+        }
+      ]
+    },
+    {
+      "id": "RF-SPEC-READ",
+      "module": "M13",
+      "name": "就地查看结构化研发需求",
+      "verification": [
+        "本机可运行"
+      ],
+      "relatedModules": [],
+      "relatedEntries": [],
+      "links": {
+        "functions": [
+          "F-02"
+        ],
+        "objects": [
+          "DS",
+          "ACL"
+        ],
+        "relations": [
+          "R-08"
+        ],
+        "workPackages": [
+          "W02"
+        ]
+      },
+      "roleScenarioGoal": {
+        "roles": "管理员、授权研发或只读成员",
+        "scenario": "研发面对相似按钮时容易误解权限、统计分母或空态含义。",
+        "authorization": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。",
+        "goal": "开关显示数字锚点；未开启也可从本页需求或 Tooltip 打开。抽屉支持键盘翻页与回到原操作。",
+        "doneSignal": "开关显示数字锚点；未开启也可从本页需求或 Tooltip 打开。抽屉支持键盘翻页与回到原操作。"
+      },
+      "entriesAndObjects": {
+        "entries": [
+          {
+            "nav": "就地查看结构化研发需求",
+            "url": "#catalog",
+            "precondition": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。"
+          }
+        ],
+        "managedObjects": [
+          "DS（数据集）",
+          "ACL（访问授权）"
+        ],
+        "scopeBoundary": "开关显示数字锚点；未开启也可从本页需求或 Tooltip 打开。抽屉支持键盘翻页与回到原操作。 不修改原始资源。"
+      },
+      "behavior": [
+        "开关显示数字锚点",
+        "未开启也可从本页需求或 Tooltip 打开。抽屉支持键盘翻页与回到原操作。"
+      ],
+      "inputs": [
+        {
+          "name": "feature_id",
+          "fieldKey": "feature_id",
+          "type": "结构化请求",
+          "required": "是",
+          "defaultValue": "按当前上下文",
+          "rulesAndVisibility": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "就地查看结构化研发需求结果",
+          "type": "结构化结果",
+          "source": "feature_id → roleScenarioGoal,behavior,responsibilityAndEvidence,links；静态功能表不写业务状态",
+          "whenAndUnit": "开关显示数字锚点；未开启也可从本页需求或 Tooltip 打开。抽屉支持键盘翻页与回到原操作。",
+          "emptyOrFailure": "无特定操作匹配时转到当前模块说明，可从列表选择目标。"
+        }
+      ],
+      "permissionsAndExceptions": {
+        "entryVisibility": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。",
+        "submitPermission": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。",
+        "dataScope": "开关显示数字锚点；未开启也可从本页需求或 Tooltip 打开。抽屉支持键盘翻页与回到原操作。 不修改原始资源。",
+        "denialBehavior": "无特定操作匹配时转到当前模块说明，可从列表选择目标。",
+        "exceptionsAndRecovery": [
+          "无特定操作匹配时转到当前模块说明，可从列表选择目标。"
+        ]
+      },
+      "responsibilityAndEvidence": {
+        "frontend": "开关显示数字锚点；未开启也可从本页需求或 Tooltip 打开。抽屉支持键盘翻页与回到原操作。",
+        "backendLocal": "feature_id → roleScenarioGoal,behavior,responsibilityAndEvidence,links；静态功能表不写业务状态；工作区隔离，本机配置只保存在当前浏览器。",
+        "productionTbd": "上线前验证服务端权限与审计；一期演示不代表生产服务验证。",
+        "evidence": [
+          "src/studio/Requirements.jsx",
+          "PRD-DS §5 · 就地查看结构化研发需求"
+        ]
+      },
+      "acceptance": [
+        {
+          "type": "主路径",
+          "givenWhenThen": "开关显示数字锚点；未开启也可从本页需求或 Tooltip 打开。抽屉支持键盘翻页与回到原操作。"
+        },
+        {
+          "type": "拒绝路径",
+          "givenWhenThen": "无特定操作匹配时转到当前模块说明，可从列表选择目标。"
+        }
+      ],
+      "reading": {
+        "example": "研发面对相似按钮时容易误解权限、统计分母或空态含义。",
+        "flow": "开关显示数字锚点；未开启也可从本页需求或 Tooltip 打开。抽屉支持键盘翻页与回到原操作。"
+      },
+      "screenshots": [
+        {
+          "src": "screenshots/feature-spec.png",
+          "kind": "操作界面"
+        }
+      ],
+      "contract": "feature_id → roleScenarioGoal,behavior,responsibilityAndEvidence,links；静态功能表不写业务状态",
+      "prdSection": "数据集管理 PRD · 6.1.4 视觉稿与交互交付说明",
+      "deliveryScope": [
+        {
+          "id": "PH-SPEC-READ",
+          "phase": "一期",
+          "title": "就地查看结构化研发需求",
+          "rule": "开关显示数字锚点；未开启也可从本页需求或 Tooltip 打开。抽屉支持键盘翻页与回到原操作。 不修改原始资源。",
+          "acceptance": "无特定操作匹配时转到当前模块说明，可从列表选择目标。"
+        }
+      ]
+    },
+    {
+      "id": "RF-PRE-STATS",
+      "module": "M05",
+      "name": "标注结果按属性下钻、回看与导出",
+      "verification": [
+        "本机可运行"
+      ],
+      "relatedModules": [],
+      "relatedEntries": [],
+      "links": {
+        "functions": [
+          "F-24"
+        ],
+        "objects": [
+          "PRED",
+          "ANN",
+          "ITEM"
+        ],
+        "relations": [
+          "R-18"
+        ],
+        "workPackages": [
+          "W07"
+        ]
+      },
+      "roleScenarioGoal": {
+        "roles": "管理员、授权研发或只读成员",
+        "scenario": "运营只看总目标数无法定位哪些样本需要复核，多目标样本还可能被重复计算。",
+        "authorization": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。",
+        "goal": "组合类别、对象属性、上下文与置信度；回浏览按样本去重，JSONL 每行一条命中实例。",
+        "doneSignal": "组合类别、对象属性、上下文与置信度；回浏览按样本去重，JSONL 每行一条命中实例。"
+      },
+      "entriesAndObjects": {
+        "entries": [
+          {
+            "nav": "标注结果按属性下钻、回看与导出",
+            "url": "#e_annotations",
+            "precondition": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。"
+          }
+        ],
+        "managedObjects": [
+          "预标注方案及结果（PRED）",
+          "样本标注层（ANN）",
+          "样本与修订（ITEM）"
+        ],
+        "scopeBoundary": "组合类别、对象属性、上下文与置信度；回浏览按样本去重，JSONL 每行一条命中实例。 不修改原始资源。"
+      },
+      "behavior": [
+        "组合类别、对象属性、上下文与置信度",
+        "回浏览按样本去重，JSONL 每行一条命中实例。"
+      ],
+      "inputs": [
+        {
+          "name": "orient.annotation_stats.v1：coverage、objects、classifications、relations、cross_tabs；scope 固定版本和子集",
+          "fieldKey": "orient.annotation_stats.v1：coverage、objects、classifications、relations、cross_tabs；scope 固定版本和子集",
+          "type": "结构化请求",
+          "required": "是",
+          "defaultValue": "按当前上下文",
+          "rulesAndVisibility": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "标注结果按属性下钻、回看与导出结果",
+          "type": "结构化结果",
+          "source": "orient.annotation_stats.v1：coverage、objects、classifications、relations、cross_tabs；scope 固定版本和子集",
+          "whenAndUnit": "组合类别、对象属性、上下文与置信度；回浏览按样本去重，JSONL 每行一条命中实例。",
+          "emptyOrFailure": "没有标注与推理失败分开；空结果导出空明细，不改变任务记录。"
+        }
+      ],
+      "permissionsAndExceptions": {
+        "entryVisibility": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。",
+        "submitPermission": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。",
+        "dataScope": "组合类别、对象属性、上下文与置信度；回浏览按样本去重，JSONL 每行一条命中实例。 不修改原始资源。",
+        "denialBehavior": "没有标注与推理失败分开；空结果导出空明细，不改变任务记录。",
+        "exceptionsAndRecovery": [
+          "没有标注与推理失败分开；空结果导出空明细，不改变任务记录。"
+        ]
+      },
+      "responsibilityAndEvidence": {
+        "frontend": "组合类别、对象属性、上下文与置信度；回浏览按样本去重，JSONL 每行一条命中实例。",
+        "backendLocal": "orient.annotation_stats.v1：coverage、objects、classifications、relations、cross_tabs；scope 固定版本和子集；工作区隔离，本机配置只保存在当前浏览器。",
+        "productionTbd": "上线前验证服务端权限与审计；一期演示不代表生产服务验证。",
+        "evidence": [
+          "src/ontology/annotationStats.js",
+          "PRD-DS §5 · 标注结果按属性下钻、回看与导出"
+        ]
+      },
+      "acceptance": [
+        {
+          "type": "主路径",
+          "givenWhenThen": "组合类别、对象属性、上下文与置信度；回浏览按样本去重，JSONL 每行一条命中实例。"
+        },
+        {
+          "type": "拒绝路径",
+          "givenWhenThen": "没有标注与推理失败分开；空结果导出空明细，不改变任务记录。"
+        }
+      ],
+      "reading": {
+        "example": "运营只看总目标数无法定位哪些样本需要复核，多目标样本还可能被重复计算。",
+        "flow": "组合类别、对象属性、上下文与置信度；回浏览按样本去重，JSONL 每行一条命中实例。"
+      },
+      "screenshots": [
+        {
+          "src": "screenshots/annotation-stats-red.png",
+          "kind": "操作界面"
+        }
+      ],
+      "contract": "orient.annotation_stats.v1：coverage、objects、classifications、relations、cross_tabs；scope 固定版本和子集",
+      "prdSection": "数据探索与筛选 PRD · 3.1.4 预标注结果分析统计",
+      "deliveryScope": [
+        {
+          "id": "PH-PRE-STATS",
+          "phase": "一期",
+          "title": "标注结果按属性下钻、回看与导出",
+          "rule": "组合类别、对象属性、上下文与置信度；回浏览按样本去重，JSONL 每行一条命中实例。 不修改原始资源。",
+          "acceptance": "没有标注与推理失败分开；空结果导出空明细，不改变任务记录。"
+        }
+      ]
+    },
+    {
+      "id": "RF-EXP-SIMILAR",
+      "module": "M03",
+      "name": "按种子样本查找相似数据",
+      "verification": [
+        "本机可运行"
+      ],
+      "relatedModules": [],
+      "relatedEntries": [],
+      "links": {
+        "functions": [
+          "F-50"
+        ],
+        "objects": [
+          "IDX",
+          "ITEM",
+          "FIELD"
+        ],
+        "relations": [
+          "R-40",
+          "R-41"
+        ],
+        "workPackages": [
+          "W09"
+        ]
+      },
+      "roleScenarioGoal": {
+        "roles": "管理员、授权研发或只读成员",
+        "scenario": "复核一条疑似失败数据后，逐行人工寻找相近样本成本过高。",
+        "authorization": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。",
+        "goal": "选择种子样本与兼容输入字段；返回相近成员，用固定选择范围交给后续任务。",
+        "doneSignal": "选择种子样本与兼容输入字段；返回相近成员，用固定选择范围交给后续任务。"
+      },
+      "entriesAndObjects": {
+        "entries": [
+          {
+            "nav": "按种子样本查找相似数据",
+            "url": "#browse",
+            "precondition": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。"
+          }
+        ],
+        "managedObjects": [
+          "向量索引与二维画布（IDX）",
+          "样本与修订（ITEM）",
+          "字段规则与布局（FIELD）"
+        ],
+        "scopeBoundary": "选择种子样本与兼容输入字段；返回相近成员，用固定选择范围交给后续任务。 不修改原始资源。"
+      },
+      "behavior": [
+        "选择种子样本与兼容输入字段",
+        "返回相近成员，用固定选择范围交给后续任务。"
+      ],
+      "inputs": [
+        {
+          "name": "dataset_id,version,subset,seed_id,index_id",
+          "fieldKey": "dataset_id,version,subset,seed_id,index_id",
+          "type": "结构化请求",
+          "required": "是",
+          "defaultValue": "按当前上下文",
+          "rulesAndVisibility": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "按种子样本查找相似数据结果",
+          "type": "结构化结果",
+          "source": "dataset_id,version,subset,seed_id,index_id → ranked_sample_ids；索引范围与字段须一致",
+          "whenAndUnit": "选择种子样本与兼容输入字段；返回相近成员，用固定选择范围交给后续任务。",
+          "emptyOrFailure": "缺少索引或不兼容时提示生成素材；不将相似度当作错误结论。"
+        }
+      ],
+      "permissionsAndExceptions": {
+        "entryVisibility": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。",
+        "submitPermission": "读取须符合当前数据集、版本与资源授权；本操作不扩大权限。",
+        "dataScope": "选择种子样本与兼容输入字段；返回相近成员，用固定选择范围交给后续任务。 不修改原始资源。",
+        "denialBehavior": "缺少索引或不兼容时提示生成素材；不将相似度当作错误结论。",
+        "exceptionsAndRecovery": [
+          "缺少索引或不兼容时提示生成素材；不将相似度当作错误结论。"
+        ]
+      },
+      "responsibilityAndEvidence": {
+        "frontend": "选择种子样本与兼容输入字段；返回相近成员，用固定选择范围交给后续任务。",
+        "backendLocal": "dataset_id,version,subset,seed_id,index_id → ranked_sample_ids；索引范围与字段须一致；工作区隔离，本机配置只保存在当前浏览器。",
+        "productionTbd": "上线前验证服务端权限与审计；一期演示不代表生产服务验证。",
+        "evidence": [
+          "src/SimilarAction.jsx",
+          "PRD-DS §5 · 按种子样本查找相似数据"
+        ]
+      },
+      "acceptance": [
+        {
+          "type": "主路径",
+          "givenWhenThen": "选择种子样本与兼容输入字段；返回相近成员，用固定选择范围交给后续任务。"
+        },
+        {
+          "type": "拒绝路径",
+          "givenWhenThen": "缺少索引或不兼容时提示生成素材；不将相似度当作错误结论。"
+        }
+      ],
+      "reading": {
+        "example": "复核一条疑似失败数据后，逐行人工寻找相近样本成本过高。",
+        "flow": "选择种子样本与兼容输入字段；返回相近成员，用固定选择范围交给后续任务。"
+      },
+      "screenshots": [
+        {
+          "src": "screenshots/similar.png",
+          "kind": "操作界面"
+        }
+      ],
+      "contract": "dataset_id,version,subset,seed_id,index_id → ranked_sample_ids；索引范围与字段须一致",
+      "prdSection": "数据探索与筛选 PRD · 3.1.5.5 查看语义相似和重复数据",
+      "deliveryScope": [
+        {
+          "id": "PH-EXP-SIMILAR",
+          "phase": "一期",
+          "title": "按种子样本查找相似数据",
+          "rule": "选择种子样本与兼容输入字段；返回相近成员，用固定选择范围交给后续任务。 不修改原始资源。",
+          "acceptance": "缺少索引或不兼容时提示生成素材；不将相似度当作错误结论。"
+        }
+      ]
+    },
+    {
+      "id": "RF-DEC-CONFIG",
+      "module": "M06",
+      "name": "配置多问题决策策展",
+      "verification": [
+        "本机模拟"
+      ],
+      "relatedModules": [],
+      "relatedEntries": [],
+      "links": {
+        "functions": [
+          "F-25"
+        ],
+        "objects": [
+          "DER",
+          "FIELD",
+          "ITEM",
+          "JOB"
+        ],
+        "relations": [
+          "R-19",
+          "R-20"
+        ],
+        "workPackages": [
+          "W09",
+          "W08"
+        ]
+      },
+      "roleScenarioGoal": {
+        "roles": "数据研发人员",
+        "authorization": "根据工作空间与数据集授权读取；入表与改判要求可运行的草稿。",
+        "scenario": "批量逐个审阅原始媒体成本高，需要固定同一套问题。",
+        "goal": "选择当前子集字段、启用的决策模型，按行业载入并编辑问题、类型、列名与阈值。",
+        "doneSignal": "配置快照"
+      },
+      "entriesAndObjects": {
+        "entries": [
+          {
+            "nav": "配置多问题决策策展",
+            "url": "#browse",
+            "precondition": "根据工作空间与数据集授权读取；入表与改判要求可运行的草稿。"
+          }
+        ],
+        "managedObjects": [
+          "派生结果版本（DER）",
+          "字段规则与布局（FIELD）",
+          "样本与修订（ITEM）",
+          "处理任务及尝试（JOB）"
+        ],
+        "scopeBoundary": "拒绝重名、无权限、停用模型或不可用字段。"
+      },
+      "behavior": [
+        "选择当前子集字段、启用的决策模型，按行业载入并编辑问题、类型、列名与阈值。",
+        "对每题校验列名唯一且不覆盖原始字段；按版本和子集冻结问题配置。"
+      ],
+      "inputs": [
+        {
+          "name": "当前子集、模型、问题清单",
+          "fieldKey": "field,model,questions",
+          "type": "结构化输入",
+          "required": "是",
+          "defaultValue": "按当前上下文",
+          "rulesAndVisibility": "根据工作空间与数据集授权读取；入表与改判要求可运行的草稿。"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "配置快照",
+          "type": "结构化结果",
+          "source": "当前子集、模型、问题清单",
+          "whenAndUnit": "选择当前子集字段、启用的决策模型，按行业载入并编辑问题、类型、列名与阈值。",
+          "emptyOrFailure": "拒绝重名、无权限、停用模型或不可用字段。"
+        }
+      ],
+      "permissionsAndExceptions": {
+        "entryVisibility": "根据工作空间与数据集授权读取；入表与改判要求可运行的草稿。",
+        "submitPermission": "根据工作空间与数据集授权读取；入表与改判要求可运行的草稿。",
+        "dataScope": "选择当前子集字段、启用的决策模型，按行业载入并编辑问题、类型、列名与阈值。",
+        "denialBehavior": "拒绝重名、无权限、停用模型或不可用字段。",
+        "exceptionsAndRecovery": [
+          "调整配置或返回可用范围后重试。"
+        ]
+      },
+      "responsibilityAndEvidence": {
+        "frontend": "选择当前子集字段、启用的决策模型，按行业载入并编辑问题、类型、列名与阈值。",
+        "backendLocal": "对每题校验列名唯一且不覆盖原始字段；按版本和子集冻结问题配置。",
+        "productionTbd": "生产模型推理、服务端鉴权、持久化与账单尚需联调。",
+        "evidence": [
+          "src/decision/Decision.jsx",
+          "src/decision/model.js",
+          "Item #40 决策模型策展 · 配置多问题决策策展；数据探索与筛选 PRD · 3.1.3 基于数据条目字段的统计视图"
+        ]
+      },
+      "acceptance": [
+        {
+          "type": "主路径",
+          "givenWhenThen": "选择当前子集字段、启用的决策模型，按行业载入并编辑问题、类型、列名与阈值。"
+        },
+        {
+          "type": "拒绝路径",
+          "givenWhenThen": "拒绝重名、无权限、停用模型或不可用字段。"
+        }
+      ],
+      "reading": {
+        "example": "批量逐个审阅原始媒体成本高，需要固定同一套问题。",
+        "flow": "选择当前子集字段、启用的决策模型，按行业载入并编辑问题、类型、列名与阈值。"
+      },
+      "screenshots": [
+        {
+          "src": "screenshots/decision-config.png",
+          "kind": "操作界面"
+        }
+      ],
+      "prdSection": "Item #40 决策模型策展 · 配置多问题决策策展；数据探索与筛选 PRD · 3.1.3 基于数据条目字段的统计视图",
+      "contract": "当前子集、模型、问题清单 → 配置快照",
+      "deliveryScope": []
+    },
+    {
+      "id": "RF-DEC-TRIAL",
+      "module": "M06",
+      "name": "试跑并估算决策成本",
+      "verification": [
+        "本机模拟"
+      ],
+      "relatedModules": [],
+      "relatedEntries": [],
+      "links": {
+        "functions": [
+          "F-25"
+        ],
+        "objects": [
+          "DER",
+          "FIELD",
+          "ITEM",
+          "JOB",
+          "MODEL"
+        ],
+        "relations": [
+          "R-19",
+          "R-20"
+        ],
+        "workPackages": [
+          "W09",
+          "W08"
+        ]
+      },
+      "roleScenarioGoal": {
+        "roles": "数据研发人员",
+        "authorization": "根据工作空间与数据集授权读取；入表与改判要求可运行的草稿。",
+        "scenario": "全量开始前不知道问题是否清楚，也不知道成本。",
+        "goal": "试跑前 min(20,子集条数) 条，展示逐题分布、样本去重的不确定率与成本。",
+        "doneSignal": "试跑样本及全量成本估算"
+      },
+      "entriesAndObjects": {
+        "entries": [
+          {
+            "nav": "试跑并估算决策成本",
+            "url": "#browse",
+            "precondition": "根据工作空间与数据集授权读取；入表与改判要求可运行的草稿。"
+          }
+        ],
+        "managedObjects": [
+          "派生结果版本（DER）",
+          "字段规则与布局（FIELD）",
+          "样本与修订（ITEM）",
+          "处理任务及尝试（JOB）",
+          "模型服务与修订（MODEL）"
+        ],
+        "scopeBoundary": "空范围不执行；商业 API 与本地算力分别说明，均不真实计费。"
+      },
+      "behavior": [
+        "试跑前 min(20,子集条数) 条，展示逐题分布、样本去重的不确定率与成本。",
+        "按文件数 × 题数 × 模型参考单价折算；修改配置后作废试跑。"
+      ],
+      "inputs": [
+        {
+          "name": "问题配置、子集样本顺序、参考单价",
+          "fieldKey": "scope,questions,unit_rate",
+          "type": "结构化输入",
+          "required": "是",
+          "defaultValue": "按当前上下文",
+          "rulesAndVisibility": "根据工作空间与数据集授权读取；入表与改判要求可运行的草稿。"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "试跑样本及全量成本估算",
+          "type": "结构化结果",
+          "source": "问题配置、子集样本顺序、参考单价",
+          "whenAndUnit": "试跑前 min(20,子集条数) 条，展示逐题分布、样本去重的不确定率与成本。",
+          "emptyOrFailure": "空范围不执行；商业 API 与本地算力分别说明，均不真实计费。"
+        }
+      ],
+      "permissionsAndExceptions": {
+        "entryVisibility": "根据工作空间与数据集授权读取；入表与改判要求可运行的草稿。",
+        "submitPermission": "根据工作空间与数据集授权读取；入表与改判要求可运行的草稿。",
+        "dataScope": "试跑前 min(20,子集条数) 条，展示逐题分布、样本去重的不确定率与成本。",
+        "denialBehavior": "空范围不执行；商业 API 与本地算力分别说明，均不真实计费。",
+        "exceptionsAndRecovery": [
+          "调整配置或返回可用范围后重试。"
+        ]
+      },
+      "responsibilityAndEvidence": {
+        "frontend": "试跑前 min(20,子集条数) 条，展示逐题分布、样本去重的不确定率与成本。",
+        "backendLocal": "按文件数 × 题数 × 模型参考单价折算；修改配置后作废试跑。",
+        "productionTbd": "生产模型推理、服务端鉴权、持久化与账单尚需联调。",
+        "evidence": [
+          "src/decision/Decision.jsx",
+          "src/decision/model.js",
+          "Item #40 决策模型策展 · 试跑并估算决策成本；数据探索与筛选 PRD · 3.1.3 基于数据条目字段的统计视图"
+        ]
+      },
+      "acceptance": [
+        {
+          "type": "主路径",
+          "givenWhenThen": "试跑前 min(20,子集条数) 条，展示逐题分布、样本去重的不确定率与成本。"
+        },
+        {
+          "type": "拒绝路径",
+          "givenWhenThen": "空范围不执行；商业 API 与本地算力分别说明，均不真实计费。"
+        }
+      ],
+      "reading": {
+        "example": "全量开始前不知道问题是否清楚，也不知道成本。",
+        "flow": "试跑前 min(20,子集条数) 条，展示逐题分布、样本去重的不确定率与成本。"
+      },
+      "screenshots": [
+        {
+          "src": "screenshots/decision-trial.png",
+          "kind": "操作界面"
+        }
+      ],
+      "prdSection": "Item #40 决策模型策展 · 试跑并估算决策成本；数据探索与筛选 PRD · 3.1.3 基于数据条目字段的统计视图",
+      "contract": "问题配置、子集样本顺序、参考单价 → 试跑样本及全量成本估算",
+      "deliveryScope": []
+    },
+    {
+      "id": "RF-DEC-REVIEW",
+      "module": "M06",
+      "name": "入表并连续核对拿不准样本",
+      "verification": [
+        "本机模拟"
+      ],
+      "relatedModules": [],
+      "relatedEntries": [],
+      "links": {
+        "functions": [
+          "F-25",
+          "F-48"
+        ],
+        "objects": [
+          "DER",
+          "ITEM",
+          "FIELD",
+          "JOB",
+          "VIEW",
+          "EXP"
+        ],
+        "relations": [
+          "R-19",
+          "R-20"
+        ],
+        "workPackages": [
+          "W09",
+          "W03"
+        ]
+      },
+      "roleScenarioGoal": {
+        "roles": "数据研发人员",
+        "authorization": "根据工作空间与数据集授权读取；入表与改判要求可运行的草稿。",
+        "scenario": "人工只想看模型拿不准的样本，并让确认值可直接查询。",
+        "goal": "全量执行生成派生列；可筛选、排序、保存视图和导出。逐题对照原始证据改判并自动推进。",
+        "doneSignal": "派生字段、处理记录、待核对名单"
+      },
+      "entriesAndObjects": {
+        "entries": [
+          {
+            "nav": "入表并连续核对拿不准样本",
+            "url": "#browse",
+            "precondition": "根据工作空间与数据集授权读取；入表与改判要求可运行的草稿。"
+          }
+        ],
+        "managedObjects": [
+          "派生结果版本（DER）",
+          "样本与修订（ITEM）",
+          "处理任务及尝试（JOB）",
+          "保存视图与样本名单（VIEW）"
+        ],
+        "scopeBoundary": "缺失输入显示待核对；不回写原素材，数值尚未确认时留空。"
+      },
+      "behavior": [
+        "全量执行生成派生列。",
+        "可筛选、排序、保存视图和导出。逐题对照原始证据改判并自动推进。",
+        "每条记录保留模型初判、置信度、阈值和人工值；全部问题确认后按样本去重减一。"
+      ],
+      "inputs": [
+        {
+          "name": "已试跑配置、样本和问题、人工确认值",
+          "fieldKey": "run_id,sample_id,question,reviewed",
+          "type": "结构化输入",
+          "required": "是",
+          "defaultValue": "按当前上下文",
+          "rulesAndVisibility": "根据工作空间与数据集授权读取；入表与改判要求可运行的草稿。"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "派生字段、处理记录、待核对名单",
+          "type": "结构化结果",
+          "source": "已试跑配置、样本和问题、人工确认值",
+          "whenAndUnit": "全量执行生成派生列；可筛选、排序、保存视图和导出。逐题对照原始证据改判并自动推进。",
+          "emptyOrFailure": "缺失输入显示待核对；不回写原素材，数值尚未确认时留空。"
+        }
+      ],
+      "permissionsAndExceptions": {
+        "entryVisibility": "根据工作空间与数据集授权读取；入表与改判要求可运行的草稿。",
+        "submitPermission": "根据工作空间与数据集授权读取；入表与改判要求可运行的草稿。",
+        "dataScope": "全量执行生成派生列；可筛选、排序、保存视图和导出。逐题对照原始证据改判并自动推进。",
+        "denialBehavior": "缺失输入显示待核对；不回写原素材，数值尚未确认时留空。",
+        "exceptionsAndRecovery": [
+          "调整配置或返回可用范围后重试。"
+        ]
+      },
+      "responsibilityAndEvidence": {
+        "frontend": "全量执行生成派生列；可筛选、排序、保存视图和导出。逐题对照原始证据改判并自动推进。",
+        "backendLocal": "每条记录保留模型初判、置信度、阈值和人工值；全部问题确认后按样本去重减一。",
+        "productionTbd": "生产模型推理、服务端鉴权、持久化与账单尚需联调。",
+        "evidence": [
+          "src/decision/Decision.jsx",
+          "src/decision/model.js",
+          "Item #40 决策模型策展 · 全量入表与人工核对；数据探索与筛选 PRD · 3.4.8 查看统计与逐条复核"
+        ]
+      },
+      "acceptance": [
+        {
+          "type": "主路径",
+          "givenWhenThen": "全量执行生成派生列；可筛选、排序、保存视图和导出。逐题对照原始证据改判并自动推进。"
+        },
+        {
+          "type": "拒绝路径",
+          "givenWhenThen": "缺失输入显示待核对；不回写原素材，数值尚未确认时留空。"
+        }
+      ],
+      "reading": {
+        "example": "人工只想看模型拿不准的样本，并让确认值可直接查询。",
+        "flow": "全量执行生成派生列；可筛选、排序、保存视图和导出。逐题对照原始证据改判并自动推进。"
+      },
+      "screenshots": [
+        {
+          "src": "screenshots/decision-review.png",
+          "kind": "操作界面"
+        }
+      ],
+      "prdSection": "Item #40 决策模型策展 · 全量入表与人工核对；数据探索与筛选 PRD · 3.4.8 查看统计与逐条复核",
+      "contract": "已试跑配置、样本和问题、人工确认值 → 派生字段、处理记录、待核对名单",
+      "deliveryScope": []
+    },
+    {
+      "id": "RF-DEC-PLAY",
+      "module": "M13",
+      "name": "单条多问题决策模型试用",
+      "verification": [
+        "本机模拟"
+      ],
+      "relatedModules": [],
+      "relatedEntries": [],
+      "links": {
+        "functions": [
+          "F-37"
+        ],
+        "objects": [
+          "MODEL",
+          "ACL"
+        ],
+        "relations": [
+          "R-17"
+        ],
+        "workPackages": [
+          "W07"
+        ]
+      },
+      "roleScenarioGoal": {
+        "roles": "数据研发人员",
+        "scenario": "接入模型前需要用一个真实文件验证结构化输出。",
+        "authorization": "工作空间可读且模型启用。",
+        "goal": "在决策分面内选择商业 API 或托管部署，上传一条文件或载入样例，编辑 2–5 题并运行。",
+        "doneSignal": "逐题结构化 JSON"
+      },
+      "entriesAndObjects": {
+        "entries": [
+          {
+            "nav": "单条多问题决策模型试用",
+            "url": "#studio",
+            "precondition": "工作空间可读且模型启用。"
+          }
+        ],
+        "managedObjects": [
+          "模型服务与修订（MODEL）",
+          "访问授权（ACL）"
+        ],
+        "scopeBoundary": "更换输入或编辑问题会清空旧结果；广场不写数据集，不提供批量控件。"
+      },
+      "behavior": [
+        "在决策分面内选择商业 API 或托管部署，上传一条文件或载入样例，编辑 2–5 题并运行。",
+        "浏览器读取文件并本地模拟输出，逐题展示初判、置信度、状态和 JSON。"
+      ],
+      "inputs": [
+        {
+          "name": "单条文件、模型别名、自定义问题",
+          "fieldKey": "file,model_alias,questions",
+          "type": "结构化输入",
+          "required": "是",
+          "defaultValue": "按当前上下文",
+          "rulesAndVisibility": "工作空间可读且模型启用。"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "逐题结构化 JSON",
+          "type": "结构化结果",
+          "source": "单条文件、模型别名、自定义问题",
+          "whenAndUnit": "在决策分面内选择商业 API 或托管部署，上传一条文件或载入样例，编辑 2–5 题并运行。",
+          "emptyOrFailure": "更换输入或编辑问题会清空旧结果；广场不写数据集，不提供批量控件。"
+        }
+      ],
+      "permissionsAndExceptions": {
+        "entryVisibility": "工作空间可读且模型启用。",
+        "submitPermission": "工作空间可读且模型启用。",
+        "dataScope": "在决策分面内选择商业 API 或托管部署，上传一条文件或载入样例，编辑 2–5 题并运行。",
+        "denialBehavior": "更换输入或编辑问题会清空旧结果；广场不写数据集，不提供批量控件。",
+        "exceptionsAndRecovery": [
+          "调整配置或返回可用范围后重试。"
+        ]
+      },
+      "responsibilityAndEvidence": {
+        "frontend": "在决策分面内选择商业 API 或托管部署，上传一条文件或载入样例，编辑 2–5 题并运行。",
+        "backendLocal": "浏览器读取文件并本地模拟输出，逐题展示初判、置信度、状态和 JSON。",
+        "productionTbd": "生产模型推理、服务端鉴权、持久化与账单尚需联调。",
+        "evidence": [
+          "src/decision/Decision.jsx",
+          "src/decision/model.js",
+          "Item #40 决策模型策展 · 单条多问题决策模型试用；数据探索与筛选 PRD · 3.4.3 确定预测或 Agent 轨迹从哪里来；《客户Tars平台》· 运行记录+模型广场；《模型list》· 策略"
+        ]
+      },
+      "acceptance": [
+        {
+          "type": "主路径",
+          "givenWhenThen": "在决策分面内选择商业 API 或托管部署，上传一条文件或载入样例，编辑 2–5 题并运行。"
+        },
+        {
+          "type": "拒绝路径",
+          "givenWhenThen": "更换输入或编辑问题会清空旧结果；广场不写数据集，不提供批量控件。"
+        }
+      ],
+      "reading": {
+        "example": "接入模型前需要用一个真实文件验证结构化输出。",
+        "flow": "在决策分面内选择商业 API 或托管部署，上传一条文件或载入样例，编辑 2–5 题并运行。"
+      },
+      "screenshots": [
+        {
+          "src": "screenshots/decision-play.png",
+          "kind": "操作界面"
+        }
+      ],
+      "contract": "单条文件、模型别名、自定义问题 → 逐题结构化 JSON",
+      "prdSection": "Item #40 决策模型策展 · 单条多问题决策模型试用；数据探索与筛选 PRD · 3.4.3 确定预测或 Agent 轨迹从哪里来；《客户Tars平台》· 运行记录+模型广场；《模型list》· 策略",
+      "deliveryScope": []
+    },
+    {
+      "id": "RF-COL-ANCHOR",
+      "module": "M13",
+      "name": "页面协作批注与三种锚定",
+      "verification": [
+        "本机模拟"
+      ],
+      "relatedModules": [],
+      "relatedEntries": [],
+      "links": {
+        "functions": [
+          "F-02"
+        ],
+        "objects": [
+          "DS",
+          "ACL"
+        ],
+        "relations": [
+          "R-08"
+        ],
+        "workPackages": [
+          "W02"
+        ]
+      },
+      "roleScenarioGoal": {
+        "roles": "研发、设计、产品、销售",
+        "scenario": "让讨论定位到一个按钮、一块区域或整页，而不是靠聊天截图猜位置。",
+        "authorization": "在当前可访问的页面操作；分享内容由使用者主动选择。",
+        "goal": "按 Alt+C 开启，点选、框选、Shift+点击多选或全选生成选区。墨黑胶囊聚焦输入，Enter 提交、Shift+Enter 换行，误关可继续草稿。",
+        "doneSignal": "编号锚点与讨论串"
+      },
+      "entriesAndObjects": {
+        "entries": [
+          {
+            "nav": "顶栏 → 协作批注 → 选择与批注",
+            "url": "#catalog",
+            "precondition": "在当前可访问的页面操作；分享内容由使用者主动选择。"
+          }
+        ],
+        "managedObjects": [
+          "DS（数据集）",
+          "ACL（访问授权）"
+        ],
+        "scopeBoundary": "没有命中元素时保留区域快照；页面结构已变则显示快照，不伪造对应位置。"
+      },
+      "behavior": [
+        "按 Alt+C 开启，点选、框选、Shift+点击多选或全选生成选区。墨黑胶囊聚焦输入，Enter 提交、Shift+Enter 换行，误关可继续草稿。",
+        "没有命中元素时保留区域快照；页面结构已变则显示快照，不伪造对应位置。"
+      ],
+      "inputs": [
+        {
+          "name": "选区、身份、评论",
+          "fieldKey": "snapshot,thread,event",
+          "type": "结构化记录",
+          "required": "是",
+          "defaultValue": "当前页面",
+          "rulesAndVisibility": "在当前可访问的页面操作；分享内容由使用者主动选择。"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "编号锚点与讨论串",
+          "type": "本地评审记录",
+          "source": "选区、身份、评论",
+          "whenAndUnit": "按 Alt+C 开启，点选、框选、Shift+点击多选或全选生成选区。墨黑胶囊聚焦输入，Enter 提交、Shift+Enter 换行，误关可继续草稿。",
+          "emptyOrFailure": "没有命中元素时保留区域快照；页面结构已变则显示快照，不伪造对应位置。"
+        }
+      ],
+      "permissionsAndExceptions": {
+        "entryVisibility": "在当前可访问的页面操作；分享内容由使用者主动选择。",
+        "submitPermission": "在当前可访问的页面操作；分享内容由使用者主动选择。",
+        "dataScope": "当前选择或筛选结果",
+        "denialBehavior": "没有命中元素时保留区域快照；页面结构已变则显示快照，不伪造对应位置。",
+        "exceptionsAndRecovery": [
+          "没有命中元素时保留区域快照；页面结构已变则显示快照，不伪造对应位置。"
+        ]
+      },
+      "responsibilityAndEvidence": {
+        "frontend": "按 Alt+C 开启，点选、框选、Shift+点击多选或全选生成选区。墨黑胶囊聚焦输入，Enter 提交、Shift+Enter 换行，误关可继续草稿。",
+        "backendLocal": "保存语义标识、结构选择器、滚动容器归一化坐标及视图上下文；ResizeObserver 与动画帧合并跟随布局、滚动与缩放。",
+        "productionTbd": "房间中继为用户主动启用的内存服务，无中心服务器和托管账户。",
+        "evidence": [
+          "src/collab/context.js",
+          "src/collab/Collab.jsx",
+          "4398 页面协作批注专项需求 · 选择与批注",
+          "src/collab/anchors.js"
+        ]
+      },
+      "acceptance": [
+        {
+          "type": "主路径",
+          "givenWhenThen": "按 Alt+C 开启，点选、框选、Shift+点击多选或全选生成选区。墨黑胶囊聚焦输入，Enter 提交、Shift+Enter 换行，误关可继续草稿。"
+        },
+        {
+          "type": "异常与恢复",
+          "givenWhenThen": "没有命中元素时保留区域快照；页面结构已变则显示快照，不伪造对应位置。"
+        }
+      ],
+      "reading": {
+        "example": "让讨论定位到一个按钮、一块区域或整页，而不是靠聊天截图猜位置。",
+        "flow": "按 Alt+C 开启，点选、框选、Shift+点击多选或全选生成选区。墨黑胶囊聚焦输入，Enter 提交、Shift+Enter 换行，误关可继续草稿。"
+      },
+      "screenshots": [
+        {
+          "src": "screenshots/collab-pill.png",
+          "kind": "操作界面"
+        },
+        {
+          "src": "screenshots/collab-anchor.png",
+          "kind": "操作界面"
+        }
+      ],
+      "contract": "选区、身份、评论 → 编号锚点与讨论串",
+      "prdSection": "4398 页面协作批注专项需求 · 选择与批注",
+      "deliveryScope": [
+        {
+          "id": "PH-COL-ANCHOR",
+          "phase": "一期",
+          "title": "页面协作批注与三种锚定",
+          "rule": "保存语义标识、结构选择器、滚动容器归一化坐标及视图上下文；ResizeObserver 与动画帧合并跟随布局、滚动与缩放。",
+          "acceptance": "没有命中元素时保留区域快照；页面结构已变则显示快照，不伪造对应位置。"
+        }
+      ]
+    },
+    {
+      "id": "RF-COL-AI",
+      "module": "M13",
+      "name": "在选区内提问本机 AI",
+      "verification": [
+        "本机模拟"
+      ],
+      "relatedModules": [],
+      "relatedEntries": [],
+      "links": {
+        "functions": [
+          "F-02"
+        ],
+        "objects": [
+          "DS",
+          "ACL"
+        ],
+        "relations": [
+          "R-08"
+        ],
+        "workPackages": [
+          "W02"
+        ]
+      },
+      "roleScenarioGoal": {
+        "roles": "研发、设计、产品、销售",
+        "scenario": "研发需要把选中控件与需求边界一起交给已使用的 AI 工具。",
+        "authorization": "在当前可访问的页面操作；分享内容由使用者主动选择。",
+        "goal": "通过 @ 选择目标，查看立即可读的知识快答或真实流式回答。可停止生成、保留已收到的片段并重新生成。",
+        "doneSignal": "流式回复或带依据的快答"
+      },
+      "entriesAndObjects": {
+        "entries": [
+          {
+            "nav": "顶栏 → 协作批注 → AI 提问与桥接",
+            "url": "#catalog",
+            "precondition": "在当前可访问的页面操作；分享内容由使用者主动选择。"
+          }
+        ],
+        "managedObjects": [
+          "DS（数据集）",
+          "ACL（访问授权）"
+        ],
+        "scopeBoundary": "超时、中断或不可达时回到知识快答；主动连接和配置后才发送上下文。"
+      },
+      "behavior": [
+        "通过 @ 选择目标，查看立即可读的知识快答或真实流式回答。可停止生成、保留已收到的片段并重新生成。",
+        "超时、中断或不可达时回到知识快答；主动连接和配置后才发送上下文。"
+      ],
+      "inputs": [
+        {
+          "name": "问题、选区需求、个人端点",
+          "fieldKey": "snapshot,thread,event",
+          "type": "结构化记录",
+          "required": "是",
+          "defaultValue": "当前页面",
+          "rulesAndVisibility": "在当前可访问的页面操作；分享内容由使用者主动选择。"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "流式回复或带依据的快答",
+          "type": "本地评审记录",
+          "source": "问题、选区需求、个人端点",
+          "whenAndUnit": "通过 @ 选择目标，查看立即可读的知识快答或真实流式回答。可停止生成、保留已收到的片段并重新生成。",
+          "emptyOrFailure": "超时、中断或不可达时回到知识快答；主动连接和配置后才发送上下文。"
+        }
+      ],
+      "permissionsAndExceptions": {
+        "entryVisibility": "在当前可访问的页面操作；分享内容由使用者主动选择。",
+        "submitPermission": "在当前可访问的页面操作；分享内容由使用者主动选择。",
+        "dataScope": "当前选择或筛选结果",
+        "denialBehavior": "超时、中断或不可达时回到知识快答；主动连接和配置后才发送上下文。",
+        "exceptionsAndRecovery": [
+          "超时、中断或不可达时回到知识快答；主动连接和配置后才发送上下文。"
+        ]
+      },
+      "responsibilityAndEvidence": {
+        "frontend": "通过 @ 选择目标，查看立即可读的知识快答或真实流式回答。可停止生成、保留已收到的片段并重新生成。",
+        "backendLocal": "桥接器探测 CLI 与已加载模型；按启用列表路由，回环 AI 服务独立鉴权。连接失败保留内置需求、对象关系与 PRD 依据。",
+        "productionTbd": "房间中继为用户主动启用的内存服务，无中心服务器和托管账户。",
+        "evidence": [
+          "src/collab/ai.js",
+          "src/collab/Collab.jsx",
+          "4398 页面协作批注专项需求 · AI 提问与桥接",
+          "public/tools/tars-local-ai-bridge.mjs"
+        ]
+      },
+      "acceptance": [
+        {
+          "type": "主路径",
+          "givenWhenThen": "通过 @ 选择目标，查看立即可读的知识快答或真实流式回答。可停止生成、保留已收到的片段并重新生成。"
+        },
+        {
+          "type": "异常与恢复",
+          "givenWhenThen": "超时、中断或不可达时回到知识快答；主动连接和配置后才发送上下文。"
+        }
+      ],
+      "reading": {
+        "example": "研发需要把选中控件与需求边界一起交给已使用的 AI 工具。",
+        "flow": "通过 @ 选择目标，查看立即可读的知识快答或真实流式回答。可停止生成、保留已收到的片段并重新生成。"
+      },
+      "screenshots": [
+        {
+          "src": "screenshots/collab-ai.png",
+          "kind": "操作界面"
+        }
+      ],
+      "contract": "问题、选区需求、个人端点 → 流式回复或带依据的快答",
+      "prdSection": "4398 页面协作批注专项需求 · AI 提问与桥接",
+      "deliveryScope": [
+        {
+          "id": "PH-COL-AI",
+          "phase": "一期",
+          "title": "在选区内提问本机 AI",
+          "rule": "桥接器探测 CLI 与已加载模型；按启用列表路由，回环 AI 服务独立鉴权。连接失败保留内置需求、对象关系与 PRD 依据。",
+          "acceptance": "超时、中断或不可达时回到知识快答；主动连接和配置后才发送上下文。"
+        }
+      ]
+    },
+    {
+      "id": "RF-COL-SHARE",
+      "module": "M13",
+      "name": "实时同步与免登录分享",
+      "verification": [
+        "本机模拟"
+      ],
+      "relatedModules": [],
+      "relatedEntries": [],
+      "links": {
+        "functions": [
+          "F-02"
+        ],
+        "objects": [
+          "DS",
+          "ACL"
+        ],
+        "relations": [
+          "R-08"
+        ],
+        "workPackages": [
+          "W02"
+        ]
+      },
+      "roleScenarioGoal": {
+        "roles": "研发、设计、产品、销售",
+        "scenario": "同事需要带走讨论上下文，并与自己的评审批注合并。",
+        "authorization": "在当前可访问的页面操作；分享内容由使用者主动选择。",
+        "goal": "通过账本的活动回到页面与 Tab。可见角色光标与实时草稿；不同电脑主动加入同一房间后实时交换批注。",
+        "doneSignal": "评审纪要、分享链接、可恢复的备份"
+      },
+      "entriesAndObjects": {
+        "entries": [
+          {
+            "nav": "顶栏 → 协作批注 → 同步与共享",
+            "url": "#catalog",
+            "precondition": "在当前可访问的页面操作；分享内容由使用者主动选择。"
+          }
+        ],
+        "managedObjects": [
+          "DS（数据集）",
+          "ACL（访问授权）"
+        ],
+        "scopeBoundary": "链接太长时改用 JSON；不同浏览器只通过分享快照交换，不自动持续联网同步。"
+      },
+      "behavior": [
+        "通过账本的活动回到页面与 Tab。可见角色光标与实时草稿；不同电脑主动加入同一房间后实时交换批注。",
+        "链接太长时改用 JSON；不同浏览器只通过分享快照交换，不自动持续联网同步。"
+      ],
+      "inputs": [
+        {
+          "name": "筛选范围、批注事件",
+          "fieldKey": "snapshot,thread,event",
+          "type": "结构化记录",
+          "required": "是",
+          "defaultValue": "当前页面",
+          "rulesAndVisibility": "在当前可访问的页面操作；分享内容由使用者主动选择。"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "评审纪要、分享链接、可恢复的备份",
+          "type": "本地评审记录",
+          "source": "筛选范围、批注事件",
+          "whenAndUnit": "通过账本的活动回到页面与 Tab。可见角色光标与实时草稿；不同电脑主动加入同一房间后实时交换批注。",
+          "emptyOrFailure": "链接太长时改用 JSON；不同浏览器只通过分享快照交换，不自动持续联网同步。"
+        }
+      ],
+      "permissionsAndExceptions": {
+        "entryVisibility": "在当前可访问的页面操作；分享内容由使用者主动选择。",
+        "submitPermission": "在当前可访问的页面操作；分享内容由使用者主动选择。",
+        "dataScope": "当前选择或筛选结果",
+        "denialBehavior": "链接太长时改用 JSON；不同浏览器只通过分享快照交换，不自动持续联网同步。",
+        "exceptionsAndRecovery": [
+          "链接太长时改用 JSON；不同浏览器只通过分享快照交换，不自动持续联网同步。"
+        ]
+      },
+      "responsibilityAndEvidence": {
+        "frontend": "通过账本的活动回到页面与 Tab。可见角色光标与实时草稿；不同电脑主动加入同一房间后实时交换批注。",
+        "backendLocal": "同机广播优先、storage 兜底。房间使用独立令牌、SSE 和 POST，只转发该房间的新事件；离线可用片段分享、Markdown 和 JSON 备份。",
+        "productionTbd": "房间中继为用户主动启用的内存服务，无中心服务器和托管账户。",
+        "evidence": [
+          "src/collab/ledger.js",
+          "src/collab/Collab.jsx",
+          "4398 页面协作批注专项需求 · 同步与共享",
+          "src/collab/Presence.jsx"
+        ]
+      },
+      "acceptance": [
+        {
+          "type": "主路径",
+          "givenWhenThen": "通过账本的活动回到页面与 Tab。可见角色光标与实时草稿；不同电脑主动加入同一房间后实时交换批注。"
+        },
+        {
+          "type": "异常与恢复",
+          "givenWhenThen": "链接太长时改用 JSON；不同浏览器只通过分享快照交换，不自动持续联网同步。"
+        }
+      ],
+      "reading": {
+        "example": "同事需要带走讨论上下文，并与自己的评审批注合并。",
+        "flow": "通过账本的活动回到页面与 Tab。可见角色光标与实时草稿；不同电脑主动加入同一房间后实时交换批注。"
+      },
+      "screenshots": [
+        {
+          "src": "screenshots/collab-presence.png",
+          "kind": "操作界面"
+        },
+        {
+          "src": "screenshots/collab-sharing.png",
+          "kind": "操作界面"
+        }
+      ],
+      "contract": "筛选范围、批注事件 → 评审纪要、分享链接、可恢复的备份",
+      "prdSection": "4398 页面协作批注专项需求 · 同步与共享",
+      "deliveryScope": [
+        {
+          "id": "PH-COL-SHARE",
+          "phase": "一期",
+          "title": "实时同步与免登录分享",
+          "rule": "同机广播优先、storage 兜底。房间使用独立令牌、SSE 和 POST，只转发该房间的新事件；离线可用片段分享、Markdown 和 JSON 备份。",
+          "acceptance": "链接太长时改用 JSON；不同浏览器只通过分享快照交换，不自动持续联网同步。"
+        }
+      ]
     }
   ],
   "screenshotCaptions": {
@@ -10142,6 +12370,66 @@
     "screenshots/annotation-stats-json.png": {
       "title": "当前筛选的通用统计 JSON",
       "look": "看 schema_version、来源层和 applied_filters；复制与下载共用本次计算的结果。"
+    },
+    "screenshots/studio-catalog.png": {
+      "title": "模型广场与部署边界",
+      "look": "从实际工作台查看模型广场与部署边界的输入、范围与输出。"
+    },
+    "screenshots/studio-trial.png": {
+      "title": "在线单条试用",
+      "look": "从实际工作台查看在线单条试用的输入、范围与输出。"
+    },
+    "screenshots/industry-guide.png": {
+      "title": "行业场景导览",
+      "look": "从实际工作台查看行业场景导览的输入、范围与输出。"
+    },
+    "screenshots/industry-ct.png": {
+      "title": "肺结节局部切片",
+      "look": "从实际工作台查看肺结节局部切片的输入、范围与输出。"
+    },
+    "screenshots/industry-robot.png": {
+      "title": "双臂 Episode 同步回放",
+      "look": "从实际工作台查看双臂 Episode 同步回放的输入、范围与输出。"
+    },
+    "screenshots/feature-spec.png": {
+      "title": "研发需求抽屉",
+      "look": "从实际工作台查看研发需求抽屉的输入、范围与输出。"
+    },
+    "screenshots/decision-config.png": {
+      "title": "配置多问题决策策展",
+      "look": "选择当前子集字段、启用的决策模型，按行业载入并编辑问题、类型、列名与阈值。"
+    },
+    "screenshots/decision-trial.png": {
+      "title": "试跑并估算决策成本",
+      "look": "试跑前 min(20,子集条数) 条，展示逐题分布、样本去重的不确定率与成本。"
+    },
+    "screenshots/decision-review.png": {
+      "title": "入表并连续核对拿不准样本",
+      "look": "全量执行生成派生列；可筛选、排序、保存视图和导出。逐题对照原始证据改判并自动推进。"
+    },
+    "screenshots/decision-play.png": {
+      "title": "单条多问题决策模型试用",
+      "look": "在决策分面内选择商业 API 或托管部署，上传一条文件或载入样例，编辑 2–5 题并运行。"
+    },
+    "screenshots/collab-anchor.png": {
+      "title": "页面协作批注与三种锚定",
+      "look": "开启协作批注后点选元素、拖拽框选或聚合本页核心区，选择身份与标签，留言并跟进解决状态。"
+    },
+    "screenshots/collab-ai.png": {
+      "title": "在选区内提问本机 AI",
+      "look": "输入 @ 选择助手；已连接时按 SSE 增量回答，离线时立即生成内置知识快答，支持复制完整 Prompt。"
+    },
+    "screenshots/collab-sharing.png": {
+      "title": "实时同步与免登录分享",
+      "look": "按页面、角色、状态筛选；打开记录回到现场；复制分享链接、导出 Markdown 或导入导出 JSON。"
+    },
+    "screenshots/collab-pill.png": {
+      "title": "多选与命令胶囊",
+      "look": "Shift+点击多个入口后，就地输入；Enter 提交、Shift+Enter 换行，可恢复误关草稿。"
+    },
+    "screenshots/collab-presence.png": {
+      "title": "协作者的实时光标与输入",
+      "look": "其他标签或房间参与者的角色、指针和输入草稿实时可见，不阻挡原页面控件。"
     }
   }
 }

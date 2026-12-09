@@ -1119,7 +1119,12 @@
           "state": "运行",
           "rf": [
             "RF-DS-CATALOG",
-            "RF-DS-METADATA"
+            "RF-DS-METADATA",
+            "RF-SCENE-GUIDE",
+            "RF-SPEC-READ",
+            "RF-COL-ANCHOR",
+            "RF-COL-AI",
+            "RF-COL-SHARE"
           ]
         }
       ],
@@ -1578,7 +1583,9 @@
           "authorization": "按版本和资源授权读取",
           "state": "运行",
           "rf": [
-            "RF-BRW-VIEWER"
+            "RF-BRW-VIEWER",
+            "RF-SCENE-ROBOT",
+            "RF-SCENE-CT"
           ]
         },
         {
@@ -2001,7 +2008,9 @@
           "authorization": "能读父样本和层",
           "state": "运行",
           "rf": [
-            "RF-BRW-VIEWER"
+            "RF-BRW-VIEWER",
+            "RF-SCENE-ROBOT",
+            "RF-SCENE-CT"
           ]
         },
         {
@@ -2011,7 +2020,9 @@
           "authorization": "按成员和层可读",
           "state": "运行",
           "rf": [
-            "RF-BRW-VIEWER"
+            "RF-BRW-VIEWER",
+            "RF-SCENE-ROBOT",
+            "RF-SCENE-CT"
           ]
         }
       ],
@@ -2094,7 +2105,8 @@
           "authorization": "可访问任务和样本",
           "state": "运行",
           "rf": [
-            "RF-PRE-RESULTS"
+            "RF-PRE-RESULTS",
+            "RF-PRE-STATS"
           ]
         }
       ],
@@ -2161,7 +2173,10 @@
           "authorization": "授权数据集操作",
           "state": "运行",
           "rf": [
-            "RF-EXP-QUALITY"
+            "RF-EXP-QUALITY",
+            "RF-DEC-CONFIG",
+            "RF-DEC-TRIAL",
+            "RF-DEC-REVIEW"
           ]
         },
         {
@@ -2594,7 +2609,8 @@
       "workPackage": "W07",
       "workPackages": [
         "W07",
-        "W08"
+        "W08",
+        "W09"
       ],
       "boundary": "治理授权",
       "identity": "用服务或部署编号加修订定位可调用配置。例如两个端点都叫 YOLOv8 时仍是不同服务；任务需保存具体连接及版本。",
@@ -2644,7 +2660,13 @@
           "authorization": "管理员维护；使用按数据集；HF 当前会话凭证",
           "state": "模拟",
           "rf": [
-            "RF-INT-MODEL"
+            "RF-INT-MODEL",
+            "RF-MOD-CATALOG",
+            "RF-MOD-DETAIL",
+            "RF-MOD-TRY",
+            "RF-MOD-CONNECT",
+            "RF-MOD-DEFAULT",
+            "RF-DEC-PLAY"
           ]
         }
       ],
@@ -2781,6 +2803,7 @@
       "workPackage": "W10",
       "workPackages": [
         "W03",
+        "W09",
         "W10",
         "W11"
       ],
@@ -2857,6 +2880,7 @@
       "workPackage": "W08",
       "workPackages": [
         "W01",
+        "W03",
         "W07",
         "W08",
         "W09"
@@ -3071,7 +3095,8 @@
           "state": "运行",
           "rf": [
             "RF-BRW-VIEW",
-            "RF-MINE-REVIEW"
+            "RF-MINE-REVIEW",
+            "RF-DEC-REVIEW"
           ]
         }
       ],
@@ -3155,7 +3180,8 @@
           "authorization": "查询和索引使用范围一致",
           "state": "运行",
           "rf": [
-            "RF-BRW-SEARCH"
+            "RF-BRW-SEARCH",
+            "RF-EXP-SIMILAR"
           ]
         }
       ],

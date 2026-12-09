@@ -27,7 +27,7 @@
 
 来源清单为一份 UTF-8 CSV 或 JSONL。独立文件用 `path` 列（例如 `refunds/T-042.json`）；图片对使用同一行的 `left_path`、`right_path` 等显式资源列，可加 `key`。输入桶或容器内路径或所选连接的原生对象引用；本地选择只读取清单。预检显示参与文件、候选样本、问题行和排除数。无浏览权时全过程不列目录；有浏览权时只列用户打开的授权目录，未勾选项不读取。字段用途选标注结果时，指定对象字段和结果用途；来源渠道由系统记录。
 
-对照 Voxel51 官方文档（2026-11-30 核对）：[Importing Datasets](https://docs.voxel51.com/user_guide/import_datasets.html) 是旧 `dataset_creation/index.html` 迁移后的文档，按数据已有形态调用 `from_dir()` 等方法、使用格式适配器或自定义 `DatasetImporter`，可借鉴“读取适配器→统一样本”，不等同于本产品的权限与向导。[Hugging Face Hub integration](https://docs.voxel51.com/integrations/huggingface.html) 的 `load_from_hub()` 支持仓库、数据子集/划分、可选固定 commit revision，以及 Parquet 字段映射；默认可使用最新 revision，本产品演示要求显式填写固定版本并区分来源与目标划分。这里只用官方文档对照文件和 Hub 两条路径；SQL 模板、对象存储授权位置和引用检查来自 Orient Data 自己的契约。
+对照 Voxel51 官方文档（2026-11-30 核对）：[Importing Datasets](https://docs.voxel51.com/user_guide/import_datasets.html) 是旧 `dataset_creation/index.html` 迁移后的文档，按数据已有形态调用 `from_dir()` 等方法、使用格式适配器或自定义 `DatasetImporter`，可借鉴“读取适配器→统一样本”，不等同于本产品的权限与向导。[Hugging Face Hub integration](https://docs.voxel51.com/integrations/huggingface.html) 的 `load_from_hub()` 支持仓库、数据子集/划分、可选固定 commit revision，以及 Parquet 字段映射；默认可使用最新 revision，本产品演示要求显式填写固定版本并区分来源与目标划分。这里只用官方文档对照文件和 Hub 两条路径；SQL 模板、对象存储授权位置和引用检查来自 Tars 自己的契约。
 
 ## 两个填写示例
 

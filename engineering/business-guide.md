@@ -1,6 +1,6 @@
-# 业务场景说明：Orient Data 帮算法与数据团队解决哪些问题
+# 业务场景说明：Tars 帮算法与数据团队解决哪些问题
 
-版本：V2 · 32 个对象 · 55 条关系 · 64 项研发功能
+版本：V2 · 32 个对象 · 55 条关系 · 82 项研发功能
 
 先用熟悉的工程概念认识数据对象和边界，再从全景及八个业务场景查操作。最后一章单列机器人采集数据的规划。平台负责数据管理、评估与难例挖掘；外部标注与下游训练对接属于未来规划。
 
@@ -39,7 +39,7 @@
 
 <a id="guide-flywheel"></a>
 
-## 0. 全景闭环：Orient Data 的数据飞轮如何运转
+## 0. 全景闭环：Tars 的数据飞轮如何运转
 
 ### 场景背景与要解决的问题
 
@@ -54,6 +54,8 @@
 挖掘阶段可以用双预测源分歧在无真值时提出候选，也可先排已知质量异常和最极端尾部。人工确认的真难例进难例库；疑似错标或脏数据走送标修正或剔除。经多种子扩召回及送标前相似去重得到固定名单，交给下一轮标注与评测。
 
 同一数据集、版本、子集与样本修订的送修状态跨任务生效；上一轮确认保留作历史证据，解除送修前不再作为真难例发出。
+
+演示场景可聚焦四个行业的数据集，并切换销售与研发视角。「本页需求」可就地查看操作规则、实现对象及研发参考编号。
 
 ### 平台截图与看点
 
@@ -72,6 +74,8 @@
 ### 一期与二期范围
 
 - **一期｜统一术语与平台边界**：用「提交方式」区分 Web／SDK／CLI／API，用「数据来源」说明输入来自哪里；普通数据集点击「+ 新建难例挖掘任务」后直达样本向导；已绑定交互环境或已有交互运行记录时才选择证据来源。平台做数据管理、评测和难例挖掘；训练与外部人工标注由外部系统执行。 验收：核对入口、帮助、回执、结果、在线及离线研发说明使用同一组词；训练只作为下游使用场景，不出现可在平台发起训练的承诺。
+- **一期｜按行业切换销售与研发导览**：选择行业后默认聚焦代表集；导览可折叠、切换视角，或沿样本、统计、难例、模型路径跳转。 不修改原始资源。 验收：无权访问的代表集不生成入口；全部行业恢复完整授权目录。
+- **一期｜就地查看结构化研发需求**：开关显示数字锚点；未开启也可从本页需求或 Tooltip 打开。抽屉支持键盘翻页与回到原操作。 不修改原始资源。 验收：无特定操作匹配时转到当前模块说明，可从列表选择目标。
 
 ```text
 接入与版本底座 → 挑数据与策展 → 本体与预标注 → 评估与难例挖掘 → 人工复核与清单沉淀
@@ -96,7 +100,7 @@
 
 - 核心对象：[DS](index.html#uml/DS) · [VER](index.html#uml/VER) · [VIEW](index.html#uml/VIEW) · [ONT](index.html#uml/ONT) · [PRED](index.html#uml/PRED) · [EVAL](index.html#uml/EVAL) · [HARD](index.html#uml/HARD) · [ANN](index.html#uml/ANN) · [EXP](index.html#uml/EXP)
 - 管理场景：[SC-01](index.html#scenarios/SC-01) · [SC-03](index.html#scenarios/SC-03) · [SC-04](index.html#scenarios/SC-04) · [SC-05](index.html#scenarios/SC-05) · [SC-06](index.html#scenarios/SC-06) · [SC-07](index.html#scenarios/SC-07) · [SC-08](index.html#scenarios/SC-08)
-- 功能清单：[RF-DS-VERSION](index.html#list/RF-DS-VERSION) · [RF-BRW-FILTER](index.html#list/RF-BRW-FILTER) · [RF-PRE-CONFIG-RUN](index.html#list/RF-PRE-CONFIG-RUN) · [RF-EVAL-METRIC](index.html#list/RF-EVAL-METRIC) · [RF-MINE-CONFIG](index.html#list/RF-MINE-CONFIG) · [RF-MINE-REVIEW](index.html#list/RF-MINE-REVIEW) · [RF-EXP-EXPORT](index.html#list/RF-EXP-EXPORT)
+- 功能清单：[RF-DS-VERSION](index.html#list/RF-DS-VERSION) · [RF-BRW-FILTER](index.html#list/RF-BRW-FILTER) · [RF-PRE-CONFIG-RUN](index.html#list/RF-PRE-CONFIG-RUN) · [RF-EVAL-METRIC](index.html#list/RF-EVAL-METRIC) · [RF-MINE-CONFIG](index.html#list/RF-MINE-CONFIG) · [RF-MINE-REVIEW](index.html#list/RF-MINE-REVIEW) · [RF-EXP-EXPORT](index.html#list/RF-EXP-EXPORT) · [RF-SCENE-GUIDE](index.html#list/RF-SCENE-GUIDE) · [RF-SPEC-READ](index.html#list/RF-SPEC-READ)
 - 现阶段边界：实线表示已演示的平台内流程，部分推理、外源或执行使用本机示例。虚线表示未来生态对接，当前没有自动回流、外部人工标注或训练运行入口。
 
 <a id="guide-ingest"></a>
@@ -188,11 +192,15 @@
 
 以版本、子集和划分为查询范围。ITEM 是原样本，查看器内定位标注框与时间段，VIEW 分别存查询条件与固定 ID，IDX 只为已覆盖样本排序。同一浏览会话可实际操作；真实索引质量和大规模响应时间需生产验证。
 
+### 一期与二期范围
+
+- **一期｜按种子样本查找相似数据**：选择种子样本与兼容输入字段；返回相近成员，用固定选择范围交给后续任务。 不修改原始资源。 验收：缺少索引或不兼容时提示生成素材；不将相似度当作错误结论。
+
 **研发快速对照**
 
 - 核心对象：[ITEM](index.html#uml/ITEM) · [RES](index.html#uml/RES) · [VIEW](index.html#uml/VIEW) · [IDX](index.html#uml/IDX)
 - 管理场景：[SC-05](index.html#scenarios/SC-05)
-- 功能清单：[RF-BRW-FILTER](index.html#list/RF-BRW-FILTER) · [RF-BRW-VIEWER](index.html#list/RF-BRW-VIEWER) · [RF-BRW-SEARCH](index.html#list/RF-BRW-SEARCH) · [RF-BRW-VIEW](index.html#list/RF-BRW-VIEW)
+- 功能清单：[RF-BRW-FILTER](index.html#list/RF-BRW-FILTER) · [RF-BRW-VIEWER](index.html#list/RF-BRW-VIEWER) · [RF-BRW-SEARCH](index.html#list/RF-BRW-SEARCH) · [RF-BRW-VIEW](index.html#list/RF-BRW-VIEW) · [RF-EXP-SIMILAR](index.html#list/RF-EXP-SIMILAR)
 - 现阶段边界：本机可筛选、查看和保存视图；相似排序使用本地示例特征，生产向量编码、召回质量与规模待确认。
 
 <a id="guide-labels"></a>
@@ -233,11 +241,16 @@
 
 ONT 固定当前标签词典版本，ANN 隔离人工真值、导入的标注和模型预测，PRED 保存参数及输出。本机演示映射、叠加和任务回执；推理可用性及二期外部标注回流仍要联调。 两层共用结果层与样本定位：Annotation Facts 保留实例，orient.annotation_stats.v1 只聚合当前条件。
 
+### 一期与二期范围
+
+- **一期｜复核脱敏 CT 局部切片与报告**：打开切片叠加真值与预测，按病灶属性下钻；报告和框均明确为教学示例。 不修改原始资源。 验收：没有预测框仍保留真值和样本；无权用户不能访问。演示不提供临床判断。
+- **一期｜标注结果按属性下钻、回看与导出**：组合类别、对象属性、上下文与置信度；回浏览按样本去重，JSONL 每行一条命中实例。 不修改原始资源。 验收：没有标注与推理失败分开；空结果导出空明细，不改变任务记录。
+
 **研发快速对照**
 
 - 核心对象：[ONT](index.html#uml/ONT) · [PRED](index.html#uml/PRED) · [ANN](index.html#uml/ANN)
 - 管理场景：[SC-04](index.html#scenarios/SC-04)
-- 功能清单：[RF-ONT-BIND](index.html#list/RF-ONT-BIND) · [RF-PRE-CONFIG-RUN](index.html#list/RF-PRE-CONFIG-RUN) · [RF-PRE-RESULTS](index.html#list/RF-PRE-RESULTS) · [RF-IMP-PAIR-MAP](index.html#list/RF-IMP-PAIR-MAP) · [RF-ONT-MANAGE](index.html#list/RF-ONT-MANAGE) · [RF-PRE-SCHEME](index.html#list/RF-PRE-SCHEME) · [RF-BRW-VIEWER](index.html#list/RF-BRW-VIEWER)
+- 功能清单：[RF-ONT-BIND](index.html#list/RF-ONT-BIND) · [RF-PRE-CONFIG-RUN](index.html#list/RF-PRE-CONFIG-RUN) · [RF-PRE-RESULTS](index.html#list/RF-PRE-RESULTS) · [RF-IMP-PAIR-MAP](index.html#list/RF-IMP-PAIR-MAP) · [RF-ONT-MANAGE](index.html#list/RF-ONT-MANAGE) · [RF-PRE-SCHEME](index.html#list/RF-PRE-SCHEME) · [RF-BRW-VIEWER](index.html#list/RF-BRW-VIEWER) · [RF-SCENE-CT](index.html#list/RF-SCENE-CT) · [RF-PRE-STATS](index.html#list/RF-PRE-STATS)
 - 现阶段边界：本机可配置本体、映射并查看叠加结果；模型执行与重试使用演示数据，生产推理服务和结果持久化待确认。
 
 <a id="guide-curate"></a>
@@ -258,6 +271,8 @@ ONT 固定当前标签词典版本，ANN 隔离人工真值、导入的标注和
 
 数据质量扫描仅开放图片、视频、音频、自由文本和文档。同类字段的检测项一致；先勾选再运行。结果按单项显示测量覆盖与无法测量条数，直方图可用 Min / Max 调整区间，再按该次的指标值返回数据浏览复核。没有像素、轨道、文字层或可靠元数据时不补造测量值。
 
+需要逐行回答同一组问题时，从数据浏览的「分析」打开决策模型策展。以道路日间子集为例，先试跑 20 条，查看每题分布、拿不准样本和 240 条全量估算。写入后可筛选雨雾眩光与清晰度，复核原图并更正低置信度的判断。模型广场可用单个文件验证问题，不产生数据集列。
+
 ### 平台截图与看点
 
 ![质量扫描 · 分布与阈值筛查](screenshots/quality.png)
@@ -272,6 +287,10 @@ ONT 固定当前标签词典版本，ANN 隔离人工真值、导入的标注和
 
 **截图看点：**每个点代表可定位的样本；框选结果再回原样本确认，不等于修改成员。
 
+![试跑并估算决策成本](screenshots/decision-trial.png)
+
+**截图看点：**试跑前 min(20,子集条数) 条，展示逐题分布、样本去重的不确定率与成本。
+
 ### 研发实现与交付边界
 
 每次检查创建 DER 结果版本，索引和二维点位用 IDX；原文件和样本不被扫描任务删除。按检查项执行和历史回读可在本机操作，真实 OCR、模型特征与异步资源调度需联调。
@@ -285,7 +304,7 @@ ONT 固定当前标签词典版本，ANN 隔离人工真值、导入的标注和
 
 - 核心对象：[DER](index.html#uml/DER) · [JOB](index.html#uml/JOB) · [IDX](index.html#uml/IDX) · [VIEW](index.html#uml/VIEW)
 - 管理场景：[SC-05](index.html#scenarios/SC-05)
-- 功能清单：[RF-EXP-QUALITY](index.html#list/RF-EXP-QUALITY) · [RF-EXP-DUPLICATE](index.html#list/RF-EXP-DUPLICATE) · [RF-EXP-CONSISTENCY](index.html#list/RF-EXP-CONSISTENCY) · [RF-EXP-CANVAS](index.html#list/RF-EXP-CANVAS) · [RF-EXP-DOCPARSE](index.html#list/RF-EXP-DOCPARSE) · [RF-EXP-HISTORY](index.html#list/RF-EXP-HISTORY) · [RF-BRW-SELECT](index.html#list/RF-BRW-SELECT) · [RF-BRW-RESOURCE](index.html#list/RF-BRW-RESOURCE) · [RF-EXP-INDEX](index.html#list/RF-EXP-INDEX)
+- 功能清单：[RF-EXP-QUALITY](index.html#list/RF-EXP-QUALITY) · [RF-EXP-DUPLICATE](index.html#list/RF-EXP-DUPLICATE) · [RF-EXP-CONSISTENCY](index.html#list/RF-EXP-CONSISTENCY) · [RF-EXP-CANVAS](index.html#list/RF-EXP-CANVAS) · [RF-EXP-DOCPARSE](index.html#list/RF-EXP-DOCPARSE) · [RF-EXP-HISTORY](index.html#list/RF-EXP-HISTORY) · [RF-BRW-SELECT](index.html#list/RF-BRW-SELECT) · [RF-BRW-RESOURCE](index.html#list/RF-BRW-RESOURCE) · [RF-EXP-INDEX](index.html#list/RF-EXP-INDEX) · [RF-DEC-CONFIG](index.html#list/RF-DEC-CONFIG) · [RF-DEC-TRIAL](index.html#list/RF-DEC-TRIAL) · [RF-DEC-REVIEW](index.html#list/RF-DEC-REVIEW) · [RF-DEC-PLAY](index.html#list/RF-DEC-PLAY)
 - 现阶段边界：本机可选项扫描、查看历史、框选样本并解析示例文档；部分媒体特征、投影及任务调度为模拟，生产 OCR、算力和质量口径待确认。
 
 <a id="guide-evaluate"></a>
@@ -328,12 +347,13 @@ EVAL 固定范围、参考、预测和阈值。通过检出数量下钻样本，
 
 - **一期｜覆盖分母、真零与空值**：范围总数与可评价计数分开。有效空预测可在参考有效时参与评价，且是可评价子集；按可评价、仅参考不可用、仅预测不可用、两侧均不可用和适用的配对计算限制互斥计数。预测缺失、失败或无效、未参跑和参考不可用另按原因分解。某发现条件的命中率只能除以可判定该条件的记录；不可计算为 null，可计分的 0 保持数值。没有有效匹配的 IoU 为 null。 验收：用包含真零、空预测、缺失、失败和未参跑的固定样例，比对结果页、下钻名单、保存派生值和导出；正常空不可在总数重复累加。
 - **二期｜整体检测 mAP 的生产口径**：对固定参考、预测和范围在集合级计算 AP 与 mAP。明确 IoU 阈值、匹配及置信度排序、类别参与规则、插值及聚合协议；按协议管理无真值类别和空预测。当前 2D 本机显示 mAP@0.5 与 mAP@0.5:0.95，不能将其当作生产协议已签收。 验收：固定带多类别、真零、无真值类别、漏检和重复预测的基准样例，与独立参考实现逐类别、逐阈值对账；保存版本、协议及覆盖计数。具体生产协议和容差待确认。
+- **一期｜单条上传与模型试用**：按任务接收一张图、一段音频、单条文本或一对相似度输入；更换素材或参数即清空旧输出。 生产推理、跨租户调度与商业计费另行设计。 验收：拒绝空文件、类型不符与超过 25 MB 的输入；停用后不能运行。
 
 **研发快速对照**
 
 - 核心对象：[EVAL](index.html#uml/EVAL) · [ANN](index.html#uml/ANN) · [ITEM](index.html#uml/ITEM) · [DER](index.html#uml/DER)
 - 管理场景：[SC-06](index.html#scenarios/SC-06)
-- 功能清单：[RF-EVAL-METRIC](index.html#list/RF-EVAL-METRIC) · [RF-BRW-FILTER](index.html#list/RF-BRW-FILTER) · [RF-BRW-VIEWER](index.html#list/RF-BRW-VIEWER)
+- 功能清单：[RF-EVAL-METRIC](index.html#list/RF-EVAL-METRIC) · [RF-BRW-FILTER](index.html#list/RF-BRW-FILTER) · [RF-BRW-VIEWER](index.html#list/RF-BRW-VIEWER) · [RF-MOD-TRY](index.html#list/RF-MOD-TRY)
 - 现阶段边界：本机即时比较已有结果，不调用模型。只读成员可查看；仅检测且有管理权限可保存运行与派生。生产异步评估、试跑及重试未在此页实现。
 
 <a id="guide-mine"></a>
@@ -440,6 +460,20 @@ ENV、AGT 固定环境与策略，RUN 固定输入名单和规则，EP 记录尝
 
 需要使用工作空间的外部连接时，按本次任务的目标数据集核对位置和权限。需要对外分享时，管理者先确认许可证与来源授权，再用匿名视角预览符合公开条件的已发布数据。草稿、独立预标注、内部任务和操作记录都不对匿名用户公开；预览本身不会修改权限。争议时从操作记录查谁在哪个范围发布、授权或导出。训练由拿到包的下游团队发起。
 
+模型广场以别名登记托管、私有和商业 API 服务。目录、集成管理和任务候选共享启停状态，单条试用不产生数据集任务。
+
+让讨论定位到一个按钮、一块区域或整页，而不是靠聊天截图猜位置。开启协作批注后点选元素、拖拽框选或聚合本页核心区，选择身份与标签，留言并跟进解决状态。
+
+研发需要把选中控件与需求边界一起交给已使用的 AI 工具。输入 @ 选择助手；已连接时按 SSE 增量回答，离线时立即生成内置知识快答，支持复制完整 Prompt。
+
+同事需要带走讨论上下文，并与自己的评审批注合并。按页面、角色、状态筛选；打开记录回到现场；复制分享链接、导出 Markdown 或导入导出 JSON。
+
+按 Alt+C 开启，点选、框选、Shift+点击多选或全选生成选区。墨黑胶囊聚焦输入，Enter 提交、Shift+Enter 换行，误关可继续草稿。
+
+通过 @ 选择目标，查看立即可读的知识快答或真实流式回答。可停止生成、保留已收到的片段并重新生成。
+
+通过账本的活动回到页面与 Tab。可见角色光标与实时草稿；不同电脑主动加入同一房间后实时交换批注。
+
 ### 平台截图与看点
 
 ![导出道路样本](screenshots/export.png)
@@ -454,6 +488,10 @@ ENV、AGT 固定环境与策略，RUN 固定输入名单和规则，EP 记录尝
 
 **截图看点：**区分实际存储量与外部引用；对应位置可进一步查明细。
 
+![实时同步与免登录分享](screenshots/collab-sharing.png)
+
+**截图看点：**按页面、角色、状态筛选；打开记录回到现场；复制分享链接、导出 Markdown 或导入导出 JSON。
+
 ### 研发实现与交付边界
 
 ACL 约束访问与提交，EXP 固定成员和导出文件，AUD 记录谁执行了什么。演示可实际生成下载包并验证角色；真实匿名站点、生产鉴权与计量待验。
@@ -463,12 +501,19 @@ ACL 约束访问与提交，EXP 固定成员和导出文件，AUD 记录谁执�
 - **一期｜负责人最低有效管理权**：访问范围和管理权限分别配置，负责人保留最低有效管理权；指定管理列表为空也不剥夺负责人。应用到写入时须按当前身份重新检查。 验收：从空名单或变更后的指定列表确认负责人仍可管理，非授权者从公开深链和已打开写窗都不能写；转移后核对新旧负责人实际权限。Demo 身份为示例。
 - **二期｜私有与跨租户扩展权限**：新增私有管理范围与跨租户扩展授权，定义可邀请主体、范围、有效期、撤销和审计；不得绕过负责人最低权限，也不继承不相关租户的访问权。 验收：以不同租户主体验证入口、深链、提交、访问制品与撤权；管理员例外、分享模型及权限合同须在实现前定稿。
 - **二期｜扩展导出、字段选择与原件包**：一期为 CSV／JSONL、全字段、资源 URI 和清单。二期增加字段选择与格式映射、COCO／YOLO／HF Datasets／WebDataset／Parquet、原件与缺项清单，提交时固定版本、名单、列和资源策略；按实际资源和导出权限授权。 验收：用目标格式读取器验证列、标注坐标和原件映射；缺文件、无权和部分成功分别出回执，不将缺失资源写成成功，核对原件包容量与链接到期。本机能读写部分格式，外部云原件下载和互操作仍须验收。
+- **一期｜按来源、行业和模态检索模型**：搜索别名、用途或引擎，在四组分面中交叉缩小范围；卡片与列表共用条件。 生产推理、跨租户调度与商业计费另行设计。 验收：无匹配时展示清除筛选；只读用户可检索但不能改配置。
+- **一期｜查阅模型规格与启停状态**：展示别名、部署框架或供应商、端点、许可与外调边界；停用立即从新任务候选中移除。 生产推理、跨租户调度与商业计费另行设计。 验收：修订冲突时拒绝覆盖；停用仍能查看规格。
+- **一期｜登记部署端点或商业 API**：先选择接入形态；部署填写区域、引擎与算力，商业 API 填厂商、密钥引用并确认外调边界。 生产推理、跨租户调度与商业计费另行设计。 验收：重复别名、非 HTTPS、URL 携带凭证或缺少确认均阻止保存。
+- **一期｜设置工作空间默认模型**：管理员按图像、视觉向量、多模态、文本与语音设置；新任务只取兼容且启用的服务。 生产推理、跨租户调度与商业计费另行设计。 验收：默认服务停用时回退到可用候选，历史执行不重写。
+- **一期｜页面协作批注与三种锚定**：保存语义标识、结构选择器、滚动容器归一化坐标及视图上下文；ResizeObserver 与动画帧合并跟随布局、滚动与缩放。 验收：没有命中元素时保留区域快照；页面结构已变则显示快照，不伪造对应位置。
+- **一期｜在选区内提问本机 AI**：桥接器探测 CLI 与已加载模型；按启用列表路由，回环 AI 服务独立鉴权。连接失败保留内置需求、对象关系与 PRD 依据。 验收：超时、中断或不可达时回到知识快答；主动连接和配置后才发送上下文。
+- **一期｜实时同步与免登录分享**：同机广播优先、storage 兜底。房间使用独立令牌、SSE 和 POST，只转发该房间的新事件；离线可用片段分享、Markdown 和 JSON 备份。 验收：链接太长时改用 JSON；不同浏览器只通过分享快照交换，不自动持续联网同步。
 
 **研发快速对照**
 
 - 核心对象：[ACL](index.html#uml/ACL) · [EXP](index.html#uml/EXP) · [AUD](index.html#uml/AUD) · [VER](index.html#uml/VER)
 - 管理场景：[SC-08](index.html#scenarios/SC-08)
-- 功能清单：[RF-DS-SHARE](index.html#list/RF-DS-SHARE) · [RF-EXP-EXPORT](index.html#list/RF-EXP-EXPORT) · [RF-EXP-PUBLIC](index.html#list/RF-EXP-PUBLIC) · [RF-AUD-LOG](index.html#list/RF-AUD-LOG) · [RF-DS-OWNER](index.html#list/RF-DS-OWNER) · [RF-EXP-API](index.html#list/RF-EXP-API)
+- 功能清单：[RF-DS-SHARE](index.html#list/RF-DS-SHARE) · [RF-EXP-EXPORT](index.html#list/RF-EXP-EXPORT) · [RF-EXP-PUBLIC](index.html#list/RF-EXP-PUBLIC) · [RF-AUD-LOG](index.html#list/RF-AUD-LOG) · [RF-DS-OWNER](index.html#list/RF-DS-OWNER) · [RF-EXP-API](index.html#list/RF-EXP-API) · [RF-MOD-CATALOG](index.html#list/RF-MOD-CATALOG) · [RF-MOD-DETAIL](index.html#list/RF-MOD-DETAIL) · [RF-MOD-CONNECT](index.html#list/RF-MOD-CONNECT) · [RF-MOD-DEFAULT](index.html#list/RF-MOD-DEFAULT) · [RF-COL-ANCHOR](index.html#list/RF-COL-ANCHOR) · [RF-COL-AI](index.html#list/RF-COL-AI) · [RF-COL-SHARE](index.html#list/RF-COL-SHARE)
 - 现阶段边界：本机可验证角色操作范围、生成下载包并预览匿名视角；真实公开站点、云原件鉴权和生产审计待确认。
 
 <a id="guide-embodied"></a>
@@ -477,7 +522,11 @@ ACL 约束访问与提交，EXP 固定成员和导出文件，AUD 记录谁执�
 
 **规划扩展 / 方案说明**
 
-具身 Episode 是机器人执行一次完整任务的采集记录。把它想成一段带多路摄像头的行车记录仪片段，除了同步视频，还有按时间记录的关节角、夹爪动作和力传感器数值；例如机器人把杯子从桌上抓起放进盒子，从开始到结束算一条样本。它沿用现有样本、子集和版本的管理规则。以下阶段只指本章规划扩展，当前演示不可运行。
+具身双臂操作 Episode 集提供双路本地视频和逐帧夹爪、关节数据，可从行业导览进入回放。以下规划针对完整机器人采集、通用格式导入与生产连接。
+
+### 一期与二期范围
+
+- **一期｜双臂 Episode 回放与状态核对**：并排播放前视与腕部，拖动同一时间轴查看帧号与左右关节；按结果筛出掉落轨迹。 不修改原始资源。 验收：未记录的状态保留缺失值；此处预置 LeRobot 式字段，不提供通用机器人设备接入。
 
 ### 沿用多字段组合与同步组
 
@@ -509,5 +558,5 @@ ACL 约束访问与提交，EXP 固定成员和导出文件，AUD 记录谁执�
 
 - 核心对象：[FIELD](index.html#uml/FIELD) · [RES](index.html#uml/RES) · [IMP](index.html#uml/IMP) · [DER](index.html#uml/DER) · [ITEM](index.html#uml/ITEM) · [SUB](index.html#uml/SUB) · [EP](index.html#uml/EP)
 - 管理场景：[SC-01](index.html#scenarios/SC-01) · [SC-03](index.html#scenarios/SC-03) · [SC-05](index.html#scenarios/SC-05) · [SC-07](index.html#scenarios/SC-07)
-- 功能清单：[RF-SUB-SCHEMA](index.html#list/RF-SUB-SCHEMA) · [RF-SUB-LAYOUT](index.html#list/RF-SUB-LAYOUT) · [RF-BRW-VIEWER](index.html#list/RF-BRW-VIEWER) · [RF-IMP-SUBMIT](index.html#list/RF-IMP-SUBMIT) · [RF-AGT-TRACE](index.html#list/RF-AGT-TRACE)
-- 现阶段边界：规划扩展 / 方案说明：研发对照链接仅指向现有基础对象或相邻能力；规划不新增已实装对象、关系或 RF，也不代表已能导入 LeRobot / MCAP 或回放联动。
+- 功能清单：[RF-SUB-SCHEMA](index.html#list/RF-SUB-SCHEMA) · [RF-SUB-LAYOUT](index.html#list/RF-SUB-LAYOUT) · [RF-BRW-VIEWER](index.html#list/RF-BRW-VIEWER) · [RF-IMP-SUBMIT](index.html#list/RF-IMP-SUBMIT) · [RF-AGT-TRACE](index.html#list/RF-AGT-TRACE) · [RF-SCENE-ROBOT](index.html#list/RF-SCENE-ROBOT)
+- 现阶段边界：预置 Episode 已可在本机回放；完整 LeRobot / MCAP 导入与机器人设备接入仍是规划。
