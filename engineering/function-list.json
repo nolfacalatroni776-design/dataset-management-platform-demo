@@ -11588,7 +11588,7 @@
     {
       "id": "RF-DEC-REVIEW",
       "module": "M06",
-      "name": "入表并连续核对拿不准样本",
+      "name": "写入派生字段并连续复核待核对样本",
       "verification": [
         "本机模拟"
       ],
@@ -11626,7 +11626,7 @@
       "entriesAndObjects": {
         "entries": [
           {
-            "nav": "入表并连续核对拿不准样本",
+            "nav": "写入派生字段并连续复核待核对样本",
             "url": "#browse",
             "precondition": "根据工作空间与数据集授权读取；入表与改判要求可运行的草稿。"
           }
@@ -12140,7 +12140,7 @@
       },
       "responsibilityAndEvidence": {
         "frontend": "通过账本的活动回到页面与 Tab。可见角色光标与实时草稿；不同电脑主动加入同一房间后实时交换批注。",
-        "backendLocal": "同机广播优先、storage 兜底。房间使用独立令牌、SSE 和 POST，只转发该房间的新事件；离线可用片段分享、Markdown 和 JSON 备份。",
+        "backendLocal": "同机广播优先、storage 事件同步。房间使用独立令牌、SSE 和 POST，只转发该房间的新事件；离线可用片段分享、Markdown 和 JSON 备份。",
         "productionTbd": "房间中继为用户主动启用的内存服务，无中心服务器和托管账户。",
         "evidence": [
           "src/collab/ledger.js",
@@ -12404,7 +12404,7 @@
       "look": "试跑前 min(20,子集条数) 条，展示逐题分布、样本去重的不确定率与成本。"
     },
     "screenshots/decision-review.png": {
-      "title": "入表并连续核对拿不准样本",
+      "title": "写入派生字段并连续复核待核对样本",
       "look": "全量执行生成派生列；可筛选、排序、保存视图和导出。逐题对照原始证据改判并自动推进。"
     },
     "screenshots/decision-play.png": {
@@ -12431,5 +12431,1305 @@
       "title": "协作者的实时光标与输入",
       "look": "其他标签或房间参与者的角色、指针和输入草稿实时可见，不阻挡原页面控件。"
     }
+  },
+  "componentRequirements": {
+    "RF-KPI-MEMBERS": {
+      "id": "RF-KPI-MEMBERS",
+      "title": "本版数据量统计口径",
+      "objects": [
+        "VER",
+        "ITEM",
+        "SUB"
+      ],
+      "parent": "RF-DS-VERSION",
+      "rule": "COUNT(DISTINCT item_id)，范围为选中版本未移入回收站的成员；按条显示整数。",
+      "source": "VER.versionId → 当前版本成员清单 → ITEM.item_id；草稿随导入、删除、恢复更新，发布版读取固定快照。",
+      "edge": "没有成员时显示 0；无权限不返回数量。",
+      "route": "overview",
+      "method": "本地只读投影",
+      "flow": [
+        "选择数据版本",
+        "读取固定成员清单",
+        "排除回收站成员",
+        "按样本 ID 去重",
+        "展示本版条数"
+      ]
+    },
+    "RF-KPI-SLOTS": {
+      "id": "RF-KPI-SLOTS",
+      "title": "子集与划分计数规则",
+      "objects": [
+        "VER",
+        "SUB",
+        "SPL"
+      ],
+      "parent": "RF-DS-VERSION",
+      "rule": "前项为当前版本子集数；后项为各子集划分槽位数之和。空子集与空划分各计一个。",
+      "source": "VER.versionId → SUB.subsetId → SPL.splitId；切换版本重新读取结构快照，新建或移除组织后刷新。",
+      "edge": "空划分计入槽位，未分配样本不产生额外槽位。",
+      "route": "overview",
+      "method": "本地只读投影",
+      "flow": [
+        "选择数据版本",
+        "读取子集结构",
+        "枚举划分槽位",
+        "保留零成员划分",
+        "展示子集／划分"
+      ]
+    },
+    "RF-KPI-COVERAGE": {
+      "id": "RF-KPI-COVERAGE",
+      "title": "预标注覆盖率",
+      "objects": [
+        "VER",
+        "ITEM",
+        "ANN",
+        "PRED"
+      ],
+      "parent": "RF-PRE-RESULTS",
+      "rule": "分子是具有标注结果的唯一成员数；分母是本版有效成员总数；百分数保留一位小数。",
+      "source": "本地读取成员 hasAnnotation；生产按 ITEM.item_id 对当前可见 ANN/PRED 结果做存在性聚合。",
+      "edge": "分母为 0 显示 —，分子为 0 且分母非零显示 0.0%。",
+      "route": "overview",
+      "method": "本地只读投影",
+      "flow": [
+        "确定版本成员",
+        "关联标注记录",
+        "按样本去重",
+        "计算覆盖分子和分母",
+        "百分比或空分母"
+      ]
+    },
+    "RF-KPI-RESOURCES": {
+      "id": "RF-KPI-RESOURCES",
+      "title": "受控资源引用样本数",
+      "objects": [
+        "ITEM",
+        "RES",
+        "VER"
+      ],
+      "parent": "RF-DS-METADATA",
+      "rule": "COUNT(DISTINCT item_id WHERE uri IS NOT NULL AND uri != 空串)，单位为条；不按 URI 去重。",
+      "source": "当前版本成员的 ITEM.id 与 uri；引用修改、成员导入或移除后重算。",
+      "edge": "缺失 URI 不计；该计数不代表已复制的文件数或已验证可读。",
+      "route": "overview",
+      "method": "本地只读投影",
+      "flow": [
+        "选择数据版本",
+        "读取成员 URI",
+        "忽略缺失引用",
+        "按样本 ID 去重",
+        "展示引用样本数"
+      ]
+    },
+    "RF-KPI-SUBSETS": {
+      "id": "RF-KPI-SUBSETS",
+      "title": "子集与划分明细",
+      "objects": [
+        "VER",
+        "SUB",
+        "SPL",
+        "ITEM"
+      ],
+      "parent": "RF-SPL-MANAGE",
+      "rule": "按 subset_id 汇总本版有效成员，各行分组统计 split_id；未分配成员只进入子集合计。",
+      "source": "读取 SUB.fields、SPL.id 和成员所属子集／划分；点击具体子集将范围带入浏览页。",
+      "edge": "无成员的子集仍列出，数量为 0。",
+      "route": "overview",
+      "method": "本地只读投影"
+    },
+    "RF-CAT-COVER": {
+      "id": "RF-CAT-COVER",
+      "title": "四帧多模态封面",
+      "objects": [
+        "DS",
+        "RES"
+      ],
+      "parent": "RF-DS-CATALOG",
+      "rule": "按数据集场景选择四个代表视角，依次排列，医疗切片、机械臂画面使用各自覆盖层。",
+      "source": "DatasetCovers.FRAMES 与 dataset_id 决定资源序列；封面仅作示意。",
+      "edge": "未知行业使用回退封面，不计作四条真实成员。",
+      "route": "catalog",
+      "method": "本地只读投影"
+    },
+    "RF-CAT-PILL": {
+      "id": "RF-CAT-PILL",
+      "title": "样本与子集角标",
+      "objects": [
+        "DS",
+        "VER",
+        "SUB",
+        "ITEM"
+      ],
+      "parent": "RF-DS-CATALOG",
+      "rule": "按当前身份可读的版本清单计样本与子集；数量分开显示。",
+      "source": "catalogSummary(d, manage) 提供 count、subsets；发布和导入后重算。",
+      "edge": "只读成员读取可见发布版；空数据集显示 0。",
+      "route": "catalog",
+      "method": "本地只读投影"
+    },
+    "RF-CAT-SPLIT": {
+      "id": "RF-CAT-SPLIT",
+      "title": "Train / Val / Test 划分比例",
+      "objects": [
+        "SUB",
+        "SPL",
+        "ITEM"
+      ],
+      "parent": "RF-DS-CATALOG",
+      "rule": "每段宽度 = 该划分有效成员数 / 可见版本全部有效成员数；其余合并为未划分。",
+      "source": "computeSplits(d,manage) 对成员的 split 分组。每种划分只累计本版成员。",
+      "edge": "分母为 0 时显示暂无样本；零数值不生成色段。",
+      "route": "catalog",
+      "method": "本地只读投影"
+    },
+    "RF-CAT-VERSION": {
+      "id": "RF-CAT-VERSION",
+      "title": "画廊版本状态",
+      "objects": [
+        "DS",
+        "VER",
+        "ACL"
+      ],
+      "parent": "RF-DS-CATALOG",
+      "rule": "已发布显示最近可读固定版本；有管理权限且存在 draft 时另列草稿。",
+      "source": "DS.draft、DS.published 与当前身份。",
+      "edge": "从未发布显示未发布；普通只读成员不显示私有草稿。",
+      "route": "catalog",
+      "method": "本地只读投影"
+    },
+    "RF-FLOW-CYCLE": {
+      "id": "RF-FLOW-CYCLE",
+      "title": "行业数据闭环导航",
+      "objects": [
+        "DS",
+        "VER",
+        "SUB"
+      ],
+      "parent": "RF-SCENE-GUIDE",
+      "rule": "0 进入存储底座，1–4 分别进入策展、本体、评估、人工复核；步骤 4 可回到 1。",
+      "source": "按行业推荐 datasetId 解析可读版本和子集，导航参数带入对应页面。",
+      "edge": "不可访问的数据集不打开。折叠状态保存在本浏览器。",
+      "route": "catalog",
+      "method": "前端路由"
+    },
+    "RF-FLOW-EXTERNAL": {
+      "id": "RF-FLOW-EXTERNAL",
+      "title": "外部精标交接与训练回流",
+      "objects": [
+        "EXP",
+        "VER",
+        "IMP",
+        "PRED"
+      ],
+      "parent": "RF-EXP-EXPORT",
+      "rule": "导出核验成员、候选框与版本清单；精标结果按 ID 和父版本回流 ground_truth。训练读取不可变快照，产出预测结果或新模型。",
+      "source": "交接清单含 dataset_id、version_id、item_id、asset_uri 和本体版本。",
+      "edge": "拒绝无法匹配父版本或成员的结果；第三方训练、工单不在平台执行。",
+      "route": "catalog",
+      "method": "EXP / IMP 导出与导入",
+      "flow": [
+        "冻结版本与清单",
+        "导出候选标注",
+        "外部训练或精标",
+        "验证 ID 与血缘",
+        "挂接新结果层"
+      ]
+    },
+    "RF-BRW-MICRO": {
+      "id": "RF-BRW-MICRO",
+      "title": "字段分布、分箱与点击筛选",
+      "objects": [
+        "FIELD",
+        "ITEM",
+        "VIEW"
+      ],
+      "parent": "RF-BRW-FILTER",
+      "rule": "以当前命中成员为分母；数值等宽九箱、最大值入末箱；长度按 Unicode 字符，类别按样本去重，缺失不参与数值分箱。",
+      "source": "按当前 FIELD.type 从完整结果（非分页）抽取值；写回同一 conditions 列表。",
+      "edge": "零条不伪造分布；点击已选范围解除，恢复先前条件。",
+      "route": "browse",
+      "method": "本地查询条件更新",
+      "flow": [
+        "读取完整命中成员",
+        "按字段类型投影",
+        "统计分箱或类别",
+        "点击分段写条件",
+        "重算表头与行"
+      ]
+    },
+    "RF-BRW-QUICK": {
+      "id": "RF-BRW-QUICK",
+      "title": "快速检索与待核对队列",
+      "objects": [
+        "VIEW",
+        "DER",
+        "ITEM"
+      ],
+      "parent": "RF-DEC-REVIEW",
+      "rule": "快速切片与字段面板共享 conditions。待核对数按当前范围内仍有未复核答案的唯一样本 ID 计。",
+      "source": "读取版本和子集下最近决策任务、answers 与当前成员；高分≥4、最低置信度<0.72。",
+      "edge": "没有决策任务时隐藏复核操作；队列清空后禁用连续核对。",
+      "route": "browse",
+      "method": "读取 JOB，更新 VIEW 条件"
+    },
+    "RF-BRW-COLUMNS": {
+      "id": "RF-BRW-COLUMNS",
+      "title": "原始列顺序与派生列显隐",
+      "objects": [
+        "FIELD",
+        "DER",
+        "DS"
+      ],
+      "parent": "RF-BRW-VIEW",
+      "rule": "编号后按原始 Schema 顺序，再稳定追加预测、决策、质量、聚类、相似度列。",
+      "source": "按 dataset_id 记住隐藏字段、全部派生开关和表头微图偏好；不改变 Schema。",
+      "edge": "仅看原始字段对随后生成的派生列也有效。恢复全部列清空隐藏名单。",
+      "route": "browse",
+      "method": "本地保存浏览偏好",
+      "flow": [
+        "读取数据集偏好",
+        "按 Schema 排原始列",
+        "追加全部派生列",
+        "逐列或分组切换",
+        "保存列显示偏好"
+      ]
+    },
+    "RF-MOD-API": {
+      "id": "RF-MOD-API",
+      "title": "注册商业 API 模型",
+      "objects": [
+        "MODEL",
+        "SRC",
+        "ACL"
+      ],
+      "parent": "RF-MOD-CONNECT",
+      "rule": "校验别名唯一、HTTPS 端点、凭证、协议、限流与超时；更改配置后重新探测，通过才可启用。",
+      "source": "本地 MODEL 注册表存配置与密钥引用；模拟回执不会访问真实商业端点。",
+      "edge": "不持久化明文密钥；拒绝重复别名和 URL 内嵌凭证。",
+      "route": "studio",
+      "method": "拟议 POST /models {alias,protocol,endpoint,credentialRef} → {id,revision}",
+      "flow": [
+        "配置协议与凭证",
+        "校验端点和别名",
+        "模拟协议探测",
+        "注册模型与权限",
+        "单条试用"
+      ]
+    },
+    "RF-MOD-SERVER": {
+      "id": "RF-MOD-SERVER",
+      "title": "接入私有推理服务器或托管 GPU",
+      "objects": [
+        "MODEL",
+        "SRC"
+      ],
+      "parent": "RF-MOD-CONNECT",
+      "rule": "私有地址校验健康路径、运行时与批大小；托管按权重、实例和副本数估算吞吐、显存与小时成本。",
+      "source": "按 MODEL.mode 区分客户私有与平台托管；模型广场、集成列表共读注册表。",
+      "edge": "本地仅模拟资源校验，未实际创建 GPU。",
+      "route": "studio",
+      "method": "拟议 POST /models {runtime,endpoint|weights,gpu,replicas} → {id,revision}",
+      "flow": [
+        "选择部署方式",
+        "配置服务或权重",
+        "校验健康或资源",
+        "写入模型注册表",
+        "单条试用"
+      ]
+    },
+    "RF-COL-CLI": {
+      "id": "RF-COL-CLI",
+      "title": "协作身份与单行 CLI 提问",
+      "objects": [
+        "ACL",
+        "AUD"
+      ],
+      "parent": "RF-COL-AI",
+      "rule": "首次开启先填写昵称、角色、CLI；复制时包含当前路由、上下文、关联需求与问题。",
+      "source": "读取选区快照与本地身份；整段上下文作为一个 POSIX 单引号参数，逐字符转义单引号。",
+      "edge": "不自动执行命令；剪贴板被拒绝时提供明确提示。",
+      "route": "catalog",
+      "method": "浏览器剪贴板，不提交服务端"
+    },
+    "RF-COL-PAIR": {
+      "id": "RF-COL-PAIR",
+      "title": "本机桥接自动配对",
+      "objects": [
+        "SRC",
+        "ACL"
+      ],
+      "parent": "RF-COL-AI",
+      "rule": "生成 256 位随机令牌，将允许来源与令牌写入桥接进程环境，用健康请求验证后显示连通。",
+      "source": "读取 /v1/health 的 service、cli.installed 和 enabled，使用 Bearer 鉴权。",
+      "edge": "无启用 CLI 不能显示已连通；连接配置不写入共享批注。",
+      "route": "catalog",
+      "method": "GET /v1/health → {service,cli,ollama,studio}",
+      "flow": [
+        "生成单次令牌",
+        "启动本机桥接进程",
+        "验证来源与令牌",
+        "检查已启用 CLI",
+        "更新连接状态"
+      ]
+    },
+    "RF-SPEC-DIAGRAM": {
+      "id": "RF-SPEC-DIAGRAM",
+      "title": "组件需求与对象关系图",
+      "objects": [
+        "FIELD",
+        "DS",
+        "VER"
+      ],
+      "parent": "RF-DS-CATALOG",
+      "rule": "定位具体元素的需求；流程图展示操作和异常，局部 UML 从全局对象、关系抽取。",
+      "source": "每个绑定记录源文件、数据表达式、事件参数；实体可定位全局 UML。",
+      "edge": "无匹配不打开无关模块；查看关联需求允许原路返回。",
+      "route": "catalog",
+      "method": "只读研发索引"
+    },
+    "RF-STAT-TOTAL-SAMPLES": {
+      "id": "RF-STAT-TOTAL-SAMPLES",
+      "title": "固定输入范围样本数",
+      "objects": [
+        "PRED",
+        "ANN",
+        "ITEM"
+      ],
+      "parent": "RF-PRE-STATS",
+      "route": "e_annotations",
+      "rule": "COUNT(DISTINCT input_id)，单位：个。",
+      "source": "该次任务提交时锁定的 inputIds；接口字段 coverage.total_samples。",
+      "edge": "筛选类别、天气或颜色不会改变固定输入范围。",
+      "method": "读取当前标注统计快照",
+      "flow": [
+        "选择标注来源",
+        "固定输入范围",
+        "读取样本处理状态",
+        "固定输入范围样本数",
+        "展示统计与单位"
+      ]
+    },
+    "RF-STAT-SUCCEEDED-SAMPLES": {
+      "id": "RF-STAT-SUCCEEDED-SAMPLES",
+      "title": "已成功处理样本数",
+      "objects": [
+        "PRED",
+        "ANN",
+        "ITEM"
+      ],
+      "parent": "RF-PRE-STATS",
+      "route": "e_annotations",
+      "rule": "COUNT(DISTINCT item_id WHERE state IN (valid,empty))，单位：个。",
+      "source": "任务结果中正常完成的样本，包括正常无目标的记录；接口字段 coverage.succeeded_samples。",
+      "edge": "失败、缺失回执和未执行成员不计。",
+      "method": "读取当前标注统计快照",
+      "flow": [
+        "选择标注来源",
+        "固定输入范围",
+        "读取样本处理状态",
+        "已成功处理样本数",
+        "展示统计与单位"
+      ]
+    },
+    "RF-STAT-FAILED-SAMPLES": {
+      "id": "RF-STAT-FAILED-SAMPLES",
+      "title": "读取或推理失败样本数",
+      "objects": [
+        "PRED",
+        "ANN",
+        "ITEM"
+      ],
+      "parent": "RF-PRE-STATS",
+      "route": "e_annotations",
+      "rule": "COUNT(DISTINCT item_id WHERE state=failed)，单位：个。",
+      "source": "每条输入对应的失败回执；接口字段 coverage.failed_samples。",
+      "edge": "失败不是无目标，不纳入正常空结果。",
+      "method": "读取当前标注统计快照",
+      "flow": [
+        "选择标注来源",
+        "固定输入范围",
+        "读取样本处理状态",
+        "读取或推理失败样本数",
+        "展示统计与单位"
+      ]
+    },
+    "RF-STAT-VALID-EMPTY-SAMPLES": {
+      "id": "RF-STAT-VALID-EMPTY-SAMPLES",
+      "title": "正常无目标样本数",
+      "objects": [
+        "PRED",
+        "ANN",
+        "ITEM"
+      ],
+      "parent": "RF-PRE-STATS",
+      "route": "e_annotations",
+      "rule": "COUNT(DISTINCT item_id WHERE state=empty)，单位：个。",
+      "source": "有成功回执但实例数组为空的样本；接口字段 coverage.valid_empty_samples。",
+      "edge": "无法读取或推理失败不等于正常无目标。",
+      "method": "读取当前标注统计快照",
+      "flow": [
+        "选择标注来源",
+        "固定输入范围",
+        "读取样本处理状态",
+        "正常无目标样本数",
+        "展示统计与单位"
+      ]
+    },
+    "RF-STAT-SAMPLES-WITH-ANNOTATIONS": {
+      "id": "RF-STAT-SAMPLES-WITH-ANNOTATIONS",
+      "title": "含标注样本数",
+      "objects": [
+        "PRED",
+        "ANN",
+        "ITEM"
+      ],
+      "parent": "RF-PRE-STATS",
+      "route": "e_annotations",
+      "rule": "COUNT(DISTINCT item_id WHERE valid_instances>0)，单位：个。",
+      "source": "规范化实例按样本键归并；接口字段 coverage.samples_with_annotations。",
+      "edge": "同一样本内多个实例只累计一次。",
+      "method": "读取当前标注统计快照",
+      "flow": [
+        "选择标注来源",
+        "固定输入范围",
+        "读取样本处理状态",
+        "含标注样本数",
+        "展示统计与单位"
+      ]
+    },
+    "RF-STAT-TOTAL-INSTANCES": {
+      "id": "RF-STAT-TOTAL-INSTANCES",
+      "title": "有效标注实例总数",
+      "objects": [
+        "PRED",
+        "ANN",
+        "ITEM"
+      ],
+      "parent": "RF-PRE-STATS",
+      "route": "e_annotations",
+      "rule": "SUM(valid_instances_per_item)，单位：个。",
+      "source": "实例数组规范化，保留样本键和对象索引；接口字段 coverage.total_instances。",
+      "edge": "同一图中两个目标计两个实例，不能当成两个样本。",
+      "method": "读取当前标注统计快照",
+      "flow": [
+        "选择标注来源",
+        "固定输入范围",
+        "读取样本处理状态",
+        "有效标注实例总数",
+        "展示统计与单位"
+      ]
+    },
+    "RF-DEC-COST": {
+      "id": "RF-DEC-COST",
+      "title": "决策试跑与全量成本估算",
+      "objects": [
+        "MODEL",
+        "JOB",
+        "ITEM"
+      ],
+      "parent": "RF-DEC-TRIAL",
+      "route": "browse",
+      "rule": "全量估算 = 子集有效样本数 × 问题数 × 模型参考单价 / 1000，单位美元。",
+      "source": "读取当前版本、子集的有效成员、qs.length、模型 price；试跑固定前 min(20,N) 条。",
+      "edge": "0 条不能提交。此处仅为示例成本，不触发计费。",
+      "method": "本地预估，不申请训练或推理资源",
+      "flow": [
+        "选择模型与问题",
+        "锁定有效成员",
+        "读取参考单价",
+        "乘以问题样本对数",
+        "展示美元估算"
+      ]
+    },
+    "RF-DEC-PENDING-RATE": {
+      "id": "RF-DEC-PENDING-RATE",
+      "title": "试跑待核对率",
+      "objects": [
+        "DER",
+        "MODEL",
+        "ITEM"
+      ],
+      "parent": "RF-DEC-TRIAL",
+      "route": "browse",
+      "rule": "至少一题置信度低于阈值或输入缺失且未经人工确认，即计入待核对；按唯一 item_id 去重，除以试跑数，保留一位小数。",
+      "source": "读取 trial.answers[item_id] 的 unsure 与 reviewed；与当前全量运行队列分开计算。",
+      "edge": "不把缺失分数当零；不同问题命中同一样本不重复计数。",
+      "method": "本地队列聚合",
+      "flow": [
+        "锁定试跑样本",
+        "逐题取置信度",
+        "比对问题阈值",
+        "按样本去重",
+        "显示待核对率"
+      ]
+    },
+    "RF-STO-CAPACITY": {
+      "id": "RF-STO-CAPACITY",
+      "title": "平台桶已用容量与配额占比统计口径",
+      "goal": "让管理员与算法团队实时掌握平台存储桶的物理占用与配额余量，避免在写入或导入中途因配额触顶导致任务中断。",
+      "objects": [
+        "STORE",
+        "FILE",
+        "LOC"
+      ],
+      "parent": "RF-STO-USAGE",
+      "route": "storage",
+      "rule": "已用容量 = SUM(bucket 内物理对象去重字节数)，单位 TB（保留两位小数）；配额为该桶配置的容量上限，quota 为 null 时回退展示「共享租户配额」。",
+      "source": "读取 STORE.used、STORE.quota、STORE.time 计量快照，按桶汇总物理对象 FILE.sizeBytes；同一物理对象被多版本引用只计一次，客户 BYOS 外部引用不计入平台容量。",
+      "edge": "当 used >= quota 时桶状态切为「配额已满」，历史对象仍可读可下载，但新写入与新建目录被拦截。",
+      "method": "GET /storage/buckets/{bucketId}/metrics → {usedBytes, quotaBytes, measuredAt}",
+      "flow": [
+        "定位目标存储桶",
+        "读取最新计量快照",
+        "排除外部 BYOS 引用",
+        "汇总去重物理容量",
+        "输出容量与配额态"
+      ]
+    },
+    "RF-BRW-COUNT": {
+      "id": "RF-BRW-COUNT",
+      "title": "浏览命中总数与草稿修订",
+      "objects": [
+        "ITEM",
+        "VER",
+        "VIEW"
+      ],
+      "parent": "RF-BRW-FILTER",
+      "route": "browse",
+      "rule": "命中数取完整筛选结果长度，不用当前页长度替代；修订号取当前数据集版本上下文。",
+      "source": "按子集、划分、查询、字段条件、成员限制与相似检索筛选；读取 filtered.length、d.version 和 d.revision。",
+      "edge": "0 条仍保留范围与条件；修订号不充当发布版本标识。",
+      "method": "只读范围统计",
+      "flow": [
+        "选择版本与划分",
+        "解析查询范围",
+        "应用字段与成员限制",
+        "计算完整命中数",
+        "显示版本与修订"
+      ]
+    },
+    "RF-MODEL-ALIAS": {
+      "id": "RF-MODEL-ALIAS",
+      "title": "模型别名配置规则",
+      "objects": [
+        "MODEL",
+        "SRC",
+        "ACL"
+      ],
+      "parent": "RF-MOD-API",
+      "route": "studio",
+      "rule": "使用 2–80 位小写字母、数字、点、横线或下划线；注册表内必须唯一。",
+      "source": "表单草稿 v.alias；校验与启用时读取，修改该字段使当前探测回执失效。",
+      "edge": "不提交的草稿不会增加模型广场计数，离开前可取消。",
+      "method": "前端草稿变更；确认后写入 MODEL 注册表",
+      "flow": [
+        "打开接入表单",
+        "填写模型别名",
+        "校验当前输入",
+        "清除过期回执",
+        "准备验证配置"
+      ]
+    },
+    "RF-MODEL-PROVIDER": {
+      "id": "RF-MODEL-PROVIDER",
+      "title": "服务提供商配置规则",
+      "objects": [
+        "MODEL",
+        "SRC",
+        "ACL"
+      ],
+      "parent": "RF-MOD-API",
+      "route": "studio",
+      "rule": "服务商非空，供模型详情与调用预算核对。",
+      "source": "表单草稿 v.provider；校验与启用时读取，修改该字段使当前探测回执失效。",
+      "edge": "不提交的草稿不会增加模型广场计数，离开前可取消。",
+      "method": "前端草稿变更；确认后写入 MODEL 注册表",
+      "flow": [
+        "打开接入表单",
+        "填写服务提供商",
+        "校验当前输入",
+        "清除过期回执",
+        "准备验证配置"
+      ]
+    },
+    "RF-MODEL-PROTOCOL": {
+      "id": "RF-MODEL-PROTOCOL",
+      "title": "接口协议配置规则",
+      "objects": [
+        "MODEL",
+        "SRC",
+        "ACL"
+      ],
+      "parent": "RF-MOD-API",
+      "route": "studio",
+      "rule": "切换协议将端点替换为该协议模板，原连通性回执失效。",
+      "source": "表单草稿 v.protocol；校验与启用时读取，修改该字段使当前探测回执失效。",
+      "edge": "不提交的草稿不会增加模型广场计数，离开前可取消。",
+      "method": "前端草稿变更；确认后写入 MODEL 注册表",
+      "flow": [
+        "打开接入表单",
+        "填写接口协议",
+        "校验当前输入",
+        "清除过期回执",
+        "准备验证配置"
+      ]
+    },
+    "RF-MODEL-ENDPOINT": {
+      "id": "RF-MODEL-ENDPOINT",
+      "title": "API Endpoint URL配置规则",
+      "objects": [
+        "MODEL",
+        "SRC",
+        "ACL"
+      ],
+      "parent": "RF-MOD-API",
+      "route": "studio",
+      "rule": "只接受 HTTPS，拒绝 URL 中的凭证、查询串和片段。",
+      "source": "表单草稿 v.endpoint；校验与启用时读取，修改该字段使当前探测回执失效。",
+      "edge": "不提交的草稿不会增加模型广场计数，离开前可取消。",
+      "method": "前端草稿变更；确认后写入 MODEL 注册表",
+      "flow": [
+        "打开接入表单",
+        "填写API Endpoint URL",
+        "校验当前输入",
+        "清除过期回执",
+        "准备验证配置"
+      ]
+    },
+    "RF-MODEL-CREDENTIAL": {
+      "id": "RF-MODEL-CREDENTIAL",
+      "title": "API 密钥或密钥引用配置规则",
+      "objects": [
+        "MODEL",
+        "SRC",
+        "ACL"
+      ],
+      "parent": "RF-MOD-API",
+      "route": "studio",
+      "rule": "密码框默认掩码；secret:// 引用可入注册表，原始密钥不写入本地持久化记录。",
+      "source": "表单草稿 v.credential；校验与启用时读取，修改该字段使当前探测回执失效。",
+      "edge": "不提交的草稿不会增加模型广场计数，离开前可取消。",
+      "method": "前端草稿变更；确认后写入 MODEL 注册表",
+      "flow": [
+        "打开接入表单",
+        "填写API 密钥或密钥引用",
+        "校验当前输入",
+        "清除过期回执",
+        "准备验证配置"
+      ]
+    },
+    "RF-MODEL-QPS": {
+      "id": "RF-MODEL-QPS",
+      "title": "每秒请求上限配置规则",
+      "objects": [
+        "MODEL",
+        "SRC",
+        "ACL"
+      ],
+      "parent": "RF-MOD-API",
+      "route": "studio",
+      "rule": "仅接受正整数，按请求而非样本数进行限流。",
+      "source": "表单草稿 v.qps；校验与启用时读取，修改该字段使当前探测回执失效。",
+      "edge": "不提交的草稿不会增加模型广场计数，离开前可取消。",
+      "method": "前端草稿变更；确认后写入 MODEL 注册表",
+      "flow": [
+        "打开接入表单",
+        "填写每秒请求上限",
+        "校验当前输入",
+        "清除过期回执",
+        "准备验证配置"
+      ]
+    },
+    "RF-MODEL-TIMEOUT": {
+      "id": "RF-MODEL-TIMEOUT",
+      "title": "请求超时秒数配置规则",
+      "objects": [
+        "MODEL",
+        "SRC",
+        "ACL"
+      ],
+      "parent": "RF-MOD-API",
+      "route": "studio",
+      "rule": "正整数，单位秒；过期回执不能启用变更后的配置。",
+      "source": "表单草稿 v.timeout；校验与启用时读取，修改该字段使当前探测回执失效。",
+      "edge": "不提交的草稿不会增加模型广场计数，离开前可取消。",
+      "method": "前端草稿变更；确认后写入 MODEL 注册表",
+      "flow": [
+        "打开接入表单",
+        "填写请求超时秒数",
+        "校验当前输入",
+        "清除过期回执",
+        "准备验证配置"
+      ]
+    },
+    "RF-MODEL-PRICE": {
+      "id": "RF-MODEL-PRICE",
+      "title": "每千次参考单价配置规则",
+      "objects": [
+        "MODEL",
+        "SRC",
+        "ACL"
+      ],
+      "parent": "RF-MOD-API",
+      "route": "studio",
+      "rule": "接受非负美元金额，用于问题与文件对数的估算。",
+      "source": "表单草稿 v.price；校验与启用时读取，修改该字段使当前探测回执失效。",
+      "edge": "不提交的草稿不会增加模型广场计数，离开前可取消。",
+      "method": "前端草稿变更；确认后写入 MODEL 注册表",
+      "flow": [
+        "打开接入表单",
+        "填写每千次参考单价",
+        "校验当前输入",
+        "清除过期回执",
+        "准备验证配置"
+      ]
+    },
+    "RF-MODEL-CAP": {
+      "id": "RF-MODEL-CAP",
+      "title": "模型能力类型配置规则",
+      "objects": [
+        "MODEL",
+        "SRC",
+        "ACL"
+      ],
+      "parent": "RF-MOD-API",
+      "route": "studio",
+      "rule": "能力映射到下游任务；决策模型进入策展下拉，分割与检测分别标记。",
+      "source": "表单草稿 v.cap；校验与启用时读取，修改该字段使当前探测回执失效。",
+      "edge": "不提交的草稿不会增加模型广场计数，离开前可取消。",
+      "method": "前端草稿变更；确认后写入 MODEL 注册表",
+      "flow": [
+        "打开接入表单",
+        "填写模型能力类型",
+        "校验当前输入",
+        "清除过期回执",
+        "准备验证配置"
+      ]
+    },
+    "RF-MODEL-INDUSTRY": {
+      "id": "RF-MODEL-INDUSTRY",
+      "title": "适用行业配置规则",
+      "objects": [
+        "MODEL",
+        "SRC",
+        "ACL"
+      ],
+      "parent": "RF-MOD-API",
+      "route": "studio",
+      "rule": "选择通用或一个行业；模型广场按行业和通用模型过滤。",
+      "source": "表单草稿 v.industry；校验与启用时读取，修改该字段使当前探测回执失效。",
+      "edge": "不提交的草稿不会增加模型广场计数，离开前可取消。",
+      "method": "前端草稿变更；确认后写入 MODEL 注册表",
+      "flow": [
+        "打开接入表单",
+        "填写适用行业",
+        "校验当前输入",
+        "清除过期回执",
+        "准备验证配置"
+      ]
+    },
+    "RF-MODEL-ADDRESS": {
+      "id": "RF-MODEL-ADDRESS",
+      "title": "私有服务器推理地址配置规则",
+      "objects": [
+        "MODEL",
+        "SRC",
+        "ACL"
+      ],
+      "parent": "RF-MOD-SERVER",
+      "route": "studio",
+      "rule": "可使用私网 HTTP 或 HTTPS，拒绝内嵌凭证及查询串。",
+      "source": "表单草稿 v.address；校验与启用时读取，修改该字段使当前探测回执失效。",
+      "edge": "不提交的草稿不会增加模型广场计数，离开前可取消。",
+      "method": "前端草稿变更；确认后写入 MODEL 注册表",
+      "flow": [
+        "打开接入表单",
+        "填写私有服务器推理地址",
+        "校验当前输入",
+        "清除过期回执",
+        "准备验证配置"
+      ]
+    },
+    "RF-MODEL-RUNTIME": {
+      "id": "RF-MODEL-RUNTIME",
+      "title": "服务器运行时配置规则",
+      "objects": [
+        "MODEL",
+        "SRC",
+        "ACL"
+      ],
+      "parent": "RF-MOD-SERVER",
+      "route": "studio",
+      "rule": "可选 vLLM、Triton、TensorRT-LLM、ONNX Runtime、SGLang 或自定义 HTTP。",
+      "source": "表单草稿 v.runtime；校验与启用时读取，修改该字段使当前探测回执失效。",
+      "edge": "不提交的草稿不会增加模型广场计数，离开前可取消。",
+      "method": "前端草稿变更；确认后写入 MODEL 注册表",
+      "flow": [
+        "打开接入表单",
+        "填写服务器运行时",
+        "校验当前输入",
+        "清除过期回执",
+        "准备验证配置"
+      ]
+    },
+    "RF-MODEL-HEALTH": {
+      "id": "RF-MODEL-HEALTH",
+      "title": "健康检查路径配置规则",
+      "objects": [
+        "MODEL",
+        "SRC",
+        "ACL"
+      ],
+      "parent": "RF-MOD-SERVER",
+      "route": "studio",
+      "rule": "必须是以斜杠起始的路径。私有探测以服务器地址与健康路径为输入。",
+      "source": "表单草稿 v.health；校验与启用时读取，修改该字段使当前探测回执失效。",
+      "edge": "不提交的草稿不会增加模型广场计数，离开前可取消。",
+      "method": "前端草稿变更；确认后写入 MODEL 注册表",
+      "flow": [
+        "打开接入表单",
+        "填写健康检查路径",
+        "校验当前输入",
+        "清除过期回执",
+        "准备验证配置"
+      ]
+    },
+    "RF-MODEL-PRIVATEKEY": {
+      "id": "RF-MODEL-PRIVATEKEY",
+      "title": "内网访问密钥配置规则",
+      "objects": [
+        "MODEL",
+        "SRC",
+        "ACL"
+      ],
+      "parent": "RF-MOD-SERVER",
+      "route": "studio",
+      "rule": "可留空；输入使用密码框，不持久化明文。",
+      "source": "表单草稿 v.privateKey；校验与启用时读取，修改该字段使当前探测回执失效。",
+      "edge": "不提交的草稿不会增加模型广场计数，离开前可取消。",
+      "method": "前端草稿变更；确认后写入 MODEL 注册表",
+      "flow": [
+        "打开接入表单",
+        "填写内网访问密钥",
+        "校验当前输入",
+        "清除过期回执",
+        "准备验证配置"
+      ]
+    },
+    "RF-MODEL-BATCH": {
+      "id": "RF-MODEL-BATCH",
+      "title": "最大推理批大小配置规则",
+      "objects": [
+        "MODEL",
+        "SRC",
+        "ACL"
+      ],
+      "parent": "RF-MOD-SERVER",
+      "route": "studio",
+      "rule": "每批至少 1 条；仅表示推理后端的批处理约束。",
+      "source": "表单草稿 v.batch；校验与启用时读取，修改该字段使当前探测回执失效。",
+      "edge": "不提交的草稿不会增加模型广场计数，离开前可取消。",
+      "method": "前端草稿变更；确认后写入 MODEL 注册表",
+      "flow": [
+        "打开接入表单",
+        "填写最大推理批大小",
+        "校验当前输入",
+        "清除过期回执",
+        "准备验证配置"
+      ]
+    },
+    "RF-MODEL-SOURCE": {
+      "id": "RF-MODEL-SOURCE",
+      "title": "模型权重来源配置规则",
+      "objects": [
+        "MODEL",
+        "SRC",
+        "ACL"
+      ],
+      "parent": "RF-MOD-SERVER",
+      "route": "studio",
+      "rule": "选择平台预置权重或客户对象存储路径。",
+      "source": "表单草稿 v.source；校验与启用时读取，修改该字段使当前探测回执失效。",
+      "edge": "不提交的草稿不会增加模型广场计数，离开前可取消。",
+      "method": "前端草稿变更；确认后写入 MODEL 注册表",
+      "flow": [
+        "打开接入表单",
+        "填写模型权重来源",
+        "校验当前输入",
+        "清除过期回执",
+        "准备验证配置"
+      ]
+    },
+    "RF-MODEL-WEIGHT": {
+      "id": "RF-MODEL-WEIGHT",
+      "title": "权重标识或 S3 路径配置规则",
+      "objects": [
+        "MODEL",
+        "SRC",
+        "ACL"
+      ],
+      "parent": "RF-MOD-SERVER",
+      "route": "studio",
+      "rule": "预置库填写模型标识；对象存储要求 s3://桶/对象键。",
+      "source": "表单草稿 v.weight；校验与启用时读取，修改该字段使当前探测回执失效。",
+      "edge": "不提交的草稿不会增加模型广场计数，离开前可取消。",
+      "method": "前端草稿变更；确认后写入 MODEL 注册表",
+      "flow": [
+        "打开接入表单",
+        "填写权重标识或 S3 路径",
+        "校验当前输入",
+        "清除过期回执",
+        "准备验证配置"
+      ]
+    },
+    "RF-MODEL-GPU": {
+      "id": "RF-MODEL-GPU",
+      "title": "GPU 实例规格配置规则",
+      "objects": [
+        "MODEL",
+        "SRC",
+        "ACL"
+      ],
+      "parent": "RF-MOD-SERVER",
+      "route": "studio",
+      "rule": "选择规格后更新显存、吞吐与小时成本，仅为估算。",
+      "source": "表单草稿 v.gpu；校验与启用时读取，修改该字段使当前探测回执失效。",
+      "edge": "不提交的草稿不会增加模型广场计数，离开前可取消。",
+      "method": "前端草稿变更；确认后写入 MODEL 注册表",
+      "flow": [
+        "打开接入表单",
+        "填写GPU 实例规格",
+        "校验当前输入",
+        "清除过期回执",
+        "准备验证配置"
+      ]
+    },
+    "RF-MODEL-REPLICAS": {
+      "id": "RF-MODEL-REPLICAS",
+      "title": "GPU 副本数配置规则",
+      "objects": [
+        "MODEL",
+        "SRC",
+        "ACL"
+      ],
+      "parent": "RF-MOD-SERVER",
+      "route": "studio",
+      "rule": "仅允许 1–8 个副本；吞吐与小时成本按副本数线性估算。",
+      "source": "表单草稿 v.replicas；校验与启用时读取，修改该字段使当前探测回执失效。",
+      "edge": "不提交的草稿不会增加模型广场计数，离开前可取消。",
+      "method": "前端草稿变更；确认后写入 MODEL 注册表",
+      "flow": [
+        "打开接入表单",
+        "填写GPU 副本数",
+        "校验当前输入",
+        "清除过期回执",
+        "准备验证配置"
+      ]
+    },
+    "RF-MODEL-IDLE": {
+      "id": "RF-MODEL-IDLE",
+      "title": "空闲自动缩容配置规则",
+      "objects": [
+        "MODEL",
+        "SRC",
+        "ACL"
+      ],
+      "parent": "RF-MOD-SERVER",
+      "route": "studio",
+      "rule": "空闲阈值为正整数分钟；托管部署才适用。",
+      "source": "表单草稿 v.idle；校验与启用时读取，修改该字段使当前探测回执失效。",
+      "edge": "不提交的草稿不会增加模型广场计数，离开前可取消。",
+      "method": "前端草稿变更；确认后写入 MODEL 注册表",
+      "flow": [
+        "打开接入表单",
+        "填写空闲自动缩容",
+        "校验当前输入",
+        "清除过期回执",
+        "准备验证配置"
+      ]
+    },
+    "RF-STO-FILES": {
+      "id": "RF-STO-FILES",
+      "title": "桶内对象文件数统计规则",
+      "goal": "准确反映平台存储桶内当前托管的物理对象数量，供容量盘点、导入核验与批量清理前后的变化对照。",
+      "objects": [
+        "STORE",
+        "FILE",
+        "IMP"
+      ],
+      "parent": "RF-STO-BUCKET",
+      "route": "storage",
+      "rule": "文件数 = 桶背景历史文件基数 + countSubtreeFiles(递归目录树)，由当前目录树纯函数实时派生计算（桶列表与桶详情实时一致）；新建空目录 +0，同名覆盖 +0，删除含 N 个文件的目录精确扣减 N。",
+      "source": "实时调用 liveBucketFileCount(bucket, trees[bucket.name]) 派生计算并在上传、复制、递归删除及刷新恢复后保持严格一致。",
+      "edge": "跨页面刷新后从 tars_storage_trees_v2 自动恢复最新计数；点击「重置演示」立即清理本地存储回到初始基线。",
+      "method": "GET /storage/buckets/{bucketId}/stats → {fileCount, dirCount, updatedAt}",
+      "flow": [
+        "定位平台存储桶",
+        "枚举有效对象索引",
+        "排除空目录与外链",
+        "按对象键统计总数",
+        "同步更新桶指标卡"
+      ]
+    },
+    "RF-STO-DATASETS": {
+      "id": "RF-STO-DATASETS",
+      "title": "存储桶关联数据集引用计数规则",
+      "goal": "在停用存储桶、调整可见性或排查容量归属前，明确该桶当前承载了多少个活跃数据集，防止误操作影响在线业务。",
+      "objects": [
+        "STORE",
+        "DS",
+        "ACL"
+      ],
+      "parent": "RF-STO-BUCKET",
+      "route": "storage",
+      "rule": "关联数据集数 = COUNT(DISTINCT dataset_id WHERE targetBucket = bucket.name AND deleted = false)，仅统计当前账号有权查看的数据集。",
+      "source": "关联 STORE.name 与 DS.storageBucket，结合 ACL 权限过滤；新建数据集绑定该桶或移入回收站时重算。",
+      "edge": "归档桶无活跃绑定时显示 0；无权限查看的数据集不向普通成员泄露具体数量。",
+      "method": "GET /storage/buckets/{bucketId}/datasets → {count, items[]}",
+      "flow": [
+        "定位目标存储桶",
+        "查询绑定数据集表",
+        "按当前角色 ACL 过滤",
+        "按 dataset_id 去重",
+        "展示关联数据集数"
+      ]
+    },
+    "RF-STO-STAT-TIME": {
+      "id": "RF-STO-STAT-TIME",
+      "title": "存储统计刷新时间机制",
+      "goal": "向用户明确容量与文件数快照的采集时效，避免将异步计量延迟误判为上传或清理未生效。",
+      "objects": [
+        "STORE",
+        "FILE",
+        "JOB"
+      ],
+      "parent": "RF-STO-USAGE",
+      "route": "storage",
+      "rule": "展示最近一次定时计量任务完成时间或刚刚发生的桶内写入/删除同步时间；上传、复制、删除后即时刷新为「刚刚」。",
+      "source": "读取 STORE.time（计量时间戳），生产环境由周期性存储计量作业写入，本地演示随对象写操作实时更新。",
+      "edge": "新建空桶尚未触发周期作业时显示创建时间；历史停用桶保留最后一次冻结计量时间。",
+      "method": "读取 STORE.measuredAt 元数据字段",
+      "flow": [
+        "读取桶计量快照",
+        "提取最新同步时间",
+        "监听桶内写入事件",
+        "按时区格式化时间",
+        "展示快照统计时间"
+      ]
+    },
+    "RF-STO-TMP-USAGE": {
+      "id": "RF-STO-TMP-USAGE",
+      "title": "临时上传目录占用与 7 天清理口径",
+      "goal": "单独透出未完成分片与临时上传文件所占容量，方便在桶配额紧张时快速定位并清理可回收空间。",
+      "objects": [
+        "STORE",
+        "FILE",
+        "JOB"
+      ],
+      "parent": "RF-STO-USAGE",
+      "route": "storage",
+      "rule": "临时占用 = SUM(tmp-upload/ 前缀下分片与暂存对象字节数)；计入桶总已用容量并在详情卡单独标注，超 7 天自动清理。",
+      "source": "扫描 STORE 桶内 tmp-upload/ 目录索引及对象 TTL，关联分片清理任务 JOB。",
+      "edge": "归档桶或无分片残留时显示 0 GB；清理临时分片不影响已提交的数据集版本快照。",
+      "method": "GET /storage/buckets/{bucketId}/tmp-usage → {tmpBytes, ttlDays: 7}",
+      "flow": [
+        "定位 tmp-upload 前缀",
+        "统计未完成分片",
+        "核对 7 天保留周期",
+        "汇总临时占用字节",
+        "输出可清理提示"
+      ]
+    },
+    "RF-STO-DIR-NAV": {
+      "id": "RF-STO-DIR-NAV",
+      "title": "桶资源目录导航与状态权限策略",
+      "goal": "支持按层级浏览平台桶内的系统目录与对象文件，并根据桶状态（可用 / 配额已满 / 已停用）清晰约束读写权限边界。",
+      "objects": [
+        "STORE",
+        "FILE",
+        "ACL"
+      ],
+      "parent": "RF-STO-BUCKET",
+      "route": "storage",
+      "rule": "基于单一真相源递归目录树按层级浏览，点击目录进入、点击面包屑任意层级回跳；可用桶允许全部读写，配额已满桶禁新写入但允许浏览/下载/清理删除，已停用桶仅允许只读浏览与归档下载。所有目录树 CRUD 变更自动持久化至浏览器 localStorage（tars_storage_trees_v2），刷新后自动还原，点击「演示选项 → 重置演示」可一键清零还原初始桶。",
+      "source": "读取 STORE.status、tars_storage_trees_v2 持久化的递归目录树节点及 ACL / writableBucket(bucket) 状态判定按钮可用性。",
+      "edge": "空目录展示空态引导；切换目录清空勾选；若超出浏览器存储配额则安全降级仅持久化目录结构、大文件字节保留于当前会话内存。",
+      "method": "GET /storage/buckets/{bucketId}/objects?prefix={path} → {folders[], files[]}",
+      "flow": [
+        "解析当前路径前缀",
+        "查询子目录与对象",
+        "判定桶读写状态",
+        "渲染面包屑与列表",
+        "响应进入或回跳"
+      ]
+    },
+    "RF-STO-DIR-MKDIR": {
+      "id": "RF-STO-DIR-MKDIR",
+      "title": "新建对象目录校验与命名规则",
+      "goal": "允许用户在可写存储桶的任意路径下规范组织子目录，防止非法路径字符或重名覆盖引发对象路径冲突。",
+      "objects": [
+        "STORE",
+        "FILE",
+        "ACL"
+      ],
+      "parent": "RF-STO-BUCKET",
+      "route": "storage",
+      "rule": "目录名必填且不超过 64 字符，禁止包含斜杠、通配符或 .. 路径穿越段，且在当前路径下大小写不敏感防重。",
+      "source": "打开原生模态对话框收集目录名，校验通过后写入 bucketTrees[bucketName][currentPath].folders 并初始化空子目录节点。",
+      "edge": "当桶状态为「配额已满」或「已停用」时按钮明确禁用并提示不可写原因。",
+      "method": "POST /storage/buckets/{bucketId}/folders {prefix, name} → {path}",
+      "flow": [
+        "检查桶可写状态",
+        "输入目标目录名称",
+        "校验非法字符与重名",
+        "写入目录树节点",
+        "刷新当前目录列表"
+      ]
+    },
+    "RF-STO-DIR-UPLOAD": {
+      "id": "RF-STO-DIR-UPLOAD",
+      "title": "桶内对象上传与配额拦截规则",
+      "goal": "提供直接向平台桶当前目录上传本地多模态文件或演示对象的闭环能力，并实时更新目录明细与桶级对象计数。",
+      "objects": [
+        "STORE",
+        "FILE",
+        "IMP"
+      ],
+      "parent": "RF-STO-BUCKET",
+      "route": "storage",
+      "rule": "支持多文件选择与演示对象载入；同一弹窗多次选择同名文件自动按 filename 去重替换；写入当前目录遵循 S3 同名覆盖语义——同名文件原地更新原件字节与大小（桶文件数 +0），新文件分配全局唯一 node.id 写入（+1），与已有文件夹重名则明确拦截。单文件 ≤ 1.5 MB 时原件字节以 base64 随目录树持久化至 localStorage，刷新后仍可原字节下载。",
+      "source": "通过 File.arrayBuffer() 读取真实 Uint8Array 字节、精确 byteLength 与纯 JS SHA-256，写入 binaryStore 并通过 tars_storage_trees_v2 持久化。",
+      "edge": "配额已满或已停用桶禁用上传；超过 1.5 MB 或触发 localStorage 配额上限时自动 try/catch 降级为当前会话内存保留并提示用户。",
+      "method": "POST /storage/buckets/{bucketId}/objects {prefix, files[]} → {uploadedCount}",
+      "flow": [
+        "校验桶可写与配额",
+        "读取原件字节并去重",
+        "校验同名覆盖或拦截",
+        "写入目录树并持久化",
+        "派生刷新桶文件数"
+      ]
+    },
+    "RF-STO-DIR-DOWNLOAD": {
+      "id": "RF-STO-DIR-DOWNLOAD",
+      "title": "存储对象与历史归档文件下载规则",
+      "goal": "确保无论存储桶处于可用、配额已满还是已停用归档状态，授权用户均可稳定导出历史只读文件清单或对象副本。",
+      "objects": [
+        "STORE",
+        "FILE",
+        "EXP"
+      ],
+      "parent": "RF-STO-BUCKET",
+      "route": "storage",
+      "rule": "单文件直接下载真实原件字节（上传文件与原件逐字节 SHA-256 相等；预置 MP4/PNG/WAV/JSONL/GDPR 清单均输出真实内容且大小、SHA-256 清单 100% 自洽）；多选文件或勾选目录自动以纯 JS 构造标准无压缩 PKZIP（STORE method 0，含 CRC-32）归档包递归导出。",
+      "source": "由 resolveFileBytes 按 binaryStore / 持久化 base64 / 离线静态资源 / 真实业务内容解析精确 Uint8Array 字节并触发浏览器原生下载；配额满与已停用桶均支持历史归档下载。",
+      "edge": "所选空文件夹或空目录无文件时禁用下载按钮；压缩包可直接通过 unzip -t 或 Python zipfile 校验解压。",
+      "method": "GET /storage/buckets/{bucketId}/objects/download?keys[] → Blob",
+      "flow": [
+        "确定单文件或批量范围",
+        "解析真实原件字节流",
+        "单文件直出或多选打包 ZIP",
+        "触发浏览器原生下载",
+        "输出字节大小回执"
+      ]
+    },
+    "RF-STO-DIR-DELETE": {
+      "id": "RF-STO-DIR-DELETE",
+      "title": "存储对象删除与 7 天软删恢复期规则",
+      "goal": "通过二次确认弹窗防止误删生产数据，同时允许在配额已满桶中清理临时对象以释放空间。",
+      "objects": [
+        "STORE",
+        "FILE",
+        "TRASH"
+      ],
+      "parent": "RF-STO-BUCKET",
+      "route": "storage",
+      "rule": "严格按全局唯一 node.id 执行单行或批量删除；删除非空文件夹前在原生确认弹窗明确统计并提示子树内含 N 个文件将一并移入 7 天软删保留区，确认后递归移除整棵子树并同步扣减桶文件数与清理本地持久化记录。",
+      "source": "通过 removeNodesByIds(root, idSet) 按唯一 ID 递归移除节点、调用 deleteBinary 释放原件内存并同步写入 tars_storage_trees_v2。",
+      "edge": "已停用归档桶禁用删除；未勾选对象时顶部批量删除禁用；按 ID 精确删除杜绝同名误删。",
+      "method": "DELETE /storage/buckets/{bucketId}/objects {keys[]} → {deletedCount, retentionDays: 7}",
+      "flow": [
+        "检查桶删除权限",
+        "弹窗核对待删清单",
+        "移除目录树对象",
+        "同步扣减桶文件数",
+        "提示 7 天可恢复"
+      ]
+    },
+    "RF-STO-USAGE-FILES": {
+      "id": "RF-STO-USAGE-FILES",
+      "title": "工作空间平台存储桶文件总量口径",
+      "goal": "从租户全局视角汇总所有平台托管存储桶的实际物理文件占用，便于财务核账与扩容决策。",
+      "objects": [
+        "STORE",
+        "FILE"
+      ],
+      "parent": "RF-STO-USAGE",
+      "route": "storage",
+      "rule": "工作空间文件总量 = SUM(全部平台桶去重物理文件容量)；同一底层物理文件仅计量一次，不包含外部 BYOS 引用。",
+      "source": "聚合 STORE 列表中全部平台桶的物理对象用量快照，附带统计时间与桶数量。",
+      "edge": "客户自有 S3/OSS/GCS 连接内的只读引用对象不计入本项。",
+      "method": "GET /storage/usage/summary → {platformFileBytes, bucketCount}",
+      "flow": [
+        "枚举租户平台桶",
+        "读取各桶物理占用",
+        "跨桶去重聚合容量",
+        "排除外部只读引用",
+        "展示工作空间总量"
+      ]
+    },
+    "RF-STO-USAGE-STRUCT": {
+      "id": "RF-STO-USAGE-STRUCT",
+      "title": "工作空间结构化元数据与结果占用口径",
+      "goal": "区分大体积媒体对象与数据库中的结构化表字段、标注与派生结果占用，帮助定位存储增长来源。",
+      "objects": [
+        "STORE",
+        "DER",
+        "ANN"
+      ],
+      "parent": "RF-STO-USAGE",
+      "route": "storage",
+      "rule": "统计数据集 Schema 字段、人工/预标注 JSON、决策派生列与版本索引等结构化记录占用，与平台对象文件分项列示。",
+      "source": "汇总各数据集的 ANN、PRED、DER 与版本元数据存储体积，按 GB 展示。",
+      "edge": "仅含媒体外链而无大文本字段的数据集该项占比通常较低。",
+      "method": "GET /storage/usage/structured → {structuredBytes}",
+      "flow": [
+        "采集版本元数据",
+        "汇总标注与派生列",
+        "统计检索索引体积",
+        "与对象文件分项",
+        "展示结构化占用"
+      ]
+    },
+    "RF-STO-USAGE-TMP": {
+      "id": "RF-STO-USAGE-TMP",
+      "title": "工作空间临时分片占用与清理口径",
+      "goal": "集中暴露租户内所有未完成上传分片与临时缓存占用，提供一键直达对应桶 tmp-upload 清理的入口。",
+      "objects": [
+        "STORE",
+        "FILE",
+        "JOB"
+      ],
+      "parent": "RF-STO-USAGE",
+      "route": "storage",
+      "rule": "汇总所有平台桶 tmp-upload/ 目录的未完成分片与暂存文件总大小；计入租户总配额并默认保留 7 天自动过期。",
+      "source": "聚合全部 STORE 桶的 tmp-upload/ 分片清单，并在异常表提供「前往清理」直达按钮。",
+      "edge": "清理临时分片仅释放未提交的暂存空间，不破坏任何已提交版本。",
+      "method": "GET /storage/usage/tmp → {tmpBytes, buckets[]}",
+      "flow": [
+        "扫描各桶临时目录",
+        "汇总未完成分片",
+        "标注 7 天过期策略",
+        "定位配额满异常桶",
+        "提供直达清理入口"
+      ]
+    }
+  },
+  "componentLibrary": {
+    "authored": 61,
+    "sourceBindings": 4067,
+    "requirements": "component-specs.json",
+    "bindings": "control-contracts.json",
+    "reading": "component-reading.html"
   }
 }
