@@ -1,0 +1,1065 @@
+{
+  "plans": [
+    [
+      "Free 免费体验",
+      "¥0/月",
+      "2 席位",
+      "10 GB",
+      "1,000 点 · 一次赠送",
+      "1 个 BYOS 桶"
+    ],
+    [
+      "Team 团队版",
+      "¥1,999/月 · $299/月",
+      "10 席位 · 增购 ¥199/席",
+      "500 GB",
+      "100,000 点/月",
+      "无限 BYOS · BYOK · 一期全开"
+    ],
+    [
+      "Growth 成长版",
+      "¥6,999/月 · $999/月",
+      "30 席位",
+      "2 TB",
+      "400,000 点/月",
+      "增购 85 折 · 二期全功能 · 对公与授信账期"
+    ],
+    [
+      "Enterprise 私有化专版",
+      "年度 License 定制",
+      "按授权席位",
+      "客户自有存储池",
+      "年度授权，不计点数",
+      "行业模块包"
+    ]
+  ],
+  "drivers": [
+    "openai-chat-v1",
+    "native-multimodal-v1",
+    "embedding-batch-v1",
+    "async-job-poll-v1",
+    "vision-serverless-v1",
+    "custom-http-adapter-v1"
+  ],
+  "models": [
+    {
+      "id": "dino-x-pro",
+      "provider": "IDEA DINO-X",
+      "deployZone": "中国大陆",
+      "serviceOrigin": "IDEA DINO-X · 中国大陆",
+      "phase": 1,
+      "tier": "⚖️ 均衡主力",
+      "unit": "张",
+      "rate": 15,
+      "protocol": "IDEA DINO-X · 中国大陆",
+      "driver": "vision-serverless-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "目标检测"
+      ],
+      "input_modalities": [
+        "image"
+      ],
+      "output_primitives": [
+        "box_2d"
+      ],
+      "traits": [
+        "开放词表"
+      ]
+    },
+    {
+      "id": "sam-3",
+      "provider": "Fal.ai Serverless",
+      "deployZone": "海外",
+      "serviceOrigin": "Fal.ai Serverless · 海外",
+      "phase": 1,
+      "tier": "🏆 旗舰精度",
+      "unit": "张",
+      "rate": 20,
+      "protocol": "Fal.ai Serverless · 海外",
+      "driver": "async-job-poll-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "图像/视频分割",
+        "目标检测"
+      ],
+      "input_modalities": [
+        "image",
+        "video"
+      ],
+      "output_primitives": [
+        "polygon_mask",
+        "box_2d"
+      ],
+      "traits": [
+        "开放词表",
+        "异步轮询"
+      ]
+    },
+    {
+      "id": "yolo11-x",
+      "provider": "Fal.ai Serverless",
+      "deployZone": "海外",
+      "serviceOrigin": "Fal.ai Serverless · 海外",
+      "phase": 1,
+      "tier": "⚖️ 均衡主力",
+      "unit": "张",
+      "rate": 10,
+      "protocol": "Fal.ai Serverless · 海外",
+      "driver": "vision-serverless-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "目标检测"
+      ],
+      "input_modalities": [
+        "image"
+      ],
+      "output_primitives": [
+        "box_2d"
+      ],
+      "traits": []
+    },
+    {
+      "id": "tongyi-embedding-vision-plus",
+      "provider": "阿里云百炼",
+      "deployZone": "中国大陆",
+      "serviceOrigin": "阿里云百炼 · 中国大陆",
+      "phase": 1,
+      "tier": "⚖️ 均衡主力",
+      "unit": "张图或 5K 字",
+      "rate": 1,
+      "protocol": "阿里云百炼 · 中国大陆",
+      "driver": "embedding-batch-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "向量表征 (Embedding)"
+      ],
+      "input_modalities": [
+        "image",
+        "text"
+      ],
+      "output_primitives": [
+        "vector"
+      ],
+      "traits": [
+        "多模态向量"
+      ]
+    },
+    {
+      "id": "bge-m3",
+      "provider": "阿里云百炼",
+      "deployZone": "中国大陆",
+      "serviceOrigin": "阿里云百炼 · 中国大陆",
+      "phase": 1,
+      "tier": "⚖️ 均衡主力",
+      "unit": "张图或 5K 字",
+      "rate": 1,
+      "protocol": "阿里云百炼 · 中国大陆",
+      "driver": "embedding-batch-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "向量表征 (Embedding)"
+      ],
+      "input_modalities": [
+        "text"
+      ],
+      "output_primitives": [
+        "vector"
+      ],
+      "traits": [
+        "文本向量"
+      ]
+    },
+    {
+      "id": "jina-clip-v2",
+      "provider": "Jina AI",
+      "deployZone": "海外",
+      "serviceOrigin": "Jina AI · 海外",
+      "phase": 1,
+      "tier": "⚖️ 均衡主力",
+      "unit": "张图或 5K 字",
+      "rate": 1,
+      "protocol": "Jina AI · 海外",
+      "driver": "embedding-batch-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "向量表征 (Embedding)"
+      ],
+      "input_modalities": [
+        "image",
+        "text"
+      ],
+      "output_primitives": [
+        "vector"
+      ],
+      "traits": [
+        "多模态向量"
+      ]
+    },
+    {
+      "id": "text-embedding-3-large",
+      "provider": "OpenAI",
+      "deployZone": "海外",
+      "serviceOrigin": "OpenAI · 海外",
+      "phase": 1,
+      "tier": "⚖️ 均衡主力",
+      "unit": "张图或 5K 字",
+      "rate": 1,
+      "protocol": "OpenAI · 海外",
+      "driver": "embedding-batch-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "向量表征 (Embedding)"
+      ],
+      "input_modalities": [
+        "text"
+      ],
+      "output_primitives": [
+        "vector"
+      ],
+      "traits": [
+        "文本向量"
+      ]
+    },
+    {
+      "id": "paraformer-v2",
+      "provider": "阿里云百炼",
+      "deployZone": "中国大陆",
+      "serviceOrigin": "阿里云百炼 · 中国大陆",
+      "phase": 1,
+      "tier": "⚖️ 均衡主力",
+      "unit": "分钟",
+      "rate": 2,
+      "protocol": "阿里云百炼 · 中国大陆",
+      "driver": "async-job-poll-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "语音识别 (ASR)"
+      ],
+      "input_modalities": [
+        "audio"
+      ],
+      "output_primitives": [
+        "time_segment"
+      ],
+      "traits": [
+        "说话人分离",
+        "时间戳",
+        "异步轮询"
+      ]
+    },
+    {
+      "id": "deepgram-nova-3",
+      "provider": "Deepgram",
+      "deployZone": "海外",
+      "serviceOrigin": "Deepgram · 海外",
+      "phase": 1,
+      "tier": "⚖️ 均衡主力",
+      "unit": "分钟",
+      "rate": 2,
+      "protocol": "Deepgram · 海外",
+      "driver": "async-job-poll-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "语音识别 (ASR)"
+      ],
+      "input_modalities": [
+        "audio"
+      ],
+      "output_primitives": [
+        "time_segment"
+      ],
+      "traits": [
+        "说话人分离",
+        "时间戳",
+        "异步轮询"
+      ]
+    },
+    {
+      "id": "qwen3.5-vl",
+      "provider": "阿里云百炼",
+      "deployZone": "中国大陆",
+      "serviceOrigin": "阿里云百炼 · 中国大陆",
+      "phase": 1,
+      "tier": "⚖️ 均衡主力",
+      "unit": "条",
+      "rate": 3,
+      "protocol": "阿里云百炼 · 中国大陆",
+      "driver": "openai-chat-v1",
+      "family": "通用基础大模型",
+      "supported_tasks": [
+        "多模态理解",
+        "文本生成"
+      ],
+      "input_modalities": [
+        "image",
+        "video",
+        "text"
+      ],
+      "output_primitives": [
+        "kv_score",
+        "open_text",
+        "classification"
+      ],
+      "traits": [
+        "结构化输出 (JSON Schema)",
+        "图/视/音多模态输入",
+        "长上下文"
+      ]
+    },
+    {
+      "id": "deepseek-v3.2",
+      "provider": "DeepSeek 官方",
+      "deployZone": "中国大陆",
+      "serviceOrigin": "DeepSeek 官方 · 中国大陆",
+      "phase": 1,
+      "tier": "⚖️ 均衡主力",
+      "unit": "条",
+      "rate": 3,
+      "protocol": "DeepSeek 官方 · 中国大陆",
+      "driver": "openai-chat-v1",
+      "family": "通用基础大模型",
+      "supported_tasks": [
+        "文本生成"
+      ],
+      "input_modalities": [
+        "text"
+      ],
+      "output_primitives": [
+        "open_text",
+        "kv_score",
+        "classification"
+      ],
+      "traits": [
+        "结构化输出 (JSON Schema)",
+        "长上下文"
+      ]
+    },
+    {
+      "id": "gemini-2.5-flash",
+      "provider": "Google AI",
+      "deployZone": "海外",
+      "serviceOrigin": "Google AI · 海外",
+      "phase": 1,
+      "tier": "⚖️ 均衡主力",
+      "unit": "条",
+      "rate": 3,
+      "protocol": "Google AI · 海外",
+      "driver": "native-multimodal-v1",
+      "family": "通用基础大模型",
+      "supported_tasks": [
+        "多模态理解",
+        "文本生成"
+      ],
+      "input_modalities": [
+        "image",
+        "video",
+        "audio",
+        "document",
+        "text"
+      ],
+      "output_primitives": [
+        "kv_score",
+        "open_text",
+        "classification"
+      ],
+      "traits": [
+        "结构化输出 (JSON Schema)",
+        "图/视/音多模态输入",
+        "长上下文"
+      ]
+    },
+    {
+      "id": "gpt-4o",
+      "provider": "OpenAI",
+      "deployZone": "海外",
+      "serviceOrigin": "OpenAI · 海外",
+      "phase": 1,
+      "tier": "⚖️ 均衡主力",
+      "unit": "条",
+      "rate": 3,
+      "protocol": "OpenAI · 海外",
+      "driver": "openai-chat-v1",
+      "family": "通用基础大模型",
+      "supported_tasks": [
+        "多模态理解",
+        "文本生成"
+      ],
+      "input_modalities": [
+        "image",
+        "video",
+        "text"
+      ],
+      "output_primitives": [
+        "kv_score",
+        "open_text",
+        "classification"
+      ],
+      "traits": [
+        "结构化输出 (JSON Schema)",
+        "图/视/音多模态输入",
+        "长上下文"
+      ]
+    },
+    {
+      "id": "qwen-max",
+      "provider": "阿里云百炼",
+      "deployZone": "中国大陆",
+      "serviceOrigin": "阿里云百炼 · 中国大陆",
+      "phase": 1,
+      "tier": "🏆 旗舰精度",
+      "unit": "千 Token",
+      "rate": 1,
+      "protocol": "阿里云百炼 · 中国大陆",
+      "driver": "openai-chat-v1",
+      "family": "通用基础大模型",
+      "supported_tasks": [
+        "文本生成"
+      ],
+      "input_modalities": [
+        "text"
+      ],
+      "output_primitives": [
+        "open_text",
+        "kv_score",
+        "classification"
+      ],
+      "traits": [
+        "结构化输出 (JSON Schema)",
+        "深度推理",
+        "长上下文"
+      ]
+    },
+    {
+      "id": "deepseek-r1",
+      "provider": "DeepSeek 官方",
+      "deployZone": "中国大陆",
+      "serviceOrigin": "DeepSeek 官方 · 中国大陆",
+      "phase": 1,
+      "tier": "🏆 旗舰精度",
+      "unit": "千 Token",
+      "rate": 1,
+      "protocol": "DeepSeek 官方 · 中国大陆",
+      "driver": "openai-chat-v1",
+      "family": "通用基础大模型",
+      "supported_tasks": [
+        "文本生成"
+      ],
+      "input_modalities": [
+        "text"
+      ],
+      "output_primitives": [
+        "open_text",
+        "kv_score",
+        "classification"
+      ],
+      "traits": [
+        "结构化输出 (JSON Schema)",
+        "深度推理",
+        "长上下文"
+      ]
+    },
+    {
+      "id": "claude-sonnet-4.6",
+      "provider": "Anthropic",
+      "deployZone": "海外",
+      "serviceOrigin": "Anthropic · 海外",
+      "phase": 1,
+      "tier": "🏆 旗舰精度",
+      "unit": "千 Token",
+      "rate": 1,
+      "protocol": "Anthropic · 海外",
+      "driver": "native-multimodal-v1",
+      "family": "通用基础大模型",
+      "supported_tasks": [
+        "文本生成"
+      ],
+      "input_modalities": [
+        "text"
+      ],
+      "output_primitives": [
+        "open_text",
+        "kv_score",
+        "classification"
+      ],
+      "traits": [
+        "结构化输出 (JSON Schema)",
+        "深度推理",
+        "长上下文"
+      ]
+    },
+    {
+      "id": "gpt-5.2",
+      "provider": "OpenAI",
+      "deployZone": "海外",
+      "serviceOrigin": "OpenAI · 海外",
+      "phase": 1,
+      "tier": "🏆 旗舰精度",
+      "unit": "千 Token",
+      "rate": 1,
+      "protocol": "OpenAI · 海外",
+      "driver": "openai-chat-v1",
+      "family": "通用基础大模型",
+      "supported_tasks": [
+        "文本生成"
+      ],
+      "input_modalities": [
+        "text"
+      ],
+      "output_primitives": [
+        "open_text",
+        "kv_score",
+        "classification"
+      ],
+      "traits": [
+        "结构化输出 (JSON Schema)",
+        "深度推理",
+        "长上下文"
+      ]
+    },
+    {
+      "id": "bge-reranker-v2",
+      "provider": "阿里云百炼",
+      "deployZone": "中国大陆",
+      "serviceOrigin": "阿里云百炼 · 中国大陆",
+      "phase": 2,
+      "tier": "⚖️ 均衡主力",
+      "unit": "条",
+      "rate": 1,
+      "protocol": "阿里云百炼 · 中国大陆",
+      "driver": "embedding-batch-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "重排 (Rerank)"
+      ],
+      "input_modalities": [
+        "text"
+      ],
+      "output_primitives": [
+        "kv_score"
+      ],
+      "traits": []
+    },
+    {
+      "id": "jina-reranker-v2",
+      "provider": "Jina AI",
+      "deployZone": "海外",
+      "serviceOrigin": "Jina AI · 海外",
+      "phase": 2,
+      "tier": "⚖️ 均衡主力",
+      "unit": "条",
+      "rate": 1,
+      "protocol": "Jina AI · 海外",
+      "driver": "embedding-batch-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "重排 (Rerank)"
+      ],
+      "input_modalities": [
+        "text"
+      ],
+      "output_primitives": [
+        "kv_score"
+      ],
+      "traits": []
+    },
+    {
+      "id": "mineru-cloud-pro",
+      "provider": "OpenDataLab MinerU",
+      "deployZone": "中国大陆",
+      "serviceOrigin": "OpenDataLab MinerU · 中国大陆",
+      "phase": 3,
+      "tier": "⚖️ 均衡主力",
+      "unit": "页",
+      "rate": 4,
+      "protocol": "OpenDataLab MinerU · 中国大陆",
+      "driver": "async-job-poll-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "文档解析 (OCR)"
+      ],
+      "input_modalities": [
+        "document"
+      ],
+      "output_primitives": [
+        "doc_block"
+      ],
+      "traits": [
+        "异步轮询"
+      ]
+    },
+    {
+      "id": "textin-parse",
+      "provider": "合合 TextIn",
+      "deployZone": "中国大陆",
+      "serviceOrigin": "合合 TextIn · 中国大陆",
+      "phase": 3,
+      "tier": "⚖️ 均衡主力",
+      "unit": "页",
+      "rate": 4,
+      "protocol": "合合 TextIn · 中国大陆",
+      "driver": "async-job-poll-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "文档解析 (OCR)"
+      ],
+      "input_modalities": [
+        "document"
+      ],
+      "output_primitives": [
+        "doc_block"
+      ],
+      "traits": [
+        "异步轮询"
+      ]
+    },
+    {
+      "id": "mistral-ocr-latest",
+      "provider": "Mistral AI",
+      "deployZone": "海外",
+      "serviceOrigin": "Mistral AI · 海外",
+      "phase": 3,
+      "tier": "⚖️ 均衡主力",
+      "unit": "页",
+      "rate": 4,
+      "protocol": "Mistral AI · 海外",
+      "driver": "async-job-poll-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "文档解析 (OCR)"
+      ],
+      "input_modalities": [
+        "document"
+      ],
+      "output_primitives": [
+        "doc_block"
+      ],
+      "traits": [
+        "异步轮询"
+      ]
+    },
+    {
+      "id": "gpu/yolo11",
+      "provider": "平台托管 GPU",
+      "deployZone": "中国大陆",
+      "serviceOrigin": "平台托管 GPU · 华东节点",
+      "phase": 3,
+      "tier": "⚖️ 均衡主力",
+      "unit": "",
+      "rate": 0,
+      "protocol": "平台托管 GPU · 华东节点",
+      "driver": "vision-serverless-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "目标检测"
+      ],
+      "input_modalities": [
+        "image"
+      ],
+      "output_primitives": [
+        "box_2d"
+      ],
+      "traits": []
+    },
+    {
+      "id": "gpu/sam-3",
+      "provider": "平台托管 GPU",
+      "deployZone": "中国大陆",
+      "serviceOrigin": "平台托管 GPU · 华东节点",
+      "phase": 3,
+      "tier": "🏆 旗舰精度",
+      "unit": "",
+      "rate": 0,
+      "protocol": "平台托管 GPU · 华东节点",
+      "driver": "async-job-poll-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "图像/视频分割",
+        "目标检测"
+      ],
+      "input_modalities": [
+        "image",
+        "video"
+      ],
+      "output_primitives": [
+        "polygon_mask",
+        "box_2d"
+      ],
+      "traits": [
+        "开放词表",
+        "异步轮询"
+      ]
+    },
+    {
+      "id": "gpu/siglip-2",
+      "provider": "平台托管 GPU",
+      "deployZone": "中国大陆",
+      "serviceOrigin": "平台托管 GPU · 华东节点",
+      "phase": 3,
+      "tier": "⚖️ 均衡主力",
+      "unit": "",
+      "rate": 0,
+      "protocol": "平台托管 GPU · 华东节点",
+      "driver": "embedding-batch-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "向量表征 (Embedding)"
+      ],
+      "input_modalities": [
+        "image",
+        "text"
+      ],
+      "output_primitives": [
+        "vector"
+      ],
+      "traits": [
+        "多模态向量",
+        "Apache 2.0"
+      ]
+    },
+    {
+      "id": "gpu/qwen3-asr",
+      "provider": "平台托管 GPU",
+      "deployZone": "中国大陆",
+      "serviceOrigin": "平台托管 GPU · 华东节点",
+      "phase": 3,
+      "tier": "⚖️ 均衡主力",
+      "unit": "",
+      "rate": 0,
+      "protocol": "平台托管 GPU · 华东节点",
+      "driver": "async-job-poll-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "语音识别 (ASR)"
+      ],
+      "input_modalities": [
+        "audio"
+      ],
+      "output_primitives": [
+        "time_segment"
+      ],
+      "traits": [
+        "说话人分离",
+        "时间戳",
+        "异步轮询"
+      ]
+    },
+    {
+      "id": "gpu/mineru",
+      "provider": "平台托管 GPU",
+      "deployZone": "中国大陆",
+      "serviceOrigin": "平台托管 GPU · 华东节点",
+      "phase": 3,
+      "tier": "⚖️ 均衡主力",
+      "unit": "",
+      "rate": 0,
+      "protocol": "平台托管 GPU · 华东节点",
+      "driver": "async-job-poll-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "文档解析 (OCR)"
+      ],
+      "input_modalities": [
+        "document"
+      ],
+      "output_primitives": [
+        "doc_block"
+      ],
+      "traits": [
+        "异步轮询"
+      ]
+    },
+    {
+      "id": "sam-2",
+      "provider": "Fal.ai Serverless",
+      "deployZone": "海外",
+      "serviceOrigin": "Fal.ai Serverless · 海外",
+      "phase": 1,
+      "tier": "⚡ 极速经济",
+      "unit": "张",
+      "rate": 5,
+      "protocol": "Fal.ai Serverless · 海外",
+      "driver": "async-job-poll-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "图像/视频分割"
+      ],
+      "input_modalities": [
+        "image",
+        "video"
+      ],
+      "output_primitives": [
+        "polygon_mask"
+      ],
+      "traits": [
+        "异步轮询"
+      ]
+    },
+    {
+      "id": "yolo11-n",
+      "provider": "Fal.ai Serverless",
+      "deployZone": "海外",
+      "serviceOrigin": "Fal.ai Serverless · 海外",
+      "phase": 1,
+      "tier": "⚡ 极速经济",
+      "unit": "张",
+      "rate": 2,
+      "protocol": "Fal.ai Serverless · 海外",
+      "driver": "vision-serverless-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "目标检测"
+      ],
+      "input_modalities": [
+        "image"
+      ],
+      "output_primitives": [
+        "box_2d"
+      ],
+      "traits": []
+    },
+    {
+      "id": "yolov12-n",
+      "provider": "Fal.ai Serverless",
+      "deployZone": "海外",
+      "serviceOrigin": "Fal.ai Serverless · 海外",
+      "phase": 1,
+      "tier": "⚡ 极速经济",
+      "unit": "张",
+      "rate": 2,
+      "protocol": "Fal.ai Serverless · 海外",
+      "driver": "vision-serverless-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "目标检测"
+      ],
+      "input_modalities": [
+        "image"
+      ],
+      "output_primitives": [
+        "box_2d"
+      ],
+      "traits": []
+    },
+    {
+      "id": "rf-detr-nano",
+      "provider": "Fal.ai Serverless",
+      "deployZone": "海外",
+      "serviceOrigin": "Fal.ai Serverless · 海外",
+      "phase": 1,
+      "tier": "⚡ 极速经济",
+      "unit": "张",
+      "rate": 3,
+      "protocol": "Fal.ai Serverless · 海外",
+      "driver": "vision-serverless-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "目标检测"
+      ],
+      "input_modalities": [
+        "image"
+      ],
+      "output_primitives": [
+        "box_2d"
+      ],
+      "traits": [
+        "Apache 2.0"
+      ]
+    },
+    {
+      "id": "yolo-world-s",
+      "provider": "Fal.ai Serverless",
+      "deployZone": "海外",
+      "serviceOrigin": "Fal.ai Serverless · 海外",
+      "phase": 1,
+      "tier": "⚡ 极速经济",
+      "unit": "张",
+      "rate": 5,
+      "protocol": "Fal.ai Serverless · 海外",
+      "driver": "vision-serverless-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "目标检测"
+      ],
+      "input_modalities": [
+        "image"
+      ],
+      "output_primitives": [
+        "box_2d"
+      ],
+      "traits": [
+        "开放词表"
+      ]
+    },
+    {
+      "id": "qwen2.5-vl-7b",
+      "provider": "阿里云百炼",
+      "deployZone": "中国大陆",
+      "serviceOrigin": "阿里云百炼 · 中国大陆",
+      "phase": 1,
+      "tier": "⚡ 极速经济",
+      "unit": "条",
+      "rate": 1,
+      "protocol": "阿里云百炼 · 中国大陆",
+      "driver": "openai-chat-v1",
+      "family": "通用基础大模型",
+      "supported_tasks": [
+        "多模态理解",
+        "文本生成"
+      ],
+      "input_modalities": [
+        "image",
+        "video",
+        "text"
+      ],
+      "output_primitives": [
+        "kv_score",
+        "open_text",
+        "classification"
+      ],
+      "traits": [
+        "结构化输出 (JSON Schema)",
+        "图/视/音多模态输入",
+        "长上下文"
+      ]
+    },
+    {
+      "id": "gemini-2.5-flash-lite",
+      "provider": "Google AI",
+      "deployZone": "海外",
+      "serviceOrigin": "Google AI · 海外",
+      "phase": 1,
+      "tier": "⚡ 极速经济",
+      "unit": "条",
+      "rate": 1,
+      "protocol": "Google AI · 海外",
+      "driver": "native-multimodal-v1",
+      "family": "通用基础大模型",
+      "supported_tasks": [
+        "多模态理解",
+        "文本生成"
+      ],
+      "input_modalities": [
+        "image",
+        "video",
+        "audio",
+        "document",
+        "text"
+      ],
+      "output_primitives": [
+        "kv_score",
+        "open_text",
+        "classification"
+      ],
+      "traits": [
+        "结构化输出 (JSON Schema)",
+        "图/视/音多模态输入",
+        "长上下文"
+      ]
+    },
+    {
+      "id": "whisper-v3-turbo",
+      "provider": "OpenAI",
+      "deployZone": "海外",
+      "serviceOrigin": "OpenAI · 海外",
+      "phase": 1,
+      "tier": "⚡ 极速经济",
+      "unit": "分钟",
+      "rate": 1,
+      "protocol": "OpenAI · 海外",
+      "driver": "async-job-poll-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "语音识别 (ASR)"
+      ],
+      "input_modalities": [
+        "audio"
+      ],
+      "output_primitives": [
+        "time_segment"
+      ],
+      "traits": [
+        "时间戳",
+        "异步轮询"
+      ]
+    },
+    {
+      "id": "nvidia-parakeet-tdt-1.1b",
+      "provider": "Fal.ai Serverless",
+      "deployZone": "海外",
+      "serviceOrigin": "Fal.ai Serverless · 海外",
+      "phase": 1,
+      "tier": "⚡ 极速经济",
+      "unit": "分钟",
+      "rate": 1,
+      "protocol": "Fal.ai Serverless · 海外",
+      "driver": "async-job-poll-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "语音识别 (ASR)"
+      ],
+      "input_modalities": [
+        "audio"
+      ],
+      "output_primitives": [
+        "time_segment"
+      ],
+      "traits": [
+        "时间戳",
+        "异步轮询"
+      ]
+    },
+    {
+      "id": "siglip-2-base",
+      "provider": "Fal.ai Serverless",
+      "deployZone": "海外",
+      "serviceOrigin": "Fal.ai Serverless · 海外",
+      "phase": 1,
+      "tier": "⚡ 极速经济",
+      "unit": "张",
+      "rate": 0.5,
+      "protocol": "Fal.ai Serverless · 海外",
+      "driver": "embedding-batch-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "向量表征 (Embedding)"
+      ],
+      "input_modalities": [
+        "image",
+        "text"
+      ],
+      "output_primitives": [
+        "vector"
+      ],
+      "traits": [
+        "多模态向量",
+        "Apache 2.0"
+      ]
+    },
+    {
+      "id": "bge-small-zh",
+      "provider": "阿里云百炼",
+      "deployZone": "中国大陆",
+      "serviceOrigin": "阿里云百炼 · 中国大陆",
+      "phase": 1,
+      "tier": "⚡ 极速经济",
+      "unit": "条",
+      "rate": 0.5,
+      "protocol": "阿里云百炼 · 中国大陆",
+      "driver": "embedding-batch-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "向量表征 (Embedding)"
+      ],
+      "input_modalities": [
+        "text"
+      ],
+      "output_primitives": [
+        "vector"
+      ],
+      "traits": [
+        "文本向量"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+[
+  {
+    "id": "F01",
+    "name": "浏览器分片直传",
+    "route": "importFlow",
+    "phase": 1
+  },
+  {
+    "id": "F02",
+    "name": "tars-cli / SDK / OpenAPI 批量上传",
+    "route": "importFlow?screen=program",
+    "phase": 1
+  },
+  {
+    "id": "F03",
+    "name": "对象存储原位接入与 Hugging Face 导入",
+    "route": "importFlow?screen=storage",
+    "phase": 1
+  },
+  {
+    "id": "F04",
+    "name": "视觉与客服语音多文件配对",
+    "route": "importFlow",
+    "phase": 1
+  },
+  {
+    "id": "F05",
+    "name": "企业多格式母文档整包入库",
+    "route": "importFlow?dataset=ds_doc_202609",
+    "phase": 1
+  },
+  {
+    "id": "F06",
+    "name": "SQL 数据库与数仓只读查询导入",
+    "route": "importFlow?screen=datalake",
+    "phase": 2
+  },
+  {
+    "id": "F07",
+    "name": "LeRobot 同步组与脱敏 CT 序列接入",
+    "route": "importFlow?dataset=ds_embodied_episodes",
+    "phase": 1
+  },
+  {
+    "id": "F08",
+    "name": "MCAP / ROS2 流式解包与桶 Webhook 增量入库",
+    "route": "importFlow",
+    "phase": 3
+  },
+  {
+    "id": "F09",
+    "name": "数据集目录、行业导览与数据集卡",
+    "route": "catalog",
+    "phase": 1
+  },
+  {
+    "id": "F10",
+    "name": "子集独立 Schema 与展示布局",
+    "route": "overview?panel=editSubset",
+    "phase": 1
+  },
+  {
+    "id": "F11",
+    "name": "Train / Val / Test 划分与成员管理",
+    "route": "browse",
+    "phase": 1
+  },
+  {
+    "id": "F12",
+    "name": "不可变发布版本与版本 Diff",
+    "route": "overview?panel=versionDiff",
+    "phase": 1
+  },
+  {
+    "id": "F13",
+    "name": "权限、分享、公开页与回收站",
+    "route": "overview?panel=share",
+    "phase": 1
+  },
+  {
+    "id": "F14",
+    "name": "受控数据包导出与分页 API",
+    "route": "export",
+    "phase": 1
+  },
+  {
+    "id": "F15",
+    "name": "全链路操作审计与外部访问日志",
+    "route": "integrations?screen=audit",
+    "phase": 1
+  },
+  {
+    "id": "F16",
+    "name": "零认知表格、画廊与派生列",
+    "route": "browse",
+    "phase": 1
+  },
+  {
+    "id": "F17",
+    "name": "组合筛选、排序、随机抽样与 Slice",
+    "route": "browse?panel=filter",
+    "phase": 1
+  },
+  {
+    "id": "F18",
+    "name": "多模态联动样本查看器",
+    "route": "browse?dataset=ds_road_202611&subset=day&panel=detail&sample=road_000001",
+    "phase": 1
+  },
+  {
+    "id": "F19",
+    "name": "自选规则数据质量检测",
+    "route": "e_analysis?section=quality",
+    "phase": 1
+  },
+  {
+    "id": "F20",
+    "name": "双臂 Episode 同步查看与 CT 阅片",
+    "route": "browse?dataset=ds_embodied_episodes&subset=episodes&panel=detail&sample=episodes_0001",
+    "phase": 2
+  },
+  {
+    "id": "F21",
+    "name": "精确哈希与近似内容去重",
+    "route": "e_analysis?section=duplicate",
+    "phase": 1
+  },
+  {
+    "id": "F22",
+    "name": "Embedding 向量索引与二维投影",
+    "route": "e_canvas",
+    "phase": 1
+  },
+  {
+    "id": "F23",
+    "name": "跨模态语义检索与找相似",
+    "route": "browse",
+    "phase": 1
+  },
+  {
+    "id": "F24",
+    "name": "二维语义画布与套索圈选",
+    "route": "e_canvas",
+    "phase": 1
+  },
+  {
+    "id": "F25",
+    "name": "跨模态图文 / 音文一致性检查",
+    "route": "e_analysis?section=consistency",
+    "phase": 2
+  },
+  {
+    "id": "F26",
+    "name": "本体版本与子集默认绑定",
+    "route": "ontology",
+    "phase": 1
+  },
+  {
+    "id": "F27",
+    "name": "模型目录与单条试用台",
+    "route": "studio",
+    "phase": 1
+  },
+  {
+    "id": "F28",
+    "name": "商业 API 与客户已有推理端点",
+    "route": "studio",
+    "phase": 1
+  },
+  {
+    "id": "F29",
+    "name": "预标注三层 Schema 与独立修订层",
+    "route": "studio",
+    "phase": 1
+  },
+  {
+    "id": "F30",
+    "name": "可视化自定义 JSON Schema 抽取",
+    "route": "studio",
+    "phase": 2
+  },
+  {
+    "id": "F31",
+    "name": "平台托管 GPU 部署与副本配置",
+    "route": "studio",
+    "phase": 3
+  },
+  {
+    "id": "F32",
+    "name": "批量预标注试跑与方案复用",
+    "route": "browse?panel=preannotate",
+    "phase": 1
+  },
+  {
+    "id": "F33",
+    "name": "决策模型批量策展与试跑算账",
+    "route": "browse",
+    "phase": 1
+  },
+  {
+    "id": "F34",
+    "name": "标注统计与属性下钻",
+    "route": "preannotations?dataset=ds_road_202611",
+    "phase": 1
+  },
+  {
+    "id": "F35",
+    "name": "拿不准样本连续人工复核",
+    "route": "e_saved",
+    "phase": 1
+  },
+  {
+    "id": "F36",
+    "name": "全局处理与探索运行记录",
+    "route": "e_saved",
+    "phase": 1
+  },
+  {
+    "id": "F37",
+    "name": "复杂文档版面与跨页表格解析",
+    "route": "overview?dataset=ds_doc_202609",
+    "phase": 3
+  },
+  {
+    "id": "F38",
+    "name": "文档价值与时效去噪",
+    "route": "overview?dataset=ds_doc_202609",
+    "phase": 3
+  },
+  {
+    "id": "F39",
+    "name": "带原页 bbox 溯源的知识片段子集",
+    "route": "overview?dataset=ds_doc_202609",
+    "phase": 3
+  },
+  {
+    "id": "F40",
+    "name": "黄金题召回评测与 RAG 燃料包",
+    "route": "overview?dataset=ds_doc_202609",
+    "phase": 3
+  },
+  {
+    "id": "F41",
+    "name": "预测与真值定量评估",
+    "route": "e_eval?dataset=ds_road_202611",
+    "phase": 1
+  },
+  {
+    "id": "F42",
+    "name": "多模型比较与无真值难例挖掘",
+    "route": "e_tasks",
+    "phase": 1
+  },
+  {
+    "id": "F43",
+    "name": "精标平台与训练集群交接回流",
+    "route": "browse?dataset=ds_road_202611",
+    "phase": 1
+  },
+  {
+    "id": "F44",
+    "name": "Agent 沙箱评测与多步轨迹挖掘",
+    "route": "e_tasks?dataset=ds_cs_202610",
+    "phase": 3
+  },
+  {
+    "id": "F45",
+    "name": "Dataset CI Webhook 回归门禁",
+    "route": "e_tasks",
+    "phase": 3
+  },
+  {
+    "id": "F46",
+    "name": "客户自有内网存储网关",
+    "route": "storage",
+    "phase": 1
+  },
+  {
+    "id": "F47",
+    "name": "数据不出域熔断与离线镜像交付",
+    "route": "integrations?screen=delivery",
+    "phase": 2
+  },
+  {
+    "id": "F48",
+    "name": "企业统一身份与部门工作空间隔离",
+    "route": "integrations?screen=identity",
+    "phase": 1
+  }
+]

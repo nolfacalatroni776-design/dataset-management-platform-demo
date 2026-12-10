@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Offline transfer SDK and command line. Server binds only to loopback."""
+import urllib.parse,contextlib,argparse,concurrent.futures,hashlib,hmac,json,os,re,sqlite3,sys,tempfile,threading,urllib.request
+from pathlib import Path
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+
+def bag(filename):
+ p=Path(filename).resolve();db=sqlite3.connect(p.as_uri()+'?mode=ro',uri=True)
+ try:
+  for msg,topic,typ,ts,size,seq in db.execute('SELECT m.id,t.name,t.type,m.timestamp,length(m.data),m.topic_id FROM messages m JOIN topics t ON t.id=m.topic_id ORDER BY m.timestamp,m.id'):
+   yield dict(path=p.name,topic=topic,type=typ,timestamp=str(ts),sqlite_message_id=msg,payload_bytes=size,channel=seq)
+ finally:db.close()
+
+def upload(files,url,token,workers=4):
+ def one(file):
+  p=Path(file);h=hashlib.sha256();size=p.stat().st_size
+  with p.open('rb') as f:
+   while True:
+    buf=f.read(1024*1024)
+    if not buf:break
+    h.update(buf)
+  with p.open('rb') as f:
+   req=urllib.request.Request(url.rstrip('/')+'/objects/'+h.hexdigest(),data=f,method='PUT',headers={'Authorization':'Bearer '+token,'Content-Length':str(size),'Content-Type':'application/octet-stream'});res=json.load(urllib.request.urlopen(req));return {**res,'path':p.name}
+ with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:yield from ex.map(one,files)
+
+def serve(root,port,token,dataset,subset,registry=None,workspace='数据研发中心'):
+ root=Path(root);root.mkdir(parents=True,exist_ok=True);lock=threading.Lock();ledger=root/'events.jsonl'
+ with sqlite3.connect(root/'items.db') as db:db.execute('CREATE TABLE IF NOT EXISTS items(id TEXT PRIMARY KEY,dataset TEXT,subset TEXT,body TEXT)')
+ def authorized(header,scope):
+  if not header.startswith('Bearer '):return False
+  value=header[7:];digest=hashlib.sha256(value.encode()).hexdigest()
+  if registry:
+   try:
+    data=json.loads(Path(registry).read_text());return scope=='upload' and data.get('format')=='tars.cli.tokens.v1' and any(t.get('scope')=='upload' and t.get('space')==workspace and hmac.compare_digest(t.get('sha256',''),digest) for t in data['tokens'])
+   except (OSError,ValueError,KeyError,TypeError):return False
+  return bool(token) and hmac.compare_digest(value,token)
+ class Handler(BaseHTTPRequestHandler):
+  def end_headers(self):
+   origin=self.headers.get('Origin','');p=urllib.parse.urlparse(origin)
+   if p.scheme in ('http','https') and p.hostname in ('localhost','127.0.0.1','::1'):
+    self.send_header('Access-Control-Allow-Origin',origin);self.send_header('Vary','Origin');self.send_header('Access-Control-Allow-Methods','GET, OPTIONS');self.send_header('Access-Control-Allow-Headers','Authorization');self.send_header('Access-Control-Allow-Private-Network','true')
+   super().end_headers()
+  def do_OPTIONS(self):self.reply(200,{})
+  def do_GET(self):
+   if not authorized(self.headers.get('Authorization',''),'read'):return self.reply(403,{})
+   u=urllib.parse.urlparse(self.path);q=urllib.parse.parse_qs(u.query)
+   if u.path!='/items' or q.get('dataset')!=[dataset] or q.get('subset')!=[subset]:return self.reply(404,{'error':'dataset/subset does not match configured scope'})
+   with sqlite3.connect(root/'items.db') as db:rs=[json.loads(x[0]) for x in db.execute('SELECT body FROM items WHERE dataset=? AND subset=? ORDER BY rowid',(dataset,subset))]
+   self.reply(200,{'items':rs})
+  def reply(self,status,obj):
+   data=json.dumps(obj,ensure_ascii=False).encode();self.send_response(status);self.send_header('Content-Type','application/json');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data)
+  def do_PUT(self):
+   if not authorized(self.headers.get('Authorization',''),'upload'):return self.reply(403,{'error':'unauthorized'})
+   match=re.fullmatch('/objects/([0-9a-f]{64})',self.path);n=int(self.headers.get('Content-Length',-1));
+   if not match or not 0<=n<=16*1024**3:return self.reply(400,{'error':'invalid length or object digest'})
+   f=tempfile.NamedTemporaryFile(dir=root,delete=False);h=hashlib.sha256();left=n
+   try:
+    with f:
+     while left:
+      b=self.rfile.read(min(left,1048576));
+      if not b:break
+      h.update(b);f.write(b);left-=len(b)
+    if left or h.hexdigest()!=match[1]:return self.reply(422,{'error':'digest mismatch'})
+    os.replace(f.name,root/match[1]);self.reply(201,{'sha256':match[1],'size':n})
+   finally:Path(f.name).unlink(missing_ok=True)
+  def do_POST(self):
+   if self.path!='/bucket-events':return self.reply(404,{})
+   if registry or not token:return self.reply(403,{})
+   n=int(self.headers.get('Content-Length',-1));
+   if not 0<n<=1048576:return self.reply(400,{})
+   b=self.rfile.read(n);sign=hmac.new(token.encode(),b,hashlib.sha256).hexdigest();
+   if not hmac.compare_digest(sign,self.headers.get('X-Tars-Signature','')):return self.reply(403,{'error':'invalid signature'})
+   try:
+    ev=json.loads(b);assert all(isinstance(ev[k],str) and ev[k] for k in ('bucket','key','version'));ident=hashlib.sha256(json.dumps([ev[k] for k in ('bucket','key','version')],ensure_ascii=False).encode()).hexdigest()
+   except (ValueError,KeyError,AssertionError,TypeError):return self.reply(422,{'error':'bucket key and version required'})
+   with lock:
+    known={json.loads(line)['event_id'] for line in ledger.read_text().splitlines()} if ledger.exists() else set();duplicate=ident in known
+    if not duplicate:
+     with ledger.open('a') as f:f.write(json.dumps({**ev,'event_id':ident},ensure_ascii=False)+'\n')
+   with sqlite3.connect(root/'items.db') as db:db.execute('INSERT OR IGNORE INTO items VALUES(?,?,?,?)',(ident,dataset,subset,json.dumps({'id':'evt_'+ident,'object_version_key':json.dumps([ev[k] for k in ('bucket','key','version')],ensure_ascii=False,separators=(',',':')),'file':'s3://'+ev['bucket']+'/'+ev['key'],'source':ev['bucket'],'object_key':ev['key'],'object_version':ev['version']},ensure_ascii=False)))
+   self.reply(200 if duplicate else 201,{'event_id':ident,'duplicate':duplicate,'dataset':dataset,'subset':subset})
+ ThreadingHTTPServer(('127.0.0.1',port),Handler).serve_forever()
+if __name__=='__main__':
+ ap=argparse.ArgumentParser();s=ap.add_subparsers(dest='cmd',required=True);a=s.add_parser('bag');a.add_argument('file');u=s.add_parser('upload');u.add_argument('files',nargs='+');u.add_argument('--url',default='http://127.0.0.1:4411');u.add_argument('--workers',type=int,default=4);g=s.add_parser('serve');g.add_argument('root');g.add_argument('--port',type=int,default=4411);g.add_argument('--token-registry');g.add_argument('--workspace',default='数据研发中心');g.add_argument('--dataset',default='ds_road_202611');g.add_argument('--subset',default='day');v=ap.parse_args();token=os.environ.get('TARS_TOKEN');
+ if v.cmd!='bag' and not token and not (v.cmd=='serve' and v.token_registry):ap.error('set TARS_TOKEN first')
+ if v.cmd=='serve':serve(v.root,v.port,token,v.dataset,v.subset,v.token_registry,v.workspace)
+ else:
+  for r in (bag(v.file) if v.cmd=='bag' else upload(v.files,v.url,token,v.workers)):print(json.dumps(r,ensure_ascii=False))

@@ -1,0 +1,434 @@
+[
+  {
+    "feature": "F01",
+    "chain": [
+      "UploadPart",
+      "UploadSession",
+      "Item"
+    ],
+    "rule": "按分片编号校验字节并合并；错误仅重试失败分片。"
+  },
+  {
+    "feature": "F02",
+    "chain": [
+      "UploadBatch",
+      "PreparedImport",
+      "ImportRun"
+    ],
+    "rule": "固定清单后并发上传，取得提交或重试回执。"
+  },
+  {
+    "feature": "F03",
+    "chain": [
+      "SourceConnection",
+      "AuthorizedLocation",
+      "ObjectReference"
+    ],
+    "rule": "按桶前缀或仓库修订定位源文件；执行前重查读取权限。"
+  },
+  {
+    "feature": "F04",
+    "chain": [
+      "PhysicalFile",
+      "PairGroup",
+      "Item"
+    ],
+    "rule": "以 stem、时间戳或 call_id 匹配文件，按本体和坐标验证后成条。"
+  },
+  {
+    "feature": "F05",
+    "chain": [
+      "DocumentFile",
+      "FolderTag",
+      "ParentDocument"
+    ],
+    "rule": "文件夹层级提取部门、年份、密级；加密或损坏文件隔离。"
+  },
+  {
+    "feature": "F06",
+    "chain": [
+      "SqlConnection",
+      "ReadOnlyQuery",
+      "ImportManifest"
+    ],
+    "rule": "只读查询预览字段及行数，确认后写入草稿。"
+  },
+  {
+    "feature": "F07",
+    "chain": [
+      "Episode / Series",
+      "AlignmentCheck",
+      "Item"
+    ],
+    "rule": "按 episode_index 校验双机位时长；按序列 UID 聚合并拒绝 PHI。"
+  },
+  {
+    "feature": "F08",
+    "chain": [
+      "BucketEvent",
+      "StreamMessage",
+      "Frame"
+    ],
+    "rule": "同桶同键同版本仅处理一次，按主题和时间拆出连续帧。"
+  },
+  {
+    "feature": "F09",
+    "chain": [
+      "Dataset",
+      "DataCard",
+      "DatasetVersion"
+    ],
+    "rule": "按场景、权限和目录索引定位数据集，可查看来源、版本和规模。"
+  },
+  {
+    "feature": "F10",
+    "chain": [
+      "Subset",
+      "FieldDefinition",
+      "DisplayLayout"
+    ],
+    "rule": "每个子集绑定独立字段定义和展示布局。"
+  },
+  {
+    "feature": "F11",
+    "chain": [
+      "DraftItem",
+      "SplitAssignment",
+      "Membership"
+    ],
+    "rule": "按条件或比例调整草稿成员，发布快照不变。"
+  },
+  {
+    "feature": "F12",
+    "chain": [
+      "DraftVersion",
+      "FrozenManifest",
+      "VersionDiff"
+    ],
+    "rule": "比较成员、字段与分布差异后固定版本。"
+  },
+  {
+    "feature": "F13",
+    "chain": [
+      "Role",
+      "ShareGrant",
+      "Dataset"
+    ],
+    "rule": "按受控范围读取、回收或彻底清理数据。"
+  },
+  {
+    "feature": "F14",
+    "chain": [
+      "ExportRun",
+      "ExportFile",
+      "AccessRecord"
+    ],
+    "rule": "固定范围和格式，下载实际导出包或按游标分页。"
+  },
+  {
+    "feature": "F15",
+    "chain": [
+      "OperationEvent / AccessRecord",
+      "AuditIndex",
+      "SIEM"
+    ],
+    "rule": "过滤责任人、类型及外部读取；内网转发使用独立配置。"
+  },
+  {
+    "feature": "F16",
+    "chain": [
+      "Item",
+      "ColumnDistribution",
+      "BrowseView"
+    ],
+    "rule": "表头微图汇总当前范围；真实 DOM 溢出才展示展开，派生列可隐藏。"
+  },
+  {
+    "feature": "F17",
+    "chain": [
+      "FilterExpression",
+      "SavedSlice",
+      "ItemSet"
+    ],
+    "rule": "组合条件、排序与跨页抽样均在同一范围求值。"
+  },
+  {
+    "feature": "F18",
+    "chain": [
+      "Item",
+      "ResourceReference",
+      "ViewerPane"
+    ],
+    "rule": "在双窗格核验来源及权限，独立查看媒体与标注。"
+  },
+  {
+    "feature": "F19",
+    "chain": [
+      "QualityRule",
+      "ScanRun",
+      "Finding"
+    ],
+    "rule": "提交前选择校验规则，保留逐样本发现。"
+  },
+  {
+    "feature": "F20",
+    "chain": [
+      "Episode / Series",
+      "Timeline / Window",
+      "Sample"
+    ],
+    "rule": "按时间轴联动视频和关节；按窗宽窗位重新映射切片灰度。"
+  },
+  {
+    "feature": "F21",
+    "chain": [
+      "Fingerprint",
+      "DuplicateGroup",
+      "ReviewDecision"
+    ],
+    "rule": "哈希与近似指纹分组后逐组复核。"
+  },
+  {
+    "feature": "F22",
+    "chain": [
+      "EmbeddingIndex",
+      "Projection",
+      "MaterialVersion"
+    ],
+    "rule": "固定字段、模型及成员后建立可复用索引。"
+  },
+  {
+    "feature": "F23",
+    "chain": [
+      "Query / ReferenceItem",
+      "VectorSearch",
+      "Neighbor"
+    ],
+    "rule": "文字或单样本查询返回相关样本与相似度。"
+  },
+  {
+    "feature": "F24",
+    "chain": [
+      "ProjectionPoint",
+      "LassoPolygon",
+      "Selection"
+    ],
+    "rule": "圈选二维点，回到来源样本并保留成员清单。"
+  },
+  {
+    "feature": "F25",
+    "chain": [
+      "ModalPair",
+      "AlignmentScore",
+      "Finding"
+    ],
+    "rule": "检查图文或音文配对，输出错配证据。"
+  },
+  {
+    "feature": "F26",
+    "chain": [
+      "Ontology",
+      "OntologyVersion",
+      "SubsetBinding"
+    ],
+    "rule": "标签与属性版本独立于样本修订。"
+  },
+  {
+    "feature": "F27",
+    "chain": [
+      "ModelAlias",
+      "PlaygroundInput",
+      "TrialResult"
+    ],
+    "rule": "逐模型接受一条素材并查看输出、延迟及执行边界。"
+  },
+  {
+    "feature": "F28",
+    "chain": [
+      "Endpoint",
+      "HealthCheck",
+      "RegisteredModel"
+    ],
+    "rule": "验证协议与认证设置后登记 API 或自有推理服务。"
+  },
+  {
+    "feature": "F29",
+    "chain": [
+      "InputSlot",
+      "TypedEnvelope",
+      "RevisionLayer"
+    ],
+    "rule": "类型匹配后按强类型信封和本体版本写独立结果，最右列只投影摘要。"
+  },
+  {
+    "feature": "F30",
+    "chain": [
+      "FieldDefinition",
+      "JsonSchema",
+      "StructuredRevision"
+    ],
+    "rule": "可视化配置字段、类型、枚举和必填约束，再实际试跑草稿。"
+  },
+  {
+    "feature": "F31",
+    "chain": [
+      "GpuProfile",
+      "Deployment",
+      "Replica"
+    ],
+    "rule": "按规格、权重和副本数配置托管模型。"
+  },
+  {
+    "feature": "F32",
+    "chain": [
+      "SchemeVersion",
+      "Trial",
+      "BatchRun"
+    ],
+    "rule": "小样本校验通过后执行并保存可复用方案。"
+  },
+  {
+    "feature": "F33",
+    "chain": [
+      "DecisionQuestion",
+      "CostTrial",
+      "DecisionRun"
+    ],
+    "rule": "先试跑最多二十条并估算成本，再全量写是非或评分结果。"
+  },
+  {
+    "feature": "F34",
+    "chain": [
+      "AnnotationLayer",
+      "AttributeBucket",
+      "MatchedItem"
+    ],
+    "rule": "统计对象实例与去重样本；按属性逐级下钻。"
+  },
+  {
+    "feature": "F35",
+    "chain": [
+      "UncertainAnswer",
+      "HumanReview",
+      "RevisedAnswer"
+    ],
+    "rule": "只更新待复核答案，连续进入下一条。"
+  },
+  {
+    "feature": "F36",
+    "chain": [
+      "DatasetVersion",
+      "RunRecord",
+      "OutputRevision"
+    ],
+    "rule": "追踪处理、探索和写回结果。"
+  },
+  {
+    "feature": "F37",
+    "chain": [
+      "ParentDocument",
+      "PageBlock",
+      "ParsedRevision"
+    ],
+    "rule": "写入 Markdown 和 HTML 表格，可对照来源并撤回。"
+  },
+  {
+    "feature": "F38",
+    "chain": [
+      "ParsedDocument",
+      "NoiseDecision",
+      "EligibleDocument"
+    ],
+    "rule": "识别失效、重复和异常原件，保留剔除原因。"
+  },
+  {
+    "feature": "F39",
+    "chain": [
+      "PageBlock",
+      "KnowledgeChunk",
+      "SourceCitation"
+    ],
+    "rule": "按章节和完整表格拆样，固化页码与 bbox；可回到来源页。"
+  },
+  {
+    "feature": "F40",
+    "chain": [
+      "GoldenQuestion",
+      "RankedChunks",
+      "FuelArchive"
+    ],
+    "rule": "核对 Top-3 召回并导出片段、向量和引用清单。"
+  },
+  {
+    "feature": "F41",
+    "chain": [
+      "Prediction / Truth",
+      "Match",
+      "ConfusionCell"
+    ],
+    "rule": "以 IoU 或转写字符错误定位预测与真值差异。"
+  },
+  {
+    "feature": "F42",
+    "chain": [
+      "ModelRun",
+      "PairComparison",
+      "HardCase"
+    ],
+    "rule": "识别改善、退步与无真值不确定性，沉淀证据。"
+  },
+  {
+    "feature": "F43",
+    "chain": [
+      "CandidateManifest",
+      "AnnotationHandoff",
+      "ReturnLayer"
+    ],
+    "rule": "精标与训练集群固定样本 ID 和坐标，回流时校验。"
+  },
+  {
+    "feature": "F44",
+    "chain": [
+      "Environment",
+      "AgentEpisode",
+      "FailureEvidence"
+    ],
+    "rule": "根据多步轨迹、终态与约束识别可复核难例。"
+  },
+  {
+    "feature": "F45",
+    "chain": [
+      "RegressionScore",
+      "Threshold",
+      "WebhookReceipt"
+    ],
+    "rule": "比较评测值和准入下限，返回通过或拦截回执。"
+  },
+  {
+    "feature": "F46",
+    "chain": [
+      "Gateway",
+      "Mount",
+      "StorageObject"
+    ],
+    "rule": "按部门空间与协议隔离对象；自检读写、实际回读文件字节。"
+  },
+  {
+    "feature": "F47",
+    "chain": [
+      "NetworkPolicy",
+      "EndpointDecision",
+      "SignedDelivery"
+    ],
+    "rule": "严格内网策略过滤公网 API；离线交付物依据签名清单验签。"
+  },
+  {
+    "feature": "F48",
+    "chain": [
+      "DirectoryGroup",
+      "RoleMapping",
+      "Workspace"
+    ],
+    "rule": "协议与目录组校验后绑定角色、部门空间和访问范围。"
+  }
+]

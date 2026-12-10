@@ -513,7 +513,7 @@ ACL 约束访问与提交，EXP 固定成员和导出文件，AUD 记录谁执�
 
 - 核心对象：[ACL](index.html#uml/ACL) · [EXP](index.html#uml/EXP) · [AUD](index.html#uml/AUD) · [VER](index.html#uml/VER)
 - 管理场景：[SC-08](index.html#scenarios/SC-08)
-- 功能清单：[RF-DS-SHARE](index.html#list/RF-DS-SHARE) · [RF-EXP-EXPORT](index.html#list/RF-EXP-EXPORT) · [RF-EXP-PUBLIC](index.html#list/RF-EXP-PUBLIC) · [RF-AUD-LOG](index.html#list/RF-AUD-LOG) · [RF-DS-OWNER](index.html#list/RF-DS-OWNER) · [RF-EXP-API](index.html#list/RF-EXP-API) · [RF-MOD-CATALOG](index.html#list/RF-MOD-CATALOG) · [RF-MOD-DETAIL](index.html#list/RF-MOD-DETAIL) · [RF-MOD-CONNECT](index.html#list/RF-MOD-CONNECT) · [RF-MOD-DEFAULT](index.html#list/RF-MOD-DEFAULT) · [RF-COL-ANCHOR](index.html#list/RF-COL-ANCHOR) · [RF-COL-AI](index.html#list/RF-COL-AI) · [RF-COL-SHARE](index.html#list/RF-COL-SHARE)
+- 功能清单：[RF-DS-SHARE](index.html#list/RF-DS-SHARE) · [RF-EXP-EXPORT](index.html#list/RF-EXP-EXPORT) · [RF-EXP-PUBLIC](index.html#list/RF-EXP-PUBLIC) · [RF-AUD-LOG](index.html#list/RF-AUD-LOG) · [RF-DS-OWNER](index.html#list/RF-DS-OWNER) · [RF-EXP-API](index.html#list/RF-EXP-API) · [RF-MOD-CATALOG](index.html#list/RF-MOD-CATALOG) · [RF-MOD-DETAIL](index.html#list/RF-MOD-DETAIL) · [RF-MOD-CONNECT](index.html#list/RF-MOD-CONNECT) · [RF-MOD-DEFAULT](index.html#list/RF-MOD-DEFAULT) ·  ·  · 
 - 现阶段边界：本机可验证角色操作范围、生成下载包并预览匿名视角；真实公开站点、云原件鉴权和生产审计待确认。
 
 <a id="guide-embodied"></a>
