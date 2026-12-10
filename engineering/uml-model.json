@@ -23222,6 +23222,72 @@
       ],
       "screen": "catalog",
       "reading": "component-reading.html#RF-FLOW-STAGE-ACTION"
+    },
+    {
+      "id": "UI-B2B1985F7AB",
+      "name": "可筛选枚举胶囊（直点即筛）",
+      "objects": [
+        "VIEW",
+        "FIELD",
+        "ITEM"
+      ],
+      "screen": "browse",
+      "reading": "component-reading.html#UI-B2B1985F7AB"
+    },
+    {
+      "id": "UI-8B7187250E4",
+      "name": "长文本与 JSON 按需展开全文 / 收起",
+      "objects": [
+        "FIELD",
+        "ITEM",
+        "VIEW"
+      ],
+      "screen": "browse",
+      "reading": "component-reading.html#UI-8B7187250E4"
+    },
+    {
+      "id": "UI-F79E18FD2A6",
+      "name": "媒体缩略图 / 卡片直点预览",
+      "objects": [
+        "ITEM",
+        "FIELD",
+        "FILE"
+      ],
+      "screen": "browse",
+      "reading": "component-reading.html#UI-F79E18FD2A6"
+    },
+    {
+      "id": "UI-A6AD9AAB938",
+      "name": "高信噪比「找相似」微胶囊",
+      "objects": [
+        "IDX",
+        "ITEM",
+        "FIELD"
+      ],
+      "screen": "browse",
+      "reading": "component-reading.html#UI-A6AD9AAB938"
+    },
+    {
+      "id": "UI-DECE0DCC63C",
+      "name": "表格视图切换（表格 / 画廊滑块）",
+      "objects": [
+        "VIEW",
+        "FIELD",
+        "ITEM"
+      ],
+      "screen": "browse",
+      "reading": "component-reading.html#UI-DECE0DCC63C"
+    },
+    {
+      "id": "UI-D3FFCA3D958",
+      "name": "画廊视图切换（表格 / 画廊滑块）",
+      "objects": [
+        "VIEW",
+        "FIELD",
+        "ITEM"
+      ],
+      "screen": "browse",
+      "reading": "component-reading.html#UI-D3FFCA3D958"
     }
   ]
 }

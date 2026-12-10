@@ -2005,7 +2005,7 @@
       "VIEW"
     ],
     "goal": "通过字段分布缩小需要检查的样本范围。",
-    "rule": "剔除 null、空字符串和非有限数；以实际最小、最大数值等宽分桶，最多九桶；纯整数最多分 max−min+1 桶，所有值相同时只有一桶。普通桶左闭右开，最后一桶含最大值。 点击非空且支持筛选的分桶会替换此字段的图表条件；再点选中桶撤销。",
+    "rule": "表头副标以自然中文展示「数值 · 最小–最大」，剔除工程术语；以实际最小最大值等宽分桶（最多九桶），点击非空且可筛选的分桶直接更新范围条件，再点撤销。",
     "source": "取当前版本、子集、划分、搜索与字段条件后的 filtered 行，不以当前页为分母；筛选改变后重新计数。",
     "edge": "空桶和没有对应筛选字段的桶不可点击。",
     "flow": [
@@ -2029,7 +2029,7 @@
       "VIEW"
     ],
     "goal": "通过字段分布缩小需要检查的样本范围。",
-    "rule": "对非空文本按 Unicode 码点计数，对 JSON 先序列化再计数；按长度最小到最大等宽分桶，所有长度相同时只生成一桶。 点击非空且支持筛选的分桶会替换此字段的图表条件；再点选中桶撤销。",
+    "rule": "表头副标以自然中文展示「文本 · 最小–最大 字」（JSON 为「字符」），剔除工程术语；对非空文本按 Unicode 码点计数并等宽分桶，点击非空分桶直接按字符长度筛选当前范围，再次点击取消。",
     "source": "取当前版本、子集、划分、搜索与字段条件后的 filtered 行，不以当前页为分母；筛选改变后重新计数。",
     "edge": "空桶和没有对应筛选字段的桶不可点击。",
     "flow": [
@@ -2053,7 +2053,7 @@
       "VIEW"
     ],
     "goal": "通过字段分布缩小需要检查的样本范围。",
-    "rule": "就绪分子为 resourceReady 判定可预览的行，分母为当前命中范围全部行（含无资源行）；就绪率四舍五入为整数百分比。 点击非空且支持筛选的分桶会替换此字段的图表条件；再点选中桶撤销。",
+    "rule": "表头副标以自然中文展示「图片/多图/视频/音频/文档 · N 条可预览」或「暂无可预览附件」；就绪分子为 resourceReady 判定真实可预览的行，点击分桶可按可预览状态筛选。",
     "source": "取当前版本、子集、划分、搜索与字段条件后的 filtered 行，不以当前页为分母；筛选改变后重新计数。",
     "edge": "空桶和没有对应筛选字段的桶不可点击。",
     "flow": [
@@ -2077,7 +2077,7 @@
       "VIEW"
     ],
     "goal": "通过字段分布缩小需要检查的样本范围。",
-    "rule": "按非空值分组；标注列对每条样本内同名类别去重后计数。类别百分比分母是当前命中全部行，含空值，因此多标签百分比之和可能超过 100%。 点击非空且支持筛选的分桶会替换此字段的图表条件；再点选中桶撤销。",
+    "rule": "表头以中文业务名为主、旁侧单次显示英文 key（同名不重复），副标以自然中文展示「类别 · N 类（主类 占比%）」，点击占比条分桶可直接按对应类别筛选，再点取消。",
     "source": "取当前版本、子集、划分、搜索与字段条件后的 filtered 行，不以当前页为分母；筛选改变后重新计数。",
     "edge": "空桶和没有对应筛选字段的桶不可点击。",
     "flow": [
@@ -2597,8 +2597,8 @@
       "FIELD"
     ],
     "goal": "从一个已知样本定位具有相近内容的其他记录。",
-    "rule": "采用整条样本作为检索参考，按已配置的组合字段寻找相似记录。",
-    "source": "从本子集选记录级、多字段或只有一个原始输入字段时对应的索引。",
+    "rule": "位于首列双行安全留白布局内，悬停当前行或聚焦时显现直白中文微胶囊「找相似」，采用整条样本作为检索参考，按已配置的组合字段寻找相似记录，且与第二列文字保持 >= 16px 零压界间距。",
+    "source": "src/SimilarAction.jsx 与 src/App.jsx（.sticky-id-top）按整条样本选择兼容索引，点击写入 curationEntry 触发相似排序。关联对象与字段：EmbeddingIndex.id / Sample.id / Field.name。",
     "edge": "检索结果依赖索引覆盖范围；打开入口不创建标注或真值。",
     "flow": [
       "读取参考样本",
@@ -2620,8 +2620,8 @@
       "FIELD"
     ],
     "goal": "从一个已知样本定位具有相近内容的其他记录。",
-    "rule": "将本行的当前字段设为参考；值为空或类型不支持时不能用此入口。",
-    "source": "根据字段名选择含该字段的样本索引；传递样本 ID 和字段，保留单元格归属。",
+    "rule": "仅在实际非空且可预览的媒体列及核心语义文本列保留（枚举、布尔、时间戳、数值等级列不再显示），悬停或聚焦当前单元格时显现直白中文微胶囊「找相似」，以当前字段内容为参考检索相似样本。",
+    "source": "src/product/grid.jsx（isSemanticSimilarField）筛选语义列，src/SimilarAction.jsx 渲染 .find-similar 微胶囊并传递样本 ID 与字段名。关联对象与字段：EmbeddingIndex.id / Sample.id / Field.name。",
     "edge": "检索结果依赖索引覆盖范围；打开入口不创建标注或真值。",
     "flow": [
       "读取参考样本",
@@ -14106,11 +14106,11 @@
       "FIELD",
       "ITEM"
     ],
-    "goal": "面向研发与运营核对视角，在当前界面直接呈现「表格视图」对应的 VIEW / FIELD / ITEM 核心指标与状态口径，便于快速验证与决策。",
-    "rule": "每行显示一条数据，每列对应字段。切换展示方式保留已应用的查询、排序、分页和选择。",
+    "goal": "用带图标与直白中文「表格 / 画廊」文字的共享物理滑块替代难懂的纯图标按钮，让用户一眼识别并切换数据浏览形态。",
+    "rule": "点击「表格」段将当前浏览页切换为结构化数据表视图，展示中文去重表头、自然中文分布微图与零认知单元格交互；切换时保持当前版本、子集、划分、筛选条件、排序与勾选状态，并将 viewMode=table 同步至 URL 与本地偏好。",
     "edge": "",
-    "source": "当前随包实现：关闭当前工具面板并同步 table 视图参数。关联对象与字段：Sample.id、View.conditions、Subset.schema、按页成员 ID。",
-    "method": "拟议生产接口（本包未调用，仅说明显示数据的读取来源）：GET /datasets/{datasetId}/versions/{version}/samples；入参：version、subset、split、filters、sort、cursor；返回：成员 ID、列值、匹配总数与下一页游标。",
+    "source": "当前随包实现：src/App.jsx 在 GlidingBar（.view-toggle）内渲染带 AlignLeft 图标与「表格」文字的按钮，点击更新 browseViewMode 并同步 URL。关联对象与字段：BrowseView.viewMode / urlSync / scopePref。",
+    "method": "前端本地视图模式切换与 URL/localStorage 偏好持久化（零服务端写入）。",
     "flow": [
       "表格视图",
       "每行显示一条数据，每列对应字段",
@@ -14130,11 +14130,11 @@
       "FIELD",
       "ITEM"
     ],
-    "goal": "面向研发与运营核对视角，在当前界面直接呈现「画廊视图」对应的 VIEW / FIELD / ITEM 核心指标与状态口径，便于快速验证与决策。",
-    "rule": "每张卡片对应一条完整数据。支持按子集布局展示多个字段（双图并排、图文卡片等），支持实时叠加检测/分割/关键点标注与置信度过滤。点击任意字段缩略图打开多模态查看器并聚焦该字段。",
+    "goal": "通过带图标与直白中文「画廊」文字的共享滑块，让用户快速从数据表格切换到面向多模态素材与标注叠加检查的卡片画廊。",
+    "rule": "点击「画廊」段将当前浏览页切换为多字段媒体卡片画廊，支持按子集布局并排/网格呈现图片、视频、音频及检测/轮廓叠加与置信度过滤；切换时保留当前筛选、排序与选中样本，并将 viewMode=grid 同步至 URL 与本地偏好。",
     "edge": "",
-    "source": "当前随包实现：调用视图切换回调，采用当前范围的画廊布局。关联对象与字段：Sample.id、View.conditions、Subset.schema、按页成员 ID。",
-    "method": "拟议生产接口（本包未调用，仅说明显示数据的读取来源）：GET /datasets/{datasetId}/versions/{version}/samples；入参：version、subset、split、filters、sort、cursor；返回：成员 ID、列值、匹配总数与下一页游标。",
+    "source": "当前随包实现：src/BrowseGallery.jsx 的 GalleryToggle 在 GlidingBar（.view-toggle）内渲染带 LayoutGrid 图标与「画廊」文字的按钮，点击调用 setView(\"grid\") 并同步 URL。关联对象与字段：BrowseView.viewMode / Subset.displayLayout / urlSync。",
+    "method": "前端本地视图模式切换与 URL/localStorage 偏好持久化（零服务端写入）。",
     "flow": [
       "画廊视图",
       "每张卡片对应一条完整数据",
@@ -14874,11 +14874,11 @@
       "FIELD",
       "ITEM"
     ],
-    "goal": "面向研发与运营核对视角，在当前界面直接呈现「预览 screenshot」对应的 VIEW / FIELD / ITEM 核心指标与状态口径，便于快速验证与决策。",
-    "rule": "打开当前样本的媒体预览，使用此单元格对应的资源字段。",
+    "goal": "消除缩略图旁多余的独立「↗」裸符号方块，让用户直接点击缩略图、波形卡或文档卡本身即可进入详情预览，并对空附件杜绝假预览按钮。",
+    "rule": "仅对当前样本真实存在且可预览的资源单元格（图片、多图、视频、音频、有文件的文档、含点云数据的扫描）将媒体缩略图或卡片本身渲染为可点击预览触发器；悬停或聚焦时右下角浮现半透明中文微标「查看」或「播放」，点击打开多模态样本详情并聚焦该字段。对无文件或暂不可预览的空附件单元格，安静展示弱化占位标签「无附件」或「未上传」，不渲染任何预览按钮。",
     "edge": "",
-    "source": "当前随包实现：以行 id 和所点字段打开预览。关联对象与字段：Sample.id、View.conditions、Subset.schema、按页成员 ID。",
-    "method": "拟议生产接口（本包未调用，仅说明显示数据的读取来源）：GET /datasets/{datasetId}/versions/{version}/samples；入参：version、subset、split、filters、sort、cursor；返回：成员 ID、列值、匹配总数与下一页游标。",
+    "source": "当前随包实现：由 src/product/resourceReady.js 校验资源预览就绪状态，src/App.jsx 渲染 .ux-media-trigger 并在点击时调用 open(\"detail\", { sample, focusField })。关联对象与字段：Sample.id / resourcePreviews / resourceMetadata / documentSamples。",
+    "method": "前端本地路由抽屉切换（打开多模态查看器并定位目标资源字段，无服务端写入）。",
     "flow": [
       "预览 screenshot",
       "打开当前样本的媒体预览，使用此单元格对应的资源字段"
@@ -14897,11 +14897,11 @@
       "FIELD",
       "ITEM"
     ],
-    "goal": "面向研发与运营核对视角，在当前界面直接呈现「预览 screenshot_right」对应的 VIEW / FIELD / ITEM 核心指标与状态口径，便于快速验证与决策。",
-    "rule": "打开当前样本的媒体预览，使用此单元格对应的资源字段。",
+    "goal": "消除缩略图旁多余的独立「↗」裸符号方块，让用户直接点击缩略图、波形卡或文档卡本身即可进入详情预览，并对空附件杜绝假预览按钮。",
+    "rule": "仅对当前样本真实存在且可预览的资源单元格（图片、多图、视频、音频、有文件的文档、含点云数据的扫描）将媒体缩略图或卡片本身渲染为可点击预览触发器；悬停或聚焦时右下角浮现半透明中文微标「查看」或「播放」，点击打开多模态样本详情并聚焦该字段。对无文件或暂不可预览的空附件单元格，安静展示弱化占位标签「无附件」或「未上传」，不渲染任何预览按钮。",
     "edge": "",
-    "source": "当前随包实现：以行 id 和所点字段打开预览。关联对象与字段：Sample.id、View.conditions、Subset.schema、按页成员 ID。",
-    "method": "拟议生产接口（本包未调用，仅说明显示数据的读取来源）：GET /datasets/{datasetId}/versions/{version}/samples；入参：version、subset、split、filters、sort、cursor；返回：成员 ID、列值、匹配总数与下一页游标。",
+    "source": "当前随包实现：由 src/product/resourceReady.js 校验资源预览就绪状态，src/App.jsx 渲染 .ux-media-trigger 并在点击时调用 open(\"detail\", { sample, focusField })。关联对象与字段：Sample.id / resourcePreviews / resourceMetadata / documentSamples。",
+    "method": "前端本地路由抽屉切换（打开多模态查看器并定位目标资源字段，无服务端写入）。",
     "flow": [
       "预览 screenshot_right",
       "打开当前样本的媒体预览，使用此单元格对应的资源字段"
@@ -42636,5 +42636,143 @@
       "解析当前行业匹配的活跃数据集",
       "执行页面跳转或打开生态交接弹窗"
     ]
+  },
+  "UI-B2B1985F7AB": {
+    "id": "UI-B2B1985F7AB",
+    "title": "可筛选枚举胶囊（直点即筛）",
+    "route": "browse",
+    "parent": "RF-BRW-FILTER",
+    "objects": [
+      "VIEW",
+      "FIELD",
+      "ITEM"
+    ],
+    "goal": "让用户在表格内看到离散分类、枚举、布尔或决策策展结论值时，零猜测地一步过滤同类样本并可反向撤销。",
+    "rule": "仅对离散分类、枚举、布尔、低基数等级与决策策展派生列渲染可点击语义胶囊（自由自然语言长句、唯一编号、连续浮点与时间戳列不渲染）。悬停或键盘聚焦时呈现「筛选」微提示；点击后将该字段与当前值加入顶部筛选条件并实时刷新命中条数；若当前值已生效，胶囊呈激活高亮并显示「已筛选 ×」，再次点击即可移除该条件。",
+    "source": "当前随包实现：由 src/product/grid.jsx 的 isFilterablePillColumn 与 isPillFiltered 判定列资格与激活态，src/App.jsx 渲染 .ux-filter-pill 并调用 applyDistribution -> toggleDistributionCondition 同步 d.conditions。关联对象与字段：Sample.id / subset / split / conditions / derivedFields。",
+    "edge": "空值或非离散列不渲染胶囊；撤销筛选仅移除对应字段值条件，不清空其他已生效筛选条件，也不改动样本数据与版本。",
+    "method": "前端本地筛选状态切换与即时重算（零后端写入；生产环境同步至 GET /datasets/{datasetId}/versions/{versionId}/items 查询参数）。",
+    "flow": [
+      "识别离散分类或枚举列",
+      "悬停胶囊显示筛选提示",
+      "点击写入或移除字段筛选条件",
+      "同步顶部筛选条与命中条数"
+    ],
+    "reference": "src/App.jsx · Browse / src/product/grid.jsx · isFilterablePillColumn"
+  },
+  "UI-8B7187250E4": {
+    "id": "UI-8B7187250E4",
+    "title": "长文本与 JSON 按需展开全文 / 收起",
+    "route": "browse",
+    "parent": "RF-BRW-FILTER",
+    "objects": [
+      "FIELD",
+      "ITEM",
+      "VIEW"
+    ],
+    "goal": "避免短文本出现误导性的多余展开按钮，同时为超长正文与多键 JSON 提供直白可控的原地全文阅读体验。",
+    "rule": "通过 ExpandableTextCell 在两行截断态下利用 useLayoutEffect 与 ResizeObserver 实测真实 DOM 溢出（scrollHeight > clientHeight + 4 || scrollWidth > clientWidth + 4）。任何在当前列宽下未被真实截断的文本或 JSON（如 1440px 下已完整呈现的 ticket_context 与短问答）均渲染 0 个展开按钮；仅当内容真实被截断时按需呈现「展开全文」，点击后正文高度真实增长并显露被截断全文，按钮变为「收起」并同步 aria-expanded，尊重 prefers-reduced-motion。",
+    "source": "当前随包实现：src/product/grid.jsx 的 ExpandableTextCell 组件对 .ux-text-body.is-clamped 实时执行 DOM 溢出测量与 ResizeObserver 监听，仅在 overflows || expanded 时渲染 .ux-expand-btn 并切换展开状态。关联对象与字段：Sample.id / Field.type / expanded UI state。",
+    "edge": "展开与收起仅影响当前单元格显示高度，不触发服务端请求，不修改样本正文或勾选状态。",
+    "method": "前端本地单元格展开状态切换（即时响应，不发起服务端写入请求）。",
+    "flow": [
+      "两行截断态实测 DOM 滚动高度与可见高度",
+      "未溢出则纯文本直显零展开按钮",
+      "真实溢出时显现「展开全文」",
+      "点击展开完整正文并切换为「收起」"
+    ],
+    "reference": "src/product/grid.jsx · ExpandableTextCell / src/App.jsx · Browse"
+  },
+  "UI-F79E18FD2A6": {
+    "id": "UI-F79E18FD2A6",
+    "title": "媒体缩略图 / 卡片直点预览",
+    "route": "browse",
+    "parent": "RF-BRW-FILTER",
+    "objects": [
+      "ITEM",
+      "FIELD",
+      "FILE"
+    ],
+    "goal": "消除缩略图旁多余的独立「↗」裸符号方块，让用户直接点击缩略图、波形卡或文档卡本身即可进入详情预览，并对空附件杜绝假预览按钮。",
+    "rule": "仅对当前样本真实存在且可预览的资源单元格（图片、多图、视频、音频、有文件的文档、含点云数据的扫描）将媒体缩略图或卡片本身渲染为可点击预览触发器；悬停或聚焦时右下角浮现半透明中文微标「查看」或「播放」，点击打开多模态样本详情并聚焦该字段。对无文件或暂不可预览的空附件单元格，安静展示弱化占位标签「无附件」或「未上传」，不渲染任何预览按钮。",
+    "source": "当前随包实现：由 src/product/resourceReady.js 校验资源预览就绪状态，src/App.jsx 渲染 .ux-media-trigger 并在点击时调用 open(\"detail\", { sample, focusField })。关联对象与字段：Sample.id / resourcePreviews / resourceMetadata / documentSamples。",
+    "edge": "打开详情预览不修改数据、筛选或选择状态；空附件占位标签不可点击，避免无效跳转。",
+    "method": "前端本地路由抽屉切换（打开多模态查看器并定位目标资源字段，无服务端写入）。",
+    "flow": [
+      "校验资源字段可预览就绪",
+      "悬停缩略图显现「查看/播放」微标",
+      "点击直接打开样本详情并聚焦字段",
+      "空附件静默显示「无附件/未上传」"
+    ],
+    "reference": "src/App.jsx · Browse / src/product/resourceReady.js"
+  },
+  "UI-A6AD9AAB938": {
+    "id": "UI-A6AD9AAB938",
+    "title": "高信噪比「找相似」微胶囊",
+    "route": "browse",
+    "parent": "RF-BRW-FILTER",
+    "objects": [
+      "IDX",
+      "ITEM",
+      "FIELD"
+    ],
+    "goal": "移除枚举、布尔、时间戳、来源文件等低语义列的图标噪声，并在首列与有效媒体/语义文本列以直白中文微胶囊提供零压界的相似检索入口。",
+    "rule": "仅在首列（按整条样本找相似）以及实际非空且就绪的媒体列、核心语义文本列保留「找相似」微胶囊；常态隐藏以保持表格清爽，仅在当前行（首列）或当前单元格悬停与键盘聚焦时平滑显现。首列采用双行安全留白布局，确保「找相似」微胶囊严格位于首列右边界内侧且与第二列文字保持 >= 16px 安全间距。",
+    "source": "当前随包实现：由 src/product/grid.jsx 的 isSemanticSimilarField 过滤具备语义检索价值的列，src/SimilarAction.jsx 渲染 .find-similar 中文微胶囊并触发 onFind 写入 curationEntry。关联对象与字段：EmbeddingIndex.id / Sample.id / Field.name。",
+    "edge": "空值、不可预览附件与枚举/数值/时间戳列不渲染找相似入口；触发相似检索不修改样本数据或标注。",
+    "method": "前端本地向量索引检索入口（将参考样本 ID 与目标字段写入浏览页相似查询条并重排命中结果）。",
+    "flow": [
+      "判定首列或有效媒体/语义文本列",
+      "悬停或聚焦平滑显现「找相似」微胶囊",
+      "点击写入参考样本与字段检索条件",
+      "按兼容向量索引返回相似结果"
+    ],
+    "reference": "src/SimilarAction.jsx / src/product/grid.jsx · isSemanticSimilarField"
+  },
+  "UI-DECE0DCC63C": {
+    "id": "UI-DECE0DCC63C",
+    "title": "表格视图切换（表格 / 画廊滑块）",
+    "route": "browse",
+    "parent": "RF-BRW-FILTER",
+    "objects": [
+      "VIEW",
+      "FIELD",
+      "ITEM"
+    ],
+    "goal": "用带图标与直白中文「表格 / 画廊」文字的共享物理滑块替代难懂的纯图标按钮，让用户一眼识别并切换数据浏览形态。",
+    "rule": "点击「表格」段将当前浏览页切换为结构化数据表视图，展示中文去重表头、自然中文分布微图与零认知单元格交互；切换时保持当前版本、子集、划分、筛选条件、排序与勾选状态，并将 viewMode=table 同步至 URL 与本地偏好。",
+    "source": "当前随包实现：src/App.jsx 在 GlidingBar（.view-toggle）内渲染带 AlignLeft 图标与「表格」文字的按钮，点击更新 browseViewMode 并同步 URL。关联对象与字段：BrowseView.viewMode / urlSync / scopePref。",
+    "edge": "视图切换仅改变前端展示形态，不触发后端重写，也不清空已选样本与查询条件。",
+    "method": "前端本地视图模式切换与 URL/localStorage 偏好持久化（零服务端写入）。",
+    "flow": [
+      "点击工具栏「表格」滑块段",
+      "滑块平滑移动并高亮激活态",
+      "切换为表格渲染并保留筛选与勾选",
+      "同步 URL 与本地视图偏好"
+    ],
+    "reference": "src/App.jsx · Browse / src/product/motion.jsx · GlidingBar"
+  },
+  "UI-D3FFCA3D958": {
+    "id": "UI-D3FFCA3D958",
+    "title": "画廊视图切换（表格 / 画廊滑块）",
+    "route": "browse",
+    "parent": "RF-BRW-FILTER",
+    "objects": [
+      "VIEW",
+      "FIELD",
+      "ITEM"
+    ],
+    "goal": "通过带图标与直白中文「画廊」文字的共享滑块，让用户快速从数据表格切换到面向多模态素材与标注叠加检查的卡片画廊。",
+    "rule": "点击「画廊」段将当前浏览页切换为多字段媒体卡片画廊，支持按子集布局并排/网格呈现图片、视频、音频及检测/轮廓叠加与置信度过滤；切换时保留当前筛选、排序与选中样本，并将 viewMode=grid 同步至 URL 与本地偏好。",
+    "source": "当前随包实现：src/BrowseGallery.jsx 的 GalleryToggle 在 GlidingBar（.view-toggle）内渲染带 LayoutGrid 图标与「画廊」文字的按钮，点击调用 setView(\"grid\") 并同步 URL。关联对象与字段：BrowseView.viewMode / Subset.displayLayout / urlSync。",
+    "edge": "视图切换不修改任何样本数据或标注图层配置；按 Escape 可关闭画廊说明提示气泡。",
+    "method": "前端本地视图模式切换与 URL/localStorage 偏好持久化（零服务端写入）。",
+    "flow": [
+      "点击工具栏「画廊」滑块段",
+      "滑块平滑移动并高亮激活态",
+      "渲染多字段媒体画廊与标注叠加控件",
+      "同步 URL 与本地视图偏好"
+    ],
+    "reference": "src/BrowseGallery.jsx · GalleryToggle / src/product/motion.jsx · GlidingBar"
   }
 }
