@@ -2,7 +2,7 @@
   "plans": [
     [
       "Free 免费体验",
-      "¥0/月",
+      "$0/月",
       "2 席位",
       "10 GB",
       "1,000 点 · 一次赠送",
@@ -10,19 +10,19 @@
     ],
     [
       "Team 团队版",
-      "¥1,999/月 · $299/月",
-      "10 席位 · 增购 ¥199/席",
+      "$299/月",
+      "10 席位 · 额外席位按合同",
       "500 GB",
       "100,000 点/月",
-      "无限 BYOS · BYOK · 一期全开"
+      "无限 BYOS · BYOK"
     ],
     [
       "Growth 成长版",
-      "¥6,999/月 · $999/月",
+      "$999/月",
       "30 席位",
       "2 TB",
       "400,000 点/月",
-      "增购 85 折 · 二期全功能 · 对公与授信账期"
+      "增购 85 折 · 对公与授信账期"
     ],
     [
       "Enterprise 私有化专版",
@@ -45,13 +45,13 @@
     {
       "id": "dino-x-pro",
       "provider": "IDEA DINO-X",
-      "deployZone": "中国大陆",
-      "serviceOrigin": "IDEA DINO-X · 中国大陆",
+      "deployZone": "中国 (CN)",
+      "serviceOrigin": "IDEA DINO-X · CN-East (Shanghai)",
       "phase": 1,
       "tier": "⚖️ 均衡主力",
       "unit": "张",
       "rate": 15,
-      "protocol": "IDEA DINO-X · 中国大陆",
+      "protocol": "IDEA DINO-X · CN-East (Shanghai)",
       "driver": "vision-serverless-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -68,15 +68,15 @@
       ]
     },
     {
-      "id": "sam-3",
+      "id": "sam-3.1",
       "provider": "Fal.ai Serverless",
-      "deployZone": "海外",
-      "serviceOrigin": "Fal.ai Serverless · 海外",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "Fal.ai Serverless · US-East (Virginia)",
       "phase": 1,
       "tier": "🏆 旗舰精度",
       "unit": "张",
       "rate": 20,
-      "protocol": "Fal.ai Serverless · 海外",
+      "protocol": "Fal.ai Serverless · US-East (Virginia)",
       "driver": "async-job-poll-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -97,15 +97,15 @@
       ]
     },
     {
-      "id": "yolo11-x",
+      "id": "yolo26-l",
       "provider": "Fal.ai Serverless",
-      "deployZone": "海外",
-      "serviceOrigin": "Fal.ai Serverless · 海外",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "Fal.ai Serverless · US-East (Virginia)",
       "phase": 1,
       "tier": "⚖️ 均衡主力",
       "unit": "张",
       "rate": 10,
-      "protocol": "Fal.ai Serverless · 海外",
+      "protocol": "Fal.ai Serverless · US-East (Virginia)",
       "driver": "vision-serverless-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -120,15 +120,15 @@
       "traits": []
     },
     {
-      "id": "tongyi-embedding-vision-plus",
+      "id": "gemini-embedding-2",
       "provider": "阿里云百炼",
-      "deployZone": "中国大陆",
-      "serviceOrigin": "阿里云百炼 · 中国大陆",
+      "deployZone": "亚太 (APAC)",
+      "serviceOrigin": "阿里云百炼 · AP-Southeast (Singapore)",
       "phase": 1,
       "tier": "⚖️ 均衡主力",
       "unit": "张图或 5K 字",
       "rate": 1,
-      "protocol": "阿里云百炼 · 中国大陆",
+      "protocol": "阿里云百炼 · AP-Southeast (Singapore)",
       "driver": "embedding-batch-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -146,15 +146,15 @@
       ]
     },
     {
-      "id": "bge-m3",
+      "id": "qwen3-embedding-8b",
       "provider": "阿里云百炼",
-      "deployZone": "中国大陆",
-      "serviceOrigin": "阿里云百炼 · 中国大陆",
+      "deployZone": "亚太 (APAC)",
+      "serviceOrigin": "阿里云百炼 · AP-Southeast (Singapore)",
       "phase": 1,
       "tier": "⚖️ 均衡主力",
       "unit": "张图或 5K 字",
       "rate": 1,
-      "protocol": "阿里云百炼 · 中国大陆",
+      "protocol": "阿里云百炼 · AP-Southeast (Singapore)",
       "driver": "embedding-batch-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -171,15 +171,15 @@
       ]
     },
     {
-      "id": "jina-clip-v2",
+      "id": "jina-embeddings-v4",
       "provider": "Jina AI",
-      "deployZone": "海外",
-      "serviceOrigin": "Jina AI · 海外",
+      "deployZone": "欧洲 (EU)",
+      "serviceOrigin": "Jina AI · EU-Central (Frankfurt)",
       "phase": 1,
       "tier": "⚖️ 均衡主力",
       "unit": "张图或 5K 字",
       "rate": 1,
-      "protocol": "Jina AI · 海外",
+      "protocol": "Jina AI · EU-Central (Frankfurt)",
       "driver": "embedding-batch-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -197,15 +197,15 @@
       ]
     },
     {
-      "id": "text-embedding-3-large",
+      "id": "siglip-2-so400m",
       "provider": "OpenAI",
-      "deployZone": "海外",
-      "serviceOrigin": "OpenAI · 海外",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "OpenAI · US-East (Virginia)",
       "phase": 1,
       "tier": "⚖️ 均衡主力",
       "unit": "张图或 5K 字",
       "rate": 1,
-      "protocol": "OpenAI · 海外",
+      "protocol": "OpenAI · US-East (Virginia)",
       "driver": "embedding-batch-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -222,15 +222,15 @@
       ]
     },
     {
-      "id": "paraformer-v2",
+      "id": "qwen3-asr",
       "provider": "阿里云百炼",
-      "deployZone": "中国大陆",
-      "serviceOrigin": "阿里云百炼 · 中国大陆",
+      "deployZone": "中国 (CN)",
+      "serviceOrigin": "阿里云百炼 · CN-East (Shanghai)",
       "phase": 1,
       "tier": "⚖️ 均衡主力",
       "unit": "分钟",
       "rate": 2,
-      "protocol": "阿里云百炼 · 中国大陆",
+      "protocol": "阿里云百炼 · CN-East (Shanghai)",
       "driver": "async-job-poll-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -251,13 +251,13 @@
     {
       "id": "deepgram-nova-3",
       "provider": "Deepgram",
-      "deployZone": "海外",
-      "serviceOrigin": "Deepgram · 海外",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "Deepgram · US-West (Oregon)",
       "phase": 1,
       "tier": "⚖️ 均衡主力",
       "unit": "分钟",
       "rate": 2,
-      "protocol": "Deepgram · 海外",
+      "protocol": "Deepgram · US-West (Oregon)",
       "driver": "async-job-poll-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -276,15 +276,15 @@
       ]
     },
     {
-      "id": "qwen3.5-vl",
+      "id": "qwen3.6-plus",
       "provider": "阿里云百炼",
-      "deployZone": "中国大陆",
-      "serviceOrigin": "阿里云百炼 · 中国大陆",
+      "deployZone": "亚太 (APAC)",
+      "serviceOrigin": "阿里云百炼 · AP-Southeast (Singapore)",
       "phase": 1,
       "tier": "⚖️ 均衡主力",
       "unit": "条",
       "rate": 3,
-      "protocol": "阿里云百炼 · 中国大陆",
+      "protocol": "阿里云百炼 · AP-Southeast (Singapore)",
       "driver": "openai-chat-v1",
       "family": "通用基础大模型",
       "supported_tasks": [
@@ -308,15 +308,15 @@
       ]
     },
     {
-      "id": "deepseek-v3.2",
+      "id": "deepseek-v4.1-flash",
       "provider": "DeepSeek 官方",
-      "deployZone": "中国大陆",
-      "serviceOrigin": "DeepSeek 官方 · 中国大陆",
+      "deployZone": "中国 (CN)",
+      "serviceOrigin": "DeepSeek 官方 · CN-East (Shanghai)",
       "phase": 1,
       "tier": "⚖️ 均衡主力",
       "unit": "条",
       "rate": 3,
-      "protocol": "DeepSeek 官方 · 中国大陆",
+      "protocol": "DeepSeek 官方 · CN-East (Shanghai)",
       "driver": "openai-chat-v1",
       "family": "通用基础大模型",
       "supported_tasks": [
@@ -336,15 +336,15 @@
       ]
     },
     {
-      "id": "gemini-2.5-flash",
-      "provider": "Google AI",
-      "deployZone": "海外",
-      "serviceOrigin": "Google AI · 海外",
+      "id": "gemini-4-neon",
+      "provider": "Google Vertex AI",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "Google Vertex AI · US-Central (Iowa)",
       "phase": 1,
       "tier": "⚖️ 均衡主力",
       "unit": "条",
       "rate": 3,
-      "protocol": "Google AI · 海外",
+      "protocol": "Google Vertex AI · US-Central (Iowa)",
       "driver": "native-multimodal-v1",
       "family": "通用基础大模型",
       "supported_tasks": [
@@ -370,15 +370,15 @@
       ]
     },
     {
-      "id": "gpt-4o",
+      "id": "gpt-6.1-sol",
       "provider": "OpenAI",
-      "deployZone": "海外",
-      "serviceOrigin": "OpenAI · 海外",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "OpenAI · US-East (Virginia)",
       "phase": 1,
       "tier": "⚖️ 均衡主力",
       "unit": "条",
       "rate": 3,
-      "protocol": "OpenAI · 海外",
+      "protocol": "OpenAI · US-East (Virginia)",
       "driver": "openai-chat-v1",
       "family": "通用基础大模型",
       "supported_tasks": [
@@ -402,15 +402,15 @@
       ]
     },
     {
-      "id": "qwen-max",
+      "id": "qwen3.6-max",
       "provider": "阿里云百炼",
-      "deployZone": "中国大陆",
-      "serviceOrigin": "阿里云百炼 · 中国大陆",
+      "deployZone": "亚太 (APAC)",
+      "serviceOrigin": "阿里云百炼 · AP-Southeast (Singapore)",
       "phase": 1,
       "tier": "🏆 旗舰精度",
       "unit": "千 Token",
       "rate": 1,
-      "protocol": "阿里云百炼 · 中国大陆",
+      "protocol": "阿里云百炼 · AP-Southeast (Singapore)",
       "driver": "openai-chat-v1",
       "family": "通用基础大模型",
       "supported_tasks": [
@@ -431,15 +431,15 @@
       ]
     },
     {
-      "id": "deepseek-r1",
+      "id": "deepseek-v4-pro",
       "provider": "DeepSeek 官方",
-      "deployZone": "中国大陆",
-      "serviceOrigin": "DeepSeek 官方 · 中国大陆",
+      "deployZone": "中国 (CN)",
+      "serviceOrigin": "DeepSeek 官方 · CN-East (Shanghai)",
       "phase": 1,
       "tier": "🏆 旗舰精度",
       "unit": "千 Token",
       "rate": 1,
-      "protocol": "DeepSeek 官方 · 中国大陆",
+      "protocol": "DeepSeek 官方 · CN-East (Shanghai)",
       "driver": "openai-chat-v1",
       "family": "通用基础大模型",
       "supported_tasks": [
@@ -460,15 +460,15 @@
       ]
     },
     {
-      "id": "claude-sonnet-4.6",
+      "id": "claude-fable-5-2",
       "provider": "Anthropic",
-      "deployZone": "海外",
-      "serviceOrigin": "Anthropic · 海外",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "Anthropic · US-East (Virginia)",
       "phase": 1,
       "tier": "🏆 旗舰精度",
       "unit": "千 Token",
       "rate": 1,
-      "protocol": "Anthropic · 海外",
+      "protocol": "Anthropic · US-East (Virginia)",
       "driver": "native-multimodal-v1",
       "family": "通用基础大模型",
       "supported_tasks": [
@@ -489,15 +489,15 @@
       ]
     },
     {
-      "id": "gpt-5.2",
+      "id": "gpt-6.2-astra",
       "provider": "OpenAI",
-      "deployZone": "海外",
-      "serviceOrigin": "OpenAI · 海外",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "OpenAI · US-East (Virginia)",
       "phase": 1,
       "tier": "🏆 旗舰精度",
       "unit": "千 Token",
       "rate": 1,
-      "protocol": "OpenAI · 海外",
+      "protocol": "OpenAI · US-East (Virginia)",
       "driver": "openai-chat-v1",
       "family": "通用基础大模型",
       "supported_tasks": [
@@ -518,15 +518,15 @@
       ]
     },
     {
-      "id": "bge-reranker-v2",
+      "id": "qwen3-reranker-4b",
       "provider": "阿里云百炼",
-      "deployZone": "中国大陆",
-      "serviceOrigin": "阿里云百炼 · 中国大陆",
+      "deployZone": "亚太 (APAC)",
+      "serviceOrigin": "阿里云百炼 · AP-Southeast (Singapore)",
       "phase": 2,
       "tier": "⚖️ 均衡主力",
       "unit": "条",
       "rate": 1,
-      "protocol": "阿里云百炼 · 中国大陆",
+      "protocol": "阿里云百炼 · AP-Southeast (Singapore)",
       "driver": "embedding-batch-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -541,15 +541,15 @@
       "traits": []
     },
     {
-      "id": "jina-reranker-v2",
+      "id": "jina-reranker-v3",
       "provider": "Jina AI",
-      "deployZone": "海外",
-      "serviceOrigin": "Jina AI · 海外",
+      "deployZone": "欧洲 (EU)",
+      "serviceOrigin": "Jina AI · EU-Central (Frankfurt)",
       "phase": 2,
       "tier": "⚖️ 均衡主力",
       "unit": "条",
       "rate": 1,
-      "protocol": "Jina AI · 海外",
+      "protocol": "Jina AI · EU-Central (Frankfurt)",
       "driver": "embedding-batch-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -564,15 +564,15 @@
       "traits": []
     },
     {
-      "id": "mineru-cloud-pro",
+      "id": "mineru-2.5-pro",
       "provider": "OpenDataLab MinerU",
-      "deployZone": "中国大陆",
-      "serviceOrigin": "OpenDataLab MinerU · 中国大陆",
+      "deployZone": "中国 (CN)",
+      "serviceOrigin": "OpenDataLab MinerU · CN-East (Shanghai)",
       "phase": 3,
       "tier": "⚖️ 均衡主力",
       "unit": "页",
       "rate": 4,
-      "protocol": "OpenDataLab MinerU · 中国大陆",
+      "protocol": "OpenDataLab MinerU · CN-East (Shanghai)",
       "driver": "async-job-poll-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -589,15 +589,15 @@
       ]
     },
     {
-      "id": "textin-parse",
+      "id": "deepseek-ocr-v2",
       "provider": "合合 TextIn",
-      "deployZone": "中国大陆",
-      "serviceOrigin": "合合 TextIn · 中国大陆",
+      "deployZone": "中国 (CN)",
+      "serviceOrigin": "合合 TextIn · CN-East (Shanghai)",
       "phase": 3,
       "tier": "⚖️ 均衡主力",
       "unit": "页",
       "rate": 4,
-      "protocol": "合合 TextIn · 中国大陆",
+      "protocol": "合合 TextIn · CN-East (Shanghai)",
       "driver": "async-job-poll-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -614,15 +614,15 @@
       ]
     },
     {
-      "id": "mistral-ocr-latest",
+      "id": "paddleocr-vl",
       "provider": "Mistral AI",
-      "deployZone": "海外",
-      "serviceOrigin": "Mistral AI · 海外",
+      "deployZone": "欧洲 (EU)",
+      "serviceOrigin": "Mistral AI · EU-Central (Frankfurt)",
       "phase": 3,
       "tier": "⚖️ 均衡主力",
       "unit": "页",
       "rate": 4,
-      "protocol": "Mistral AI · 海外",
+      "protocol": "Mistral AI · EU-Central (Frankfurt)",
       "driver": "async-job-poll-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -639,15 +639,15 @@
       ]
     },
     {
-      "id": "gpu/yolo11",
+      "id": "gpu/yolo26-l",
       "provider": "平台托管 GPU",
-      "deployZone": "中国大陆",
-      "serviceOrigin": "平台托管 GPU · 华东节点",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "平台托管 GPU · US-East (Virginia)",
       "phase": 3,
       "tier": "⚖️ 均衡主力",
       "unit": "",
       "rate": 0,
-      "protocol": "平台托管 GPU · 华东节点",
+      "protocol": "平台托管 GPU · US-East (Virginia)",
       "driver": "vision-serverless-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -662,15 +662,15 @@
       "traits": []
     },
     {
-      "id": "gpu/sam-3",
+      "id": "gpu/sam-3.1",
       "provider": "平台托管 GPU",
-      "deployZone": "中国大陆",
-      "serviceOrigin": "平台托管 GPU · 华东节点",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "平台托管 GPU · US-East (Virginia)",
       "phase": 3,
       "tier": "🏆 旗舰精度",
       "unit": "",
       "rate": 0,
-      "protocol": "平台托管 GPU · 华东节点",
+      "protocol": "平台托管 GPU · US-East (Virginia)",
       "driver": "async-job-poll-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -693,13 +693,13 @@
     {
       "id": "gpu/siglip-2",
       "provider": "平台托管 GPU",
-      "deployZone": "中国大陆",
-      "serviceOrigin": "平台托管 GPU · 华东节点",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "平台托管 GPU · US-East (Virginia)",
       "phase": 3,
       "tier": "⚖️ 均衡主力",
       "unit": "",
       "rate": 0,
-      "protocol": "平台托管 GPU · 华东节点",
+      "protocol": "平台托管 GPU · US-East (Virginia)",
       "driver": "embedding-batch-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -720,13 +720,13 @@
     {
       "id": "gpu/qwen3-asr",
       "provider": "平台托管 GPU",
-      "deployZone": "中国大陆",
-      "serviceOrigin": "平台托管 GPU · 华东节点",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "平台托管 GPU · US-East (Virginia)",
       "phase": 3,
       "tier": "⚖️ 均衡主力",
       "unit": "",
       "rate": 0,
-      "protocol": "平台托管 GPU · 华东节点",
+      "protocol": "平台托管 GPU · US-East (Virginia)",
       "driver": "async-job-poll-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -747,13 +747,13 @@
     {
       "id": "gpu/mineru",
       "provider": "平台托管 GPU",
-      "deployZone": "中国大陆",
-      "serviceOrigin": "平台托管 GPU · 华东节点",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "平台托管 GPU · US-East (Virginia)",
       "phase": 3,
       "tier": "⚖️ 均衡主力",
       "unit": "",
       "rate": 0,
-      "protocol": "平台托管 GPU · 华东节点",
+      "protocol": "平台托管 GPU · US-East (Virginia)",
       "driver": "async-job-poll-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -770,15 +770,15 @@
       ]
     },
     {
-      "id": "sam-2",
+      "id": "sam-3-lite",
       "provider": "Fal.ai Serverless",
-      "deployZone": "海外",
-      "serviceOrigin": "Fal.ai Serverless · 海外",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "Fal.ai Serverless · US-East (Virginia)",
       "phase": 1,
       "tier": "⚡ 极速经济",
       "unit": "张",
       "rate": 5,
-      "protocol": "Fal.ai Serverless · 海外",
+      "protocol": "Fal.ai Serverless · US-East (Virginia)",
       "driver": "async-job-poll-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -796,15 +796,15 @@
       ]
     },
     {
-      "id": "yolo11-n",
+      "id": "yolo26-n",
       "provider": "Fal.ai Serverless",
-      "deployZone": "海外",
-      "serviceOrigin": "Fal.ai Serverless · 海外",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "Fal.ai Serverless · US-East (Virginia)",
       "phase": 1,
       "tier": "⚡ 极速经济",
       "unit": "张",
       "rate": 2,
-      "protocol": "Fal.ai Serverless · 海外",
+      "protocol": "Fal.ai Serverless · US-East (Virginia)",
       "driver": "vision-serverless-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -819,15 +819,15 @@
       "traits": []
     },
     {
-      "id": "yolov12-n",
+      "id": "rf-detr-seg-small",
       "provider": "Fal.ai Serverless",
-      "deployZone": "海外",
-      "serviceOrigin": "Fal.ai Serverless · 海外",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "Fal.ai Serverless · US-East (Virginia)",
       "phase": 1,
       "tier": "⚡ 极速经济",
       "unit": "张",
       "rate": 2,
-      "protocol": "Fal.ai Serverless · 海外",
+      "protocol": "Fal.ai Serverless · US-East (Virginia)",
       "driver": "vision-serverless-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -844,13 +844,13 @@
     {
       "id": "rf-detr-nano",
       "provider": "Fal.ai Serverless",
-      "deployZone": "海外",
-      "serviceOrigin": "Fal.ai Serverless · 海外",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "Fal.ai Serverless · US-East (Virginia)",
       "phase": 1,
       "tier": "⚡ 极速经济",
       "unit": "张",
       "rate": 3,
-      "protocol": "Fal.ai Serverless · 海外",
+      "protocol": "Fal.ai Serverless · US-East (Virginia)",
       "driver": "vision-serverless-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -867,15 +867,15 @@
       ]
     },
     {
-      "id": "yolo-world-s",
+      "id": "yoloe-v2-l",
       "provider": "Fal.ai Serverless",
-      "deployZone": "海外",
-      "serviceOrigin": "Fal.ai Serverless · 海外",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "Fal.ai Serverless · US-East (Virginia)",
       "phase": 1,
       "tier": "⚡ 极速经济",
       "unit": "张",
       "rate": 5,
-      "protocol": "Fal.ai Serverless · 海外",
+      "protocol": "Fal.ai Serverless · US-East (Virginia)",
       "driver": "vision-serverless-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -892,15 +892,15 @@
       ]
     },
     {
-      "id": "qwen2.5-vl-7b",
+      "id": "deepseek-v4.1-flash",
       "provider": "阿里云百炼",
-      "deployZone": "中国大陆",
-      "serviceOrigin": "阿里云百炼 · 中国大陆",
+      "deployZone": "亚太 (APAC)",
+      "serviceOrigin": "阿里云百炼 · AP-Southeast (Singapore)",
       "phase": 1,
       "tier": "⚡ 极速经济",
       "unit": "条",
       "rate": 1,
-      "protocol": "阿里云百炼 · 中国大陆",
+      "protocol": "阿里云百炼 · AP-Southeast (Singapore)",
       "driver": "openai-chat-v1",
       "family": "通用基础大模型",
       "supported_tasks": [
@@ -924,15 +924,15 @@
       ]
     },
     {
-      "id": "gemini-2.5-flash-lite",
-      "provider": "Google AI",
-      "deployZone": "海外",
-      "serviceOrigin": "Google AI · 海外",
+      "id": "gemini-3.5-flash-lite",
+      "provider": "Google Vertex AI",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "Google Vertex AI · US-Central (Iowa)",
       "phase": 1,
       "tier": "⚡ 极速经济",
       "unit": "条",
       "rate": 1,
-      "protocol": "Google AI · 海外",
+      "protocol": "Google Vertex AI · US-Central (Iowa)",
       "driver": "native-multimodal-v1",
       "family": "通用基础大模型",
       "supported_tasks": [
@@ -958,15 +958,15 @@
       ]
     },
     {
-      "id": "whisper-v3-turbo",
+      "id": "whisper-large-v3-turbo",
       "provider": "OpenAI",
-      "deployZone": "海外",
-      "serviceOrigin": "OpenAI · 海外",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "OpenAI · US-East (Virginia)",
       "phase": 1,
       "tier": "⚡ 极速经济",
       "unit": "分钟",
       "rate": 1,
-      "protocol": "OpenAI · 海外",
+      "protocol": "OpenAI · US-East (Virginia)",
       "driver": "async-job-poll-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -984,15 +984,15 @@
       ]
     },
     {
-      "id": "nvidia-parakeet-tdt-1.1b",
+      "id": "deepgram-nova-3",
       "provider": "Fal.ai Serverless",
-      "deployZone": "海外",
-      "serviceOrigin": "Fal.ai Serverless · 海外",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "Fal.ai Serverless · US-East (Virginia)",
       "phase": 1,
       "tier": "⚡ 极速经济",
       "unit": "分钟",
       "rate": 1,
-      "protocol": "Fal.ai Serverless · 海外",
+      "protocol": "Fal.ai Serverless · US-East (Virginia)",
       "driver": "async-job-poll-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -1012,13 +1012,13 @@
     {
       "id": "siglip-2-base",
       "provider": "Fal.ai Serverless",
-      "deployZone": "海外",
-      "serviceOrigin": "Fal.ai Serverless · 海外",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "Fal.ai Serverless · US-East (Virginia)",
       "phase": 1,
       "tier": "⚡ 极速经济",
       "unit": "张",
       "rate": 0.5,
-      "protocol": "Fal.ai Serverless · 海外",
+      "protocol": "Fal.ai Serverless · US-East (Virginia)",
       "driver": "embedding-batch-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -1037,15 +1037,15 @@
       ]
     },
     {
-      "id": "bge-small-zh",
+      "id": "qwen3-embedding-0.6b",
       "provider": "阿里云百炼",
-      "deployZone": "中国大陆",
-      "serviceOrigin": "阿里云百炼 · 中国大陆",
+      "deployZone": "亚太 (APAC)",
+      "serviceOrigin": "阿里云百炼 · AP-Southeast (Singapore)",
       "phase": 1,
       "tier": "⚡ 极速经济",
       "unit": "条",
       "rate": 0.5,
-      "protocol": "阿里云百炼 · 中国大陆",
+      "protocol": "阿里云百炼 · AP-Southeast (Singapore)",
       "driver": "embedding-batch-v1",
       "family": "专用任务模型",
       "supported_tasks": [

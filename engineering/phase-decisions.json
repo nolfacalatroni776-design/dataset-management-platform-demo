@@ -86,7 +86,7 @@
   {
     "id": "F15",
     "name": "全链路操作审计与外部访问日志",
-    "route": "integrations?screen=audit",
+    "route": "settings?tab=audit",
     "phase": 1
   },
   {
@@ -278,13 +278,13 @@
   {
     "id": "F47",
     "name": "数据不出域熔断与离线镜像交付",
-    "route": "integrations?screen=delivery",
+    "route": "settings?screen=delivery",
     "phase": 2
   },
   {
     "id": "F48",
-    "name": "企业统一身份与部门工作空间隔离",
-    "route": "integrations?screen=identity",
+    "name": "企业单点登录与工作空间访问",
+    "route": "settings?tab=security",
     "phase": 1
   }
 ]

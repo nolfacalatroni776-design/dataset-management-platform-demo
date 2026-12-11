@@ -53,9 +53,9 @@
       "ModelAdapter",
       "Entitlement"
     ],
-    "controls": "部署区域|服务提供方|中国大陆|海外|客户内网|全部",
+    "controls": "部署区域|服务提供方|US|EU|APAC|CN|客户内网",
     "goal": "按真实服务提供方与部署区域筛选推理端点，确保合规与数据驻留边界清晰",
-    "rule": "合规属性由「服务提供方 · 部署区域」决定而非人为贴标；支持按部署区域（全部 / 中国大陆 / 海外 / 客户内网）与服务提供方过滤。私有化二/三期「数据不出域」策略仅放行「部署区域 = 客户内网」的推理服务，自动屏蔽公网云端区域端点。",
+    "rule": "合规属性由「服务提供方 · 部署区域」决定而非人为贴标；支持按部署区域（US / EU / APAC / CN / On-Prem VPC）与服务提供方过滤。私有化二/三期「数据不出域」策略仅放行「部署区域 = 客户内网」的推理服务，自动屏蔽公网云端区域端点。",
     "source": "ModelAlias.provider/deployZone/stage/protocol、Space.region 与内网数据驻留策略。"
   },
   {
@@ -127,20 +127,6 @@
     "goal": "看到同一业务在不同身份或部门下的真实授权范围",
     "rule": "校验当前空间成员关系，重新建立角色上下文；退出后深链接需登录。",
     "source": "Session.email/space/expiresAt 与 Membership.role 共同解析 ACL。"
-  },
-  {
-    "id": "BASE-HOME",
-    "name": "工作台任务",
-    "route": "home",
-    "objects": [
-      "Space",
-      "RunRecord",
-      "Notification"
-    ],
-    "controls": "工作台|进入数据集目录|选择模型试用|任务范围|运行进度|待我处理|查看数据集",
-    "goal": "优先发现当前空间需要本人跟进的运行和邀请",
-    "rule": "空空间和未运行状态分别给出导入、试跑入口；每类最多三件待办；全空间进度仅负责人可见。",
-    "source": "可读 DatasetVersion 和 RunRecord，按 owner 与 status 聚合；邀请不计入消息角标。"
   },
   {
     "id": "BASE-FILE",

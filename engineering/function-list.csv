@@ -13,7 +13,7 @@ F11,一期,Train / Val / Test 划分与成员管理,browse
 F12,一期,不可变发布版本与版本 Diff,overview?panel=versionDiff
 F13,一期,权限、分享、公开页与回收站,overview?panel=share
 F14,一期,受控数据包导出与分页 API,export
-F15,一期,全链路操作审计与外部访问日志,integrations?screen=audit
+F15,一期,全链路操作审计与外部访问日志,settings?tab=audit
 F16,一期,零认知表格、画廊与派生列,browse
 F17,一期,组合筛选、排序、随机抽样与 Slice,browse?panel=filter
 F18,一期,多模态联动样本查看器,browse?dataset=ds_road_202611&subset=day&panel=detail&sample=road_000001
@@ -45,5 +45,5 @@ F43,一期,精标平台与训练集群交接回流,browse?dataset=ds_road_202611
 F44,三期,Agent 沙箱评测与多步轨迹挖掘,e_tasks?dataset=ds_cs_202610
 F45,三期,Dataset CI Webhook 回归门禁,e_tasks
 F46,一期,客户自有内网存储网关,storage
-F47,二期,数据不出域熔断与离线镜像交付,integrations?screen=delivery
-F48,一期,企业统一身份与部门工作空间隔离,integrations?screen=identity
+F47,二期,数据不出域熔断与离线镜像交付,settings?screen=delivery
+F48,一期,企业单点登录与工作空间访问,settings?tab=security

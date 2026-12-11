@@ -1,5 +1,5 @@
 {
-  "version": "4410-stage1",
+  "version": "4412-stage1",
   "items": [
     {
       "id": "F01",
@@ -172,7 +172,7 @@
     {
       "id": "F15",
       "name": "全链路操作审计与外部访问日志",
-      "route": "integrations?screen=audit",
+      "route": "settings?tab=audit",
       "phase": 1,
       "objects": [
         "OperationEvent / AccessRecord",
@@ -556,7 +556,7 @@
     {
       "id": "F47",
       "name": "数据不出域熔断与离线镜像交付",
-      "route": "integrations?screen=delivery",
+      "route": "settings?screen=delivery",
       "phase": 2,
       "objects": [
         "NetworkPolicy",
@@ -567,329 +567,15 @@
     },
     {
       "id": "F48",
-      "name": "企业统一身份与部门工作空间隔离",
-      "route": "integrations?screen=identity",
+      "name": "企业单点登录与工作空间访问",
+      "route": "settings?tab=security",
       "phase": 1,
       "objects": [
-        "DirectoryGroup",
-        "RoleMapping",
-        "Workspace"
-      ],
-      "rule": "协议与目录组校验后绑定角色、部门空间和访问范围。"
-    }
-  ],
-  "foundation": [
-    {
-      "id": "BASE-CAP",
-      "name": "行业标准模型分类与自动匹配",
-      "route": "studio",
-      "objects": [
-        "ModelAlias",
-        "ModelAdapter",
-        "RunRecord"
-      ],
-      "controls": "标准任务与特性|标准任务分类|技术特性|输入模态|输出原子体|服务提供方",
-      "goal": "区分通用基础大模型与专用任务模型，并用透明规则匹配平台业务工作流",
-      "rule": "按 8 类行业标准任务（文本生成、多模态理解、目标检测、图像/视频分割、语音识别 (ASR)、向量表征 (Embedding)、重排 (Rerank)、文档解析 (OCR)）与标准技术特性（结构化输出、深度推理、多模态输入、长上下文、说话人分离、时间戳）建档。发起决策策展或自定义 JSON 抽取时自动匹配「文本生成 / 多模态理解 + 结构化输出 (JSON Schema)」；评估裁判自动匹配「深度推理」或旗舰基础大模型；专用任务精确按标准任务分类匹配。",
-      "source": "ModelAlias.supported_tasks/traits/input_modalities/output_primitives/tier 与 ModelAdapter.driver。"
-    },
-    {
-      "id": "BASE-DRIVER",
-      "name": "协议治理与配置生效",
-      "route": "studio",
-      "objects": [
-        "ProtocolDriver",
-        "AdapterProbe",
-        "CredentialRef",
-        "ModelRevision"
-      ],
-      "controls": "通信协议驱动|方言 Adapter|向量维度|回执方式|请求模板字段|响应映射字段|鉴权方式|最小样例响应|未生效草稿|协议草稿|流式响应",
-      "goal": "在不同请求响应协议下验证最小可运行配置",
-      "rule": "密钥密文保存，草稿与线上修订隔离。使用匹配驱动解码最小样例；维度、原子结构或必填配置失败则不启用。",
-      "source": "Driver、AdapterProbe.latency/atom、CredentialRef、ModelRevision.revision。离线检查不会探测公网。"
-    },
-    {
-      "id": "BASE-ENGINE",
-      "name": "六步推理与幂等结算",
-      "route": "studio",
-      "objects": [
-        "ExecutionSnapshot",
-        "InferenceShard",
-        "GatewayCall",
-        "RevisionLayer",
-        "CreditSettlement"
-      ],
-      "controls": "协议与推理执行架构|执行 20 条管线试跑|执行管线监控|冻结快照|仅重试失败样本|恢复未完成分片",
-      "goal": "在部分样本错误或限流时保持整批可追溯且不重复收费",
-      "rule": "按每片四条入队，记录额度与退避、协议回执、逐条延迟及失败原因；同一运行、样本、适配器生成唯一键。只对成功样本结算，失败退回，可单独重试。",
-      "source": "ExecutionSnapshot 固定版本、区域、驱动。本地 GatewayCall 形成 RPM/TPM、P50/P95；RevisionLayer 按 key 写入，CreditSettlement 引用原预扣。"
-    },
-    {
-      "id": "BASE-REGION",
-      "name": "服务提供来源与部署区域",
-      "route": "studio",
-      "objects": [
-        "Space",
-        "ModelAdapter",
-        "Entitlement"
-      ],
-      "controls": "部署区域|服务提供方|中国大陆|海外|客户内网|全部",
-      "goal": "按真实服务提供方与部署区域筛选推理端点，确保合规与数据驻留边界清晰",
-      "rule": "合规属性由「服务提供方 · 部署区域」决定而非人为贴标；支持按部署区域（全部 / 中国大陆 / 海外 / 客户内网）与服务提供方过滤。私有化二/三期「数据不出域」策略仅放行「部署区域 = 客户内网」的推理服务，自动屏蔽公网云端区域端点。",
-      "source": "ModelAlias.provider/deployZone/stage/protocol、Space.region 与内网数据驻留策略。"
-    },
-    {
-      "id": "BASE-TIER",
-      "name": "模型档位与单价",
-      "route": "studio",
-      "objects": [
-        "ModelAdapter",
-        "Entitlement",
-        "Space"
-      ],
-      "controls": "成本档位|预标注成本档位|模型用量标尺|极速经济|旗舰精度|均衡主力",
-      "goal": "在同一任务内选择合适的准确率与成本",
-      "rule": "成本档位收敛当前任务兼容的模型，切换后显示单价并重新估算。SAM 3 采用概念或示例提示，SAM 2 保留点框分割。",
-      "source": "ModelAlias.tier/rate/unit 与模型协议、分期和空间地区。"
-    },
-    {
-      "id": "BASE-QUOTE",
-      "name": "试跑确认与记账",
-      "route": "preannotations",
-      "objects": [
-        "Entitlement",
-        "RunRecord",
-        "Space"
-      ],
-      "controls": "BYOK|确认本次试跑报价|试跑报价",
-      "goal": "提交前按实际样本估价并确认谁支付模型费用",
-      "rule": "最多 20 条；按张、分钟、页、文本量或条数报价。BYOK 不扣平台点数；无余额只拦新任务，运行中的任务不重验余额。",
-      "source": "Tariff.rate/unit × 输入量；Quote 保存模型、Credits、折合人民币与美元；空间流水登记演示用量。"
-    },
-    {
-      "id": "BASE-AUTH",
-      "name": "登录与注册",
-      "route": "auth",
-      "objects": [
-        "Account",
-        "Session",
-        "Space"
-      ],
-      "controls": "邮箱密码|密码登录|登录邮箱|密码$|登录$|目录身份|身份提供方|企业 SSO|第三方 SSO|以目录身份进入|验证码登录",
-      "goal": "识别用户并将访问限定在其所属空间",
-      "rule": "密码路径验证盐化摘要，目录路径匹配预置身份；失败累计五次即锁定十五分钟；会话最长八小时。",
-      "source": "Account.email、凭据摘要、目录映射、连续失败次数与 Session.expiresAt。"
-    },
-    {
-      "id": "BASE-ENROLL",
-      "name": "注册与凭据恢复",
-      "route": "auth",
-      "objects": [
-        "Account",
-        "Invitation",
+        "IdentityProvider",
+        "WorkspacePolicy",
         "Session"
       ],
-      "controls": "注册|获取演示验证码|邮箱验证码|下一步|找回密码|重设密码|新空间名称|邀请码|创建空间|使用邀请码加入",
-      "goal": "为新用户建立首个空间成员关系或恢复本人凭据",
-      "rule": "验证码绑定该邮箱与五分钟时限；注册时选择创建空间或核对邀请邮箱；内网不公开注册。",
-      "source": "Account 的盐化摘要、Invitation.code/email/expires 与 Space.members。"
-    },
-    {
-      "id": "BASE-ACCOUNT",
-      "name": "切换身份",
-      "route": "profile",
-      "objects": [
-        "Account",
-        "Session",
-        "Space"
-      ],
-      "controls": "账户菜单|个人中心|快速切换体验角色|退出登录|Owner|Member|Viewer|切换到此空间|工作空间",
-      "goal": "看到同一业务在不同身份或部门下的真实授权范围",
-      "rule": "校验当前空间成员关系，重新建立角色上下文；退出后深链接需登录。",
-      "source": "Session.email/space/expiresAt 与 Membership.role 共同解析 ACL。"
-    },
-    {
-      "id": "BASE-HOME",
-      "name": "工作台任务",
-      "route": "home",
-      "objects": [
-        "Space",
-        "RunRecord",
-        "Notification"
-      ],
-      "controls": "工作台|进入数据集目录|选择模型试用|任务范围|运行进度|待我处理|查看数据集",
-      "goal": "优先发现当前空间需要本人跟进的运行和邀请",
-      "rule": "空空间和未运行状态分别给出导入、试跑入口；每类最多三件待办；全空间进度仅负责人可见。",
-      "source": "可读 DatasetVersion 和 RunRecord，按 owner 与 status 聚合；邀请不计入消息角标。"
-    },
-    {
-      "id": "BASE-FILE",
-      "name": "导出中心与审计",
-      "route": "exports",
-      "objects": [
-        "ExportFile",
-        "RunRecord",
-        "VER",
-        "AuditEntry"
-      ],
-      "controls": "导出来源|文件状态|下载文件|查看来源版本|文件与导出|导出本次运行结果",
-      "goal": "证明下载的是哪个版本、哪次运行产生的文件",
-      "rule": "先校验部署、空间和源版本当前权限，再读取原始 Blob 并生成下载审计；不可访问版本不展示。",
-      "source": "ExportFile.dataset/version/task/feature 与 AuditEntry.actor/time。"
-    },
-    {
-      "id": "BASE-MEM",
-      "name": "成员与席位",
-      "route": "settings",
-      "objects": [
-        "Account",
-        "Space",
-        "Membership"
-      ],
-      "controls": "已加入成员|编辑角色|搜索成员|筛选角色|成员与席位|移除成员|确认移除|取消|成员邮箱列表|分配角色|批量自建账号|从企业目录同步",
-      "goal": "控制席位占用并防止无人管理空间",
-      "rule": "已加入与待接受邀请都占位，批量提交全量校验；最后一名 Owner 不得移除或降权。",
-      "source": "Space.limit 与活跃 Membership、未过期 Invitation 的数量。"
-    },
-    {
-      "id": "BASE-INV",
-      "name": "邀请处理",
-      "route": "settings",
-      "objects": [
-        "Invitation",
-        "Membership",
-        "Space"
-      ],
-      "controls": "邀请记录|创建批量邀请|复制邀请码|重发邀请|撤销邀请|接受邀请|拒绝邀请|我的邀请",
-      "goal": "确保邀请由正确的人在有效期内处理",
-      "rule": "接受前校验收件账号、期限和状态；重发轮换 code；撤销释放占位；不向生产邮箱发送邮件。",
-      "source": "Invitation.email/role/code/expires/status；接受后新增目标空间成员。"
-    },
-    {
-      "id": "BASE-ROLE",
-      "name": "自定义角色权限",
-      "route": "settings",
-      "objects": [
-        "Space",
-        "Role",
-        "Membership"
-      ],
-      "controls": "角色与权限|自定义角色|角色名称|保存角色权限|查看数据集|执行批量任务|人工复核|下载文件|管理成员|管理角色|组织安全",
-      "goal": "防止产生缺少前置能力的权限组合或删除仍在使用的角色",
-      "rule": "勾选任务操作自动补读权限；撤销前置权限联动取消依赖；删除检查成员和待接受邀请。",
-      "source": "Role.permissions 取依赖闭包，Membership.role 与 Invitation.role 用于引用校验。"
-    },
-    {
-      "id": "BASE-BILL",
-      "name": "用量与授权",
-      "route": "settings",
-      "objects": [
-        "Space",
-        "Entitlement",
-        "Notification"
-      ],
-      "controls": "用量与计费|License 授权|月度预算点数|告警阈值|保存预算|充值方式|申请点数|创建充值订单|本地存储池",
-      "goal": "让负责人看清本周期容量、预算或内网授权",
-      "rule": "云版校验正数预算和阈值，充值订单不直接入账；私有化隐藏金额与支付入口。",
-      "source": "Entitlement.seatLimit/expiry、credits ledger、budget 与 threshold。"
-    },
-    {
-      "id": "BASE-ORG",
-      "name": "组织治理",
-      "route": "settings",
-      "objects": [
-        "Space",
-        "Role",
-        "AuditEntry"
-      ],
-      "controls": "空间设置|组织安全与身份|配置企业 SSO|打开 F15",
-      "goal": "将组织身份和审计纳入同一个治理入口",
-      "rule": "按 security 权限打开已有 F48 / F15 页面，部门范围仍由空间上下文决定。",
-      "source": "Session.workspace、Role.permissions、IdentityMapping、AuditEntry。"
-    },
-    {
-      "id": "BASE-PROFILE",
-      "name": "个人资料",
-      "route": "profile",
-      "objects": [
-        "Account",
-        "Membership",
-        "Space"
-      ],
-      "controls": "基础资料|头像|昵称|通知邮箱|手机号|职位|语言|时区|保存个人资料|我的组织|账号安全与 CLI 令牌|更新密码|当前密码|新密码",
-      "goal": "由本人维护个人联系方式和凭据",
-      "rule": "登录邮箱只读；通知邮箱单独校验；修改密码须验证旧密码，头像受类型与大小限制。",
-      "source": "Account.profile、notificationEmail、timezone、passwordDigest 与所属空间 Membership。"
-    },
-    {
-      "id": "BASE-TOKEN",
-      "name": "个人上传令牌",
-      "route": "profile",
-      "objects": [
-        "Account",
-        "PersonalToken",
-        "AuditEntry"
-      ],
-      "controls": "Token|CLI 授权|CLI 使用说明",
-      "goal": "让 CLI 能证明调用者身份并可撤回后续上传授权",
-      "rule": "令牌原文仅生成时可复制；清单只保存 SHA-256 和上传范围；接收器逐请求重读授权清单，拒绝已吊销令牌。",
-      "source": "PersonalToken.digest/scope/space/revoked 与本地授权清单。"
-    },
-    {
-      "id": "BASE-NOTICE",
-      "name": "站内消息",
-      "route": "notifications",
-      "objects": [
-        "Notification",
-        "Account",
-        "RunRecord"
-      ],
-      "controls": "通知中心|通知类型|全部标为已读|标为已读|查看相关业务|打开全部通知",
-      "goal": "区分需处理的邀请与已收到但尚未读的消息",
-      "rule": "按类别与权限筛选消息；单条或批量已读仅更新当前人、当前空间的游标。",
-      "source": "Notification.id/type/route；read key 是账号、空间和消息 ID 组合。"
-    },
-    {
-      "id": "BASE-CANON",
-      "name": "标准外壳与原子体",
-      "route": "studio",
-      "objects": [
-        "CanonicalEnvelope",
-        "AtomicPrimitive",
-        "ModelAdapter"
-      ],
-      "controls": "模型方言适配沙盘|适配任务|模型方言|原始方言输出|归一化原子体|本体映射|适配置信阈值|裁剪越界坐标",
-      "goal": "让不同供应商对同一检测对象产出同一结构",
-      "rule": "YOLO 中心点、COCO 像素及 VLM 千分位角点先换算，再映射本体与筛选；越界可裁剪或拒绝。",
-      "source": "ModelAdapter + OntologyMappingRule 把 RawOutput 转成 CanonicalEnvelope.atoms。"
-    },
-    {
-      "id": "BASE-DEFENSE",
-      "name": "受限输出与降级",
-      "route": "studio",
-      "objects": [
-        "LlmDefensePipeline",
-        "CanonicalEnvelope",
-        "AtomicPrimitive"
-      ],
-      "controls": "启用受限解码|重试上限|失败单条处理策略|四层防御样例|提示模板 ID|temperature",
-      "goal": "抑制脏 JSON 或不确定回答对整批数据的影响",
-      "rule": "按支持能力编译 response_schema；修复围栏/截断/尾逗号后校验；仅有限重试，失败保留原文而不写假框。",
-      "source": "LlmDefensePipeline 记录 attempts、parse_status、raw_output_ref；开放文本冻结 prompt、temperature 和 usage。"
-    },
-    {
-      "id": "BASE-AUDIT",
-      "name": "解析审计",
-      "route": "preannotations",
-      "objects": [
-        "RunRecord",
-        "LlmDefensePipeline",
-        "CanonicalEnvelope"
-      ],
-      "controls": "解析质量|直接通过|容错修复|重试成功|单条降级|核对样本|固定信封|模型辅助参考",
-      "goal": "区分已接受的标注、修复结果和仅供参考的信息",
-      "rule": "按解析分类选择样本查看原文、步骤、原子体；辅助参考只进侧栏，不作为检测真值。",
-      "source": "RunRecord.canonical 中每条 item 的 attempts、atoms、usage 与 raw_output_ref。"
+      "rule": "空间设置展示部署绑定的 SSO 状态；按成员角色执行访问控制。"
     }
   ]
 }

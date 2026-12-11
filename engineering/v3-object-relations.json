@@ -425,10 +425,10 @@
   {
     "feature": "F48",
     "chain": [
-      "DirectoryGroup",
-      "RoleMapping",
-      "Workspace"
+      "IdentityProvider",
+      "WorkspacePolicy",
+      "Session"
     ],
-    "rule": "协议与目录组校验后绑定角色、部门空间和访问范围。"
+    "rule": "空间设置展示部署绑定的 SSO 状态；按成员角色执行访问控制。"
   }
 ]
