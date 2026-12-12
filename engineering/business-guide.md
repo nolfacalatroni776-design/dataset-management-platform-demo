@@ -1,8 +1,8 @@
 # Tars 产品研发需求审阅稿
 
-本稿收录 1017 条逐点手写的需求。编号用于定位同一条中英文规格。未收录的功能不能视为已完成。
+本稿收录 1279 条逐点手写的需求。编号用于定位同一条中英文规格。未收录的功能不能视为已完成。
 
-## 数据集管理（621）
+## 数据集管理（796）
 
 ### SHL-NAV-01 · 打开数据集目录 / Open the dataset catalog
 
@@ -36,13 +36,14 @@ Bring samples or attachments into the open dataset without creating a separate d
 
 **入口状态与点击交互 / Availability and activation**
 
-从页头打开导入流程，带入当前数据集并记住返回页。无管理权限时禁用并提示账号不在管理范围；打开流程不会立即写入样本。
+从页头打开导入流程，带入当前数据集并记住返回页。无管理权限时禁用并提示账号不在管理范围；打开流程不会立即写入样本。在已发布的道路 V1.1 上点击导入，仍能查历史；选文件前须明确选择已有草稿，或打开版本设置并确认新建。取消保持 V1.1 只读。
 
-Open the import flow from the header with the dataset and return page retained. Disable it outside the account’s management scope and explain why. Opening the flow does not add samples.
+Open the import flow from the header with the dataset and return page retained. Disable it outside the account’s management scope and explain why. Opening the flow adds no samples. From published road V1.1, history remains available. Before choosing files, select an existing draft or confirm a new one in version setup. Cancelling leaves V1.1 read-only.
 
 **关联需求 / Related requirements**
 
-- IMP-SRC-01 · 从本地选择导入来源 / Use local files as the import source [触发目标 / Opens]：进入导入后先选择文件或其他数据来源，再确认如何成条。 / Import begins by choosing a file or another source before defining sample organization.
+- IMP-TARGET-01 · 确认导入目标子集 / Confirm the import destination subset [触发目标 / Opens]：发布版先确定可写目标。 / Resolve a writable target when entering from a release.
+- IMP-SRC-01 · 从本地选择导入来源 / Use local files as the import source [触发目标 / Opens]：确认草稿后再选择文件或其他来源。 / Once a draft is selected, choose files or another source.
 
 ### OVW-MENU-01 · 打开数据集管理操作 / Open management actions for a dataset
 
@@ -406,9 +407,9 @@ Find an accessible dataset by display name or identifier.
 
 **选项规则与联动交互 / Options and behavior**
 
-搜索框默认为空；逐字缩小当前页签中的结果。清空文字恢复该页签的列表；切到“我管理的”时，同一关键词只能命中有管理权的数据集。
+在默认空间键入 ds_caption_pairs，目录只显示图文对策展数据集；输入不存在的标识显示无匹配。上方“全部数据集 10 / 我管理的 9”是页签范围，不是关键词命中数。清空后恢复当前页签的可见资产。历史数据的显示名称可能相同。两张匹配卡各显示自己的 ID；从其中一张打开、返回再搜该 ID，应仍能进入该对象的可读版本。
 
-Start with an empty query and filter the active tab as the user types. Clearing restores that tab’s results. Managed by Me restricts the same query to datasets the reader can manage.
+In the default workspace, typing ds_caption_pairs leaves only the paired image–caption dataset. An unknown ID returns no matches. The tab labels All 10 / Managed by me 9 describe the tab populations, not keyword hits. Clear the text to restore the current tab’s accessible assets. Older cards may share a name. Show the ID of each match; opening a card and searching its ID again after returning must lead to a readable version of that same asset.
 
 **查询过滤规则 / Query semantics**
 
@@ -439,6 +440,26 @@ The two layout buttons are mutually exclusive. Preserve the query, scope and acc
 **关联需求 / Related requirements**
 
 - CAT-FIND-01 · 搜索目录 / Search the catalog [口径联动 / Related behavior]：改变布局时保留目录关键词，不应重新显示被筛掉的资产。 / Changing layout preserves the query and must not reintroduce filtered assets.
+
+### CUR-QUEUE-OPEN · 只复核本次策展仍存疑的样本 / Review unresolved samples from this curation run
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+在执行结果中点“只看待核对样本”，应回到本次运行对应的样本。示例：工单 A 有两道待核题，B 没有待核题，C 未参加；列表只出现 A 一次，即使另一运行把 B 标为待核。
+
+Open pending items from a run receipt to see that run’s unresolved samples. If ticket A has two unresolved questions, B has none and C did not participate, the list contains A once even if another run marked B for review.
+
+**入口状态与点击交互 / Availability and activation**
+
+回到浏览时带入来源运行号、目标子集和该次提交的划分；以那次结果的状态列筛选，移除不相关的旧搜索及勾选。核对完 A 的最后一道题才应离队。对历史运行，未记录精确划分时以该次成员结果限定，不据当前页猜来源。
+
+Browse receives the source run ID, subset and submitted split. Filter against the status column from that run and clear unrelated searches and checkmarks. A leaves only after its last question is resolved. For older receipts without a precise split, constrain results by that run’s recorded members rather than inferring the original split from the current page.
+
+**关联需求 / Related requirements**
+
+- CUR-JUDGE · 逐题核对不确定的策展回答 / Resolve uncertain curation answers [触发目标 / Opens]：查看如何逐题保存人工裁决。 / See how individual judgments are recorded.
 
 ### BRW-DECISION-01 · 指定模型要判断的素材 / Choose the material to judge
 
@@ -734,6 +755,160 @@ Configure → trial → inspect answers and review share. Editing invalidates th
 
 - BRW-DECISION-09 · 设置单题待核对阈值 / Set a question’s confidence cutoff [上游数据 / Data source]：按单题阈值标出试跑中需要人工复核的回答。 / Use each question’s cutoff to flag answers that need human review in the trial.
 
+### PRE-ONTOLOGY-MAP · 本体映射：把模型输出类别对应到项目标注定义 / Ontology mapping: map model classes to project labels
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+预标注向导中，选择输入图片、目标检测和已发布的本体版本，再选模型。在模型配置的“类别映射”逐行将源类别映到该版本的一项定义；组合本体时还要核对定义来自哪个本体。
+
+In the pre-label wizard, choose the image input, object detection and a published ontology, then a model. Under Label Mapping, choose a definition in that version for each source class. If ontologies are combined, check which one owns the target.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+以行人示例为例：person 对应 pedestrian 时，达到阈值的行人框保留；若选择“不采用此类目”，同一源类不产生候选框。有可选属性时先选目标类别，再选属性和值；更换类目会清空之前的属性和值。点击下一步确认；换映射后不能沿用旧试跑提交。
+
+In the pedestrian example, person mapped to pedestrian retains boxes above the threshold. Ignoring person emits no candidate for that source class. Where attributes are available, select the class before the attribute and value; changing class clears both. Confirm with Next. After changing the mapping, rerun the trial before submitting.
+
+**写入字段定义 / Stored field**
+
+映射属于当前运行的输出配置。教学候选 B01 可追溯到来源类、所选本体版本和目标定义；不会把模型输出名改写为全局词表，也不改历史预测。在定量评估中对齐预测与真值名称是另一项设置。
+
+The mapping belongs to the run configuration. Teaching candidate B01 traces back to its source class, ontology version and target definition. This does not rewrite a global vocabulary or old predictions. Aligning prediction and reference names during evaluation is a separate setting.
+
+**关联需求 / Related requirements**
+
+- PRE-CASE-IMAGE · 教学案例：从行人原图到检测框 / Worked example: from a street image to a detection box [口径联动 / Related behavior]：对照同一行人框在映射与忽略两种设置下的含义。 / Compare mapping versus ignoring the same source class.
+- PRE-TRIAL-01 · 在固定配置上预览预标注样本结果 / Preview pre-label outputs for the current configuration [触发目标 / Opens]：映射确认后，以当前配置重新试跑。 / After confirming the mapping, run a trial on this configuration.
+- EVL-LABEL-02 · 映射一个预测类别 / Map one predicted class [口径联动 / Related behavior]：评价别名只用于两层结果的对照。 / Evaluation aliases align two result layers for scoring.
+
+### PRE-QUOTE-01 · 确认本次预标注试跑的报价 / Acknowledge this pre-label sample quote
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+对本批合格样本中的前 3 条或不足 3 条的全部样本核对试跑报价。云版按所选模型显示模拟点数或 BYOK；使用本地算力或私有年度授权时显示相应理由。
+
+Review the trial quote for the first 3 eligible samples, or all eligible samples if fewer. Cloud shows illustrative credits or BYOK for the chosen model; local compute and private annual licensing show their own billing basis.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+未确认报价不能试跑或提交。切换 BYOK 会取消先前确认；确认试跑报价不代表全量批次已扣费。提交还要按全量合格样本重新核对费用。
+
+Require acknowledgment before trial or submission. Switching BYOK clears the previous acknowledgment. Acknowledging a sample quote does not charge the full batch; submission checks the cost for all eligible samples.
+
+**写入字段定义 / Stored field**
+
+报价固定当前连接 ID、模型版本、修订及输入名单。未登记费率显示未知，不记模拟费用；BYOK 的平台点数为零，厂商费用另计且未核实。
+
+Pin the connection ID, model version, revision and input list. A missing tariff is unknown and produces no usage debit. BYOK uses zero platform credits; the separate provider fee has not been verified.
+
+**关联需求 / Related requirements**
+
+- PRE-TRIAL-01 · 在固定配置上预览预标注样本结果 / Preview pre-label outputs for the current configuration [触发目标 / Opens]：确认后才可用本配置检查样本结果。 / After acknowledgment the current setup can produce sample results.
+
+### PRE-TRIAL-01 · 在固定配置上预览预标注样本结果 / Preview pre-label outputs for the current configuration
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+选择已确认的输入、输出定义和模型，从本次合格名单的开头最多取 3 条试跑。普通模型分支在浏览器模拟结果；HF 推理另走令牌授权及真实请求流程，不能用同一回执说明两者。
+
+Use the confirmed input recipe, output definition and model for up to the first 3 eligible items. The ordinary model branch simulates outputs locally. HF inference uses a separate authorized request path; their receipts are not interchangeable.
+
+**入口状态与点击交互 / Availability and activation**
+
+需要执行权、可用连接、有效配置及已确认报价。修改输入、输出定义、本体模块组合或版本、模型或参数后，旧试跑不能用于新配置的全量提交。改模型或本体时，先重新确认类别或属性映射，再试跑至多 3 条；仅调高阈值也须重新试跑。试跑失败不提交全量；普通预览不写正式标注，配置变更不覆盖历史回执。
+
+Require run rights, a usable connection, valid settings and an acknowledged quote. Changing inputs, the output definition, ontology module set or version, model, or parameters invalidates the earlier trial for full submission. After a model or ontology change, reconfirm the class or attribute mapping before previewing up to 3 items. Raising only the threshold still requires a new trial. A failed trial does not submit the full run. An ordinary preview writes no permanent annotations; earlier receipts remain available.
+
+**关联需求 / Related requirements**
+
+- PRE-SUBMIT-01 · 把合格名单提交为一次独立预标注运行 / Submit eligible samples as a separate pre-label run [口径联动 / Related behavior]：查看试跑后仍须显式提交全量名单。 / The full list still requires explicit submission after preview.
+- PRE-CASE-IMAGE · 教学案例：从行人原图到检测框 / Worked example: from a street image to a detection box [口径联动 / Related behavior]：教学案例：从行人原图到检测框 / Worked example: from a street image to a detection box
+- PRE-CASE-AUDIO · 教学案例：从一通电话到两段转写 / Worked example: from one call to two timed transcripts [口径联动 / Related behavior]：教学案例：从一通电话到两段转写 / Worked example: from one call to two timed transcripts
+
+### PRE-SUBMIT-01 · 把合格名单提交为一次独立预标注运行 / Submit eligible samples as a separate pre-label run
+
+核心业务流 / Workflow
+
+**功能定位与业务目标 / Business objective**
+
+提交的是当前数据集、版本与子集中的固定名单，不是整张浏览表。再次包含已有结果会生成新的运行记录，不覆盖原样本字段。
+
+Submit the locked eligible list in the current dataset, version and subset, not the entire browse table. Including previously labeled items creates a separate run without overwriting original sample fields.
+
+**前置条件与完整交互规则 / Prerequisites and interaction**
+
+新配置须先试跑；从已有方案执行可跳过试跑，但仍须有效方案、报价确认、执行权与可用连接。若连接修订已变化，旧预览不可用于提交。已执行的任务仅重试处理失败项时保留原配置与成功回执（含合法空）；结构异常须修正配置另建任务。
+
+A new configuration requires a trial. A saved scheme may bypass the trial, but still requires valid settings, acknowledgment, rights and an available connection. A changed connection revision invalidates the trial for submission. When retrying processing failures on an existing task, keep its configuration and successful receipts, including valid empty results. Invalid output requires a corrected configuration in a new task.
+
+**数据变更与后端接口契约 / Data changes and API contract**
+
+记录选中数、跳过项、合格输入标识、输入配方、模型/连接快照、输出定义和所用方案版本。提交按钮前展示版本/子集/划分、选中及跳过数、全量条数和本次预估；回执分别记录最多 3 条的实际试跑报价（未试跑则标明）和所有合格样本的费用。
+
+Record selected count, skipped items, eligible IDs, input recipe, model/connection snapshot, output definition and scheme version. Before submission show version, subset, split, selected and skipped counts, total eligible count and full estimate. The receipt preserves the estimate for the actual trial of at most 3 (or notes it did not run) separately from the full estimate.
+
+**业务状态流程与领域对象关系 / State transitions and entity relationships**
+
+新配置先建立待执行任务，复用方案可以直接排队。对有平台单价的全量任务，受理时在本空间预留固定名单的点数，只减少可用余额，不增加累计消费。生产端应把预留和任务放在一次提交中；余额不足或写入失败时两者都不保存，原试跑仍在。重复提交同一请求只能返回原任务。 若连接修订没有单价，有执行权限的普通成员可勾选全量报价旁的费用风险说明后提交。不勾选时不能提交；试跑时的确认不代替这次选择。把确认人、时间、模型修订和原名单保存到该任务。单价及费用留空，不套用其他模型的费率；供应方用自带密钥收取的费用另列。刷新后按任务编号读回确认记录。
+
+A new configuration creates a pending job; a saved scheme can queue it immediately. For a priced full run, reserve credits for its captured members when the workspace accepts the job. Available credits fall, but spending does not increase yet. Commit the reservation and job together. A failed write or insufficient balance leaves neither behind and preserves the trial. Replaying the submission must return the original job. When the connection has no tariff, a member with permission to run the dataset can accept the cost risk beside the full estimate. Acknowledging a trial does not authorize the full run. Until the member confirms, keep submission unavailable. Save who confirmed, when, the connection revision and the input list with the job. Keep the price and cost unknown; never substitute another model’s rate. Charges to a customer-supplied key belong on the provider’s bill. Reopen the job to verify the same acknowledgment.
+
+**关联需求 / Related requirements**
+
+- RUN-PREATTR-01 · 核对运行实际固定的输入名单 / Inspect the run’s locked input list [触发目标 / Opens]：详情可核对实际固定的样本。 / Inspect the actual locked inputs in run details.
+
+### PRE-MODEL-01 · 选择本次运行要调用的模型 / Choose the model for this run
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+从内置模型、已登记服务或已授权的 HF 连接中选当前任务可用的模型。自定义服务按版本和连接名称区分；同名模型不能仅凭显示文字解析。
+
+Choose a compatible model from built-ins, registered services or authorized HF connections. Identify a custom service by version and connection name; identical display labels cannot determine the target.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+任务或数据集改变时重新核对候选。失效 HF 或已保存但当前不可用的选择可作为禁用项提示重新连接，不能据此提交。表单锁定时不允许换模型。
+
+Recheck choices on task or dataset change. An unavailable HF connection or previously saved model may remain as a disabled choice prompting reconnection; it must not authorize submission. A locked form cannot switch models.
+
+**写入字段定义 / Stored field**
+
+运行配置需区分内置模型、普通连接标识以及 HF 的连接和模型标识。选择本身不验证远端，也不创建新的服务。
+
+Distinguish a built-in model, a custom service identity, and an HF connection/model pair in the run configuration. Selection neither verifies a remote endpoint nor registers another service.
+
+**关联需求 / Related requirements**
+
+- INF-ADD-01 · 为本批预标注登记推理服务 / Register an inference service for this batch [口径联动 / Related behavior]：缺少可选服务时可另行登记。 / Register a missing service separately.
+
+### PRE-TIER-01 · 用成本档位缩小模型候选 / Narrow available models by cost tier
+
+筛选与视图 / Filter or view
+
+**功能说明 / Purpose**
+
+按档位筛选已兼容当前任务的模型。冻结版对模型广场投影带出档位和计价说明，未登记档位的自定义服务需回到“全部”查找。
+
+Narrow task-compatible models by cost tier. In the frozen form, Model Hub projections carry tiers and tariffs; switch to All to find a custom service without a tier.
+
+**选项规则与联动交互 / Options and behavior**
+
+切换到具体档位会选择该档第一个可用模型，而不是仅隐藏选项；没有匹配项时清空之前的选择、提示更换档位，并阻止用旧模型进入下一步。恢复“全部”只扩大候选，不提高价格上限，也不作扣费确认。
+
+Changing to a tier selects its first available model rather than merely hiding others. With no match, clear the prior selection, show why this tier is empty, and block Next until an available model is chosen. All widens choices; it neither raises a spending limit nor confirms a charge.
+
+**关联需求 / Related requirements**
+
+- PRE-MODEL-01 · 选择本次运行要调用的模型 / Choose the model for this run [口径联动 / Related behavior]：核对随档位变化的实际模型与服务。 / Inspect the model and service actually selected after a tier change.
+
 ### BRW-RECIPE-01 · 使用已有预标注方案 / Use a saved pre-labeling scheme
 
 入口动作 / Entry action
@@ -1028,13 +1203,14 @@ Verify the original dataset identity, version relationships, readable files and 
 
 **入口状态与点击交互 / Availability and activation**
 
-只有可管理且未过截止、未终止恢复期的条目可确认。恢复时沿用原标识；曾公开的资产恢复为租户内访问，不自动重新公开。
+保留中仅说明对象未过恢复截止。只有仍具管理权者可预检和确认；只读者重开原恢复链接时，不打开预检，原行说明缺少管理权限。已过期时有管理权也不能恢复。恢复沿用原标识；曾公开的资产恢复为租户内访问，不自动重新公开。检查时展示回收项原 ID。若另一个 ID 占用了相同空间内的保留名，暂不提交、不替换现有对象；解除冲突后，重新预检原回收项才可恢复。
 
-Allow confirmation only to managers before the deadline and before retention has ended. Preserve the original identifier and restore previously public assets to tenant-only access.
+Retained describes the dataset, not a grant of access. Only a current manager may inspect and confirm a restore. A reader reopening the original restore link stays outside preflight; the row explains that management permission is required. Expiry blocks even a manager. Restore preserves the ID and returns previously public assets to tenant-only access. Show the retained ID during preflight. If another ID holds the reserved name in this workspace, stop without replacing either object. Once the conflict is resolved, reopen preflight for the original retained ID.
 
 **关联需求 / Related requirements**
 
 - CAT-ACCESS-01 · 目录中的访问范围 / Catalog access policy [口径联动 / Related behavior]：恢复后目录必须展示实际生效的访问范围。 / After restore, the catalog must reflect the access policy actually in force.
+- CAT-RECYCLED-01 · 回收项名称与数据集标识 / Identity of a retained dataset [上游数据 / Data source]：回收项 ID 确定恢复对象。 / The retained ID identifies the restore target.
 
 ### CAT-NEW-01 · 从目录新建数据集 / Start a dataset from the catalog
 
@@ -1054,7 +1230,7 @@ Open setup for users with creation rights. Opening does not reserve a catalog na
 
 **关联需求 / Related requirements**
 
-- OVW-IMPORT-01 · 向当前数据集导入数据 / Start an import into this dataset [触发目标 / Opens]：创建成功后才有可接收首批样本的数据集和草稿。 / The first import needs the dataset and draft established by successful creation.
+- OVW-IMPORT-01 · 向当前数据集导入数据 / Start an import into this dataset [触发目标 / Opens]：可在最终确认时一并建立数据集、V1.0 草稿和首批导入任务；若先建空数据集，则之后从该草稿发起导入。 / Final confirmation can create the dataset, V1.0 draft and first import job together. After creating an empty dataset, start a later import from that draft.
 
 ### CAT-RANGE-01 · 浏览全部可读数据集 / Browse all readable datasets
 
@@ -1494,9 +1670,9 @@ Explain which sources may merge directly, avoiding columns that share a name but
 
 **展示格式与交互表现 / Display and behavior**
 
-分别显示字段未确认、与比较源一致或有差异。未通过时不得继续；不能用同样的字段数替代明细比较。
+分别显示字段未确认、与比较源一致或有差异。未通过时不得继续；不能用同样的字段数替代明细比较。冲突行标明两边的子集 ID、字段名、类型和角色。相同名称的 number 与 string 不能合并；取消后来源成员、未选子集和旧版本不动。
 
-Distinguish an unconfirmed schema, a match with the comparison source and a mismatch. Block on incompatibility; identical field counts are insufficient.
+Distinguish an unconfirmed schema, a match with the comparison source and a mismatch. Block on incompatibility; identical field counts are insufficient. On a mismatch identify both subsets and show the field name, type and role on each side. A number and a string with the same name cannot merge. Cancel preserves source members, unselected subsets and older versions.
 
 **数据来源与计算口径 / Source and calculation**
 
@@ -2144,9 +2320,9 @@ Trace changes beyond the three events shown on the overview.
 
 **入口状态与点击交互 / Availability and activation**
 
-打开当前数据集的活动窗口，可核对各版本和数据集级动作；打开记录不会重跑、重试或撤销原动作。
+打开当前数据集的活动窗口，可核对各版本和数据集级动作；打开记录不会重跑、重试或撤销原动作。按新导入作业 ID 搜索，分别列出带提交人和时间的提交记录，以及执行器实际返回的结果；同一版本、子集和作业 ID 串起两条。四条全成应有 0 / 0 到 4 / 0，部分完成按实际成功与失败数量显示。刷新不重复记账；移动或导出另列，不能充当导入完成。旧导入只有作业和结果名单时，显示旧作业汇总；提交时间按原作业留存值原样展示，缺失或不可辨认显示未记录。没有带时间的结果事件就不能给出完成时间；重开页面不产生事件，也不改旧作业。
 
-Open activity for this dataset across versions and dataset-wide operations. Inspecting an event neither retries nor undoes the original action.
+Open activity for this dataset across versions and dataset-wide operations. Inspecting an event neither retries nor undoes the original action. Searching a new import job ID shows its timestamped submission and the observed executor outcome, tied to the same version, subset and job ID. Four successful writes take the counts from 0 / 0 to 4 / 0; for partial completion show the actual successes and failures. Refresh does not append duplicates. A move or export is a separate action. When an older import retains only the job and its result membership, show a job summary. Show its recorded submission time as written, or Not recorded if missing or unreadable. Without a timed result event the completion time is unknown. Reopening the page neither creates an event nor changes the saved job.
 
 **关联需求 / Related requirements**
 
@@ -2804,6 +2980,46 @@ Read or calculate each finding using the retained record and current management 
 
 - CAT-RECOVER-03 · 回收项当前能否恢复 / Current restoration eligibility [权限约束 / Access policy]：是否可恢复是提交时仍须成立的结果。 / Restoration eligibility must remain true at submission.
 
+### QUAL-RECEIPT · 选哪一次扫描作为复核依据 / Choose the scan that supplies the evidence
+
+筛选与视图 / Filter or view
+
+**功能说明 / Purpose**
+
+同一个 question 字段可以被扫描多次。选历史记录时核对时间、检查项数、输入条数和运行号尾号；切换后读该次保留的测量及完整运行 ID。
+
+Several scans can cover the same question field. Compare time, check count, input size and run ID suffix in history; selecting a scan reads its measurements and full run ID.
+
+**选项规则与联动交互 / Options and behavior**
+
+历史按数据集、版本、子集和字段取回。切换只更换当前回执，不按今天的字段值重新扫描。比如早班检查三条、晚班检查两条，选早班后明细仍应列原三条，不能用最新运行的两条补齐。
+
+History is scoped by dataset, version, subset and field. Changing scans reads the saved receipt without rescanning current values. If a morning run covered three IDs and an evening run covered two, the morning detail must list its original three.
+
+**关联需求 / Related requirements**
+
+- QUAL-HITS · 回到这次测量命中的原样本 / Open items matching this measurement [触发目标 / Opens]：从所选运行进入命中样本。 / Open matching items from the selected run.
+
+### QUAL-HITS · 回到这次测量命中的原样本 / Open items matching this measurement
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+浏览接收所选运行的版本、子集、划分、派生字段、阈值及运行 ID。例如 question 长度为 0、8、不可测，选区间 [0,0] 只打开长度为 0 的成员；不可测不等于零。
+
+Browse receives the selected run’s version, subset, split, derived column, threshold and run ID. Given question lengths of 0, 8 and unmeasurable, the interval [0,0] opens only the zero-length item. An unmeasurable length is not zero.
+
+**入口状态与点击交互 / Availability and activation**
+
+点击不重新扫描，不执行策展。命中为零时停在回执；离散项的“未知”匹配该次实际记为 null 的结果，不应把范围外未参加的样本算入。核对浏览条件的运行 ID、阈值和逐项名单；不能用同名新列的当前值代替。
+
+Opening matches runs neither another scan nor a curation job. With no matches remain in the receipt. For a discrete metric, Unknown selects recorded nulls from that run, excluding nonparticipants. Verify the run ID and threshold in the Browse rule and compare IDs; do not substitute current values from a newer column of the same name.
+
+**关联需求 / Related requirements**
+
+- QUAL-RECEIPT · 选哪一次扫描作为复核依据 / Choose the scan that supplies the evidence [上游数据 / Data source]：回执决定这个条件读取哪一版测量。 / The receipt identifies which measurements the rule reads.
+
 ### ANL-BROWSE-01 · 回到分析范围的数据浏览 / Browse the analysis population
 
 入口动作 / Entry action
@@ -2850,19 +3066,19 @@ Open scan configuration and history for the scope. Selecting this capability nei
 
 **功能说明 / Purpose**
 
-按指定字段查找完全相同或可能重复的样本，供人工判断是否保留。
+打开设置只切换检查方式。精确比对生成可追溯的正式字段；文本前缀只生成候选回执。两者均不移出成员。
 
-Find exact or possible duplicates by a specified field for a subsequent retention decision.
+Opening settings only selects a check. Exact comparison produces traceable formal fields; text prefixes produce candidate receipts only. Neither removes members.
 
 **入口状态与点击交互 / Availability and activation**
 
-打开比对字段与检测模式设置，执行后可查看组和组内保留标记。进入设置不会移除重复样本。
+有管理权的草稿用户可在当前精确组中比较原值，另行确认改选一个保留成员；改选保存为新结果，旧运行不变。
 
-Open the comparison-field and matching-mode controls. An executed check exposes groups and suggested keep flags; opening configuration never removes samples.
+A draft manager can inspect originals in a current exact group, select one representative and confirm a new result. The old run remains unchanged.
 
 **关联需求 / Related requirements**
 
-- BRW-DERIVED-02 · 查看派生字段及其来源 / Inspect derived fields and their origins [口径联动 / Related behavior]：分组标识和保留建议可作为派生字段追溯。 / Group identity and keep recommendations remain traceable as derived fields.
+- CUR-DUP · 按字段识别重复组并保留复核依据 / Group potential duplicates for review [触发目标 / Opens]：精确结果允许人工改选；前缀只保留待核对名单。 / Exact results support representative review; prefix leads remain evidence only.
 
 ### ANL-MODE-03 · 查看向量与聚类分析 / Inspect embedding and cluster analysis
 
@@ -2870,19 +3086,20 @@ Open the comparison-field and matching-mode controls. An executed check exposes 
 
 **功能说明 / Purpose**
 
-选择按表示向量分析样本群组，帮助发现密集重复或代表性不足的区域。
+当前范围先用可视化配置生成画布。打开分析入口不会执行聚类；只有画布运行已经产生逐成员归属时，才能采用该份结果。
 
-Inspect sample groups in embedding space to identify dense or poorly represented regions.
+Generate a canvas with a visualization configuration for the current scope. Opening analysis does not cluster. Adopt assignments only after the canvas run records a cluster per member.
 
 **入口状态与点击交互 / Availability and activation**
 
-显示向量、聚类和画布相关配置；选择分析类型本身不生成新向量或替换既有投影。
+核对配置、投影及来源运行，并按成员 ID 对照每个簇。投影无来源或不匹配时不可另造一份分组补数。
 
-Show embedding, cluster and canvas configuration without computing vectors or replacing projections merely on selection.
+Verify configuration, projection and source run, then compare every member’s assignment by ID. A missing or incompatible source cannot be replaced by a synthetic grouping.
 
 **关联需求 / Related requirements**
 
-- CAN-BUILD-01 · 构建或刷新二维语义画布 / Build or refresh a semantic projection [触发目标 / Opens]：有合适的输入和向量后才可发起画布构建。 / A canvas build requires suitable inputs and embeddings.
+- CUR-GROUP · 将分组建议写回样本 / Write suggested group assignments to samples [触发目标 / Opens]：按来源运行核对每条成员的分组。 / Match each member’s group to its source run.
+- CAN-BUILD-01 · 构建或刷新二维语义画布 / Build or refresh a semantic projection [触发目标 / Opens]：画布须读取同一配置与分组运行；另算六组不是共享结果。 / The canvas must use that same configuration and clustering run; six independent groups are not a shared result.
 
 ### ANL-MODE-04 · 查看跨模态一致性分析 / Inspect cross-modal consistency options
 
@@ -2902,7 +3119,7 @@ Open pairing settings and inspect available inputs. Opening the capability does 
 
 **关联需求 / Related requirements**
 
-- BRW-DERIVED-02 · 查看派生字段及其来源 / Inspect derived fields and their origins [口径联动 / Related behavior]：运行生成的一致性信号应作为派生结果查看。 / A completed consistency signal is inspected as a derived result.
+- CUR-PAIR · 检查两列素材是否提供相互支持的证据 / Check evidence across two fields [触发目标 / Opens]：查看哪些输入能得出证据，哪些检查因缺独立参照而不可执行。 / Check which inputs support evidence and which modes lack an independent reference.
 
 ### ANL-FIELD-01 · 指定质量扫描目标字段 / Select the field to inspect for quality
 
@@ -3034,9 +3251,9 @@ Detect content consisting of symbols only or recurring boilerplate within the cu
 
 **输入校验与联动规则 / Validation and dependencies**
 
-对归一化后的相同文本按出现次数除以名单总数；无文字或数字的内容记为百分之百风险，不直接判定删除。
+对归一化后的相同文本按出现次数除以名单总数。实际字符串为空、只有空白或符号时，风险为百分之百。缺字段、null 或非字符串没有可检查的文本，记为无法测量；这些结果都不自动删除样本。
 
-Divide the frequency of normalized matching text by population size. Text with no letters or numbers receives a 100 percent signal, not automatic deletion.
+Divide the frequency of normalized matching text by the total number of members in the run. An actual string containing no letters or numbers, including an empty string, receives a 100 percent signal. A missing field, null or a non-string is unmeasurable. No score deletes a sample.
 
 **写入字段定义 / Stored field**
 
@@ -3086,9 +3303,9 @@ Generate reviewable per-check measurements and a historical receipt for a define
 
 **前置条件与完整交互规则 / Prerequisites and interaction**
 
-需要运行权、非空名单及至少一项检查。冻结字段、名单和勾选项，处理时阻止重复发起；范围变化则不回写。
+需要运行权、非空名单及至少一项检查。冻结字段、名单和勾选项，处理时阻止重复发起；范围变化则不回写。长度阈值只用本次固定名单中能测量长度的成员计算占比。空文本的长度是 0；缺字段或 null 仍列在明细中，但不参与分母。若三条全部不可测，显示命中 0 / 0、占比 —；有可测样本而无人命中才显示 0.0%。
 
-Require run permission, a nonempty population and at least one check. Freeze the field, identities and selected checks, block duplicate starts and abandon writeback if scope changes.
+Require run permission, a nonempty population and at least one check. Freeze the field, identities and selected checks, block duplicate starts and abandon writeback if scope changes. For a length threshold, divide hits by the measurable members of the recorded input. An empty string measures zero. Keep missing and null inputs in the details but outside the denominator. Three unmeasurable inputs give 0 / 0 and a dash for the share; show 0.0% only when there are measurable inputs and none match.
 
 **数据变更与后端接口契约 / Data changes and API contract**
 
@@ -3118,9 +3335,9 @@ Measure word-level alignment errors against reference transcripts where whitespa
 
 **展示格式与交互表现 / Display and behavior**
 
-以百分比显示；参考词总数为零显示无可用比率。插入过多时允许超过百分之百。
+参考 a 对预测 a b c d：一个参考词、三次插入，词错误率 300%。再加入 a 对有效空文本，总计四次编辑除以两个参考词，结果 200%。点逐条编号查看输入；缺参考的行在覆盖排除组，不贡献插入。参考词总数为零显示 —。
 
-Display a percentage or no rate if total reference words are zero. Excess insertions may produce a rate above 100 percent.
+For reference “a” and prediction “a b c d”, three insertions against one reference word give 300%. Add “a” against a valid empty string: four edits over two words give 200%. Inspect either ID in the details. A missing reference adds no insertion; zero total reference words gives a dash.
 
 **数据来源与计算口径 / Source and calculation**
 
@@ -3144,9 +3361,9 @@ Measure transcript differences by character so unspaced language is not treated 
 
 **展示格式与交互表现 / Display and behavior**
 
-汇总显示百分比，参考字符为零时不显示零错误率；结果不代表说话人分离准确度。
+字符按 Unicode 码点计，不合并组合字符，不折叠大小写或标点。空字符串是有效参考，可产生插入但不增加分母；参考合计零字符时显示 —。生产比较应记录正规化及分词版本；本指标不衡量说话人分离。
 
-Display the aggregate percentage, leaving it undefined when no reference characters exist. This does not measure speaker diarization.
+Count Unicode code points, preserving case, punctuation and combining marks. A returned empty reference can contribute insertions but no reference characters. If the batch has zero reference characters, show a dash. Pin normalization and tokenization for production comparisons. This rate does not measure diarization.
 
 **数据来源与计算口径 / Source and calculation**
 
@@ -3164,9 +3381,9 @@ Remove whitespace, align Unicode characters, sum substitutions, deletions and in
 
 **功能说明 / Purpose**
 
-从聚合结果回查参与评价的样本，了解差异集中在哪些输入。
+有读取权限的人点编号只打开原版本、子集和划分中的该样本。转写列是该行编辑数，分割列含背景一致像素，多标签列是去重标签个数。若编号不在明细，从覆盖中的缺失或超限名单回查。
 
-Trace aggregate scores to the contributing samples to locate the inputs responsible for differences.
+A dataset reader can open a single ID in its original version, subset and split. Transcription shows row edits; grid agreement includes matching background; tag columns count distinct labels. If an ID is absent, inspect missing inputs or the pair limit under coverage.
 
 **入口状态与点击交互 / Availability and activation**
 
@@ -3210,25 +3427,26 @@ Associate the target subset ID with this batch’s mapping configuration, withou
 
 **配置项说明 / Configuration**
 
-决定本列进入哪个目标字段，或明确将此列排除在本次导入之外。
+本步逐列选择目标字段，也可排除该列。普通向导实例：rows-b8db.jsonl 第 2 行为空，物理第 3 行含 A="local-A"、B="note-A"、manual_col={"label":"manual-A"}、pred_review={"label":"candidate-A"}。将 A、B 分别映到 left_value、right_value，排除 drop_col。把两列都映到 left_value 会阻止继续。
 
-Choose the destination field for this input column, or explicitly omit it from this import.
+Choose a destination for each column or exclude it. In the ordinary wizard example, line 2 of rows-b8db.jsonl is blank. Physical line 3 contains A="local-A", B="note-A", manual_col={"label":"manual-A"} and pred_review={"label":"candidate-A"}. Map A to left_value and B to right_value; exclude drop_col. Sending both columns to left_value blocks the next step.
 
 **输入校验与联动规则 / Validation and dependencies**
 
-展示兼容字段，文件类输入按资源类型适配；新增字段须另行确认规则变更。未纳入不等于用空值覆盖旧字段。
+将 manual_col 写入已有 truth，沿用其只读定义：classification 描述 left_value，用途 ground_truth。新增 pred_review 时另选角色 annotation、类型 classification、对象 left_value、用途 preannotation，并确认在现有 zh 子集新增此字段。file_import 是两列的来源，不授予真值身份，也不表示刚完成人工审核。
 
-Offer compatible fields, matching resource types for file inputs. Adding a field requires confirmation of a schema change. Omitting it does not overwrite an existing value with null.
+Map manual_col to existing truth. Its read-only definition already specifies classification of left_value for ground_truth. For new pred_review, separately choose role annotation, type classification, target left_value and purpose preannotation, then confirm adding the field to existing subset zh. file_import identifies the source of both values; it neither grants ground-truth status nor records a human review.
 
 **写入字段定义 / Stored field**
 
-按来源字段名记录目标键或排除状态；预检与实际写入都使用这份映射。
+从作业打开第 3 行写入的成员，可读回 left_value="local-A"、right_value="note-A"、truth={"label":"manual-A"}、pred_review={"label":"candidate-A"}，没有 drop_col。参考与候选描述同一对象，分别保留。另一种操作是按 ID 给 old-A 追加：原有非空人工 truth 不可覆盖，只能向空的 pred_review 补入候选；排除列不会清空旧值。
 
-Record a destination key or exclusion for the source field name. Preflight and the actual import use the same mapping.
+Open the imported member for line 3: it contains left_value="local-A", right_value="note-A", truth={"label":"manual-A"} and pred_review={"label":"candidate-A"}, with no drop_col. Reference and candidate describe the same target and remain separate. In the append-by-ID example for old-A, the nonempty human truth cannot be overwritten; only the empty pred_review accepts the candidate. Excluding a column never clears an old value.
 
 **关联需求 / Related requirements**
 
-- IMP-COMPARE-01 · 按目标子集对照来源字段 / Compare input fields with a target subset [上游数据 / Data source]：候选目标字段来自当前对照子集的规则。 / Candidate destinations come from the selected comparison schema.
+- IMP-COMPARE-01 · 按目标子集对照来源字段 / Compare input fields with a target subset [上游数据 / Data source]：现有 truth 的类型、对象和用途由当前目标子集的规则决定。 / The selected subset supplies the established type, target and purpose of truth.
+- IMP-READBACK · 打开导入目标核对新增数据 / Open the destination to verify an import [触发目标 / Opens]：从本次作业进入成员，核对两份标注的值与来源位置。 / Open this job’s members and check the two separate annotation values and source locations.
 
 ### IMP-PEEK-01 · 预览映射前的来源记录 / Preview source records during mapping
 
@@ -3268,9 +3486,9 @@ Changing target clears stale mappings and resets the split to a valid choice. Ch
 
 **写入字段定义 / Stored field**
 
-固定任务的目标版本与子集标识；只有通过预检并提交才创建成员。
+已有数据集：版本设置确认后回到来源步骤，标题显示实际草稿；根据该草稿重新核对子集与划分。例：道路 V1.1 发布后明确建 V1.2，任务只记录 V1.2 的目标。提交时目标已发布则拒绝建任务，不改投新草稿。仅从目录新建数据集时，最终确认才建立数据集、V1.0 草稿及 default 子集；同时确认首批导入才生成任务。
 
-Pin the target version and subset ID in the job. Create members only after validated submission.
+For an existing dataset, version setup returns to source selection with the actual draft in the heading. Recheck its subset and split. After road V1.1 is published, explicitly creating V1.2 targets the job to V1.2 alone. Reject a target published before submission; never redirect the write to another draft. Only catalog creation establishes a new dataset, V1.0 draft and default subset on final confirmation; a job requires confirmation of the first import as well.
 
 **关联需求 / Related requirements**
 
@@ -3294,9 +3512,9 @@ For fixed assignment select one split of the target subset. Ratio mode exposes t
 
 **写入字段定义 / Stored field**
 
-将分配模式和对应参数关联本次导入；只追加字段时保留已有成员划分。
+新子集按 train、validation、test 三个比例分配；已有子集只允许向已定义的划分分配正数份额。先按最大余数确定各自条数，再按种子分配成员。只追加字段时保留原成员划分。
 
-Record the method and its applicable parameters on this import. Field-only updates preserve existing split membership.
+For a new subset, allocate train, validation and test by their shares. For existing subsets, only configured splits may have positive shares. Round batch counts by largest remainder, then assign members using the seed. Field-only updates keep the original memberships.
 
 **关联需求 / Related requirements**
 
@@ -3314,9 +3532,9 @@ Assign every new member in this batch to one existing split in the target subset
 
 **输入校验与联动规则 / Validation and dependencies**
 
-只列目标子集的划分；切换子集后不得保留已不存在的划分标识。
+映射时从道路 day 换为新子集，单一划分仅有 default。即使不碰下拉框，标题、确认摘要和每条新增成员也必须是 default；返回已有子集只可选该子集的划分。
 
-Offer splits of the selected subset only. A subset change must not retain an invalid split identifier.
+Switch from road/day to a new subset at mapping. Its only fixed split is default. Without touching the dropdown, the heading, summary and every new membership must say default. An existing subset offers its own splits only.
 
 **写入字段定义 / Stored field**
 
@@ -3392,9 +3610,9 @@ Show how many input records still block submission of this batch.
 
 **展示格式与交互表现 / Display and behavior**
 
-按条而非按错误项展示；一条记录同时缺两个必填字段仍只算一条。
+一条记录即使缺两个必填字段，也只算一条问题数据。导入图文时，按目标子集的配文字段判断：非必填时单列缺配文条数，图片仍可入库，配文不写空字符串；必填时在问题明细列出每个缺配文的原样本键，有未处理的键就不能提交。
 
-Count records rather than errors. A record missing two required fields still contributes one.
+Count a record once even if two required fields are missing. For image–text imports, check the caption field in the target subset. If optional, show the missing-caption count separately and import the image without inserting an empty string. If required, list each affected source key in the issues table and block submission while any remain unresolved.
 
 **数据来源与计算口径 / Source and calculation**
 
@@ -3484,13 +3702,14 @@ Continue only after processable input is available, taking the path applicable t
 
 **入口状态与点击交互 / Availability and activation**
 
-输入尚未读取完成则禁用。需要配对的文件先组织样本，已具备结构的纯记录可直接确认映射，全部重复跳过则查看提交回执。
+本地两行 support.jsonl 直接进入映射；多份独立结构化记录也不因文件数大于一而必需配对。仅当多个原件共同构成样本时，先按配对关系组织。索引文件不额外成条；桶对象登记另按路径成条。
 
-Disable until inputs are ready. File groups go to sample organization, structured records may proceed to mapping, and an all-skipped batch goes to submission review.
+Two-line support.jsonl proceeds to mapping. Multiple independently structured inputs do not require pairing by virtue of file count. Organize first only when several originals form one sample. Do not count an index as another sample; bucket registration represents object paths.
 
 **关联需求 / Related requirements**
 
-- IMP-ORGANIZE-01 · 决定来源文件如何组成样本 / Choose how files become samples [触发目标 / Opens]：跨文件输入需要在下一步确定样本组织方式。 / Cross-file sources require sample organization in the following step.
+- IMP-ORGANIZE-01 · 决定来源文件如何组成样本 / Choose how files become samples [触发目标 / Opens]：跨文件配对时先组织样本。 / Organize samples first for cross-file pairings.
+- IMP-PEEK-01 · 预览映射前的来源记录 / Preview source records during mapping [触发目标 / Opens]：已有结构的记录进入映射，可查看原始输入是否完整。 / Structured records go to mapping where the preview permits input reconciliation.
 
 ### IMP-NEXT-02 · 确认配对结果并继续 / Advance from reviewed pairings
 
@@ -3550,9 +3769,9 @@ Require a writable draft, valid authorization, completed checks and no unresolve
 
 **数据变更与后端接口契约 / Data changes and API contract**
 
-固定来源、映射、目标版本、子集、划分与排除名单，分配任务标识，防止重复提交生成两批成员。记录逐行成功、失败与跳过。
+在用户确认时核对是否仍是预检时的可写草稿和修订。其他标签页已发布、修改版本资料、移动成员或新提交导入时，应拒绝旧预检并提示重新核对。固定来源、映射、目标版本、子集、划分与排除名单，分配任务标识，防止重复提交生成两批成员。记录逐行成功、失败与跳过。
 
-Freeze source, mappings, target version, subset, split and exclusions. Assign a job identity and prevent duplicate submission from creating duplicate memberships. Record row outcomes.
+Before submission, recheck the writable draft and its reviewed revision. Publication, version edits, membership moves or a new import in another tab invalidate this preflight. Freeze source, mappings, target version, subset, split and exclusions. Assign a job identity and prevent duplicate submission from creating duplicate memberships. Record row outcomes.
 
 **业务状态流程与领域对象关系 / State transitions and entity relationships**
 
@@ -4156,9 +4375,19 @@ Identify the inputs, embeddings and projection configuration behind the displaye
 
 **入口状态与点击交互 / Availability and activation**
 
-展开当前结果的配置摘要；存在历史结果时可进一步切换。仅展开不重新生成向量、不改变圈选。
+VIS 保存下次生成要用的参数，CAN 标识一次已经完成的投影。按 CAN 查看当时的 VIS 编号、名称、投影参数、来源运行、向量和成员；两份同名配置不合并。切换历史使用保存的坐标与分组，当前配置后来另存或改变，不改原点位。
 
-Expand the current result’s configuration summary. Allow inspecting prior results when available. Expansion alone neither regenerates vectors nor changes the selection.
+VIS identifies a reusable recipe; CAN identifies a completed projection. Look up its original recipe ID and name, settings, source run, embeddings and members by CAN ID. Identically named recipes stay distinct. Selecting history reads the saved coordinates and groups even if the active recipe changes.
+
+
+回看原分组着色时，以该 CAN 的分组清单核对成员归属。例如清单包含 itm_000001，却读不到其对应归属：显示该编号及原组色不可用，保留该点坐标和其余成员原色。原本不在分组中的点可以呈灰色；统一颜色也不表示归属缺失。不要按当前 VIS 猜填或修改旧归档。
+
+When reviewing original cluster colors, check membership against the group lists saved with that CAN. If a list names itm_000001 but its assignment cannot be read, identify that member and explain that its original cluster color is unavailable. Keep its point in place and preserve the other members’ colors. An originally ungrouped point may be gray; a single-color view does not indicate a missing assignment. Never infer membership from the current VIS or write it into history.
+
+
+本机写入并读回一致后才显示已保存。刷新或从首页重进，仍须以原账号进入原空间、数据集、版本、子集和划分并具有读取权限；切换账号、失权或缺少原记录，不能用示例或当前配置代替。若保存失败，说明本页可看但离开后可能丢失。打开说明、查看关联或返回，不建作业、不重新计算。
+
+Show saved only after writing and reading back the local result. After refresh or reopening from home, require the same account, space, dataset, version, subset and split, with current read access. Never substitute a seed or the current recipe for missing or inaccessible history. If persistence fails, explain that the page still has the result but leaving may lose it. Reading help, following its links and returning create no job and compute no coordinates.
 
 **关联需求 / Related requirements**
 
@@ -4170,11 +4399,21 @@ Expand the current result’s configuration summary. Allow inspecting prior resu
 
 **功能说明 / Purpose**
 
+道路样例：从 PRE-ROAD-001 的红车重遮挡筛到 road_000043 后，转到难例任务列表另点新建。向导按 day 的推荐配置重新取范围与预测，并不继承那 1 张图、那 48 张任务输入或统计页的结果来源。若要只检查一张，应先在浏览页勾选它，用“当前选择”发起。
+
+Road example: after narrowing PRE-ROAD-001 to the heavily occluded red vehicle in road_000043, open the mining task list and start a new run. The wizard applies the day subset defaults for population and prediction; it does not inherit the one frame, the 48 run inputs or the statistics source. To inspect just one, select that frame in Browse and launch from Current selection.
+
+**入口状态与点击交互 / Availability and activation**
+
+要重现整子集结果，保持 V1.1 / day / 全部划分的 240 条，选目标检测和 screenshot；在预测来源手选使用已有预测结果 → PRE-ROAD-001；参考选 gt_detections，核对其来源独立后确认。先看配置检查再试 5 条，然后提交正式任务；不要把试跑当作一次入库。
+
+To reproduce the whole-subset result, keep the 240 items in V1.1 / day / all splits, Detection and screenshot. Explicitly choose existing predictions → PRE-ROAD-001, then gt_detections as reference and acknowledge its independent origin after checking. Run preflight, trial five items, then submit the formal run. A trial adds nothing to the library.
+
+
 为当前数据集准备新的挖掘任务，区分已有样本预测与需要交互环境的运行。
 
 Prepare a mining task for the current dataset, distinguishing existing predictions from work that needs an interactive environment.
 
-**入口状态与点击交互 / Availability and activation**
 
 要求运行权限。已有环境绑定或交互运行时先选择任务路径，否则进入样本配置第一步；点击不产生正式运行。
 
@@ -4190,18 +4429,29 @@ Require run permission. If an environment binding or interaction history exists,
 
 **功能说明 / Purpose**
 
+按 road_000043 的正式任务详情确认真难例并写理由后，回到相同版本、子集、划分，应只出现 1 条。改判排除后，该来源不再贡献此成员；若不同任务仍提供有效确认，按成员去重仍可保留。送修是按修订跨任务暂停；解除只解除限制，不会把送修决定改为已确认。
+
+Confirm road_000043 with a reason in its formal run and reopen the same version, subset and split: expect one row. Excluding it withdraws that run’s confirmation; another valid confirmation can still keep the same unique member in the library. Correction holds suspend the revision across runs. Release clears the hold without changing a correction verdict to confirmed.
+
+**入口状态与点击交互 / Availability and activation**
+
 查看人工已确认而仍适合复用的难例，区分候选、送修与最终保留。
 
 Inspect human-confirmed cases eligible for reuse, distinguishing them from candidates, repairs and exclusions.
 
-**入口状态与点击交互 / Availability and activation**
 
 按当前子集展开或收起，按样本标识去重；送修中的样本暂停用于复用，原任务的复核历史保留。
 
 Expand or collapse the subset list and deduplicate by sample identity. Hold items sent for correction out of reuse while preserving review history in the originating task.
 
+
+同一原 ID 的无参考预测 [.5,.5] 可产生最大二分类熵，但没有真值时仍无法判其预测正确或错误。保留来源运行号和计算结果；只有正式人工复核确认后才作为已确认难例出现。示例、仅查看证据和排除都不创建确认记录。
+
+A .5/.5 prediction can have maximal binary entropy while its correctness is unknown without reference. Retain the source run and computed result. Only an explicit confirmation on a formal run admits the ID to the confirmed library; viewing evidence, excluding an item or inspecting an example does not.
+
 **关联需求 / Related requirements**
 
+- MIN-UNEV-01 · 查看预测分布与不确定性 / Inspect prediction uncertainty evidence [上游数据 / Data source]：无参考分布解释候选由来，不能代替人工决定。 / The distribution explains candidacy; it is not a review decision.
 - MIN-LIST-03 · 打开某次挖掘任务的结果 / Open results for one mining run [上游数据 / Data source]：难例的确认决定可回到来源任务核对。 / The originating task supplies the case’s confirmation decision.
 
 ### MIN-FAIL-01 · 继续复核部分完成任务的失败项 / Resume review of a partially completed task
@@ -4640,15 +4890,15 @@ Open the selected dataset/version pair with its current metadata. Require manage
 
 **功能说明 / Purpose**
 
-冻结数据前核对本版成员、写入作业及访问边界，找出必须先修复的问题。
+核对即将封存的草稿，而非审批一个可反复使用的版本号。客服 V1.1 修订 18 有 1,508 个成员；页面应列出本次范围、与上一版的成员差异、写入作业及访问检查。打开不封存。
 
-Before freezing data, review membership, pending writes and access boundaries and identify blocking issues.
+Review the specific draft about to be sealed. Support V1.1 revision 18 has 1,508 members; show its scope, membership differences from the previous release, pending writes and access checks. Opening preflight seals nothing.
 
 **入口状态与点击交互 / Availability and activation**
 
-只对可管理草稿开放。先打开检查清单，列出范围和逐项结果；点击入口本身不产生发布快照。
+核对成员、划分及待封存的目录条目和成员值后才可确认。即使仍为修订 18、成员未增减，qa.sealed 从 QA-before/1 换成 QA-after/9，或只改同一运行的一项值，也要清除原确认；提交时再次比对，不写入旧确认没核对的内容。写入作业开始同样撤销确认，结束不自动恢复；只读导出不阻断。重新核对后只封存新内容一次，并随快照保存所核对的草稿修订。
 
-Offer for a manageable draft only. Open scope and individual check outcomes first; merely opening it creates no release snapshot.
+Review the members, splits, catalog entries and member values before acknowledging. Even at revision 18 with unchanged membership, replacing QA-before/1 with QA-after/9, or changing only a value in the same run, invalidates consent. Compare again at commit and never seal unreviewed contents. Starting a write also invalidates consent; finishing it does not restore consent. A read-only export does not block. After a fresh review, seal only the revised contents once and retain the reviewed draft revision with the snapshot.
 
 **关联需求 / Related requirements**
 
@@ -4666,15 +4916,15 @@ Freeze a reviewed draft for delivery so downstream consumers can recover the sam
 
 **前置条件与完整交互规则 / Prerequisites and interaction**
 
-需管理权限、非空且有效的成员清单、无阻断写入及显式范围确认。公开交付另需确认来源和许可。保存中阻止重复提交。
+需管理权限、非空有效成员、无阻断写入及显式范围确认。公开交付另需确认来源和许可。提交中禁止重复提交；失败重新预检，不能将重试当作第二份发布。
 
-Require management access, a nonempty valid manifest, no conflicting writes and explicit scope acknowledgement. Public release additionally requires licensing and provenance confirmation.
+Require management rights, valid nonempty membership, no blocking writes and explicit scope confirmation. Public delivery also requires provenance and license confirmation. Block duplicate submission while saving; recheck on failure rather than creating a second release.
 
 **数据变更与后端接口契约 / Data changes and API contract**
 
-按数据集、版本号和预期草稿修订提交发布；服务端重新读取权限与草稿，原子固定成员、划分、字段规则和数据卡，记录发布者与时间。
+研发要求：提交时重新匹配预检中的数据集、版本和修订；若成员或权限已变，撤销原确认并展示新差异。服务端在同一事务中固定成员、划分、字段定义、派生结果目录与数据卡，记录发布人和时间，并将原草稿转为已发布。验收时在快照写入中途注入失败：旧版本仍可读，原草稿仍可编辑，无任何部分发布可见。重试成功后用同一请求再次提交，只返回同一发布记录。
 
-Publish against dataset, version and expected draft revision. Recheck permissions and draft state atomically, freeze members, splits, schema and card, and record actor and timestamp.
+Implementation requirement: revalidate the reviewed dataset, version and revision at submission. If members or access have changed, invalidate consent and show the new differences. In one server transaction freeze membership, splits, schema, derived-result catalog and data card, record the publisher and timestamp, and mark the original draft published. Inject a failure during snapshot persistence: earlier releases remain readable, the draft stays editable and no partial release is visible. After a successful retry, replaying the same request must return the same release record.
 
 **业务状态流程与领域对象关系 / State transitions and entity relationships**
 
@@ -4692,15 +4942,20 @@ A blocker or revision conflict retains the draft and requires review. Success ma
 
 **功能说明 / Purpose**
 
+建稿操作保存实际修订与原操作记录。发布和继承后从导入回执重开草稿，修订不得退回示例初值；阅读历史不产生新的建稿记录。
+
+Draft creation saves its actual revision and activity record. Reopening a draft from its import receipt after publication and inheritance must not restore the fixture revision or log another creation.
+
+**入口状态与点击交互 / Availability and activation**
+
 从已发布资产准备下一轮修改，同时保持交付出去的版本可重现。
 
 Prepare the next round of work from published assets while keeping previously delivered versions reproducible.
 
-**入口状态与点击交互 / Availability and activation**
 
-管理者可选继承已发布版本或使用空草稿；已有草稿时只允许继续该草稿，不能创建第二份并行草稿。
+管理者可选继承已发布版本或使用空草稿；已有草稿时只允许继续该草稿，不能创建第二份并行草稿。确认时保存实际继承的成员、子集与名称；重新打开后先恢复这份草稿，再按原任务回执恢复新增成员。取消不会创建版本，不得从任务号推测继承内容。
 
-Managers may inherit a release or start empty. If a draft already exists, resume it instead of creating a second concurrent draft.
+Managers may inherit a release or start empty. If a draft already exists, resume it instead of creating a second concurrent draft. Save the confirmed membership, subsets and name. On reopen restore that draft before applying its import receipts. Cancellation creates nothing; a job ID cannot establish what was inherited.
 
 **关联需求 / Related requirements**
 
@@ -4910,19 +5165,25 @@ Start only in a writable draft. Collect subset details before confirmation witho
 
 **功能说明 / Purpose**
 
-将结构相近的子集整理为统一目标，合并前先核对字段映射与成员范围。
+为草稿内两个或多个字段定义已确认且一致的子集新建统一目标。需要人工映射的是来源划分；窗口没有把不兼容字段手动对齐的功能。
 
-Consolidate related subsets by reviewing field mappings and source membership before merging into a target.
+Create one destination in the draft from two or more confirmed subsets with matching field definitions. The manual mappings are for source splits; this dialog cannot reconcile incompatible schemas.
 
 **入口状态与点击交互 / Availability and activation**
 
-只在草稿开放配置，要求选择来源与目标。仅展开合并窗口不改变任何成员或既有版本。
+客服 V1.1 的 zh 有 1,200 条，en 有 300 条，两个来源各自的 test／train 必须逐个指定去向；8 条意图分类样例的字段不同，不得混合。只开窗、取消或缺映射均不得迁移成员。
 
-Configure only in a draft and require explicit sources and target. Opening the merge dialog changes no membership or earlier release.
+In support V1.1, zh has 1,200 rows and en has 300. Map each source’s test/train separately. The eight-row intent example has different fields and cannot join that merge. Opening, cancelling, or leaving a split unmapped must not move members.
+
+
+字段兼容通过后还须完成每个来源划分的映射。对照提交前后各来源状态、新子集的原成员 ID 与数量；同名目标应阻止覆盖，取消应保留所有原名单。
+
+Field compatibility and complete source-split mapping are separate gates. Compare source states, original member IDs and target count before and after commit. A namesake target must not be overwritten, and cancellation must preserve every list.
 
 **关联需求 / Related requirements**
 
-- OVW-SUBSET-02 · 子集字段规则状态 / Subset schema status [上游数据 / Data source]：不同子集的字段规则决定哪些字段可对齐或需要人工映射。 / Each subset’s schema determines which fields align or need manual mapping.
+- OVW-MERGE-13 · 来源子集的字段兼容结果 / Schema compatibility for each source [上游数据 / Data source]：一致性检查不通过时，不提供改字段类型后强制合并。 / An incompatible schema cannot be forced through by coercing fields.
+- OVW-MERGE-17 · 执行子集合并并保留样本身份 / Merge subsets while preserving sample identities [触发目标 / Opens]：确认后才把原样本身份迁入新子集。 / Confirmation moves original sample identities into the new subset.
 
 ### OVW-DEFAULT-01 · 默认子集标记 / Default subset indicator
 
@@ -5278,9 +5539,9 @@ Identify the person who will take ownership responsibility for this dataset.
 
 **输入校验与联动规则 / Validation and dependencies**
 
-必须选择有效管理用户并排除当前负责人；未选时不可确认交接。
+按姓名和账号标识选择当前仍能管理此数据集的成员；Viewer 和原负责人不在候选内。提交前接管人若已降为 Viewer，保留原负责人。
 
-Require an eligible managing user other than the incumbent. Block confirmation until a successor is selected.
+Select a current managing member by name and account identifier. Exclude viewers and the incumbent. If the chosen member becomes a viewer before confirmation, retain the original owner.
 
 **写入字段定义 / Stored field**
 
@@ -6111,6 +6372,8 @@ Validate the current step and explain any blocker in place. A successful step pr
 **关联需求 / Related requirements**
 
 - BRW-PREKEEP-01 · 预标注结果如何保存 / How prelabel results are retained [口径联动 / Related behavior]：用户确认输入时可同时核对结果是否保留原件。 / Input review includes checking how originals and results will be retained.
+- PRE-CASE-IMAGE · 教学案例：从行人原图到检测框 / Worked example: from a street image to a detection box [口径联动 / Related behavior]：教学案例：从行人原图到检测框 / Worked example: from a street image to a detection box
+- PRE-CASE-AUDIO · 教学案例：从一通电话到两段转写 / Worked example: from one call to two timed transcripts [口径联动 / Related behavior]：教学案例：从一通电话到两段转写 / Worked example: from one call to two timed transcripts
 
 ### RUN-PREOPS-01 · 预标注记录的运行与分析入口 / Run and analysis actions in prelabel history
 
@@ -6138,6 +6401,60 @@ Resolve input snapshot, processing state and result set by run identity, excludi
 
 - RUN-PRE-06 · 分析某次预标注结果 / Analyze one pre-labeling run [触发目标 / Opens]：统计入口必须分析这条运行独立产生的结果。 / Statistics must analyze results produced by this specific run.
 
+### IMP-RETRY-REVIEW · 核对本次要补写的成员 / Review the members to retry
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+同一份文件可能提交过几次。从任务详情或导入历史打开重试名单，先核原任务号，再对照每个失败成员的标识、来源文件和物理行号。文件里的空行也占行号；没有记录行号就显示未知。
+
+A filename can appear on several jobs. Open the retry list from the job details or import history, check the original job number, then match each failed member to its submitted file and physical line. Blank lines count toward line numbers. Show when a line was not recorded.
+
+**入口状态与点击交互 / Availability and activation**
+
+只有具备此数据集操作权限、目标仍为可写草稿且失败名单完整时，才能准备重试。名单来自所选作业最近一次执行回执；预检排除的行从未进入执行，先前成功的成员也不在名单中。打开、阅读和取消均不增加尝试；取消后仍在原作业详情。
+
+Preparing a retry requires permission to use the dataset, a writable target draft, and a complete failure receipt. Take the IDs from the selected job’s latest attempt. Excluded rows never reached execution, and earlier successes are already in the dataset. Opening, reading or cancelling leaves the attempt count unchanged and keeps the operator on the same job.
+
+**关联需求 / Related requirements**
+
+- IMP-EVIDENCE · 核对提交时的文件与实际写入记录 / Reconcile submitted files with actual outputs [上游数据 / Data source]：用首次回执区分写入、执行失败和预检排除，再核对当前名单。 / Use the first receipt to distinguish writes, execution failures and preflight exclusions before checking the list.
+- IMP-RETRY-APPLY · 按原失败名单确认补写 / Confirm writes for the recorded failures [触发目标 / Opens]：核对后再确认，才会请求补写。 / Confirmation after review is the action that requests the writes.
+
+### IMP-RETRY-APPLY · 按原失败名单确认补写 / Confirm writes for the recorded failures
+
+核心业务流 / Workflow
+
+**功能定位与业务目标 / Business objective**
+
+当一批记录只有部分写入失败时，在原任务上补齐缺失成员，保留已经可以使用的数据。文件名相同的另一批有自己的任务号，不随本次确认改变。
+
+Recover missing members on their original import job while keeping the data already available. A different job with the same filename has its own identifier and is unaffected.
+
+**前置条件与完整交互规则 / Prerequisites and interaction**
+
+确认前显示原任务号、成员标识及提交时的文件位置。生产服务应重新核验用户对该数据集的操作权限、目标版本和子集的可写状态，并检查原输入与回执仍然匹配。无法核实时不写入，保留原回执，待恢复权限或找回原输入后从原任务重新检查。
+
+Show the original job number, member IDs and submitted locations before confirmation. The service must recheck the caller’s permission, the draft version and subset, and the inputs against the stored receipt. If a check fails, keep the receipt and write nothing. Restore access or recover the original input before reopening the job.
+
+**数据变更与后端接口契约 / Data changes and API contract**
+
+按原任务和成员标识补写，保留首次回执，追加一次尝试，分别记录请求、实际写入和仍失败的成员。展示编号可以对外引用：首次写入时把编号与成员标识一同保存，补写只给尚未写入的成员分配新号。刷新可以改变列表顺序，不能改号、转号或重复创建同一成员。
+
+Append a retry receipt naming the requested, written and still-failed members; keep the first receipt intact. A display number can be cited outside the dataset. Save it with the member ID on the first successful write. During recovery, assign a new number only to a newly written member. A reload may reorder the list, but must never renumber a member, transfer its number or create a duplicate.
+
+**业务状态流程与领域对象关系 / State transitions and entity relationships**
+
+例如第 3、8 行执行失败，第 4 行在预检已排除：取消后不应有第二份回执；确认后，第二份回执只列第 3、8 行对应的两个标识。刷新后各只有一个成员，先前成功成员内容不变；返回原列表仍可按同一任务号定位。
+
+If writes failed on lines 3 and 8 and preflight excluded line 4, cancelling must leave a single attempt. After confirmation the next receipt must name only the two IDs for lines 3 and 8. On reload each has one member, earlier successes retain their contents, and the original job remains identifiable in the list you came from.
+
+**关联需求 / Related requirements**
+
+- IMP-RETRY-REVIEW · 核对本次要补写的成员 / Review the members to retry [上游数据 / Data source]：确认受已核对的原失败名单约束。 / The reviewed failure list limits what confirmation can write.
+- IMP-EVIDENCE · 核对提交时的文件与实际写入记录 / Reconcile submitted files with actual outputs [口径联动 / Related behavior]：将新尝试的补写结果与首次回执逐项对照。 / Compare the new attempt against the first receipt member by member.
+
 ### IMP-HISTORY-01 · 打开数据集导入历史 / Open import history for this dataset
 
 入口动作 / Entry action
@@ -6150,9 +6467,9 @@ Let the importer identify earlier batches, inspect progress and locate inputs th
 
 **入口状态与点击交互 / Availability and activation**
 
-只列当前数据集内的导入任务。点开历史不重复读取来源，也不把正在编辑的配置提交为任务。
+历史属于数据集，跨可见版本列出任务。从 V1.0 打开历史可查有权读取的 V1.2 草稿任务；只读成员不得由此看到草稿。点开历史不重复读取来源，也不把正在编辑的配置提交为任务。
 
-List import jobs for this dataset only. Opening history neither rereads the source nor submits unfinished configuration.
+History spans the accessible versions of this dataset. From V1.0 a manager can find a V1.2 draft job; a reader cannot use history to discover the draft. Opening history neither rereads the source nor submits unfinished configuration.
 
 **关联需求 / Related requirements**
 
@@ -6170,9 +6487,9 @@ Return to the launch location after review without losing the original dataset o
 
 **入口状态与点击交互 / Availability and activation**
 
-未提交且已选入记录或仍在准备时，先确认是否离开；已有任务不因离开而取消。没有待处理输入时直接返回。
+未提交且已选入记录或仍在准备时，先确认是否离开；已有任务不因离开而取消。历史中的返回保留入口版本；回执上的「查看目标版本概览」去该任务实际目标，「返回数据集导入历史」去先前的列表。
 
-Confirm before leaving if inputs are prepared or still loading but no job was submitted. Leave directly otherwise; exiting does not cancel a submitted job.
+Confirm before leaving if inputs are prepared or still loading but no job was submitted. From history return to its entry version. On a receipt, View target version overview opens that job’s destination; Back to dataset import history restores its source list.
 
 **关联需求 / Related requirements**
 
@@ -6210,9 +6527,9 @@ A file can be imported repeatedly. Distinguish batches by job name and unique id
 
 **展示格式与交互表现 / Display and behavior**
 
-主行显示名称，下方显示任务标识和已记录的文件名；来源未保留时说明缺失，不推断一个文件名。
+行内显示任务号、来源文件及提交时目标版本、子集、划分；比例任务显示提交时的比例；下载报告按实际成功成员 ID 对照其写入划分，失败或跳过的不算成功。来源未保留时说明缺失，不推断一个文件名。
 
-Show the job name above its identifier and the captured file name. Indicate missing provenance instead of guessing a filename.
+Show the job name, ID, source file and submitted target version, subset and split. Show submitted shares for ratio jobs. The downloaded report maps successful member IDs to their written splits; excluded, skipped and failed rows are not successful writes. Indicate missing provenance instead of guessing a filename.
 
 **数据来源与计算口径 / Source and calculation**
 
@@ -6288,9 +6605,9 @@ Open a particular import job to inspect its source and outcome without running i
 
 **入口状态与点击交互 / Availability and activation**
 
-点击任务名称或该行的查看详情都应传递同一任务标识；运行中进入进度，结束后进入结果。
+点击名称或详情，用数据集、版本、子集、任务号打开同一回执。切步时复位滚动位置，结果标题与历史入口都要可见。刷新或重开仍核对这四项与当前权限，不回退到同名任务；运行中进入进度，结束后进入结果。
 
-The job name and its Details action must pass the same identifier. Show progress for an active job and its result after completion.
+Open the same receipt by dataset, version, subset and job ID from either control. Reset the scroll position on step changes so the result heading and history control are visible. Reloading or reopening checks that key and current permissions; never substitute a namesake. Show progress for an active job and its result after completion.
 
 **关联需求 / Related requirements**
 
@@ -6374,25 +6691,26 @@ Persist the rule and its parameters. One key forms a candidate sample and source
 
 **配置项说明 / Configuration**
 
-把按扩展名或文件名后缀分出的来源材料放入明确的字段，如图片和对应文本分别归列。
+先用配对键决定哪些原件合成一条数据，再给各组材料指定来源列。普通向导实例：A_left.txt 的内容为 left:A-B8DB，A_right.txt 为 right:A-B8DB；按键 A 合成一条，_left 放入 left_value，_right 放入 right_value。键 B 的文件另成一条。
 
-Map a source group identified by extension or suffix to a particular column, keeping images and associated text separate.
+The pairing key determines which files form one item. Then name a source column for each group. Ordinary wizard example: A_left.txt contains left:A-B8DB and A_right.txt contains right:A-B8DB. Key A puts both in one item: _left supplies left_value and _right supplies right_value. Files with key B form a separate item.
 
 **输入校验与联动规则 / Validation and dependencies**
 
-要求来源组有非空字段名；同一配对键的多个文件映射到同一字段时标出冲突，不能悄悄覆盖。
+每个来源组需要非空字段名。若 _left 和 _right 都写 left_value，A、B 各有一处同键同字段争写；在阻断策略下必须先改映射。配对完整只说明材料齐全，不代表可以覆盖另一份值。
 
-Require a nonblank field for each group. Flag multiple files targeting one field under the same key instead of silently overwriting.
+Each source group needs a nonblank column name. If both _left and _right supply left_value, A and B each have a same-key, same-column collision. Under the blocking policy, resolve both before continuing. A complete pair has all its files; it does not authorize overwriting a value.
 
 **写入字段定义 / Stored field**
 
-保存来源组到字段名的映射。此步建立候选行，后续字段确认再决定目标类型与可写规则。
+提交后从本次作业打开 A 对应的成员，可分别读回 left_value=left:A-B8DB、right_value=right:A-B8DB，以及两份原件路径。这里只组行、命名来源列；两份文件不是两条数据，也没有被指定为真值或待复核标注。下一步才决定各列最终写到哪里。
 
-Persist source-group-to-field mapping. This step assembles candidate rows; target typing and write rules are confirmed afterward.
+After submission, open the member for A from this job: left_value reads left:A-B8DB, right_value reads right:A-B8DB, and both source paths are listed. Pairing assembles a row and names its source columns. It does not create two items or assign ground-truth or review status. The next step sets each column’s final destination.
 
 **关联需求 / Related requirements**
 
-- IMP-COLLIDE-01 · 同键同字段冲突数 / Conflicting key-and-field assignments [口径联动 / Related behavior]：映射重叠会增加同键同字段冲突数。 / Overlapping mappings can produce same-key, same-field collisions.
+- IMP-COLLIDE-01 · 同键同字段冲突数 / Conflicting key-and-field assignments [口径联动 / Related behavior]：核对哪一个键下的哪些文件同时占用了同一列。 / Inspect which files under each key competed for the same column.
+- IMP-MAPCOL-01 · 指定一个来源字段的保存去向 / Map an input field to its destination [触发目标 / Opens]：组行后，再把来源列写入目标子集的字段；标注对象和用途在字段设置中核对。 / After assembly, map the source columns into the destination subset and check annotation targets and purposes in field settings.
 
 ### IMP-PREVIEW-01 · 只查看缺配或冲突的组合 / Show only incomplete or conflicting pairs
 
@@ -6706,9 +7024,9 @@ Identify the exact inference run or existing annotation field under review witho
 
 **选项规则与联动交互 / Options and behavior**
 
-按来源标识切换并清除旧层的类别、属性和置信度选择；仅列当前版本、子集可读取的层。
+仅列当前版本、子集可读的来源。两个任务可以使用同一结果层名称；按任务号切换，并清除上一任务的类别、属性和置信度条件。下钻只打开所选任务的命中成员。
 
-Switch by source identifier and clear class, attribute and confidence choices from the previous layer. List only readable layers for the version and subset.
+List readable sources for the current version and subset. Two tasks may use the same result layer name. Switch by task ID, clear the previous class, attribute and confidence filters, and open only the matching members of the selected task.
 
 **查询过滤规则 / Query semantics**
 
@@ -6826,11 +7144,16 @@ Clear class, attribute, split, confidence and other active criteria together. Ke
 
 **功能说明 / Purpose**
 
+在 PRE-ROAD-001 选红车 14 框 / 13 图后再选重度遮挡，按命中名单回到浏览页应只看到 road_000043。JSONL 里的 layer_id、target_field、sample_id、instance_id 和 attributes 对应这张图的这个框，跨任务即便图名相同也不可替换。此处回查只说明检测到该属性组合；判漏检须对照独立真值。
+
+For PRE-ROAD-001, filter red vehicles (14 boxes in 13 frames), then heavy occlusion. Browsing the hit list should show only road_000043. In JSONL, layer_id, target_field, sample_id, instance_id and attributes identify that box on that frame. A same-named frame in another run does not replace the source. This proves the detector returned this combination; a missed detection requires independent truth.
+
+**入口状态与点击交互 / Availability and activation**
+
 把实例级统计落到可逐条检查的样本，使复核者能定位原图、文本或预测对象。
 
 Turn instance-level statistics into reviewable samples with access to the original image, text or predicted object.
 
-**入口状态与点击交互 / Availability and activation**
 
 携带来源层、版本、子集、划分、去重样本名单及每条首个匹配实例；清除不相干的旧查询和选择，零命中不回退为全量。
 
@@ -6846,18 +7169,29 @@ Carry layer, version, subset, split, deduplicated sample IDs and the first match
 
 **功能说明 / Purpose**
 
+道路重遮挡红车的下载文件中，meta 标出 dataset_id、version、subset、split、task_id、layer_id、target_field、ontology 及 applied_filters。coverage.total_samples=48 / total_instances=83 是来源覆盖；matched_instances=1 / matched_samples=1 才是筛后值。objects、cross_tabs 等表是聚合结果，不能从中虚构漏检对象或确定人工复核决定。
+
+In the download for heavily occluded red vehicles, meta identifies the dataset_id, version, subset, split, task_id, layer_id, target_field, ontology and applied_filters. coverage.total_samples=48 and total_instances=83 describe source coverage; matched_instances=1 and matched_samples=1 describe the filtered hit. Aggregates in objects and cross_tabs cannot identify an undetected object or establish a human verdict.
+
+**入口状态与点击交互 / Availability and activation**
+
 提供一份可复算的聚合结果，供研发确认当前数字来自哪个层、什么时间和哪些过滤条件。
 
 Provide a reproducible aggregate so reviewers can identify its layer, generation time and applied filters.
 
-**入口状态与点击交互 / Availability and activation**
 
 打开统计预览，包含格式版本、来源范围、覆盖、类别、属性和交叉计数；复制或下载时沿用这份预览，不混入其他运行。
 
 Show a preview containing schema version, scope, coverage, classes, attributes and cross-tab counts. Copy or download that same preview without mixing in another run.
 
+
+三条输入中，第一条返回两个 vehicle 实例，第二条正常返回 []，第三条没有返回。该模型层成功 2/3、有效空 1、未处理 1；vehicle 命中两实例、一成员。从命中名单返回只能看到第一条原 ID。不能把两框计成两份人工标注。
+
+Of three inputs, the first returns two vehicle objects, the second returns [] successfully and the third has no output. This model layer has two successes out of three, one valid empty and one unprocessed item. Vehicle matches two instances on one member. Opening the matched set must return only the first ID. Neither object is a human label.
+
 **关联需求 / Related requirements**
 
+- RUN-HITS-01 · 在数据浏览中复核命中样本 / Review matching samples in Browse [触发目标 / Opens]：用命中成员表核对实例统计的样本分母。 / Check distinct member IDs against the instance counts.
 - RUN-FACTS-01 · 导出命中标注实例明细 / Export matching annotation instances [口径联动 / Related behavior]：需要追溯聚合中的单个目标时应查看实例明细。 / Use the instance-level export to trace individual targets behind an aggregate.
 
 ### RUN-FACTS-01 · 导出命中标注实例明细 / Export matching annotation instances
@@ -7042,9 +7376,14 @@ Build a query over fields, media properties or a particular run within the curre
 
 **入口状态与点击交互 / Availability and activation**
 
-展开时保留已有条件，尚无条件时提供一个空行。折叠只收起编辑区，不把未完成的条件用于当前样本表。
+条件为空时先选字段，再选运算符和取值。客服集 zh、全部划分：priority > 4 的预览为 240，应用前列表仍为 1,200；应用后取 240，清空后回到 1,200。已知 370 px 浮层裁切条件行；验收要求在 1280 和 1440 宽的中英文画廊无须横滚即可选择字段、运算符及上下界。
 
-Preserve existing predicates when opened and start with one blank row if none exist. Collapsing never applies an unfinished predicate.
+Start a blank condition by choosing a field, then an operator and value. In support/zh, all splits, priority > 4 previews 240 while the list still contains 1,200. Apply to show 240 and clear to restore 1,200. The frozen 370 px popover clips the condition row. Acceptance: both English and Chinese galleries at 1280 and 1440 px allow field, operator and both range endpoints to be edited without horizontal scrolling.
+
+
+同一范围分别预览 AND 与 OR，再以有值、缺失、恰在上下界的记录验算区间；换字段后撤销旧字段不适用的值或操作符。浮层可见性另属界面验证，正文不能代替修复。
+
+Preview AND and OR separately in the same scope. Verify missing, interior and boundary values, and invalidate an incompatible value or operator when the field changes. Text does not resolve overlay clipping.
 
 **关联需求 / Related requirements**
 
@@ -7490,11 +7829,16 @@ Read the reasons actually produced for that row. Do not infer individual failure
 
 **功能说明 / Purpose**
 
+道路 day 的列表入口默认预测字段是 pred_yolov8，并非刚在统计中查看的任务。把预测改为 task:PRE-ROAD-001，选 gt_detections，核对两侧独立后再检查。240 条中 45 条可执行，195 条缺材料；保留原因策略可以提交，要求所有输入就绪则阻止提交。切换来源后必须重做独立性确认与检查。
+
+The day task-list wizard defaults to field pred_yolov8, not the task viewed in statistics. Change to task:PRE-ROAD-001, select gt_detections and check independent provenance before preflight. Of 240 inputs, 45 are usable and 195 lack material. Retaining reasons allows a partial run; requiring all inputs ready blocks submission. A source change requires fresh independence acknowledgement and checks.
+
+**入口状态与点击交互 / Availability and activation**
+
 在执行前重新核验输入范围和预测、评价材料是否仍然有效，防止用过期预检启动任务。
 
 Revalidate the scope, predictions and evaluation material immediately before running so stale preflight does not authorize a job.
 
-**入口状态与点击交互 / Availability and activation**
 
 点击后使用当前配置重算三类样本数量和配置错误。有配置错误则保持未通过；每次检查后都要求重新确认范围。
 
@@ -8216,9 +8560,9 @@ Choose who can access the dataset or give a teammate a direct link to the curren
 
 **入口状态与点击交互 / Availability and activation**
 
-数据集标题右侧显示“分享”。没有管理权时禁用并说明当前账号不在管理范围。点击打开“分享与权限”，带入现行访问范围、管理范围和当前定位；关闭返回原页面。打开或复制链接都不会授予权限。
+数据集标题右侧显示“分享”。只读成员只能复制当前可读版本的链接或获取二维码，不能编辑授权。点击打开“分享与权限”，带入现行访问范围、管理范围和当前定位；关闭返回原页面。打开或复制链接都不会授予权限。
 
-Share appears beside the dataset title. Disable it for users outside the management scope and explain why. Open Sharing & Permissions with current grants and location. Closing returns to the same page. Opening or copying a link grants no access.
+Share appears beside the dataset title. Readers may copy a link or obtain its QR code for a readable version, but cannot edit grants. Open Sharing & Permissions with current grants and location. Closing returns to the same page. Opening or copying a link grants no access.
 
 **关联需求 / Related requirements**
 
@@ -8230,27 +8574,27 @@ Share appears beside the dataset title. Disable it for users outside the managem
 
 **功能定位与业务目标 / Business objective**
 
-由有管理权的成员决定团队或外部读者能否访问已发布的数据；设置覆盖整个数据集，包括未来版本。
+管理员保存整份数据集的读者与管理者范围。分享链接只定位到数据集、版本、子集、划分；接收人打开时按自己的身份和当时生效的授权重新判断。
 
-Let a dataset manager decide who may read released data. The policy applies to the entire dataset, including future versions.
+A manager saves the dataset’s read and management scopes. The shared address identifies a dataset, version, subset and split. Evaluate the recipient’s own identity and current grants whenever they reopen it.
 
 **前置条件与完整交互规则 / Prerequisites and interaction**
 
-管理范围可选指定成员或整个租户；访问范围还可选公开。选择公开时要求有效许可证并确认拥有来源授权，缺少任何一项则留在表单并提示补齐。仅有读取权的人不能查看草稿。保存成功关闭面板并提示权限已更新。
+由租户成员可读改为指定用户，保存后同一读者打开原 V1.0 地址：未获授权时不给出行、成员数或草稿摘要；把该读者明确加入名单后，同一地址才可显示 V1.0。移除读权后若还有独立有效的管理授权，按剩余权限访问。草稿不因为能读发布版而开放。
 
-Management can be limited to named members or the tenant. Read access can additionally be public. Publishing access requires a valid license and confirmation of redistribution rights; keep the form open if either is missing. Readers cannot view drafts. Close and confirm after a successful save.
+After changing workspace-wide access to named users, an unlisted reader opening the same V1.0 link must see neither rows, counts nor a draft summary. Explicitly add the reader and that same address opens V1.0. Removing a read grant leaves any independently valid manager grant in effect. Read access to a release does not open its draft.
 
 **数据变更与后端接口契约 / Data changes and API contract**
 
-PUT /api/v1/datasets/{datasetId}/sharing：access_scope (enum: named, tenant, public) 决定读者范围；management_scope (enum: named, tenant) 决定管理范围；rights_confirmed (boolean) 仅公开时必为真。服务端校验管理权与许可证，403 拒绝无权写入，422 返回公开条件缺失；两种失败均保留旧策略。200 返回已保存的两项范围，重复提交相同策略不重复授予权限。
+保存前重验管理权；公开还需许可证及来源授权确认。取消或校验失败保留旧设置。重开分享检查管理与访问两份名单。本机只保存当前策略，不迁移旧发布记录；跨租户鉴权、缓存失效和撤权传播需身份服务验证。
 
-PUT /api/v1/datasets/{datasetId}/sharing accepts access_scope (named, tenant or public), management_scope (named or tenant) and rights_confirmed (boolean; required true for public access). Verify management authority and the license. Return 403 for missing permission or 422 for unmet public-access conditions without changing the policy. Return 200 with both saved scopes. Repeating identical settings creates no duplicate grants.
+Recheck management access at save. Public sharing also requires a license and redistribution consent. Canceling or failing validation keeps the previous policy. Reopen the form to verify both lists. This demo saves the current policy without migrating historical releases; tenant isolation, cache invalidation and revocation propagation require identity-service tests.
 
 **业务状态流程与领域对象关系 / State transitions and entity relationships**
 
-保存 → 检查管理权 → 非公开直接校验范围；公开再校验许可证与授权确认 → 事务更新策略 → 刷新可见范围。数据集（Dataset）1 : 1 分享策略（SharingPolicy）；数据集 1 : N 数据集版本（DatasetVersion），只读用户只可读取已发布版本。
+工作空间权限是上限；指定读者须能核对为某一账户，单凭同空间的 reader 角色不构成个人授权。缺身份、跨空间无权、同名无法消歧时，显示统一的不可访问状态或要求登录。
 
-Save → check management access → validate scopes; for public access also verify license and confirmation → commit policy → refresh visibility. One Dataset has one SharingPolicy and many DatasetVersions. Read-only users see released versions only.
+Workspace roles bound what a grant can permit. A named-reader grant must resolve to an account; an in-space reader role alone is insufficient. Missing identity, an inaccessible workspace or an ambiguous name yields a generic denial or sign-in prompt.
 
 **关联需求 / Related requirements**
 
@@ -8288,9 +8632,9 @@ Count live samples in the selected version regardless of the browser page size.
 
 **展示格式与交互表现 / Display and behavior**
 
-显示非负整数并使用千分位。空版本显示 0；只读卡片，不打开样本详情。
+显示非负整数并使用千分位。页头与本版卡片取同一版；草稿显示该版最近更新时间，发布版显示快照发布时间。初始道路 V1.0 为 240 条、1 个子集；V1.1 发布后为 360/2，下一草稿新子集加一条才为 361/3。切换中也不能出现小数。
 
-Display a nonnegative integer with thousands separators. An empty version shows 0. The card does not open a sample.
+Display a nonnegative integer with thousands separators. Use the same version for the heading and card. Show the latest draft update or the selected release’s publication time. Road V1.0 has 240 members in one subset; released V1.1 has 360 in two. Only the next draft reaches 361 in three after an import. Counts remain integers while switching.
 
 **数据来源与计算口径 / Source and calculation**
 
@@ -8554,9 +8898,15 @@ Use an existing sample as the reference for retrieval over the field combination
 
 The action beside the sample number starts a query with the sample ID and no single-field restriction. Show indexed fields in the hint when known; allow result count adjustment in search. Starting a query neither copies the sample nor writes annotations.
 
+
+两个参考是两条独立的成员 ID；只有二者在当前范围内且都被同一索引覆盖，才用它们的向量均值排序。任一参考缺失时保留两条 ID 和检索设置，暂停出分；补建后返回检索仍用原两条。明确移除其中一条后才改用单参考。排除自身只排除仍选中的 ID，同内容的第三条可以返回。
+
+Two examples are two distinct member IDs. Rank by their mean representation only if both belong to this scope and both have vectors in the chosen index. If either is missing, retain both IDs and the query settings and withhold scores. Returning after a build uses both original examples. Use one example only after the user removes the other; excluding the examples must not exclude a third ID with identical content.
+
 **关联需求 / Related requirements**
 
-- BRW-SIM-02 · 按指定字段查找相似数据 / Find neighbors by one field [口径联动 / Related behavior]：如果只想按一张图或一段文本比较，需改用具体字段上的入口。 / Use the field action instead when only one image or text value should drive the comparison.
+- SIM-INDEX · 按实际索引字段解释相似结果 / Identify what the selected index compares [上游数据 / Data source]：整条参考使用所选索引的实际输入组合。 / The chosen index supplies the actual inputs for whole-row comparison.
+- SIM-LIMIT · 限制返回的近邻条数 / Limit the number of neighbors [口径联动 / Related behavior]：结果默认最近 20 条，可即时缩小。 / Start with the nearest 20 and narrow the cap immediately.
 
 ### BRW-SIM-02 · 按指定字段查找相似数据 / Find neighbors by one field
 
@@ -8564,19 +8914,19 @@ The action beside the sample number starts a query with the sample ID and no sin
 
 **功能说明 / Purpose**
 
-仅用点击的文本或媒体字段作为参考，避免其他字段掩盖要比较的内容。
+从具体字段发起相似检索，保留样本身份与触发字段名；用户需要知道排名究竟用了哪些内容。
 
-Restrict the reference to the selected text or media field so unrelated values do not influence the comparison.
+Start a similarity search from a specific field while retaining the sample identity and triggering field. The reviewer needs to know which inputs actually determined the ranking.
 
 **入口状态与点击交互 / Availability and activation**
 
-在支持语义比较并有有效值的字段旁显示找相似。点击带入当前样本标识和精确字段名；不支持的类型不显示入口，空值不执行查询。不得静默替换成整条样本搜索。
+探索 §3.1.5.5：字段入口只用该字段的单字段索引。冻结前版 image 曾使用 image+caption+source；候选只接受字段列表恰为 [image] 的索引。没有时保留参考，提示准备 image，不能展示组合排名。
 
-Offer similarity on supported fields with usable values. Pass both the sample ID and the exact field name. Omit unsupported types and never submit an empty reference or silently substitute whole-sample retrieval.
+Exploration §3.1.5.5 requires a single-field index for the initiating field. The prior image entry used image+caption+source. The candidate accepts only [image]; otherwise retain the reference and offer image preparation, without a composite ranking.
 
 **关联需求 / Related requirements**
 
-- BRW-SIM-01 · 以整条样本查找相似数据 / Find neighbors of a sample [口径联动 / Related behavior]：整条入口不携带字段限制；两个入口共享样本标识但比较范围不同。 / Both actions use the same sample identity; only the field action restricts the comparison.
+- SIM-INDEX · 按实际索引字段解释相似结果 / Identify what the selected index compares [上游数据 / Data source]：索引输入决定能否把结果解释为纯单字段结果。 / Index inputs determine whether results can be described as single-field.
 
 ### BRW-AUDIO-03 · 录音回放倍速 / Recording playback speed
 
@@ -8702,9 +9052,9 @@ Show how many samples match before acting on a batch.
 
 **展示格式与交互表现 / Display and behavior**
 
-结果列表上方显示整数、版本、草稿或发布状态与修订号；条件尚未应用时独立显示提示。翻页不会改变命中数。
+结果列表上方显示整数、版本、草稿或发布状态与修订号；草稿使用实际保存的修订；发布版本读取封存时的修订，历史缺失时写明未记录。刷新、另开标签或从回执查看不会修改修订。未应用条件另作提示，翻页不改变命中数。
 
-Show the integer count above the list with version, draft/release status and revision. Flag unapplied conditions separately. Pagination does not change the total.
+Show the integer count above the list with version, draft/release status and revision. Show the saved draft revision or the revision captured at publication. Identify missing historical revisions explicitly. Refreshing, opening a tab or following a receipt does not change the revision. Flag unapplied filters separately; paging does not change the count.
 
 **数据来源与计算口径 / Source and calculation**
 
@@ -8788,19 +9138,19 @@ Scope to version and subset and exclude deleted rows. All counts the remainder; 
 
 **功能说明 / Purpose**
 
-在字段文字匹配、语义描述、媒体相似检索与字段等值查询之间选择。
+按关键词、文本描述或参考媒体查找样本。
 
-Choose among literal search, semantic descriptions, media similarity and field equality.
+Find samples by keyword, text description or reference media.
 
 **选项规则与联动交互 / Options and behavior**
 
-默认关键词。切换到语义或媒体时选择与输入、目标字段兼容的索引；没有可用索引时展示配置和原因。SQL 与关键词不要求索引，切换方式本身不会提交新查询。
+默认关键词。切换到语义或媒体时选择与输入、目标字段兼容的索引；没有可用索引时展示配置和原因。关键词搜索不要求索引，切换方式本身不会提交新查询。
 
-Default to keyword search. For semantic or media search, select an index compatible with input and target fields. Show configuration and the reason when none is usable. SQL and keyword searches need no vector index. Changing method does not submit a new query.
+Default to keyword search. For semantic or media search, select an index compatible with input and target fields. Show configuration and the reason when none is usable. Keyword search needs no vector index. Changing method does not submit a new query.
 
 **关联需求 / Related requirements**
 
-- BRW-QUERY-02 · 输入样本检索条件 / Enter a sample query [口径联动 / Related behavior]：输入框按选中的方式提示描述文本、媒体地址或等值条件。 / The input prompts for a description, media address or equality condition according to this choice.
+- BRW-QUERY-02 · 输入样本检索条件 / Enter a sample query [口径联动 / Related behavior]：输入框按选中的方式提示关键词、描述文本或媒体地址。 / The input prompts for a keyword, description or media address according to this choice.
 
 ### BRW-QUERY-02 · 输入样本检索条件 / Enter a sample query
 
@@ -8808,15 +9158,15 @@ Default to keyword search. For semantic or media search, select an index compati
 
 **功能说明 / Purpose**
 
-在当前浏览范围中输入样本编号、关键词、自然语言描述、媒体地址或等值表达式。
+在当前浏览范围中输入样本编号、关键词、自然语言描述或媒体地址。
 
-Enter an item identifier, keyword, description, media address or equality expression for the current browse scope.
+Enter an item identifier, keyword, description or media address for the current browse scope.
 
 **选项规则与联动交互 / Options and behavior**
 
-输入时保留草稿，回车等同搜索。媒体模式可粘贴参考图替换地址；SQL 支持已有字段如 split = 'train'，不接受任意语句。无效输入保留供修改，不清空现有结果。
+输入时保留草稿，回车等同搜索。媒体模式可粘贴参考图替换地址。无效输入保留供修改，不清空现有结果。
 
-Retain the draft while typing; Enter is equivalent to Search. Media mode accepts a pasted reference image instead of a URL. SQL accepts equality on an existing field such as split = 'train', not arbitrary statements. Preserve invalid input and current results for correction.
+Retain the draft while typing; Enter is equivalent to Search. Media mode accepts a pasted reference image instead of a URL. Preserve invalid input and current results for correction.
 
 **关联需求 / Related requirements**
 
@@ -8834,9 +9184,9 @@ Apply the pending input so the sample list and result count refer to the same qu
 
 **入口状态与点击交互 / Availability and activation**
 
-关键词可用空串清除。语义检索要求兼容索引、有效输入及 1–10000 的整数上限；媒体读取中禁用。SQL 字段不存在时给出合法示例；相似查询成功后回第一页按相似度排列。
+关键词可用空串清除。语义检索要求兼容索引、有效输入及 1–10000 的整数上限；媒体读取中禁用。相似查询成功后回第一页按相似度排列。
 
-An empty keyword clears literal search. Semantic search needs a compatible index, valid input and an integer limit from 1 to 10,000. Disable submission while media loads. Show a valid example for unknown SQL fields. A successful similarity query starts on page one ordered by similarity.
+An empty keyword clears literal search. Semantic search needs a compatible index, valid input and an integer limit from 1 to 10,000. Disable submission while media loads. A successful similarity query starts on page one ordered by similarity.
 
 **关联需求 / Related requirements**
 
@@ -9546,13 +9896,14 @@ Check the sample’s origin and which released versions contain it to identify t
 
 **入口状态与点击交互 / Availability and activation**
 
-打开来源页签保留当前样本；列出命中该样本标识的发布快照，无发布成员时提示当前草稿成员。草稿删除是单独操作，打开来源不会执行。
+打开来源页签保留当前样本；列出命中该样本标识的发布快照，无发布成员时提示当前草稿成员。草稿删除是单独操作，打开来源不会执行。按成员 ID 展示成功导入作业的版本、子集、源路径及已登记的行号；当前划分可能已变。平台桶允许同键原件分别被消费：只在提交行的对象编号、桶和键与该作业固定清单唯一对应且没有矛盾时显示源对象 ID。源对象版本取固定输入明确登记的版本；没有则显示“未记录”，不用目录修订标签、路径、摘要或目标数据集版本补值。成员自带标记与作业凭据分列，缺成功收据不猜作业或对象。
 
-Open Source without changing the active sample. List released snapshots that contain its ID; indicate draft membership when none do. Draft deletion is a separate action and never runs on entry.
+Open Source without changing the active sample. List released snapshots that contain its ID; indicate draft membership when none do. Draft deletion is a separate action and never runs on entry. For this member ID, show the successful import job’s version, subset, source path and recorded row number. The member’s current split may have changed. Two managed objects can share a key: show the source object ID only when the submitted row’s object ID, bucket and key uniquely match the job’s fixed file list without conflict. Show the object version recorded in that input, or “Not recorded” if absent. The catalog revision label, path, digest and dataset version cannot supply it. Keep the member’s own label separate; without a successful receipt, do not infer a source job or object.
 
 **关联需求 / Related requirements**
 
 - OVW-VER-01 · 切换数据集版本 / Switch dataset version [口径联动 / Related behavior]：版本选择决定当前打开的记录，来源页签则解释其跨版本归属。 / Version selection sets the active record; Source explains its membership across versions.
+- OVW-ACT-02 · 查看此数据集的完整操作记录 / Open the full dataset activity history [口径联动 / Related behavior]：在操作记录核同一来源作业。 / Use activity history to verify the same source job.
 
 ### BRW-INFO-05 · 查看相似与重复排查入口 / Inspect similarity and duplicate checks
 
@@ -9596,8 +9947,14 @@ Show the stable identity separately from its display number. Update it whenever 
 
 Read the identifier from the selected version member, not from its file name, list position or pane order.
 
+
+从时间段或结节候选进入后，先核对查看器的成员 ID、字段与版本。预测框或阶段标签仍归原层；若该成员的图像或视频未加载，保留这些记录，但不能用上一成员画面证明当前帧有目标或没有目标。
+
+After opening an episode or nodule candidate, verify the member ID, field and version. A model box or phase label stays in its own layer. If the current image or video cannot load, keep the records; a previous member’s pixels establish neither presence nor absence in this frame.
+
 **关联需求 / Related requirements**
 
+- VWR-CT-04 · 按顺序切换 CT 切片 / Step through CT slices [口径联动 / Related behavior]：切换切片后重新核对当前成员的像素。 / Recheck this member’s pixels after switching slices.
 - BRW-NEXT-01 · 在详情中查看下一条样本 / Inspect the next sample [口径联动 / Related behavior]：切换样本后可通过此标识核实新的查看对象。 / After navigation, this identity verifies which sample is now under inspection.
 
 ### VWR-POSITION-01 · 样本查看窗格编号 / Pane position in the sample viewer
@@ -9802,8 +10159,15 @@ Jump to an instant in the sample to inspect its frame, caption or robot state to
 
 Allow dragging or keyboard adjustment from zero to the sample timeline end in fifty-millisecond steps. Move the playhead and synced panes together without editing annotation boundaries.
 
+**查询过滤规则 / Query semantics**
+
+在每秒 12 帧的具身样本上定位到 1 秒时，应核对本条第 12 帧的关节记录。若该帧缺失，曲线在此断开；保留同条前视、腕视与阶段标记，不用第 13 帧的读数填补，也不能仅凭阶段标记确定掉落时刻。
+
+At one second in a 12 fps episode, inspect frame 12 of that episode’s joint trace. If that frame is absent, leave a gap in the trace. Keep the front view, wrist view and phase annotation for the same episode; frame 13 cannot supply the missing reading, and a phase annotation alone does not establish when an object fell.
+
 **关联需求 / Related requirements**
 
+- BRW-ROBOT-07 · 关节随时间的轨迹 / Time-indexed joint trace [上游数据 / Data source]：回到同一条轨迹的帧号及原读数。 / Check the frame index and recorded values in this episode’s trace.
 - VWR-SEGMENT-01 · 按时间标注片段定位素材 / Seek to a temporal annotation [口径联动 / Related behavior]：从事件段跳转时应定位至同一时间轴上该段起点。 / Selecting an event segment must resolve to its start on this same timeline.
 
 ### VWR-CLOCK-05 · 调整同步播放速率 / Adjust synchronized playback speed
@@ -9985,6 +10349,71 @@ Offer only for a readable original PDF. Expand at the current page and collapse 
 **关联需求 / Related requirements**
 
 - VWR-PDF-02 · 查看下一页文档预览 / Inspect the next document page [口径联动 / Related behavior]：翻页会改变原件查看时使用的目标页码。 / Page navigation changes the source page opened for comparison.
+
+### MIN-ROBOT-01 · 查看具身失败轨迹证据 / Inspect failed robot episode evidence
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+从具身夹取失败候选直接进入该条轨迹的前视/腕部视频、夹取阶段与同步关节曲线，核对夹爪异常张开或工件掉落原因，无需切换版本或手动查找。
+
+Jump directly from the embodied grasp-failure shortlist to the episode’s front and wrist cameras, grasp phases and synchronized joint trace to inspect why the drop occurred without switching versions or searching manually.
+
+**入口状态与点击交互 / Availability and activation**
+
+按当前范围内失败结局筛出候选并以稳定样本标识列出（如 episodes_0003）。点击后按该标识打开样本查看器并保留当前版本与子集；关闭返回同一候选列表与同一标识，不修改原视频、标注或遥测数据。
+
+List in-scope failure candidates by stable sample ID (such as episodes_0003). Clicking opens the sample viewer on that exact ID while keeping the active version and subset; closing returns to the same shortlist and ID without editing video, annotations or telemetry.
+
+**关联需求 / Related requirements**
+
+- VWR-IDENTITY-01 · 查看器当前样本标识 / Identity of the sample being inspected [触发目标 / Opens]：打开样本查看器后以此稳定标识核对所查证的仍是同一条轨迹候选。 / In the viewer, this stable identity confirms the evidence belongs to the selected episode candidate.
+- BRW-ROBOT-05 · 轨迹执行结果 / Episode execution outcome [上游数据 / Data source]：具身失败候选按整条轨迹的执行结局字段筛出，复核时仍须核对原始相机与夹爪状态。 / Failure candidates are screened from episode execution outcome; verification still inspects the original cameras and gripper state.
+- VWR-ROBOT-01 · 在关节曲线上定位轨迹时刻 / Seek episode time on the joint trace [口径联动 / Related behavior]：进入样本详情并开启共享时间轴后，可在关节曲线上定位掉落瞬间。 / Inside the sample viewer with the shared timeline enabled, use the joint trace to locate the drop instant.
+
+### MIN-CT-01 · 查看 CT 漏检结节证据 / Inspect missed CT nodule evidence
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+从 CT 结节漏检候选直接进入对应轴位切片、真值与预测叠层及影像报告，逐条复核真值存在结节但预测为空的原因，无需切换版本或手动查找。
+
+Jump directly from the CT missed-nodule shortlist to the axial slice, ground-truth and prediction overlays and imaging report to review why a reference nodule was missed without switching versions or searching manually.
+
+**入口状态与点击交互 / Availability and activation**
+
+按当前范围内预测未检出状态筛出候选并以稳定样本标识列出（如 nodules_0003）。点击后按该标识打开样本查看器并保留当前版本与子集；关闭返回同一候选列表与同一标识，不修改切片、标注或报告原文。
+
+List in-scope missed-detection candidates by stable sample ID (such as nodules_0003). Clicking opens the sample viewer on that exact ID within the active version and subset; closing returns to the same shortlist and ID without editing slices, annotations or report text.
+
+**关联需求 / Related requirements**
+
+- VWR-IDENTITY-01 · 查看器当前样本标识 / Identity of the sample being inspected [触发目标 / Opens]：打开样本查看器后以此稳定标识核对所查证的仍是同一张切片候选。 / In the viewer, this stable identity confirms the evidence belongs to the selected slice candidate.
+- BRW-CT-09 · 切片检测核对状态 / Slice detection review status [上游数据 / Data source]：CT 漏检候选按当前版本的切片核对状态筛出，不把未运行预测混作漏检。 / CT miss candidates come from the version’s slice review status rather than unrun predictions.
+- VWR-CT-01 · 打开 CT 序列阅片窗 / Open the CT series viewer [口径联动 / Related behavior]：在样本查看器中可展开 CT 序列阅片窗调节窗宽窗位并逐片核对。 / In the sample viewer, expand the CT series viewer to adjust window width/level and step through slices.
+
+### VWR-ROBOT-01 · 在关节曲线上定位轨迹时刻 / Seek episode time on the joint trace
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+把前视、腕部相机画面与左右关节角度曲线按同一时刻对照，快速定位夹爪异常张开或工件掉落的瞬间。
+
+Correlate front and wrist camera frames with left and right joint-angle curves at the same instant to pinpoint an early gripper release or drop.
+
+**入口状态与点击交互 / Availability and activation**
+
+仅当该样本包含关节轨迹且当前阶段启用共享时间轴时显示。点击曲线按本轨迹时长定位共享时间并联动视频与帧读数；不会修改源遥测数据，也不会混入相邻轨迹的读数。
+
+Show when the sample contains a joint trace and the shared timeline is enabled in the active phase. Clicking seeks the shared clock within this episode’s duration and updates synced video and frame readouts without editing telemetry or borrowing adjacent episodes.
+
+**关联需求 / Related requirements**
+
+- BRW-ROBOT-07 · 关节随时间的轨迹 / Time-indexed joint trace [上游数据 / Data source]：曲线读取当前样本的有序关节轨迹字段，按时间戳对齐。 / The curve reads the sample’s ordered joint_trace field aligned by timestamp.
+- VWR-CLOCK-04 · 定位共享时间轴 / Seek on the shared timeline [口径联动 / Related behavior]：点击曲线与拖动共享时间轴操作的是同一条样本时钟。 / Clicking the trace and scrubbing the shared timeline operate on the same episode clock.
 
 ### BRW-DIST-01 · 数值列值域 / Numeric range
 
@@ -10252,8 +10681,15 @@ Locate another slice in the current review order and load its corresponding repo
 
 Constrain the position to the available slices and switch details by sample identifier. Preserve window settings but never reuse a previous slice’s boxes.
 
+**查询过滤规则 / Query semantics**
+
+同一序列从有图的成员切到缺图成员时，保留新 ID 和该条标注，立即清空旧像素并显示无法核对。窗口调节不补切片，也不产生“未见结节”的结论。返回有图成员才能重新读取该张灰度预览。
+
+When the next member in a series lacks a readable image, retain its ID and annotations, clear the previous pixels and say that the slice cannot be verified. Window adjustment cannot supply a missing slice or establish a negative finding. Returning to an available member reloads that member’s grayscale preview.
+
 **关联需求 / Related requirements**
 
+- VWR-IDENTITY-01 · 查看器当前样本标识 / Identity of the sample being inspected [口径联动 / Related behavior]：核实失败的是哪张切片，而非整套序列。 / Identify the unavailable member rather than declaring the whole series unreadable.
 - VWR-CT-01 · 打开 CT 序列阅片窗 / Open the CT series viewer [口径联动 / Related behavior]：序列顺序来自阅片窗当前允许查看的切片集合。 / The slice sequence is restricted to the viewer’s current review population.
 
 ### EVL-MODE-01 · 选择评价任务类型 / Choose the evaluation task
@@ -10302,15 +10738,26 @@ Offer compatible fields from this subset. Refilter both sources by their target 
 
 **功能说明 / Purpose**
 
+统计页的红车框只能说明检测器报出了什么。需要定量判断时，在评估页先核对范围（当前筛选或子集全部），选目标 screenshot，分别选 gt_detections 和任务 PRE-ROAD-001。用同一版本、样本和图像资源配对；另一摄像头 screenshot_right 即使同样有框也不能拼过来。参考若也是模型结果，只能作为示例对照。
+
+Red-vehicle statistics describe what the detector returned. To quantify error, choose filtered members or the entire subset in Evaluation, set screenshot as the target and pair gt_detections with PRE-ROAD-001 by version, sample and image resource. Boxes on screenshot_right cannot stand in for the target camera. A model-produced reference supports only an example comparison.
+
+**选项规则与联动交互 / Options and behavior**
+
+比较前先核对配对覆盖和合法空结果。缺预测不能整图记为漏检；独立参考有三个有效框、预测成功返回空数组时才可记 3 个 FN。用已保存的类别映射、置信度门槛与 IoU 门槛在同类框间一对一匹配：匹配算 TP，多余预测算 FP，剩余参考算 FN。改阈值后须按新配置读指标。
+
+Check pairing coverage and valid empty outputs first. A missing prediction does not make every reference a miss. A successful empty prediction against three valid reference boxes gives three FN. Apply the class mapping and confidence and IoU thresholds, matching same-class boxes one-to-one: matched pairs are TP, extra predictions FP and unmatched references FN. Recheck the metrics after changing thresholds.
+
+**查询过滤规则 / Query semantics**
+
 选择作为比较基准的人工真值或明确标识的替代参考，将两者的证据强度区分展示。
 
 Select the human ground truth or an explicitly identified substitute reference so their evidentiary strength stays clear.
 
-**选项规则与联动交互 / Options and behavior**
 
-优先选择属于同一资源的真值。没有独立真值时不得将相对另一份输出的一致度称作准确率；取消参考后撤下旧分数。
+优先选同资源明确可作真值的标注层。客服 V1.1 / zh 的 screenshot 有一个特许示例 PRE-DEMO-002，可用作参考，但指标只衡量相对它的差异。道路右图即使有右图预测也不能借左图真值。取消参考后撤下旧分数。
 
-Prefer ground truth for the same resource. Agreement with another output must not be reported as accuracy. Remove obsolete scores when the reference is cleared.
+Prefer an eligible truth layer on this asset. For support V1.1 / zh screenshot, PRE-DEMO-002 is an explicitly allowed example reference; the numbers measure differences from it only. Road right-camera predictions cannot borrow left-camera truth. Clearing reference removes stale scores.
 
 **关联需求 / Related requirements**
 
@@ -10322,11 +10769,27 @@ Prefer ground truth for the same resource. Agreement with another output must no
 
 **功能说明 / Purpose**
 
+重现同一批图的反例：先不映射，记录下面的对象计数；然后在类别映射把“车辆 car”对应 car、“行人 pedestrian”对应 pedestrian，保留阈值和 45 个配对成员，TP / FP / FN 改为 68 / 15 / 61。匹配增加不代表模型重跑变好，而是两侧类别现在可以配对。验收时同时保留修改前、后的映射。
+
+Try both readings of the same frames. Record the unmapped counts below, then map 车辆 car to car and 行人 pedestrian to pedestrian. Keep the thresholds and 45 paired frames unchanged: TP / FP / FN becomes 68 / 15 / 61. More matches here reflect aligned labels, not improved inference. Retain both mappings when comparing the results.
+
+**选项规则与联动交互 / Options and behavior**
+
+道路 V1.1 / day / 全部划分，使用 screenshot、gt_detections 和 PRE-ROAD-001。默认 IoU 0.50、置信度 0.25、未另设类别映射时，先读覆盖：240 条中可评 45，另 195 条缺预测；45 条中 4 条是成功的空预测。对象计数 TP / FP / FN 为 0 / 83 / 129，三个数的单位都是框，不是图。
+
+In Road V1.1 / day / all splits, choose screenshot, gt_detections and PRE-ROAD-001. With default IoU 0.50, confidence 0.25 and no class mapping, check coverage first: 45 of 240 frames are evaluable, 195 lack predictions and four of the 45 have valid empty predictions. Object totals TP / FP / FN are 0 / 83 / 129, all counts of boxes rather than frames.
+
+**查询过滤规则 / Query semantics**
+
+遇到零匹配，先读混淆矩阵两轴：参考标签 car 与任务标签“车辆 car”分列。位置相近不保证同类，核对本体和别名后再调整映射复算；统计图上的“红色且重遮挡”也不是一个评估类别。保存当前评估后，用原范围、来源、阈值和映射回查，不能拿另一套规则的数字验收。
+
+For zero matches, read both confusion axes: reference car and task label 车辆 car occupy different columns. Nearby boxes need not have matching class IDs. Check ontology aliases before changing the mapping and recalculating. Red plus heavy occlusion is a statistics filter, not an evaluation class. Reopen a saved evaluation using its original scope, sources, thresholds and mapping when reconciling the counts.
+
+
 在同一资源的多个模型输出之间选定本次待核对的一层。
 
 Choose which of several model outputs for the same resource to evaluate.
 
-**选项规则与联动交互 / Options and behavior**
 
 排除已选作参考的字段，只列兼容任务的预测。来源失效时保留待重选提示；逐样本区分缺失输出和有效空结果。
 
@@ -10442,9 +10905,9 @@ Offer known categories or low-cardinality string fields and fall back to split i
 
 **字段 / 指标说明 / Metric definition**
 
-比较检测器在严格固定的重叠门槛下，从高置信度到低置信度的整体表现。
+一个真值、两次同类预测都给 0.80，一中一误：合并后只有一个点，召回为 1、精确率为 1/2，本类平均精度为 0.5。查看曲线无需运行模型。正式对标前应锁定数据版本、并列分数处理、忽略标记、面积范围与每图保留框数；这里的数值不能当作标准 COCO 回执。
 
-Summarize detection quality across the confidence ranking at a fixed overlap of 0.50.
+One reference and a hit and a false alarm both scored 0.80 give one tied point at recall 1 and precision 1/2: class AP is 0.5. Inspecting the curve needs no model run. Before benchmarking, freeze the dataset version, tie handling, ignored objects, area ranges and per-image detection cap. This local score is not a COCO evaluation receipt.
 
 **展示格式与交互表现 / Display and behavior**
 
@@ -10578,19 +11041,801 @@ Require dataset management access, compatible reference and prediction sources o
 
 **数据变更与后端接口契约 / Data changes and API contract**
 
-提交到 POST /datasets/{datasetId}/versions/{version}/evaluations，携带子集、范围样本标识、来源修订、两项阈值、类别映射与切片维度。按提交键去重；在同一事务创建评价运行并登记四个派生字段修订。
+每次保存新建本浏览器的运行 ID。将原成员、可评价行的双方对象与计数、匹配配置、排除原因、总体指标及派生值一起持久写入，按此 ID 回读一致才显示已保存及该次运行链接。再次保存时撤下上次反馈；若本次被拒，只显示本次原因，不沿用旧成功提示。只读用户能读的指标仍可查看；保存权限或访问范围不足时，用当前界面语言说明。空间不足、写入失败或回读不能确认时显示原因，可重试；不覆盖同 ID 旧运行。同版本同子集的 eval.tp、fp、fn、iou 切到新修订。匹配 IoU 是该行正确匹配的平均值，无匹配为 null；不可评价行的四个值均为 null。没有观察到服务端提交、幂等键或事务保证。
 
-Submit subset, scoped sample identifiers, source revisions, both thresholds, label mapping and slice dimension to POST /datasets/{datasetId}/versions/{version}/evaluations. Deduplicate by submission key; commit the run and four derived-field revisions together.
+A save creates a new run ID in this browser. Commit the original membership, scored object pairs and counts, settings, exclusions, totals and derived values together. Show confirmation and the new run link only after a matching read by ID. Starting another save clears the previous outcome. If it fails, show only this attempt’s error. Read-only users may view metrics within their scope; explain write or access restrictions in the current interface language. Explain storage, write or readback failures and allow retry; never overwrite a previous ID. New revisions of eval.tp, eval.fp, eval.fn and eval.iou apply to this version and subset. Row IoU averages true matches and is null with none; all four values are null on unscorable rows. No server submission, idempotency key or transaction guarantee was observed.
 
 **业务状态流程与领域对象关系 / State transitions and entity relationships**
 
-校验失败 → 保留配置；保存成功 → 返回运行标识，切换同版本同子集的生效派生修订，旧运行仍可追溯。事务失败不得留下部分新列或成功回执。
+复测：保存道路评估，再展开历史对比，指标未变时差值为 0；改变阈值，应不再列出刚才的运行。刷新同一详情、在同源新标签打开、离开后从运行记录或已挂接回查任务进入，均须看到指定旧 ID 和旧计数。失效 ID 明示不可用，不以最新运行或任务内的子名单补全历史。客服替代参考保存为示例对照，不证明模型准确率。
 
-Invalid input → retain configuration. Success → return the run identifier and activate the new revisions within this subset and version while preserving older runs. Roll back partial columns and withhold success on failure.
+Retest by saving the road evaluation and opening its comparison. Unchanged defined metrics have zero delta. Change a threshold and the prior run should no longer qualify. Reload its detail, open it in another same-origin tab, reopen it from run history, and follow the formal review’s source link. All must show the same old ID and counts. An invalid ID must remain unavailable; neither a newer run nor the formal task’s subset can rebuild it. The support demo retains its example designation, not a claim of model accuracy.
 
 **关联需求 / Related requirements**
 
 - OVW-TAB-05 · 打开数据集运行记录 / Open dataset run history [触发目标 / Opens]：保存后可在运行记录按标识找回固定范围与当时指标。 / Run history retrieves the saved population and scores by the returned identifier.
+- MIN-ORIGIN-01 · 用来源评估重放所选样本 / Replay selected samples under their source evaluation [触发目标 / Opens]：从该运行重放计分成员，缺少旧快照则停止。 / Replay scored members of this run; stop when its historical snapshot is missing.
+
+### MIN-ORIGIN-01 · 用来源评估重放所选样本 / Replay selected samples under their source evaluation
+
+核心业务流 / Workflow
+
+**定位来源和所选名单 / Identify the origin and selected members**
+
+复核人员从检测矩阵、类别、切片或覆盖名单勾选样本，也可从保存运行的分组进入。同一事件可能涉及多个对象；任务输入是该分组内选中的唯一 ID。记录本次结果标识（LIVE 或 EVAL）、数据集、版本、子集、划分、评估总名单、分组名单和最终选择。换一条运行不能借用前一条的配置。
+
+A reviewer selects unique sample IDs from a detection cell, class, slice, coverage group or a saved run’s group. Object counts are not input counts. Retain the LIVE or EVAL identifier, dataset, version, subset, split, original population, result-group membership and selected IDs. Never borrow settings from another run.
+
+**用来源证据重算 / Replay source evidence**
+
+锁定当时的目标资源、参考与预测来源及逐样本输出、类别映射、阈值和匹配版本。按来源置信度顺序重算；逐样本 TP、FP、FN 必须与保存值相同才允许提交。新任务保留计数和证据，原评估不变；新预测或默认配置不能替代任一侧。示例参考仍标明非独立真值。
+
+Freeze the target asset, reference and prediction sources and outputs, class mapping, cutoffs and matching revision. Replay in source confidence order and compare TP, FP and FN per sample before allowing submission. Store evidence on a new task and leave the evaluation untouched. New predictions and defaults cannot replace either side. A demo reference keeps its non-independent designation.
+
+**两种入口的竞争小例 / Contested boxes at the two entry points**
+
+同类两参考框 x=.25、0，两预测框 x=.11、0，宽均为 .5，高 1，分数 .91、.82。置信度 .72、IoU .55 时，来源评估的高分 P1 选 R2（IoU≈.639），P2 对剩余 R1 的 IoU=1/3，结果为 1/1/1。独立新建同例也得到此数；回查仍须使用来源协议和对象。早期独立任务按全局最大 IoU 得到的 2/0/0 应照原记录显示。
+
+Two same-class references start at x=.25 and 0; two predictions at .11 and 0 score .91 and .82. All boxes have width .5 and height 1. At confidence .72 and IoU .55 the source evaluation gives R2 to P1 (IoU≈.639). P2 overlaps the remaining R1 by 1/3: 1 TP, 1 FP and 1 FN. A new independent task agrees here, but source review still uses its original rule and objects. An older independent result of 2/0/0 under global overlap ordering stays as saved.
+
+**核对完整来源运行 / Reconcile the complete source run**
+
+先核整次运行。结果标识只能指向一条运行；人口、可评和排除分组内不能有重复，分组须不重不漏地覆盖原人口。每个可评 ID 必须有且仅有一份当时的双方对象与计数。按原配置重算全部可评行，再核逐行和与历史 TP/FP/FN。若选 C，但未选 D 的结果已矛盾，同样停止；原详情照常可读，不重写历史。例：记录可评 2 条却仅列 1 条，应同时显示两数，不能用这 1 条代替全量。
+
+First establish the whole run. Resolve exactly one result ID. Require distinct members in the population and each coverage group; together the disjoint groups must account for the population. Each evaluable ID needs one saved pair of object lists and one set of counts. Replay every scored row and reconcile their sums with the historical TP/FP/FN. An inconsistency on D stops the review even if only C was selected. Keep history readable and unchanged. If two evaluable items were recorded but only one is listed, show both counts.
+
+**核对子名单及提交时的来源 / Check the selection and revalidate on submission**
+
+再核所选名单。假设五条中四条可评，整次为 2/3/2；从原分组只选 A 和 C，分别 1/1/1、0/1/0，所选应显示 1/2/1。核对页先列运行名称和标识、原范围/可评数、分组大小及所选 ID；全量和子名单使用各自的分母。正式创建前重新读取相同来源并核对，证据或配置变化须再确认。无快照、规则不识别、临时来源失效、范围错位或选中未计分行，说明原因，不改用当前默认。
+
+Then verify the selected members. With four scored items out of five and full totals of 2/3/2, selecting A (1/1/1) and C (0/1/0) from their group must show 1/2/1 for the selection. Before verification, show the run name and ID, original population and evaluable count, group size and selected IDs. Compare each population with its own totals. Re-read the same source before creating the task; changes require a new verification. Explain missing snapshots, unknown rules, expired live results, scope changes and unscored selections. Never substitute today’s defaults.
+
+**有计数但无原件 / Reproducible scores without the original asset**
+
+算数材料与人工原件分开验。只有框和逐行结果时，仍可显示已重算的计数；只要所选样本缺少目标图像在当时保存的资源引用，点名样本及字段，禁止提交人工复核。可返回原分组，只重选原件齐全的样本。若运行本身计数冲突，则回到原评估记录检查原名单和计数，重选行不会修复来源。不能取当前同名字段补缺。有引用时显示“尚未打开”。只在用户选择打开该样本时请求原图；同源返回 410 时点名字段和原址已移除，保留计数，可联系所有者修复后重试或重选。已发现图像不可读时不能据此提交。跨域若拿不到状态，只说明无法显示，不猜 HTTP 状态。正式任务区分已保存评估链接与 LIVE 临时来源。
+
+Separate score reproducibility from visual evidence. Saved boxes and row counts may still reproduce the numbers. If any selected item lacks the saved reference to its target image, name the item and field and block manual review. Offer to reopen the original group and select items with saved images. For contradictory run totals, link to the historical record to inspect its membership and counts; selecting a different row cannot repair the source. Do not fill the gap from a current field of the same name. A stored reference starts as not opened. Request the image only when the user opens that item. For a same-origin HTTP 410, identify the field and removed image, retain the counts and offer retry or reselection. A failed opening blocks submission. If a cross-origin image cannot display, do not guess its HTTP status. A formal task links to a saved evaluation; a LIVE source is explicitly temporary.
+
+**关联需求 / Related requirements**
+
+- EVL-SAVE-01 · 保存检测评价快照 / Save a detection evaluation snapshot [上游数据 / Data source]：已保存评估按自己的 ID 取证。 / Resolve a saved evaluation by its own ID.
+- MIN-MATCH-01 · 在同类对象间进行一对一匹配 / Match objects of one class one to one [口径联动 / Related behavior]：区分新建时的规则与来源保存的规则。 / Distinguish the new-task rule from the rule saved by the source.
+
+### MIN-FROMIDS-01 · 在当前选择内发起难例回查 / Start hard-case review for selected samples
+
+入口动作 / Entry action
+
+**从事件数到样本名单 / From object events to sample IDs**
+
+从检测矩阵进入数据浏览，先得到事件对应的去重样本，再选择要复核的 ID。道路示例背景→car 的 37 次误检来自 36 条样本，只勾 road_000007 时，难例向导的实际条数必须为 1。
+
+A detection cell opens Browse with distinct contributing samples. Select the IDs to review. The road fixture has 37 background-to-car false positives in 36 samples; choosing only road_000007 must give one actual mining input.
+
+**向导实际收到的范围 / The population sent to the wizard**
+
+有检测评估来源时打开固定配置的回查页，核对结果标识和所选条数；单标签混淆格、多标签、转写与分割等没有兼容检测匹配规则的结果只传样本名单，不显示“从评估回查”。普通浏览选择仍进入独立配置。没有运行权限不可发起。打开页面不会提交任务或确认真难例。
+
+A selection with a detection evaluation origin opens a locked replay. Verify the result ID and selected count. Single-label confusion cells, multilabel, transcription and segmentation results lack this detection rule: pass only the IDs to Browse and do not offer “Review from evaluation.” Ordinary selections still open independent setup. Run permission is required. Opening the page neither submits a task nor confirms a hard case.
+
+**关联需求 / Related requirements**
+
+- EVL-MATRIX-01 · 从混淆矩阵查看对象事件 / Inspect object events from a confusion cell [上游数据 / Data source]：矩阵提供事件涉及的名单，不代替人工选择。 / The matrix supplies contributing IDs, not a review decision.
+- MIN-ORIGIN-01 · 用来源评估重放所选样本 / Replay selected samples under their source evaluation [触发目标 / Opens]：打开来源、竞争规则和所选成员的核对。 / Verify origin, matching rule and selected members.
+
+### MIN-REFCHECK-01 · 核对参考的来源和覆盖范围 / Verify reference provenance and coverage
+
+表单配置 / Form field
+
+**核对谁提供了什么标注 / Verify provenance and coverage**
+
+运行人须核对参考由谁标注、覆盖哪些类别和哪些输入。另一列、另一模型或默认选中的字段都不能证明参考独立。部分标注不算完整；若无法核实，先补材料，不用未标区域计算漏检。
+
+Before running the task, check who supplied the reference and which inputs and classes it covers. A separate column, another model or a suggested field does not establish independence. If coverage is partial, obtain a complete reference before counting misses.
+
+**何时需要重新确认 / When confirmation becomes stale**
+
+确认只属于这份名单、输入、预测来源和参考配置。确认后从预测字段 A 改到 B，再回到本步，勾选应清空；检查配置应要求重新确认，不能提交。打开说明不算确认。生产服务在提交时还应核验来源修订与运行权限；复用历史配置创建新任务，不能继承历史确认。
+
+The acknowledgement belongs to the selected members, target, prediction source and reference settings. Confirm field A, switch to B and return: the box must be clear and preflight must prevent submission until the operator confirms again. Reading help does not count. At submission the service should check source revisions and run permission; a reused task needs its own acknowledgement.
+
+**空标注与缺参考 / Empty annotation versus missing reference**
+
+已核实的空参考 [] 表示确实没有目标，仍可计算额外预测。缺参考、缺帧或缺资源定位不能靠勾选补齐；核对原样本后修正来源，再建任务。原报告按原任务号保留。
+
+A verified empty reference means no target was annotated and can support a false-positive count. Checking the box cannot recover a missing reference, frame or asset identity. Correct the source and create another run; the original report stays under its own ID.
+
+**关联需求 / Related requirements**
+
+- EVL-COVER-03 · 仅参考不可用 / Only the reference is unusable [口径联动 / Related behavior]：缺失参考应进入覆盖排除组，而不是误检分母。 / A missing reference is a coverage exclusion, not a false-positive denominator.
+
+### MIN-KEEP-01 · 先按预测置信度保留对象 / Retain predictions before matching
+
+表单配置 / Form field
+
+**保留哪些预测 / Which predictions survive**
+
+只筛预测，不删参考。下限 0.25 时，0.249 的框不参与任何配对或误检计数，0.25 的框保留。若被删框是唯一可能检测，留下的参考计一个漏检。
+
+Filter predictions only. At 0.25, a box scoring 0.249 cannot match or count as a false positive; exactly 0.25 survives. If the discarded box was the only possible match, its reference becomes one miss.
+
+**无分数与无返回 / Unscored boxes versus missing output**
+
+已有预测没有分数时，用阈值无法判断是否保留，该条不可评价。可显式勾选保留全部预测，绕过置信度下限，不补分；有分对象先按分数降序，无分或 null 对象随后按原顺序处理。无效或越界分数不算缺分。合法空预测仍可计数；缺整个预测结果或参考不能由此选项补齐。无参考筛选不变。
+
+With a cutoff, an existing prediction without a score makes that item unscorable. Explicitly choosing Keep all bypasses the cutoff without inventing scores. Scored objects go first in descending order, then missing or null scores in input order. Invalid or out-of-range values are not missing scores. An empty array is valid; this option cannot supply missing predictions or references. Reference-free filtering is unchanged.
+
+**关联需求 / Related requirements**
+
+- MIN-MATCH-01 · 在同类对象间进行一对一匹配 / Match objects of one class one to one [上游数据 / Data source]：保留的预测才可争用参考对象。 / Only retained predictions can compete for a reference.
+
+### MIN-MATCH-01 · 在同类对象间进行一对一匹配 / Match objects of one class one to one
+
+表单配置 / Form field
+
+**判断一个框是否命中 / Decide whether a box matches**
+
+在同帧、同资源、同类别内比较。矩形框交集面积除以并集面积，达到门槛即合格；一个同类半宽框与单位框的 IoU 为 .5，在 .5 门槛可以配对。图外框单列原值，不拿两个相同的非法位置制造一次命中。
+
+Compare only within the same frame, asset and mapped class. Box IoU is intersection area divided by union area; equality qualifies. A half-width box inside a unit box matches at .5. Keep off-image boxes separately, even if both sides have the same invalid coordinates.
+
+**两个预测争同一参考 / Resolve competing predictions**
+
+每个保留的预测按分数从高到低选择尚未使用、IoU 最大的合格参考。同分保留预测原顺序；同 IoU 取靠前的参考。配对保留两端原下标和 IoU，业务人员按任务号回读；历史没有配对细目时只展示原计数，不用新算法倒推。
+
+Each retained prediction, highest confidence first, takes the unused qualifying reference with greatest IoU. Keep prediction order for tied confidence and reference order for tied overlaps. Save original indices and IoU. A historical report without assignments shows its recorded counts; do not invent pairs with a newer algorithm.
+
+**实例掩码如何比较 / Compare instance masks**
+
+实例分割比较同网格前景，不用包围框替代。二值 [[1]] 对 [[1]] 可以匹配；未声明编码的 [[-1]] 对 [[255]] 不能据此认定前景相同。生产接入须声明非二值前景及忽略值，解释不了则不评价，补齐说明后另跑。当前本地演示按非零判断的旧算例可能给 1，只能作为差异反例。
+
+Instance masks compare foreground on a common grid, not their bounding boxes. Binary [[1]] versus [[1]] can match. Undeclared [[-1]] versus [[255]] cannot establish shared foreground. Production inputs must declare foreground and ignore values for nonbinary masks; leave the score unavailable until the encoding can be interpreted. The local nonzero convention can return 1 in this example; that is a counterexample, not an accepted interpretation.
+
+**关联需求 / Related requirements**
+
+- EVL-IOU-01 · 设置检测框匹配阈值 / Set box overlap for matching [口径联动 / Related behavior]：比较两次运行前核对各自保存的门槛、规则和对象范围。 / Check the saved cutoffs, rule and object scope before comparing runs.
+
+### MIN-PCOORD-01 · 解释预测框的坐标单位 / Interpret prediction box units
+
+表单配置 / Form field
+
+**把预测换算到共同图像 / Normalize predicted boxes**
+
+选择预测原有的 xywh 单位。像素框须由预测对象或其结果容器声明来源图像宽高；两处都缺时，提示补声明，目标资源的 200×100 不能代填。两图均为 200×100 时，[20,10,40,20] 与参考 [.1,.1,.2,.2] 完全重合。尺寸不同时，按所引变换核对来源、目标和参数；同一标识一条记录横移 0、另一条横移 70，就无法唯一还原，两条都不用。
+
+Choose the original xywh units. For pixel boxes, read the source width and height from the prediction object or its container. If neither declares them, request those dimensions; a 200×100 target does not establish the source size. When both images are 200×100, [20,10,40,20] exactly matches [.1,.1,.2,.2]. If sizes differ, verify the referenced transform against both images. Two records with the same ID and horizontal offsets of 0 and 70 give two possible positions; use neither.
+
+**帧号和资源序号 / Frame and asset identity**
+
+多资源按资源序号、视频按帧号配对；缺标识不能据此认定目标相同。越界或不能对齐的预测单列对象编号、原框和原因，不裁剪。若唯一预测越界，该成员不计命中、多报或漏检；只有有效的空预测列表才表示没有预测对象。若另有合法框，照常匹配合法框。运行人可补正来源尺寸或变换记录后另建任务；旧报告仍保留原证据。
+
+Match the asset index for a resource list and the frame for video; missing identifiers do not prove identity. List each off-image or unalignable prediction with its ID, original box and reason. Never clip it. If the only prediction is off-image, record no hit, false positive or miss for that member. An actual empty prediction list means no objects were predicted. If a valid box remains, match it normally. The operator can correct the source dimensions or transform record and start a new run; earlier reports retain their evidence.
+
+**关联需求 / Related requirements**
+
+- MIN-RCOORD-01 · 解释参考框的坐标单位 / Interpret reference box units [口径联动 / Related behavior]：另一侧的标注可独立使用归一化或像素坐标。 / The other side may independently use normalized or pixel coordinates.
+
+### MIN-RCOORD-01 · 解释参考框的坐标单位 / Interpret reference box units
+
+表单配置 / Form field
+
+**按参考自己的单位换算 / Convert using reference units**
+
+参考按自己的坐标单位换算。像素参考在 200×100 图上 x=20、y=10，应还原到 .1、.1；预测已经归一化时不要再除一次。先核对两边确实描述同一资源、同一帧。
+
+Convert the reference using its own units. In a 200×100 image a pixel origin of (20,10) becomes (.1,.1); do not divide an already normalized prediction again. First verify both sides describe the same asset and frame.
+
+**不同分辨率如何处理 / Deal with different resolutions**
+
+在不同裁片或分辨率上标注时，生产系统按引用的变换还原。没有变换依据、没有像素基准尺寸或变换后仍越界，单列原对象；不能把两个碰巧相同的图外框算作命中。只改来源再运行，查看旧任务不重新换算。
+
+For annotations made on another crop or resolution, apply the recorded transform. Without that record or the target pixel dimensions, or if the transformed box is still outside the image, list the original object separately. Two coincident off-image boxes are not a hit. Reopening an earlier run must not transform its boxes again.
+
+**关联需求 / Related requirements**
+
+- MIN-SIZEW-01 · 像素框采用哪一幅图的宽度 / Choose the width for pixel boxes [上游数据 / Data source]：像素框换算必须知道共同基准图的实际宽度。 / Pixel conversion needs the actual width of the common image.
+
+### MIN-SIZEW-01 · 像素框采用哪一幅图的宽度 / Choose the width for pixel boxes
+
+表单配置 / Form field
+
+**横向换算的基准 / Horizontal scale**
+
+横坐标与框宽以目标原图的像素宽度为基准，不读取浏览器显示宽度。多张图分别取各自资源的尺寸；宽 200 时，40 像素的框宽为 .2。
+
+Scale horizontal position and width by the original target raster, not the viewport. Resolve metadata for each asset. A 40-pixel box on a 200-pixel-wide target has normalized width .2.
+
+**宽度缺失或同批异尺寸 / Missing width or mixed image sizes**
+
+源图与目标图宽度不一致时，生产服务要能指出使用的变换。没有合法正整数尺寸或缺变换则留下原框和原因；运行人补充原件元数据，再创建新任务，不手工覆盖历史宽度。
+
+When source and target widths differ, the service needs an identifiable transform. If the pixel width is not a positive integer or the transform is missing, retain the raw box and reason. Supply corrected metadata and run again; do not overwrite historical width.
+
+**关联需求 / Related requirements**
+
+- MIN-SIZEH-01 · 像素框采用哪一幅图的高度 / Choose the height for pixel boxes [口径联动 / Related behavior]：宽高必须取自同一基准栅格。 / Both dimensions must describe the same raster.
+
+### MIN-SIZEH-01 · 像素框采用哪一幅图的高度 / Choose the height for pixel boxes
+
+表单配置 / Form field
+
+**纵坐标和框高 / Vertical position and height**
+
+以同一目标图的原始高度换算 y 和框高。200×100 图中，y=10 应为 .1，不能除以宽度得到 .05。多帧素材还要定位到标注时的帧。
+
+Use the target raster height for y and box height. On a 200×100 image, y=10 is .1, not .05. For video also identify the annotated frame.
+
+**默认高度与实际高度 / Default versus measured height**
+
+不允许用默认值或预览窗高度补缺。缺目标图高时，查看排除的原对象和原因，补充真实正整数尺寸；新任务重新检查，旧结果保持原值。
+
+Never substitute a default or preview height. If target height is missing, inspect the excluded object, supply the actual positive integer height and check a new run. Preserve previously reported scores.
+
+**关联需求 / Related requirements**
+
+- MIN-PCOORD-01 · 解释预测框的坐标单位 / Interpret prediction box units [口径联动 / Related behavior]：纵向换算改变预测与参考的重叠程度。 / Vertical normalization changes overlap with the reference.
+
+### MIN-SCOPECLS-01 · 限定本次评价的类别 / Restrict the classes being judged
+
+筛选与视图 / Filter or view
+
+**筛掉哪些对象 / Which objects are excluded**
+
+填写这次要评价的参考类别，用英文逗号分隔；留空表示所有类别。被范围排除的对象不占匹配、误检或漏检名额。
+
+Enter the reference classes to judge, separated by commas; leave blank for all classes. Out-of-scope objects contribute no matches, extras or misses.
+
+**别名先后顺序的差异 / How alias order changes counts**
+
+设范围 vehicle，预测 car 映射为 vehicle；参考原为 car 时不在范围内，只剩一个额外预测。参考改为 vehicle 后才可匹配。运行人改范围后重新确认参考覆盖，另建运行；历史仍读原词表和计数。
+
+With scope vehicle and prediction alias car=vehicle, a reference car stays outside the scope. The prediction is one extra. Change the reference to vehicle and the pair can match. After changing scope, confirm reference coverage and run again; historical counts and vocabulary remain as saved.
+
+**关联需求 / Related requirements**
+
+- MIN-ALIAS-01 · 将预测标签映射到参考标签 / Map predicted labels to reference labels [上游数据 / Data source]：类别范围的解释取决于预测别名转换在何时生效。 / The meaning of the scope depends on when prediction aliases are resolved.
+
+### MIN-ALIAS-01 · 将预测标签映射到参考标签 / Map predicted labels to reference labels
+
+表单配置 / Form field
+
+**读懂 car=vehicle / Interpret car=vehicle**
+
+每行输入一个预测类别=参考类别，空白按原名。预测 car 在 car=vehicle、vehicle=bus 下只变为 vehicle，不再展开到 bus；参考保留原名。映射只改变本次比较，不写回源标注。
+
+Enter one prediction=reference pair per line. With car=vehicle and vehicle=bus, predicted car resolves once to vehicle, never to bus. Reference names remain intact. Leaving the mapping blank compares original names; no source label is edited.
+
+**重复键与相互冲突的行 / Duplicate keys and conflicting rows**
+
+car=vehicle 与 car=bus 同时出现时，配置检查指出两行，不能提交。删除或修正冲突行，再核对类别范围与参考覆盖；生产服务也须按同一映射校验，不能以最后一行替代。旧任务按保存的类别和计数回放。
+
+If car points to both vehicle and bus, preflight identifies the two lines and stops submission. Correct the mapping and check scope and coverage again. The production service must enforce the same check; line order cannot decide the target. Replay old tasks using their stored classes and counts.
+
+**关联需求 / Related requirements**
+
+- MIN-SCOPECLS-01 · 限定本次评价的类别 / Restrict the classes being judged [口径联动 / Related behavior]：复测须同时检查映射后命中和范围外剔除。 / Retest both post-mapping matches and out-of-scope exclusions.
+
+### MIN-CONFLICT-01 · 把高置信度冲突交给人工复核 / Flag a high-confidence discrepancy for review
+
+表单配置 / Form field
+
+**哪一个冲突触发提示 / Which discrepancy raises the flag**
+
+在独立检测框或实例掩码比较中，已评价样本仍有未匹配预测，且其中分数达到此阈值时，提示疑似错标。0.85 等于默认 0.85 也提示；同一个框若已经匹配则不触发。
+
+For independent box or instance-mask comparison, flag a scored item when a surviving unmatched prediction reaches this confidence. Exactly 0.85 qualifies at the default 0.85. A matched box with the same score does not trigger it.
+
+**从提示到审标 / From signal to human review**
+
+先应用预测保留阈值，再做匹配，再查未匹配预测的置信度。提示既不证明参考错误，也不修改真值或自动入库；纯漏检没有对应的高分预测时不触发此信号。
+
+Filter predictions first, match second, then inspect confidence on the unmatched predictions. This neither proves a bad label nor changes truth or admits a hard case. A miss alone cannot trigger it without an unmatched high-scoring prediction.
+
+**关联需求 / Related requirements**
+
+- MIN-VERDICT-01 · 确认难例、送修或排除 / Confirm, refer for correction or exclude [触发目标 / Opens]：由复核人判定模型问题、送标修正或排除。 / A reviewer decides whether to confirm, correct or exclude.
+
+### MIN-RESULTMET-01 · 从误检、漏检或对象 F1 选复核名单 / Filter review candidates by extra objects, misses or object F1
+
+筛选与视图 / Filter or view
+
+**用误检、漏检或 F1 过滤 / Filter by false positives, misses or F1**
+
+一行是一条样本。切换指标清除已应用阈值；按误检或漏检找问题取 ≥，按对象 F1 取 ≤，等号均纳入。阈值输入后需应用才生效，零允许；不可评价的空分值不参与数值筛选。
+
+Each row is a sample. Switching metric clears the applied cutoff. Use ≥ for false positives or misses, ≤ for object F1; equality counts. Apply the entered cutoff explicitly; zero is valid and null scores cannot pass a numeric filter.
+
+**对象数与样本数的区别 / Distinguish object counts from sample counts**
+
+对象 F1＝2TP/(2TP+FP+FN)。两侧正常空时挖掘逐条 F1 当前定为 1，定量面板切片分母为零显示 —。计数为 2 的一行仍只进入一个样本名单，不是两条难例。
+
+Object F1 equals 2TP/(2TP+FP+FN). Mining currently assigns per-item F1=1 to two valid empty lists; the evaluation slice shows a dash for zero denominator. A row with two false positives remains one candidate, not two hard cases.
+
+**关联需求 / Related requirements**
+
+- MIN-EVIDENCE-01 · 核对难例候选的证据 / Inspect evidence for a hard-case candidate [触发目标 / Opens]：按行打开原始预测与参考，辨别重复检测、漏检还是标注可疑。 / Open row evidence to distinguish duplicates, misses and suspect labels.
+
+### MIN-EVIDENCE-01 · 核对难例候选的证据 / Inspect evidence for a hard-case candidate
+
+入口动作 / Entry action
+
+**核对这一条样本 / Inspect this particular sample**
+
+复核前先确认任务号、成员号和样本修订。读该次保存的预测、参考及匹配对；P1 → R1 表示原预测数组第一项配原参考数组第一项，不是数据集的第一行。一个样本有多个错误对象，仍只占一条待核名单。
+
+Before review, identify the saved task, item and revision. Read its prediction, reference and matches. P1 → R1 points to the first object on each side of this sample, not the first dataset row. Multiple errors on one item still make one review candidate.
+
+**已保存的证据与缺口 / What the run can and cannot reproduce**
+
+出图或不能对齐的对象显示原编号、原框和排除原因；按来源变换还原的对象保留变换标识。原对象没给编号时保留数组位置，不补造编号。修订资料后新建任务，重开旧任务仍读保存的计数。浏览证据不保存复核；有权的复核人另选去向并填写理由。
+
+For excluded geometry, inspect the original object identifier, box and reason. A restored box retains its transform identifier. If no object ID was supplied, use its original array position; never invent an ID. Run corrected material separately. Reading history keeps its recorded counts and does not save a review. Authorized reviewers choose an outcome and enter their reason separately.
+
+**关联需求 / Related requirements**
+
+- MIN-VERDICT-01 · 确认难例、送修或排除 / Confirm, refer for correction or exclude [触发目标 / Opens]：确认或送修应基于该样本的证据。 / Base confirmation or correction on this sample’s evidence.
+
+### MIN-VERDICT-01 · 确认难例、送修或排除 / Confirm, refer for correction or exclude
+
+核心业务流 / Workflow
+
+**选择人工去向 / Choose the review outcome**
+
+道路 #43 的已映射红车 P1→R1 不能确认为红车漏检。对 #46，应先核对左侧远处红车 R3 和唯一的行人预测 P1→R4，再写明理由、确认。缺预测或参考的另一张图即使也在“待复核”中，也不能保存为真难例。待复核是工作状态，不是错误类型。
+
+On road #43 the mapped red car prediction P1 matches R1; do not confirm a red-car miss. On #46 verify the distant red car R3 on the left against the sole prediction, pedestrian P1→R4, before giving a reason and confirming. Another pending frame with missing prediction or reference cannot be saved as a confirmed case. Pending is a work status, not a type of error.
+
+**何时可以保存 / When a verdict can be saved**
+
+真值存疑或脏数据转送修，非问题转排除。改判提交新决定，原证据、运行和旧决定留痕；当前库以有效确认和该修订的送修状态计算。解除送修需要单独理由，修订可重新复核，并不因此自动确认。
+
+Refer suspect labels or dirty inputs for correction; exclude non-issues. A changed decision creates a new record while preserving the original evidence, run and past decisions. Current library membership reflects valid confirmations and repair holds. Release requires a separate reason and permits another review without auto-confirming.
+
+**修订、入库和暂停使用 / Revision, admission and holds**
+
+误检或漏检只形成待复核记录。核对图片和两侧证据后，复核人选择确认真难例、疑似错标送修，或认定非问题排除，并填写理由。
+
+An extra or missed object creates review evidence only. After inspecting inputs and both outputs, choose confirmed hard case, suspected bad label for correction, or excluded nonissue, and record why.
+
+
+正式任务、有复核权限、选择去向并填写非空理由才能保存。示例只读。未评价、送修中或未达到双源分歧条件的样本不可确认入库；送修与排除不改动原始真值。
+
+Saving requires a formal run, review permission, a selected outcome and a nonblank reason. Examples are read-only. Unscored items, revisions held for repair and pairs below the disagreement criterion cannot be confirmed. Neither correction nor exclusion overwrites truth.
+
+
+按运行、样本 ID、样本修订保存决定。库中只取当前匹配修订的已确认记录，同一 ID 只列一次；送修中的修订暂停使用，来源任务历史仍可查看。
+
+Save the decision against run, sample ID and sample revision. The library includes confirmed matching revisions only and lists each ID once. A correction hold suspends that revision while preserving run history.
+
+**关联需求 / Related requirements**
+
+- MIN-POOL-01 · 展开本子集已确认难例 / Inspect confirmed hard cases in this subset [触发目标 / Opens]：回到难例库核对确认的样本 ID、来源任务及理由。 / Verify sample ID, source run and rationale in the hard-case library.
+
+### EVL-VALIDEMPTY-01 · 正常返回的空结果 / Valid empty outputs
+
+指标与展示 / Metric
+
+**从有效配对中识别空返回 / Recognize empty returns in scorable pairs**
+
+两个计数只查两侧均可评价的样本。检测框、多边形或标签集合以 [] 为空，转写以空字符串为空。原始预测有框但全部低于阈值，不计入空返回。两侧均空的同一条同时出现在两个计数里。
+
+Both counts use scorable pairs only. Boxes, polygons and label sets are empty at []; transcripts are empty at the empty string. Boxes filtered out by confidence are not empty responses. A pair with both sides empty appears in both counts.
+
+**空框怎样影响计数 / How empty boxes affect counts**
+
+原始参考 [] 表示该范围确认没有目标。如仍有保留预测则全是误检；反过来，有参考但正常空预测时全是漏检。两者皆空贡献一条覆盖、零个对象，不增加精确率或召回率分母。
+
+An empty reference means no annotated target in scope. All retained predictions are false positives; all references against an empty prediction are misses. Two empty arrays add one scorable sample and zero objects, increasing neither precision nor recall denominator.
+
+**关联需求 / Related requirements**
+
+- EVL-COVER-02 · 可评价样本 / Scorable sample pairs [上游数据 / Data source]：空返回数是可评价样本的属性，不是额外排除组。 / Empty returns describe scorable samples; they are not additional exclusions.
+
+### MIN-CONFIGREAD-01 · 查回本次正式任务的评价依据 / Read the saved criteria for this mining run
+
+入口动作 / Entry action
+
+**识别当时的预测来源 / Identify the original predictions**
+
+打开固定配置，核对输入字段、预测来自哪个字段或任务、参考路径、映射、IoU 和置信度。来源模型没有记录时应显示未知；不能把当前默认模型追认成当时来源。
+
+Open the saved settings to check input field, prediction field or job, reference path, mapping, IoU and confidence. If no source model was recorded, show unknown; never substitute today’s default.
+
+**核对来源快照和独立配置 / Inspect evaluation provenance and independent settings**
+
+从检测评估回查时，配置依据展示来源标识、匹配版本、冻结范围与数量、资源和两侧来源、映射及阈值。不从当前模型目录补来源。独立任务仍有未回显的坐标单位、尺寸、类别范围和参考确认；建议单独补齐这些信息。展开不修改历史。
+
+Evaluation reviews show the origin ID, matching revision, frozen scope and count, asset and both sources, mapping and cutoffs. Never infer provenance from the current model catalog. Independent tasks still omit saved coordinate units, dimensions, class scope and reference acknowledgement from this view; exposing them remains a separate proposal. Opening the panel changes no history.
+
+**关联需求 / Related requirements**
+
+- MIN-MATCH-01 · 在同类对象间进行一对一匹配 / Match objects of one class one to one [口径联动 / Related behavior]：重放之前必须知道两预测竞争同一参考时用的规则。 / Reproduction requires knowing which prediction wins a contested reference.
+
+### MIN-REVIEWNOTE-01 · 记录为什么确认、送修或排除 / Record why the reviewer chose the outcome
+
+表单配置 / Form field
+
+**记录可以复核的事实 / Record an observable reason**
+
+将判断落到可查证的事实，如“同一帧两个预测占同一位置，参考只标一辆车”，或“参考的车框疑似重复，先请标注核对”。不要仅复制分数代替判断。
+
+Record an observable reason, for example two predictions at the same location against one car, or a potentially duplicated reference box that needs annotation review. Copying a score alone does not explain a decision.
+
+**填写与提交的区别 / Distinguish editing from submission**
+
+当前理由上限 150 字符，纯空白不能保存。编辑理由不会提前改变去向；提交后理由与决定、样本修订及运行关联。
+
+The current limit is 150 characters; whitespace alone cannot be saved. Typing a reason does not change the verdict until submission. Store it with the outcome, run and sample revision.
+
+**关联需求 / Related requirements**
+
+- MIN-VERDICT-01 · 确认难例、送修或排除 / Confirm, refer for correction or exclude [上游数据 / Data source]：提交复核时同时需要理由和明确去向。 / Saving requires both a reason and an explicit destination.
+
+### MIN-WRITEVERDICT-01 · 保存人工复核决定 / Save the human review decision
+
+入口动作 / Entry action
+
+**确认提交后的去向 / Where the saved verdict goes**
+
+在正式任务打开样本，选择去向并写明理由。例如，预测熵为 0 仍是有效分数，可以按证据确认；缺完整分布而无法评分时不能确认，但仍可送修或排除。正在送修的同一修订也不能确认。决定控件旁显示对应原因，已选确认失效时不能保存。
+
+In a formal run, choose an outcome and give a reason. Entropy of zero is a valid score: a reviewer may confirm if the evidence warrants it. Missing class probabilities may leave the item unscorable. An unscored item or a revision on correction hold cannot be confirmed, but it may be referred or excluded. The decision control states why; a confirmation that is no longer eligible cannot be saved.
+
+**提交时复查与任务归属 / Recheck on save and identify the source run**
+
+提交时重新核对任务、成员、修订、评分状态及送修限制；若刚被送修，提示拒绝并保留原决定，不报成功。成功只更新该任务该成员的人工去向和理由，不重算分数或改写真值。另一任务可对同一成员作不同决定；难例库按当前可用的确认成员 ID 去重。内置示例与只读账号不能保存。
+
+Saving rechecks the run, member, revision, score eligibility and correction hold. If a hold was just placed, the save is rejected with a reason; the prior decision stays in place. A successful save records the outcome and rationale for this run and member, without recalculating scores or changing ground truth. Another run can record a different decision for the same member. The library counts each eligible confirmed member ID once. Built-in examples and read-only accounts cannot save.
+
+**关联需求 / Related requirements**
+
+- MIN-VERDICT-01 · 确认难例、送修或排除 / Confirm, refer for correction or exclude [上游数据 / Data source]：先核对哪些去向可选及限制原因。 / Check which outcomes are available and why confirmation may be blocked.
+- MIN-POOL-01 · 展开本子集已确认难例 / Inspect confirmed hard cases in this subset [触发目标 / Opens]：按来源任务和成员 ID 回查确认的理由；送修中的修订不计入可用成员。 / Check the rationale by source run and member ID; revisions on hold are not counted as available.
+
+### MIN-ORIGINAL-01 · 按原始 ID 核对难例所指样本 / Open the source sample by its original ID
+
+入口动作 / Entry action
+
+**以原始标识定位 / Locate the original by ID**
+
+从难例库、结果行或抽屉打开原样本时，保留数据集、版本、子集、划分和样本 ID。不要按排序后第几行定位，也不要用相似样本替代原件。
+
+Opening the original from the hard-case library, a result row or its drawer carries dataset, version, subset, split and sample ID. Never locate the source by its current row position or substitute a similar sample.
+
+**比对原件和运行快照 / Compare the source with the run snapshot**
+
+进入数据浏览的该条详情，检查实际资源和标注层。只读回查不新建任务、不保存复核；任务证据是当时快照，若当前样本修订变化，应明确区分。
+
+Open that record’s detail in Browse to inspect the resource and annotation layers. This read creates no run or verdict. The run evidence is a snapshot; distinguish a changed source revision when reviewing it later.
+
+**关联需求 / Related requirements**
+
+- MIN-EVIDENCE-01 · 核对难例候选的证据 / Inspect evidence for a hard-case candidate [口径联动 / Related behavior]：原件和任务固定的预测、参考共同解释模型差异。 / Inspect the original alongside the run’s frozen predictions and references.
+
+### EVL-RUNCOMPARE-01 · 核对两个检测运行的差值 / Compare two detection operating points
+
+入口动作 / Entry action
+
+**哪些运行可以比较 / Which runs are comparable**
+
+保存后才有候选历史：相同数据集、版本、子集、划分、目标资源、参考、阈值、类别映射以及相同范围和可评价成员。预测来源可不同。两批都叫 240 条，不代表这些样本相同。
+
+A saved run qualifies only with matching dataset, version, subset, split, asset, reference, thresholds, label map, scoped IDs and evaluable IDs. Prediction sources may differ. Two populations of 240 are not necessarily the same samples.
+
+**差值与缺失值 / Differences and undefined values**
+
+从合格运行选择一项，逐项显示历史、当前及当前减历史。两侧都可计算才给差值；缺值显示 —。无合格项不显示此入口。只比较已有记录，不运行模型，也不自动产生新快照。
+
+Choose an eligible run to see historical value, current value and current minus historical. A delta requires two defined numbers; otherwise show a dash. Hide the entry with no eligible run. Comparing neither invokes a model nor saves another run.
+
+**关联需求 / Related requirements**
+
+- EVL-SAVE-01 · 保存检测评价快照 / Save a detection evaluation snapshot [上游数据 / Data source]：快照固定当时配置和分母。 / The saved snapshot fixes the original configuration and population.
+
+### EVL-MULTIF1-01 · 多标签的微平均 F1 / Micro F1 for tag sets
+
+指标与展示 / Metric
+
+**每行如何数标签 / Count labels within each sample**
+
+每行先去重。参考 {A,B}、预测 {A,A,C} 贡献 TP=1、FP=1、FN=1，而不是两次命中 A。
+
+Deduplicate within each sample. Reference {A,B} and prediction {A,A,C} contribute one TP, one FP and one FN, not two hits for A.
+
+**合并计数后求分数 / Compute F1 after pooling counts**
+
+合计后取 2TP/(2TP+FP+FN)，上例为 50%。参考为空、预测只返回置信度 0.90 的 X，实时页保留 X，记一个多报；不使用难例保留阈值。若仅有双空样本，微平均分母为零显示 —，完全匹配却为 100%。缺失字段不当成空集合；生产比较要固定词表与输入来源。
+
+Pool counts before computing 2TP/(2TP+FP+FN), or 50% in this example. An empty reference and one returned label X at 0.90 give one extra label; live evaluation has no mining retention cutoff. With only two empty sets, pooled F1 is undefined but sample exact match is 100%. Missing fields are not empty sets. Pin the vocabulary and input sources for production comparisons.
+
+
+四条人工参考依次为 {A,B}、{A}、[]、{Z}；模型依次返回 {A,A,C}、[]、[]、未返回。前三条合计 TP=1、FP=1、FN=2，微 F1=2/5，完全匹配 1/3。第四条只能回查未覆盖 ID，不作漏报；页面不把单标签宏 F1 借给多标签。
+
+For references {A,B}, {A}, [], {Z}, let model outputs be {A,A,C}, [], [], and missing. The first three give TP=1, FP=1, FN=2: micro F1 is 2/5, exact match is 1/3. Trace the fourth ID under missing prediction; it contributes no false negative. Do not substitute single-label macro F1 for this set metric.
+
+**关联需求 / Related requirements**
+
+- EVL-EXACTSET-01 · 整条样本的标签是否完全相同 / Exact label-set match per sample [口径联动 / Related behavior]：双方有效空是整条相等，不增加微平均标签数。 / Two valid empty sets are an exact match without adding a label to pooled counts.
+- EVL-COVER-02 · 可评价样本 / Scorable sample pairs [上游数据 / Data source]：只汇总两侧均为有效标签集合的行。 / Pool only valid set pairs.
+
+### EVL-EXACTSET-01 · 整条样本的标签是否完全相同 / Exact label-set match per sample
+
+指标与展示 / Metric
+
+**整条匹配的判定 / Decide whether entire sets agree**
+
+逐条对比两个去重集合；多报或漏报任意标签整条即不匹配。标签顺序不影响判断，两侧均为空是匹配的一条样本。
+
+Compare deduplicated sets per sample. Any extra or missing label makes the entire sample incorrect. Order does not matter and two valid empty sets match.
+
+**按样本取分母 / Use samples as the denominator**
+
+一条参考 {A,B} 对 {A}，另一条 [] 对 []，完全匹配率 1/2；按可评价样本数而非标签总数作分母。
+
+For {A,B} vs {A} and [] vs [], exact match is 1/2. The denominator is scored samples, not individual tags.
+
+**关联需求 / Related requirements**
+
+- EVL-MULTIF1-01 · 多标签的微平均 F1 / Micro F1 for tag sets [口径联动 / Related behavior]：与按标签给部分命中的微平均口径对照。 / Compare with micro F1, which gives partial credit for labels.
+
+### EVL-POLYGRID-01 · 多边形的近似类别 mIoU / Approximate class mIoU from polygons
+
+指标与展示 / Metric
+
+**栅格采样和类别平均 / Rasterize polygons and average across classes**
+
+将归一化多边形采样到 64×64 网格中心，重叠区由列表靠后的对象覆盖。按类别合计前景像素交集和并集，再等权平均有并集的类别；背景一致不提高这个 mIoU。
+
+Sample normalized polygons at the centers of a 64×64 grid; later objects overwrite earlier ones where they overlap. Sum foreground intersection and union per class, then equally average classes with positive union. Matching background does not raise this mIoU.
+
+**没有前景时如何读数 / Interpret results without foreground**
+
+A 铺满全图，B 覆盖右半边。参考先 A 后 B，预测先 B 后 A，A 的交并比 1/2，B 是 0，均值 25%；逐行网格一致率是 50%。单独的双空样本可评价，mIoU 为 —，逐行一致率 100%。生产端须约定分辨率、背景及忽略区；这里不解码外部掩码（包括游程编码（RLE）格式），也不做实例一对一匹配。
+
+Place A over the full image and B over the right half. Draw A then B in the reference, B then A in the prediction. IoU is 1/2 for A and zero for B, giving 25%, while row agreement is 50%. A single doubly empty sample is scorable with undefined mIoU and 100% agreement. Production evaluation must specify resolution, background and ignore regions. This view does not decode external masks, including run-length encoding (RLE), or match instances one-to-one.
+
+**关联需求 / Related requirements**
+
+- MIN-MATCH-01 · 在同类对象间进行一对一匹配 / Match objects of one class one to one [口径联动 / Related behavior]：难例挖掘的实例掩码 IoU 比较对象对，分母不同。 / Mining instance IoU scores object pairs with a different denominator.
+
+### EVL-ONEACC-01 · 单标签正确率与可评价样本数 / Single-label accuracy and scorable count
+
+指标与展示 / Metric
+
+**核对正确数和分母 / Check hits against scorable samples**
+
+每条样本必须有一个有效参考标签和一个有效预测标签；标签相等记一次正确。三个配对中两个正确，显示 2/3 与 0.6667；缺标签的第四条只进覆盖统计。
+
+Require one valid label on each side. Equality counts once. Two hits in three pairs display 2/3 and 0.6667; a fourth row lacking a label is counted in coverage only.
+
+**缺标签与少数类 / Missing labels and class imbalance**
+
+准确率不按类别均衡。不要将模型正常结束但没有输出标签解释为预测了一个“空类别”。
+
+Accuracy weights samples, not classes. A completed run with no label is not a prediction of an empty class.
+
+**关联需求 / Related requirements**
+
+- EVL-COVER-02 · 可评价样本 / Scorable sample pairs [上游数据 / Data source]：准确率的分母就是有效标签配对数。 / Accuracy uses valid label pairs as its denominator.
+
+### EVL-ONECLASS-01 · 单标签分类的类别指标 / Single-label class metrics
+
+指标与展示 / Metric
+
+**按真实类与预测类计数 / Count by reference and prediction class**
+
+每类以对角格为 TP，预测该类为精确率分母，参考该类为召回率分母，F1=2TP/(预测数+参考数)。只有预测、没有参考的类也在表内；冻结页将无分母的单类 P 或 R 显示为 0。
+
+For each class the diagonal gives TP. Divide by predictions for precision and references for recall; F1=2TP/(predictions+references). Predicted-only labels appear in the table. This view displays zero for a class precision or recall with no denominator.
+
+**各类别等权平均 / Average class scores equally**
+
+宏平均取参考或预测中出现的类别并集，对类别 F1 等权。参考 [A,A]、预测 [A,B]：A 的 F1 为 2/3，B 为 0，宏 F1 为 1/3，准确率为 1/2。
+
+Macro F1 weights classes appearing on either side equally. With references [A,A] and predictions [A,B], A has F1=2/3 and B has zero: macro F1 is 1/3, while accuracy is 1/2.
+
+**关联需求 / Related requirements**
+
+- EVL-ONEACC-01 · 单标签正确率与可评价样本数 / Single-label accuracy and scorable count [口径联动 / Related behavior]：直接比较样本正确比例会产生不同加权结果。 / Sample accuracy uses different weighting.
+
+### EVL-ONECELL-01 · 回查单标签混淆样本 / Inspect a single-label confusion cell
+
+入口动作 / Entry action
+
+**读出混淆方向 / Read the direction of confusion**
+
+行是真实参考类别，列是预测类别。每个有效配对只进一个格；与检测矩阵的对象事件不同，数字就是样本数。
+
+Rows are reference labels, columns are predicted labels. Each valid pair contributes to exactly one cell. Unlike detection object events, these counts are samples.
+
+**打开对应样本 / Inspect contributing samples**
+
+选择非零格返回数据浏览，只显示该版本、子集内对应的样本 ID；零格无名单。返回浏览不会自动建立难例或提交人工判断。
+
+A nonzero cell opens Browse filtered to the contributing IDs in the scoped version and subset. Zero has no list. Drilling through does not create hard cases or submit a verdict.
+
+**关联需求 / Related requirements**
+
+- EVL-ONECLASS-01 · 单标签分类的类别指标 / Single-label class metrics [口径联动 / Related behavior]：分类别召回率的分母等于相应行之和。 / A row sum is the recall denominator for its reference class.
+
+### MIN-UNCUT-01 · 按预测不确定性选择复核样本 / Select review candidates by prediction uncertainty
+
+筛选与视图 / Filter or view
+
+**分数达到什么值才列出 / Which scores pass**
+
+对本次已计算的分数应用下限，比较含等号；输入后点击应用。预测熵越高，模型在类别之间越不确定。两类各 0.5 时归一化熵为 1；设下限 1 仍命中。分布不适用或分值为空的不进数值筛选。
+
+Apply an inclusive lower bound to the saved uncertainty scores. Higher entropy means that probability is spread across classes. Two equally probable classes give normalized entropy 1 and survive a cutoff of 1. An invalid distribution or missing score cannot pass.
+
+**命中不是判错 / A hit is not a verdict**
+
+无需参考标签。命中只说明值得人工复核，不产生误检、漏检或对象 F1；清除阈值恢复当前状态筛选下的名单，不改预测。
+
+No reference labels are required. A hit warrants inspection; it does not establish an FP, FN or object F1. Clearing the cutoff restores items allowed by the other filters without changing predictions.
+
+**关联需求 / Related requirements**
+
+- MIN-UNEV-01 · 查看预测分布与不确定性 / Inspect prediction uncertainty evidence [触发目标 / Opens]：查看该条分布怎样得到分数。 / Inspect the distribution behind the score.
+
+### MIN-UNEV-01 · 查看预测分布与不确定性 / Inspect prediction uncertainty evidence
+
+入口动作 / Entry action
+
+**核对分布和分数 / Inspect distribution and score**
+
+在指定样本上读任务当时的输入、预测分布、分数与原因。熵使用完整归一化分布；抽屉显示的头部类别用于理解分布，不足以独立重建全部概率。没有参考，不展示参考对象和错检数。
+
+Read the run’s input, prediction distribution, score and reason for this sample. Entropy uses the full normalized distribution; displayed top classes illustrate the result but are insufficient to reconstruct all probabilities. There is no reference or detection error count.
+
+**示例和复核的边界 / Example and review limits**
+
+T-UNCERTAINTY 是可查看的示例。分数高不代表模型判错；该抽屉只显示当前决定，示例不能提交复核。正式任务还受权限、修订和送修限制。
+
+T-UNCERTAINTY is a read-only example. A high score is not a verified mistake. The drawer shows current status, and example data cannot receive a saved decision. Formal runs also enforce permissions, revision identity and correction holds.
+
+**关联需求 / Related requirements**
+
+- MIN-UNCFG-01 · 查看无参考不确定性配置 / Read settings for reference-free uncertainty [上游数据 / Data source]：核对分布来源与分值定义。 / Check the distribution source and score definition.
+
+### MIN-UNCFG-01 · 查看无参考不确定性配置 / Read settings for reference-free uncertainty
+
+入口动作 / Entry action
+
+**定位产生分数的预测 / Identify the prediction behind the score**
+
+核对本次输入字段、预测来源、不确定性指标、分值形式与分类分布路径。示例可显示“预测结果整体”；没有记录的模型为未知。本配置不要求独立真值，没有 IoU 匹配门槛。
+
+Inspect the input field, prediction source, uncertainty measure, score format and distribution path. An example may use the whole prediction object. An unrecorded source model remains unknown. No independent truth or IoU cutoff is required.
+
+**读回分数的含义 / Interpret the saved measure**
+
+展开仅回读任务配置。选择了预测熵时，0–1 越高越优先看；换成另一种不确定性，按它自己的公式解释。该页不能用当前模型替换历史预测。
+
+Opening the panel only reads the stored settings. For normalized prediction entropy, higher values in 0–1 take review priority. Other uncertainty measures have their own definitions. Do not replace historical outputs with today’s model.
+
+**关联需求 / Related requirements**
+
+- MIN-UNCUT-01 · 按预测不确定性选择复核样本 / Select review candidates by prediction uncertainty [口径联动 / Related behavior]：按该指标的方向应用阈值。 / Apply the cutoff in the direction defined for the metric.
+
+### MIN-PIXMAPPING-01 · 映射预测掩码的像素类别 / Map predicted mask classes
+
+表单配置 / Form field
+
+**映射像素的比较例子 / Compare remapped pixels**
+
+每行写预测像素类别=参考类别。对同一网格的预测 [[1]] 和参考 [[2]]，写 1=2 后比较的是类别 2 的交并，不是检测框之间的匹配。
+
+Map predicted pixel classes to reference classes. With prediction [[1]] and reference [[2]], entering 1=2 compares the intersection and union of class 2 on the grid. No detection boxes compete for matches.
+
+**网格与别名的边界 / Grid and alias limits**
+
+同一预测编码不能有两个不同去向，例如 1=2 与 1=3。检查应指出冲突行，修正后再运行；只转换一次，不改原掩码。生产环境固定网格、忽略值和映射，查看历史不重算。
+
+A predicted pixel code cannot map to two targets. Lines 1=2 and 1=3 must be identified as conflicting before submission. Correct them and run again. Map once, leaving original masks unchanged; retain the grid, ignore values and mapping for historical reads.
+
+**关联需求 / Related requirements**
+
+- MIN-ALIAS-01 · 将预测标签映射到参考标签 / Map predicted labels to reference labels [口径联动 / Related behavior]：与检测框共用输入语法，不共用指标。 / Box labels share the syntax, not the scoring metric.
+
+### MIN-LABELMAP-01 · 统一分类结果的标签名称 / Align classification labels
+
+表单配置 / Form field
+
+**按单标签或集合比较 / Compare one label or a set**
+
+把预测标签一次映射到参考名称，再去重比较。两个预测别名落在同一标签时只占一个集合成员；参考一侧不改名。源标签和分数保留供审标。
+
+Map prediction names once into the reference vocabulary before deduplicating the set. Two aliases for one label count as one member. Leave reference names unchanged and retain raw predictions for review.
+
+**输入别名与重复键 / Alias input and duplicate keys**
+
+同一左值对应两个参考时，预检指出两行并停止；改正后重查，不按行序挑一个答案。运行人变更映射需重新确认参考，旧报告的标签和分数照录，不用新映射重写。
+
+If one prediction maps to two references, preflight identifies both lines and stops. Correct the conflict rather than resolving it by row order. Reconfirm the reference after editing the mapping. Do not reinterpret saved labels or scores in earlier runs.
+
+**关联需求 / Related requirements**
+
+- MIN-CLSFLAG-01 · 识别高置信度分类冲突 / Flag confident classification discrepancies [口径联动 / Related behavior]：集合得分与触发审标的标签可能不同。 / The scoring set can differ from the labels that flag a review.
+
+### MIN-CLSFLAG-01 · 识别高置信度分类冲突 / Flag confident classification discrepancies
+
+表单配置 / Form field
+
+**集合分数和审标提示 / Set score versus review signal**
+
+保留门槛决定计分集合；审标门槛独立检查原预测。X=.90、参考 []，保留 .95 得 [] 对 []，完全匹配、遗漏 0、多余 0；单条 F1 分母 0，显示“—”。新任务把保留改为 .90 后，集合为 [X] 对 []，不完全匹配，F1 分母 1，得 0。
+
+Use the label cutoff to form the scoring set, and the review cutoff to inspect raw predictions. With X=.90 against [], a .95 label cutoff gives [] versus []: exact match, no misses or extras, F1 denominator zero and no F1 value. In a new run at .90, [X] versus [] is not exact; the F1 denominator is one and the score is zero.
+
+**如何解释冲突 / Interpret the discrepancy**
+
+两例中 .90 都达到审标 .85，显示 X 和原置信度。单标签只在类别冲突时找高分预测。信号本身不判参考错、不入库；有权复核的人核原件、选择去向并写理由，不能用审标门槛反写分数、真值或旧任务。
+
+Both examples flag raw X because .90 reaches the independent .85 review cutoff. For a single label, look for confidence only on a mismatch. A clue does not establish a bad reference or admit an item to the library. An authorized reviewer inspects the original, selects an outcome and gives a reason. The review cutoff never rewrites scores, truth or earlier tasks.
+
+**关联需求 / Related requirements**
+
+- MIN-VERDICT-01 · 确认难例、送修或排除 / Confirm, refer for correction or exclude [触发目标 / Opens]：由复核人决定去向。 / A reviewer decides the outcome.
+
+### MIN-SCORECUT-01 · 按本任务的评价分值缩小名单 / Filter by this task’s score
+
+筛选与视图 / Filter or view
+
+**按分数方向设阈值 / Apply the score direction**
+
+先核对阈值旁的指标和方向，再输入并应用。双源分歧和转写错误率越高越优先看，取 ≥；预测置信度、分类一致、语义 mIoU 或 Rubric 低分取 ≤。等号纳入；界面允许零，缺失分值不参与。
+
+Check the metric and direction shown beside the cutoff, enter a value and apply it. Dual-source disagreement and transcription error rate use ≥. Prediction confidence, class agreement, semantic mIoU and rubric scores use ≤. Equality and zero are valid; missing scores cannot pass.
+
+**名单不是人工结论 / A shortlist is not a verdict**
+
+筛选读取固定分值，不重新预测。没有参考的置信度或双源分歧只筛候选，并不能决定哪一个输出错。
+
+Filtering reads saved scores without new inference. Reference-free confidence and disagreement identify candidates without deciding which output is wrong.
+
+**关联需求 / Related requirements**
+
+- MIN-SCOREEV-01 · 核查该样本实际采用的评价材料 / Inspect the material used to score one sample [触发目标 / Opens]：分值的意义要回到该样本的材料核对。 / Inspect the material behind each score.
+
+### MIN-SCOREEV-01 · 核查该样本实际采用的评价材料 / Inspect the material used to score one sample
+
+入口动作 / Entry action
+
+**按任务所用材料复核 / Check the material this task used**
+
+按任务号与成员号核对本次实际输入。多标签先看保存的预测集合、参考集合、是否完全匹配、遗漏与多余，再看单条 F1 的分母及原预测线索。双空可以完全匹配，分母为零却没有 F1；旧任务没有保存这些分项时不从今天的配置补算。
+
+Open the saved run and item. For multiple labels, inspect both scoring sets, exact match, misses and extras, then the per-item F1 denominator and raw review clues. Two empty sets match exactly without a defined F1. Never reconstruct missing historical breakdowns from today’s settings.
+
+**当前决定和历史的区别 / Current status versus history**
+
+双源对照分别看两边输出，不指定一侧是真值；无参考置信度任务只核预测。只读用户可看证据，正式任务的复核人可选送修或排除并留理由。抽屉显示当前决定；重新打开仍应是同一成员和分值。
+
+For a two-source comparison inspect both outputs without choosing one as truth. Confidence-only tasks use the prediction alone. Read-only users can inspect evidence; an authorized reviewer can send a formal result for correction or exclude it with a reason. Reopening the drawer must retain the item, score and current decision.
+
+**关联需求 / Related requirements**
+
+- MIN-VERDICT-01 · 确认难例、送修或排除 / Confirm, refer for correction or exclude [口径联动 / Related behavior]：分数和人工结论分开记录。 / Record scores and human decisions separately.
+
+### MIN-SCORECFG-01 · 回读任务使用的来源和评价方法 / Read the sources and method used for scoring
+
+入口动作 / Entry action
+
+**任务从哪里取到结果 / Where this task got its outputs**
+
+配置依据读取本任务留存的信息。已有预测看来源字段或任务；双源对照看来源 A/B；按置信度时无需真值。文本或标签对照看参考字段，转写还看规范化选项。没有记录的来源模型显示未知。
+
+Read this task’s saved settings. Existing predictions identify a field or run; dual comparison identifies sources A/B; confidence requires no truth. Text or label comparison identifies the reference and transcription adds normalization settings. An unrecorded source model is unknown.
+
+**能回读什么 / What the settings establish**
+
+展开不启动推理、不修改示例或正式任务。配置依据列出来源，不等于完整的标注修订或可重放的服务端执行记录。
+
+Opening the panel neither invokes inference nor changes examples or formal runs. Source fields alone do not constitute complete annotation revisions or a replayable server execution log.
+
+**关联需求 / Related requirements**
+
+- MIN-SCOREEV-01 · 核查该样本实际采用的评价材料 / Inspect the material used to score one sample [触发目标 / Opens]：核查实际产生分数的样本。 / Inspect a sample that produced a score.
 
 ### CAN-CONFIG-01 · 调整画布输入与投影配置 / Configure canvas inputs and projection
 
@@ -10630,15 +11875,20 @@ Capture scope and input fields. Explain invalid inputs or an empty eligible popu
 
 **数据变更与后端接口契约 / Data changes and API contract**
 
-POST /datasets/{datasetId}/versions/{version}/projections 携带子集、成员标识、字段与模型修订、向量后端和降维配置。按输入签名复用向量，只补缺失或变化项；以提交键去重并返回运行标识。
+在 pairs 空画布直接生成，演示回执为复用 0、新增 200，随后画布显示 200 点。逐点追到样本 ID，框选预览后须另点“加入当前选择”。按运行 ID 回查向量、坐标和成员。投影请求超时后用同一请求标识重试，服务端应返回同一运行及状态；不得重建第二份坐标产物或提前覆盖可用画布。
 
-POST /datasets/{datasetId}/versions/{version}/projections accepts subset, member identifiers, field and model revisions, vector backend and projection settings. Reuse vectors by input signature, rebuild missing or changed inputs and deduplicate submissions by key. Return a run identifier.
+Building the empty pairs canvas yields a demo receipt of 0 reused and 200 new, then 200 points. Trace a point to its sample ID; previewing a selection still requires Add to selection to commit. Resolve vectors, coordinates and members by run ID. After a projection timeout, retrying with the same request ID must return the same run and its status without duplicating the coordinates or replacing the usable map prematurely.
 
 **业务状态流程与领域对象关系 / State transitions and entity relationships**
 
 排队 → 向量补齐 → 计算坐标 → 登记结果。逐样本记录失效或失败原因；部分完成只绘成功点，整批失败保留先前可读投影并允许核对原因。
 
 Queue → resolve vectors → compute coordinates → register the projection. Retain individual exclusion reasons. Draw successful points on partial completion and keep the previous readable projection when an entire build fails.
+
+
+只缺二维坐标时应复用已有向量，不重算原输入。若全批坐标失败，原索引仍可用于查询，旧画布保留；分别记录向量失败和投影失败，不能以渲染点数代替。
+
+If only coordinates are missing, reuse existing vectors. If every coordinate fails, preserve the earlier canvas and searchable index. Report vector and projection failures separately; point count cannot prove either recovery path.
 
 **关联需求 / Related requirements**
 
@@ -11028,9 +12278,9 @@ Record score on this receipt with its dataset and version. It is not a permanent
 
 **功能说明 / Purpose**
 
-让有管理权限的用户在联调持续集成之前核对结果结构和阈值方向。
+门槛 0.80 与手填比率 0.80 得 200，改填 0.79 得 412，两份预览保留相同数据集与版本。这里只保存目标地址，不发送请求、不发布版本。比率无效时改为 0–1 的数；权限不足时联系管理者。生产投递须另有授权的发送记录、请求标识及接收端响应。
 
-Allow a manager to verify the result structure and direction of the threshold before integrating a CI consumer.
+At a threshold of 0.80, entering 0.80 yields 200; changing it to 0.79 yields 412 for the same dataset and version. Only the destination address is saved. No request is sent and no version is published. Correct invalid rates to the 0–1 range, or contact a manager for permission. Production delivery requires a separately authorized send record, request ID and receiver response.
 
 **入口状态与点击交互 / Availability and activation**
 
@@ -11100,9 +12350,9 @@ Show an integer within the overall, class or slice population. A sample with mul
 
 **数据来源与计算口径 / Source and calculation**
 
-置信度筛选后按分数降序处理预测，匹配同一样本同类、达到门槛且尚未使用的最高重叠真值框；每对匹配贡献一项。
+先剔除低于保留阈值的预测，再按置信度降序，各挑该样本同类未占用且 IoU ≥ 门槛的最高重叠参考。两个相同预测遇到一个参考，得到 1 TP、1 FP、0 FN。冻结面板不按帧或资源序号二次分组；它只提供图像字段。
 
-After confidence filtering, process predictions by descending score. Match the best unused same-class box in the same sample above the overlap cutoff, counting each pair once.
+Filter predictions below the cutoff, then process by descending confidence. Choose the highest-IoU unused same-class reference in the sample meeting IoU ≥ threshold. Two identical predictions against one reference give 1 TP, 1 FP, 0 FN. This panel offers image fields; it does not partition objects again by frame or asset index.
 
 **关联需求 / Related requirements**
 
@@ -11250,9 +12500,9 @@ Identify classes with early false alarms in confidence order or insufficient cov
 
 **展示格式与交互表现 / Display and behavior**
 
-每个类别单列 0 至 1 的数值，无参考支持显示横线，不与其他类别平均后再展示。
+每类单列 0 至 1 的数值。B 只有预测没有真值时是 —；C 有真值但预测明确返回空框时是 0。点该行回到当前工作点涉及的原样本，置信度下限不截断平均精度。若参考字段本身缺值，先从覆盖的排除名单核对。
 
-Show a separate 0–1 score for each class and a dash without reference support. Do not average in other classes.
+Read each class on a 0–1 scale. Prediction-only class B has undefined AP (—); a supported class C with a valid empty detection has AP 0. Clicking the row opens samples at the selected operating point. The confidence cutoff does not truncate AP. If the reference itself is missing, inspect its coverage group.
 
 **数据来源与计算口径 / Source and calculation**
 
@@ -11382,6 +12632,32 @@ After aggregating objects in the slice, compute 2×TP/(2×TP+FP+FN); do not aver
 
 - EVL-OBJECT-04 · 检测工作点计数汇总 / Detection operating-point counts [上游数据 / Data source]：切片 F1 使用相同工作点的三类对象事件定义。 / Slice F1 uses the same operating-point event definitions as the object summary.
 
+### EVL-GEOMETRY-01 · 追查未计分的检测框 / Inspect excluded detection boxes
+
+指标与展示 / Metric
+
+**字段 / 指标说明 / Metric definition**
+
+读者可按样本号打开原行，核对来源、对象序号和原始 xywh；查看名单不会裁剪或覆盖原框。
+
+Open the sample ID to inspect the original xywh, source side and object position. Reviewing the list never clips a box or edits an annotation.
+
+**展示格式与交互表现 / Display and behavior**
+
+像素坐标需要有来源的图像宽高。尺寸不一致只按绑定到目标的已记录变换还原。无法对齐或还原后越界的框逐个列出，合格的同伴框仍可比；若一侧原有框但全部被排除，该侧不可用，不当作正常返回空框。
+
+Pixel coordinates require recorded dimensions. A size mismatch requires a recorded transform to the target. List each unalignable or out-of-bounds box and keep eligible siblings. A source containing only rejected boxes is unavailable, not an empty detection.
+
+**数据来源与计算口径 / Source and calculation**
+
+生产端应封存图像版本、变换来源、原框及换算结果。由有权限的维护者补齐来源后用新输入重评，历史任务读原回执。200×100 图的像素 [20,10,40,20] 应与归一化 [0.1,0.1,0.2,0.2] 对齐；若来自无变换的 400×100 图则保留原框，不匹配。
+
+In production, retain the image version, transform provenance, original box and transformed coordinates. An authorized maintainer can supply missing provenance and request a new evaluation; previous runs keep their receipts. On a 200 × 100 image, [20,10,40,20] pixels matches [0.1,0.1,0.2,0.2]. From a 400 × 100 image without a transform, the same pixels remain inspectable and must not match.
+
+**关联需求 / Related requirements**
+
+- EVL-COVER-02 · 可评价样本 / Scorable sample pairs [口径联动 / Related behavior]：覆盖按样本计，未计分框按对象计，两者不能相加。 / Coverage counts samples; this list counts objects. Do not add the two.
+
 ### EVL-COVER-01 · 评价范围总数 / Evaluation population
 
 指标与展示 / Metric
@@ -11394,9 +12670,9 @@ Count the initial evaluation population, including samples that eventually prove
 
 **展示格式与交互表现 / Display and behavior**
 
-显示范围内行数，零表示该次查询没有成员。查看名单时返回完整范围，不能只返回有框样本。
+范围总数是只读行数，当前没有下钻按钮。用可评价、仅参考不可用、仅预测不可用、双方不可用及转写超限的互斥计数核对它；空框的有效行也在范围内。
 
-Show scoped rows; zero means no matches. Opening the population must include rows without boxes.
+The population is read-only, with no drill button. Reconcile it with mutually exclusive scorable, reference-only failure, prediction-only failure, bilateral failure and (for transcripts) size-limit counts. Valid empty-box rows remain in scope.
 
 **数据来源与计算口径 / Source and calculation**
 
@@ -11518,17 +12794,22 @@ Count once when both selected sources fail validation on the same row and exclud
 
 **字段 / 指标说明 / Metric definition**
 
+词与字符分别检查参考长度乘预测长度，任一超过 2,000,000 就排除整对，不截断、不算零错误。两边各 1,415 个非空白字符只进入超限名单一次。点击计数回查原件，再到支持该长度的评测器以同一分词口径重算。
+
+Check reference length × prediction length separately for words and non-whitespace code points. Above 2,000,000 on either check, exclude the entire pair without truncation or zero-filling. Two 1,415-character strings appear in this list once. Open the count to find the originals and rerun with the same tokenization on an evaluator that supports that length.
+
+**展示格式与交互表现 / Display and behavior**
+
 标明两段转写均有效、但组合长度不适合当前对齐计算的样本。
 
 Identify valid transcript pairs whose combined size exceeds the supported alignment computation.
 
-**展示格式与交互表现 / Display and behavior**
+**数据来源与计算口径 / Source and calculation**
 
 只在语音评价时列出，与参考缺失或预测失败分别统计。超限应显示不可计分，不返回伪造的字符错误率。
 
 Show only for speech evaluation, independently of missing references and failed predictions. Mark affected pairs unscorable instead of returning a fabricated character error rate.
 
-**数据来源与计算口径 / Source and calculation**
 
 先验证参考与预测均有效，再检查配对计算约束；同一样本只进入超限组，不并入可评价分母。
 
@@ -11584,11 +12865,17 @@ Offer the panel when predicted labels exist. Each prediction label receives its 
 
 **功能说明 / Purpose**
 
+只改一次预测名称。设 A→B、B→C，原预测 A 就是 B；真值不改名，曲线选 B 时看最终属于 B 的事件。每个原名只有一个选择器，改选替换本次选择。生产导入的对象、标签或像素映射若把同一来源写成两个目标，须阻断并指出冲突行，修正后重试。实时页不接受多行映射文件，也不回写旧评估。
+
+Apply a prediction alias once. With A→B and B→C, an original A becomes B. References stay unchanged; selecting B in the curve includes final B events only. Each source name has one selector and a new choice replaces the old one. A production mapping import for objects, tags or pixels must block conflicting targets for one source and identify the offending lines for correction. The live selector does not import mapping files or rewrite previous evaluations.
+
+**选项规则与联动交互 / Options and behavior**
+
 将一个预测名称与参考类别对齐，解决命名不同导致的假性错类。
 
 Align one predicted label to a reference class to prevent naming differences from creating false confusions.
 
-**选项规则与联动交互 / Options and behavior**
+**查询过滤规则 / Query semantics**
 
 可保留原名，或从本评估真实出现的参考类别中选一项。更换来源组合后独立读取映射；更改时重算指标与矩阵，不写回标注。
 
@@ -13432,6 +14719,82 @@ Offer Expand only when content overflows the two-line preview at the current col
 
 - BRW-TICKET-01 · 工单上下文 / Ticket context [口径联动 / Related behavior]：展开工单上下文时需保留原 JSON 的字段与嵌套值。 / Expanding a ticket context must preserve its original JSON fields and nested values.
 
+### recording-source · 读取和播放当前录音 / Load and play the current recording
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+复核人要听的是当前成员的原声。参考分段提供文字和说话人标注，既不授予原件读取权，也不决定录音能否播放。
+
+A reviewer listens to the original file for the selected member. Reference segments supply words and speaker labels; they neither grant access to the file nor determine whether it can play.
+
+**入口状态与点击交互 / Availability and activation**
+
+生产环境应按当前版本、成员和音频字段解析原件，在服务端校验读取权限后交给播放器。只有浏览器读到媒体并开始播放，播放键才变为暂停。没有参考段时，仍可听有权读取的原件；保留预测，不补造参考或得分。
+
+Resolve the original for this version, member and audio field. The service must check read access before delivering media. Show Pause only when playback starts. A readable recording remains playable without reference segments; retain the prediction and leave scores without a denominator undefined.
+
+
+原件取回或解码失败时，提示无法读取；元数据里的秒数和声道数不能证明已读到声音。恢复访问后先重新读取，再由用户播放。用同一文件分别保留和移除参考段检查播放，再令文件请求失败；打开说明或重试均不得自行播放，前后成员、音频字节和标注不变。
+
+If retrieval or decoding fails, report that the recording is unavailable. Duration and channel metadata do not prove it can be heard. Retry loading after access is restored and wait for the user to press Play. Check the same file with and without a reference, then fail its request: help and retry must stay silent, and neither may change the member, original bytes or annotations.
+
+**关联需求 / Related requirements**
+
+- recording-format · 核对录音声道数 / Check the recording’s channel count [口径联动 / Related behavior]：声道数描述文件格式，不能代替原件读取结果。 / The channel count describes the format; it does not establish that the file loaded.
+
+### recording-format · 核对录音声道数 / Check the recording’s channel count
+
+指标与展示 / Metric
+
+**字段 / 指标说明 / Metric definition**
+
+声道是文件中分别记录的声音通道。查看当前成员时，将声道与说话人数分开理解：一个声道也可以录到多人同时说话。
+
+Channels are separate audio signals stored in the recording. Read this value independently of the speaker count: several people can speak at once on a mono recording.
+
+**展示格式与交互表现 / Display and behavior**
+
+对有权查看的录音，从当前版本的音频元数据读取声道数；生产入库时用媒体头校验，不从转写段或说话人推断。元数据缺失时显示未知；原件读取失败另行提示，不能把已知声道数改为零。
+
+Show the channel count from this version’s audio metadata to a viewer with access. Validate it against the media header on ingestion; do not infer it from transcript segments or speaker labels. Show an unknown value when metadata is missing. A failed media request must not turn a known count into zero.
+
+**数据来源与计算口径 / Source and calculation**
+
+用同一版本的单声道会议录音和双声道通话对照：英文分别显示 1 channel 和 2 channels。切换语言、打开说明或返回均不得开始播放、修改时长或改写标注。
+
+Compare the mono meeting recording with the stereo call in the same version. English must read “1 channel” and “2 channels”. Changing language, inspecting this explanation or returning must not start playback, alter the duration or edit annotations.
+
+**关联需求 / Related requirements**
+
+- recording-source · 读取和播放当前录音 / Load and play the current recording [口径联动 / Related behavior]：需要听到原声时，用同一成员的播放控件验证。 / Use the same member’s playback control to check the actual sound.
+
+### recording-statistics · 按录音核对转写和说话人错误 / Inspect transcript and speaker errors by recording
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+复核人按说话人、噪声或错误类型缩小当前子集，再打开一条有参考与预测可对照的录音。列表行上的百分比描述整条录音，不是一次筛选后重新打的分。
+
+Narrow the current subset by speaker, noise or error type, then open a recording with comparable reference and prediction segments. Each row shows scores for the entire recording. Filtering does not rescore the selected intervals.
+
+**入口状态与点击交互 / Availability and activation**
+
+生产查询应先限定有权读取的版本和成员。字符错误率用替换、删除和插入次数之和除以参考字符数。说话人分离错误率以参考说话人秒为分母，累计漏报、多报和身份错配的说话人秒；直接比较固定身份标识，不做最佳重排，不给边界留宽限时间。若两名参考说话人同时说一秒，分母增加两说话人秒。
+
+Query only members the reviewer may read in this version. Character error rate divides substitutions, deletions and insertions by the reference character count. Diarization error rate divides missed, extra and misassigned speaker time by reference speaker time. Compare fixed speaker IDs without remapping or a boundary tolerance. One second with two distinct reference speakers contributes two speaker-seconds to the denominator.
+
+
+对应分母为零时不显示零分；没有可对照的参考段时，该成员不列入分段统计，仍可回到浏览页检查原件。验收时从统计行打开录音，核对成员编号和两项分数；关闭后原筛选保留，查看口径不应打开录音或触发播放。
+
+Leave a rate undefined when its denominator is zero. Omit recordings with no comparable reference segments from these statistics; their originals can still be checked in Browse. Open a result and match its member ID and both scores to the row. Closing it must retain the filters; inspecting the scoring rule must neither open a recording nor start playback.
+
+**关联需求 / Related requirements**
+
+- recording-source · 读取和播放当前录音 / Load and play the current recording [触发目标 / Opens]：从统计行检查同一成员的原件是否可听。 / Open the recording from its statistics row to check the same member’s original audio.
+
 ### BRW-AUDIO-09 · 逐字对照预测与参考 / Compare predicted and reference characters
 
 筛选与视图 / Filter or view
@@ -13448,9 +14811,16 @@ Locate individual substitutions, omissions and insertions instead of only report
 
 Enable by default to show edits between prediction and reference. Disabling keeps reference segments and playback position intact. Re-enabling shows the current recording’s comparison without modifying either transcript.
 
+**查询过滤规则 / Query semantics**
+
+audio_000001 的参考为“订单”，预测为“定单”。整条录音去标点后 41 字，一次替换，CER 为 1/41。首段晚起 0.42 秒、第二段说话人错配 2.4385 秒，在 8.9979 参考说话人秒中占 31.77%；这解释 DER，不是第二个错字。参考字数或参考说话人时长为零时，相应比率无定义。
+
+In audio_000001, the reference reads 订单 and the model writes 定单. One substitution over 41 reference characters after punctuation removal gives a CER of 1/41. The first segment starts 0.42 s late and the second assigns 2.4385 s to the wrong speaker. Those intervals account for 31.77% of the 8.9979 reference speaker-seconds; they explain DER, not another character error. A zero reference character count or zero reference speaker duration leaves the corresponding rate undefined.
+
 **关联需求 / Related requirements**
 
 - BRW-ASR-05 · 录音字符错误率 / Character error rate per recording [口径联动 / Related behavior]：字符编辑对照解释同一录音字符错误率的来源。 / Character edits explain the error rate for this recording.
+- BRW-AUDIO-10 · 通过转写时间戳跳段 / Seek using a transcript timestamp [触发目标 / Opens]：按同一参考段的起点定位音频。 / Seek to the start of the same reference segment.
 
 ### BRW-AUDIO-10 · 通过转写时间戳跳段 / Seek using a transcript timestamp
 
@@ -13840,19 +15210,100 @@ Use the actor and creation timestamp captured at submission, including legacy ti
 
 **功能说明 / Purpose**
 
-从运行列表追查某项任务的输入、配置、质量或执行结果。
+选中一行，查清当时提交了什么，以及执行器实际写入了什么。打开详情不执行任务。
 
-Trace the inputs, configuration and outcomes of a particular job from the run ledger.
+Open a row to see what was submitted and what the executor actually wrote. Opening details does not execute the job.
 
 **入口状态与点击交互 / Availability and activation**
 
-使用该行的运行标识跳转；难例挖掘恢复对应任务的固定输入并打开结果页，其余任务进入处理详情。查看不重放执行。
+列表和直达链接都按提交时的数据集、版本、子集和运行 ID 定位。同名不代表同一次；没有 ID、没有匹配或同一范围中仍有多个匹配时不开放操作。
 
-Navigate by the row’s run identifier. Restore a mining run’s captured inputs for its results page; other jobs open task details. Inspection does not replay execution.
+Both the row and its direct link identify a run by the submitted dataset, version, subset and run ID. Names can repeat. No action is available for a blank ID, a missing record or multiple matches in that scope.
+
+
+导入失败时，按失败成员 ID 读取其来源文件和物理行；空白行也占一个行号，未记录的位置不从序号推算。确认重试只处理原回执的失败名单，保留第一次成功的输出，以新的执行回执核对结果。
+
+For a failed import member, use its ID to read the recorded file and physical line. Blank lines count; never infer a missing position from a list index. Confirming retry processes only the original failed IDs. Keep prior outputs and read the new attempt receipt for the outcome.
+
+
+打开来源回到提交版本；返回列表恢复原筛选、页码，并定位仍在结果中的原行。挖掘作业仍打开其固定输入的结果，其他业务进入各自详情。
+
+Open source returns to the submitted version. Back restores the filters and page and focuses the original row if it still matches. Mining opens its captured results; other job types retain their own detail views.
 
 **关联需求 / Related requirements**
 
-- RUN-COL-03 · 运行固定数据范围 / Captured run scope [上游数据 / Data source]：以当次输入范围解释结果，不能替换为当前浏览列表。 / Interpret outcomes against the captured inputs, never today’s browse list.
+- RUN-COL-03 · 运行固定数据范围 / Captured run scope [上游数据 / Data source]：数据范围列给出区分同名作业所需的提交版本和子集。 / The scope column provides the submitted version and subset used to distinguish namesakes.
+- IMP-EVIDENCE · 核对提交时的文件与实际写入记录 / Reconcile submitted files with actual outputs [上游数据 / Data source]：按成员 ID 联读提交位置与每次写入回执，可将物理第 4 行与本次补写的成员核对。 / Join the submitted position and the attempt receipt by member ID to verify that physical line 4 is the member recovered by retry.
+
+### RUN-PREQUEUE-01 · 取消尚在排队的预标注运行 / Cancel a queued pre-labeling run
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+取消的是当前运行的等待执行状态，不是关闭界面。保留运行标识、固定输入名单、模型配置与既有结果，供之后核对。
+
+Cancel the current run’s queued execution. This is not a dialog dismissal. Retain run identity, locked inputs, model configuration and any existing results for later inspection.
+
+**入口状态与点击交互 / Availability and activation**
+
+只有排队中显示该操作；取消后应看到已取消状态并可按原配置重新执行。关闭页面或按 Escape 本身不应取消运行。
+
+Offer the action only while queued. Cancellation should show a cancelled state with a way to execute again using the original configuration. Closing a page or pressing Escape must not cancel a run.
+
+**关联需求 / Related requirements**
+
+- RUN-PREATTR-01 · 核对运行实际固定的输入名单 / Inspect the run’s locked input list [口径联动 / Related behavior]：名单仍归属于原运行。 / The input list still belongs to the original run.
+
+### RUN-PRERETRY-01 · 只重试未得到有效结果的输入 / Retry only inputs without valid results
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+当前运行中失败或结果无效的项目构成重试候选；有效空结果是成功，不因为没有标注对象就重算。多图片字段任务可能只重试失败字段。
+
+Failed and invalid outputs are retry candidates. A valid empty output is successful and must not be retried just because it has no annotations. A multi-image task can retry individual failed fields.
+
+**入口状态与点击交互 / Availability and activation**
+
+有失败项且未忙时允许触发，重新检查执行权和模型连接。重试沿用原运行和固定配置，新增一次尝试；既有成功结果保留。复测前后比较成功样本标识与结果。
+
+Allow retry when failures exist and the run is not busy. Recheck run permission and the model connection. Append an attempt to the same run and configuration; compare successful item IDs and outputs before and after to confirm preservation.
+
+
+按点任务的一次尝试结束时，只把取得有效结果的成员从预留转为消费，其余释放回可用余额。重试前重新检查执行权、连接及可用余额，只为原名单中尚未结算的失败成员预留。若不能预留，不得追加尝试或改动成功回执。生产账本按空间、任务、成员去重；同一结果重复送达不能再扣费。
+
+When an attempt ends, convert the hold for each valid result into spending and release the rest to available credits. Before retrying, check run permission, the connection and available credits; reserve only for unpaid failures in the captured list. A rejected hold must leave the attempt count and successful outputs unchanged. Deduplicate settlement by workspace, job and member so repeated result delivery cannot charge a member twice.
+
+
+验收时固定四条输入，让其中一条在首次执行中超时。用同一任务编号比较提交前、受理、三成一败、重试和刷新后的可用余额、累计消费、新流水及成员名单。第二次尝试只处理原失败项；原三条结果和流水都应保留，刷新不得新增消费。
+
+For acceptance, pin four inputs and make one time out on its first execution. Compare the same job’s available balance, spending, new entries and members before submission, at acceptance, after the partial failure, after retry and after reload. The second attempt handles the failed member alone. The first three outputs and their original entry must survive; reloading cannot post a charge.
+
+**关联需求 / Related requirements**
+
+- RUN-PREATTR-01 · 核对运行实际固定的输入名单 / Inspect the run’s locked input list [上游数据 / Data source]：从运行快照中选择失败项，而不是重新扫描当前列表。 / Choose failures from the captured run, not a fresh browse query.
+
+### RUN-PREATTR-01 · 核对运行实际固定的输入名单 / Inspect the run’s locked input list
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+展开查看本次任务捕获的样本标识。列表是运行快照，不随当前数据浏览筛选、抽样、排序或分页变化。
+
+Expand to see the sample IDs captured for this run. The list is a run snapshot independent of the current browse filter, sampling, sort and page.
+
+**入口状态与点击交互 / Availability and activation**
+
+名单的长度是固定输入数，不等于标注对象数；查看名单、收起名单不提交任务或更新结果。统计页仍以同一次运行作为来源。
+
+The list length counts inputs, not annotation objects. Expanding or collapsing neither submits work nor changes results. The statistics page still uses this same run as its source.
+
+**关联需求 / Related requirements**
+
+- RUN-PRE-06 · 分析某次预标注结果 / Analyze one pre-labeling run [触发目标 / Opens]：以该次运行打开结果统计。 / Open statistics for this specific run.
 
 ### RUN-PRE-01 · 查找预标注运行 / Find a pre-labeling run
 
@@ -13873,6 +15324,8 @@ Search only pre-labeling jobs, matching the recorded split when a specific split
 **关联需求 / Related requirements**
 
 - RUN-PRE-04 · 运行使用的方案与模型 / Scheme and model used for a run [上游数据 / Data source]：方案和模型搜索应命中当次运行的配置快照。 / Scheme and model queries match the configuration captured for that execution.
+- PRE-CASE-IMAGE · 教学案例：从行人原图到检测框 / Worked example: from a street image to a detection box [口径联动 / Related behavior]：教学案例：从行人原图到检测框 / Worked example: from a street image to a detection box
+- PRE-CASE-AUDIO · 教学案例：从一通电话到两段转写 / Worked example: from one call to two timed transcripts [口径联动 / Related behavior]：教学案例：从一通电话到两段转写 / Worked example: from one call to two timed transcripts
 
 ### RUN-PRE-02 · 预标注记录与创建时间 / Pre-label record and creation time
 
@@ -14193,6 +15646,7 @@ Selecting Local in step one exposes file, folder and format controls. Choosing a
 **关联需求 / Related requirements**
 
 - IMP-FILE-01 · 选择本地文件 / Choose local files [触发目标 / Opens]：选好本地来源后，文件选择器才会读取本批待导入文件。 / The file picker supplies the local batch after the source is chosen.
+- IMP-CASE-YOLO · 教学案例：把图片和标签导成一条数据 / Worked example: import an image and its label as one item [口径联动 / Related behavior]：教学案例：把图片和标签导成一条数据 / Worked example: import an image and its label as one item
 
 ### IMP-SRC-02 · 从仓库或数据库选择来源 / Use a repository or warehouse source
 
@@ -14325,6 +15779,234 @@ ImportDraft.format (enum) stores the corrected parser. Preview records (array) a
 **关联需求 / Related requirements**
 
 - IMP-FMT-01 · 数据集格式（可选） / Dataset format (optional) [上游数据 / Data source]：上传前与识别后必须使用同一套可用格式，避免出现无法重选的值。 / Pre-upload and correction selectors share the available standard formats.
+
+### ROAD-ATTR · 用同一辆车的属性定位原图 / Locate a frame by attributes of the same vehicle
+
+筛选与视图 / Filter or view
+
+**功能说明 / Purpose**
+
+道路 V1.1 → day → 全部划分，打开 PRE-ROAD-001 的标注统计。48 张是该任务的输入；45 张成功（其中 4 张合法空结果），3 张失败。剩余 41 张有标注，共 83 个目标。空结果说明模型没有返回框；仅据此无法判定画面里没有物体。
+
+In Road V1.1 → day → all splits, open annotation statistics for PRE-ROAD-001. Its 48 inputs comprise 45 successes (including four valid empty outputs) and three failures. The 41 frames with annotations contain 83 objects. A successful empty result says the detector returned no boxes; the image may still contain objects.
+
+**选项规则与联动交互 / Options and behavior**
+
+选车辆、红色，应命中 14 个框、13 张图；保留红色再选重度遮挡，应为 1 框 / 1 图。点击查看命中样本，回到 road_000043。两条件须命中同一实例：一张图里一辆红车加另一辆遮挡车不算。筛选改变实例及去重图名单，不能借此证明漏检。
+
+Choose Vehicle and Red: expect 14 boxes in 13 frames. Keep Red and add Heavy occlusion: one box in one frame. Browse the hit to reach road_000043. A red vehicle next to a different occluded vehicle does not qualify. The filtered distribution gives object and distinct-frame counts; missed objects require an independent reference.
+
+**关联需求 / Related requirements**
+
+- RUN-FACTS-01 · 导出命中标注实例明细 / Export matching annotation instances [上游数据 / Data source]：按实例明细复算，再按 sample_id 去重。 / Recount fact rows, then distinct sample_id values.
+- EVL-TRUTH-01 · 指定评价参考层 / Choose the reference layer [触发目标 / Opens]：用同一资源的独立参考验证错误。 / Verify an error against independent labels on the same resource.
+- MIN-START-01 · 从任务列表新建难例挖掘 / Start hard-case mining from the task list [口径联动 / Related behavior]：另起任务后重新检查范围。 / Recheck scope when starting a separate task.
+
+### ROAD-HITS · 区分当前命中、待复核和已确认 / Separate current hits, pending reviews and confirmations
+
+指标与展示 / Metric
+
+**字段 / 指标说明 / Metric definition**
+
+道路样例正式任务有 240 个输入；45 条可评价，195 条缺少可比较材料。没有附加筛选时，当前命中 45 表示显示范围内有有效分数，并不表示 45 张都错了。出现 0 个漏检的有效样本也可能计入。
+
+The road run has 240 inputs: 45 can be scored and 195 lack comparable evidence. With no additional filters, 45 current hits means 45 displayed members with valid scores. Even an evaluated frame with zero misses can be counted.
+
+**展示格式与交互表现 / Display and behavior**
+
+待复核按整次任务的人工决定计数，未作决定的 240 条都算；更改阈值或排序不会写入决定。先试跑 5 条不会令剩下 235 条通过检查，也不会创建 5 条库记录。
+
+Pending review counts undecided members across the entire run, initially all 240. Changing a threshold or sort order writes no decision. A five-item trial neither validates the other 235 nor creates five library entries.
+
+**数据来源与计算口径 / Source and calculation**
+
+在完成车、人类别映射的正式结果中，road_000043 的红车 P1 已匹配 R1。换看 road_000046：唯一预测是行人 P1→R4；核对主图左侧远处红车 R3。只确认 046 并保存理由，待复核从 240 变为 239，确认 1；切换结果筛选不会改变决定。
+
+After mapping both car and pedestrian in the formal run, the red car P1 on road_000043 matches R1. Compare road_000046: the sole prediction is pedestrian P1→R4. Inspect the distant red car R3 on the left of the main image. Confirm only 046 with a reason: pending falls from 240 to 239 and one is confirmed. Result filters leave that decision intact.
+
+**关联需求 / Related requirements**
+
+- MIN-EVIDENCE-01 · 核对难例候选的证据 / Inspect evidence for a hard-case candidate [触发目标 / Opens]：按同一运行、样本和修订核对实际证据。 / Check the evidence for this run, item and revision.
+- ROAD-MANIFEST · 导出全任务复核清单 / Export the full run review manifest [口径联动 / Related behavior]：导出全任务以核对两个分母。 / Export the whole run to reconcile the populations.
+
+### ROAD-MANIFEST · 导出全任务复核清单 / Export the full run review manifest
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+本清单用于重算本次运行的分数和人工去向。下载包含 metadata 和 items；metadata 记录 scope、runId、mode、runtime、scoreField、reviewCounts。items 覆盖整次任务，不随勾选或分页缩小。
+
+Use this file to reconcile scores and human decisions for this run. It contains metadata and items; metadata carries scope, runId, mode, runtime, scoreField and reviewCounts. Items span the run irrespective of selection or pagination.
+
+**入口状态与点击交互 / Availability and activation**
+
+按 sampleId 找 road_000043，核对 revision、metric、state、reason、decision、note 及 counts.{tp,fp,fn}；有保存配对时还提供 matches。195 条缺材料保留自身状态和 null 分数，不补一组零计数。清单没有 samples[].fields，不是待标数据包。
+
+Find road_000043 by sampleId. Check revision, metric, state, reason, decision, note and counts.{tp,fp,fn}; matches are included when saved. The 195 unavailable rows retain their state and null scores; zero counts are not invented. This manifest has no samples[].fields and cannot substitute for the labeling bundle.
+
+**关联需求 / Related requirements**
+
+- ROAD-BUNDLE · 下载待标材料及来源 / Download material and provenance for labeling [口径联动 / Related behavior]：只交付勾选的材料时走待标包。 / Use the labeling bundle for selected material.
+
+### ROAD-OUTLET · 选择已勾选样本的处理方式 / Choose what to do with the selected samples
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+从结果或难例库勾选成员，再打开“送标 / 保存 / 导出所选”。先核对成员、可写权限和当前修订的送修限制。打开弹窗和关闭都不产生名单、修改划分、下载文件或建立外部工单。
+
+Select rows in results or the library, then open Send for labeling / save / export selection. Check membership, write permission and correction holds on the current revision. Opening or closing this drawer creates no list, changes no split, downloads no file and opens no external work order.
+
+**入口状态与点击交互 / Availability and activation**
+
+结果页的勾选可包括尚无评分的记录；人工签认为真难例另有门槛。难例库只汇总已确认且修订仍匹配的样本，同一 ID 只出现一次。送修中的修订暂停使用；解除后仍以已保存的复核决定为准。
+
+Result selections may contain unscored items. Library admission requires a separate human decision. The library lists confirmed, current revisions once per item ID; correction holds suspend their use. Releasing a hold leaves the saved review decision in force.
+
+**关联需求 / Related requirements**
+
+- ROAD-FIXED · 保存固定候选名单 / Save a fixed candidate list [触发目标 / Opens]：保存固定成员，不移动数据。 / Keep fixed membership without moving data.
+- ROAD-MOVE · 把代表样本转入草稿划分 / Move representatives into a draft split [触发目标 / Opens]：改变草稿的成员归属。 / Change draft membership.
+- ROAD-BUNDLE · 下载待标材料及来源 / Download material and provenance for labeling [触发目标 / Opens]：下载可交给对方的本地文件。 / Download a local file for the recipient.
+
+### ROAD-DIVERSITY · 送标前减少相似样本 / Reduce similar items before dispatch
+
+核心业务流 / Workflow
+
+**功能定位与业务目标 / Business objective**
+
+重复信息会消耗标注预算。先按样本 ID 计输入，再用可用的兼容向量索引比较候选；仅对这次输出选择代表，不删除原样本。无向量索引时应解释为什么不能去重，并允许按原名单继续。
+
+Redundant samples consume labeling time. Count input IDs once, then compare candidates using an available compatible vector index. Selecting representatives affects this output only. Without an index, explain why diversity pruning is unavailable and allow the original list.
+
+**前置条件与完整交互规则 / Prerequisites and interaction**
+
+按候选顺序保留首个代表，余弦相似度达到阈值即归入已有代表；允许 0.50–0.99（含边界），保留上限须为 1–10000 的整数。无向量的成员不能因缺证被判相似，仍作为代表候选，并可能受上限截断。
+
+In candidate order, keep the first representative. A cosine similarity at or above the inclusive 0.50–0.99 threshold joins an existing representative. The cap must be an integer from 1 to 10,000. Missing vectors cannot establish similarity; those items remain candidates and may still be cut by the cap.
+
+**数据变更与后端接口契约 / Data changes and API contract**
+
+预览分别列去重前、保留、高相似、超上限、未覆盖。未覆盖可与保留或超上限重叠，不能当作第四种互斥去向。下载后用 metadata.diversity 的 similar 内样本、代表 ID 和相似度解释被合并项。
+
+Read original, kept, similar, over-cap and uncovered counts separately. Uncovered may overlap kept or over-cap; do not add it as a disjoint outcome. In metadata.diversity.similar, use the item ID, representative ID and similarity to explain each merge.
+
+**关联需求 / Related requirements**
+
+- ROAD-BUNDLE · 下载待标材料及来源 / Download material and provenance for labeling [口径联动 / Related behavior]：下载保留名单与去重回执。 / Download the retained list and pruning receipt.
+
+### ROAD-FIXED · 保存固定候选名单 / Save a fixed candidate list
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+需要下次返回同一批成员时，给名单命名并保存。在数据浏览切换到该视图，按 fixedIds 回读；保存当时的版本、子集、划分、复核来源和修订。即使之后另一条样本也满足原条件，它不会自动加入。
+
+To return to exactly this batch, name and save the list. In Browse, select the view and read back its fixedIds, saved version, subset, split, review provenance and revisions. A later item that matches the old criteria does not join automatically.
+
+**入口状态与点击交互 / Availability and activation**
+
+空名单、空名称、无写权限或送修限制不能写入。保存视图不修改样本划分，不产生标注任务。
+
+An empty list, blank name, lack of write access or an active correction hold prevents saving. Saving a view changes no split and creates no labeling task.
+
+**关联需求 / Related requirements**
+
+- ROAD-MOVE · 把代表样本转入草稿划分 / Move representatives into a draft split [口径联动 / Related behavior]：需要改变数据归属时才转划分。 / Move only when membership should change.
+
+### ROAD-MOVE · 把代表样本转入草稿划分 / Move representatives into a draft split
+
+核心业务流 / Workflow
+
+**功能定位与业务目标 / Business objective**
+
+如果目的是建立验证集，选择同一数据集内字段兼容的目标子集及划分。仅来源版本为当前可写草稿时允许提交；版本只读、名单空或本批含送修修订时不能移动。
+
+To build a validation split, choose a schema-compatible subset and split in the same dataset. Submit only from the current writable draft; a read-only version, empty list or correction hold blocks the move.
+
+**前置条件与完整交互规则 / Prerequisites and interaction**
+
+移动请求使用保留的样本 ID、目标 subsetId 与 split。成功后分别核对实际移动数和原已在目标的数量。重复移动同一成员不增加副本，也不会把先前正式任务的冻结输入改到新划分。
+
+Submit the retained IDs, destination subsetId and split. Check the moved count separately from the count already in the destination. Moving the same member again adds no copy and does not rewrite an earlier run’s frozen scope.
+
+**关联需求 / Related requirements**
+
+- ROAD-FIXED · 保存固定候选名单 / Save a fixed candidate list [口径联动 / Related behavior]：只需要回到同一批数据时保存视图。 / Save a view when a returnable list is sufficient.
+
+### ROAD-BUNDLE · 下载待标材料及来源 / Download material and provenance for labeling
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+从库勾选 road_000046，关闭去重后下载待标 JSON。核对 metadata.mode=library、scope、reviewCounts、diversity.inputCount/keptCount，以及 samples[0].sampleId、fields、runId、revision、decision、note。库可能汇总多个任务，顶层 metadata.runId 可以为 null，逐条 runId 才是此路径的来源。
+
+Select road_000046 in the library, leave diversity off and download the labeling JSON. Inspect metadata.mode=library, scope, reviewCounts, diversity.inputCount/keptCount, plus samples[0].sampleId, fields, runId, revision, decision and note. A library can combine runs: metadata.runId may be null; the per-item runId identifies the origin here.
+
+**入口状态与点击交互 / Availability and activation**
+
+localAssets 仅收录能从本机资源预览表解析的字段引用，允许为空；不得承诺文件中包含所有原图二进制。下载表示产生文件。交给外部精标仍需发起实际交接、对方接收并回传标注；没有接收回执不能显示“已送达”。送修专包只收疑似错标记录，不据此改写真值。
+
+localAssets contains only field references resolved in the local preview store and may be empty; the JSON does not guarantee original image bytes. Download means a file was produced. External labeling still requires transfer, receipt and returned annotations. Do not report delivery without a receipt. A correction bundle contains suspected labeling issues; exporting it never edits ground truth.
+
+**关联需求 / Related requirements**
+
+- HX-STANDARD · 配置外部精标所用的数据导出 / Configure a dataset export for a labeler [口径联动 / Related behavior]：按对方接收格式另配标准导出。 / Configure a separate export in the recipient’s format.
+- HX-ZIP · 下载当前范围的外部精标核验包 / Download the handoff manifest for the current scope [口径联动 / Related behavior]：核验 ZIP 使用当前范围，不能拿待标 JSON 冒充。 / The handoff verification ZIP uses the current scope; the labeling JSON cannot stand in for it.
+- HX-IMPORT · 接收外部人员交回的标注文件 / Receive returned annotation files [口径联动 / Related behavior]：对方交回的文件还需单独导入并检查。 / Returned annotations require a separate import and check.
+- ROAD-MANIFEST · 导出全任务复核清单 / Export the full run review manifest [口径联动 / Related behavior]：核对整次运行要用全任务清单。 / Use the full manifest to audit the entire run.
+
+### ROAD-RECALL · 从已选种子扩展待复核名单 / Expand review candidates from selected seeds
+
+核心业务流 / Workflow
+
+**功能定位与业务目标 / Business objective**
+
+用已确认的例子寻找其他可能存在同类问题的样本。选择种子、同数据集版本的目标范围和兼容索引；跨子集还要核对字段、向量模型、配方和后端版本。没有覆盖种子与候选的索引时不能开始检索。
+
+Use a confirmed example to look for other samples with a similar issue. Choose seeds, a target in the same dataset version and a compatible index. Across subsets, also check fields, embedding model, recipe and backend revision. No index covering the seeds and candidates means no search.
+
+**前置条件与完整交互规则 / Prerequisites and interaction**
+
+分别计算每条种子的余弦相似度，可排除种子及已有真值的成员。开启跨种子合并时按候选 ID 保留最高相似度及其种子；再排序截断。高相似只是检索证据，不是新样本的错误判定或自动入库许可。
+
+Compute cosine similarity for each seed, optionally excluding seeds and items with ground truth. When merging across seeds, retain the highest similarity and its source seed per candidate ID, then rank and cap. Similarity explains retrieval; it neither establishes a defect nor admits the neighbor to the library.
+
+**关联需求 / Related requirements**
+
+- ROAD-DIVERSITY · 送标前减少相似样本 / Reduce similar items before dispatch [口径联动 / Related behavior]：检索合并按候选 ID；送标前相似去重再挑代表。 / Retrieval merges candidate IDs; dispatch pruning chooses representatives by similarity.
+
+### ROAD-AGENT · 根据一次 Agent 尝试的证据复核 / Review evidence from one Agent attempt
+
+核心业务流 / Workflow
+
+**功能定位与业务目标 / Business objective**
+
+交互型难例回答“这次尝试在哪一步违背了要求”。先选已绑定环境及 Agent 版本、样本名单、重复次数、终态 / 回复 / 过程规则。每次尝试的事件、评分和规则命中归属于同一运行与样本修订，不能用另一次成功答复补齐这次缺失的轨迹。
+
+For interactive cases ask which requirement failed in this attempt. Select the bound environment and Agent version, members, repeats and end-state, reply or process rules. Events, scores and hits belong to a single run, attempt and item revision. A successful reply from a different attempt cannot supply missing trace evidence.
+
+**前置条件与完整交互规则 / Prerequisites and interaction**
+
+打开该次轨迹，对照失败步骤、规则和证据引用。缺轨迹使依赖过程的规则不可判，不抹掉有独立证据的终态命中；环境或评分器错误不是 Agent 业务错误。试跑、破损记录及无已证实命中的尝试不能确认为真难例。人工确认附理由，送修或排除改走相应去向。
+
+Open the trace and inspect the failed step, rule and evidence references. Missing events leave process rules undetermined without erasing an independently evidenced end-state hit. An environment or scorer error does not prove Agent failure. Trials, damaged records and attempts without evidenced failure cannot be confirmed. Record a reason to confirm, refer for correction or exclude.
+
+**数据变更与后端接口契约 / Data changes and API contract**
+
+另存复评在同一尝试上追加评分，保留原评分；复测则另起有关联的运行。重新评分本身不等于人已确认；两次尝试也不能使库内同一样本出现两行。
+
+Rescoring saves another score on the same attempt and preserves the original. Retesting creates a linked run. Neither an additional score nor a second attempt counts as another confirmed sample.
+
+**关联需求 / Related requirements**
+
+- AGENT-TRACE-RESCORE · 按新维度另存原轨迹评分 / Save a separate score for the original trace [触发目标 / Opens]：同轨迹追加评分。 / Append a score to this trace.
+- AGENT-RELEASE · 解除当前样本修订的送修限制 / Release the correction hold for this sample revision [口径联动 / Related behavior]：送修限制按样本修订解除。 / Release a correction hold for a specific revision.
+- MIN-POOL-01 · 展开本子集已确认难例 / Inspect confirmed hard cases in this subset [口径联动 / Related behavior]：核对库的唯一成员。 / Reconcile distinct library members.
 
 ### MIN-CFG-03 · 难例任务名称 / Hard-case task name
 
@@ -14548,7 +16230,2511 @@ MiningTask.inputSnapshot.ids (string[]) freezes the member identifiers at submis
 
 - MIN-CFG-01 · 难例挖掘的主输入字段 / Primary mining input [口径联动 / Related behavior]：有范围但缺少可读主输入的样本不能被默认为有效预测。 / In-scope samples without a readable primary input cannot be assumed to have valid predictions.
 
-## 本体管理（33）
+### OVW-SHARE-QR · 展示当前链接的二维码 / Show a QR code for the current link
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+从有权打开的版本、子集和划分生成二维码。扫码结果应逐字等于同一面板内的分享链接；不嵌入用户凭据或临时筛选。
+
+Encode the exact link shown for this accessible version, subset and split. Scanning must yield the same address, without credentials or temporary filters.
+
+**入口状态与点击交互 / Availability and activation**
+
+打开或收起只改变本地预览。读者可取码但不能更改授权。撤权后扫描旧图，仍按当下权限拒绝。生成失败保留可复制的链接。
+
+Expanding or collapsing only affects the local preview. A reader can obtain the code without editing grants. Scanning an old image after revocation must still be denied. Keep the copyable address if encoding fails.
+
+**关联需求 / Related requirements**
+
+- OVW-SHARE-03 · 复制当前定位链接 / Copy a link to this location [上游数据 / Data source]：二维码和复制操作使用同一个定位。 / The code and the copy action share a single location.
+
+### OVW-SHARE-QR-SAVE · 将当前二维码保存为图片 / Save the current QR code as an image
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+下载面板中已生成的 PNG，不下载样本或签发新授权。即使将图转给其他人，对方也须使用其自身的有效访问权限。
+
+Download the rendered PNG without retrieving samples or issuing a grant. A recipient who receives the image still needs access under their own account.
+
+**入口状态与点击交互 / Availability and activation**
+
+没有可用二维码时不提供保存操作；更换范围后必须保存新图，旧图继续定位原版本和划分。
+
+Offer Save only for a generated code. After changing scope save a new image; the old image continues to identify its original version and split.
+
+**关联需求 / Related requirements**
+
+- OVW-SHARE-QR · 展示当前链接的二维码 / Show a QR code for the current link [上游数据 / Data source]：下载内容取自当前展示的二维码。 / The downloaded image is the code currently shown.
+
+### R2-FMT-SFT · 从对话样例读取消息轮次 / Read ordered turns from conversation examples
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+一个 messages 或 conversations 数组对应一个样本。保留每轮角色、内容与顺序；ShareGPT 的 human、gpt 分别转换为用户、助手。
+
+One messages or conversations array represents one example. Preserve role, content and turn order; map ShareGPT human and gpt to user and assistant.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+同一 JSONL 放一个有效对话和一个空数组；空轮次的问题应能追到原记录，不得补一条助手答复或拆成多份训练样本。
+
+Try a valid conversation and an empty array in one JSONL. Identify the original invalid row; never invent an assistant reply or split turns into multiple examples.
+
+**关联需求 / Related requirements**
+
+- IMP-NEXT-01 · 确认来源并进入组织或映射 / Advance from source selection [口径联动 / Related behavior]：独立对话记录直接送映射。 / Map independent conversation records directly.
+
+### R2-FMT-DPO · 保留同一提示下的两种回答 / Keep both responses against the same prompt
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+每一条偏好记录须同时有提示、chosen 和 rejected。保留两份回答的方向；缺提示或缺答复按所在来源行报错，其他合法行可继续核对。
+
+Each preference row requires a prompt, chosen response and rejected response. Preserve direction; report a missing prompt or response against its source row, independently from valid rows.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+同批放入一条完整记录、缺提示但有两答的一条、缺 rejected 的一条。未排除或修正后两行之前不能提交；明确排除后回读唯一合法成员的提示与回答方向。不得从其他行借输入补齐。
+
+Try one complete row, one with both responses but no prompt, and one missing rejected. Block submission until the two invalid rows are excluded or fixed. After explicit exclusion, read back the one valid prompt and response direction. Never borrow input from another row.
+
+**关联需求 / Related requirements**
+
+- IMP-EVIDENCE · 核对提交时的文件与实际写入记录 / Reconcile submitted files with actual outputs [口径联动 / Related behavior]：失败回执应能指回缺失回答的行。 / A failed-row receipt should point to the missing response.
+
+### R2-FMT-WEB · 按 TAR 内的样本键归集原件 / Group shard members by their sample key
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+选择 WebDataset 的 TAR 分片。同一个样本键的图片、文字或 JSON 是同一条的不同材料；两组键不因位于同一分片而合为一条。
+
+Select a WebDataset TAR shard. An image, text and JSON with one sample key belong together; two keys do not become one sample because they share an archive.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+按目标配文字段的必填设置预检。例如 A 有图有文、C 只有图：配文非必填时保留 C 的图片，配文留缺，报告缺配文 1 条；配文必填时先列出缺配键 C，补齐原文后重新预检。两种情况都不能用空字符串或其他键的文字代替缺值。
+
+Preflight uses the caption requirement on the target field. Suppose A has an image and caption and C has only an image. For optional captions keep C, leave its caption absent, and report one missing caption. For required captions list key C before submission so the user can supply its text and check again. Never fill the gap with an empty string or another key’s caption.
+
+**关联需求 / Related requirements**
+
+- IMP-MANIFEST · 区分输入文件、原件和组织后的样本 / Distinguish source files, originals and organized samples [口径联动 / Related behavior]：分片文件与输出成员是两种计数。 / Shards and output members have different counts.
+
+### R2-FMT-COCO · 按 image_id 汇集 COCO 对象 / Collect COCO objects by image_id
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+以 images 中每个图像为一条、用 image_id 关联标注和类别。用源宽高转换边界框；图片即使含多个框也只产生一条图像样本。
+
+Create one row per images entry, joining annotations by image_id and resolving categories. Convert boxes using source dimensions; multiple boxes on one image still form one image row.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+检查引用未知图像的标注、未定义类别或无效框，保留原清单来源，不能把问题对象附到相邻图片。
+
+Report annotations for unknown images, unresolved categories and invalid boxes with source context. Never attach an orphaned object to the next picture.
+
+**关联需求 / Related requirements**
+
+- IMP-EVIDENCE · 核对提交时的文件与实际写入记录 / Reconcile submitted files with actual outputs [口径联动 / Related behavior]：从输出核对图像与清单。 / Trace an output back to its image and manifest.
+
+### R2-FMT-YOLO · 把 YOLO 标签与对应图片配对 / Pair each YOLO image with its labels
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+从 images 和 labels 的对应路径找到同名文本；标签行按类别和归一化坐标组成该图的检测对象。无标签文件与存在的空标签文件要区分。
+
+Match a text label file under labels to the corresponding image under images. Category and normalized coordinates make up each detection. A missing file and an intentionally empty label file are different cases.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+按图片相对路径查找对应标签。无精确匹配时列出同名候选，缺失或歧义行须排除或更正源文件；已匹配的空文件是零个对象的有效负样本。
+
+Use the corresponding relative label path. Without an exact match, list namesake candidates and require exclusion or corrected source files. A matched empty label file is a valid negative sample with zero objects.
+
+**关联需求 / Related requirements**
+
+- IMP-MANIFEST · 区分输入文件、原件和组织后的样本 / Distinguish source files, originals and organized samples [口径联动 / Related behavior]：用路径区分重名标签。 / Use source paths to distinguish namesake label files.
+- IMP-CASE-YOLO · 教学案例：把图片和标签导成一条数据 / Worked example: import an image and its label as one item [口径联动 / Related behavior]：教学案例：把图片和标签导成一条数据 / Worked example: import an image and its label as one item
+
+### R2-FMT-VOC · 由 VOC XML 定位图像及对象框 / Resolve VOC images and object boxes from XML
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+核对 XML 内的 filename、size 和各 object，框与类别归到所指图像。XML 是标注依据，不单独生成一条图像成员。
+
+Read filename, size and objects from the XML, keeping boxes and categories on the referenced image. The XML is annotation evidence, not a separate image member.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+用 20×20 的 a.png 和只有一个 box 的 XML 检查输出；缺少图像时不要报告已验证原件可读，保留来源定位供修正。
+
+Use a 20×20 a.png and one-box XML to inspect output. Without the image, do not claim that the original decoded successfully; preserve the reference for correction.
+
+**关联需求 / Related requirements**
+
+- IMP-NEXT-01 · 确认来源并进入组织或映射 / Advance from source selection [口径联动 / Related behavior]：按 XML 的图像引用组织再映射。 / Organize by the XML image reference before mapping.
+
+### R2-FMT-CVAT · 按 CVAT 图像记录归集标注 / Collect annotations for each CVAT image record
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+图像模式 XML 中的 image/name 决定原图，box 的坐标和 label 属于该图。一个 annotations.xml 可以描述多张图，不能按一个文件一条登记。
+
+In image-mode XML, image/name identifies the original and each box supplies its label and coordinates. One annotations.xml can describe multiple images; do not count it as one sample.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+本次验收用一个 image 及一个 box；视频轨迹 XML 的帧展开、遮挡和跨帧身份不能由这个样例推断。
+
+The fixture contains one image and one box. This does not verify track-mode video frames, occlusion handling or cross-frame identity.
+
+**关联需求 / Related requirements**
+
+- IMP-READBACK · 打开导入目标核对新增数据 / Open the destination to verify an import [口径联动 / Related behavior]：按该图像的输出定位，不以清单名当成员 ID。 / Locate the image output rather than treating the manifest name as a member ID.
+
+### R2-FMT-LABELME · 读取 LabelMe 图片与几何形状 / Read a LabelMe image and its shapes
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+按 imagePath 找原图，保持 shapes 中每一对象的 label、shape_type 与 points。一个矩形的两点并非两条样本。
+
+Resolve the original through imagePath and retain each shape’s label, shape_type and points. Two rectangle corners are not two samples.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+缺少 imagePath 或 shapes 不是有效清单；若只保留了路径而找不到原件，应区别“有引用”和“可预览图片”。
+
+A missing imagePath or shapes is not a valid manifest. Distinguish retaining an unresolved path from being able to preview the image.
+
+**关联需求 / Related requirements**
+
+- IMP-MANIFEST · 区分输入文件、原件和组织后的样本 / Distinguish source files, originals and organized samples [口径联动 / Related behavior]：清单中的路径可用于核对原件。 / Use the path from the manifest to verify source availability.
+
+### R2-FMT-TREE · 从文件夹结构读取类别 / Read class labels from folder structure
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+按所选分类树读取图片或视频；两个不同类别文件夹下的两个媒体各自成条。保留相对路径，不能仅因文件名相同覆盖一条。
+
+Read image or video members from the classification folder tree. Media in two class folders yield separate rows; preserve relative paths so duplicate filenames cannot overwrite an example.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+检查 classA/a.png 与 classB/b.png 得到的类别和原件。没有可识别分类层级时应提示检查结构，不根据画面猜测标签。
+
+Verify classes and originals for classA/a.png and classB/b.png. An unrecognized hierarchy should prompt structure review, not a guess from image contents.
+
+**关联需求 / Related requirements**
+
+- IMP-MANIFEST · 区分输入文件、原件和组织后的样本 / Distinguish source files, originals and organized samples [口径联动 / Related behavior]：相对目录是类别依据。 / The relative directory is class evidence.
+
+### R2-FMT-MASK · 核对原图与像素掩码的对应关系 / Verify correspondence between an image and its mask
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+images 与 masks 下面相配的文件共同描述一条分割数据。查看映射中的原图与掩码，调色板仅解释像素值，不是新的图像成员。
+
+Corresponding files under images and masks form one segmentation example. Inspect both mappings; a palette explains pixel values and is not an extra image member.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+缺掩码和掩码全为背景是不同事实。不把没有文件当作全背景，也不为未知颜色擅自命名业务类别。
+
+A missing mask differs from an all-background mask. Do not infer background from absence or invent business classes for unrecognized colors.
+
+**关联需求 / Related requirements**
+
+- IMP-NEXT-01 · 确认来源并进入组织或映射 / Advance from source selection [口径联动 / Related behavior]：同一个输出需两份互相匹配的原件。 / The output requires two matching originals.
+
+### R2-FMT-SUBS · 按录音与字幕保留时间片段 / Retain subtitle segments with the corresponding recording
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+按同名音频与 SRT 或 WebVTT 配对，一段录音成一条，字幕起止时间及内容留在片段内；每个字幕序号不是一个音频成员。
+
+Pair a recording with the SRT or WebVTT of the same base name. Keep start, end and text within its segments; cue numbers are not separate audio members.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+用 clip.wav 与 0–0.5 秒字幕核对。缺字幕应记录到这段音频，不足以证明它没有语音，也不是字幕偏移检测。
+
+Inspect clip.wav with a 0–0.5 second cue. A missing subtitle belongs to that recording’s issue list; it proves neither silence nor a timing mismatch.
+
+**关联需求 / Related requirements**
+
+- IMP-EVIDENCE · 核对提交时的文件与实际写入记录 / Reconcile submitted files with actual outputs [口径联动 / Related behavior]：定位缺失字幕的来源录音。 / Identify the source recording missing its subtitles.
+
+### R2-FMT-SPEECH · 按录音标识汇集说话人片段 / Group speaker segments by recording ID
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+将 RTTM/NeMo 清单的录音标识与 WAV 匹配，聚合同一录音的片段和说话人。多个说话人不是多个原始音频文件。
+
+Match recording IDs in RTTM or NeMo manifests to WAV sources and collect segments and speakers for each recording. Several speakers do not imply several original audio files.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+录音缺转写与转写缺 WAV 分开列原因。一个含 0.5 秒片段的 RTTM 与同名 WAV 可核对单条映射；不能据此宣称自动说话人识别。
+
+Report missing transcript separately from missing WAV. Inspect one half-second RTTM segment with its matching WAV as a single mapped record; this is not automated speaker recognition.
+
+**关联需求 / Related requirements**
+
+- IMP-MANIFEST · 区分输入文件、原件和组织后的样本 / Distinguish source files, originals and organized samples [口径联动 / Related behavior]：用录音标识核对清单与原件。 / Reconcile manifest and original using the recording ID.
+
+### R2-FMT-MOT · 按帧组织 MOT 轨迹 / Organize MOT tracks by frame
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+读取 gt/gt.txt 或 det/det.txt 的帧号、轨迹号和框。同一帧的两条轨迹是同一成员的 tracks 数组；下一帧另成一条。实测三行形成两条，帧图与帧号对应。
+
+Read frame, track and box from gt/gt.txt or det/det.txt. Two tracks in one frame belong to a single member’s tracks array; a new frame starts a row. The three-line fixture gave two frame records with matched frame images.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+非法宽高须定位到输入行；未提供标签文件不能伪造空轨迹为成功。
+
+Associate invalid box dimensions with their input line. A missing annotation file is not a successful empty trajectory.
+
+**关联需求 / Related requirements**
+
+- IMP-MANIFEST · 区分输入文件、原件和组织后的样本 / Distinguish source files, originals and organized samples [上游数据 / Data source]：清单文件数与帧数不是一个口径。 / Manifest file count differs from frame count.
+
+### R2-FMT-CT · 按脱敏影像序列接入 DICOM / Import de-identified DICOM series
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+两份合成 DICOM 的 SeriesInstanceUID 都是 2.25.42，映射预览出现一条序列、两个来源路径。不能按文件数宣称成功两条。
+
+Two synthetic DICOM instances sharing SeriesInstanceUID 2.25.42 produced one series with two input paths. Two source files do not mean two successful rows.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+带非空合成患者字段的负例在来源步骤被拦截，不进入映射。这只能说明该检查生效；不能据此宣称生产脱敏完整或临床可用。
+
+A synthetic fixture with a nonempty patient field was blocked before mapping. That demonstrates this check only, not comprehensive de-identification or clinical suitability.
+
+**关联需求 / Related requirements**
+
+- IMP-NEXT-01 · 确认来源并进入组织或映射 / Advance from source selection [口径联动 / Related behavior]：来源未通过检查不能进入字段映射。 / An invalid source cannot advance to mapping.
+
+### R2-FMT-VOL · 把 NIfTI 体积作为一条原始记录 / Import a NIfTI volume as one source row
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+读取原件表头，保留原始文件、维度和体素间距。2 × 2 × 2 合成体积产生一条记录，不按 8 个体素或按层拆条。
+
+Read header geometry while retaining the original volume. A synthetic 2 × 2 × 2 volume yields one row, not eight voxels or one row per slice.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+冻结读取器只检查其支持的头部；不能据此宣称已经做过完整像素检查、医学诊断或方向校准。
+
+The frozen reader checks supported header data. It does not establish full voxel validation, diagnosis or orientation calibration.
+
+**关联需求 / Related requirements**
+
+- IMP-MANIFEST · 区分输入文件、原件和组织后的样本 / Distinguish source files, originals and organized samples [口径联动 / Related behavior]：核对的是原体积的来源身份。 / Reconcile the original volume identity.
+
+### R2-FMT-ROBOT · 由动作与机位资料组成一个 Episode / Assemble an episode from actions and cameras
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+在 v2 样例，meta/info.json、episode 索引、Parquet 动作帧及两路 MP4 共同形成一个 episode；8 帧不能当作 8 条独立 episode。
+
+In the v2 fixture, meta/info.json, an episode index, Parquet action frames and two MP4 camera streams form one episode. Eight frames are not eight episodes.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+同一素材移除第二路相机时预检报机位或时长不齐。保留具体失败、不要悄悄用第一路补第二路；其他相机拓扑和 v3 分片需分别验证。
+
+Removing the second camera from the same fixture fails preflight. Keep that error rather than duplicating the first camera. Other camera layouts and v3 chunking require separate validation.
+
+**关联需求 / Related requirements**
+
+- IMP-NEXT-01 · 确认来源并进入组织或映射 / Advance from source selection [口径联动 / Related behavior]：配套素材齐备才可继续。 / The required episode parts must be available before continuing.
+
+### R2-FMT-MCAP · 按消息索引 MCAP 记录 / Index an MCAP by message
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+单个文件中同一通道 /example 的两条消息生成两条，保留主题、序号、时间戳、原始路径及负载偏移。时间戳是原件值，不用上传时刻覆盖。
+
+Two messages on /example in one file produced two rows with topic, sequence, timestamps, original path and payload offset. Preserve original timestamps rather than uploading time.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+可索引的消息不等于已解码任意 ROS 消息或已接入实时流。压缩块、消息类型和真实设备覆盖应分别声明。
+
+Indexed messages do not establish arbitrary ROS decoding or a live stream. State supported compression, message types and actual device coverage separately.
+
+**关联需求 / Related requirements**
+
+- IMP-MANIFEST · 区分输入文件、原件和组织后的样本 / Distinguish source files, originals and organized samples [上游数据 / Data source]：由同一来源跟踪每条消息。 / Trace each message to the same source file.
+
+### R2-FMT-DRIVE · 把同一时刻的多传感器资料归到样本 / Group sensor sources by driving sample
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+nuScenes 样例以 sample.json 的 token 对齐 sample_data.json 中的传感器条目，预览一条 r2-frame、时间 17、一个 sensors 引用。传感器文件数不是样本数。
+
+The nuScenes fixture joins a sample.json token to sensor records in sample_data.json. Preview contained one r2-frame at time 17 with a sensor reference; sensor file count is not sample count.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+若索引引用的文件未随包提供，保留路径与实际可读状态；仅有路径不能证明原件存在。KITTI 使用另一种目录关联，需另测。
+
+For an absent indexed file, distinguish the stored path from readability. A path is not proof of possession. KITTI uses different associations and requires separate testing.
+
+**关联需求 / Related requirements**
+
+- IMP-MANIFEST · 区分输入文件、原件和组织后的样本 / Distinguish source files, originals and organized samples [上游数据 / Data source]：来源目录解释原件与索引的对应。 / The source inventory identifies the files and their index.
+
+### R2-FMT-HDF · 保留 HDF5 原件及读取边界 / Preserve the HDF5 original and its reading limits
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+每个 .h5 原件在冻结页映射为一条，包含 episode 名、文件、字节数和 superblock 版本。仅有文件签名、版本字节和填充的负例也获准进入映射。
+
+Each .h5 file maps to one row with episode name, file reference, byte count and superblock version. A signature, version byte and padding alone were sufficient for the frozen page to reach mapping.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+这不是动作或图像已经可读取的证明。若要承诺可消费的 episode，应补验数据集路径、维度及时间对齐；失败时保留原件，不声称解析成功。
+
+This does not prove readable actions or images. A consumable episode would require dataset paths, dimensions and temporal validation. Preserve the original on failure without claiming a successful decode.
+
+**关联需求 / Related requirements**
+
+- R2-FMT-ROBOT · 由动作与机位资料组成一个 Episode / Assemble an episode from actions and cameras [口径联动 / Related behavior]：原件登记与验证多机位动作表是不同交付。 / File intake and multiview action verification are distinct outcomes.
+
+### R2-FMT-OCR · 按 OCR 页面关联版面标注 / Associate layout annotations with each OCR page
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+页面图和 COCO 版面索引通过 image_id 关联，样例一页一个框输出一行，字段含 page_image、layout 和文件名。框是页面内对象，不新增一行。
+
+Join the page image and COCO layout index by image_id. A one-page, one-box fixture yields one row with page_image, layout and filename. A box is an object within the page, not another sample.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+此导入读取已有框，不运行 OCR、不证明字符识别准确率。缺图或错配的页面应可追到索引行。
+
+This imports supplied boxes; it neither runs OCR nor measures text accuracy. Trace missing and mismatched images to their index record.
+
+**关联需求 / Related requirements**
+
+- IMP-MANIFEST · 区分输入文件、原件和组织后的样本 / Distinguish source files, originals and organized samples [上游数据 / Data source]：分别核对页面原图和布局索引。 / Reconcile page originals separately from the layout index.
+
+### R2-CLEAR-KEY · 撤掉已提交的关键词 / Remove the submitted keyword
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+点击关键词旁的叉号清空文字条件；若同时用了一张参考图或一个样本，其相似条件应仍在。
+
+The cross beside the submitted keyword removes that text clause. A simultaneous reference image or sample remains a similarity constraint.
+
+**入口状态与点击交互 / Availability and activation**
+
+用 pair_000003 缩小结果，再撤掉该词，核对结果不再限于 #000003。已保存视图本身不被删除。
+
+Narrow results with pair_000003 and then remove the word. The list must no longer be restricted to #000003. The saved view itself is not deleted.
+
+**关联需求 / Related requirements**
+
+- SIM-REMOVE · 移除参考相似条件 / Remove the example-based condition [口径联动 / Related behavior]：参考样本有单独的移除动作。 / A separate action removes the reference sample.
+
+### R2-CLEAR-SEM · 移除文本或媒体相似查询 / Remove a text or media similarity query
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+相似查询标签上的叉号撤销已执行的向量排序和检索；组合中的普通关键字保留。用户不用重新输入其他字段筛选。
+
+The cross on the similarity chip clears the executed semantic search and its ranking. Keep the regular keyword and other field filters.
+
+**入口状态与点击交互 / Availability and activation**
+
+索引、构建任务和已经存在的向量不属于这个标签，不应随之删除。
+
+The index, build jobs and stored vectors do not belong to the chip and must survive the removal.
+
+**关联需求 / Related requirements**
+
+- SIM-INDEX · 按实际索引字段解释相似结果 / Identify what the selected index compares [上游数据 / Data source]：查找时用到索引，撤条件不等于删索引。 / Removing a query does not remove the index used by it.
+
+### R2-CLEAR-SEARCH · 一起清除关键词与相似查询 / Clear keyword and similarity search together
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+“清除搜索”将输入文字、已提交关键词、相似查询和恢复上下文一起清空，重新显示字段条件所允许的行。
+
+Clear Search resets the input text, committed keyword, similarity query and resume context. Rows still have to satisfy the remaining field conditions.
+
+**入口状态与点击交互 / Availability and activation**
+
+若已按 priority > 4 限定范围，再清空搜索，不得因此把其他优先级的样本加回来。
+
+With priority > 4 applied, clearing search must not bring lower-priority rows into the list.
+
+**关联需求 / Related requirements**
+
+- R2-CLEAR-ALL · 清空当前浏览条件 / Clear all current Browse filters [口径联动 / Related behavior]：整个筛选范围还有另一处重置入口。 / The wider filter scope has a separate reset action.
+
+### R2-CLEAR-ALL · 清空当前浏览条件 / Clear all current Browse filters
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+当前工具栏显式清空已应用关键词、字段条件、普通相似查询及可恢复的样本参考草稿。被审无 SQL 父版已清除该上下文，本次补正需求说明。
+
+The toolbar clears the active keyword, field filters, similarity query and resumable reference draft. The reviewed no-SQL parent already clears this context; this revision corrects the requirement.
+
+**入口状态与点击交互 / Availability and activation**
+
+以整条参考 K=3 检索后全部清除，再离开和重新进入原范围；应回普通无评分名单，除非用户主动重开保存的相似视图。
+
+Clear all after a K=3 reference search, leave and return to the original scope. Expect ordinary unscored rows unless the user explicitly reopens a saved similarity view.
+
+**关联需求 / Related requirements**
+
+- R2-CLEAR-SEARCH · 一起清除关键词与相似查询 / Clear keyword and similarity search together [口径联动 / Related behavior]：只撤搜索时应保留字段条件。 / Search-only reset retains field conditions.
+
+### R2-CLAUSE · 只移除选中的字段条件 / Remove one field condition
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+点条件标签只删该位置的一条。相同字段的上下界属于两条条件；去掉下界不应顺便去掉上界或关键词。
+
+Remove only the clicked clause. Separate lower and upper bounds on one field are distinct: removing the lower bound must keep the upper bound and keyword.
+
+**入口状态与点击交互 / Availability and activation**
+
+按剩余条件重新计算列表，无须删除保存过的视图定义。
+
+Recalculate the list from remaining clauses without deleting a saved view definition.
+
+**关联需求 / Related requirements**
+
+- BRW-RULE-01 · 展开字段筛选编辑器 / Open the field filter editor [上游数据 / Data source]：这些条件来自字段编辑器。 / The field editor supplies these clauses.
+
+### R2-CAN-PICK · 选用已有可视化配置 / Choose an existing visualization configuration
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+在当前数据集的子集中挑选一份配置。选项列出名称、投影方法和该方法的参数：例如两份 t-SNE 的困惑度分别为 19 和 31；UMAP 列近邻数、最小距离，PCA 不列这三项。内置向量用界面语种命名；自定义名称保留保存时的原文。
+
+Use the method and its settings to tell configurations apart before choosing one. Two t-SNE entries might have perplexities of 19 and 31. UMAP shows neighbors and minimum distance; PCA shows none of those settings. Built-in vector labels follow the interface language. A name you entered keeps its original spelling.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+选用后核对摘要中的字段先后、模型、分组与种子；版本、子集和划分仍取当前画布。生产服务须按账号、空间、数据集和子集读取个人配置，并按当前版本检查字段是否存在、类型与模型是否兼容。字段删除、改型或模型不兼容时，禁止选用；可换兼容配置或新建一份。
+
+After choosing, check the field order, model, groups and seed against the summary. The canvas keeps its current version, subset and split. In production, authorize personal configurations by account, workspace, dataset and subset. Reject a choice if a field is missing, its type has changed or the model cannot encode it. Choose a compatible entry or create a new one.
+
+**写入字段定义 / Stored field**
+
+选择只改变本次准备使用的配置，不保存副本，也不生成投影。点击生成时才按当前可用数据复核权限和参数；例如困惑度须小于可用条数。不能生成时保留配置，可扩大范围或另选配置后再试。
+
+Selecting an entry prepares the canvas without copying the configuration or starting a projection. On Generate, check permission and parameters against the eligible rows: perplexity must be below their count. Keep the saved settings if generation is unavailable so the user can widen the scope or pick a different configuration.
+
+**关联需求 / Related requirements**
+
+- CAN-PROFILE-SAVE · 保存一份可复用的画布配置 / Save a reusable canvas configuration [触发目标 / Opens]：新配置保存后才能再次选用。 / Save the new profile before reusing it.
+- CAN-PARAMETERS · 只读查看画布配置参数 / Inspect canvas settings without applying them [触发目标 / Opens]：选用前可先查看另一份配置的完整参数。 / Inspect another configuration in full before choosing it.
+
+### CAN-PARAMETERS · 只读查看画布配置参数 / Inspect canvas settings without applying them
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+从当前选项打开「查看参数」。抽屉先显示该配置，再用「查看哪份配置」比较其他候选；这里的切换只改变正在阅读的对象。以配置标识辨别同名或近似名称，依次核对输入字段、模型、分组策略、种子及方法专属值。
+
+View parameters opens the entry currently chosen on the canvas. Use Inspect configuration inside the drawer to compare another candidate. Its identifier, ordered fields, model, grouping, seed and method settings belong to the entry being inspected; changing it here leaves the canvas choice alone.
+
+**入口状态与点击交互 / Availability and activation**
+
+服务端须用和选择器相同的访问范围读取，不能从全站配置清单按名称反查。他人的个人配置不出现在列表；版本不兼容的本人配置仍可核对已存值，但不能用于本次生成。自动分组是策略，不是已保存的固定组数。
+
+Use the same authorized list as the canvas picker, including its dataset and subset limits. Never resolve a name against a global list. An incompatible personal configuration may be inspected, but cannot be applied to this version. Automatic grouping is a saved policy rather than a fixed group count.
+
+
+读完直接关闭；没有保存或生成按钮。验收时从困惑度 19 的配置打开，查看困惑度 31 的另一项再关闭：画布仍指向原标识，两个值都不变，配置和作业名单均不增加。
+
+Close the drawer when finished. It has no Save or Generate action. Start on the entry with perplexity 19, inspect the one with 31, then close: the canvas should still point to the original identifier, with the same two settings and no new configuration or job.
+
+**关联需求 / Related requirements**
+
+- R2-CAN-PICK · 选用已有可视化配置 / Choose an existing visualization configuration [口径联动 / Related behavior]：返回选择器，只有在这里选用才改变本次配置。 / Return to the canvas picker to apply the configuration you inspected.
+
+### R2-CAN-FIELDS · 安排参与画布计算的输入列 / Arrange the input columns for a canvas
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+选择、移除或交换输入列会改变联合输入；相同字段集合、不同顺序不能直接视为同一配置。最后一个字段移除后不能保存。
+
+Adding, removing or reordering fields changes the combined input. The same fields in a different order are not automatically equivalent. Removing the last field prevents saving.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+改变媒体组合后重新列出兼容模型。对照片配描述和单独读描述的两种配置，应显示各自的字段顺序和可选模型。
+
+Changing media types refreshes compatible models. An image-caption configuration and a caption-only configuration should each expose their actual input order and available models.
+
+**写入字段定义 / Stored field**
+
+在新建抽屉内，上移或下移只与相邻字段交换，移除只从本草稿删除引用，不改数据集的列。首项不能再上移、末项不能再下移；两处仍应能读到语种一致的动作、字段名和禁用原因。误删可从「添加字段」选回，再移动到原位；取消草稿可完整保留原配置。
+
+In the new configuration drawer, move a field one place up or down, or remove its reference from the draft. The dataset column stays intact. Both end buttons remain in the accessibility tree: announce the action, field name and why the first cannot move up or the last cannot move down. Add a removed field again and move it back, or cancel to keep the saved configuration.
+
+
+生产服务应在有权管理该数据集的用户保存时校验有序字段和模型，并保留原配置。验收时交换问题和回答后再移回、移除回答后再添加，分别核对实际字段顺序；仅查看操作说明不得执行这些动作。
+
+On save, the service verifies dataset management access, the ordered inputs and their model without overwriting the original configuration. Swap question and answer, restore their order, remove answer and add it again. Check the list after each action; opening its help must leave the list untouched.
+
+**关联需求 / Related requirements**
+
+- VEC-PLAN · 核对哪些向量可复用、哪些要新建 / Inspect vector reuse and new work [口径联动 / Related behavior]：输入变化可能使上次向量不可复用。 / A changed input may invalidate vector reuse.
+
+### R2-CAN-GROUPS · 指定希望呈现的分组数 / Set the requested group count
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+分组数留空时按有效输入建议，手填须为 2–50 整数。1 等非法值必须阻止保存与启动；10 组只有 5 个有效输入时不能启动该次构建。
+
+An empty group count uses a suggestion based on eligible input; explicit K must be an integer from 2 to 50. Invalid values such as 1 block saving and starting. Do not start 10 groups on five eligible records.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+保存范围可复用的配置后，启动前须重算本次有效输入；改成 3 组可用 5 条样本构建，先前无效的 10 组不能偷偷缩减成 5。
+
+A saved configuration can be reused. Count eligible input again before launch: three groups can run on five samples, but do not silently turn ten requested groups into five.
+
+**关联需求 / Related requirements**
+
+- CAN-BUILD-01 · 构建或刷新二维语义画布 / Build or refresh a semantic projection [口径联动 / Related behavior]：运行还依赖当前有效样本数。 / Execution also depends on current eligible rows.
+
+### R2-CAN-METHOD · 选择二维投影方法 / Select a two-dimensional projection method
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+展开高级设置；UMAP 显示近邻数和最小距离，t-SNE 显示困惑度，PCA 不显示上述参数。切换方法不应立刻重绘画布或改写原始向量。
+
+Expand advanced settings. UMAP exposes neighbors and minimum distance, t-SNE exposes perplexity, and PCA exposes neither. Choosing a method does not immediately rebuild the canvas or rewrite source vectors.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+这些是配置值；选项存在不是已运行真实算法的证据。生产投影的计算实现和可复现容差须另行验证。
+
+These are configuration values. Listing a method is not evidence that its production algorithm has run. Verify the computation and reproducibility tolerance separately.
+
+**关联需求 / Related requirements**
+
+- CAN-PROFILE-SAVE · 保存一份可复用的画布配置 / Save a reusable canvas configuration [触发目标 / Opens]：选定参数随配置保存。 / Persist the chosen settings with the profile.
+
+### R2-CAN-NEIGH · 设置 UMAP 的近邻数量 / Set the UMAP neighbor count
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+UMAP 配置的近邻数至少 2；按探索 §3.1.6，执行时基于有效输入缩到可用范围。已有 N=5 和请求 15 的例子，实际最多用 4 个其他成员，不改写已保存配置。
+
+UMAP configuration requires at least 2 neighbors. Under Exploration §3.1.6 clamp the effective value to the available input. With five eligible members and 15 requested, at most four other members are available; preserve the saved setting.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+回看该投影时对照保存配置与本次实际参数，并核成员身份。切换到 PCA 不该显示 UMAP 近邻输入。
+
+Inspect the projection alongside the requested configuration, effective parameters and member IDs. Switching to PCA hides the UMAP neighbor input.
+
+**关联需求 / Related requirements**
+
+- R2-CAN-METHOD · 选择二维投影方法 / Select a two-dimensional projection method [口径联动 / Related behavior]：只有对应方法才应使用该参数。 / Only the selected method should use this parameter.
+
+### R2-CAN-DIST · 设置 UMAP 的最小距离 / Set UMAP minimum distance
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+保存时允许从 0 到 1，两端都包含。用 1.05 应看到配置不能保存；改回 0 后可继续。
+
+Accept values from zero to one inclusive. A value of 1.05 should prevent saving; zero is a valid correction.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+这是投影配置，不是删除距离过近的样本，也不是参考查询的最低相似分数。
+
+This projection setting neither removes nearby samples nor sets the minimum similarity score in a reference search.
+
+**关联需求 / Related requirements**
+
+- SIM-MIN · 用原始分数设最低相似度 / Filter on the unrounded score [口径联动 / Related behavior]：检索分数只用于查询筛选。 / A retrieval score cutoff filters search results only.
+
+### R2-CAN-PERP · 设置 t-SNE 困惑度 / Set t-SNE perplexity
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+仅 t-SNE 显示困惑度。首次创建且没有已保存设置时显示 30；选择该方法但尚未修改时，30 也是实际草稿值。清空保持空白，0 或空白都不能保存；填 11 后，保存的配置必须为 11。切到 PCA 不要求这个参数。
+
+Only t-SNE exposes perplexity. A new setup with no saved setting starts at 30, including the underlying draft value. Clearing leaves the input blank; neither blank nor zero can be saved. Entering 11 saves 11. PCA does not require a perplexity.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+生成时比较已保存值与此次实际合格样本量；值必须大于 0 并小于该数量，否则显示具体范围，保留配置，让用户更换配置或扩大范围。不得在后台把 11 偷换成更小值。这是本地生成的校验，不是生产服务配额。
+
+At generation, compare the saved value with the actual eligible population. It must be positive and less than that count. If it does not fit, name the limit and let the user change configurations or expand the population. Never silently reduce a saved value of 11. This is a local generation check, not a production quota.
+
+**关联需求 / Related requirements**
+
+- R2-CAN-METHOD · 选择二维投影方法 / Select a two-dimensional projection method [口径联动 / Related behavior]：PCA 不能要求填写困惑度。 / PCA must not require perplexity.
+
+### R2-ALLOC-MODE · 确定哪些成员参与划分分配 / Choose which members participate in allocation
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+比例分配覆盖当前可写草稿子集的全部成员；移动已选只作用于已选名单；用筛选结果时要同时指定未命中数据的去处。
+
+Ratio allocation covers every member of the writable draft subset. Move Selected acts only on the selection. Filter-based allocation also requires a destination for nonmatches.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+从划分配置底部进入时入口会清空现有选择名单，不能假定当前已选仍有效。发布版本不能提交。
+
+The entry from split settings clears an existing selection. Do not assume a prior selection is still available. Published versions cannot be submitted.
+
+**关联需求 / Related requirements**
+
+- R2-ALLOC-PRE · 预览划分成员数 / Preview split membership counts [触发目标 / Opens]：先检查本次范围和预计成员数。 / Review scope and expected membership before committing.
+
+### R2-ALLOC-RATIO · 给两个划分分配比例与可复现顺序 / Specify split ratios and reproducible ordering
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+两项比例均为正数、最多两位小数、合计 100；随机种子为 0 到 2147483647 的整数。预览先分配整数，剩余名额按余数大小、同余数按划分名分配。
+
+Enter two positive percentages, at most two decimal places, totaling 100. The seed is an integer from 0 to 2147483647. Allocate integer counts first, then assign remaining seats by fractional remainder, breaking ties by split name.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+例如 1,200 条按 75:25 应显示 900 与 300；修改比例或种子后须重新预览。本演示不证明并发写入的生产事务隔离。
+
+For 1,200 members, 75:25 should preview 900 and 300. A new ratio or seed requires a new preview. The demo does not establish production transaction isolation.
+
+**关联需求 / Related requirements**
+
+- R2-ALLOC-PRE · 预览划分成员数 / Preview split membership counts [触发目标 / Opens]：比例本身不移动成员。 / Editing percentages does not move members.
+
+### R2-ALLOC-DEST · 指定命中成员及其余成员的划分 / Choose destinations for matching and remaining members
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+逐个目标选本子集当前完整筛选结果或已保存的同版本视图。预览列出条件、生成时间和参与 ID；不命中任何目标须显式选承接划分。
+
+For each target choose the current complete filtered result or a saved view in this subset/version. Preview records condition, time and participating IDs; assign an explicit residual split for nonmatches.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+同一成员命中两个目标时，逐 ID 或批量指定一个实际命中的去向。任何冲突未解，不得提交；选择顺序不是优先级。
+
+If a member matches two targets, select one of its actual matches individually or in bulk. Unresolved conflicts block commit; input order is not an implicit priority.
+
+**关联需求 / Related requirements**
+
+- R2-ALLOC-MODE · 确定哪些成员参与划分分配 / Choose which members participate in allocation [口径联动 / Related behavior]：不同分配方式决定需要几个目的地。 / Allocation mode determines which destinations are required.
+
+### R2-ALLOC-PRE · 预览划分成员数 / Preview split membership counts
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+比例不合法、未选目标划分、已选模式没有成员时，给出原因而不计算可提交预览；查看预览不改成员。
+
+Invalid percentages, missing destinations or an empty selection in Selected mode must produce an explanation rather than a committable preview. Preview changes no membership.
+
+**入口状态与点击交互 / Availability and activation**
+
+核对对象是整个参与范围，不限当前浏览页；确认前应能看到版本、子集、数量及分配方式。
+
+Verify the full participating scope, not just the visible Browse page. Show the version, subset, count and allocation mode before commitment.
+
+**关联需求 / Related requirements**
+
+- R2-ALLOC-COMMIT · 保存草稿中的划分成员归属 / Commit split membership in the draft [触发目标 / Opens]：预览通过才可提交。 / Commit follows a valid preview.
+
+### R2-ALLOC-COMMIT · 保存草稿中的划分成员归属 / Commit split membership in the draft
+
+核心业务流 / Workflow
+
+**功能定位与业务目标 / Business objective**
+
+确认使用预览时固定的版本、修订、原成员及其归属和目标映射。待选成员全部有唯一归属、仍有管理权且草稿可写才可保存；没有变化的行不处理。
+
+Confirm the version, revision, source memberships and destination mapping captured at preview. Save only when every conflict has a unique destination and the draft remains manageable and writable. Leave unchanged rows alone.
+
+**前置条件与完整交互规则 / Prerequisites and interaction**
+
+预览后在另一会话移动一个成员，旧预览应整批拒绝，保留另一会话写入；重新加载并预览才可继续。历史发布版与已固定名单不随草稿分配变化。
+
+Move a member in another session after preview. Reject the original submission as a whole and preserve the other write. Reload and preview again before continuing. Published releases and fixed lists retain their membership.
+
+**关联需求 / Related requirements**
+
+- SPLIT-REMOVE · 移除空划分或迁移其全部成员 / Remove an empty split or move all its members [口径联动 / Related behavior]：移动成员与删除划分是两个不同动作。 / Moving members and deleting a split are separate actions.
+
+### R2-POOL · 为本次批处理选择计算资源池 / Select a compute pool for this batch
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+在向量准备任务的计算资源中选 GPU 或 CPU 池，实例规格随池重置为该池第一种。切换到 CPU 后不应保留旧 GPU 型号；实例数量与并发是不同限制。
+
+In vector preparation settings, choose the GPU or CPU pool. The instance specification resets to the first available in that pool. CPU must not retain a GPU type. Instance count and work concurrency are separate limits.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+冻结池与调度是演示设置。这里选计算资源，不改变原件的主存储池，也不表示已连接私有集群或预留机器。
+
+Frozen pools and scheduling are demo settings. Selecting compute does not change primary file storage, connect a private cluster or reserve real machines.
+
+**关联需求 / Related requirements**
+
+- VEC-PLAN · 核对哪些向量可复用、哪些要新建 / Inspect vector reuse and new work [口径联动 / Related behavior]：计划中的工作量决定本次任务，而不是存储桶容量。 / The build workload belongs to this job, not the storage bucket capacity.
+
+### R2-EXPORT-LABEL · 从概览进入精标数据导出 / Open labeling-data export from Overview
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+常规业务入口在概览的“外部生态交接”展开区；“导出精标数据”转到数据集导出配置，不会在点击时立即下载交接 ZIP。
+
+The regular entry is in the external labeling section of Overview. Export for Labeling opens dataset export configuration; it does not immediately download a handoff ZIP.
+
+**入口状态与点击交互 / Availability and activation**
+
+先在导出配置核对数据集、版本和范围；生成文件前应复核版本读取权与导出权。若范围不对，返回概览重新选择。另一个入口在演示飞轮的生态交接中：“导出核验清单”会单独生成核验包，它的归档回执不能证明概览中选定的数据已发给标注方。
+
+Check the dataset, version and scope on the export form. Before producing a file, verify access to the source version and permission to export it. Return to Overview if the scope is wrong. The verification manifest in the Flywheel handoff is a separate demo download. Its archive receipt does not establish that the chosen data was sent to a labeler.
+
+**关联需求 / Related requirements**
+
+- OVW-LABEL-01 · 展开外部精标导出与回流 / Open external annotation handoff options [上游数据 / Data source]：从当前版本和划分的概览展开交接。 / Expand the handoff at the current version and split.
+- HX-STANDARD · 配置外部精标所用的数据导出 / Configure a dataset export for a labeler [口径联动 / Related behavior]：查看此入口的通用导出配置。 / Review the dataset export form that this entry opens.
+
+### IMP-USE-CONN · 用这条连接继续选文件 / Use this connection to choose files
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+两条连接可以指向同名桶。用卡片上的服务、授权位置和编号尾号辨认来源；点击“选择”把该连接的 ID 带回当前导入，而不是把卡片列出的全部文件导入。
+
+Two connections may point to identically named buckets. Identify the source by service, grant and ID suffix. Select returns that connection ID to this import; it does not select every object listed on the card.
+
+**入口状态与点击交互 / Availability and activation**
+
+有至少一个可读位置、已启用且无需核对，才提供选择。选新连接后仍须选位置及文件；若已准备数据，先确认是否放弃，取消即保留旧配置。关闭弹窗不替用户选择第一条。
+
+Offer Select only for an enabled, verified connection with at least one readable location. A different connection needs a new location and file selection. If data is prepared, ask before discarding it; cancellation keeps the previous configuration. Closing the picker never selects the first card.
+
+**关联需求 / Related requirements**
+
+- IMP-GRANT-SCOPE · 把来源限定到一个已授权位置 / Limit the source to one granted location [触发目标 / Opens]：下一步选卡片授权内的具体位置。 / Next choose a location within this grant.
+
+### IMP-GRANT-SCOPE · 把来源限定到一个已授权位置 / Limit the source to one granted location
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+卡片说明凭据可以到哪里；导入表单再选本批实际读取哪个桶或容器及前缀。即便卡片上只显示一个位置，也要在表单确认选择。
+
+The card shows the reach of the grant. The import form chooses the bucket or container and prefix for this batch. Even a single location on a card needs a choice in the form.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+列表权限与读取权限分别判断：只读但不能列举时仍可读已知路径，不展示浏览目录。换位置会清除已选文件、清单、逐行排除及检查结果。研发可先填一个已知文件，再换位置，核对旧路径不再可确认。
+
+Evaluate listing and reading separately. Read without list allows known paths but offers no directory browser. Changing location clears selected files, manifest, exclusions and checks. Enter a known path, switch location and verify the previous path cannot be confirmed.
+
+**写入字段定义 / Stored field**
+
+确认范围时记录位置 ID 和修订、连接 ID 和修订及访问代次；路径来自这个位置。单看名称相同不能复用上批授权。
+
+Confirmation records location and connection IDs and revisions plus the access epoch. Paths belong to that location; a matching name alone cannot reuse an earlier grant.
+
+**关联需求 / Related requirements**
+
+- IMP-OBJECT-PATHS · 用路径或清单定义如何成条 / Define record boundaries with paths or a manifest [触发目标 / Opens]：在这个位置内给出文件或清单。 / Supply files or a manifest within this location.
+
+### IMP-ADD-CONN · 在导入途中登记新的对象连接 / Register another object connection during import
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+需要从未登记的桶读取时，管理员可在来源步骤新增连接；无可读连接时，选择器也提供这个入口。普通使用者找管理员核对授权，不在导入页填写他人的凭据。
+
+An administrator can register an unlisted bucket connection from the source step. The picker also offers this action when none is readable. Other users ask an administrator to review the grant.
+
+**入口状态与点击交互 / Availability and activation**
+
+普通点击打开服务和授权表单。取消不创建连接；保存成功返回的连接 ID 成为当前来源，仍须重选位置与文件，不能沿用前一连接已确认的范围。核对保存后没有新增导入任务，也没有将整个桶写入草稿。
+
+The action opens the service and grant form. Cancel creates no connection. A successful save selects the returned ID but still requires a fresh location and file scope. Check that saving alone neither creates an import job nor writes the bucket into the draft.
+
+**关联需求 / Related requirements**
+
+- OBJ-SOURCE-01 · 校验并登记对象存储授权 / Validate and register an object-storage grant [触发目标 / Opens]：查看登记前如何验证授权。 / Check how the grant is validated before registration.
+- IMP-GRANT-SCOPE · 把来源限定到一个已授权位置 / Limit the source to one granted location [口径联动 / Related behavior]：保存后回到本批位置。 / Choose the batch location after saving.
+
+### IMP-OBJECT-PATHS · 用路径或清单定义如何成条 / Define record boundaries with paths or a manifest
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+要独立导入三个退款文件，可逐行粘贴完整路径；例如 refunds/T-042.json。要把两个相机视角放进同一条，改用关系清单，同一行给 key、left_path 和 right_path。不要仅凭相似文件名猜配对。
+
+Paste one full path per line for separate refund files, for example refunds/T-042.json. To put two camera views in one sample, use a relationship manifest with key, left_path and right_path on the same line. Similar filenames alone do not declare a pair.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+可列举的位置还能逐项勾选。远端 CSV/JSONL 清单本身也须能读取；本地上传清单只提交路径表，不上传其中所指的媒体。切换方式后重新检查；范围外路径不因写成完整 URI 而获准读取。
+
+Listable locations also allow selection in a browser. A remote CSV/JSONL manifest must itself be readable. Uploading a local manifest supplies paths only, not the referenced media. Recheck after changing mode; a full URI does not grant access outside the prefix.
+
+**写入字段定义 / Stored field**
+
+独立路径保留物理行号；关系清单保留清单名、行号及同组对象键。例如 drive_lake/pairs.jsonl 的 road-demo 行引用两个 SVG，应得两个参与文件、一条候选，清单本身不额外成条。
+
+Independent paths retain their physical line numbers. A relationship row keeps its manifest name, line and grouped object keys. The road-demo row of drive_lake/pairs.jsonl references two SVGs: two participating files, one candidate, no extra record for the manifest.
+
+**关联需求 / Related requirements**
+
+- IMP-PATH-CHECK · 检查、修正或排除有问题的路径 / Check, correct or exclude a problem path [触发目标 / Opens]：先检查每行是否在授权范围。 / Check each line against the grant.
+
+### IMP-PATH-CHECK · 检查、修正或排除有问题的路径 / Check, correct or exclude a problem path
+
+核心业务流 / Workflow
+
+**功能定位与业务目标 / Business objective**
+
+在映射字段前发现无法读取的原件，保留正常行，不因一行报错而重做全部配置。
+
+Find unreadable source objects before mapping fields while retaining good rows.
+
+**前置条件与完整交互规则 / Prerequisites and interaction**
+
+输入一条授权内文件和一条越界路径。检查应分别列出物理行号；即使第一行可用，也不能确认。修改问题路径或显式排除该行，重新检查后再确认。恢复已排除的坏行会再次阻断。
+
+Enter one permitted file and one path outside the grant. Check reports the physical lines. Even with one good file, confirmation stays blocked. Correct or exclude the problem line, then recheck. Restoring that bad line blocks confirmation again.
+
+**数据变更与后端接口契约 / Data changes and API contract**
+
+文件数只计参与文件；候选数按成条结果计算；问题数不含已排除的行。排除不删除云端对象，也不创建一次执行失败。
+
+Count participating files separately from assembled candidates. Excluded lines are counted apart from unresolved issues. Exclusion deletes no remote object and creates no execution failure.
+
+**业务状态流程与领域对象关系 / State transitions and entity relationships**
+
+逐行修改会使原检查失效。若权限修订变化，回到位置重选并读取；若问题只在提交后的写入，则去原作业核对失败名单，不在这里把成功输入重做一遍。
+
+A row edit invalidates its previous check. Re-select and read the location if the grant changes. For failures after submission, inspect the original job’s failed members instead of replaying successful inputs here.
+
+**关联需求 / Related requirements**
+
+- IMP-PATH-CONFIRM · 把已核对的候选交给导入向导 / Pass checked candidates to the import wizard [触发目标 / Opens]：检查无阻断后才交接范围。 / Hand off the scope after checks pass.
+- IMP-RETRY-REVIEW · 核对本次要补写的成员 / Review the members to retry [口径联动 / Related behavior]：区分预检排除和执行失败。 / Distinguish preflight exclusions from write failures.
+
+### IMP-PATH-CONFIRM · 把已核对的候选交给导入向导 / Pass checked candidates to the import wizard
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+至少一条候选、无未处理问题且授权修订仍匹配才可确认。确认固定本次参与文件、候选数、输入方式及排除行号；不是作业提交，更不是发布版本。
+
+Confirm only when at least one candidate remains, no issue is unresolved and the grant revision still matches. Confirmation fixes participating files, candidate count, input mode and excluded lines; it neither submits the import nor publishes a version.
+
+**入口状态与点击交互 / Availability and activation**
+
+确认后进入后续成条或字段核对。若改路径，原确认失效，下一步重新受检查约束。验收时排除第 2 行，只核对第 1 行的来源字段；再返回改路径，不能用上次的成功回执直接继续。
+
+Next inspect assembly or field mapping. Editing a path invalidates confirmation and requires another check. Exclude line 2 and verify only line 1 contributes fields; go back and edit a path and confirm the prior successful check no longer unlocks continuation.
+
+**关联需求 / Related requirements**
+
+- IMP-MAPCOL-01 · 指定一个来源字段的保存去向 / Map an input field to its destination [触发目标 / Opens]：逐列对照拟写入字段。 / Compare each input column with its destination.
+
+### DUP-FIELD · 选择用于判重的一列 / Choose the column used to group duplicates
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+候选来自当前范围的非标注字段。选择 caption 时比较描述值；改选 source 后来自同一来源的不同图片可能进同一组。不得据此推断原图重复。
+
+Choose a non-annotation field in scope. Comparing caption groups descriptions; comparing source can group different pictures from the same provider. That does not prove their underlying images are duplicates.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+探索 §7.9.7 定义文本和 JSON 比较完整原值，媒体比较原件内容指纹。候选支持原始文本、结构化值及可读取的本地原件字节；不能读原件时记无依据，路径或缩略图不代替指纹。
+
+Exploration §7.9.7 defines full values for text and JSON and original-content fingerprints for media. The candidate compares whole values and readable local original bytes. Missing bytes mean unavailable evidence; neither path nor thumbnail is a fingerprint.
+
+**关联需求 / Related requirements**
+
+- CUR-DUP · 按字段识别重复组并保留复核依据 / Group potential duplicates for review [触发目标 / Opens]：运行后才出现当前字段的分组。 / Execute to group the selected field.
+
+### DUP-MODE · 区分完全相同和疑似重复 / Distinguish identical values from possible duplicates
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+精确模式比较完整值或可读取原件；前缀模式仅对文本去空白后取前 24 字符，保存命中的 ID、前缀和来源运行，不写 dup.group_id/dup.is_kept，不改变生效版本、筛选或导出。
+
+Exact mode compares the entire value or readable original. Prefix mode takes the first 24 non-whitespace text characters and records matching IDs, prefix and run only. It does not write dup.group_id/dup.is_kept or change active results, filters or exports.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+展开候选组核对各成员原文。例如，批准与拒绝退款可以有相同前缀，仍应保留两条。需要精确结果时，保持原范围和比较字段，切换到精确重复并重新运行；只有完整值相同的成员才会成组。不能从前缀回执直接确认淘汰。
+
+Expand a candidate group to read each original. An approval and a refusal may share a prefix; keep both. For an exact result, keep the same scope and field, switch to Exact match and run again. Only identical complete values form a group. A prefix receipt cannot be used to mark a member redundant.
+
+**关联需求 / Related requirements**
+
+- DUP-FIELD · 选择用于判重的一列 / Choose the column used to group duplicates [上游数据 / Data source]：同一规则作用在哪种值上取决于所选字段。 / The selected field determines which values are compared.
+
+### PAIR-TYPE · 选择要验证的跨模态问题 / Select the cross-modal question to test
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+图文匹配使用实际可比较的图像与描述线索；重复对查同一媒体引用是否配了多个非空文本。两种模式回答不同问题，不能把“多种描述”自动判成错配。
+
+Alignment compares available image and caption cues. Duplicate-pair detection finds one media reference paired with different nonempty texts. Multiple descriptions alone do not establish a wrong caption.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+切到字幕音频偏移或 OCR 页面没有相应对照证据时，提示原因并禁止运行。切换检查类型不生成运行记录。
+
+Switching to subtitle drift or OCR alignment without the required comparison evidence displays the reason and prevents execution. Changing the check type creates no run.
+
+**关联需求 / Related requirements**
+
+- CUR-PAIR · 检查两列素材是否提供相互支持的证据 / Check evidence across two fields [触发目标 / Opens]：可执行时才产生本次检查结果。 / Run only when evidence allows the chosen check.
+
+### PAIR-CUTOFF · 设置图文低匹配的告警线 / Set the low-alignment cutoff
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+以 0 到 1 的分数比较可测样本。告警线设 0.60 时，0.59 列为疑似错配，0.60 不列入；无法评分仍是证据不足。修改数值不重写历史运行。
+
+Compare measurable scores from 0 to 1. At a cutoff of 0.60, a score of 0.59 is flagged and 0.60 passes. An unmeasurable score remains insufficient evidence. Editing the value does not recalculate history.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+重复对按引用冲突判断，阈值框不应有效。图文模式空值、非有限值或超出 [0,1] 时须阻止执行，不能把空输入转成 0。
+
+Duplicate pairs use reference conflicts and must not expose an effective score threshold. In alignment mode, block empty, nonfinite or out-of-range values rather than treating an empty input as zero.
+
+**关联需求 / Related requirements**
+
+- PAIR-TYPE · 选择要验证的跨模态问题 / Select the cross-modal question to test [口径联动 / Related behavior]：检查类型决定阈值是否参与计算。 / The selected check determines whether the cutoff applies.
+
+### PAIR-MEDIA · 指定配对中作为媒体依据的一列 / Identify the media evidence in a pair
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+A 列表示每条样本的媒体。重复对按完整引用分组，文件名相同但路径不同不能合组。图文检查要能从该值读到可比对的图像证据。
+
+Column A supplies the media per sample. Duplicate pairs group on the full reference, so equal filenames in different paths do not match. Alignment needs comparable image evidence from that value.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+本地图片须成功解码。即使两个引用字符串相同，不能读到图片也记证据不足；只有图片可读且文本非空，才比较该引用下的文本。
+
+A local image must decode successfully. Matching reference strings alone are insufficient when the image is unreadable. Compare texts on a reference only when its image is readable and the text is nonempty.
+
+**写入字段定义 / Stored field**
+
+数组、对象或数字列即使可选择，也不能当作一个已解析媒体引用；缺少可比较内容时应返回证据不足，不能判正常。
+
+An array, object or numeric column is not a resolved media reference simply because the selector lists it. No comparable content must yield insufficient evidence, not a pass.
+
+**关联需求 / Related requirements**
+
+- PAIR-TEXT · 指定用于对照的描述或字幕 / Identify the caption or comparison text [口径联动 / Related behavior]：同一媒体须与同一行的对照列一起复核。 / Review the selected media against the comparison column in that same row.
+
+### PAIR-TEXT · 指定用于对照的描述或字幕 / Identify the caption or comparison text
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+B 列是与当前行媒体相配的对照内容。以 image 与 caption 检查重复对时，同一完整图片引用若有两段不同的去首尾空白后非空文本，相关行均待复核；空文本记证据不足。
+
+Column B supplies the counterpart to the media in each row. For image and caption, two different nonempty trimmed texts on the same image reference flag the participating rows. An empty text has insufficient evidence.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+字段选择不改原文。字幕与页面对照即使选了普通描述列，也不能据此声称具有时间轴或页面锚点。
+
+Selection leaves the source text intact. A plain caption field cannot establish timestamp or page-anchor evidence for subtitle or page alignment.
+
+**关联需求 / Related requirements**
+
+- CUR-PAIR · 检查两列素材是否提供相互支持的证据 / Check evidence across two fields [触发目标 / Opens]：运行后核对样本和对照字段的来源。 / After the run, reconcile the original pair on each reviewed row.
+
+### QUAL-SHARP · 检查图片清晰度 / Check image sharpness
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+在可解码图像的灰度亮度上取拉普拉斯响应方差；低分是失焦的复核线索。勾选仅改变待执行项目，不立即测量。
+
+Use the variance of the Laplacian of grayscale luminance on a decodable image. A low value is a cue to inspect focus. Checking the item selects it without measuring immediately.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+冻结页以不高于 75 分作为当前复核参考。黑色但边缘清晰与明亮但模糊是不同问题；无法解码时不要以 0 分代替未知。
+
+The frozen check uses 75 or lower as a review reference. Darkness and blur are distinct; decoding failure must not become a measured zero.
+
+**写入字段定义 / Stored field**
+
+复现冻结阈值时先将最长边缩到最多 160 像素，再计算方差；比较不同运行需保留预缩放与算法条件。
+
+To reproduce the frozen threshold, downscale the longest side to at most 160 pixels before calculating variance. Preserve the resize and method when comparing runs.
+
+**关联需求 / Related requirements**
+
+- ANL-SCAN-01 · 对选定字段执行所选质量检查 / Run selected quality checks for a field [触发目标 / Opens]：执行所选项才产生本次测量。 / Running the selected checks produces the measurement.
+
+### QUAL-LIGHT · 测量图像平均亮度 / Measure mean image brightness
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+读取图片亮度均值，0 表示黑，255 表示白。用同一张图片区分“读出黑图”和“不具备测量证据”；只有前者可以是 0。
+
+Measure mean image luminance from black at 0 to white at 255. A decoded black image can legitimately score zero; a file without measurement evidence cannot.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+界面当前 <=65 提示检查偏暗样本。勾选亮度而不勾选清晰度，报告和新增派生列只能包含已选项目。
+
+The frozen default flags values at or below 65 for darkness review. Selecting only brightness must not also add a sharpness measurement or column.
+
+**关联需求 / Related requirements**
+
+- QUAL-SHARP · 检查图片清晰度 / Check image sharpness [口径联动 / Related behavior]：亮度不足不直接推断为失焦。 / Insufficient brightness alone does not establish defocus.
+
+### QUAL-RATIO · 通过原始长宽比找构图异常 / Inspect original image aspect ratios
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+用资源宽除以高，保留横向与纵向的方向。640 × 480 的原件约为 1.33，即便其列表缩略图被裁成正方形也不能按 1.0 入表。
+
+Divide source width by height without normalizing away orientation. A 640 × 480 original is about 1.33 even when its card thumbnail is cropped square.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+任一尺寸缺失或非正时记无法测量；列表型媒体取首个有效资源进行连续值测量，应能追到被测样本。
+
+An absent or nonpositive dimension gives no valid measurement. For a media list, the continuous metric uses the first valid resource; retain the sample identity.
+
+**关联需求 / Related requirements**
+
+- QUAL-SHORTSIDE · 检查图片或视频原始短边 / Check original image or video short-side resolution [口径联动 / Related behavior]：原始宽高也用于计算短边，单位不同。 / The same original dimensions yield a short-side measurement in different units.
+
+### QUAL-SHORTSIDE · 检查图片或视频原始短边 / Check original image or video short-side resolution
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+输出原始宽、高中较短一边的像素数，不读取卡片显示尺寸或视频播放窗尺寸。例如 640 × 480 的短边为 480。
+
+Return the shorter original dimension in pixels, independent of thumbnail and player size. A 640 × 480 asset has a short side of 480 pixels.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+冻结界面分别以图片 ≤300 px、视频 ≤480 px 提供复核参考；同一尺寸因此可能在两类媒介中得到不同提示。尺寸未知单列，不能默认为低分辨率。
+
+Frozen review references are ≤300 px for images and ≤480 px for video; one size can therefore receive different cues by modality. Missing dimensions are unmeasured, not low resolution.
+
+**写入字段定义 / Stored field**
+
+边界样例：短边恰好 300 px 的图片、480 px 的视频均命中各自 ≤ 规则；各加 1 px 不应命中同一阈值。
+
+Use an image at exactly 300 px and video at exactly 480 px on the shorter side: both meet their own inclusive cutoffs; one extra pixel should not.
+
+**关联需求 / Related requirements**
+
+- ANL-FIELD-01 · 指定质量扫描目标字段 / Select the field to inspect for quality [上游数据 / Data source]：目标字段的媒体类型决定参考范围。 / The target field’s modality determines the reference range.
+
+### QUAL-READABLE · 检查媒体或文档是否可读取 / Check whether a media or document asset can be read
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+区分可读取、已尝试读取但失败、没有原件或可核对证据。已有路径不代表文件可解码；没有证据也不能直接计为损坏。
+
+Distinguish a readable asset, an attempted read that failed, and no source or evidence. A path alone does not prove decodability; absence of evidence alone does not prove corruption.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+勾选完整性后，结果须能查到该字段、样本和本次运行；复核损坏或缺失候选，不覆盖样本原始地址。
+
+After running integrity, tie the result to the field, sample and run. Review missing or damaged candidates without overwriting source addresses.
+
+**写入字段定义 / Stored field**
+
+明确无效的必填路径或空列表可在冻结基础检查中记作 basic:1；真正尝试解码失败与尚无可测证据须分别计数。未知不能补进异常或正常分母。
+
+The frozen basic check may assign basic:1 for an invalid required reference or empty list. Separate attempted decoding failures from absent evidence, and do not allocate unknowns to the normal or anomalous denominator.
+
+**关联需求 / Related requirements**
+
+- ANL-SCAN-01 · 对选定字段执行所选质量检查 / Run selected quality checks for a field [口径联动 / Related behavior]：已测、异常和无法测量按本批样本分别统计。 / Report measured, anomalous and unmeasured results for this batch.
+
+### QUAL-DURATION · 按原件时长查找音视频碎片 / Find short audio or video fragments by duration
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+用媒体时码或有来源的时长信息记录秒数；不是文字转写的字数，也不是处理任务耗时。短音频和短视频分别核对误触或采集截断。
+
+Use media timestamps or sourced duration metadata in seconds. This is neither transcript length nor job runtime. Inspect short clips for accidental recording or truncation.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+冻结参考：视频 ≤3 秒、音频 ≤2 秒。切换音频字段应换用音频参考；时码不可得时不补零。
+
+Frozen reference values are ≤3 s for video and ≤2 s for audio. Switching to audio changes the reference. Do not substitute zero when timing is unavailable.
+
+**关联需求 / Related requirements**
+
+- ANL-FIELD-01 · 指定质量扫描目标字段 / Select the field to inspect for quality [上游数据 / Data source]：字段类型决定时长检查的来源与阈值。 / The selected modality determines the timing source and reference.
+
+### QUAL-VIDEO-FRAME · 估算抽样帧中的黑帧或模糊占比 / Estimate dark or blurry frames from sampled frames
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+演示对可解码视频等间隔取八帧，按过暗或清晰度低统计命中比例，同一帧同时符合两种异常也只算一次。它不是逐帧覆盖率。
+
+For a decodable video, the demo samples eight equally spaced frames and counts the share that are dark or blurry. A frame meeting both conditions counts once. The metric does not inspect every frame.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+若八帧中两帧命中，返回 25%；取帧失败不能当作八帧全都正常。进入样本核对时保留视频字段及运行来源。
+
+Two flagged frames out of eight yield 25%. Frame-read failure is not evidence that all eight are normal. Preserve the video field and run when inspecting the sample.
+
+**关联需求 / Related requirements**
+
+- QUAL-DURATION · 按原件时长查找音视频碎片 / Find short audio or video fragments by duration [口径联动 / Related behavior]：过短和抽样画面异常是独立线索。 / A short duration and a risky sampled frame are independent signals.
+
+### QUAL-SILENCE · 统计持续低音量区段 / Measure sustained low-volume intervals
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+分母是整条音频长度；所有声道同时低于 −40 dBFS 且连续至少 0.3 秒的区段才进入分子。以百分比显示，不能仅用一个安静声道判定整段静音。
+
+Use the full recording as denominator. Count intervals where all channels remain below −40 dBFS for at least 0.3 seconds. Display a percentage; one quiet channel does not make the recording silent.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+可用双声道一边有发言、另一边静音复测；不能把此段算作全静音。未取得音轨时不返回静音率零。
+
+Test stereo audio with speech on one channel and silence on the other. That interval is not all-channel silence. Missing audio must not produce a measured 0% silence rate.
+
+**关联需求 / Related requirements**
+
+- QUAL-DURATION · 按原件时长查找音视频碎片 / Find short audio or video fragments by duration [上游数据 / Data source]：符合的静音时间需相对总时长解释。 / Qualifying silent duration is interpreted against total duration.
+
+### QUAL-RATE · 核对音频原始采样率 / Inspect the recording’s original sampling rate
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+以 kHz 显示原始音轨采样率；16,000 Hz 的 WAV 应显示 16 kHz。不以播放器解码输出或浏览器设备的采样率代替录制规格。
+
+Display original audio sample rate in kHz. A 16,000 Hz WAV should read 16 kHz. Do not substitute the playback device or decoder output sample rate.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+WAV 可读取格式头；没有原始采样率或可靠元数据时显示无法测量，而不是推断成 44.1 或 48 kHz。
+
+Read the format header for WAV. Without original rate or reliable metadata, show unmeasurable rather than guessing 44.1 or 48 kHz.
+
+**关联需求 / Related requirements**
+
+- QUAL-READABLE · 检查媒体或文档是否可读取 / Check whether a media or document asset can be read [口径联动 / Related behavior]：能播放不一定能证明原始采样规格。 / Playable audio does not necessarily establish the source rate.
+
+### QUAL-PAGES · 核对文档实际页数 / Inspect document page count
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+取有依据的页数或幻灯片数作为文档长度。页数不等于文件数量；三份文件的清单不能直接写成每份三页。
+
+Measure supported page or slide count as document length. File count is not page count: a three-file manifest does not imply three pages per document.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+文档不可解析或格式无页数依据时，区分无法测量和真实单页文件。PDF 页和 PPTX 幻灯片可计数；TXT、Markdown、邮件和未排版的 DOCX 正文不推算页数。
+
+Distinguish an unreadable or unpaginated document from a measured one-page file. Count PDF pages and PPTX slides; do not infer pages from sections of TXT, Markdown, email or unpaginated DOCX.
+
+**关联需求 / Related requirements**
+
+- QUAL-DENSITY · 检查可提取文字的每页密度 / Inspect extractable characters per page [口径联动 / Related behavior]：每页文字密度使用可解释的页数。 / Per-page text density needs a meaningful page count.
+
+### QUAL-DENSITY · 检查可提取文字的每页密度 / Inspect extractable characters per page
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+按原件文字层字符数除以页数。扫描版的文字层可能为空；零文字密度不代表原页没有业务内容，也不能当作 OCR 已执行。
+
+Divide extractable text-layer characters by page count. Scanned pages may lack a text layer. Zero density does not mean empty business content or successful OCR.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+页数未知或不能读原件时不计算。可用一份有文本层和一份扫描原件对照，扫描页可有零个文字层字符；无分页依据时显示无法测量。
+
+Do not calculate without page count or a readable original. Compare a text-layer document with a scan and distinguish a scan with zero text-layer characters from an unpaginated document with no measurable density.
+
+**关联需求 / Related requirements**
+
+- QUAL-PAGES · 核对文档实际页数 / Inspect document page count [上游数据 / Data source]：页数是密度分母。 / Page count is the density denominator.
+
+### QUAL-BYTES · 按原文件字节数筛查大文档 / Identify large documents by original file size
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+读取文件本身或有依据的原始字节数，除以一百万换算为 MB；不是压缩缩略图大小、文档页数或对象存储总配额。
+
+Read the file or its sourced original byte count and divide by one million for MB. This is independent of thumbnail size, page count and bucket quota.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+只选体积时不应为了得到大小而要求抽取全部文字。来源未提供大小且无法读取时记未知，不当作空文件。
+
+A size-only check need not extract all text. If bytes are unknown and the file unreadable, record unknown rather than treating it as an empty file.
+
+**关联需求 / Related requirements**
+
+- QUAL-READABLE · 检查媒体或文档是否可读取 / Check whether a media or document asset can be read [口径联动 / Related behavior]：已知字节数也不证明文档结构能被解析。 / A known byte count does not prove the document can be parsed.
+
+### BRW-CARD-OPEN · 从画廊卡片打开指定样本与字段 / Open a specific sample and field from a gallery card
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+点卡片的内容区域应打开该样本详情，并定位到当前卡片代表的字段。图文对第二张卡片点图，应打开 pair_000002 的 image，而非选择首行或发起相似检索。
+
+Clicking the card content opens that sample with the displayed field in focus. Clicking the second pairs image should open image on pair_000002, rather than selecting the first row or searching for neighbors.
+
+**入口状态与点击交互 / Availability and activation**
+
+卡片编号、复选框、找相似分别用于打开整条记录、改选择、创建参考查询。返回画廊后保留浏览范围和原来的选择；未预览的媒体不能伪装成已读取原件。
+
+The number opens the full record, the checkbox changes selection and Similar starts a reference query. Returning should preserve browse scope and prior selections. An unavailable preview must not be represented as a successfully loaded original.
+
+**关联需求 / Related requirements**
+
+- BRW-ROW-01 · 通过样本编号打开详情 / Open a sample by number [口径联动 / Related behavior]：编号打开同一身份，但没有卡片显示字段的定位。 / The number opens the same identity without the field focus.
+- BRW-SIM-02 · 按指定字段查找相似数据 / Find neighbors by one field [口径联动 / Related behavior]：另一个按钮才以字段发起相似查询。 / A separate action initiates field-based retrieval.
+
+### VER-PAIR · 确定版本差异的比较方向 / Choose the direction of a version comparison
+
+筛选与视图 / Filter or view
+
+**功能说明 / Purpose**
+
+A 是基准，B 是对比目标。以未删除的成员 ID 分别建集合；仅 B 有的是新增，仅 A 有的是移除。共同 ID 改了划分或子集计为迁移，不按名称相同推定同一条。
+
+A is the baseline and B the target. Compare live member IDs: B-only means added, A-only means removed. A common ID whose split or subset changed is moved. Similar names do not establish identity.
+
+**选项规则与联动交互 / Options and behavior**
+
+客服 V1.0 对 V1.1 显示 +8 / −0；交换 A、B 后应为 +0 / −8，查看移除应到持有那八条的 V1.1。两边相同时新增、移除和迁移均为零。选择不改变任何版本。
+
+Support V1.0 versus V1.1 shows +8 / −0. Reversing them should give +0 / −8; the removed list belongs to V1.1, which contains the eight IDs. Identical choices yield zero additions, removals and moves. Selection modifies neither version.
+
+**关联需求 / Related requirements**
+
+- VER-MEMBERS · 用成员身份核对差异名单 / Inspect difference members by identity [触发目标 / Opens]：下钻时必须选择成员实际存在的版本。 / Drill into a version that actually contains the members.
+
+### VER-MEMBERS · 用成员身份核对差异名单 / Inspect difference members by identity
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+按子集下钻查看新增、共有、迁移或移除样本。浏览范围应是所点版本、子集及全部划分，再叠加这组成员 ID，而非仅打开原先浏览的子集。
+
+Inspect additions, common members, moves or removals by subset. Open the selected version and subset across all splits, restricted to the specific member IDs, rather than reopening the previously browsed subset.
+
+**入口状态与点击交互 / Availability and activation**
+
+增加和迁移去 B，移除去 A。对客服 +8 点击新增，应到意图分类子集并只显示八条；已有的关键词和相似检索不应把差异名单再次筛空。
+
+Open B for additions and moves, A for removals. In support, inspecting +8 should open the intent subset with precisely eight members. A prior keyword or similarity query must not filter those members away.
+
+
+同一子集若同时新增一条、移除一条，总数可不变。名单分别打开仍包含该 ID 的版本；切换后清除与此次名单无关的残余筛选。迁移应保留成员 ID 和两侧划分。
+
+A simultaneous addition and removal may leave the subset count unchanged. Open each list in the version that contains its IDs, clear unrelated filters, and retain ID and both split identities for moves.
+
+**关联需求 / Related requirements**
+
+- BRW-LIST-01 · 当前命中数据量 / Matching sample count [触发目标 / Opens]：浏览页命中数应等于所点的成员名单大小。 / Browse hits should equal the chosen member list size.
+
+### VER-REVISION · 识别有明确来源的样本修订 / Identify explicitly linked sample revisions
+
+指标与展示 / Metric
+
+**字段 / 指标说明 / Metric definition**
+
+修订代表有记录的前身与后继。只在同一数据集所选两个不同版本之间，把较晚版本的 revision_of 指向较早版本中的唯一、不同 ID 计作一对；同 ID、相似内容和无来源的新增不构成证据。
+
+A revision requires an identified predecessor and successor. Between two distinct versions of one dataset, count a later record only if its revision_of resolves to exactly one different ID in the earlier version. Identical IDs, similar content and unlinked additions do not prove a revision.
+
+**展示格式与交互表现 / Display and behavior**
+
+展开可从有效配对分别打开来源版本的原成员和后继版本的新成员。交换比较列不颠倒来源方向。自指显示原字段值及“自指”；悬空显示所查来源 ID 与找不到的原因，均不计数、不提供虚构下钻。
+
+Expand a valid pair to open the original member in its source version or the successor in its own version. Swapping the comparison columns does not reverse lineage. Show a self-reference or missing predecessor together with the recorded ID and reason; neither counts or offers a fabricated drill-down.
+
+**数据来源与计算口径 / Source and calculation**
+
+成员集合的增减和修订关系分开计算。举例：itm_000001 → new-ok 可计一对；itm_000002 指回自身、第三条指向 not-found、第四条没有引用，不得再增加三对。查看不补写历史引用。
+
+Compute membership changes separately from lineage. itm_000001 → new-ok counts once. A self-link on itm_000002, a third row pointing to not-found and a fourth without a link add no pairs. Inspection never repairs or writes historical references.
+
+**关联需求 / Related requirements**
+
+- VER-PAIR · 确定版本差异的比较方向 / Choose the direction of a version comparison [上游数据 / Data source]：所选两个版本决定核对的前身与后继；交换比较列不改变原记录的引用。 / The selected versions determine which predecessor and successor to inspect. Swapping columns leaves the recorded reference intact.
+
+### VER-RESULTS · 查看版本封存的派生结果目录 / Inspect the result catalog saved with each version
+
+指标与展示 / Metric
+
+**字段 / 指标说明 / Metric definition**
+
+对比版本时列出每份封存目录中的子集、字段、结果版本、运行号。目录缺失说明当时没有记载；已存空数组才是已记录为空。草稿的当前结果单列。
+
+Show the subset, field, result version and run ID from each sealed catalog. A missing catalog means no record was kept; only a stored empty catalog is known to be empty. Keep draft results separate.
+
+**展示格式与交互表现 / Display and behavior**
+
+同一 itm_000012 的两份封存结果是 11、27，活动草稿是 99；查看历史始终展示当时保存的值。另点“打开原作业”，按数据集、版本、子集与运行号读取实际作业记录，可与任务列表中同一 ID 的名称及阶段核对。只有目录值不能充当作业记录。
+
+One member, itm_000012, has two sealed results of 11 and 27; the active draft has 99. Reading history shows the retained values. Choose Open original job to read the actual job by dataset, version, subset and run ID; compare its recorded name and phase with the same ID in Jobs. A catalog value is not a job record.
+
+**数据来源与计算口径 / Source and calculation**
+
+原作业不存在、上下文不符、身份不唯一或当前无权时，不显示其他作业的信息，不用活动运行补齐。返回原版本、原条目；旧值不改写，不激活和重算。
+
+If the original job is missing, mismatched, ambiguous or inaccessible, reveal no other job details and do not substitute an active run. Return to the same version and entry without modifying, activating or recomputing a result.
+
+**关联需求 / Related requirements**
+
+- CUR-ACTIVATE · 恢复某次运行的派生字段值 / Restore a derived field version [口径联动 / Related behavior]：启用另一次结果和查看历史目录作用不同。 / Choosing an active result is separate from inspecting an archived catalog.
+
+### VER-QUALITY · 判断版本质量指标是否可比较 / Determine whether quality metrics can be compared
+
+指标与展示 / Metric
+
+**字段 / 指标说明 / Metric definition**
+
+仅列启用的 quality.* 数值字段。按两个版本各自成员的有限数值统计覆盖和均值，未覆盖成员不当作 0。
+
+Only active numeric quality.* fields qualify. For each version, calculate coverage and means from finite member values; missing values are not zeros.
+
+**展示格式与交互表现 / Display and behavior**
+
+没有符合条件的字段时不展示均值或异常率。道路示例空态不证明数据质量相同，也不能推断两版都没有异常。
+
+With no qualifying field, report neither a mean nor an anomaly rate. The empty road example is not evidence that quality is unchanged or either version has zero anomalies.
+
+**关联需求 / Related requirements**
+
+- VER-PAIR · 确定版本差异的比较方向 / Choose the direction of a version comparison [口径联动 / Related behavior]：指标对照遵循所选 A、B 的成员范围。 / Metric comparison follows the member scope of versions A and B.
+
+### VER-LABELS · 按类别区分标注对象数与样本名单 / Separate label occurrences from the member list
+
+指标与展示 / Metric
+
+**字段 / 指标说明 / Metric definition**
+
+版本差异图按所示标注字段统计类别对象数。一个样本含多个同类对象时可贡献多次；点击类别查看的是至少含一个该类对象的样本 ID。
+
+The comparison counts labeled objects in the displayed annotation field. One member can contribute several occurrences, whereas the drill-down contains its ID only once if any such object exists.
+
+**展示格式与交互表现 / Display and behavior**
+
+按 A、B 和子集分别提供能定位的样本名单。图上的对象数不必等于点击后可浏览的行数；没有该类对象的版本不应给出空过滤条件、误开全量。
+
+Provide inspectable member lists by version and subset. Object totals need not equal browsable row counts. If a version has no instance of the label, do not open all samples using an empty predicate.
+
+**数据来源与计算口径 / Source and calculation**
+
+冻结图仅对所选的首个标注字段展示最多十类；不应将其解释为所有标注字段、全部类别的覆盖率。
+
+The frozen chart takes up to ten labels from its first selected annotation field. It does not measure coverage across every field and label.
+
+
+同一成员含两个同类对象时汇总为 2 个对象，下钻只列一个成员 ID；另一版无该类显示 0。显示前十类不能把其余类别计为零。
+
+Two same-class objects on one member count as two objects but one drill-down member ID. Absence in the other release counts as zero. A top-ten display cannot turn omitted classes into zeros.
+
+**关联需求 / Related requirements**
+
+- VER-MEMBERS · 用成员身份核对差异名单 / Inspect difference members by identity [触发目标 / Opens]：展开后按此类成员 ID 打开对应版本。 / The member IDs open the matching version.
+
+### SPLIT-ADD · 在当前草稿子集创建空划分 / Add an empty split to a draft subset
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+目标是当前子集内一个新用途，例如 validation。新增后显示 0 条，并成为后续分配的可选目标，不会仅因新增就从 train 取走样本。
+
+Create a new destination such as validation in the current subset. It starts at zero and becomes available for assignment; creating it does not take rows from train.
+
+**入口状态与点击交互 / Availability and activation**
+
+仅可管理草稿可新增；空名称、与已有划分忽略大小写后重名、含路径分隔符或控制字符时保留原列表。复测：为 zh 新增空划分，确认 test 的 1,200 和 train 的 0 不变。
+
+Require a manageable draft. Reject an empty name, a case-insensitive duplicate, a slash or control characters without changing the list. Add an empty split to zh and verify test still has 1,200 and train zero.
+
+**关联需求 / Related requirements**
+
+- BRW-SCOPE-02 · 按训练、验证或测试划分浏览 / Browse by training, validation or test split [触发目标 / Opens]：数据浏览可定位空划分，应显示 0 个成员。 / Browse can select the empty split and should show zero members.
+
+### SPLIT-RENAME · 更名划分并保留成员身份 / Rename a split while preserving member identity
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+名称框回填所选版本及子集内该划分的当前展示名。保存后重新打开同一草稿概览或进入其成员列表，看到新名；链接仍用原划分键，成员、任务引用和展示布局不变。其他版本及子集的同名划分不跟着改名。
+
+The name field starts with the current label of the selected split in this version and subset. Reopen the draft overview or its member list after saving: the new label appears, the URL keeps the original split key, and membership, job references and layout stay unchanged. Identically named splits in other versions or subsets keep their names.
+
+**入口状态与点击交互 / Availability and activation**
+
+管理 §5.4.1、§2.3.1：有管理权即可修改展示名，不限草稿；用稳定 split_id 定位，重名拒绝，成员不动。当前展示名允许更新，发布快照、历史回执保留当时名称，旧链接仍定位原 ID。冻结部分路径以名称承载划分身份，不能据此宣称稳定 ID 迁移已完成。
+
+Management §§5.4.1 and 2.3.1: an authorized manager may rename the display label outside a draft. Identify the split by stable split_id, reject duplicates and do not move members. Current labels may update; frozen names and historical receipts retain their original label, and old links resolve the ID. Some frozen paths still use names as identity, so a stable-ID migration is not established.
+
+
+已发布概览和从该概览打开的列表显示此版封存的划分名；旧件只有划分键时沿用该键。两次打开同一历史链接，即使其间改过草稿名称，也应读到相同的原名和成员。
+
+A released overview and the list it opens use the split name captured with that release. If an older record contains only the split key, use that key. Opening the same historical link before and after a draft rename must return the same original name and members.
+
+**关联需求 / Related requirements**
+
+- VER-PAIR · 确定版本差异的比较方向 / Choose the direction of a version comparison [口径联动 / Related behavior]：比较版本时不能将名称变化误认成新增样本。 / A renamed split must not create spurious added members in comparisons.
+
+### SPLIT-REMOVE · 移除空划分或迁移其全部成员 / Remove an empty split or move all its members
+
+核心业务流 / Workflow
+
+**功能定位与业务目标 / Business objective**
+
+先核对来源版本、子集、划分和成员数。将有数据的 test 移除，只有该子集现有的另一划分可承接；不可自动指定 default。
+
+Review source version, subset, split and count. Removing a populated test split requires another existing split of the same subset as destination. Never silently route it to default.
+
+**前置条件与完整交互规则 / Prerequisites and interaction**
+
+有成员但未选承接方时不修改；空划分无需迁移；最后一个划分不能移除；发布版不开放此操作。取消保留原有归属。
+
+Leave everything intact when populated and no destination is chosen. An empty split needs no move. Keep at least one split; block removal on a released version. Cancel preserves membership.
+
+**数据变更与后端接口契约 / Data changes and API contract**
+
+确认后一起完成成员改归与来源移除。保留全部样本 ID，不删除媒体。复测 zh/test 迁移 1,200 条前后子集总数不变，目标成员数增加 1,200。
+
+On confirmation, move the members and remove the source together. Retain every sample ID and its media. Moving 1,200 from zh/test should preserve the subset total and increase the destination by 1,200.
+
+**业务状态流程与领域对象关系 / State transitions and entity relationships**
+
+这是同一子集内改划分；合并多个子集还要检查字段定义并逐来源划分映射，不能复用“随意指定另一个子集”为承接方。
+
+This changes split within one subset. Merging subsets additionally checks schema compatibility and maps each source split; an arbitrary other subset is not a valid split destination.
+
+
+草稿 test=1,200、train=0 时须先选承接划分；取消应保持 1,200 个原 ID 和划分，确认后用原名单逐项核对目的地。最后一个划分不可移除。
+
+With test=1,200 and train=0 in the draft, require a destination. Cancel preserves every original ID and split; after confirmation check all those IDs against the destination. The last split cannot be removed.
+
+**关联需求 / Related requirements**
+
+- OVW-SUBSET-08 · 准备合并多个子集 / Prepare a subset merge [口径联动 / Related behavior]：跨子集合并有独立入口与限制。 / Cross-subset consolidation has its own entry and prerequisites.
+
+### BRW-VIEW-SAVE · 保存可重放的浏览条件 / Save a reusable browse query
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+有未提交的文字或字段条件，须先应用或取消才可新建。普通视图重放查询而非冻结成员；新保存的结果依据包含作用域、字段、版本和运行。
+
+Apply or cancel pending text or field conditions before creating a view. Ordinary views replay a query rather than freezing membership; new result pins include scope, field, revision and run.
+
+**入口状态与点击交互 / Availability and activation**
+
+旧视图只有结果版本时，在原范围唯一可辨才读取。重复或缺失来源显示无法读取，不替换为当前值；从清单选择明确的版本及运行，或另存。开启视图本身不改写原定义。同一字段上的两条条件都要保留，包括两者合取后没有命中的情况。重开已保存视图重算该版本和子集的查询；零命中不能退回全量，临时抽样名单不随视图保存。
+
+A legacy version-only pin reads only a unique source in its saved scope. Missing or ambiguous evidence is unavailable; do not substitute current values. Select an identifiable revision and run, or save another view. Opening does not rewrite the original. Keep both predicates on the same field, even when their intersection is empty. Reopening evaluates the saved query for its version and subset. Zero matches must not fall back to all members; temporary sample selections are not part of the view.
+
+**关联需求 / Related requirements**
+
+- BRW-SAVED-01 · 应用已保存视图 / Apply a saved browse view [触发目标 / Opens]：切回该视图时恢复保存时已生效的范围和展示。 / Choosing the view restores its saved scope and presentation.
+
+### BRW-VIEW-DELETE · 删除保存的视图 / Delete a saved view
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+先显示要删除的视图名称。普通视图保存的是查询和展示配置，移除它不能减少子集成员。
+
+Confirm the named view before deletion. An ordinary view stores a query and presentation settings; removing it must not reduce subset membership.
+
+**入口状态与点击交互 / Availability and activation**
+
+取消后该名称仍在管理清单内；确认删除当前视图后移除其名称，关闭“当前视图”标记。通过样本 ID 仍可在同一版本找到原记录。固定候选名单涉及独立名单对象，不把两种视图的写入规则混用。
+
+Cancel keeps the view in the manager. Confirming deletion of the active view removes the name and active marker. The underlying rows remain accessible by ID in the same version. A fixed candidate list is a separate object with different update semantics.
+
+**关联需求 / Related requirements**
+
+- BRW-VIEW-SAVE · 保存可重放的浏览条件 / Save a reusable browse query [上游数据 / Data source]：删除目标是之前保存的视图标识。 / Delete the ID of the previously saved view.
+
+### CUR-FULL · 将试跑问题用于本次范围并写入结果列 / Apply the trial questions to the full scope
+
+核心业务流 / Workflow
+
+**功能定位与业务目标 / Business objective**
+
+试跑用于检查答案与用量；试跑后单独执行全量才把答案写回子集。pairs 默认试跑前 20 条，配置四题，随后全量为 200 条、四个问题列。
+
+A trial previews answers and usage. Only the separate full-run action writes answers to the subset. With the default four questions in pairs, the trial covers the first 20 and the full run covers 200 samples with four question columns.
+
+**前置条件与完整交互规则 / Prerequisites and interaction**
+
+使用试跑时的字段、问题、阈值和模型。修改其中之一须重新试跑。页面要求可写草稿和执行权限；口径是带入的命中 ID，不能用当前可见分页替代。
+
+Use the trial’s field, questions, thresholds and model. Editing them invalidates the trial. The page requires a writable draft and execution rights. Scope is the supplied matching IDs, not just the currently visible page.
+
+**数据变更与后端接口契约 / Data changes and API contract**
+
+本地演示把答案与初判置信度按运行、样本和问题保存，派生列供浏览核对。独立查看每题“拿不准”分布与整个待核对样本数：一个样本多题存疑也只进队一次。
+
+The local demo records answers and initial confidence per run, sample and question. Derived columns support review in Browse. Count uncertain answers per question separately from queued samples: a sample with several doubtful answers is queued once.
+
+**业务状态流程与领域对象关系 / State transitions and entity relationships**
+
+验收时以任务 ID 对照试跑、全量和人工核对；当前演示结果不是模型推理服务真实完成或发生生产计费的凭证。
+
+Reconcile trial, full scope and manual review under the run ID. Demo outcomes are not evidence of live model inference or production charges.
+
+
+全量按钮提交刚核对的这次试跑及其完整命中名单。连点或重放同一次提交，只建立一条运行及一组派生列；可计模拟点数时也只记一次。写入失败时保留试跑和以前的回答，显示未保存，允许在同一试跑上重试。输入字段、问题、阈值、名单或计费依据变化后重新试跑。计费与外部执行的生产保证不由本地回执证明。
+
+Submit the reviewed trial against its full matching ID list. Replaying the same submission creates one run and one set of result columns; a chargeable simulation records one debit. A write failure leaves the trial and earlier answers intact, reports that results were not saved and allows retry. Changes to fields, questions, thresholds, membership or billing basis require a new trial. A local receipt does not establish production billing or external execution.
+
+**关联需求 / Related requirements**
+
+- BRW-DECISION-12 · 试跑策展问题并估算全量用量 / Trial the questionnaire and estimate full-run usage [上游数据 / Data source]：先检查试跑结果。 / Inspect trial results first.
+- CUR-JUDGE · 逐题核对不确定的策展回答 / Resolve uncertain curation answers [触发目标 / Opens]：待核对回答由复核队列逐题确认。 / The review queue resolves pending answers question by question.
+
+### CUR-JUDGE · 逐题核对不确定的策展回答 / Resolve uncertain curation answers
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+进入连续核对后，对照同一条样本原件、初判值、置信度和原因，只对待核对的题提交人工结论。是非题只接受是／否，打分题只接受 1–5。
+
+In continuous review, compare the original sample, initial answer, confidence and reason. Submit a human decision only for a pending question: yes/no for binary questions and 1–5 for score questions.
+
+**入口状态与点击交互 / Availability and activation**
+
+保留初判，另记人工值。当前样本仍有题待核对时不能把整条样本移出队列；最后一题确认后才移至下一条。队列为空时关闭连续核对，仍可查看运行分布。
+
+Keep the initial decision and record the human answer separately. Do not remove a sample while any of its questions remains pending. Advance after the last such question is resolved. Close continuous review when the queue empties and retain the run distribution.
+
+
+最后一道待核问题确认后该样本离队，最后一个样本完成时显示队列为空。两名复核者同时修改同一题时应提示冲突，保留初判和已提交记录。
+
+Confirming the last outstanding question removes that sample; completing the final sample empties the queue. Concurrent edits on a question need a conflict notice while preserving the original and committed decisions.
+
+**关联需求 / Related requirements**
+
+- CUR-FULL · 将试跑问题用于本次范围并写入结果列 / Apply the trial questions to the full scope [上游数据 / Data source]：队列取本次全量运行留下的未决回答。 / The queue comes from unresolved full-run answers.
+
+### CUR-ACTIVATE · 恢复某次运行的派生字段值 / Restore a derived field version
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+有管理权的用户仅可在当前草稿启用唯一的数据集版本、子集、字段、来源运行及结果版本组合；发布版或只读身份不可切换。拒绝时说明是权限、版本还是来源歧义。
+
+A manager may activate only a uniquely identified dataset version, subset, field, source run and result tag in the current draft. Reject published and read-only scopes; distinguish permission, version and ambiguity.
+
+**入口状态与点击交互 / Availability and activation**
+
+启用只切换该范围的默认读取，不改既有固定视图、其他版本或数据集。同一运行标识和标签重复时，不允许从两条看似相同的结果猜一条。前缀证据没有生效版本。
+
+Activation changes the default only in that scope, leaving pinned views, other versions and datasets unchanged. Never choose between identical run/tag identities. Prefix evidence has no activatable result revision.
+
+**关联需求 / Related requirements**
+
+- BRW-DERIVED-02 · 查看派生字段及其来源 / Inspect derived fields and their origins [上游数据 / Data source]：结果列表同时保留旧运行和当前版本。 / The derived-field list retains previous runs and the active revision.
+
+### CUR-RESULT-BROWSE · 从派生字段回到样本核查 / Inspect samples from a derived field
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+从历史行打开浏览，链接携带版本、子集、字段、来源运行和结果标签。按该字段排序时，显示该运行对样本 ID 的实际值，不切换默认生效运行。
+
+A historical row opens Browse with the dataset version, subset, field, source run and result tag. Sorting uses the source value for each sample ID without activating that run.
+
+**入口状态与点击交互 / Availability and activation**
+
+无法唯一定位的运行不能从此处打开；普通浏览和显式保存的视图各用自己的依据。旧运行未处理的成员无结果，不能补入当前运行的值。
+
+An ambiguous source cannot be opened here. Ordinary Browse and explicitly saved views use their own evidence. A member absent from the old run has no result there, even if the current run has a value.
+
+**关联需求 / Related requirements**
+
+- CUR-ACTIVATE · 恢复某次运行的派生字段值 / Restore a derived field version [口径联动 / Related behavior]：查看指定历史运行不改变默认读取，切换当前生效版本须单独操作。 / Reading a specified historical run leaves the default unchanged. Activation is a separate action.
+
+### IMP-MANIFEST · 区分输入文件、原件和组织后的样本 / Distinguish source files, originals and organized samples
+
+指标与展示 / Metric
+
+**字段 / 指标说明 / Metric definition**
+
+固定清单展示文件名或相对路径和文件大小；样本预览展示实际将进入字段映射的记录，二者可以不同。没有提供大小时显示未提供，不按零字节处理。
+
+The manifest shows file names or relative paths and sizes, while the sample preview shows the records going into mapping. The counts can differ. Show an unknown size as unavailable rather than zero bytes.
+
+**展示格式与交互表现 / Display and behavior**
+
+一个两行本地 JSONL 对应一个文件、两条记录；从平台桶带入六个文件则形成六条对象元数据记录。企业文档包的索引文件描述原件，本身不算业务文档。验收以每条记录的源路径与目标字段对应为准。
+
+One local two-line JSONL gives one file and two records. Six platform-bucket files instead give six object-metadata records. A document-bundle index describes originals but is not itself a business document. Verify each source path against its mapped target fields.
+
+**数据来源与计算口径 / Source and calculation**
+
+保留本次选择及相对路径。后续更换来源、重新配对或改格式时须重新核对清单；不沿用前一次显示的总条数。
+
+Keep the selected batch and relative paths. Reconcile a fresh manifest after replacing the source, reparsing the format or changing the pairing; do not reuse an earlier record count.
+
+
+同一 998 B 的 faq_202610.jsonl，从桶带入是一个路径记录，本地解析是四条业务记录。真正 0 B 与大小未知分开；清单删除一个来源应重新统计输出和排除理由。
+
+The same 998-byte faq_202610.jsonl gives one path record from the bucket and four business rows through local parsing. Distinguish zero bytes from unknown size. Removing a source recalculates outputs and exclusions.
+
+**关联需求 / Related requirements**
+
+- STR-IMPORT-01 · 将桶内对象交给数据集导入 / Hand bucket objects to dataset import [上游数据 / Data source]：平台桶入口传递已选文件对象。 / The managed-bucket action supplies selected file objects.
+- IMP-PEEK-01 · 预览映射前的来源记录 / Preview source records during mapping [触发目标 / Opens]：到映射页确认实际业务记录。 / Verify the resulting business records in mapping.
+
+### CAN-PROFILE-SAVE · 保存一份可复用的画布配置 / Save a reusable canvas configuration
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+以名称保存本子集的有序输入字段、字段类型、兼容模型、分组参数及二维投影方法；保存配置本身不处理样本或生成点。
+
+Save a named configuration for the subset: ordered inputs and types, compatible model, grouping and projection settings. Saving it does not process samples or create points.
+
+**入口状态与点击交互 / Availability and activation**
+
+在当前账号和空间的同一数据集、子集点击保存，分配新的配置编号。用同一浏览器刷新或新开标签，从画布或数据聚类选回该编号。版本与划分用于核对本次样本，并不改写配置。
+
+Saving creates a new configuration ID for this account, space, dataset and subset. After refresh or in a new tab of this browser, select that same ID from the canvas or clustering. The active version and split determine eligible rows for this run.
+
+
+保存成功前不得关闭编辑器或显示可选新项；存储失败保留输入供重试。放弃后不产生记录。分别保存 30、11，再按原编号读取；默认配置及历史运行快照保持原值。
+
+Only close the editor and offer the new configuration after storage confirms the write. On failure retain the inputs for retry. Discarding creates no record. Save 30 and 11 separately, reopen each by ID, and verify system defaults and previous run snapshots remain intact.
+
+
+重名、无输入字段、模型不兼容、手填分组不是 2–50 的整数时不得保存；留空表示按有效样本数建议。选择 t-SNE 时需正困惑度，不能将 UMAP 的最小距离作为其校验。建议复测先取消、再保存新名，原有配置仍在。
+
+Reject duplicate names, no input fields, incompatible models and explicit group counts outside integer 2–50. Blank requests a suggestion based on eligible rows. t-SNE needs positive perplexity; do not validate it using UMAP’s minimum distance. Cancel once, then save under a new name and confirm the old configuration still exists.
+
+
+跨数据版本再次选用时重新校验字段名、类型、模型兼容性。旧字段已经改型则标无效、允许另存修订配置；不能暗改已保存配置或历史作业。
+
+When reusing across versions, recheck field names, types and model compatibility. Mark a profile invalid if a field changed type, and allow a corrected copy; do not rewrite the saved profile or historical job.
+
+**关联需求 / Related requirements**
+
+- R2-CAN-PICK · 选用已有可视化配置 / Choose an existing visualization configuration [触发目标 / Opens]：在目标数据版本检查字段兼容后才可再次选用。 / Recheck field compatibility when selecting it in a target version.
+
+### SIM-ANCHOR · 核对参考样本 / Inspect the query example
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+相似结果出现后仍须能回答“我在找哪一条的近邻”。参考条件显示样本编号；整条与具体字段应可区分。
+
+Keep the example identifiable after results arrive. Show its number and distinguish a whole-row example from one initiated on a field.
+
+**入口状态与点击交互 / Availability and activation**
+
+点编号查看参考原件。图文对 #000002 是蓝色列车，即使提交关键词只命中 #000003，编号仍应指向列车。取消勾选不等于移除参考条件。
+
+Open the reference itself from its number. In the paired dataset #000002 is a blue train. Even if the keyword finds only #000003, the reference must still open the train. Clearing a checkbox does not remove the query example.
+
+
+打开保存的视图时逐项检查原参考 ID。还在范围里但没有向量的成员可补建；已移出版本、子集或划分的成员须点名，不能用同内容成员替代，也不能靠重建索引恢复。用户可移除指定失效参考；移除最后一条仅撤下相似条件，原文字和字段条件仍生效。
+
+Check each saved example by its original ID when reopening a view. An in-scope member without a vector can be indexed. Name a member that left the version, subset or split; rebuilding an index cannot restore membership and identical content is not a replacement. Remove only the specified example. Removing the last one clears similarity but keeps keyword and field filters.
+
+**关联需求 / Related requirements**
+
+- BRW-SIM-01 · 以整条样本查找相似数据 / Find neighbors of a sample [上游数据 / Data source]：整条入口提供参考身份。 / The whole-row action supplies the example ID.
+
+### SIM-INDEX · 按实际索引字段解释相似结果 / Identify what the selected index compares
+
+筛选与视图 / Filter or view
+
+**功能说明 / Purpose**
+
+索引决定参与比较的内容。图文对示例的 clip_pairs 登记 image、caption、source；切换索引时需要保留参考样本，重新核对覆盖。
+
+The index determines the comparison inputs. The example clip_pairs index lists image, caption and source. When switching indexes, keep the example but check its coverage anew.
+
+**选项规则与联动交互 / Options and behavior**
+
+探索 §3.1.5.5 已定字段入口只可选本字段单列索引。曾用 clip_pairs 给 image 单列打分属于偏差；候选保留 #000002/image 作为待准备的查询，不自动改成组合输入。
+
+Exploration §3.1.5.5 restricts a field entry to a single-field index for that field. Using clip_pairs to score image alone was a deviation. The candidate keeps #000002/image pending preparation rather than substituting composite inputs.
+
+**关联需求 / Related requirements**
+
+- SIM-COVER · 区分索引覆盖、查询命中和待构建量 / Distinguish coverage, matches and build work [上游数据 / Data source]：能选择的索引不保证覆盖每条参考数据。 / An eligible index may lack vectors for some examples.
+
+### SIM-LIMIT · 限制返回的近邻条数 / Limit the number of neighbors
+
+筛选与视图 / Filter or view
+
+**功能说明 / Purpose**
+
+限制的是筛选、阈值和参考排除之后的结果数。pairs 全部范围中以 #000002 作整条参考，20 改为 3 应只留下 #000032、#000062、#000092。
+
+The cap applies after candidate filtering, thresholding and reference exclusion. In all pairs, using whole-row #000002 and reducing 20 to 3 leaves #000032, #000062 and #000092.
+
+**选项规则与联动交互 / Options and behavior**
+
+合法整数 1–10000。冻结版输入 0 回退到 200 条无分数数据；候选保留上次有效检索，并标记当前输入不合法。清除参考是另一个动作。
+
+Valid integers range from 1 to 10000. The frozen page fell back to 200 unscored rows at zero. The candidate keeps the last valid search and identifies invalid input. Removing the reference is a separate action.
+
+**关联需求 / Related requirements**
+
+- SIM-ORDER · 改变近邻排列方向 / Reverse the similarity order [口径联动 / Related behavior]：先按所选方向排序，再取最多 K 条。 / Order candidates before taking at most K.
+
+### SIM-ORDER · 改变近邻排列方向 / Reverse the similarity order
+
+筛选与视图 / Filter or view
+
+**功能说明 / Purpose**
+
+最近优先用于找重复，最远优先用于查看偏离参考的样本。改变方向会从另一端重新选取前 K 条。
+
+Nearest first helps find repeats; farthest first surfaces dissimilar examples. Changing direction selects K items from the other end of the ranking.
+
+**选项规则与联动交互 / Options and behavior**
+
+以 #000002、K=3、无最低分为例，最近首条 #000032；最远首条 #000006，0.6748。两种排序均应说明方向，不能仅把原先三行倒序。
+
+With #000002, K=3 and no minimum, nearest starts with #000032; farthest starts with #000006 at 0.6748. Label the direction; simply reversing the three already displayed rows gives the wrong result.
+
+**查询过滤规则 / Query semantics**
+
+固定相同参考、索引版本和输入；并列时两次重开应给相同顺序。稳定次序规则须有可重放依据。
+
+Hold references, index revision and input constant; reopening twice should preserve tied order using a reproducible tie rule.
+
+**关联需求 / Related requirements**
+
+- SIM-LIMIT · 限制返回的近邻条数 / Limit the number of neighbors [口径联动 / Related behavior]：两种方向共用返回上限。 / Both directions use the same cap.
+
+### SIM-MIN · 用原始分数设最低相似度 / Filter on the unrounded score
+
+筛选与视图 / Filter or view
+
+**功能说明 / Purpose**
+
+留空表示不限；填写 −1 到 1 内的数值限定候选。按实际计算精度比较，卡片显示的小数仅供阅读。
+
+Blank means no minimum. A value from −1 to 1 restricts candidates. Compare at computation precision; card scores are rounded for reading.
+
+**选项规则与联动交互 / Options and behavior**
+
+图文对全范围、参考 #000002、最近 20、排除自身，阈值 0.99 留下 6 条；输入 1 可以得到零条，即使此前卡片显示 1.0000。越界应指出允许范围。
+
+For all pairs, #000002, nearest 20 and self excluded, 0.99 leaves six matches. A minimum of 1 can return none even if a card displayed 1.0000. Explain the valid range for out-of-bounds input.
+
+**关联需求 / Related requirements**
+
+- SIM-COVER · 区分索引覆盖、查询命中和待构建量 / Distinguish coverage, matches and build work [口径联动 / Related behavior]：阈值过滤不改变索引覆盖数。 / A threshold does not change index coverage.
+
+### SIM-EXCLUDE · 是否返回参考样本自身 / Include or exclude the examples themselves
+
+筛选与视图 / Filter or view
+
+**功能说明 / Purpose**
+
+默认排除参考 ID；保留其他 ID 上相同或近似的内容。允许返回自己可用于校对参考，不表示该样本是新发现的重复。
+
+Exclude reference IDs by default, retaining similar content under other IDs. Including the example helps verify it and is not evidence of a newly discovered duplicate.
+
+**选项规则与联动交互 / Options and behavior**
+
+pairs 中以 #000002 为参考、无阈值、最近优先：取消排除后首条为 #000002；重新排除后同分邻居仍可出现。
+
+For #000002 in pairs with nearest first and no threshold, unchecking exclusion puts #000002 first. Re-enabling exclusion still permits neighbors with equal displayed scores.
+
+**查询过滤规则 / Query semantics**
+
+以两个不同成员作为参考时，同时排除两个 ID；第三条即使内容完全一样也仍可能被检索。
+
+With two reference members, exclude both IDs; a third member with identical content can still be retrieved.
+
+**关联需求 / Related requirements**
+
+- SIM-ANCHOR · 核对参考样本 / Inspect the query example [上游数据 / Data source]：排除使用参考 ID，而不是主显示字段值。 / Exclude using reference IDs, not the displayed field value.
+
+### SIM-COVER · 区分索引覆盖、查询命中和待构建量 / Distinguish coverage, matches and build work
+
+指标与展示 / Metric
+
+**字段 / 指标说明 / Metric definition**
+
+分母为当前版本、子集和划分未删除样本；分子为当前索引覆盖名单与这些样本的交集。覆盖是可查询性的上下文，不是本次返回数。
+
+The denominator is the live sample population in this version, subset and split. The numerator intersects that population with the index membership. Coverage describes availability, not returned matches.
+
+**展示格式与交互表现 / Display and behavior**
+
+pairs 可同时显示覆盖 200/200、近邻 3 条。缺兼容索引或参考未覆盖应显示具体原因；建议在首屏让结果数靠近样本，不用滚过整块参数才知道是否返回。
+
+Pairs can show coverage of 200/200 while returning three neighbors. Identify a missing compatible index or uncovered references. Proposed layout: keep the result count with the samples, visible without scrolling through all parameters.
+
+**数据来源与计算口径 / Source and calculation**
+
+此演示的 clip_pairs 覆盖名单不带构建端可复用的输入签名。不能用覆盖量推断向量已持久化，也不能拿新增向量数替代搜索命中数。
+
+The demo clip_pairs membership lacks the input signatures required by the builder for reuse. Coverage does not prove persisted vectors, and new vectors are not search matches.
+
+
+若覆盖 80/200 而参考本身无向量，不能把这 80 条当作近邻；先补参考。参考已覆盖时也只在被覆盖且满足其他条件的人群中排名。 相似检索教学中用 T06 作参考，选标题 / v1：6 张命中，排除参考后 5 张都有向量，但 T06 缺向量，尚未计算相似度或生成名单。补齐后沿用原参考、字段、模型、关键词和返回上限。参考有效且没有候选时才记为空候选；若只是部分候选缺向量，已有向量的照常排名，其余单列为未评分。
+
+With coverage of 80/200 but no vector for the reference, the 80 are not neighbors. Prepare the reference first. If covered, rank only covered candidates meeting the other conditions. In the similarity lesson, use T06 with title/v1: six tickets match and five other tickets have vectors, but T06 lacks one. No scores or result list exist yet. Fill its vector and resume with the same reference, fields, model, keyword and limit. With a valid reference, no candidates is a completed empty query. If only some candidates lack vectors, rank the covered ones and mark the rest as unscored.
+
+**关联需求 / Related requirements**
+
+- VEC-PLAN · 核对哪些向量可复用、哪些要新建 / Inspect vector reuse and new work [口径联动 / Related behavior]：构建预估比较的是逐条输入签名。 / The build estimate compares per-record input signatures.
+
+### SIM-PREP · 从参考查询打开构建计划 / Open an index plan from a reference query
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+保留版本、子集、划分及参考 ID。字段触发只把该列送入准备；整条参考才沿用有序索引字段组合。可选字段列表不代表已选输入。
+
+Preserve version, subset, split and reference IDs. Field entry prepares that one column; whole-record entry carries the ordered composite inputs. Available fields are not selected fields.
+
+**入口状态与点击交互 / Availability and activation**
+
+pairs/#000002/image 的准备输入仅 image。整条参考加 pair_000003 才带入 image、caption、source，并提示两个候选、复用 0、新增 2。打开或取消不创建任务。
+
+Preparation for pairs/#000002/image contains only image. Whole-record reference plus pair_000003 carries image, caption and source; its two candidates yield zero reused and two new. Opening or cancelling creates no job.
+
+**关联需求 / Related requirements**
+
+- VEC-PLAN · 核对哪些向量可复用、哪些要新建 / Inspect vector reuse and new work [触发目标 / Opens]：查看准备页的预计工作量后再决定是否提交。 / Review expected work before submitting.
+
+### SIM-REMOVE · 移除参考相似条件 / Remove the example-based condition
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+仅撤销近邻排序、分数和参考条件，保留已提交的关键词。两个条件同时存在时应允许独立撤销。
+
+Remove the reference clause, ranking and scores while preserving the submitted keyword. Each clause must be removable independently.
+
+**入口状态与点击交互 / Availability and activation**
+
+检索 #000002 并提交 pair_000003 后，点参考 × 仍有一条 #000003、不再显示分数；反向只清关键词应恢复原近邻列表。
+
+Search from #000002 and submit pair_000003. Removing the example leaves the single unscored #000003. Removing only the keyword instead restores the original neighbor list.
+
+**关联需求 / Related requirements**
+
+- R2-CLEAR-KEY · 撤掉已提交的关键词 / Remove the submitted keyword [口径联动 / Related behavior]：这个入口专门撤掉已生效关键词，便于核对两者可以独立清除。 / This action removes only the committed keyword so the two constraints can be cleared independently.
+
+### VEC-SCOPE · 指定准备向量的样本范围 / Choose the samples for vector preparation
+
+筛选与视图 / Filter or view
+
+**功能说明 / Purpose**
+
+当前范围与“仅已有向量”不是同一个名单。后者只处理可在登记材料中定位的成员；有本页选择时还可按所选样本收窄。
+
+Current scope and already-vectorized rows are distinct populations. The latter uses registered vector material; a page selection can further supply a selected-only scope.
+
+**选项规则与联动交互 / Options and behavior**
+
+改变范围后即重算复用、新增、跳过数量。若浏览查询有参考，准备计划应能包含该参考，即使它不符合关键词；没有有效输入时不应把空任务提交。
+
+Recalculate reuse, new and skipped counts after a scope change. A query plan can include its reference even when the reference fails the keyword. Do not submit a job with no eligible input.
+
+**查询过滤规则 / Query semantics**
+
+分别选本页、只选已登记向量和空交集：按完整作用域与所选名单求交，空时阻止构建；参考补入应显示其 ID 及原因，不得暗中扩大到全子集。
+
+Compare current-page selection, registered vectors only and empty intersection. Intersect with the full scope and block empty builds. Identify a reference added for preparation instead of silently broadening to the entire subset.
+
+**关联需求 / Related requirements**
+
+- VEC-PLAN · 核对哪些向量可复用、哪些要新建 / Inspect vector reuse and new work [口径联动 / Related behavior]：执行计划使用选定的成员，不默认使用整个数据集。 / The plan uses this population rather than the entire dataset.
+
+### VEC-PLAN · 核对哪些向量可复用、哪些要新建 / Inspect vector reuse and new work
+
+指标与展示 / Metric
+
+**字段 / 指标说明 / Metric definition**
+
+按有序字段、类型、处理规则、模型、后端和每条数据的输入匹配已登记材料。实际可用的记录可复用；输入为空或类型不符另列为跳过。
+
+Match registered material using ordered fields, types, processing, model, backend and each record’s inputs. Reuse matching rows; report missing or mistyped inputs separately as skipped.
+
+**展示格式与交互表现 / Display and behavior**
+
+复用与新增之和是有效输入数，不是原始文件数。同一批数据交换字段顺序后，要重新计算计划。只有画布请求才额外列需要生成坐标的数量。
+
+Reused plus new equals eligible inputs, not source file count. Reordering fields requires a fresh plan. Only a canvas request adds a coordinate-generation count.
+
+**数据来源与计算口径 / Source and calculation**
+
+浏览索引覆盖与这个计划可不同；二者分别记录可检索名单和可重复采用的输入签名。不要把演示材料当作生产向量服务的执行回执。
+
+Search coverage and this estimate can differ: the former lists searchable IDs and the latter identifies reusable input signatures. Demo material is not a production vector-service receipt.
+
+
+固定输入名单与向量计算名单分开。每次尝试保留请求、复用、需计算、新建成功、失败及跳过的样本 ID。例：请求 200 条，198 条成功、2 条失败；重试保持原名单，复用 198 条，仅对那 2 个 ID 计算，成功后共 200 条可用。既不把 198 条复用计作新增，也不从演示条数推算费用。模型版本、字段组合、输入签名或检索连接不兼容时重新核对复用。
+
+Keep the fixed population separate from the items that need computation. Each attempt records requested, reused, to-compute, newly built, failed and skipped IDs. If 198 of 200 succeed, retry computes only the two failed IDs while reusing 198; the final index covers 200. Reused vectors are not new work. Demo counts do not establish a charge. Recheck compatibility after a model revision, field recipe, input signature or backend change.
+
+**关联需求 / Related requirements**
+
+- SIM-COVER · 区分索引覆盖、查询命中和待构建量 / Distinguish coverage, matches and build work [口径联动 / Related behavior]：准备页可以解释为何覆盖完整仍需新增向量。 / Explain why full search coverage can still leave new build work.
+
+### CUR-DUP · 按字段识别重复组并保留复核依据 / Group potential duplicates for review
+
+核心业务流 / Workflow
+
+**功能定位与业务目标 / Business objective**
+
+文本前缀记录的是等待人工核对的业务线索，可展开看成员和原文；它没有“查看冗余”入口。仅当前精确结果能按正式标记打开冗余名单，组内改选需管理权、草稿及显式确认。
+
+Text prefix records leads for human review, with member IDs and original text. It has no redundant-items shortcut. Only the current exact result can open a formal redundant list; changing a representative requires a manager, a draft and confirmation.
+
+**前置条件与完整交互规则 / Prerequisites and interaction**
+
+探索 §7.9.7 的语义目标仍为兼容向量、默认 0.95、任意两条达标及可改保留项。本地前缀并非该能力；正式移出是独立确认动作。本项不自动移出或覆盖历史。
+
+Exploration §7.9.7 calls for compatible vectors, default 0.95, all-pairs agreement and editable representatives. Prefix matching is not that capability. Removing from a draft requires a separate confirmed operation. This check never removes or overwrites historical members.
+
+**关联需求 / Related requirements**
+
+- BRW-DERIVED-02 · 查看派生字段及其来源 / Inspect derived fields and their origins [触发目标 / Opens]：只有精确或显式改选结果可在正式字段中追溯来源；前缀回执在重复检测中查看。 / Trace exact or explicitly reviewed decisions in formal fields. Inspect prefix receipts in duplicate checks.
+
+### CUR-GROUP · 将分组建议写回样本 / Write suggested group assignments to samples
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+写回采用当前投影已记录的同一聚类运行，逐 ID 复制簇、独特性和代表性；不按成员顺序另算六组。没有同配置、版本和子集的来源运行时不可写回。
+
+Write back the clustering run recorded by the current projection, copying cluster, uniqueness and representativeness by member ID. Do not compute six independent groups from row order. Require the same configuration, version and subset.
+
+**入口状态与点击交互 / Availability and activation**
+
+验收比较来源 run、投影配置、完整成员集合和逐条归属，而非颜色或簇数。重复采用同一来源不应再生成一份结果。
+
+Compare source run, projection configuration, full membership and every assignment, rather than colors or counts. Reapplying the same source must not create a duplicate result.
+
+**关联需求 / Related requirements**
+
+- CAN-BUILD-01 · 构建或刷新二维语义画布 / Build or refresh a semantic projection [口径联动 / Related behavior]：用同一运行的成员和分组核对画布颜色；单看点数无法验证。 / Check canvas colors against memberships from the same run; point counts are insufficient.
+
+### CUR-PAIR · 检查两列素材是否提供相互支持的证据 / Check evidence across two fields
+
+核心业务流 / Workflow
+
+**功能定位与业务目标 / Business objective**
+
+选择两个不同字段和检查类型，针对同一条样本配对；同一媒体地址有不同文本是冲突线索，不等于哪一版文本已被证明错误。
+
+Compare distinct fields on each sample. Different captions for one media reference are a conflict signal, not proof that either caption is wrong.
+
+**前置条件与完整交互规则 / Prerequisites and interaction**
+
+图文检查按可测线索计算符合比例；低于阈值标为疑似错配，无法比较记证据不足，不得当作零分。重复对模式按媒体引用及文本差异查冲突，不使用图文阈值。
+
+Image–text mode scores comparable cues and flags values below the threshold. Incomparable pairs have insufficient evidence, not a zero score. Duplicate-pair mode compares captions sharing a media reference; it does not use the alignment threshold.
+
+**数据变更与后端接口契约 / Data changes and API contract**
+
+结果按样本 ID 写入本次派生字段及运行记录；推荐交换的文本还须两个方向都比原配对更好。检查不修改原文。
+
+Write derived results and a run by sample ID. A proposed caption swap requires improvements in both directions. Running a check leaves source captions untouched.
+
+**业务状态流程与领域对象关系 / State transitions and entity relationships**
+
+冻结版缺逐词时间锚点、独立原页位置对照，分别禁用音频偏移与 OCR 对齐。复测切换这两类时应见原因且不能运行，不生成虚构测量。
+
+The demo lacks word-level timing anchors and independent page layout references. Audio drift and OCR alignment are therefore blocked. Switching to either should explain the missing evidence and prevent a fabricated result.
+
+
+双向交换都需优于原配对且均达阈值。冻结实现只在前 100 个疑似样本中比较，每条最多给三项建议；没有建议不是全库不存在更佳配对。
+
+A swap must improve both directions and meet the cutoff in both. The frozen comparison is limited to the first 100 suspected samples and at most three proposals per row. No proposal does not rule out a better pair elsewhere.
+
+**关联需求 / Related requirements**
+
+- BRW-DERIVED-02 · 查看派生字段及其来源 / Inspect derived fields and their origins [触发目标 / Opens]：派生字段可追查本次检查及范围。 / Derived fields identify the originating check and scope.
+
+### IMP-READBACK · 打开导入目标核对新增数据 / Open the destination to verify an import
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+从本次任务回到其目标版本和子集，查看新增样本与既有样本共存。浏览页取全部划分，不承诺列表仅含这次导入的数据。
+
+Return from the task to its target version and subset. Browse includes existing rows and all splits; it is not a task-output-only list.
+
+**入口状态与点击交互 / Availability and activation**
+
+排队、运行、零成功或目标已不可读，均不得跳转；刷新后仍应从原作业的版本和子集定位，只读者不能透过链接看到草稿。两行 JSONL 成功后以报告的输出 ID 核对这两行，不拿目标子集总数当作本批成功数。
+
+Do not navigate while queued or running, with zero successes, or without target access. Reloads must resolve the original job version and subset; readers cannot use a link to access a draft. For a two-row JSONL import, verify the two output IDs in the report; the destination subset’s total is not the batch success count.
+
+
+部分成功时从本次成功输出 ID 进入目标，逐条失败显示来源和原因；全部失败不生成空的成功名单。
+
+For partial success open the target using this run’s successful output IDs. Show source and reason per failure; an all-failed run has no successful output list.
+
+**关联需求 / Related requirements**
+
+- IMP-EVIDENCE · 核对提交时的文件与实际写入记录 / Reconcile submitted files with actual outputs [上游数据 / Data source]：回执给出本批输出的身份及来源。 / The receipt identifies this batch’s outputs and source.
+
+### IMP-EVIDENCE · 核对提交时的文件与实际写入记录 / Reconcile submitted files with actual outputs
+
+指标与展示 / Metric
+
+**字段 / 指标说明 / Metric definition**
+
+展开明细查看提交时的来源、排除项、输出及重试次数；报告以任务 ID 下载。保留“一个文件产生多条记录”和“多个文件配一条”的差别。
+
+Expand details for the submitted source, exclusions, outputs and attempts. The report is downloaded under the task ID. Preserve the distinction between a file producing multiple rows and several files forming one row.
+
+**展示格式与交互表现 / Display and behavior**
+
+两行 support.jsonl 的排队回执显示一个文件、两条输入、零成功；终态再按输出逐条核对。排除项不是执行失败，排队时成功为零也不是任务失败。
+
+For two-row support.jsonl, the queued receipt shows one file, two inputs and zero successes. Reconcile outputs at completion. Exclusion differs from execution failure, and zero successes while queued is not failure.
+
+**数据来源与计算口径 / Source and calculation**
+
+来源取任务保存的配置，不能用当前连接或当前选中的数据集覆盖当时的来源、路径和目标。
+
+Read the configuration saved with the job; current connection settings or a later dataset selection must not replace the submitted location or target.
+
+
+示例验收：五个输入中三成功、一跳过、一失败。重试失败项后原三条仍引用原输出 ID，跳过理由保留；不得用重试后的成功数覆盖原回执。本地结构化记录可在提交时选择按来源 id 跳过同批重复；只有执行时命中才算执行跳过，预检排除另列。
+
+Acceptance fixture: of five inputs, three succeed, one is skipped and one fails. After retry, retain the three prior output IDs and the skip reason, without overwriting the original receipt with the later count. For local records, optionally skip repeated source IDs within the submitted batch at execution. Preflight exclusions are listed separately.
+
+**关联需求 / Related requirements**
+
+- IMP-READBACK · 打开导入目标核对新增数据 / Open the destination to verify an import [触发目标 / Opens]：至少有一条成功时才可从回执查目标数据。 / A successful member is needed to inspect resulting data from the receipt.
+
+### IMP-PICK-CONN · 在导入中选择可读取的对象位置 / Choose readable object storage for an import
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+选择已登记连接时检查位置级读取能力。可读取不代表能列举目录；不可浏览且可读取时，需要提供授权范围内的已知文件路径。
+
+Check read access at the location level when selecting a registered connection. Read access does not imply listing access: a read-only, non-listable location requires a known authorized file path.
+
+**入口状态与点击交互 / Availability and activation**
+
+连接已停用、待核对或没有可读位置时，不出现可执行的选择按钮。切换连接需重新确认文件范围；打开选择器不会启动导入、修改凭证或授权。
+
+A disabled, unverified or unreadable connection has no enabled selection action. Confirm files again after changing connection. Opening the picker neither starts an import nor changes credentials or grants.
+
+
+对不能列举但能读取的连接，用授权前缀内已知路径成功、前缀外路径失败作反例。选择后撤权须在提交时拒绝，保留原配置供重选。
+
+For a readable but unlistable connection, try a known permitted path and a path outside its prefix. If permission is revoked after selection, refuse submission and retain configuration for reselection.
+
+**关联需求 / Related requirements**
+
+- IMP-SRC-03 · 从客户对象存储选择来源 / Use customer object storage as the source [上游数据 / Data source]：来源为对象存储时才需要这一选择。 / This choice belongs to the object-storage source.
+- IMP-USE-CONN · 用这条连接继续选文件 / Use this connection to choose files [触发目标 / Opens]：比较卡片后选用其中一条连接。 / Compare the cards and use one connection.
+- IMP-ADD-CONN · 在导入途中登记新的对象连接 / Register another object connection during import [口径联动 / Related behavior]：没有合适的授权时查看新增入口。 / If no grant is suitable, inspect the registration action.
+
+### BRW-STAT-COUNTS · 核对当前统计范围中的有效与缺失成员 / Check valid and missing members in the current distribution
+
+指标与展示 / Metric
+
+**字段 / 指标说明 / Metric definition**
+
+打开时固定所选版本、子集与划分中的可读成员名单，不受分页影响。图表标出统计成员数，列表另报当前命中数。
+
+On opening, fix the readable members of this version, subset and split across all pages. Show the chart population separately from the list match count.
+
+**展示格式与交互表现 / Display and behavior**
+
+数值 0 计入有效值、均值与零值分组。缺字段、null 和空字符串计入缺失或空；非法数值不进均值，不得显示为 0。
+
+Count numeric zero in valid observations, the mean and the zero group. Missing properties, null and empty strings count as missing or empty. An invalid number is excluded from the mean and must not become a zero.
+
+**数据来源与计算口径 / Source and calculation**
+
+应用分组条件只缩小列表；明确按当前筛选结果更新统计后，才以新名单重算。列表字段按成员计数：空列表计入缺失或空，类型不符计入无效；多个元素仍只占一个成员。JSON 对象或数组按原结构预览，不合类型的值不计入有效。类别占比以有合法值的成员数为分母；没有合法值时占比为 —，数值最小、最大、均值、中位数四个位置均为 —。类别按实际值筛，JSON 只预览原结构并打开对应成员，不把未知路径当作统计字段。
+
+Applying a group filter narrows the list. Only updating statistics from current matches adopts that list. Count one member per list, regardless of element count. An empty list is missing or empty; a type mismatch is invalid. Preview JSON objects and arrays as stored and exclude values that do not fit that type. Divide a category count by members with valid values. If none are valid, show a dash for the share and retain a dash in each numeric slot: minimum, maximum, mean and median. Filter categories by their actual value. For JSON, preview the original structure and open its member; do not infer statistics for unknown paths.
+
+**关联需求 / Related requirements**
+
+- BRW-FILT-01 · 打开筛选与排序 / Open filters and sorting [触发目标 / Opens]：进入条件编辑并核对命中成员。 / Review the matching members in the filter editor.
+- ANL-SCAN-01 · 对选定字段执行所选质量检查 / Run selected quality checks for a field [口径联动 / Related behavior]：质量扫描另选适用字段与检查。 / Quality scans require a separate choice of field and checks.
+
+### PRE-CASE-IMAGE · 教学案例：从行人原图到检测框 / Worked example: from a street image to a detection box
+
+核心业务流 / Workflow
+
+**固定哪份图片 / Pin the source image**
+
+教学示例 I01：front_image 引用 street.jpg@v3。原件是本页可看的合成街景，按显示方向解码为 1280 × 720 像素。单图无需列表序号；输入是列表时另保留 resourceIndex。教学编号和原回包均为手写，没有线上模型调用。
+
+Teaching fixture I01: front_image refers to street.jpg@v3, the synthetic street scene shown here, decoded upright at 1280 × 720 pixels. A single image needs no list index; a list result also retains resourceIndex. IDs and raw responses are illustrative; no online model was called.
+
+**怎样读模型回包 / Interpret the model response**
+
+样例 detector-A@2 返回 person、0.94 和 [0.50,0.50,0.25,0.50]。模型契约规定这是相对整张原图的中心 x、中心 y、宽、高；没有裁剪或补边。中心 (640,360)，框宽 320、高 360，像素角点为 (480,180) 到 (800,540)。坐标解释来自模型适配，类别解释来自项目映射。
+
+The example detector-A@2 returns person, 0.94 and [0.50,0.50,0.25,0.50]. Its declared convention is center x, center y, width and height relative to the entire source image, with no crop or padding. Center (640,360) and size 320 × 360 give pixel corners (480,180) and (800,540). The adapter determines geometry; the project mapping determines meaning.
+
+**平台目标和本体 / Platform target and ontology**
+
+平台原子 box_2d 的 bbox 是相对原图的左上 x、左上 y、宽、高，即 [0.375,0.25,0.25,0.50]。类别映射示例：person → traffic@3 / pedestrian；任务对象保留 sourceClass、ontologyVersionId、featureId，confidence=0.94 通过阈值 0.70。任务结果 targetField 指回 front_image，不把框当作新的图片字段。
+
+The box_2d atom uses normalized top-left x, top-left y, width and height: [0.375,0.25,0.25,0.50]. Example mapping: person → traffic@3 / pedestrian. The job object retains sourceClass, ontologyVersionId and featureId; confidence 0.94 meets the 0.70 threshold. targetField points back to front_image; the box does not become a new image field.
+
+**复核时看哪一条 / Trace the candidate under review**
+
+打开 R01 的候选框 B01，对照 I01 原图、当时的检测器和类别映射。案例只供查看；返回时仍是同一张图、同一个框。正式复核若由有审核权限的人改框，应另存引用 B01 的修订，保留模型原框和原回包。
+
+Run R01 produced box B01 on image I01. Compare that image with the response and the mapping used by the detector. Leaving and reopening the example must show the same box; the reader cannot accept or edit it. In a review workflow, an authorized reviewer saves a correction as a revision of B01 so the original prediction remains available.
+
+**缺证反例 / When the evidence is missing**
+
+只返回“图里有一个人”或四个没有坐标约定的数：没有可核验的框，保留原文并标为结构异常。只有 person 而项目只接受成人 / 儿童时，须解决映射或明确忽略。合法响应全部低于阈值才是“成功、0 框”；读取失败不能算零。
+
+A caption saying “there is a person”, or four numbers with no convention, cannot establish a box. Keep the response and flag invalid structure. A generic person cannot be assigned to adult or child without more evidence: resolve or explicitly ignore it. A valid response filtered by threshold is a successful zero-box result; a read failure is not.
+
+**本次确认的映射快照（教学） / Confirmed mapping snapshot (teaching example)**
+
+R01 采用配置 A：操作者把 detector-A@2 的 person 确认为 traffic@3 / pedestrian，结果 B01 保留这次选择。配置 B 忽略 person，仅作对照。回执没有独立映射修订号；本体版本和适配器版本都不是映射版本。
+
+R01 used setting A: the operator confirmed detector-A@2’s person as traffic@3 / pedestrian, and B01 retains that choice. Setting B ignores person and is a comparison only. The receipt has no independent mapping revision ID; neither the ontology nor adapter version identifies a mapping revision.
+
+**关联需求 / Related requirements**
+
+- PRE-TRIAL-01 · 在固定配置上预览预标注样本结果 / Preview pre-label outputs for the current configuration [口径联动 / Related behavior]：核对试跑依据 / Check the trial evidence
+- IMP-CASE-YOLO · 教学案例：把图片和标签导成一条数据 / Worked example: import an image and its label as one item [口径联动 / Related behavior]：同一张图的文件来源 / Compare file provenance for the same image
+
+### PRE-CASE-AUDIO · 教学案例：从一通电话到两段转写 / Worked example: from one call to two timed transcripts
+
+核心业务流 / Workflow
+
+**原录音与输出要求 / Recording and requested output**
+
+教学示例 A01：recording 引用 call.wav@v2，一段 12 秒的本地合成语音，包含“您好。”和“我想改地址。”。任务要逐段文字与原录音起止时间，不限定词汇、角色或类别；本体为空。可选带时间戳的 ASR，或先切分再逐段转写。本页没有向服务发送录音。
+
+Teaching fixture A01: recording refers to call.wav@v2, a 12-second locally synthesized voice recording saying “Hello” and “I want to change my address” in Mandarin. The task needs text and boundaries on the original clock; vocabulary and roles are unrestricted, so no ontology is selected. Use timestamped ASR or segment first and transcribe each clip. This page sends no audio to a service.
+
+**对齐切块时钟 / Align the chunk clocks**
+
+手写 ASR 回包以切块起点为零，单位秒。C1 从原录音 0.00 秒起，返回 1.20–3.40；C2 从 5.00 秒起，返回 0.10–2.00。把 C2 偏移加回，得到 5.10–7.00。纯切分只给边界；clips 的 startSeconds / endSeconds 是片段引用，不能据此补出转写。
+
+In the handwritten ASR responses, seconds start at each chunk boundary. C1 begins at original time 0.00 and returns 1.20–3.40; C2 begins at 5.00 and returns 0.10–2.00. Adding the C2 offset gives 5.10–7.00 on the source. Segmentation alone yields boundaries: startSeconds / endSeconds in clips are references and provide no words.
+
+**三个层次，两个单位 / Three representations, two units**
+
+适配原子 time_segment 使用 start_sec / end_sec（秒）和 text；转写任务结果使用 segments[].start / end（秒）及 text。若另经导入生成标注字段，segments 类型的 items[] 才写 start_ms / end_ms（毫秒）：1200–3400、5100–7000。一个样本、两个不重叠片段，合计 4.10 秒；原件仍为 12 秒。
+
+The time_segment atom uses start_sec / end_sec (seconds) and text. The transcription job uses segments[].start / end (seconds) and text. A separately imported segments annotation field uses items[] with start_ms / end_ms (milliseconds): 1200–3400 and 5100–7000. One sample contains two non-overlapping segments totaling 4.10 seconds; the source is still 12 seconds long.
+
+**复听与来源 / Listen and trace**
+
+在上方选第二段，可从同一份原录音 5.10 秒听到 7.00 秒。教学来源为 R02、asr-B@4、两块输入的偏移和原回包；转写原话不随界面语言改变。若人工改字，另留引用该原段与原修订的审核记录；本例不保存人工决定。
+
+Play the second segment above to hear 5.10–7.00 on the same source recording. The example traces to R02, asr-B@4, both chunk offsets and their raw replies. The recorded Mandarin words are unchanged across UI languages. A human correction would cite the original segment and revision in a separate review; this example saves no decision.
+
+**缺时间或缺文字 / Missing boundaries or words**
+
+只有全文，不能均分 12 秒来猜两段；有 VAD 边界但没有文字，只能当切分。0 是合法起点，null 是未知。超出 12 秒、终点不大于起点或缺切块偏移时，不绘制该段。speaker_0 不能凭编号认定为客服。
+
+Full text alone does not justify dividing 12 seconds into two equal parts; VAD boundaries without words are segmentation only. Zero is a valid start, null is unknown. Do not draw a segment outside 12 seconds, with reversed endpoints or without its required chunk offset. speaker_0 alone does not identify an agent.
+
+**原音故障与缺时间分开处理 / Unavailable audio versus missing timestamps**
+
+若原音不可解码，保留两段原转写及起止时间，停用两段播放；同一原音恢复可用后，可从原起点播放至原终点。若原音正常而回包只有全文，仍可听完整录音，但没有可回听的时间段。
+
+If the recording cannot be decoded, keep both transcripts and their timestamps readable and disable both segment controls. When the same source is available again, each segment plays between its original endpoints. If the recording is playable but the reply contains full text only, play the entire recording; no timed segments are available.
+
+**关联需求 / Related requirements**
+
+- PRE-TRIAL-01 · 在固定配置上预览预标注样本结果 / Preview pre-label outputs for the current configuration [口径联动 / Related behavior]：核对试跑和输出定义 / Inspect the trial and output definition
+- PRE-CASE-IMAGE · 教学案例：从行人原图到检测框 / Worked example: from a street image to a detection box [口径联动 / Related behavior]：比较空间位置与时间位置 / Compare spatial and temporal localization
+
+### IMP-CASE-YOLO · 教学案例：把图片和标签导成一条数据 / Worked example: import an image and its label as one item
+
+核心业务流 / Workflow
+
+**来源清单与配对 / Inventory and pairing**
+
+教学批次 J01 提供 images/a.jpg（与行人案例原图相同的字节）、labels/a.txt 及类别声明 0=person。两份数据文件按 images/→labels/、保留嵌套路径、替换扩展名来配对；类别表是解释依据，不另成样本。不能只按文件名 a 配对。
+
+Example batch J01 supplies images/a.jpg (the same bytes as the street image), labels/a.txt and the class declaration 0=person. Pair the two data files by replacing images/ with labels/, preserving subdirectories and replacing the extension. The class declaration is metadata, not another sample. The basename a alone cannot identify a pair.
+
+**解析文件，不调用模型 / Parse the file without calling a model**
+
+第 1 行是 0 0.5 0.5 0.25 0.5。YOLO 检测解析器读出类别索引和归一化中心框，换成左上宽高 [0.375,0.25,0.25,0.50]。现有演示解析器缺类别名时暂给 class_0，缺置信度时默认给 1；两者都不是文件提供的证据。此例标注建议记录省略 confidence，不将默认值冒充预测分数。
+
+Line 1 is 0 0.5 0.5 0.25 0.5. The YOLO parser reads a class index and a normalized center box and converts it to top-left xywh [0.375,0.25,0.25,0.50]. The existing demo parser falls back to class_0 without class names and to 1 without a score. Neither comes from the file. The proposed annotation shown here omits confidence instead of reporting that default as a model score.
+
+**字段、类别与成条 / Fields, class mapping and item creation**
+
+图片映射到 image 类型的 front_image；标签映射到 detections 类型的 imported_boxes，targetField=front_image。由用户确认 0 → person → traffic@3 / pedestrian 后，形成一个成员、一份独立标注、一个框。导入不是模型任务；本次用途选待复核预标注，source=import、sourceChannel=file_import、annotationUse=preannotation。用途也可明确选真值或暂不指定。
+
+Map the image to front_image of type image and the sidecar to imported_boxes of type detections with targetField=front_image. Confirm 0 → person → traffic@3 / pedestrian, yielding one member, one separate annotation and one box. This is a file import, not an inference job. For a review candidate use source=import, sourceChannel=file_import and annotationUse=preannotation. Ground truth or unspecified use are separate choices.
+
+**预检、提交与回执 / Preflight, submission and receipt**
+
+只读案例 J01 展示第 1 对文件：成员来自 images/a.jpg，框 yolo_1 来自 labels/a.txt 第 1 行。可在原图上核对框，但此处不接收外部回件，也不创建作业。实际入库需在目标草稿的导入向导中由有写入权的人确认配对和预检；取消时不新增成员，导入成功也不等于人工审核通过。
+
+Read sample receipt J01 as one file pair: the member comes from images/a.jpg and box yolo_1 from line 1 of labels/a.txt. Compare the overlay with the original here. This example accepts no returned files and starts no job. To import the pair, a user with write access must confirm pairing and preflight in the target draft. Cancelling adds no member; importing a box does not mark it reviewed.
+
+**缺文件、空文件与缺类别表 / Missing file, empty file and missing class table**
+
+预期路径找不到标签：列出缺失路径，不能说“确认没有行人”。存在合法空文件：按项目负样本策略决定是否采用空标注。只有 class_0、没有类别表：保留索引待映射，不自动写行人。多个同名候选不能唯一定位时，显示歧义并停止该对文件。
+
+If the expected label file is missing, report its path; this is not evidence of a negative image. For a present, valid empty file, apply the project’s negative-sample policy. With only class_0 and no class table, retain the index pending mapping. If same-name candidates are ambiguous, flag the pair and stop.
+
+**本次确认的映射快照（教学） / Confirmed mapping snapshot (teaching example)**
+
+J01 采用配置 A：labels/a.txt:1 的索引 0 由来源表声明为 person，经项目确认映射到 traffic@3 / pedestrian，形成 yolo_1。配置 B 忽略同一来源类别，未用于 J01。快照没有独立映射修订号；traffic@3 只标识本体版本。
+
+J01 used setting A: the source class table identifies index 0 on labels/a.txt:1 as person; the project confirmed traffic@3 / pedestrian, yielding yolo_1. Setting B ignores that source class and did not apply to J01. The snapshot has no independent mapping revision ID; traffic@3 identifies the ontology version only.
+
+**关联需求 / Related requirements**
+
+- R2-FMT-YOLO · 把 YOLO 标签与对应图片配对 / Pair each YOLO image with its labels [口径联动 / Related behavior]：核对 YOLO 导入规则 / Check the YOLO import rules
+- IMP-HISTORY-05 · 查看单次导入回执 / Inspect a single import receipt [口径联动 / Related behavior]：查看正式导入回执的入口 / Find the actual import receipt entry
+- PRE-CASE-IMAGE · 教学案例：从行人原图到检测框 / Worked example: from a street image to a detection box [口径联动 / Related behavior]：与模型来源的框对照 / Compare with the model-derived box
+
+### DEMO-SCOPE · 选择要演示的功能范围 / Choose which features to demonstrate
+
+筛选与视图 / Filter or view
+
+**功能说明 / Purpose**
+
+基础功能包含 35 项；扩展功能增加 5 项，包括只读 SQL 导入；全部功能再增加 8 项，包括知识工作台。普通点击切换当前浏览器的演示范围，不授予空间或数据集权限，也不改动样本。
+
+Core features includes 35 items. Extended features adds five, including read-only SQL import. All features adds eight more, including the knowledge workbench. Selecting a scope changes the demo in this browser; it neither changes samples nor grants workspace or dataset access.
+
+**选项规则与联动交互 / Options and behavior**
+
+要找特定入口，可打开功能清单。清单按首次出现的范围分组；点条目按需扩大范围并前往原页面。遇到不可用的操作，核对当前账号和版本；已下线的条目没有入口。正式服务仍需在读取版本、运行或导出时逐项校验权限。
+
+Open Feature list to find an entry. Each item appears in the group where it first becomes available. Choosing it expands the scope if needed and opens the original page. If an action is unavailable, check the account and version. Retired items have no destination. The production service must authorize reads, runs and exports separately.
+
+**关联需求 / Related requirements**
+
+- RK-PARSE · 从企业交付资料原件提取正文与表格 / Extract text and tables from the delivery documents [口径联动 / Related behavior]：核对全部功能中的工作台与草稿运行权。 / Compare workbench visibility with permission to parse a draft.
+
+### DEMO-PACKAGE · 选择要查看的物理包模板 / Choose a sample package layout
+
+筛选与视图 / Filter or view
+
+**功能说明 / Purpose**
+
+在导入沙盘选择一种格式，比较同一批文件靠什么键成条。SQL 模板展示只读连接；MCAP 模板展示按主题和时间整理消息。选择模板只换示例和待预检输入，不上传、不建立作业。
+
+Choose a format in Package pairing to see how files form records. The SQL example shows a read-only connection; the MCAP example groups messages by topic and time. Selecting a template replaces the example and preflight input without uploading files or creating a job.
+
+**选项规则与联动交互 / Options and behavior**
+
+普通点击后核对选中的模板、文件树和示例输入。模板不在当前范围时可先切换演示范围；真正入库仍需获准读取来源、向目标草稿写入，并处理预检指出的缺件。
+
+After choosing a template, check its selected state, file tree and sample input. If the template is unavailable, change the demo scope. A real import still requires source access, write permission on the target draft, and resolution of missing files identified at preflight.
+
+**关联需求 / Related requirements**
+
+- IMP-FMT-01 · 数据集格式（可选） / Dataset format (optional) [口径联动 / Related behavior]：对照正式导入向导的格式选择。 / Compare the format selector in the import wizard.
+
+### DEMO-GUIDE · 从行业导览打开工作页面 / Open a work page from the industry guide
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+用此入口查看当前环节对应的工作页面。行业名称决定示例；选择具身或医疗示例不会自行开通专业查看，选择企业示例也不会授予知识治理权限。
+
+Use this action to visit the page for the selected activity. The industry selects an example. An episode or CT example does not enable the specialist viewer, and a document example does not grant knowledge-workbench access.
+
+**入口状态与点击交互 / Availability and activation**
+
+普通点击只按当前环节导航。在目标页核对数据集和版本，再决定是否操作；若页面没有所需功能，检查演示范围与账号权限后重开。导航成功不能当作已解析、已训练或已导出的回执。
+
+A regular click follows the activity’s route. On the destination page, check the dataset and version before acting. If a feature is missing, check the scope and account, then reopen it. Navigation alone is no receipt for parsing, training or export.
+
+**关联需求 / Related requirements**
+
+- DEMO-SCOPE · 选择要演示的功能范围 / Choose which features to demonstrate [口径联动 / Related behavior]：查看可选功能范围。 / Check the available feature scopes.
+
+## 本体管理（45）
 
 ### SHL-NAV-02 · 打开空间本体库 / Open the workspace ontology library
 
@@ -14910,6 +19096,132 @@ Open the explanation beside the list heading. Reading it selects no ontology, ch
 
 - ONT-LIB-05 · 引用本体的任务数 / Tasks referencing an ontology [口径联动 / Related behavior]：同一本体可被多个任务复用，引用次数单独展示。 / Because jobs may reuse an ontology, task references have a separate count.
 
+### ONT-BIND-TASK · 查看可绑定的任务和版本 / Inspect task and version compatibility
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+按当前任务筛选可接受的本体定义。
+
+Filter ontology definitions by the task that will consume them.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+切换任务后重新列出适用字段和发布版本。只显示满足模态与任务定义的本体；缺字段或版本不能保存。
+
+Changing tasks refreshes the eligible fields and published versions. The picker requires compatible modality and task definitions; a missing field or version blocks saving.
+
+**写入字段定义 / Stored field**
+
+任务、字段与子集共同定位默认配置；切换选项本身不写入默认值。
+
+Task, field and subset locate the default; changing a selection alone writes no default.
+
+**关联需求 / Related requirements**
+
+- ONT-BIND-PIN · 保存字段默认本体的固定版本 / Save pinned ontology defaults for a field [触发目标 / Opens]：保存选择才更新默认项。 / Saving updates the default.
+
+### ONT-BIND-PIN · 保存字段默认本体的固定版本 / Save pinned ontology defaults for a field
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+为后续任务指定本体版本，不改变已有任务引用。
+
+Choose default ontology revisions for future tasks without rewriting existing task references.
+
+**入口状态与点击交互 / Availability and activation**
+
+以子集、字段和任务种类定位默认配置，仅保存当前兼容的已发布版本 ID。已有标签同名不会合并版本；取消编辑保留原绑定。
+
+Defaults are keyed by subset, field and task. Only compatible published version IDs are saved. Matching label names do not merge versions; cancel preserves the prior binding.
+
+**关联需求 / Related requirements**
+
+- ONT-BIND-TASK · 查看可绑定的任务和版本 / Inspect task and version compatibility [上游数据 / Data source]：任务决定兼容范围。 / Task type determines compatibility.
+
+### ONT-INSPECT-01 · 查看本体的指定版本 / Inspect a specific ontology revision
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+在详情中切换版本，只展示所选修订的对象、问题、属性和关系。相同本体的已发布修订和草稿可以同时存在；展示列表中“最新版”不能替代运行已固定的版本。
+
+Switch revisions in details to inspect the objects, questions, attributes and relations of that revision. A published version and a draft can coexist; the latest listed version must not replace the one pinned by a run.
+
+**入口状态与点击交互 / Availability and activation**
+
+发布版本只读；有管理权的人可以编辑草稿。展开使用情况，上表列出当前数据集的默认绑定，下表列出引用该本体的预标注任务、各任务固定的版本与结果数。这里没有独立标注项目清单。
+
+Published revisions are read-only; maintainers can edit drafts. In usage, the first table lists this dataset’s default bindings. The second lists pre-labeling tasks that reference the ontology, each task’s pinned revision and its result count. There is no separate annotation project list here.
+
+**关联需求 / Related requirements**
+
+- ONT-DRAFT-01 · 继续已有草稿或创建下一修订 / Resume a draft or start the next revision [触发目标 / Opens]：从发布版本继续起草。 / Start or resume authoring from a published version.
+
+### ONT-DRAFT-01 · 继续已有草稿或创建下一修订 / Resume a draft or start the next revision
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+管理员在已发布定义上开始下一轮修改时，先进入已有草稿；没有草稿时，复制当前定义形成新草稿。不要直接修改历史发布版本。
+
+When a maintainer starts a revision from published definitions, resume an existing draft if present; otherwise copy the definitions into a new draft. Leave the published revision intact.
+
+**入口状态与点击交互 / Availability and activation**
+
+复测同一本体：第一次从发布版本起草，回到发布版本再点一次，应回到同一工作草稿；此前运行仍引用原发布标识。
+
+Start a draft, switch back to the published revision and repeat. Both visits should open the same working draft. Earlier runs retain the original published identifier.
+
+**关联需求 / Related requirements**
+
+- ONT-CHECK-01 · 检查草稿并确认发布本体版本 / Check the draft and confirm ontology publication [口径联动 / Related behavior]：草稿要通过检查才成为可引用的发布版本。 / A draft must pass review before becoming a published reference.
+
+### ONT-CONFIG-01 · 在表单和 JSON 间核对同一份定义 / Inspect the same definitions in form or JSON
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+切换 JSON 后从当前版本展开标注定义。已发布版本只能查看、下载；草稿的格式化只改排版，校验只报告问题，保存才更新定义。
+
+Opening JSON serializes the current revision’s definitions. Published revisions permit inspection and download only. On drafts, formatting changes layout, validation reports issues, and saving updates definitions.
+
+**入口状态与点击交互 / Availability and activation**
+
+编辑草稿 JSON 后切回表单会尝试校验并保存；非法语法或无效定义时保留原文本、给出问题并留在 JSON 页。下载的是编辑区当前文本，不等于发布。
+
+Switching back to the form with edited draft JSON attempts validation and save. On invalid syntax or definitions, keep the text and errors visible in JSON mode. Download exports the current editor text; it does not publish.
+
+**关联需求 / Related requirements**
+
+- ONT-CHECK-01 · 检查草稿并确认发布本体版本 / Check the draft and confirm ontology publication [口径联动 / Related behavior]：保存当前草稿与发布供任务引用是两个动作。 / Saving the draft and publishing it for task use are separate actions.
+
+### ONT-CHECK-01 · 检查草稿并确认发布本体版本 / Check the draft and confirm ontology publication
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+在草稿详情点击检查并发布，展示当前数据类型、定义数量和校验问题。打开检查窗不会立即发布，返回编辑仍是同一草稿。
+
+Open the publication check on a draft to inspect modality, definition counts and validation issues. Opening the dialog does not publish; returning to edit keeps the same draft.
+
+**入口状态与点击交互 / Availability and activation**
+
+有问题时禁用确认并列出原因；全部通过后才可确认。确认后该版本只读，后续任务可按兼容条件选它，历史任务及其标注保留原版本。
+
+With issues, disable confirmation and show the reasons. Confirm only after a clean check. The published revision is read-only and available to compatible future tasks; existing tasks and annotations retain their own revision.
+
+**关联需求 / Related requirements**
+
+- ONT-INSPECT-01 · 查看本体的指定版本 / Inspect a specific ontology revision [触发目标 / Opens]：在版本选择器中回读发布状态。 / Read back the published status in the version picker.
+
 ### ONT-QUESTION-01 · 命名分类或属性问题 / Name a classification or attribute question
 
 表单配置 / Form field
@@ -15237,6 +19549,126 @@ Open from the options heading without changing choices. Offer it only for questi
 **关联需求 / Related requirements**
 
 - ONT-FOLLOW-01 · 为所选答案添加条件追问 / Add a follow-up under an answer [口径联动 / Related behavior]：说明解释为什么追问要附在具体选项下。 / The guidance explains why a follow-up belongs to a specific answer.
+
+### ONT-COPY-SOURCE · 选择可复制的本体定义来源 / Choose a source for copying definitions
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+在可编辑草稿中打开“从已有本体复制”。只列其他本体中同一数据类型的发布版本；不复制整个本体、其权限或任务。选择来源后列出未归档定义。
+
+Open Copy from an existing ontology in an editable draft. List published versions of other ontologies for the same modality. This is not a copy of the ontology, permissions or tasks. Selecting a source lists its active definitions.
+
+**入口状态与点击交互 / Availability and activation**
+
+改选另一个版本会清空原先勾选，必须重新选。未选定义不能提交，取消不改草稿。
+
+Changing the source version clears the previous selection. Choose again before submitting; cancelling leaves the draft unchanged.
+
+**关联需求 / Related requirements**
+
+- ONT-COPY-APPLY · 将勾选的定义追加到本体草稿 / Append selected definitions to the ontology draft [触发目标 / Opens]：选定来源再确认要复制的定义。 / Choose individual definitions from this version before copying.
+
+### ONT-COPY-APPLY · 将勾选的定义追加到本体草稿 / Append selected definitions to the ontology draft
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+按定义逐项勾选；提交时将选中定义作为独立副本追加到当前草稿。同一类型已有同名定义时在副本名称注明“副本”，原发布本体不变。
+
+Select individual definitions, then append independent copies to the current draft. If a definition of the same kind and name already exists, mark the new name as a copy. The published source stays unchanged.
+
+**入口状态与点击交互 / Availability and activation**
+
+回到表单核对新增的条数、名称及顺序；打开 JSON 可核对新 ID。复制不代表发布，也不把历史任务的本体引用指向新副本。
+
+Back in the form, check the number, names and order of added definitions; inspect their new IDs in JSON. Copying neither publishes nor redirects historical task references.
+
+**关联需求 / Related requirements**
+
+- ONT-CONFIG-01 · 在表单和 JSON 间核对同一份定义 / Inspect the same definitions in form or JSON [口径联动 / Related behavior]：在同一草稿的表单和 JSON 中对照复制结果。 / Inspect the copied definitions in either representation of the same draft.
+
+### ONT-JSON-FORMAT · 排版本体编辑器中的 JSON / Format the ontology editor text
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+在草稿编辑器把当前 JSON 文本排为缩进格式。语法错误时保留输入并给出错误消息；语法正确也可能存在未通过的本体规则。
+
+Indent the current JSON text in the draft editor. A syntax error preserves the input and displays a message. Syntactically valid JSON may still violate ontology rules.
+
+**入口状态与点击交互 / Availability and activation**
+
+点击格式化后不保存版本；比如多加一个顶层字段可以排版，但单独业务校验仍应指出该字段不受支持。
+
+Formatting does not save the version. For example, an extra top-level field can be formatted, but a separate schema check should flag it as unsupported.
+
+**关联需求 / Related requirements**
+
+- ONT-JSON-CHECK · 检查本体 JSON 是否能写入草稿 / Check whether ontology JSON can be saved [触发目标 / Opens]：用业务校验检查定义结构。 / Run the schema check to validate definition structure.
+
+### ONT-JSON-CHECK · 检查本体 JSON 是否能写入草稿 / Check whether ontology JSON can be saved
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+检查 objects、classifications、relationships 三个定义数组及其字段。错误按路径或定义给出；已被任务引用的定义须保留 ID 和类别，要停用应归档。
+
+Check the objects, classifications and relationships arrays and their fields. Identify errors by path or definition. A referenced definition must keep its ID and kind; archive it to retire it.
+
+**入口状态与点击交互 / Availability and activation**
+
+校验通过只显示状态，不更新草稿或发布任何版本。可保留错误输入，修正后原地重查。
+
+A passing check reports status without updating the draft or publishing. Keep invalid input available for correction and recheck in place.
+
+**关联需求 / Related requirements**
+
+- ONT-JSON-SAVE · 保存当前本体草稿的 JSON 定义 / Save the current draft’s JSON definitions [触发目标 / Opens]：校验通过后由用户另行保存。 / Save separately after validation.
+
+### ONT-JSON-SAVE · 保存当前本体草稿的 JSON 定义 / Save the current draft’s JSON definitions
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+仅在草稿显示。保存先按本体规则校验；失败时保留编辑内容并显示错误。成功后更新该草稿的定义，以规范化 JSON 回显并显示已保存。
+
+Available only in the draft. Validate ontology rules first; on failure keep edited text and report errors. On success update this draft’s definitions and show the normalized JSON and saved status.
+
+**入口状态与点击交互 / Availability and activation**
+
+新增项可省略 ID，保存后回读其 ID。切回表单核对相同定义；不应产生发布版本、替换历史任务引用或触发预标注。
+
+New definitions may omit IDs; inspect the assigned IDs after saving. Switching back to the form shows the same definitions. This does not create a release, change historical task references or start pre-labeling.
+
+**关联需求 / Related requirements**
+
+- ONT-CONFIG-01 · 在表单和 JSON 间核对同一份定义 / Inspect the same definitions in form or JSON [口径联动 / Related behavior]：回到表单检查保存结果。 / Check saved results in the form.
+
+### ONT-JSON-DOWNLOAD · 下载当前正在查看的本体 JSON 文本 / Download the ontology editor text as shown
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+从本体 JSON 编辑器按版本号下载文件。发布版下载只读定义；草稿下载的是当前文本，即便尚未保存或不是合法 JSON，也会原样导出。
+
+Download a file named for the version from the JSON editor. A release supplies read-only definitions. A draft supplies the current text verbatim, even if unsaved or invalid JSON.
+
+**入口状态与点击交互 / Availability and activation**
+
+复测：草稿只输入一个左花括号后下载，所得文件应只有该字符；此动作不应改变草稿。用于机器消费前应先校验，不把文件扩展名当作有效性证明。
+
+Retest by entering one opening brace in the draft and downloading: the file should contain just that character and leave the draft unchanged. Validate before machine consumption; the filename extension is not proof of validity.
+
+**关联需求 / Related requirements**
+
+- ONT-JSON-CHECK · 检查本体 JSON 是否能写入草稿 / Check whether ontology JSON can be saved [口径联动 / Related behavior]：下载与校验为独立动作。 / Downloading and validating are separate actions.
 
 ### ONT-GRANTS-01 · 展开本体管理授权设置 / Inspect ontology management grants
 
@@ -16060,15 +20492,15 @@ Attach the cutoff to this single trial only; do not overwrite the threshold of a
 
 **功能说明 / Purpose**
 
-让发起人先核对一条素材的输出形态和内容，再决定是否在数据集上提交批量任务。
+在模型详情试用一条素材，检查这个任务将返回什么结构。冻结版使用本地示例或输入构建回执，不以示例中的框、转写或耗时证明线上模型精度、延迟或可用性。
 
-Inspect the structure and content of one output before deciding whether to submit a dataset batch job.
+Try one input in model details to inspect the expected output shape. The frozen playground builds output locally from a fixture or the supplied input. Sample boxes, transcripts and timing do not establish live accuracy, latency or availability.
 
 **入口状态与点击交互 / Availability and activation**
 
-确认模型仍启用、输入符合任务且参数有效。返回结果应与本次素材及参数对应；切换输入后丢弃迟到的旧结果。单条试用不写批量标注。
+试用前重新检查是否启用。用道路示例比较阈值高于与低于 0.84 的结果；上传自有音频时，未连接 ASR 服务不能返回虚构转写。切换素材后旧结果不应覆盖新输入。一次试用不会写入数据集。
 
-Recheck enablement, task-compatible input and valid parameters. Associate output with that submission and discard late responses after input changes. A single trial creates no batch annotations.
+Recheck enablement before a trial. On the road fixture, compare thresholds above and below 0.84. An uploaded audio file without a connected ASR service must not receive a fabricated transcript. Old results must not overwrite new input; trials never write to a dataset.
 
 **关联需求 / Related requirements**
 
@@ -16092,7 +20524,7 @@ Open the accessible dataset directory. Never auto-import the trial material, sel
 
 **关联需求 / Related requirements**
 
-- BRW-AI-01 · 选择样本处理与策展操作 / Choose an AI processing or curation action [口径联动 / Related behavior]：进入目标数据集后由浏览页的策展入口选择样本范围及任务。 / After choosing a dataset, its curation entry supplies the sample scope and task.
+- SHL-NAV-01 · 打开数据集目录 / Open the dataset catalog [触发目标 / Opens]：先到数据集目录，再选择有权访问的资产与样本。 / Open the dataset directory first and choose an accessible asset and sample scope.
 
 ### MDL-RECONFIG-01 · 编辑并重新测试已接入的模型 / Edit and retest an existing model connection
 
@@ -16126,11 +20558,16 @@ Let a workspace administrator suspend a model without deleting the identity or o
 
 **输入校验与联动规则 / Validation and dependencies**
 
-开关读当前状态，仅管理员可操作。停用后从新任务候选和有效默认模型中移出；已有试用记录仍可查阅。
+仅管理员可操作。点击已启用的开关先核对模型标识和停用影响；取消保留当前状态。确认后，新任务候选和有效默认模型中移除此模型，既有试用记录仍可查阅。
 
-Read the current state and restrict changes to administrators. A disabled model leaves new-task candidates and effective defaults while historical trial records remain available.
+Only administrators can change availability. Selecting the enabled switch shows the model ID and the impact. Cancel keeps it enabled. Confirming removes the model from new-job choices and effective defaults; historical trials remain available.
 
 **写入字段定义 / Stored field**
+
+已排队或正在运行的本地任务沿用提交时记录的模型和连接修订。停用不取消任务、不改写输出，也不保证外部服务仍在线。
+
+Queued and running local jobs keep the model and connection revision saved at submission. Disabling the model neither cancels those jobs nor rewrites outputs. It does not guarantee an external endpoint is online.
+
 
 写入该空间模型连接的启用标记。启动新调用时重新检查此标记，不能只相信先前打开的选择列表。
 
@@ -16504,9 +20941,9 @@ Display Enabled or Disabled. Disabled models retain history and specifications. 
 
 **数据来源与计算口径 / Source and calculation**
 
-读取注册记录当前启用标志。新任务校验时重新取值，历史运行保留提交时的模型配置。
+新任务提交时重新核对启用状态。已排队或正在运行的本地任务按提交时保存的模型与连接修订继续；从任务详情可查原修订和输出。
 
-Read the current registry flag and recheck it for new submissions. Historical jobs retain the model configuration captured at execution.
+Recheck availability for new submissions. Queued and running local jobs continue with the model and connection revision saved at submission. The job detail retains that revision and its outputs.
 
 **关联需求 / Related requirements**
 
@@ -17170,9 +21607,9 @@ When switching from a commercial API start with an existing server. Show permitt
 
 **功能说明 / Purpose**
 
-让维护者接入已有运行时，通过服务地址和健康路径确认可调用状态。
+登记已部署的运行时。地址和健康路径用于本地配置检查；服务是否可调用须由获授权的网络探测确认。
 
-Connect a running service and verify availability through its address and health path.
+Register an existing runtime. The local check validates its address and health path; service availability requires an authorized network probe.
 
 **入口状态与点击交互 / Availability and activation**
 
@@ -17183,6 +21620,7 @@ Show server address, runtime, health path, authentication and batch size. Do not
 **关联需求 / Related requirements**
 
 - MDL-SERVER-01 · 定位已有推理服务器 / Locate an existing inference server [触发目标 / Opens]：通过所填地址才能定位已部署服务。 / The supplied address locates the already deployed service.
+- MDL-TEST-02 · 检查已有推理服务器配置 / Check existing inference server configuration [触发目标 / Opens]：以当前端点和样例做本地检查，不能沿用另一个端点的结论。 / Validate this endpoint and sample locally; another endpoint’s result is not transferable.
 
 ### MDL-INTAKE-04 · 配置平台托管的模型部署 / Configure platform-hosted deployment
 
@@ -17426,35 +21864,35 @@ Show a read-only invocation using authentication placeholders for the selected p
 
 **功能说明 / Purpose**
 
-启用前核对提供方、端点、凭据、限流预算和最小推理响应能否配合工作。
+模型广场的商业 API 接入先校验模型别名、HTTPS 端点、凭据输入、正整数 QPS 与超时及非负单价；再用本地响应样例验证驱动能否解出声明的数据类型。
 
-Check provider, endpoint, credential, rate budget and minimal inference response together before activation.
+Commercial API intake checks model alias, HTTPS endpoint, credential input, positive integer QPS and timeout, and nonnegative price. It then decodes a local sample response against the declared output type.
 
 **入口状态与点击交互 / Availability and activation**
 
-先检查必填参数和地址限制，再由服务端使用受控测试输入验证认证及响应解析；失败指明出错步骤，保留配置，不启用。
+样例结构不符时保留配置并显示错误。通过仅说明本地配置与样例可解析；要验证供应商鉴权、可用模型及实际响应，建议另设受控探测，不能从本地耗时推断服务延迟。
 
-Validate required settings and endpoint restrictions first. Test authentication and response decoding server-side using controlled input. On failure identify the stage, retain settings and keep inactive.
+Keep the configuration and show an error for a malformed sample. A pass demonstrates local configuration and decoding only. A separate controlled probe would be needed to verify provider authentication, model access and live output; local processing time is not service latency.
 
 **关联需求 / Related requirements**
 
 - MDL-SAMPLE-02 · 校验最小响应内容 / Validate the minimal response payload [口径联动 / Related behavior]：有效的传输响应还必须通过已选输出类型的解析检查。 / A transport response must also decode as the declared output type.
 
-### MDL-TEST-02 · 探测已有推理服务器 / Probe an existing inference server
+### MDL-TEST-02 · 检查已有推理服务器配置 / Check existing inference server configuration
 
 入口动作 / Entry action
 
 **功能说明 / Purpose**
 
-在客户部署边界内确认服务器存活并能返回平台可解析的推理结果。
+已有服务器接入登记推理地址、引擎、健康路径与批大小。冻结版检查 HTTP(S) 地址、路径格式、正整数批大小，并在浏览器解析样例。它不访问所填的健康路径。
 
-Confirm inside the customer deployment boundary that the server is healthy and can return decodable inference output.
+Existing-server intake registers the inference address, engine, health path and batch size. The frozen form checks HTTP(S), path syntax, positive integer batch size and a sample decoded in the browser. It does not contact the supplied health path.
 
 **入口状态与点击交互 / Availability and activation**
 
-使用登记的健康路径和所需凭据检查服务器；区分网络不可达、鉴权被拒和响应不合规。任何失败均不启用新配置。
+错误时不启用配置。复测将健康路径填为非法路径后再修正，区分配置通过与真实存活。正式探测应从获准网络执行，分别报告不可达、拒绝鉴权及结果不合规。
 
-Probe the registered health path with required authentication. Distinguish reachability, authorization and response-contract failures. Do not activate failed configuration.
+Invalid input prevents activation. Try an invalid health path, then correct it; a local pass does not establish server health. A production probe should run from the authorized network and distinguish reachability, authorization and output-contract failures.
 
 **关联需求 / Related requirements**
 
@@ -17466,19 +21904,19 @@ Probe the registered health path with required authentication. Distinguish reach
 
 **功能说明 / Purpose**
 
-在占用算力前确认权重可读、资源规格有效且副本需求在可分配范围内。
+平台托管分支登记权重来源、GPU 规格、副本数及空闲分钟数。本地检查路径与输入输出契约，不能据此认定权重可读、GPU 有库存或已扣费。
 
-Verify weight access, valid compute profile and allocatable replicas before consuming capacity.
+The managed branch records weight source, GPU profile, replica count and idle minutes. Local path and contract checks do not prove readable weights, reserved capacity or charges.
 
 **入口状态与点击交互 / Availability and activation**
 
-核对来源、路径、副本和空闲策略，再检验输入输出契约。显示检查结果并使后续确认可用，资源检查本身不启动计费实例。
+副本须为 1–8 的整数，空闲分钟须为正整数，客户存储路径须符合此表单约定。有效后可以确认登记；正式配额预留、部署编排和计费需另行实现及验收。
 
-Check source, path, replica count and idle policy and validate the input/output contract. Report the check and enable confirmation without launching billable replicas.
+Require 1–8 integer replicas, a positive integer idle interval and a customer storage path in the form’s accepted syntax. Passing enables registration. Production quota reservation, orchestration and billing require separate implementation and acceptance.
 
 **关联需求 / Related requirements**
 
-- MDL-WEIGHTS-02 · 定位部署所需权重 / Locate deployment weights [上游数据 / Data source]：读不到指定权重时不应继续申请部署资源。 / Do not request deployment resources when the selected weights are unreadable.
+- MDL-WEIGHTS-02 · 定位部署所需权重 / Locate deployment weights [上游数据 / Data source]：冻结版检查所填权重引用，实际读取能力仍待验证。 / The frozen form checks the supplied weight reference; actual read access is unverified.
 
 ### MDL-DRAFT-01 · 保存尚未生效的连接草稿 / Save an inactive connection draft
 
@@ -17630,7 +22068,7 @@ Read the supported task set from the historical capability declaration. Translat
 
 - MOD-TRIAL-01 · 打开一条历史模型试用 / Open one historical model trial [口径联动 / Related behavior]：选择样例后进入的试用应与这些任务能力相符。 / The opened trial must be compatible with these declared tasks.
 
-## 存储管理（78）
+## 存储管理（81）
 
 ### SHL-NAV-04 · 进入空间存储 / Open workspace storage
 
@@ -18346,9 +22784,9 @@ Let operators submit one or more files to the selected bucket path after checkin
 
 **入口状态与点击交互 / Availability and activation**
 
-配额已满或桶已停用时不能发起写入。打开时清空此前暂选文件；相同目录和文件名表示覆盖该对象，不影响其他目录同名文件。
+配额已满或桶已停用时不能发起写入。打开时清空此前暂选文件；同名上传只可替换当前目录中唯一且未被引用的对象。目标已有数据集引用时保留原件，改名后可新增上传。
 
-Block writes to a full or disabled bucket. Start with an empty staging list. A same-name upload replaces only the object at that path.
+Block writes to a full or disabled bucket. Open an empty staging list. Replace a file only if it is the sole object at that path and is unreferenced. Keep a referenced original and use a different filename for the new upload.
 
 **关联需求 / Related requirements**
 
@@ -18406,13 +22844,14 @@ Prepare dataset ingestion from the located bucket and directory without finding 
 
 **入口状态与点击交互 / Availability and activation**
 
-传递桶、路径与勾选标识；未勾选按当前目录判断。没有文件或桶已停用时禁用，进入向导不等于已写入样本。
+未勾选时展开当前目录下的文件，勾选后仅展开所选对象。orient-raw-01 示例目录带入 6 个对象，形成 6 条含 file_name、source_path、file_size 的记录；即使对象是 JSONL，也不因此按其内部行数成条。已停用归档桶不能发起导入；进入向导尚未写入数据集。
 
-Pass the bucket, path and selected identifiers; use the current directory if none are selected. Disable for empty inputs or a disabled bucket. Opening the wizard writes no samples.
+With nothing checked, expand files under the current directory; otherwise expand only selected objects. The sample orient-raw-01 directory passes six objects as six records with file_name, source_path and file_size. A JSONL object here does not expand by its internal lines. Disabled archive buckets cannot initiate import, and opening the wizard writes no dataset rows.
 
 **关联需求 / Related requirements**
 
-- IMP-HISTORY-01 · 打开数据集导入历史 / Open import history for this dataset [口径联动 / Related behavior]：完成向导并提交后，可在目标数据集的导入历史核对任务回执。 / After wizard submission, the target dataset’s import history gives access to the job receipt.
+- IMP-NEXT-01 · 确认来源并进入组织或映射 / Advance from source selection [触发目标 / Opens]：先核对向导固定的对象路径清单，再确认字段和目标。 / Review the frozen object list in the wizard, then map fields and confirm the destination.
+- IMP-GRANT-SCOPE · 把来源限定到一个已授权位置 / Limit the source to one granted location [口径联动 / Related behavior]：若原件在客户桶，改从导入选择客户授权位置；这里的托管桶目录选择不能充当客户授权。 / For a customer bucket choose its granted location in Import. Selecting a managed directory here does not grant access to external storage.
 
 ### STR-OBJECT-11 · 对象在桶中的位置 / Object location within the bucket
 
@@ -18536,6 +22975,11 @@ Show only recorded dataset and release information. Do not append a made-up rele
 
 **数据来源与计算口径 / Source and calculation**
 
+从平台桶导入对象清单时，一份对象对应一条名称、路径和大小记录。只有成功输出的成员及其作业输入都登记同一桶、键、对象编号和内容摘要时，才显示可读版本中的成员入口。仅有同名路径、来源修订或手填归属不能补出成员。未引用的同名上传可覆盖；已有引用则保留原件。普通上传不产生两份可回查的独立修订。
+
+Importing a managed bucket manifest creates a name, path and size record for each object. Link a readable version’s member only when that successful output and its recorded job input identify the same bucket, key, object ID and content digest. A matching path, source revision or manually entered association cannot establish a member link. An unreferenced file can be overwritten; retain a referenced original. Ordinary uploads do not create separate, retrievable revisions.
+
+
 取本对象的关联记录，而不把来源版本、当前打开的数据集或普遍使用的草稿号当作引用证据。
 
 Read the object’s association record. Neither its source revision nor the current dataset or a common draft number proves that association.
@@ -18562,9 +23006,9 @@ Distinguish parsed from pending. Show no media metadata for an ordinary manifest
 
 **数据来源与计算口径 / Source and calculation**
 
-读取对象登记的解析元信息，字段是否存在由其媒体类型和解析结果决定，不能从扩展名推导数值。
+读取对象登记的解析元信息，字段是否存在由其媒体类型和解析结果决定，上传时只登记文件类型，不能从 MIME 或扩展名推导解析成功或数值。
 
-Use the recorded extraction metadata. Available fields depend on media type and parsing results; do not derive numeric measurements from extensions.
+Use the recorded extraction metadata. Available fields depend on media type and parsing results; upload registers only the file type. MIME and filename extensions do not prove extraction or numeric measurements.
 
 **关联需求 / Related requirements**
 
@@ -18666,9 +23110,9 @@ Retrieve the bytes of the inspected file without accidentally downloading other 
 
 **入口状态与点击交互 / Availability and activation**
 
-下载以详情的对象标识为准，使用对应文件名；无法读取时提示失败。下载不修改对象、关联版本或校验基线。
+按所查对象的原件下载。原件不可取时提示失败，不返回替代字节；目录中有原件缺失也不生成部分压缩包。下载不修改对象、关联版本或校验基线。
 
-Resolve the file by the details object identity and use its file name. Report a read failure. Download does not modify the object, its linked release or its registered digest.
+Read the inspected object by identity. If its bytes are unavailable, report failure without a substitute; a missing original also prevents a partial directory archive. Download does not modify the object, its linked release or its registered digest.
 
 **关联需求 / Related requirements**
 
@@ -18956,9 +23400,9 @@ Save reviewed files into the selected directory so later reads and downloads res
 
 **前置条件与完整交互规则 / Prerequisites and interaction**
 
-要求桶可写且清单非空。仍在读文件时禁止确认，提交前复核目标目录，同名文件按该目录路径覆盖。
+要求桶可写且清单非空，仍在读取文件时不能确认。提交前逐件复核：同名目标被引用，或该键已登记多份对象无法唯一定位时，整批不写入，说明应改用其他文件名。
 
-Require a writable bucket and nonempty list. Disable while reading files; recheck the destination and replace same-name files at that path.
+Require a writable bucket and a nonempty list of fully read files. Recheck every destination before writing. If a replacement is referenced or the key identifies multiple objects, keep the whole batch unwritten and ask for another filename.
 
 **数据变更与后端接口契约 / Data changes and API contract**
 
@@ -19022,6 +23466,33 @@ Resolve actions from this entry’s identity, type and bucket. Never reuse the p
 
 - STR-INSPECT-01 · 查看单文件资源详情 / Inspect an individual file [触发目标 / Opens]：文件行可进入该对象专属的资源详情。 / A file’s inspection action opens that object’s details.
 
+### EXEC-POOL-SPEC · 选择池内实例规格 / Select an instance within the compute pool
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+资源池给本次任务提供实例；文件网关只提供读写能力。
+
+The compute pool supplies instances for this task; the file gateway supplies storage access.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+实例列表仅来自当前计算池。改选计算池时取新池的首个规格；提交后执行配置保留池和实例标识。已连接的文件网关不提供计算实例。
+
+Instance choices belong to the current compute pool. Changing pools selects the first available specification in the new pool; submission pins both identifiers. A file gateway supplies no compute instances.
+
+**写入字段定义 / Stored field**
+
+没有可用规格时，摘要不列型号或实例数，不能提交。只读者可查阅计划；创建索引作业需要该数据集的管理权限。创建前重新核对权限、所选池、池内规格和实例数；不满足则不新增任务、语义作业或索引。成功回执保留 poolId、specId 和实例数。
+
+With no available type, the summary shows no model or instance count and submission is disabled. Readers may inspect the plan; creating an index job requires dataset management access. Recheck access, pool, type membership and instance count at creation. A refusal adds no task, semantic job or index. A successful receipt retains poolId, specId and instance count.
+
+**关联需求 / Related requirements**
+
+- R2-POOL · 为本次批处理选择计算资源池 / Select a compute pool for this batch [上游数据 / Data source]：池决定可选规格。 / The pool determines the available specifications.
+- STR-GATE-02 · 选择工作池或原位只读挂载 / Select a working pool or a read-only source [上游数据 / Data source]：存储挂载提供文件访问。 / Storage mounts supply file access.
+
 ### STR-GATE-01 · 切换内网存储协议 / Switch intranet storage protocol
 
 筛选与视图 / Filter or view
@@ -19074,9 +23545,14 @@ Verify readability and, for a working pool, actual write access before importing
 
 **入口状态与点击交互 / Availability and activation**
 
-只读源验证枚举能力；可写池另外创建唯一临时对象并删除。输出耗时和失败环节，不得覆盖用户文件。
+只读源测试列举；可写主池另建唯一临时对象，读写测试完成后删除。切换协议、挂载用途或空间，应在各自命名空间内重复验证，不能重用上一处回执。
 
-Check listing on read-only sources. On writable pools also create and delete a uniquely named probe. Report latency and the failing step without replacing user objects.
+Test listing on the read-only source; the writable primary pool also creates and removes a unique temporary object. Repeat within each protocol, role and workspace namespace rather than reusing a prior receipt.
+
+
+冻结演示使用浏览器 IndexedDB。在 MinIO 主池上传的合成文件可下载相同字节；只读挂载禁用上传。切到 Ceph、专有云和 NAS 的回执不是已连真实服务器、测得内网时延或验证生产 ACL 的证据。
+
+The frozen demo uses browser IndexedDB. The synthetic upload to the MinIO primary pool downloaded with identical bytes; upload was disabled on the read-only mount. Switching to Ceph, proprietary S3 or NAS did not verify real servers, network latency or production ACLs.
 
 **关联需求 / Related requirements**
 
@@ -19322,9 +23798,9 @@ Flag which candidates replace existing objects before confirmation so an overwri
 
 **展示格式与交互表现 / Display and behavior**
 
-同目录同名文件显示覆盖且文件计数不增加；新文件显示新增一项，重名目录应阻断写入。
+只有唯一且未被引用的同名文件显示覆盖（+0）；新文件显示新增（+1）。同名目标已有引用或不能唯一定位时，在该行显示阻断原因；与目录重名也不能写入。
 
-An existing file at the same path is replaced without increasing the count. A new file adds one; a folder collision blocks writing.
+Show replacement (+0) for one unreferenced file at the path, and creation (+1) for a new name. Explain on the row when a reference or ambiguous destination prevents replacement. A folder collision also blocks the write.
 
 **数据来源与计算口径 / Source and calculation**
 
@@ -19456,7 +23932,52 @@ Recheck write access and children at commit. Preserve nonempty folders with an e
 
 - STR-GATE-10 · 内网操作与权限自检回执 / Intranet operation and permission-test receipt [口径联动 / Related behavior]：删除成功或非空阻断都应产生可读回执。 / Both removal and a nonempty-folder block require readable feedback.
 
-## 集成管理（53）
+### STO-QUOTA-REQUEST · 对指定桶提出扩容申请 / Request additional capacity for one bucket
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+从用量页打开时优先带入已满桶，从桶详情打开应是正在查看的桶。明确申请对象以及增加多少 TB，要求有限正数。
+
+Usage defaults to a full bucket when one exists; a bucket-detail action starts with that bucket. Identify the requested bucket and a finite positive increment in TB.
+
+**入口状态与点击交互 / Availability and activation**
+
+提交只生成等待审批的本地申请，不能把申请量当作已经生效的配额。orient-media-02 满额后申请增加 1 TB，提交前后仍应是 0.8/0.8 TB，历史文件仍可查看。冻结原型不证明有生产审批、自动扩容或任务自动恢复。
+
+Submission records a local request awaiting approval; it does not increase the quota. Requesting 1 TB for the full orient-media-02 should leave 0.8/0.8 TB unchanged and prior files readable. The prototype does not establish production approval, automatic expansion or automatic task resumption.
+
+
+以申请号核对状态；拒批应保留理由，配额与旧文件不动。当前本地申请不等于真实审批结果。
+
+Look up status by request ID. Rejection should preserve its reason without changing quota or old files; a local request is not a real approval decision.
+
+**关联需求 / Related requirements**
+
+- STR-BUCKET-04 · 存储桶写入状态 / Bucket availability for writes [口径联动 / Related behavior]：满额与已停用是不同状态，应分别解释读写能力。 / Full and disabled are distinct states with different read/write implications.
+
+### STO-CLEANUP-ENTRY · 打开临时目录检查可清理内容 / Inspect temporary objects before cleanup
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+用量页的“前往清理”仅定位到满额桶的 tmp-upload；查看目录不删除原件、不改变用量。先核对待处理对象、所属桶及关联，再单独决定是否删除。
+
+Open cleanup from usage to locate tmp-upload in the full bucket. Viewing the directory removes no original and changes no usage. Inspect the selected objects, their bucket and references before making a separate deletion decision.
+
+**入口状态与点击交互 / Availability and activation**
+
+对象标有关联数据集、其路径仍被本地草稿或封存成员引用，或者所选目录有未列明的内容，均应阻止整批删除。提交时重查；不要仅警告后让人继续。无引用的一次性文件，取消后仍在，确认后才从本地目录移除。七天保留是示例策略，物理释放、共享块及外部存储生命周期不能用本机文件数证明。
+
+Block the entire deletion if a selected object is linked to a dataset, a local draft or sealed member still references its path, or the directory has unlisted contents. Recheck at confirmation; a warning alone is insufficient. Cancel keeps an unreferenced disposable file; confirm removes it from the local directory. The seven-day policy is illustrative. Local file counts cannot establish physical reclamation, shared-block accounting or an external lifecycle policy.
+
+**关联需求 / Related requirements**
+
+- STR-DELETE-01 · 检查待删除的文件与目录 / Review files and folders for deletion [触发目标 / Opens]：在目录确认对象后，才可通过独立删除动作处理。 / Removal is a separate action after inspecting the objects.
+
+## 集成管理（75）
 
 ### SHL-NAV-05 · 打开外部连接管理 / Open external integrations
 
@@ -19820,6 +24341,99 @@ Restrict editing to managers. Open the appropriate source form or model registra
 
 - INT-HEALTH-01 · 连接当前可用性 / Current connection availability [口径联动 / Related behavior]：重新核对成功后才更新当前可用状态。 / Only successful verification updates the effective availability state.
 
+### OBJ-GRANT-REMOVE · 撤销一个授权前缀 / Revoke one authorized prefix
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+改变当前连接允许枚举或读取的位置，不删除客户对象。
+
+Change which locations this connection may list or read without deleting customer objects.
+
+**入口状态与点击交互 / Availability and activation**
+
+仅可移除未被使用的位置，且须保留至少一个授权位置。移除先改变表单，验证并保存后才改变此连接可浏览的位置。
+
+Remove only an unreferenced location and leave at least one grant. Removal first edits the form; verify and save to change the locations available for this connection.
+
+**关联需求 / Related requirements**
+
+- OBJ-LOCATION-01 · 限定对象授权的桶、容器与前缀 / Scope an object grant by bucket, container and prefix [上游数据 / Data source]：桶和前缀共同限定授权。 / The bucket and prefix together define the grant.
+- OBJ-SOURCE-01 · 校验并登记对象存储授权 / Validate and register an object-storage grant [触发目标 / Opens]：保存时重新验证留下的位置。 / Saving validates the remaining locations.
+
+### OBJ-SOURCE-01 · 校验并登记对象存储授权 / Validate and register an object-storage grant
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+此分支登记客户已拥有的对象位置，保存数据源和授权位置，不创建 Bucket，不把源文件复制到平台。为该数据源命名；名称为空时回到名称框并提示。
+
+Register existing customer object locations, storing a source and its grants without creating a bucket or copying source files. A source name is required; if blank, focus the name and show the error.
+
+**入口状态与点击交互 / Availability and activation**
+
+验证并保存按所选存储服务和每个位置检查配置；本页面明确是本地样例，成功不证明生产凭据有效。旧授权待核对时保留原路径；有引用的位置不能借编辑改指另一桶。
+
+Verify & Save checks configuration per provider and location in a local fixture. A pass does not prove production credentials. Legacy grants retain their original paths; a referenced location cannot be repointed to a different bucket.
+
+**关联需求 / Related requirements**
+
+- OBJ-LOCATION-01 · 限定对象授权的桶、容器与前缀 / Scope an object grant by bucket, container and prefix [上游数据 / Data source]：授权是按位置检查，不是连接名称级的统一读写权。 / Permissions are checked for each location rather than granted by a source name.
+
+### OBJ-LOCATION-01 · 限定对象授权的桶、容器与前缀 / Scope an object grant by bucket, container and prefix
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+在每行指定一个 Bucket（Azure 为 Container）及允许访问的前缀。可在同一客户存储服务登记多个位置，各自保留浏览、精确读取和写后读验证能力。
+
+Each location pairs a bucket (container for Azure) with an allowed prefix. A source can hold several locations with separate listing, exact-read and write-readback capabilities.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+新增一行不扩大已保存授权；最后一行不可删除，已引用或核对旧授权的位置保留路径。仅有精确读取权时不要提供前缀遍历；读取不能推断写入权。
+
+Adding a row does not expand the saved grant. Keep at least one row and preserve referenced or legacy paths. Exact-read access does not imply prefix listing, and read does not imply write.
+
+**写入字段定义 / Stored field**
+
+保存源连接及其位置标识。复测两个同桶不同前缀时，后续导入必须引用所选位置，不能将另一个前缀自动合并进范围。
+
+Persist source identity and location IDs. With two prefixes in one bucket, a later import must reference the selected location rather than implicitly granting the other prefix.
+
+**关联需求 / Related requirements**
+
+- OBJ-SOURCE-01 · 校验并登记对象存储授权 / Validate and register an object-storage grant [口径联动 / Related behavior]：保存时逐位置检查，不能用模型服务验证回执代替。 / Validate each location on save; an inference receipt is irrelevant.
+
+### OBJ-AUTH-01 · 为所选存储服务配置认证 / Configure authentication for the storage provider
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+按已选存储服务展示其认证方式和对应输入，按需填写账号、端点或区域。这里的密钥用于对象存储授权样例，与推理 Token、模型版本和适用任务无关。
+
+Show the authentication methods and fields offered by the selected storage provider, including account, endpoint or region where needed. These sample credentials relate to object access, not inference tokens, model versions or tasks.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+更换认证方式时清除上一方式的凭据。显示或隐藏只影响可见性；填入本机示例可生成测试参数和两个示例前缀，不是从客户云账号发现授权。
+
+Switching methods clears the previous credentials. Reveal/hide affects visibility only. Filling the local example supplies test parameters and two sample prefixes; it does not discover grants from a customer cloud account.
+
+**写入字段定义 / Stored field**
+
+不要写入生产密钥。已有引用时服务定位字段可能只读；要连接另一个账号或端点，先检查是否应新建独立数据源。
+
+Use test values only. Service-location fields may be locked for referenced grants; consider a separate source for another account or endpoint.
+
+**关联需求 / Related requirements**
+
+- OBJ-LOCATION-01 · 限定对象授权的桶、容器与前缀 / Scope an object grant by bucket, container and prefix [口径联动 / Related behavior]：认证与位置必须一起解释才能确定访问范围。 / Interpret provider credentials together with the authorized locations.
+
 ### INT-SERVICE-01 · 选择数据源类型与服务 / Choose the source service and type
 
 表单配置 / Form field
@@ -19846,21 +24460,21 @@ Persist the service template and group. Interpret resource scope by template, no
 
 - INT-KIND-01 · 数据源服务类别 / Source service category [口径联动 / Related behavior]：成功登记后，目录分类取自这里选定的服务类型。 / Catalog classification derives from this service choice after registration.
 
-### INT-NAME-01 · 命名集成连接 / Name an integration connection
+### INT-NAME-01 · 命名仓库或数据库读取连接 / Name a repository or database read connection
 
 表单配置 / Form field
 
 **配置项说明 / Configuration**
 
-给空间内可复用的读取或推理授权起可识别的名称，方便作业发起人选对连接。
+给仓库或数据库读取连接起可识别的名称，便于导入时选对数据来源与授权范围。
 
-Name a reusable data or inference grant so job submitters can distinguish connections in the workspace.
+Name a repository or database read connection so importers can identify the intended data source and access scope.
 
 **输入校验与联动规则 / Validation and dependencies**
 
-去掉首尾空白，最多四十字符且非空。同一空间不允许两份不同连接重名；编辑当前连接时可沿用原名。
+最多四十字符，空白名称不能验证；编辑可保留原名。冻结版用去空格后的输入与当前数据集可见连接比较；跨数据集的空间级唯一性和保存时统一去空格仍是建议规则。
 
-Trim, require a nonempty name of at most forty characters and reject duplicates in the workspace. An edited connection may retain its current name.
+Allow up to forty characters and reject blank names. An edit may keep its name. The frozen form compares trimmed input against connections visible in the current dataset; workspace-wide uniqueness and normalization on save remain proposed rules.
 
 **写入字段定义 / Stored field**
 
@@ -19936,19 +24550,19 @@ Specify which repositories, namespaces, tables or object prefixes are in scope t
 
 **输入校验与联动规则 / Validation and dependencies**
 
-范围不能为空；按服务解释仓库名、前缀或模型组。输入修改后重新探测远端授权，不能仅相信用户填写的范围。
+仓库输入组织/仓库或组织/*；数据库输入命名空间、表或集合前缀。冻结版只要求非空，改值清除本地验证。此值不是本地数据集授权，也不是远端权限证明。
 
-Require a scope and interpret it for the selected service. Recheck remote grants when edited instead of trusting the supplied pattern alone.
+For a hub, enter org/repo or org/*; for a database, enter a namespace, table or collection prefix. The frozen form requires nonempty text and invalidates its local check on edit. This is neither a dataset grant nor proof of remote permissions.
 
 **写入字段定义 / Stored field**
 
-在连接版本保存已请求并验证的资源范围；执行时还要检查具体资源是否落在有效范围内。
+连接修订记录声明的字符串。建议正式读取前同时校验远端权限及具体资源是否落入范围，不能将模拟通过回执作为读权。
 
-Save the requested, verified resource scope on the revision and enforce membership again when an actual resource is accessed.
+Store the declared string on the connection revision. Before a production read, verify remote permission and scope membership; a simulated receipt is not a read grant.
 
 **关联需求 / Related requirements**
 
-- INT-SCOPE-01 · 连接已授权的资源范围 / Authorized resource scope [口径联动 / Related behavior]：连接列表和详情只展示该修订已经确认的资源授权。 / The directory and detail view report the grants confirmed for this revision.
+- INT-SCOPE-01 · 连接已授权的资源范围 / Authorized resource scope [口径联动 / Related behavior]：目录展示当前修订的授权范围声明。 / The directory shows the recorded scope declaration.
 
 ### INT-SECRET-01 · 提供或轮换访问凭据 / Supply or rotate a connection credential
 
@@ -19968,9 +24582,9 @@ Require credentials on creation. When editing, blank retains the existing creden
 
 **写入字段定义 / Stored field**
 
-交由密钥服务保存，只在连接记录写引用和可脱敏识别的验证信息；不把凭据放进任务快照或导出文件。
+本地演示只截取摘要生成指纹引用，不保存可用于访问远端的原文，也没有组织密钥库。正式接入要单独确定托管服务与轮换边界。
 
-Store secrets through credential management. Keep only a reference and safe verification metadata on the connection, never raw material in job snapshots or exports.
+The local demo retains a short digest fingerprint, not usable remote credentials or a workspace vault entry. Production credential storage and rotation require a separate decision.
 
 **关联需求 / Related requirements**
 
@@ -20028,15 +24642,15 @@ Persist dataset identifiers separately from a null scope indicating inheritance.
 
 **功能说明 / Purpose**
 
-在保存前核对远端服务可达、凭据有效且声明资源可读，使任务不会因未经检验的授权而失败。
+仓库或数据库连接先检查名称、地址、范围与凭据输入，再产生本地模拟回执。该回执不表示仓库可列出、SQL 表可查询或真实鉴权成功。
 
-Check reachability, credential validity and access to declared resources before allowing the connection to be saved.
+For a hub or database, check the name, address, scope and credential input before producing a simulated local receipt. It does not prove repository listing, table access or successful remote authentication.
 
 **入口状态与点击交互 / Availability and activation**
 
-先验证名称、地址和范围，再按服务执行最小权限探测。区分鉴权拒绝与超时，检查中禁止重复发起；配置一旦修改就清除旧回执。
+错误保留表单；模拟拒绝及超时分别有提示，检查中不能重复发起。改地址或范围后保存重新禁用。正式读取建议用最小只读查询或仓库元信息核对实际远端权限。
 
-Validate name, endpoint and scope, then run a minimal permission probe. Distinguish denial from timeout, prevent duplicate checks and invalidate the receipt on edits.
+Preserve input on failure. Simulated denial and timeout have distinct messages; prevent duplicate checks while busy. Editing address or scope disables saving again. For production, check actual access with a minimal read-only query or repository metadata.
 
 **关联需求 / Related requirements**
 
@@ -20048,9 +24662,9 @@ Validate name, endpoint and scope, then run a minimal permission probe. Distingu
 
 **功能定位与业务目标 / Business objective**
 
-将一份经验证的授权登记给空间重复使用；维护旧连接时保留引用它的作业可追查。
+把本次校验后的仓库或数据库配置登记到本地连接目录，供获准数据集后续选择；它不会立刻读取、导入数据，或把历史作业改指新配置。
 
-Register verified access for reuse while retaining traceability from older jobs during maintenance.
+Register the locally checked hub or database configuration so eligible datasets can choose it. Saving does not read or import data, or redirect historical jobs to a new configuration.
 
 **前置条件与完整交互规则 / Prerequisites and interaction**
 
@@ -20060,9 +24674,9 @@ Require management rights, complete settings and current verification. Check nam
 
 **数据变更与后端接口契约 / Data changes and API contract**
 
-新建分配连接标识，编辑按原标识递增修订；保存端点、范围、数据集授权、已验证权限、凭据引用、维护人及验证时间。
+新建分配连接标识，编辑按原标识递增修订；保存端点、范围声明、数据集授权、模板权限说明、凭据指纹、维护人和校验时间。模板权限说明不是外部服务签发的授权。
 
-Assign identity on creation and increment revision on edit. Persist endpoint, scope, dataset grants, verified permissions, credential reference, maintainer and verification time.
+Create an identity or increment the existing revision. Store endpoint, declared scope, dataset grants, template permission description, credential fingerprint, maintainer and check time. The template description is not an external grant.
 
 **业务状态流程与领域对象关系 / State transitions and entity relationships**
 
@@ -20073,6 +24687,373 @@ Pending check → verified → saved and usable. On failed validation or revisio
 **关联需求 / Related requirements**
 
 - INT-VERIFY-01 · 验证当前连接与授权 / Validate connection and authorization [上游数据 / Data source]：保存只能接受经过当前参数校验的连接。 / Save accepts only the configuration covered by the latest successful check.
+
+### INF-USE-01 · 把已登记的模型带到目标数据集 / Carry a registered service into a target dataset
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+在集成管理的模型详情选择数据集，再点用于预标注，进入该数据集的数据浏览页。用户仍要选样本、配置相容任务并确认运行；此处不会把整个数据集发送给模型。
+
+In a model connection’s details, choose a dataset and start the pre-label handoff. Browse opens for that dataset. The user must still select samples, configure a compatible task and submit; this control does not send the whole dataset to the model.
+
+**入口状态与点击交互 / Availability and activation**
+
+无可用目标、连接停用或当前页面缺少 HF 会话令牌时不能继续。进入后需重新核对可用模型；已有配置草稿不能因一次导航被覆盖。
+
+Block the handoff without an eligible target, on inactive connections or when the HF session token is unavailable. Recheck service compatibility in the wizard; navigation alone must not overwrite an existing configuration draft.
+
+**关联需求 / Related requirements**
+
+- INF-TASK-01 · 声明服务支持的推理任务 / Declare the inference tasks the service supports [口径联动 / Related behavior]：任务必须出现在连接声明中，进入浏览页不授予新的调用权。 / The declared tasks bound eligibility; opening Browse grants no new invocation rights.
+
+### INF-DETAIL-01 · 核对模型连接的调用范围与版本 / Inspect the inference connection’s scope and version
+
+指标与展示 / Metric
+
+**字段 / 指标说明 / Metric definition**
+
+在模型服务目录或详情中读取声明的服务范围和当前修订。目录中的范围可能是供应商登记的服务说明；它不表示可读取哪些数据表或对象，也不证明某个模型可调用。
+
+Inspect the declared service scope and current revision in the model directory or details. The directory may show a provider service description. It describes neither readable tables nor objects and does not prove that a model is callable.
+
+**展示格式与交互表现 / Display and behavior**
+
+详情按可用字段展示服务用途、端点、范围、权限说明及模型版本；未登记的版本不补写为 latest。点开只读信息不测试端点，不消费模型额度。
+
+Details show purpose, endpoint, scope, permission description and model version where available. Do not substitute “latest” for a missing version. Inspecting a field neither tests the endpoint nor consumes model credits.
+
+**数据来源与计算口径 / Source and calculation**
+
+普通连接以连接记录为来源；模型广场生成的服务是模型目录的投影，启停回到模型广场处理。旧运行应读取当时的快照，而非今天的目录值。
+
+Ordinary connections use their own record. A Model Hub projection reflects the registered model, with activation managed in the hub. Older runs should display their captured snapshot instead of today’s directory values.
+
+**关联需求 / Related requirements**
+
+- INT-IDENT-02 · 查看模型服务连接 / Inspect a model service connection [口径联动 / Related behavior]：定位的是这份模型登记，不是同名数据源。 / Resolve this model registration, not a similarly named data source.
+
+### INF-NAME-01 · 给推理服务命名 / Name the inference service
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+为连接起一个便于同事辨认的名称，例如「客服分类 · 私有 API」。名称指这份连接，不是模型固定版本，也不是模型广场要求的机器可读别名。
+
+Give the connection a recognizable name, such as “Support classification · private API”. This names the connection, not its pinned model or a Model Hub machine-readable alias.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+当前输入最多 40 字符，不接受空白；与当前数据集可见的其它连接重名时不能校验。编辑原连接可沿用原名。跨空间与跨数据集重名策略仍需明确。
+
+Limit input to 40 characters and reject blanks. A duplicate among other connections visible in this dataset blocks the check. Editing can retain the existing name. Cross-workspace and cross-dataset uniqueness policy remains open.
+
+**写入字段定义 / Stored field**
+
+保存后回到预标注时以固定版本与连接名称辨认该项；既有运行应仍用稳定引用和当时的配置修订。
+
+After save, distinguish the choice by its pinned version and connection name. Existing runs should retain stable references and the revision used at the time.
+
+**关联需求 / Related requirements**
+
+- INF-PIN-01 · 登记模型标识或固定版本 / Record the model identifier or pinned version [口径联动 / Related behavior]：业务别名和模型版本分别录入。 / Display name and model version are separate inputs.
+
+### INF-ADD-01 · 为本批预标注登记推理服务 / Register an inference service for this batch
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+在模型与参数步骤中，需要使用尚未登记的推理服务时，保留当前样本、输入配方和输出定义，打开独立的连接表单。此操作不开始预标注。
+
+From Model & Parameters, keep the selected samples, input recipe and output definition while opening a connection form for a missing inference service. No labeling starts here.
+
+**入口状态与点击交互 / Availability and activation**
+
+只有可维护连接且至少有一个可用于当前任务的接入方式时才显示入口。取消后返回本步；保存后仅当新连接声明支持当前任务且存在兼容模型时才回填。
+
+Show the action to a connection maintainer when a registration method supports the task. Cancel returns here. After save, select the service only if it declares the current task and a compatible model is available.
+
+**关联需求 / Related requirements**
+
+- INF-SERVICE-01 · 选择推理服务的接入方式 / Choose how to connect for inference [触发目标 / Opens]：先选推理服务；这个入口不会打开数据库或创建 GPU。 / Choose the inference service first. This action opens neither a database connection nor a GPU deployment.
+
+### INF-SERVICE-01 · 选择推理服务的接入方式 / Choose how to connect for inference
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+文本分类配置可选择自定义推理 API 或 Hugging Face Inference Providers。只有模板声明支持当前任务的服务才出现在下拉框。
+
+For text classification, choose a custom inference API or Hugging Face Inference Providers. The picker lists templates that declare support for the current task.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+选择自定义 API 可填写端点、版本与任务；选择 HF 后改为固定服务地址和会话令牌。编辑已登记连接时类型锁定；更换已有输入的表单须先确认是否放弃。
+
+The custom form asks for an endpoint, pinned model and tasks. The HF form uses a fixed service origin and session token. An existing connection keeps its type; switching a dirty form requires confirmation.
+
+**写入字段定义 / Stored field**
+
+服务模板决定后续验证及保存方式。它不描述云存储类型，也不表示已经拥有模型调用权。
+
+The template selects validation and storage behavior. It neither classifies a storage service nor proves permission to invoke a model.
+
+**关联需求 / Related requirements**
+
+- INF-VERIFY-01 · 校验这份推理连接配置 / Check this inference configuration [口径联动 / Related behavior]：自定义端点使用本地配置校验。 / Custom endpoints use the local configuration check.
+- INF-HF-ID-01 · 核验 HF 令牌代表的账户 / Verify the HF account behind the token [口径联动 / Related behavior]：HF 分支单独核验令牌身份。 / HF verifies token identity separately.
+
+### INF-URL-01 · 指定已有模型的推理地址 / Identify the deployed inference endpoint
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+填写接收推理请求的服务地址；模型名称、版本及凭据分别填写。Bucket、对象前缀和 SQL 连接串不能替代推理端点。
+
+Enter the address that receives inference requests. Model identity, version and credentials have separate fields. A bucket, object prefix or database connection string cannot identify an inference endpoint.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+只接受含主机名的完整 HTTP(S) 地址，不接受带用户名或密码的地址。用同一组其他字段切换 S3、数据库连接串和 HTTPS：前两者不能取得回执或保存；私有部署仍另查内网策略。
+
+Require an absolute HTTP(S) URL with a hostname and no embedded credentials. Keep other fields unchanged and switch between S3, a database URI and HTTPS: reject the first two before issuing a receipt or enabling save. Private deployment policy also applies.
+
+**写入字段定义 / Stored field**
+
+连接保存端点；修改地址即清除本次验证。用两个不同地址复测，第二个地址不可沿用第一个的回执。
+
+The connection records the endpoint. Editing it clears verification; a second address must never inherit the receipt for the first.
+
+**关联需求 / Related requirements**
+
+- INF-VERIFY-01 · 校验这份推理连接配置 / Check this inference configuration [口径联动 / Related behavior]：回执必须对应当前端点。 / A receipt belongs to the current endpoint.
+
+### INF-GRANT-01 · 声明凭据用于哪个模型组 / Declare the model group covered by the credential
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+填写远端模型组或服务命名空间，例如客服团队的模型组，供维护者说明此凭据计划调用的服务。此处不选择可以使用它的数据集。
+
+Specify the remote model group or service namespace, such as the support team’s model group. This field does not select local datasets allowed to use the connection.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+当前仅要求非空；修改后需要重新验证。自由文本与本地通过回执均不证明远端已授予该调用权限。
+
+The current form requires nonempty text and invalidates verification on edit. Neither the declaration nor a local pass proves invocation rights on the remote service.
+
+**写入字段定义 / Stored field**
+
+将声明随连接修订保存；产品待定：正式接入是否从服务端取得可调用模型清单，或以指定模型的最小调用证明授权。
+
+Save the declaration with the revision. Product decision: discover permitted models from the provider or prove access via a minimal request to the declared model.
+
+**关联需求 / Related requirements**
+
+- INF-PIN-01 · 登记模型标识或固定版本 / Record the model identifier or pinned version [口径联动 / Related behavior]：明确本次登记引用的模型。 / Identify the model this registration refers to.
+
+### INF-PIN-01 · 登记模型标识或固定版本 / Record the model identifier or pinned version
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+写下服务端部署的模型标识或固定版本。连接别名可以给人阅读，模型标识用于区分同一服务上的模型。
+
+Enter the deployed model identifier or pinned version. The connection name is a human-readable alias; this value distinguishes models on an endpoint.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+当前是单一必填文本框；留空时无法验证。修改后旧回执失效；演示不会解析远端版本，也不能保证别名指向不可变权重。
+
+This is one required text field. Blank input blocks verification; changing it invalidates the receipt. The demo neither resolves remote versions nor proves that an alias identifies immutable weights.
+
+**写入字段定义 / Stored field**
+
+保存到连接的 modelVersion，回到预标注时显示在相容任务的选项中。是否强制不可变版本号由产品确定。
+
+Save modelVersion on the connection and display it in choices for compatible pre-label tasks. Requiring an immutable revision identifier remains a product decision.
+
+**关联需求 / Related requirements**
+
+- INF-TASK-01 · 声明服务支持的推理任务 / Declare the inference tasks the service supports [口径联动 / Related behavior]：版本和声明支持的任务一起决定可供哪些运行选择。 / The version and declared tasks determine where a service can be selected.
+
+### INF-TASK-01 · 声明服务支持的推理任务 / Declare the inference tasks the service supports
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+逐项选择此连接可以执行的任务。由文本分类进入时该任务预选，不表示所有模型都支持界面列出的全部任务。
+
+Choose the tasks this connection can serve. Entering from text classification preselects that task; the list does not imply that every model supports all listed tasks.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+保留至少一项才可验证。取消当前任务且保留其他任务可登记服务，但返回时不应作为当前任务的模型。按住 Alt 点任一任务只打开说明，原勾选状态不变。
+
+Keep at least one task to verify. A service can be registered for other tasks, but must not become the active model for an excluded task. Alt-clicking any task opens this requirement without changing its checkbox.
+
+**写入字段定义 / Stored field**
+
+把任务标识集合保存在连接修订上；预标注按任务过滤可用连接。这是维护者声明，不是对每类任务的远端试运行。
+
+Persist declared task IDs on the revision. Pre-labeling filters usable connections by task. This is a maintainer declaration rather than a remote trial for every task.
+
+**关联需求 / Related requirements**
+
+- INF-SAVE-01 · 保存模型服务并返回预标注 / Save the model service and return to pre-labeling [口径联动 / Related behavior]：返回向导时再检查当前任务。 / Recheck the current task when returning to the wizard.
+
+### INF-SECRET-01 · 提供自定义推理服务的凭据 / Supply the custom inference credential
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+新建时填写访问凭据，编辑时留空沿用既有引用；输入值遮蔽。自定义演示只派生指纹，不建立组织密钥库连接。
+
+Enter a credential on creation. On edit, blank retains the existing reference. Mask input. The custom demo derives a fingerprint and does not establish a workspace vault connection.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+在可编辑状态下替换凭据会清除旧验证。复测时仅用虚构值，并核对连接记录和错误信息没有原文。
+
+Replacing a credential invalidates verification. Retest with a dummy value; neither the connection record nor an error should contain the raw value.
+
+**写入字段定义 / Stored field**
+
+本地记录保存指纹引用。生产凭据托管、轮换和吊销流程仍待确定；指纹不能用于实际鉴权。
+
+The local record retains a fingerprint reference. Production storage, rotation and revocation remain undecided. A fingerprint cannot authenticate a real request.
+
+**关联需求 / Related requirements**
+
+- INF-VERIFY-01 · 校验这份推理连接配置 / Check this inference configuration [口径联动 / Related behavior]：验证只针对本次输入。 / Verify the current input.
+
+### INF-VERIFY-01 · 校验这份推理连接配置 / Check this inference configuration
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+先检查名称、地址、调用范围、凭据、固定版本和至少一个适用任务，再得到本地模拟回执。不能据此宣称服务可达、模型可调用或有剩余额度。
+
+Check the name, endpoint, scope, credential, pinned model and at least one task before producing a local simulated receipt. This does not establish reachability, invocation rights or available credits.
+
+**入口状态与点击交互 / Availability and activation**
+
+校验期间禁止重复操作。空版本或空任务集合返回缺项提示；模拟拒绝和超时均保留表单，不允许保存。取得回执后更改版本、任务或地址，必须重新校验。
+
+Prevent duplicate checks while busy. Missing version or tasks produces a validation message. Simulated denial and timeout preserve the form and block save. Editing the version, tasks or endpoint after a pass requires a new check.
+
+**关联需求 / Related requirements**
+
+- INF-SAVE-01 · 保存模型服务并返回预标注 / Save the model service and return to pre-labeling [触发目标 / Opens]：通过后仅解锁登记，不触发推理。 / A pass unlocks registration, not inference.
+
+### INF-SAVE-01 · 保存模型服务并返回预标注 / Save the model service and return to pre-labeling
+
+核心业务流 / Workflow
+
+**功能定位与业务目标 / Business objective**
+
+把已部署服务登记为可引用的连接。保存不启动推理、购买算力或创建数据源。
+
+Register a deployed service as a reusable connection. Saving neither invokes it, provisions compute nor creates a data source.
+
+**前置条件与完整交互规则 / Prerequisites and interaction**
+
+当前配置完整且有通过回执才启用。保存时重新检查维护权限、已有修订和可授予的数据集范围；冲突时原表单保留。
+
+Enable only for a complete configuration with a current passing receipt. Recheck maintenance rights, prior revision and eligible datasets at save time; keep the edit open on conflict.
+
+**数据变更与后端接口契约 / Data changes and API contract**
+
+本地保存连接标识、端点、授权声明、版本、任务、数据集范围和指纹引用。没有可信地域输入时，新连接区域保持未知；不根据端点猜测，也不修改已有连接或历史任务快照。
+
+The local record carries connection identity, endpoint, declared scope, version, tasks, dataset grants and credential fingerprint. A new connection without trusted region input records an unknown region. Never infer it from the endpoint or rewrite existing connections or historical job snapshots.
+
+**业务状态流程与领域对象关系 / State transitions and entity relationships**
+
+新建后回到原配置；匹配当前任务时回填服务，否则保留原选择。再次查看同类任务应找到刚登记的版本；到未声明任务则不应出现。
+
+Return to the same configuration. Select the service when compatible; otherwise retain the previous choice. Reopen a compatible task to find the registered version, then check an undeclared task to see it excluded.
+
+**关联需求 / Related requirements**
+
+- INF-TASK-01 · 声明服务支持的推理任务 / Declare the inference tasks the service supports [上游数据 / Data source]：选择范围取自登记的任务集合。 / Eligibility derives from the declared task set.
+
+### INF-HF-ID-01 · 核验 HF 令牌代表的账户 / Verify the HF account behind the token
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+HF 推理分支的服务地址固定。输入会话令牌后可以验证它代表的账户；验证成功后显示身份，不代表某个模型有额度或调用权。
+
+The HF inference branch uses a fixed service origin. Verify the account behind the session token. A returned identity establishes neither quota nor invocation rights for a particular model.
+
+**入口状态与点击交互 / Availability and activation**
+
+没有令牌时不能验证；更换令牌会清除先前身份。失败保留表单供重试，保存仍不可用。具体模型访问需在随后选定字段、模型及服务商的样本试运行中检查。
+
+Verification requires a token. Replacing it clears the previous identity. After failure retain the form and block save. Verify model-specific access during a later sample trial with the chosen field, model and provider.
+
+**关联需求 / Related requirements**
+
+- INF-HF-SAVE-01 · 保存当前数据集的 HF 推理连接 / Save this dataset’s HF inference connection [触发目标 / Opens]：身份通过后仍需命名并保存会话连接。 / A verified account still needs a named session connection.
+
+### INF-HF-TOKEN-01 · 为当前页面提供 HF 推理令牌 / Supply a session token for HF inference
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+仅将 HF Access Token 用于此页面会话。用户可分别打开官方令牌与额度页面；打开链接不验证身份，也不产生推理费用。
+
+Use the HF access token for this page session only. The token-management and billing links open separate provider pages. Opening a link does not verify identity or run inference.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+输入遮蔽；替换值后重置身份回执。刷新后需重新输入。不要把这个令牌当作仓库导入凭据或复用于自定义模型编辑器。
+
+Mask input; invalidate the identity receipt when it changes. Refresh requires reentry. Do not treat this as a dataset repository credential or reuse it in the custom model editor.
+
+**写入字段定义 / Stored field**
+
+令牌保留在页面内存，不应进入运行或导出。实际送出样本前需使用户知道所选字段将传至 HF 及提供推理的服务商。
+
+Keep the token in page memory, out of runs and exports. Before sending a sample make clear that selected fields go to HF and the inference provider.
+
+**关联需求 / Related requirements**
+
+- INF-HF-ID-01 · 核验 HF 令牌代表的账户 / Verify the HF account behind the token [口径联动 / Related behavior]：先验证账户，再验证具体模型的调用权。 / Verify account identity before testing model-specific access.
+
+### INF-HF-SAVE-01 · 保存当前数据集的 HF 推理连接 / Save this dataset’s HF inference connection
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+保存已经验证身份的 HF 会话，使当前数据集的预标注可选择它。固定地址不是手写推理端点；名称用于区分连接，不能替代令牌。
+
+Save a verified HF session so pre-labeling in the current dataset can select it. The origin is fixed; the display name distinguishes connections and cannot replace the token.
+
+**入口状态与点击交互 / Availability and activation**
+
+非空名称、已验证身份且验证不在进行中才可保存。成功后回到调用页面；不要展示为跨工作空间授权。刷新或切换数据集后不得默认为令牌仍可用。
+
+Save requires a nonempty name, verified identity and no check in progress. Return to the caller and do not present a workspace-wide grant. After refresh or a dataset switch do not assume the token is still usable.
+
+**关联需求 / Related requirements**
+
+- INF-HF-TOKEN-01 · 为当前页面提供 HF 推理令牌 / Supply a session token for HF inference [上游数据 / Data source]：可用期由当前令牌会话限定。 / The token session bounds availability.
 
 ### INT-RECORD-01 · 连接的稳定标识 / Stable connection identity
 
@@ -20126,31 +25107,31 @@ Read the endpoint from the effective revision; unverified edits do not change th
 
 - INT-ADDRESS-01 · 配置连接目标地址 / Configure the service destination [上游数据 / Data source]：详情显示的是已通过验证并保存的地址字段。 / The detail shows the address that was verified and saved.
 
-### INT-RECORD-03 · 连接已登记的权限能力 / Verified connection capabilities
+### INT-RECORD-03 · 数据源登记的能力声明 / Declared data-source capabilities
 
 指标与展示 / Metric
 
 **字段 / 指标说明 / Metric definition**
 
-解释凭据已被确认可以执行读取还是其他操作，避免把能列目录等同于能写数据。
+让使用者核对连接声明要做什么。普通仓库或 SQL 连接的本地回执显示模板登记的读取能力；该文字不是远端账号已获权的证据。
 
-Identify which operations were verified for the credential so listing resources is not mistaken for permission to write.
+Inspect what the connection declares it will do. For an ordinary repository or SQL connector, the local receipt shows the read capability from its template. It does not attest that the remote account has that right.
 
 **展示格式与交互表现 / Display and behavior**
 
-与允许的远端范围分开显示；未验证的能力不能补为可用，也不能因空间管理员正查看就扩大。
+读取能力、远端表或仓库范围、可使用它的数据集是三项不同约束。例如可用于客服集并不授予读取任意生产表的权利。
 
-Display separately from the resource scope. Do not infer unverified rights or expand them for an administrator viewing the record.
+The read operation, remote table or repository scope and local dataset grant are distinct. Allowing the support dataset to use a connection does not authorize reading every production table.
 
 **数据来源与计算口径 / Source and calculation**
 
-从连接验证回执读取已确认的权限集合；具体作业执行时仍需复核凭据和当前远端状态。
+本地校验从所选模板和本次范围生成声明；没有读取远端权限表。正式作业应在服务端另行核对身份、授权与实际执行结果。
 
-Read the capabilities confirmed by the verification receipt. At execution the credential and current remote permissions still require validation.
+The local check derives a declaration from the selected template and entered scope; it does not read a remote access policy. A production job would need separate server-side identity, authorization and execution checks.
 
 **关联需求 / Related requirements**
 
-- INT-VERIFY-01 · 验证当前连接与授权 / Validate connection and authorization [上游数据 / Data source]：权限结论来自最近一次对应配置的验证。 / Capabilities derive from verification for the corresponding configuration.
+- INT-VERIFY-01 · 验证当前连接与授权 / Validate connection and authorization [上游数据 / Data source]：核对当前回执是否仅为本地模拟。 / Check the provenance of the local simulated receipt.
 
 ### INT-RECORD-04 · 连接凭据的脱敏状态 / Masked credential status
 
@@ -20327,6 +25308,66 @@ Require a usable connection, valid credentials and a chosen target. Pass destina
 **关联需求 / Related requirements**
 
 - INT-USE-01 · 选择本次调用的目标数据集 / Select the target dataset for this use [上游数据 / Data source]：发起导入需明确定位使用该连接的目标数据集。 / Import requires a definite destination for this connection.
+
+### AGENT-RELEASE · 解除当前样本修订的送修限制 / Release the correction hold for this sample revision
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+在正式运行中选中已送修的样本，打开“疑似错标或脏数据”，填写解除理由。仅已受限的修订显示此按钮；没有理由不能提交。
+
+Select the held sample in the formal run, open “Suspected label error / dirty data”, and enter the reason for release. Only the held revision shows this button. A reason is required.
+
+**入口状态与点击交互 / Availability and activation**
+
+解除后可重新决定是否入库。解除本身不作新裁决，原送修理由和裁决保留，解除理由追加到限制历史；刷新仍然生效。复评原轨迹需另存评分，原事件和原分数不变。
+
+Release permits a new library decision; release itself makes no decision. The original correction decision and reason remain. The release reason is appended to the hold history and persists after refresh. Rescoring the original trace saves a separate score; original events and scores remain unchanged.
+
+**关联需求 / Related requirements**
+
+- AGENT-TRACE-RESCORE · 按新维度另存原轨迹评分 / Save a separate score for the original trace [口径联动 / Related behavior]：核对同一尝试的另存评分。 / Inspect a separate score for the same attempt.
+
+### AGENT-TRACE-RESCORE · 按新维度另存原轨迹评分 / Save a separate score for the original trace
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+比较另一组评分维度对同一份证据的判定。
+
+Compare a different set of scoring dimensions against the same evidence.
+
+**入口状态与点击交互 / Availability and activation**
+
+按选定维度读取同一次尝试已经采集的证据，另存评分回执和规则，不启动环境，不覆盖原事件、原分数或复核决定。缺证据的维度仍不可判定。
+
+Score the captured evidence of the same attempt using the selected dimensions. Save a new receipt with its rules without starting an environment or changing original events, score or review decision. Missing evidence stays unjudged.
+
+**关联需求 / Related requirements**
+
+- INT-PAIR-PIN · 验证一对固定的环境与代理版本 / Verify a pinned environment and agent pair [上游数据 / Data source]：原尝试沿用提交时固定的资产版本。 / The original attempt retains the asset versions pinned on submission.
+
+### INT-PAIR-PIN · 验证一对固定的环境与代理版本 / Verify a pinned environment and agent pair
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+为一次本机交互验证明确参与的资产版本。
+
+Identify both asset revisions for a local interaction check.
+
+**入口状态与点击交互 / Availability and activation**
+
+从 Agent 详情发起时固定该行版本；从环境详情可选择不同 Agent。单端检查不产生配对回执。成功回执同时记录两端固定 ID、摘要和本地往返。
+
+From agent details the selected row is pinned; from environment details choose the agent version. A single-asset check creates no pairing. Successful receipts capture both pinned IDs, digests and the local round-trip.
+
+**关联需求 / Related requirements**
+
+- INT-ASSET-02 · 环境或代理名称与固定版本 / Environment or agent identity and pinned version [上游数据 / Data source]：以含版本资产 ID 定位双方。 / Identify both assets by versioned ID.
 
 ### INT-ASSET-01 · 登记评测环境或代理 / Register an evaluation environment or agent
 
@@ -20746,7 +25787,7 @@ Offer disable or enable according to the stored state. First show the impact; op
 
 - INT-HEALTH-01 · 连接当前可用性 / Current connection availability [口径联动 / Related behavior]：确认后列表应重新读取该连接的可用性。 / The list reloads availability after the change is confirmed.
 
-## 文件与导出（14）
+## 文件与导出（50）
 
 ### SHL-NAV-06 · 打开交付下载中心 / Open the delivery center
 
@@ -20924,9 +25965,9 @@ Distinguish delivered bytes from work in progress and failed generation.
 
 **展示格式与交互表现 / Display and behavior**
 
-每行只显示一个状态徽章。处理中不能下载；就绪显示下载；失败提供重试。新尝试写完文件后才切换到可下载。
+失败行显示原因；若原名单未留存，可查看原因并返回来源版本。已有后续尝试时，保留原行，显示后续任务号。处理中不能下载，文件写入成功后新尝试才可下载。
 
-Show one status badge per row. Processing has no active download; ready offers download and failed offers retry. Mark ready only after persisting the bytes.
+A failed row explains the failure. If the original selection was lost, inspect the reason and open the source version. Keep the original row and show its next job number after a retry. Only a new attempt with stored file contents becomes downloadable.
 
 **数据来源与计算口径 / Source and calculation**
 
@@ -20936,7 +25977,7 @@ ExportFile.status is the current attempt’s processing, ready or failed state. 
 
 **关联需求 / Related requirements**
 
-- EXP-RETRY-01 · 按原参数重试失败导出 / Rebuild a failed export [口径联动 / Related behavior]：重建期间状态先回到处理中；完成后该行才允许下载新文件。 / A retry restores processing before the replacement artifact becomes downloadable.
+- EXP-RETRY-01 · 按原参数重试失败导出 / Rebuild a failed export [口径联动 / Related behavior]：按任务号查看新的生成尝试，原失败任务仍可追溯。 / Follow the new job number to its attempt; the original failure remains visible.
 
 ### EXP-COL-04 · 文件行可用操作 / Available delivery actions
 
@@ -20976,9 +26017,9 @@ Retrieve the selected delivery and save it under its original filename.
 
 **入口状态与点击交互 / Availability and activation**
 
-仅文件可下载时启用。点击重新核对导出权限及来源版本，读取该行的字节并启动一次下载；成功记入下载审计。失去读权则显示原因，不交付文件。
+可下载行重新核对当前空间的导出权限及来源版本可读性；优先取已生成的文件字节。内置就绪样例没有文件字节时，从固定版本样本构造 JSONL 或从所列运行构造 JSON。触发浏览器下载后记审计，不表示已确认用户磁盘写入成功。失败行和处理中行均不能下载。
 
-Enable for ready files only. Recheck export permission and source readability, retrieve the row’s bytes, start one download and record the download event. If access was revoked, show the reason and deliver no bytes.
+Recheck export rights and source-version access on a ready row, then use its stored bytes. Ready demo rows without stored bytes construct JSONL from their version snapshot or JSON from the listed run. Audit the browser download trigger, not a confirmed disk write. Failed and processing rows offer no download.
 
 **关联需求 / Related requirements**
 
@@ -20996,25 +26037,85 @@ Recover from generation failure using the original version and sample selection,
 
 **前置条件与完整交互规则 / Prerequisites and interaction**
 
-只有仍有导出及来源读取权的人可重试失败记录。一次点击开始一次新尝试，不自动下载；生成时屏蔽重复提交。成功后行内出现下载按钮；仍然缺少来源则保留失败状态并显示原因。
+有导出权且能读取原版本的人可以重试。只有快照、没有原名单时，按钮解释原因，不创建尝试。需要当前选区时，打开来源版本重新选择样本并另建导出；新任务不能补签历史名单。
 
-Allow retry only for a failed record with export and source-read access. Start one new attempt without downloading. Block duplicate submissions during generation. Offer download on success; retain failure and show the reason if source material is unavailable.
+Retry requires permission to export and read the original version. A snapshot alone cannot identify the selection: explain the missing list without starting a job. To export a different scope, open the source version, select samples and create a separate export. That job cannot establish what the old one contained.
 
 **数据变更与后端接口契约 / Data changes and API contract**
 
-POST /api/v1/exports/{exportId}/attempts 使用交付标识，不接受替换来源的参数。锁定失败记录后返回 202 和新的 attemptId（字符串）；无读权返回 403，非失败状态返回 409。ExportAttempt.previousTask 指向上一任务；从冻结版本按原 sampleIds 顺序生成 JSONL，保存字节成功后记录重试审计。
+生产服务根据失败任务号查留存输入，拒绝替换版本或名单；同一前序任务只可原子创建一个后续尝试。新号关联旧号，旧行及清单保留不变。把原版本中每个成员按清单顺序写入临时文件，全部写完再登记可下载与重试成功；下载另由用户发起。
 
-POST /api/v1/exports/{exportId}/attempts takes the delivery identifier and accepts no source overrides. Lock the failed record; return 202 with a new string attemptId, 403 for revoked access or 409 for an ineligible state. ExportAttempt.previousTask identifies the preceding job. Serialize the captured sampleIds in order from the frozen version. Audit the retry after the bytes are stored.
+The production service resolves the saved input by failed job number and rejects replacement versions or lists. Atomically create at most one child per parent and keep the parent and its receipt unchanged. Write the requested members to a temporary file in receipt order. Expose the file and log success only after every row is stored; downloading is a separate action.
 
 **业务状态流程与领域对象关系 / State transitions and entity relationships**
 
-一份来源版本可产生多份交付，一份交付可经历多次尝试。失败 → 取得执行权 → 处理中 → 文件就绪；若快照或样本缺失则回到失败。用户随后点击下载，产生独立下载事件。
+验收时先保存故障前的清单，换到另一浏览范围，再比对成品每行的样本 ID。若清单与任务不符、原快照不存在或有成员缺失，显示原因并停止，不允许下载部分结果；输入可恢复后再试，不能从当前列表补行。
 
-One source version can yield many deliveries; one delivery can have several attempts. Move from failed through an exclusive processing claim to ready, or back to failed if a snapshot or member is missing. A subsequent user download creates a separate event.
+Keep the pre-failure receipt, change the browsing scope, and compare each output ID with the receipt. A receipt mismatch, missing snapshot or missing member must stop delivery with a reason and no partial download. Retry after restoring the input; never fill a gap with a row from the current view.
 
 **关联需求 / Related requirements**
 
 - EXP-FILE-01 · 下载就绪文件 / Download a ready file [触发目标 / Opens]：只有本次重建完成后，才开放新文件的下载入口。 / Enable download of the replacement only after this attempt completes.
+
+### EXP-INPUT-SAVE · 留存新示例的有序输入 / Capture the input for a new example
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+展开“失败交付示例”，在所示版本按交付顺序输入样本 ID。保存时为这一次选择分配任务号；先下载清单，才能把事后生成的文件与故障前的选择作比较。
+
+Expand Failed delivery example and enter sample IDs in the order you want to receive them. Saving assigns a job number to this selection. Keep the receipt so you can compare the eventual output against evidence that predates the failure.
+
+**入口状态与点击交互 / Availability and activation**
+
+校验空间导出权、版本读权以及每个 ID 的存在性；空输入或重复、未知 ID 不保存。生产环境应在提交导出时持久化空间、数据集、版本、格式、有序名单、任务号和创建时间，按这些字段计算摘要。示例将同一清单保存在本机并下载；相同 ID 换序应得到不同的输入。
+
+Check workspace export and version read access, and reject empty, duplicate or unknown IDs. At submission the production service should retain the workspace, dataset, version, format, ordered IDs, job number and creation time, and hash that record. This example stores the record locally and downloads a copy. Reordering the same IDs must change the captured input.
+
+**关联需求 / Related requirements**
+
+- EXP-INPUT-FAIL · 模拟清单留存后的交付故障 / Simulate failure after capturing the input [触发目标 / Opens]：确认已留存清单后，才在同一任务上模拟故障。 / Once the receipt is saved, simulate failure for that job.
+
+### EXP-INPUT-COPY · 取回先前保存的输入清单 / Retrieve the original input receipt
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+浏览器没有保留首次下载时，可按原任务号再次下载清单。文件内的版本、有序样本和摘要来自当时保存的记录，重新筛选样本不会改变它。
+
+If the first download was lost, use the job number to retrieve another copy. The version, ordered samples and digest come from the saved record and stay the same when the browsing selection changes.
+
+**入口状态与点击交互 / Availability and activation**
+
+生产服务在返回清单前重新校验空间、版本读权与导出权。文件包含输入对象及其 SHA-256；对输入对象的紧凑 UTF-8 JSON 按留存字段顺序计算，结果应与摘要相同。再次下载不生成新任务。
+
+Before returning a receipt, the service must verify the workspace, version read access and export rights. Hash the compact UTF-8 JSON of the input object in stored field order and compare it with the enclosed SHA-256. Fetching another copy must leave the job count unchanged.
+
+**关联需求 / Related requirements**
+
+- EXP-INPUT-SAVE · 留存新示例的有序输入 / Capture the input for a new example [上游数据 / Data source]：这是创建示例时留存的同一份输入。 / The receipt is the one retained when the example was created.
+
+### EXP-INPUT-FAIL · 模拟清单留存后的交付故障 / Simulate failure after capturing the input
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+此操作仅为演示。已保存输入的人可在仍有当前空间导出权和来源版本读权时，让选中任务出现失败记录。生产任务应由实际生成服务写入失败原因，不能靠手工模拟确认线上故障。
+
+This action is for the example. With export and version read access, create a failed delivery for the selected saved input. A real production failure must be recorded by the generating service; a simulated failure provides no evidence about a live job.
+
+**入口状态与点击交互 / Availability and activation**
+
+执行前重新读取清单、核对摘要；每个任务只建立一条原始失败记录。失败不写交付文件，不改变清单。先确认行内任务号与下载清单相同，然后从失败行重试，比较新号、前序号和最终文件。
+
+Read back the saved input and verify its digest. Record at most one original failure for that job, with no output file and no change to the receipt. Match the row to the job number in the receipt, then retry from that row and compare the child number, parent number and delivered file.
+
+**关联需求 / Related requirements**
+
+- EXP-RETRY-01 · 按原参数重试失败导出 / Rebuild a failed export [触发目标 / Opens]：失败行的后续尝试读取此清单。 / The next attempt reads this captured input.
 
 ### EXP-LIST-01 · 交付文件状态 / Export file status
 
@@ -21054,9 +26155,9 @@ Return from a delivered file to the version that produced it rather than the cur
 
 **入口状态与点击交互 / Availability and activation**
 
-点行内“查看来源版本”跳至该记录的数据集概览，带入已记录的数据集标识和版本号。无需先下载文件；导航时重新检查读取权，不因为持有文件名而授予权限。
+点行内“查看来源版本”跳至该记录的数据集概览，带入已记录的数据集标识和版本号。不承诺恢复原筛选、子集或划分。无需先下载文件；导航时重新检查读取权，不因为持有文件名而授予权限。
 
-Open the row’s dataset overview using the recorded dataset identifier and version. Download is not required. Check read access again on navigation; possession of a filename grants no access.
+Open the row’s dataset overview using the recorded dataset identifier and version. The link does not promise to restore filters, subset or split. Download is not required. Check read access again on navigation; possession of a filename grants no access.
 
 **关联需求 / Related requirements**
 
@@ -21088,7 +26189,712 @@ The event identifies the file, dataset, originating version, run and actor. Rebu
 
 - EXP-FILE-01 · 下载就绪文件 / Download a ready file [上游数据 / Data source]：回执针对用户刚执行的下载，不以列表“可下载”状态代替事件。 / The receipt follows an actual download action, not merely a Ready badge.
 
-## 空间设置（122）
+### ACCESS-CATALOG-01 · 从不可访问的页面返回目录 / Return to the catalog from an unavailable page
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+当前账号打开不可读或已不存在的页面时，不披露对象名称或内容。提示账号无法访问，并提供返回目录的操作；从未授权的知识资料链接进入，不出现解析、打包或下载。
+
+When the account cannot read a page or the record no longer exists, do not disclose its name or contents. Explain that the page is unavailable and offer the catalog. Opening an unauthorized knowledge dataset link does not expose parsing, packaging or download.
+
+**入口状态与点击交互 / Availability and activation**
+
+普通点击回到当前空间可见的数据集，不申请或授予权限，也不下载文件。按 Alt 阅读本说明时留在拒绝页；需要访问时另向空间负责人核实。
+
+Activate the button to see datasets available in the current workspace. It neither requests access nor grants it or downloads a file. Alt opens this explanation without leaving the unavailable page. Contact the workspace owner if access is needed.
+
+**关联需求 / Related requirements**
+
+- EXP-LIST-01 · 交付文件状态 / Export file status [口径联动 / Related behavior]：文件中心同样只列可访问的文件。 / Exports likewise lists only accessible files.
+
+### HX-DRAFT · 确认本次导出未发布草稿 / Acknowledge the unpublished draft
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+核对当前版本号与实际条数后勾选，表示接受导出这一修订。勾选本身不发布草稿、生成档案或下载。改变范围、格式或载荷配置后需重新确认。
+
+Check the version and item count before selecting this box. Acknowledgment does not publish, archive or download anything. Changing scope, format or payload options requires fresh acknowledgment.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+已发布版本不要求这项确认。按 Alt 阅读时保持原勾选状态；没有确认的草稿不能生成 ZIP。
+
+A published version needs no draft acknowledgment. Alt-reading leaves the box unchanged; an unacknowledged draft cannot produce a ZIP.
+
+**关联需求 / Related requirements**
+
+- HX-GENERATE · 生成并下载配置好的本地 ZIP / Generate and download the configured local ZIP [口径联动 / Related behavior]：确认后仍需显式生成。 / Generation remains a separate action.
+
+### HX-GENERATE · 生成并下载配置好的本地 ZIP / Generate and download the configured local ZIP
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+依据界面选定的数据集版本、合格名单、字段和格式构建压缩包。要求来源可读、有导出权且范围非空，草稿另需确认；执行时再次核对资格。
+
+Build an archive for the selected version, eligible list, columns and format. Require readable source data, export permission and a nonempty scope, plus acknowledgment for drafts. Recheck eligibility on execution.
+
+**入口状态与点击交互 / Availability and activation**
+
+普通点击一次产生一次本地下载，并留存可从文件中心取回的归档。保持配置不变再次下载复用已经生成的包；Alt 点击仅打开正文，不能生成任务、归档或下载。下载不是外部投递。 封存版 manifest 的 revision 取该版封存时记录的草稿修订；来源未记录时保留 null。新建或修改草稿后再导出同一封存成员，修订及正式结果均不变。草稿包另取自己的导出修订。
+
+One ordinary click starts one local download and leaves an archive in Exports. Downloading again without changing the configuration reuses the generated package. Alt-click opens documentation only; it cannot create a job, archive or download. No external delivery occurs. For a sealed version, manifest.revision is the draft revision retained at publication, or null if it was never recorded. Creating or editing a draft cannot change the revision or formal results of a fresh export of the same sealed member. A draft package reports its own export revision.
+
+**关联需求 / Related requirements**
+
+- EXP-FILE-01 · 下载就绪文件 / Download a ready file [触发目标 / Opens]：按来源版本取回已归档文件。 / Retrieve the archived bytes for the source version.
+
+### HX-SCOPE · 确定导出的样本名单 / Choose the export population
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+当前筛选结果沿用进入时的查询；子集全部可扩大到其他划分；只有带入显式选集才提供已选样本。比较按子集列出的版本、划分和条数后再确认草稿。
+
+Filtered results use the incoming query. Whole subset can expand across splits; Selected samples appears only when a selection was supplied. Compare version, splits and count by subset before acknowledging a draft.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+例：一个子集含 train 的 A、B 和 val 的 C。浏览 train 命中 A、B，只勾 A。导出“已选样本”应为 A；改“筛选结果”应为 A、B；改“子集全部”才可带入 C。零命中时显示零并阻止生成，不用全子集替代。
+
+Example: a subset contains A and B in train and C in val. Browse matches A and B in train; check only A. Selected samples should give A, Filtered results should give A and B, and only Whole subset should bring in C. An empty scope shows zero and blocks generation; never substitute the whole subset.
+
+**写入字段定义 / Stored field**
+
+三种范围都属于当前版本。若来源是未发布草稿，改范围须再确认；确认不等于发布。若从已发布版本发起，清单应记录该快照，不能用同名新草稿的修订替换。
+
+All three populations belong to the current version. Changing the scope of an unpublished draft requires a fresh acknowledgment, which does not publish it. From a released version, the manifest identifies that snapshot; a later draft revision cannot replace it.
+
+**关联需求 / Related requirements**
+
+- HX-DRAFT · 确认本次导出未发布草稿 / Acknowledge the unpublished draft [口径联动 / Related behavior]：范围影响此次确认的草稿条数。 / Scope determines the draft count being acknowledged.
+
+### HX-COLUMNS · 选择表格格式写入的源字段 / Choose source columns for tabular formats
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+展开字段列表不改数据；取消勾选可选字段后，JSONL、CSV、Parquet 或 HF 表格不再写入该列。样本标识、子集、划分不能在此隐藏。源字段名按原文保留。
+
+Expanding the list does not change data. Deselecting an optional column omits it from JSONL, CSV, Parquet or HF tabular output. Item identity, subset and split cannot be hidden here. Preserve source field names.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+重新勾选可恢复该列，无需重建源数据。
+
+Select the column again to include it without rebuilding source data.
+
+**关联需求 / Related requirements**
+
+- HX-FORMAT · 确定下游可读取的文件格式 / Choose a format the recipient can read [口径联动 / Related behavior]：字段开关只对相应格式生效。 / Column choices apply to the selected format.
+
+### HX-FORMAT · 确定下游可读取的文件格式 / Choose a format the recipient can read
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+表格和嵌套记录可选 CSV 或 JSONL；选择 COCO 或 YOLO 切换为标注包，显示标签字段；选择 WebDataset 按样本打包图像。改变格式撤销原草稿确认，不能据此宣称已连接下游平台。
+
+CSV and JSONL serialize records; COCO and YOLO expose an annotation field for label packages. WebDataset groups images by sample. Changing format invalidates draft acknowledgment and does not connect to a recipient platform.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+选择格式后核对下方资源处理方式，再决定是否带原件。
+
+After selecting a format, inspect its media policy before requesting originals.
+
+**关联需求 / Related requirements**
+
+- HX-LABEL · 指定视觉格式的标签来源 / Select the vision label source [触发目标 / Opens]：视觉标注格式另外指定标签来源。 / Vision annotation formats have a label-source selector.
+
+### HX-LABEL · 指定视觉格式的标签来源 / Select the vision label source
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+在 COCO／YOLO 格式中按实际标注字段选择来源。核对字段绑定的图像与标签用途；导出的标签来自所选字段，不能仅因它被导出而将预测称作真值。
+
+For COCO or YOLO choose the source annotation column. Inspect its target image and annotation role. Exporting a prediction does not turn it into ground truth.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+生成的清单记录 label_field；字段不存在或与媒体关系不清时，应先回查字段定义。
+
+Inspect label_field in the manifest. If the field or its media relationship is unclear, inspect the definition first.
+
+**关联需求 / Related requirements**
+
+- HX-GENERATE · 生成并下载配置好的本地 ZIP / Generate and download the configured local ZIP [口径联动 / Related behavior]：生成后按清单检查 label_field。 / Check label_field in the generated manifest.
+
+### HX-MEDIA · 决定是否打包可读媒体原件 / Choose whether to include readable media
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+不勾选时只保留资源地址。勾选后对可读原件打包，并在 assets/missing.json 披露缺失引用；WebDataset 自行处理图像，不提供此开关。
+
+Without this option, retain resource references only. When selected, package readable originals and report missing references in assets/missing.json. WebDataset handles images itself and does not offer this switch.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+可在生成结果核对实际原件数、引用数与未取得的引用数。
+
+After generation compare packaged file, reference and missing-reference counts.
+
+**关联需求 / Related requirements**
+
+- HX-FORMAT · 确定下游可读取的文件格式 / Choose a format the recipient can read [口径联动 / Related behavior]：资源策略因格式而变。 / Media handling depends on format.
+
+### HX-ANNOT · 附带范围内已可用的预标注结果 / Include usable pre-label results
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+在普通表格导出中，选中时将该版本、该样本的有效或有效空预标注写入 annotations。失败或异常不能作为确认标签；关闭不删除源任务或源标注列。
+
+For ordinary tabular exports, include valid or valid-empty pre-label outputs for the matching version and item in annotations. Failed or invalid output is not a confirmed label. Turning this off does not delete source tasks or annotation columns.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+有原标注列的样本可同时带源字段与独立 annotations；下游不可按列名把失败输出算作人工复核。
+
+A row may contain both an original annotation column and a separate annotations collection. Column names alone do not establish human review.
+
+**关联需求 / Related requirements**
+
+- HX-COLUMNS · 选择表格格式写入的源字段 / Choose source columns for tabular formats [口径联动 / Related behavior]：表格原始列独立选择。 / Source table columns are selected separately.
+
+### HX-DERIVED · 附带本版本可用的派生字段 / Include available derived fields
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+只在当前版本和子集存在生效派生列时显示；启用时随数据交付这些列，并在清单保留派生运行和版本。关闭仅影响本次导出。
+
+Shown when active derived columns apply to the current version and subset. Include their values and record the producing run and version in the manifest. Exclusion affects this export only.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+导出完成后按清单的 derived_fields 核对列名及来源版本。
+
+After generation inspect derived_fields for column names and producing versions.
+
+**关联需求 / Related requirements**
+
+- HX-GENERATE · 生成并下载配置好的本地 ZIP / Generate and download the configured local ZIP [口径联动 / Related behavior]：在 manifest 中核对派生来源。 / Verify derived provenance in the manifest.
+
+### HX-GUIDE · 查看包的使用说明 / Read guidance for using the package
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+打开本地使用说明，帮助接收方决定如何消费已导出的文件。阅读不创建文件、下载或向接收方投递。
+
+Open local guidance to help recipients decide how to use exported files. Reading does not generate, download or deliver a package.
+
+**入口状态与点击交互 / Availability and activation**
+
+关闭说明回到原导出配置；如要取得文件，仍需确认当前范围。
+
+Close the guide to return to the configuration and confirm the intended scope before downloading.
+
+**关联需求 / Related requirements**
+
+- HX-GENERATE · 生成并下载配置好的本地 ZIP / Generate and download the configured local ZIP [口径联动 / Related behavior]：生成文件是另一项操作。 / Generation is a separate action.
+
+### HX-SDK · 阅读按版本访问的 SDK 示例 / Inspect version-addressed SDK access
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+打开 API／SDK 说明核对版本参数。阅读示例不会执行 SDK、签发生产凭证或下载 ZIP。
+
+Open API / SDK help to inspect the version parameter. Viewing an example neither executes the SDK, issues production credentials nor downloads a ZIP.
+
+**入口状态与点击交互 / Availability and activation**
+
+对照当前数据集与版本，不把示例查询当成已成功读取。
+
+Compare the dataset and version to the active selection; viewing the snippet is not a successful read.
+
+**关联需求 / Related requirements**
+
+- HX-GENERATE · 生成并下载配置好的本地 ZIP / Generate and download the configured local ZIP [口径联动 / Related behavior]：离线 ZIP 通过另一个控件生成。 / Use the separate generation action for an offline ZIP.
+
+### HX-RUN · 查看刚生成的导出运行 / Inspect the generated export job
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+仅在本次生成成功后显示；按该运行 ID 打开任务详情，核对版本、条数和格式。查看任务不是再次下载。
+
+Available after generation succeeds. Open the job by its ID to inspect the version, count and format. Viewing it is not a second download.
+
+**入口状态与点击交互 / Availability and activation**
+
+若还要一份相同文件，使用文件中心的下载操作。
+
+To obtain another copy of the same bytes, use Download in Exports.
+
+**关联需求 / Related requirements**
+
+- EXP-FILE-01 · 下载就绪文件 / Download a ready file [口径联动 / Related behavior]：另从文件中心取回数据包。 / Retrieve the package separately from Exports.
+
+### HX-BACK · 从导出配置返回来源 / Return from export configuration
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+返回进入导出时的来源页；没有可用的历史来源时按当前上下文回到目录、概览或浏览。返回不提交草稿确认，也不生成包。
+
+Return to the entry page when history is available, otherwise to catalog, overview or browse according to context. Returning neither acknowledges a draft nor generates a package.
+
+**入口状态与点击交互 / Availability and activation**
+
+文件中心的查看来源是另一条路径，只带回文件对应的数据集与版本。
+
+The file center’s source action is separate and restores only the originating dataset and version.
+
+**关联需求 / Related requirements**
+
+- HX-STANDARD · 配置外部精标所用的数据导出 / Configure a dataset export for a labeler [上游数据 / Data source]：概览是其中一个入口。 / Overview is one entry point.
+
+### HX-HANDOFF-SCOPE · 选择要交接的数据集与成员范围 / Choose the dataset and members for a handoff
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+目录、模型等空间级页面没有当前交接对象。预览道路或客服案例只换讲解；先选择可读数据集、版本、子集及划分，再核对未删除成员按样本编号去重后的数量。
+
+Workspace pages such as the catalog and model hub have no handoff target. Road or support cases change the guide only. Select a readable dataset, version, subset and split, then check the number of distinct retained sample IDs.
+
+**入口状态与点击交互 / Availability and activation**
+
+打开所选范围仅切换到该数据集概览。已在数据集工作页时直接显示实际范围；需要换集时重新选择。已发布版可以按导出授权下载，但不能写入回流。核对包内数据集编号、版本、子集与逐行划分；权限或目标在处理期间改变时，不再发起下载或写入。
+
+Opening a scope navigates to that dataset overview. On a dataset page, the panel shows its actual scope. Select again to switch datasets. A released version may be downloaded with export permission but does not accept returns. Compare the package dataset, version, subset and row splits. Recheck access and target during processing before download or write.
+
+**关联需求 / Related requirements**
+
+- HX-ZIP · 下载当前范围的外部精标核验包 / Download the handoff manifest for the current scope [触发目标 / Opens]：确认范围后，导出的成员名单与显示条数必须一致。 / The package member list must agree with the confirmed count.
+- HX-RETURN · 向当前草稿写一条演示真值 / Write one demo ground-truth receipt to the draft [权限约束 / Access policy]：演示回流还必须具备所选草稿的写入权。 / A demo return additionally requires write access to the selected draft.
+
+### HX-STANDARD · 配置外部精标所用的数据导出 / Configure a dataset export for a labeler
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+概览中展开外部精标交接，点击导出后进入当前数据集的通用导出页。道路集 day 示例会显示 240 条、草稿版本、导出字段、格式、资源原件和标注选项。
+
+Expand external labeling on Overview and choose Export to open the dataset export form. In the day subset of the road demo, inspect 240 rows, the draft version, fields, format, media and annotation options.
+
+**入口状态与点击交互 / Availability and activation**
+
+进入配置没有生成文件。先确认范围与草稿提示，再执行该页的检查和生成；选择 COCO 与在飞轮弹窗下载核验清单是两条不同路径。
+
+Opening the form creates no file. Review scope and the draft notice before checking and generating on this page. Choosing COCO here is separate from downloading a handoff manifest in the flywheel dialog.
+
+**关联需求 / Related requirements**
+
+- HX-ZIP · 下载当前范围的外部精标核验包 / Download the handoff manifest for the current scope [口径联动 / Related behavior]：若目的是交付带校验值的清单，请核对专用包的内容。 / For manifests with integrity checks, inspect the dedicated package contents.
+- R2-EXPORT-LABEL · 从概览进入精标数据导出 / Open labeling-data export from Overview [口径联动 / Related behavior]：核对概览入口与飞轮生成核验包的差别。 / Compare the Overview export entry with the Flywheel manifest producer.
+
+### HX-IMPORT · 接收外部人员交回的标注文件 / Receive returned annotation files
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+在概览选择“导入标注结果”，实际到达通用“导入数据 → 选择来源”，默认本地文件；可指定 COCO、CVAT XML 等格式。此处没有按交接任务取回文件的专用向导，也不调用单样本演示回流。
+
+Import annotations on Overview actually opens the general Import Data → Choose Source step with local files selected. COCO and CVAT XML are among the formats. There is no job-specific retrieval wizard here, and the action does not run a demo return.
+
+**入口状态与点击交互 / Availability and activation**
+
+点击入口本身不更新真值。导入前应确认返回标注与本数据集样本、目标字段的对应关系；无管理权时入口禁用。
+
+Opening the workflow does not update ground truth. Before importing, check how returned annotations map to dataset samples and target fields. The entry is disabled without management rights.
+
+
+复核回流时分开标记成员 ID、目标资源和结果层：交付包中的模型框不是人工回件；本机演示新增的框也不是外部人员已标完的回执。若只有已生成的清单，没有接收方返回的文件，就只能核出包范围。
+
+Check the member ID, target resource and result layer separately on return. Model boxes in an outbound package are not human returns; a locally demonstrated annotation is not an external completion receipt. With only an outbound manifest and no returned file, verify package membership only.
+
+**关联需求 / Related requirements**
+
+- HX-STANDARD · 配置外部精标所用的数据导出 / Configure a dataset export for a labeler [上游数据 / Data source]：比较发出的成员和回件映射使用的成员。 / Compare the outbound members with the identities used to map the return.
+- HX-RETURN · 向当前草稿写一条演示真值 / Write one demo ground-truth receipt to the draft [口径联动 / Related behavior]：比较本地单条回流与文件导入的区别。 / Compare a local single-row receipt with importing a file.
+
+### HX-ZIP · 下载当前范围的外部精标核验包 / Download the handoff manifest for the current scope
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+在业务飞轮的生态交接弹窗核对数据集、版本、子集、划分和样本数。点击后直接归档并下载，不要求填写目标平台、账号或项目。按样本实际 review_status 统计已复核与待复核；排除已删除样本并按 item_id 去重。无导出权时预先说明原因并禁用，执行与归档均复核权限。
+
+Check dataset, version, subset, split and count in Flywheel → Ecosystem. The action archives and downloads directly, with no platform, account or project form. Count confirmed and pending samples using the same review status as the file. Exclude deleted rows and deduplicate item IDs. Without export rights show the reason and disable the action; recheck authorization on execution and archival.
+
+**入口状态与点击交互 / Availability and activation**
+
+打开 ZIP：manifest.json 给出范围、本体标识和两个载荷的字节数及 SHA-256；samples.jsonl 按样本列资源引用与核验状态；candidates.coco.json 用 image_id 与 category_id 关联有效候选框。包不含媒体原件或数字签名。现版 parent_version 与导出版本相同，不能据此还原版本族谱。
+
+Open the ZIP: manifest.json records the scope, ontology reference, byte lengths and SHA-256 of both payloads. samples.jsonl lists asset references and review status by sample. candidates.coco.json joins valid boxes to images and categories. There are no media binaries or digital signature. parent_version currently repeats the exported version; it does not establish ancestry.
+
+**关联需求 / Related requirements**
+
+- HX-HANDOFF-SCOPE · 选择要交接的数据集与成员范围 / Choose the dataset and members for a handoff [上游数据 / Data source]：可从实际工作页范围进入，或从目录先明确选择。 / Use the actual work page scope or explicitly choose one from the catalog.
+- EXP-FILE-01 · 下载就绪文件 / Download a ready file [触发目标 / Opens]：在文件与导出按来源版本核对同一 ZIP；有导出权、版本可读才可取回。 / Retrieve the archived bytes in Exports with export rights and access to the source version.
+
+### HX-RETURN · 向当前草稿写一条演示真值 / Write one demo ground-truth receipt to the draft
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+在当前范围取第一条尚无外部回流值的合格样本。若有源真值字段，复制其值；否则写入演示标签。写到独立的 ground_truth_external_review，并保留原标注。
+
+Take the first eligible sample in scope without a returned value. Copy the source ground truth if available; otherwise write the demo label. Store it separately in ground_truth_external_review and retain the original annotations.
+
+**入口状态与点击交互 / Availability and activation**
+
+可写草稿没有同名列时新建；已有列只在类型与本次结果一致、标注来源为 ground_truth、来源渠道为 external_demo 时沿用。即使能存检测框，预测列也不能接收真值。任一项不符时在按钮旁说明原因，写入前复核；不改列、成员值或修订，不增回执。可用时点击一次写一条；已发布版或没有合格样本时不可写。本演示不接收第三方上传、质检或签名。
+
+Create the field if it is absent from the editable draft. Reuse an existing field only if its type matches the result, its annotation source is ground_truth and its source channel is external_demo. A prediction field cannot receive ground truth even if it can store detection boxes. Show any mismatch beside the button and check again before writing. A mismatch leaves the field, member values and revision unchanged and adds no receipt. One eligible click writes one result. Published versions and scopes without eligible samples cannot receive a write. The demo receives no external upload, QA decision or signature.
+
+**关联需求 / Related requirements**
+
+- HX-IMPORT · 接收外部人员交回的标注文件 / Receive returned annotation files [口径联动 / Related behavior]：实际已有标注文件从概览进入导入流程。 / Use Overview to import an actual annotation file.
+
+### HX-EVAL · 交接后打开当前数据集的评估页 / Open dataset evaluation after handoff
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+在交接说明中选择返回评估与复测，关闭弹窗并打开当前数据集评估页。入口没有选择模型、指标或写回目标。
+
+Return to Eval & Re-test closes the handoff dialog and opens the active dataset’s evaluation view. No model, metric or write target is selected by this action.
+
+**入口状态与点击交互 / Availability and activation**
+
+到达后核对预测、真值和评价范围；进入页面本身既不运行测试，也不表明第三方已返还标注。
+
+Review predictions, ground truth and evaluation scope on arrival. Navigation runs no test and does not indicate that a labeler returned results.
+
+**关联需求 / Related requirements**
+
+- EVL-RANGE-01 · 展开评价范围选项 / Open evaluation scope options [口径联动 / Related behavior]：复测时另外确定评价范围。 / Select the evaluation scope separately.
+
+### HX-MODEL · 从交接说明进入模型接入 / Start model onboarding from handoff
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+具有空间管理权时可从交接弹窗进入模型接入；打开后仍须选择接入方式并填写服务信息。
+
+Workspace managers can open model onboarding from the handoff dialog. They must still select the connection route and supply the service details.
+
+**入口状态与点击交互 / Availability and activation**
+
+没有管理权时入口禁用。没有模型训练、权重上传或自动发布的回执，不得把打开表单记作新模型已可调用。
+
+The action is disabled without management rights. Opening the form provides no training, weight-upload or publication receipt and does not register a callable model.
+
+**关联需求 / Related requirements**
+
+- INF-ADD-01 · 为本批预标注登记推理服务 / Register an inference service for this batch [口径联动 / Related behavior]：核对模型服务登记与推理调用的区别。 / Distinguish registering a service from invoking it.
+
+### RK-PARSE · 从企业交付资料原件提取正文与表格 / Extract text and tables from the delivery documents
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+在演示控制台选择“全部功能”，打开企业交付资料集概览的知识工作台。为提取手册正文，按本版本 manuals 子集中未删除成员的 file 字段读取原件；即使从票据页签进入，也应在回执中看到手册标题。若附件缺失，先补回该手册自己的原件，不能借用票据。
+
+Select All features in the demo console to see the knowledge workbench on the enterprise delivery dataset overview. To extract the manuals, read the file of each retained member in the manuals subset of this version. Even from the receipts tab, the parse receipt should name the manuals. Restore a missing manual attachment at its source; do not substitute a receipt.
+
+**入口状态与点击交互 / Availability and activation**
+
+仅在可运行的草稿、尚无片段时可解析。解析后母文档保留，正文和表格分别写入 parsed_markdown、parsed_html_tables；加密或空附件在回执里列明，不能把一份坏附件当作整批成功。
+
+Parse a writable draft with run permission and no existing chunks. Keep source files and write derived text and tables to parsed_markdown and parsed_html_tables. Report encrypted and missing attachments separately instead of claiming the entire batch succeeded.
+
+**关联需求 / Related requirements**
+
+- RK-RECEIPT · 核对每份文档的解析与取舍 / Review per-document parsing and retention [触发目标 / Opens]：逐份查看能否进入拆样。 / Inspect each source before chunking.
+
+### RK-RECEIPT · 核对每份文档的解析与取舍 / Review per-document parsing and retention
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+展开回执按原件标题显示页数或原因。“可用母文档”仅计无解析错误且尚未被去噪排除的原件，不能用总行数计算成功率。
+
+Expand the receipt for page counts or reasons by source title. The usable count excludes parsing errors and documents rejected by cleaning; total dataset rows are not the denominator for a parse success claim.
+
+**入口状态与点击交互 / Availability and activation**
+
+示例中加密 PDF 要求可读取副本，缺附件提示源字段为空。展开或收起不会修复文件、重跑解析或删除原件。
+
+The encrypted PDF needs a readable copy; a missing attachment reports an empty source field. Expanding or collapsing does not repair, reparse or delete anything.
+
+**关联需求 / Related requirements**
+
+- RK-CLEAN · 决定哪些母文档可以拆成知识片段 / Determine which source documents can be chunked [触发目标 / Opens]：去噪将在解析结果上增记排除原因。 / Cleaning adds exclusion reasons to these parse results.
+
+### RK-CLEAN · 决定哪些母文档可以拆成知识片段 / Determine which source documents can be chunked
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+先解析，再对同一批文档执行去噪。保留原有解析错误，检查空白或连续乱码、标题带废止或过期标记，以及前文已出现的相同正文。被排除的文档在回执中说明原因。
+
+Parse first, then clean that document batch. Preserve parse errors and check for blank or corrupt text, expired or withdrawn titles, and exact text already encountered. Show an exclusion reason per rejected source.
+
+**入口状态与点击交互 / Availability and activation**
+
+去噪只影响候选切片，不移除 manuals 原件。完成后展示切分上限与预览，已生成片段时不允许再改这批文档的取舍。
+
+Cleaning changes chunk eligibility without removing manuals. It reveals the size limit and preview; once chunks exist, this action cannot revise the source decisions.
+
+**关联需求 / Related requirements**
+
+- RK-LIMIT · 设定文本片段的目标长度 / Set the target text length for chunks [触发目标 / Opens]：下一步核对切分规则。 / Review the splitting rule next.
+
+### RK-LIMIT · 设定文本片段的目标长度 / Set the target text length for chunks
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+按母文档逐页切分，默认目标 180，可输入 20 至 4000；输入值限制在此范围。长度按正文而非模型 token 计算。
+
+Split each document page independently. The target defaults to 180 and input is clamped to 20–4000. This counts text length rather than model tokens.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+标题开始新组，表格独立保留；不可再拆的单个块或表可以超过上限。修改数字会显示新的预览，不会立即替换已保存片段。
+
+A heading starts a new group and a table stays intact. An indivisible block or table may exceed the target. Editing the number opens an updated preview without replacing saved chunks.
+
+**写入字段定义 / Stored field**
+
+只有执行拆样才把本次上限随草稿记录。
+
+The draft records this target only when chunks are generated.
+
+**关联需求 / Related requirements**
+
+- RK-PREVIEW · 查看本次切分位置 / Preview proposed split positions [触发目标 / Opens]：先比较预览中的片段标识及开头。 / Compare preview IDs and opening text before writing.
+
+### RK-PREVIEW · 查看本次切分位置 / Preview proposed split positions
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+去噪后展开或收起待生成的片段列表，以母文档 ID、页码、页内顺序及正文开头核对分界。已排除的原件不应出现。
+
+After cleaning, toggle the proposed chunk list. Use document ID, page, within-page position and leading text to inspect boundaries. Excluded sources should be absent.
+
+**入口状态与点击交互 / Availability and activation**
+
+预览采用当前长度设置，但并未创建子集或导出文件。可先改上限，再重新展开比较同一页。
+
+Preview uses the current target and creates neither a subset nor a file. Change the limit and compare the same page again.
+
+**关联需求 / Related requirements**
+
+- RK-COMMIT · 在草稿中生成或重建知识片段子集 / Generate or rebuild the draft knowledge subset [触发目标 / Opens]：确认位置后执行拆样。 / Generate chunks after reviewing their boundaries.
+
+### RK-COMMIT · 在草稿中生成或重建知识片段子集 / Generate or rebuild the draft knowledge subset
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+以已保留的原件与预览规则重建 knowledge_chunks/default。每条有 chunk_id、正文、上下文摘要、示例问题、母文档标识、页码与 bbox。原件和其他子集保留。
+
+Rebuild knowledge_chunks/default from retained sources and the preview rules. Each row carries a chunk ID, body, context summary, example questions, source document ID, page and bounding box. Keep originals and other subsets.
+
+**入口状态与点击交互 / Availability and activation**
+
+只对可写草稿且至少有一个待生成片段开放。重复提交是替换该子集，不是追加；旧的召回评测在重建后失效，应重新运行。摘要与问题为本地派生文本。
+
+Require a writable draft and at least one planned chunk. Repeating replaces this subset instead of appending; rebuild invalidates the previous recall evaluation. Summaries and questions are locally derived text.
+
+**关联需求 / Related requirements**
+
+- RK-CHUNK · 从片段定位母文档及页面框 / Locate the document page behind a chunk [触发目标 / Opens]：按生成的片段逐条回看依据。 / Inspect the evidence for the generated rows.
+
+### RK-CHUNK · 从片段定位母文档及页面框 / Locate the document page behind a chunk
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+选择列表中的 chunk_id，同时切换正文、摘要、示例问题和右侧来源页。单击只更换查看对象，不修改文档或运行召回。
+
+Select a chunk ID to update the body, summary, sample questions and source page together. Selection neither edits the document nor evaluates recall.
+
+**入口状态与点击交互 / Availability and activation**
+
+有页图时显示该页。只有已核实的原页坐标才画框；没有坐标的扫描页仍能看图。只有结构化正文时读正文，不画替代框。跨页续表逐条核对引用的原页和坐标；缺一页不借用下一页。
+
+Show the referenced page image when available, even if the scan has no verified coordinates. Draw a box only when original coordinates are known. Text alone gets no substitute box. Inspect each page of a continued table independently; a later page cannot stand in for a missing one.
+
+
+对 Word 正文、邮件等没有原页码的解析结果，以母文档 ID、解析单元序号、块范围和片段正文定位。解析单元 1 不等于原件第 1 页；重排显示的框不得作为原件 bbox 导出。缺母文档、缺页或缺坐标分别留空，不用相邻片段补证。
+
+Locate unpaginated Word text or email by source document ID, parsed part, block range and chunk text. Parsed part 1 does not prove physical page 1. Never export a reconstructed display box as source coordinates. Missing document, page and coordinates remain distinct; do not borrow evidence from another chunk.
+
+**关联需求 / Related requirements**
+
+- RK-RECEIPT · 核对每份文档的解析与取舍 / Review per-document parsing and retention [上游数据 / Data source]：据解析回执区分原页影像与结构化正文。 / Distinguish page imagery from structured text using the document receipt.
+- RK-PACK · 导出可追溯的离线知识 ZIP / Export a traceable offline knowledge ZIP [口径联动 / Related behavior]：下载包的引用清单应保留定位所需标识和坐标。 / The package citation manifest preserves identifiers and coordinates for this lookup.
+
+### RK-EVAL · 用四道内置问题复核前三位召回 / Check top-three recall with four built-in questions
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+对已生成片段运行本地检索。用字符与相邻字符构成 128 维归一化向量，按相似度取前三，再比对预期母文档标题和目标词；不是外部模型质量评估。
+
+Run local retrieval over generated chunks. Normalized 128-dimensional character and bigram vectors rank the top three; a hit must match the expected source title and term. This is not an external model evaluation.
+
+**入口状态与点击交互 / Availability and activation**
+
+显示命中数/题数、平均相关性及每题结果，未命中按零分计入均值。示例缺少退税制度原件时显示“源文档缺失”；不要求四题全部命中才能下载。
+
+Display hits out of questions, average score and per-question outcome, with misses scored zero in the mean. The missing tax-policy document yields “source document missing”; download does not require all four hits.
+
+**关联需求 / Related requirements**
+
+- RK-PACK · 导出可追溯的离线知识 ZIP / Export a traceable offline knowledge ZIP [触发目标 / Opens]：本次评测结束才出现打包动作。 / The packaging action appears after evaluation.
+
+### RK-PACK · 导出可追溯的离线知识 ZIP / Export a traceable offline knowledge ZIP
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+完成召回评测后下载 tars-rag-fuel.zip。chunks.jsonl 按片段给出正文与上下文，embeddings_index.json 以 chunk_id 关联离线 128 维向量，citations_manifest.json 给出母文档、页码、原页定位框（bbox）和引用列表。README.txt 记录生成时的数据集标识与版本；包内没有母文档二进制。
+
+After recall evaluation, download tars-rag-fuel.zip. chunks.jsonl contains chunk text and context; embeddings_index.json links offline 128-dimensional vectors by chunk ID. citations_manifest.json records source documents, pages, original-page bounding boxes (bbox) and reference lists. README.txt records the dataset ID and version at export; original document binaries are absent.
+
+**入口状态与点击交互 / Availability and activation**
+
+在“全部功能”范围内，从文件与导出找到生成时的数据集版本；再次下载前须仍有该版本读权和导出权。若无权，保留原归档，恢复授权后再取同一份文件；以字节摘要核对两次下载。README 的导入说明不能作为已写入外部知识库的回执。
+
+With All features selected, find the archive for the producing dataset version in Files & Exports. Check version access and export permission again on download. If access has been lost, keep the archive and retrieve that same file after authorization is restored. Compare the two byte digests. The import instructions in the README are not evidence of a write to an external knowledge base.
+
+
+“查看来源版本”打开文件行登记的数据集版本概览，可与 README 核对；若草稿已修改，不会恢复导出时的草稿、页签或片段。示例包的母文档来自 manuals。核对一段话时，以包内 chunk_id、母文档 ID、解析块和可用页码定位。
+
+View source version opens the dataset version registered on the file row; compare it with the README. If the draft changed, the link does not restore its earlier contents, tab or chunks. The sample package draws its source documents from manuals. Verify a passage using the archived chunk ID, source document ID, parsed blocks and available page number.
+
+**关联需求 / Related requirements**
+
+- EXP-SRC-01 · 查看导出来源版本 / View export source version [触发目标 / Opens]：打开文件所属版本，再与包内引用对照。 / Open the archived file’s version and compare it with the citation in the package.
+- EXP-FILE-01 · 下载就绪文件 / Download a ready file [触发目标 / Opens]：用文件中心的记录与首次下载比对。 / Compare the archive entry with the original download.
+
+### RK-RESET · 撤回本次母文档解析与知识拆样 / Discard derived parsing and chunks from this draft
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+在可写草稿且已有解析记录时撤回。本次生成的两列解析结果、知识片段子集、去噪状态及当前评测结果被移除，母文档原件保留。
+
+Reset when a writable draft has parse results. Remove the two derived parse columns, chunk subset, cleaning state and current evaluation, while retaining the source documents.
+
+**入口状态与点击交互 / Availability and activation**
+
+撤回后回到先解析的状态。文件中心先前已归档的 ZIP 仍可在有权时取回；撤回草稿派生内容不能撤销外部已取得的文件。
+
+After reset, parsing is available again. A previously archived ZIP remains retrievable with permission; resetting derived draft data cannot revoke copies already obtained.
+
+**关联需求 / Related requirements**
+
+- RK-PARSE · 从企业交付资料原件提取正文与表格 / Extract text and tables from the delivery documents [触发目标 / Opens]：以保留的原件重新开始。 / Start again from retained originals.
+
+### EXP-ATTEMPT-LINK · 核对失败交付与后续尝试 / Trace a failed delivery to its next attempt
+
+指标与展示 / Metric
+
+**字段 / 指标说明 / Metric definition**
+
+同名导出可以多次执行。用任务号识别失败的那一次，再用后续尝试号找到新结果。
+
+Exports can share a filename. Identify the failed attempt by its job ID, then use its successor ID to locate the new outcome.
+
+**展示格式与交互表现 / Display and behavior**
+
+失败行已有后续尝试时显示该号，不再展示重复重试按钮。新行的前序号应等于原任务号，重试看新行状态；原行仍是失败。
+
+Once a successor exists, the failed row shows its ID instead of another retry button. The successor must show the failed job as its predecessor. Read its new state separately; the original row remains failed.
+
+**数据来源与计算口径 / Source and calculation**
+
+将子尝试的 previousTask 与原行 task 精确关联，不按文件名、版本或时间猜测。
+
+Match the successor’s previousTask to the original task exactly, never by filename, version or time.
+
+**关联需求 / Related requirements**
+
+- EXP-RETRY-01 · 按原参数重试失败导出 / Rebuild a failed export [上游数据 / Data source]：重试会对原固定名单创建独立尝试。 / Retry creates a distinct attempt over the original captured selection.
+
+### RK-RECALL-RATE · 读懂黄金题召回的分母与未命中原因 / Read the gold recall denominator and missed questions
+
+指标与展示 / Metric
+
+**字段 / 指标说明 / Metric definition**
+
+切片团队要知道某道题能否从资料中找回依据。四道固定题各检索三个片段；命中要求来源标题和片段正文的目标词同时匹配。
+
+The chunking team needs to know whether a question can retrieve supporting evidence. Each of four fixed questions retrieves three chunks. A hit needs both the expected source title and a target term in the chunk body.
+
+**展示格式与交互表现 / Display and behavior**
+
+按命中题数／四题展示，同一题的三个片段最多计一次。平均相关性为各题命中片段分数之和除以四，未命中按零。缺少母文档与母文档存在但切片未命中分开呈现。
+
+Report questions hit out of four; three retrieved chunks can contribute at most one hit per question. Mean score sums one hit score per question and divides by four, assigning misses zero. Distinguish a missing source document from an existing document whose chunks missed.
+
+**数据来源与计算口径 / Source and calculation**
+
+只比较本轮知识片段的本地字符向量，不能据此声称线上检索准确率。重建片段会清掉上轮评测；重新运行后核对缺原件的退税题仍未命中。
+
+Compare this batch’s local character vectors only; the result does not measure production search accuracy. Rebuilding chunks clears the previous evaluation. Run again and verify the tax question still misses when its source is absent.
+
+**关联需求 / Related requirements**
+
+- RK-EVAL · 用四道内置问题复核前三位召回 / Check top-three recall with four built-in questions [上游数据 / Data source]：在同一批片段上运行四题才会生成这份读数。 / Run the four questions against the same batch to obtain this reading.
+
+## 空间设置（136）
 
 ### SHL-NAV-07 · 打开空间治理设置 / Open workspace settings
 
@@ -21266,9 +27072,9 @@ Distinguish similar actions by the data asset or workspace each action affected.
 
 **展示格式与交互表现 / Display and behavior**
 
-资产事件显示记录的对象名称或数据集标识；空间级事件显示空间。此列不把目标当作出站链接。
+资产事件显示记录的对象名称或数据集标识；空间级事件显示空间。对象下方保留已知数据集 ID 和记录 ID；同一数据集上的不同请求不能合并。
 
-Display the recorded object name or dataset identifier for an asset event, and the workspace for a workspace event. Do not turn the cell into an external link.
+Display the recorded object name or dataset identifier for an asset event, and the workspace for a workspace event. Show the recorded dataset and event IDs with the object so that separate requests on the same dataset remain distinguishable.
 
 **数据来源与计算口径 / Source and calculation**
 
@@ -21292,15 +27098,15 @@ Separate completed actions from policy blocks and operations that attempted exec
 
 **展示格式与交互表现 / Display and behavior**
 
-每行显示成功、已拦截或失败的文字徽章，不能仅靠颜色区分；拦截和失败都不表示目标对象已按请求修改。
+保留操作记录中的部分完成及进行中等状态；外部读取以请求回执显示成功、已拦截或失败的文字徽章，不能仅靠颜色区分；拦截和失败都不表示目标对象已按请求修改。
 
-Use a labeled Success, Blocked or Failed badge per row. Do not rely on color or imply that a blocked or failed request changed its target.
+Preserve partial and ongoing activity states. For external reads, show Success, Blocked or Failed from the recorded response. Do not rely on color or imply that a blocked or failed request changed its target.
 
 **数据来源与计算口径 / Source and calculation**
 
-AuditEvent.status（枚举）为成功、已拦截、失败。旧事件只有说明时，先识别拒绝或拦截，再识别失败；普通已执行记录归到成功。每个事件只显示一个结果。
+外部读取 2xx 为成功，401/403 为已拦截，502 等错误为失败。旧事件只有说明时，先识别拒绝或拦截，再识别失败；普通已执行记录归到成功。每个事件只显示一个结果。
 
-AuditEvent.status is success, blocked or failed. For older events that contain only a description, recognize denials first and failures second; ordinary completed activity is successful. Show one outcome per event.
+An external read with a 2xx response succeeded; 401/403 was blocked; a 502 or other error failed. For older events that contain only a description, recognize denials first and failures second; ordinary completed activity is successful. Show one outcome per event.
 
 **关联需求 / Related requirements**
 
@@ -21403,6 +27209,26 @@ Download audit-log.csv with time, actor, action, target and status in that order
 **关联需求 / Related requirements**
 
 - SET-AUD-01 · 按操作类型查看审计日志 / Filter audit events by type [上游数据 / Data source]：读取当前空间筛选后的所有事件，而不是抓取表格上可见的十行。 / Read all filtered workspace events, not the ten rows rendered on screen.
+
+### SET-LICENSE-01 · 查看私有部署的年度授权 / Inspect the private deployment license
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+私有部署的空间负责人在空间设置中查看组织、到期日、剩余天数和已用/可用席位。此页代替云版的套餐、充值与点数预算页；查看不会续费或增加席位。
+
+In a private deployment the workspace owner sees the organization, expiry, remaining days and occupied seat count against the seat limit. This replaces cloud plans, top-ups and credit budgets. Inspection neither renews the license nor adds seats.
+
+**入口状态与点击交互 / Availability and activation**
+
+按当前空间读取到期时间与成员数。内网协议数量及本周期调用次数在冻结版是演示值，不能据此验收真实协议探测或计费。可跳转本地存储池核对配置；返回设置仍为当前空间。
+
+Read expiry and membership for the current workspace. Protocol count and local compute calls in the frozen build are illustrative, not measured discovery or billing. Open Private Storage inspects local pool configuration without changing the license.
+
+**关联需求 / Related requirements**
+
+- SET-SPACE-01 · 当前空间名称 / Active workspace name [口径联动 / Related behavior]：授权归属于当前选择的工作空间。 / The license belongs to the active workspace.
 
 ### SET-BUDGET-01 · 月度预算点数 / Monthly credit budget
 
@@ -21561,6 +27387,11 @@ Display the recorded activity description, localizing standard activities while 
 取自同一条流水保存的业务摘要，不按点数正负推测模型名称或任务类型。
 
 Read the description from the same ledger event. Do not guess a model or task type from the sign of its amount.
+
+
+在本空间账单内展开一笔任务消费，按流水编号、任务编号、尝试次数和已结算成员与执行回执对账。只有确认成功的成员才有这笔消费；预留与释放看任务回执，不把释放误认作退款。试跑和旧流水各自保留，没有任务编号的记录不可凭模型或金额归给本次任务。展开或收起均只读，不能重试或记账。
+
+In the workspace ledger, expand a job charge to reconcile its entry ID, job ID, attempt and settled members with the execution receipt. This debit covers successful members only. A hold or release is recorded on the job; a release is not a refund. Keep trial and historical entries separate. Never attribute an entry with no job ID by matching its model or amount. Opening or closing the detail must neither run a retry nor post credits.
 
 **关联需求 / Related requirements**
 
@@ -22136,9 +27967,9 @@ List organizations from the caller’s active membership records. Viewing the li
 
 **功能说明 / Purpose**
 
-集中核对发往本人账号的加入邀请，在承诺占用席位前了解目标组织与角色。
+按邀请号核对发给本人的空间和角色。有效邀请已经预留席位；接受把这一席转为成员席位，不能再扣一席。
 
-Review invitations issued to this account and inspect the organization and offered role before accepting a seat.
+Check the workspace and role offered to your account by invitation ID. A pending invitation already reserves one seat; accepting converts that reservation to membership without consuming a second seat.
 
 **入口状态与点击交互 / Availability and activation**
 
@@ -22714,6 +28545,52 @@ Verify the account and pending status, mark the invitation declined and create n
 
 - PRF-TAB-04 · 处理发给我的空间邀请 / Open my workspace invitations [口径联动 / Related behavior]：拒绝结果仍在本人邀请记录中可见。 / The recipient can still see the declined invitation in their history.
 
+### SET-CUSTOM-01 · 编辑工作空间自定义角色 / Edit a workspace-specific role
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+新建角色先清空名称与权限选择；点击既有自定义角色则载入该角色。Owner、Member、Viewer 的说明卡不进入自定义编辑器。
+
+New Role starts a blank name and rights selection; choosing an existing custom role loads its definition. The Owner, Member and Viewer descriptions are not editable custom roles.
+
+**入口状态与点击交互 / Availability and activation**
+
+点击保存才变更角色。名称去空格后不能为空，不能覆盖内置角色或与其他自定义角色重名；改名时保持现有成员及邀请对该角色的引用。
+
+Save commits the role. Trim the name; reject blank, reserved and duplicate names. Renaming an existing role updates membership and invitation references to that role.
+
+**关联需求 / Related requirements**
+
+- SET-RIGHTS-01 · 配置有依赖关系的角色权限 / Configure rights with prerequisites [口径联动 / Related behavior]：角色保存的是含前置权限的集合。 / A saved role includes prerequisite rights.
+
+### SET-RIGHTS-01 · 配置有依赖关系的角色权限 / Configure rights with prerequisites
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+在自定义角色中分别授权读数据、运行、复核、下载或组织治理。此处配置空间角色，不能据此越过特定数据集、版本或文件的访问限制。
+
+Grant data reading, execution, review, download or workspace governance rights to a custom role. A workspace role does not bypass dataset, revision or file access controls.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+勾选运行、复核、下载或成员管理会补上读取；角色管理、组织安全还需成员管理。取消成员管理应同时移除依赖它的角色管理和组织安全。Alt 点击只解释这项规则。
+
+Run, review, export and member management require read access. Role management and security also require member management. Clearing member management also removes dependent role-management and security rights. Alt-click only explains the rule.
+
+**写入字段定义 / Stored field**
+
+保存的权限集合包含所需前置权；切换离开再进入角色后，应能看到同一组选项。仅编辑复选框不改变现有成员权限。
+
+Persist rights with their prerequisites. Reopening the saved role should restore the same selection. Editing checkboxes alone does not change members’ access.
+
+**关联需求 / Related requirements**
+
+- SET-CUSTOM-01 · 编辑工作空间自定义角色 / Edit a workspace-specific role [口径联动 / Related behavior]：保存将修订应用给引用该角色的成员。 / Saving applies the revision to members referencing that role.
+
 ### SET-SEATS-01 · 查看成员与席位 / Inspect members and seat usage
 
 入口动作 / Entry action
@@ -22780,15 +28657,15 @@ Search joined members by identity or role and show available row actions. Pendin
 
 **功能说明 / Purpose**
 
-跟进邀请是否已接受、已撤销或过期，以免为同一邮箱重复占位。
+待接受时，复制取该号当前邀请码；重发只更新原号的邀请码和有效期，不增加占位；撤销释放这一席并保留撤销记录。
 
-Track accepted, revoked and expired invitations to avoid reserving duplicate seats for the same address.
+For a pending invitation, copy its current code, renew the code and deadline under the same ID without reserving another seat, or revoke it to release the seat and retain its history.
 
 **入口状态与点击交互 / Availability and activation**
 
-打开后展示收件邮箱、拟分配角色、状态及到期时间；仅待接受记录可执行相应管理操作。
+按邀请号核对邮箱、角色、有效状态和期限。到期瞬间，尚未接受的邀请显示已到期并释放占位；已接受或撤销的历史保留原结果。即使旧页仍有按钮，复制、重发或撤销时也必须复查原号。再邀同一邮箱须另建新号，只为新号占一席。
 
-Show recipient, proposed role, status and expiry. Offer pending-invitation management actions only while the invitation is outstanding.
+Look up the recipient, role, effective status and deadline by invitation ID. At expiry a pending invitation shows Expired and releases its seat. Accepted and revoked records retain their outcomes. Copying, resending or revoking must recheck the original ID even from an older page. Inviting the address again creates a new ID with its own seat reservation.
 
 **关联需求 / Related requirements**
 
@@ -22858,9 +28735,9 @@ Allow only existing, grantable roles. Owner changes require an owner, and the fi
 
 **写入字段定义 / Stored field**
 
-按空间和账号更新角色引用；服务端在同一事务锁定最后负责人的约束，避免并发移除所有管理者。
+冻结版在本机当前空间更新该账号的角色。跨设备撤权和并发删除最后一名负责人的事务保护需要服务端另验。
 
-Update the role reference for the workspace-account pair, enforcing the final-owner invariant transactionally under concurrent changes.
+The demo updates this account in the local workspace. Cross-device revocation and transactional protection against concurrent removal of the final owner require server-side testing.
 
 **关联需求 / Related requirements**
 
@@ -23342,6 +29219,11 @@ Follow a run, share or alert notification to its relevant business page.
 
 Mark this notice read, dismiss the drawer and follow its recorded destination. Settings notices expose navigation only to an authorized owner. A notification must not grant additional access to its target.
 
+
+失败事件带数据集、版本与作业编号时，打开记录的作业；历史导入异常通知只有任务列表目标，就标明没有作业编号，不拿另一个导入任务补齐。切换空间或账号后不沿用私人通知。
+
+Open the recorded job when a failure event carries its dataset, version and job ID. For the older import notice with only a list destination, label it as a job list without a recorded ID. Do not substitute another import. Personal events do not follow an account or workspace switch.
+
 **关联需求 / Related requirements**
 
 - SHL-NOTICE-03 · 标记单条通知为已读 / Mark one notification read [口径联动 / Related behavior]：打开业务时沿用同一条消息的已读标记，不能重复减去未读数。 / Opening the target reuses the same read marker; it must not decrement the count twice.
@@ -23540,7 +29422,7 @@ Request email and a valid code for that address and omit the password field. A c
 
 **关联需求 / Related requirements**
 
-- AUTH-ISSUE-01 · 向邮箱发送一次性验证码 / Send a one-time email code [触发目标 / Opens]：用户必须为当前邮箱取得登录用途的验证码。 / Sign-in requires a code issued to the current address for this purpose.
+- AUTH-ISSUE-01 · 为当前邮箱获取演示验证码 / Get a demo code for the current email [触发目标 / Opens]：用户必须为当前邮箱取得登录用途的验证码。 / Sign-in requires a code issued to the current address for this purpose.
 
 ### AUTH-TAB-03 · 选择企业单点登录 / Choose single sign-on
 
@@ -23602,21 +29484,21 @@ Show email, verification code and new password. Starting recovery neither change
 
 - AUTH-RESET-01 · 重设账户密码 / Reset an account password [触发目标 / Opens]：只有完成验证码及新密码校验才可更新凭据。 / Credentials can be changed only after verifying the code and the replacement password.
 
-### AUTH-ISSUE-01 · 向邮箱发送一次性验证码 / Send a one-time email code
+### AUTH-ISSUE-01 · 为当前邮箱获取演示验证码 / Get a demo code for the current email
 
 入口动作 / Entry action
 
 **功能说明 / Purpose**
 
-把本次登录、注册或找回密码的验证挑战交付给填写邮箱的持有人。
+冻结版在本页为当前邮箱生成六位验证码，并在页面状态提示中显示，有效期五分钟。此流程不发送邮件，不能证明操作者拥有该邮箱。
 
-Deliver a challenge for the selected login, registration or recovery purpose to the holder of the entered mailbox.
+The frozen app generates a six-digit code for the supplied email, displays it on this page and gives it a five-minute lifetime. No email is sent and this does not prove mailbox ownership.
 
 **入口状态与点击交互 / Availability and activation**
 
-校验邮箱后签发六位码，有效期五分钟，绑定地址及用途；再次发送撤销旧挑战并限制频率。页面只提示已发送，不回显验证码。
+格式不合法时不签发。获取新码替换旧码，切换登录方式清除当前挑战。正式认证建议向邮箱投递、限制频率并隐藏验证码；生产服务及频控策略待定。
 
-Validate the address and issue a six-digit challenge valid for five minutes, scoped to address and purpose. Rate-limit resends and revoke the prior challenge. A production receipt must never display the code.
+Reject malformed addresses. Requesting a new code replaces the previous one; switching methods clears the challenge. For production, deliver to the mailbox, throttle requests and conceal the code; service and rate policy are undecided.
 
 **关联需求 / Related requirements**
 
@@ -23736,7 +29618,7 @@ Mismatch → record failure. Valid challenge without workspace → deny business
 
 **关联需求 / Related requirements**
 
-- AUTH-ISSUE-01 · 向邮箱发送一次性验证码 / Send a one-time email code [上游数据 / Data source]：服务端必须核对此前专为该邮箱登录签发的挑战。 / Validation requires a challenge issued specifically for login at this address.
+- AUTH-ISSUE-01 · 为当前邮箱获取演示验证码 / Get a demo code for the current email [上游数据 / Data source]：服务端必须核对此前专为该邮箱登录签发的挑战。 / Validation requires a challenge issued specifically for login at this address.
 
 ### AUTH-SSO-01 · 以目录身份进入空间 / Enter a workspace through single sign-on
 
@@ -23744,27 +29626,27 @@ Mismatch → record failure. Valid challenge without workspace → deny business
 
 **功能定位与业务目标 / Business objective**
 
-复用企业身份服务验证员工身份，保持组织管理的认证与平台角色授权相互独立。
+选择演示目录身份进入其获准空间。当前流程检查本地账号及空间成员关系，不会跳转到企业身份提供方。
 
-Authenticate through the organization while keeping directory authentication separate from platform role grants.
+Enter an authorized workspace using a demo directory identity. The current flow checks a local account and its workspace membership, without redirecting to an enterprise identity provider.
 
 **前置条件与完整交互规则 / Prerequisites and interaction**
 
-使用当前提供方和映射身份发起认证，取消认证返回原登录页。目录身份已停用或成员资格已撤销均不能进入。
+点击登录前可切换身份，不生成会话；提交后只有样例目录身份或登记了目录映射的账号可继续，无可用空间时显示错误。
 
-Authenticate with the selected provider and mapped identity. Cancellations return to sign-in. A disabled identity or revoked membership cannot enter.
+Changing the selection does not sign in. On submit only a fixture directory identity or a directory-mapped account can proceed. An account with no accessible workspace receives an error.
 
 **数据变更与后端接口契约 / Data changes and API contract**
 
-由认证回调校验签名、受众、有效期及请求状态，再按提供方和主体查本地账号。将会话与获准空间绑定，不接受客户端传入角色。
+正式接入建议在认证回调验证签名、受众、有效期与请求状态，并以可信主体查成员资格。冻结版没有这段服务端回调；所属协议和接入方待产品确认。
 
-Validate signature, audience, expiry and request state at the authentication callback. Resolve the local account by issuer and subject, bind the session to an allowed workspace and ignore client-supplied roles.
+For production, validate signature, audience, expiry and request state at a trusted callback and resolve membership by verified subject. The frozen app has no such callback; protocol and provider remain undecided.
 
 **业务状态流程与领域对象关系 / State transitions and entity relationships**
 
-提供方拒绝 → 不签发会话；认证成功但映射缺失 → 提示联系管理员；账号与成员均有效 → 登录并记录提供方与登录时间。
+复测同一空间下的 Owner 和 Viewer：登录身份可以不同，空间设置与权限页仍需按成员角色单独检查。成功登录不授予额外管理权。
 
-Provider denial → no session. Valid assertion without mapping → request administrator assistance. Valid account and membership → sign in and record issuer and login time.
+Retest Owner and Viewer in the same workspace. Authentication may succeed for both, while settings and permission screens still enforce the current member role. Sign-in does not grant extra management rights.
 
 **关联需求 / Related requirements**
 
@@ -23961,3 +29843,229 @@ Sign-out clears the current session and its department identity mapping, then op
 **关联需求 / Related requirements**
 
 - AUTH-MAIL-01 · 账号邮箱 / Account email address [触发目标 / Opens]：需要再次登录时，邮箱登录从账号输入开始。 / A new email sign-in begins with the account address field.
+
+### PRF-SPACE-ENTER · 进入本人已加入的另一个空间 / Enter another workspace I belong to
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+在“我的组织”核对组织名和本人在那里承担的角色。当前空间不可重复进入；未接受的邀请不在此列表。
+
+My Organizations lists each workspace you have joined and your role there. The current workspace cannot be entered again; pending invitations are not memberships.
+
+**入口状态与点击交互 / Availability and activation**
+
+选择另一行后重新检查该账号在目标空间的成员资格并回到其目录。在原空间可读的客服集链接，不因同一账号切换空间而获得例外。
+
+Selecting a different row checks that account’s membership and opens the destination catalog. An address that opened the support dataset in the original workspace does not override access in the destination.
+
+**关联需求 / Related requirements**
+
+- PRF-TAB-04 · 处理发给我的空间邀请 / Open my workspace invitations [权限约束 / Access policy]：只有收件人接受有效邀请后，才出现新的组织成员关系。 / A new membership appears only after the recipient accepts a valid invitation.
+
+### NTF-CENTER-01 · 从铃铛打开完整通知中心 / Open the notification center from the bell
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+抽屉底部打开当前空间、当前账号的通知列表。打开列表不把未读项一并标为已读，也不代表作业已处理。
+
+The drawer footer opens this account’s notices in the active workspace. Opening the list neither marks every notice read nor resolves a failed job.
+
+**入口状态与点击交互 / Availability and activation**
+
+找个人空间邀请时，从账户菜单进入个人中心的“我的邀请”；通知筛选没有邀请类别。
+
+For a workspace invitation, open My Invitations in Profile from the account menu. Invitations are not a notification filter.
+
+**关联需求 / Related requirements**
+
+- PRF-TAB-04 · 处理发给我的空间邀请 / Open my workspace invitations [口径联动 / Related behavior]：处理收件人的邀请需要进入个人邀请列表。 / The personal invitation list owns recipient decisions.
+
+### SET-LICENSE-POOL · 从私有授权查看本地存储池 / Inspect private storage from the license page
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+年度授权中的席位和到期日描述当前组织。点“查看本地存储池”打开内网存储页，用于区分授权信息与本地资源配置。
+
+Seats and expiry on the annual license describe this organization. Open Private Storage leads to the local storage page, where resource configuration is separate from licensing.
+
+**入口状态与点击交互 / Availability and activation**
+
+此次跳转不续约、不扩席、不申请云版点数，也不自动执行网关自检。
+
+Navigation does not renew the license, add seats, request cloud credits or run a gateway probe.
+
+**关联需求 / Related requirements**
+
+- SET-LICENSE-01 · 查看私有部署的年度授权 / Inspect the private deployment license [口径联动 / Related behavior]：返回私有授权即可核对原席位与有效期。 / Return to the license to compare the original seats and expiry.
+
+### PRF-READ-SDK · 按当前范围查看 SDK 示例 / Inspect the SDK example for this scope
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+示例使用当前数据集、版本和子集；具体划分传 split，全部划分省略它。草稿示例显式允许读取草稿；此参数不能代替授权。
+
+The example uses the active dataset, version and subset. It passes split for one split and omits it for all splits. The draft flag is explicit and does not grant access.
+
+**入口状态与点击交互 / Availability and activation**
+
+切换到 SDK 标签只展示示例；不安装客户端、不签发凭据，也不增加请求记录。
+
+The SDK tab displays example code. It neither installs a client nor issues credentials or records a request.
+
+**关联需求 / Related requirements**
+
+- BRW-READAPI-01 · 查看当前范围的程序化读取方法 / Inspect programmatic access to the current scope [上游数据 / Data source]：浏览入口提供读取对象与定位。 / The browser supplies the dataset and scope.
+
+### PRF-READ-HTTP · 查看按版本分页读取的 HTTP 示例 / Inspect the versioned HTTP read example
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+用相同范围查看 items 路径、子集、划分和分页参数，凭证位置只展示占位符。
+
+Read the items path, subset, split and pagination parameters for the same scope. The credential is a placeholder.
+
+**入口状态与点击交互 / Availability and activation**
+
+查看或复制请求示例不发网络请求。此处列出的其他操作是示例，不是对应生产接口的可用性回执。
+
+Inspecting or copying the example sends no request. Other listed operations are examples, not evidence that a production endpoint exists.
+
+**关联需求 / Related requirements**
+
+- PRF-READ-SDK · 按当前范围查看 SDK 示例 / Inspect the SDK example for this scope [口径联动 / Related behavior]：两种示例使用同一数据集和版本。 / Both examples use the same dataset and version.
+
+### PRF-READ-DEMO · 模拟一次本地分页读取 / Simulate one local page read
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+点击后复查版本可读性。对当前子集和划分取最多 100 条未删除记录，按实际数据计算条数和字节数；展开只预览前两条。
+
+Recheck version access on click. Return up to 100 undeleted rows in the selected subset and split, count the actual rows and encoded bytes, and preview at most two rows.
+
+**入口状态与点击交互 / Availability and activation**
+
+成功时新增本地请求 ID，记录操作者、版本、划分和结果，不能将读者记成数据集负责人。权限已失效时不返回数据、不记成功。此操作不调用外部接口。
+
+Create a local request ID on success and record the caller, version, split and outcome. Do not attribute a reader’s request to the dataset owner. If access has expired, return no data and record no success. No external endpoint is called.
+
+**关联需求 / Related requirements**
+
+- SET-AUD-07 · 审计目标对象 / Audit target object [口径联动 / Related behavior]：空间审阅人可用该请求 ID 对照审计对象和执行结果。 / A workspace auditor can match the request ID to the audited object and outcome.
+
+### AUTH-FIRST-SPACE · 为注册账号创建第一个空间 / Create the first workspace for a new account
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+邮箱注册校验通过后，姓名与凭据暂存在本页。给新空间命名，才能以负责人身份开始管理成员。
+
+After email registration is validated, the page holds the new identity until a workspace is chosen. Name a new workspace to become its owner.
+
+**入口状态与点击交互 / Availability and activation**
+
+空白或与现有空间重名时留在此步，不创建账号。使用新名称提交后，按去除首尾空格的名称创建空间，将该邮箱记为 Owner，再进入空间。核对新空间的成员清单只含该负责人。
+
+Blank or duplicate names leave registration pending. Submit a fresh trimmed name to create the workspace and its Owner membership, then enter it. Check that the owner is the only initial member.
+
+**关联需求 / Related requirements**
+
+- AUTH-FIRST-INVITE · 用登记邮箱接受空间邀请 / Redeem a workspace invitation for the registered email [口径联动 / Related behavior]：已有邀请的同事走加入流程，无需另外创建空间。 / An invited colleague can join instead of creating another workspace.
+
+### AUTH-FIRST-INVITE · 用登记邮箱接受空间邀请 / Redeem a workspace invitation for the registered email
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+新同事用已验证的注册邮箱和邀请号对应的有效口令，加入发出邀请的空间并取得当初指定的角色。
+
+Use the verified registration email and the live code for an invitation to join its issuing workspace in the assigned role.
+
+**入口状态与点击交互 / Availability and activation**
+
+按邮箱、口令和待接受状态一起匹配。用不匹配邮箱或已撤销、过期、重发前的口令应留在当前页；成功后同一邀请变为已接受、邮箱进入成员清单，不能用它再次加入。
+
+Match email, code and pending status together. A mismatched email, expired or revoked invite, or a code from before renewal must leave the user here. Success accepts that invitation and adds one member; the code cannot be redeemed again.
+
+**关联需求 / Related requirements**
+
+- SET-INVITES-01 · 查看空间邀请记录 / Review workspace invitations [上游数据 / Data source]：管理员从邀请记录核对邮箱和当前状态。 / Administrators verify the email and status in the invitation ledger.
+
+### SET-INVITE-RENEW · 重发同一份待接受邀请 / Renew a pending invitation
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+同事未及时加入时，在原邀请记录上换发口令。管理员可以按同一邀请号核对处理结果。
+
+When a colleague has not yet joined, rotate the code on the original invitation and verify the outcome against the same invitation ID.
+
+**入口状态与点击交互 / Availability and activation**
+
+仅处理当前空间仍待接受的邀请。重发后到期时间为此刻起七天，旧口令失效；邮箱、角色、邀请号和占用席位数保持原值。复制后按新口令加入，检查原号成为已接受。
+
+Renew only a still-pending invite in the current workspace. Expiry moves to seven days from renewal and the old code stops working; email, role, invitation ID and reserved seats stay unchanged. Redeem the new code and check that the original invite becomes accepted.
+
+**关联需求 / Related requirements**
+
+- AUTH-FIRST-INVITE · 用登记邮箱接受空间邀请 / Redeem a workspace invitation for the registered email [触发目标 / Opens]：用新口令在注册后完成加入。 / Redeem the new code after registration.
+
+### SET-INVITE-REVOKE · 撤销未被接受的空间邀请 / Revoke an unaccepted invitation
+
+入口动作 / Entry action
+
+**功能说明 / Purpose**
+
+邀请对象或角色选错时，先收回仍待接受的邀请，再按需要发新邀请。
+
+Withdraw a pending invite when the recipient or role is wrong, before issuing a replacement.
+
+**入口状态与点击交互 / Availability and activation**
+
+按空间和邀请号复核待接受状态，再改为已撤销。记录留在邀请清单，可分配席位增加一席；原口令不能再加入。已加入成员须走成员移除流程。
+
+Recheck workspace, invitation ID and pending status before marking it revoked. Keep its ledger row, free the reserved seat and reject the old code. Use member removal for someone who already joined.
+
+**关联需求 / Related requirements**
+
+- SET-MEMBER-05 · 核对要移除的成员 / Review a member removal [口径联动 / Related behavior]：对已加入的人，先核对要移除的具体成员。 / For a joined account, verify the member before removal.
+
+### SET-AUD-FORWARD · 保存内网审计接收地址 / Save an internal audit receiver
+
+表单配置 / Form field
+
+**配置项说明 / Configuration**
+
+私有部署管理员登记 SIEM 接收地址，以便后续接入日志转发。演示只保存设置，不推送日志，也不会产生投递成功记录。
+
+A private deployment administrator can record a SIEM receiver for a future forwarding integration. The demo saves configuration locally and produces no delivery or delivery receipt.
+
+**输入校验与联动规则 / Validation and dependencies**
+
+展开日志转发：带用户名密码的 URL 或公网地址不能保存。改为不含凭据的内网 HTTP(S) 地址，有管理权限时可保存；重新打开审计页应读回新值，历史事件不变。
+
+Expand Log forwarding. A public URL or a URL containing credentials cannot be saved. With management rights, save an internal HTTP(S) address without credentials; reopen the audit page to find the same value and unchanged events.
+
+**写入字段定义 / Stored field**
+
+设置存放接收端 siem 字符串；CSV 另按当前筛选产生，保存此字段不代表导出过任何行。
+
+The siem string stores the receiver. CSV export separately uses the current filters; saving the address does not export any rows.
+
+**关联需求 / Related requirements**
+
+- SET-AUD-02 · 导出审计 CSV / Export audit CSV [口径联动 / Related behavior]：需要实际取得当前查询结果，可在审计页导出 CSV。 / Export CSV in the audit view to obtain the current result set.
