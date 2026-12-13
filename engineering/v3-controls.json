@@ -104,8 +104,8 @@
         "Hand dataset management responsibility from the current owner to a successor."
       ],
       [
-        "在更多操作中选择转移负责人，展示当前负责人、接管者与选填原因。仅负责人或租户管理员可确认；打开表单不会改变所有权。",
-        "Choose Transfer ownership to see the current owner, successor selector and optional reason. Only the owner or tenant administrator may confirm. Opening the form leaves ownership intact."
+        "在更多操作中选择转移负责人，展示当前负责人、接管者与选填原因。可读该集的空间 Owner 或有执行权的该集负责人可确认，普通管理者不可代办；打开表单不会改变所有权。",
+        "Choose Transfer ownership to see the current owner, successor selector and optional reason. Only a workspace Owner with read access or the dataset owner with run rights can confirm. A manager alone cannot. Opening the form leaves ownership intact."
       ]
     ],
     "links": [
@@ -1004,8 +1004,8 @@
         "In the pre-label wizard, choose the image input, object detection and a published ontology, then a model. Under Label Mapping, choose a definition in that version for each source class. If ontologies are combined, check which one owns the target."
       ],
       [
-        "以行人示例为例：person 对应 pedestrian 时，达到阈值的行人框保留；若选择“不采用此类目”，同一源类不产生候选框。有可选属性时先选目标类别，再选属性和值；更换类目会清空之前的属性和值。点击下一步确认；换映射后不能沿用旧试跑提交。",
-        "In the pedestrian example, person mapped to pedestrian retains boxes above the threshold. Ignoring person emits no candidate for that source class. Where attributes are available, select the class before the attribute and value; changing class clears both. Confirm with Next. After changing the mapping, rerun the trial before submitting."
+        "以行人示例为例：person 对应 pedestrian 时，达到阈值的行人框保留；若选择“不采用此类目”，同一源类不产生候选框。有可选属性时先选目标类别，再选属性和值；更换类目会清空之前的属性和值。点击下一步确认；换映射后不能沿用旧试跑提交。每行源类别与目标类别框居中对齐，属性和值放在目标框下方。",
+        "In the pedestrian example, person mapped to pedestrian retains boxes above the threshold. Ignoring person emits no candidate for that source class. Where attributes are available, select the class before the attribute and value; changing class clears both. Confirm with Next. After changing the mapping, rerun the trial before submitting. Center each source class against its target selector. Place optional attributes and values below the selector."
       ],
       [
         "映射属于当前运行的输出配置。教学候选 B01 可追溯到来源类、所选本体版本和目标定义；不会把模型输出名改写为全局词表，也不改历史预测。在定量评估中对齐预测与真值名称是另一项设置。",
@@ -1052,8 +1052,8 @@
         "Review the trial quote for the first 3 eligible samples, or all eligible samples if fewer. Cloud shows illustrative credits or BYOK for the chosen model; local compute and private annual licensing show their own billing basis."
       ],
       [
-        "未确认报价不能试跑或提交。切换 BYOK 会取消先前确认；确认试跑报价不代表全量批次已扣费。提交还要按全量合格样本重新核对费用。",
-        "Require acknowledgment before trial or submission. Switching BYOK clears the previous acknowledgment. Acknowledging a sample quote does not charge the full batch; submission checks the cost for all eligible samples."
+        "未确认报价不能试跑或提交。切换 BYOK 会取消先前确认；确认试跑报价不代表全量批次已扣费。提交还要按全量合格样本重新核对费用。更换输入、输出、模型、映射、阈值或请求参数后，即使报价数值相同，也必须重新确认。未知价的全量风险确认也要重新勾选。选中模型后在下方展示试跑条数和预估点数；无费率时标明未知。报价确认页分别核对试跑与全量费用。",
+        "Require acknowledgment before trial or submission. Switching BYOK clears the previous acknowledgment. Acknowledging a sample quote does not charge the full batch; submission checks the cost for all eligible samples. Reconfirm the estimate after changing inputs, output, model, mapping, threshold or request settings, even at the same total. Renew any acknowledgment of unknown full-run charges as well. Show the sample count and estimated credits below the chosen model. Mark an unavailable tariff as unknown. Review trial and full-run costs separately on the confirmation step."
       ],
       [
         "报价固定当前连接 ID、模型版本、修订及输入名单。未登记费率显示未知，不记模拟费用；BYOK 的平台点数为零，厂商费用另计且未核实。",
@@ -1084,8 +1084,8 @@
         "Use the confirmed input recipe, output definition and model for up to the first 3 eligible items. The ordinary model branch simulates outputs locally. HF inference uses a separate authorized request path; their receipts are not interchangeable."
       ],
       [
-        "需要执行权、可用连接、有效配置及已确认报价。修改输入、输出定义、本体模块组合或版本、模型或参数后，旧试跑不能用于新配置的全量提交。改模型或本体时，先重新确认类别或属性映射，再试跑至多 3 条；仅调高阈值也须重新试跑。试跑失败不提交全量；普通预览不写正式标注，配置变更不覆盖历史回执。",
-        "Require run rights, a usable connection, valid settings and an acknowledged quote. Changing inputs, the output definition, ontology module set or version, model, or parameters invalidates the earlier trial for full submission. After a model or ontology change, reconfirm the class or attribute mapping before previewing up to 3 items. Raising only the threshold still requires a new trial. A failed trial does not submit the full run. An ordinary preview writes no permanent annotations; earlier receipts remain available."
+        "需要执行权、可用连接、有效配置及已确认报价。修改输入、输出定义、本体模块组合或版本、模型或参数后，旧试跑不能用于新配置的全量提交。改模型或本体时，先重新确认类别或属性映射，再试跑至多 3 条；仅调高阈值也须重新试跑。试跑失败不提交全量；普通预览不写正式标注，配置变更不覆盖历史回执。返回上一步查看而不改配置时保留回执。试跑完成后焦点移到回执；全部失败时先纠正配置再试。普通文本摘要演示从输入中截取至多 120 个字符，不代表真实模型生成。",
+        "Require run rights, a usable connection, valid settings and an acknowledged quote. Changing inputs, the output definition, ontology module set or version, model, or parameters invalidates the earlier trial for full submission. After a model or ontology change, reconfirm the class or attribute mapping before previewing up to 3 items. Raising only the threshold still requires a new trial. A failed trial does not submit the full run. An ordinary preview writes no permanent annotations; earlier receipts remain available. Going back to inspect settings preserves an unchanged trial. Focus moves to the receipt on completion. If every sample fails, correct the setup and retry. The local text summary takes up to 120 characters from the input; it is not a model-generated summary."
       ]
     ],
     "links": [
@@ -1128,8 +1128,8 @@
         "Submit the locked eligible list in the current dataset, version and subset, not the entire browse table. Including previously labeled items creates a separate run without overwriting original sample fields."
       ],
       [
-        "新配置须先试跑；从已有方案执行可跳过试跑，但仍须有效方案、报价确认、执行权与可用连接。若连接修订已变化，旧预览不可用于提交。已执行的任务仅重试处理失败项时保留原配置与成功回执（含合法空）；结构异常须修正配置另建任务。",
-        "A new configuration requires a trial. A saved scheme may bypass the trial, but still requires valid settings, acknowledgment, rights and an available connection. A changed connection revision invalidates the trial for submission. When retrying processing failures on an existing task, keep its configuration and successful receipts, including valid empty results. Invalid output requires a corrected configuration in a new task."
+        "新配置须先试跑；从已有方案执行可跳过试跑，但仍须有效方案、报价确认、执行权与可用连接。若连接修订已变化，旧预览不可用于提交。已执行的任务仅重试处理失败项时保留原配置与成功回执（含合法空）；若需修改输出结构，请另建任务。未经修改的已保存方案可以直接运行；修改方案参数后按新配置重新试跑，旧回执不可授权这次运行。",
+        "A new configuration requires a trial. A saved scheme may bypass the trial, but still requires valid settings, acknowledgment, rights and an available connection. A changed connection revision invalidates the trial for submission. When retrying processing failures on an existing task, keep its configuration and successful receipts, including valid empty results. To change the output structure, create a new task. An unchanged saved scheme can run directly. After editing its parameters, run a new trial; the old receipt cannot authorize the modified run."
       ],
       [
         "记录选中数、跳过项、合格输入标识、输入配方、模型/连接快照、输出定义和所用方案版本。提交按钮前展示版本/子集/划分、选中及跳过数、全量条数和本次预估；回执分别记录最多 3 条的实际试跑报价（未试跑则标明）和所有合格样本的费用。",
@@ -1164,8 +1164,8 @@
         "Choose a compatible model from built-ins, registered services or authorized HF connections. Identify a custom service by version and connection name; identical display labels cannot determine the target."
       ],
       [
-        "任务或数据集改变时重新核对候选。失效 HF 或已保存但当前不可用的选择可作为禁用项提示重新连接，不能据此提交。表单锁定时不允许换模型。",
-        "Recheck choices on task or dataset change. An unavailable HF connection or previously saved model may remain as a disabled choice prompting reconnection; it must not authorize submission. A locked form cannot switch models."
+        "任务或数据集改变时重新核对候选。失效 HF 或已保存但当前不可用的选择可作为禁用项提示重新连接，不能据此提交。表单锁定时不允许换模型。模型与服务在选择器中识别；将鼠标悬停在连接详情上，或用键盘聚焦，可查看连接标识、修订与调用地址。",
+        "Recheck choices on task or dataset change. An unavailable HF connection or previously saved model may remain as a disabled choice prompting reconnection; it must not authorize submission. A locked form cannot switch models. Identify the model and service in the selector. Hover over or focus Connection details to inspect the connection ID, revision and endpoint."
       ],
       [
         "运行配置需区分内置模型、普通连接标识以及 HF 的连接和模型标识。选择本身不验证远端，也不创建新的服务。",
@@ -1224,8 +1224,8 @@
         "Bring a previously validated combination of inputs, outputs and model to a new batch without rebuilding the mapping."
       ],
       [
-        "打开可复用方案列表。已有编辑草稿时，先确认是否放弃参数；保留本次选择的样本。选中方案后仍需核对适用范围再提交。",
-        "Open the reusable scheme library. Ask before discarding an edited setup and retain the selected samples. Selecting a scheme still requires checking its scope before submission."
+        "只列出本批所需字段都有可用值的兼容方案。已有编辑草稿时，先确认是否放弃参数；保留本次选择的样本。选中方案后仍需核对适用范围再提交。",
+        "List only compatible schemes whose required fields have values in the selection. Ask before discarding an edited setup and retain the selected samples. Selecting a scheme still requires checking its scope before submission."
       ]
     ],
     "links": [
@@ -1280,8 +1280,8 @@
         "Specify the work, such as locating objects in an image or transcribing audio into timed text. This determines the required input and output."
       ],
       [
-        "仅列子集字段能够支持的任务；更换任务时优先保留兼容主字段，否则选择兼容字段，并重新检查模型服务、默认本体和输出定义。",
-        "Offer tasks supported by the subset schema. On change, keep the primary field if compatible, otherwise select a compatible field and reassess the service, default ontology and output definition."
+        "仅列子集字段能够支持的任务；更换任务时优先保留兼容主字段，否则选择兼容字段，并重新检查模型服务、默认本体和输出定义。先按本次选择检查实际有值的字段。只在道路子集追加一条文本、只选这条时，空图片列不能让目标检测成为默认任务。更换任务仍保留可组合的输入及顺序。刚导入就打开配置时，成功通知和异常通知都要保留在抽屉之外，不能挡住标题、取消或下一步。",
+        "Offer tasks supported by the subset schema. On change, keep the primary field if compatible, otherwise select a compatible field and reassess the service, default ontology and output definition. Check populated fields in this selection. A lone text import in a road subset cannot default to detection just because the schema has empty image columns. Keep compatible inputs in order when switching tasks. When setup opens immediately after import, keep success and error notices outside the drawer, clear of the title, Cancel and Next."
       ],
       [
         "把任务类型与输入配方保存在预标注运行上；任务不同的已有标注不能用于本次跳过判断。",
@@ -1312,12 +1312,16 @@
         "Specify which columns of a sample are model inputs and where a result box, entity span or time range must point."
       ],
       [
-        "至少保留一个兼容主字段。转写、视频检测等专用任务单选资源；多图检测逐字段处理并关联各自原图。允许组合的任务可附加上下文。",
-        "Keep at least one compatible primary field. Dedicated tasks such as transcription and video detection use one resource; multi-image detection yields separate results for each image. Other supported tasks may add context."
+        "至少保留一个兼容主字段。转写、视频检测等专用任务单选资源；多图检测逐字段处理并关联各自原图。允许组合的任务可附加上下文。不展示与任务无关或整批为空的字段。输入完整数统计每个所选字段均有有效值的样本；部分缺失不静默缩小名单，按样本或图片字段返回失败。若只有一个可用字段，直接列出名称和类型，不显示勾选框或数量。仅在缺失时提示完整输入数。",
+        "Keep at least one compatible primary field. Dedicated tasks such as transcription and video detection use one resource; multi-image detection yields separate results for each image. Other supported tasks may add context. Hide incompatible columns and those empty across the selection. Complete inputs have a usable value in every selected field. Keep partially missing items on the list and report missing inputs per item or image field. If only one field is usable, show its name and type without a checkbox or count. Report completeness only when inputs are missing."
       ],
       [
         "按顺序保存字段名及类型；缺失值按样本报告，不把有效数值零或布尔假当作缺失。",
         "Store ordered field names and types. Report absent inputs per sample without treating numeric zero or Boolean false as missing."
+      ],
+      [
+        "单独导入文稿.txt，第一行「今天在路口看见一辆红车。」，第二行「车停在树下。」。从「查看本次写入」勾选唯一一条，发起预标注，核对预览 ID 等于回执的输出 ID，正文依次包含两行原文。若出现旧样本，返回核对批次和勾选范围。",
+        "Import 文稿.txt alone. Its first line is “今天在路口看见一辆红车。” and its second is “车停在树下。”. Open the items written by this import, select the only item and start pre-labeling. Verify the preview ID against the receipt output ID and both original lines in order. If older items appear, recheck the batch and selection."
       ]
     ],
     "links": [
@@ -1328,6 +1332,24 @@
           "在允许组合的任务中，字段类型和名称决定输入如何序列化。",
           "For composable tasks the field names and types determine input serialization."
         ]
+      ]
+    ],
+    "sectionHeadings": [
+      [
+        "输入和标注对象",
+        "Inputs and annotation targets"
+      ],
+      [
+        "可选字段及缺失值",
+        "Eligible fields and missing inputs"
+      ],
+      [
+        "保存字段顺序",
+        "Preserve field order"
+      ],
+      [
+        "两行文稿如何核对",
+        "Check a two-line document"
       ]
     ]
   },
@@ -1344,8 +1366,8 @@
         "Place instructions or a question before the content they refer to so one row reaches the model in the intended reading order."
       ],
       [
-        "与上方相邻字段交换位置，首项不提供可执行的上移动作。保留所选字段和主定位字段，重新生成预览。",
-        "Swap with the preceding field. The first field cannot move up. Keep membership and primary location field intact and refresh the preview."
+        "仅一个字段时隐藏排序操作。与上方相邻字段交换位置，首项不提供可执行的上移动作。保留所选字段和主定位字段，重新生成预览。",
+        "Hide ordering controls for a single field. Swap with the preceding field. The first field cannot move up. Keep membership and primary location field intact and refresh the preview."
       ]
     ],
     "links": [
@@ -1368,8 +1390,8 @@
     ],
     "sections": [
       [
-        "将补充材料排在主要内容之后，不必删除字段再重新勾选。",
-        "Put supplementary material after the primary content without removing and reselecting a field."
+        "至少选择两个字段后，可将补充材料排在主要内容之后，不必删除字段再重新勾选。",
+        "With two or more fields, place supplementary material after the primary content without removing and reselecting a field."
       ],
       [
         "与下一字段交换，末项禁用。修改本次配置顺序，不重排子集的原始字段，也不修改其他样本。",
@@ -1400,12 +1422,12 @@
         "Choose between text sections labeled with field names and a structured object that preserves names and value types."
       ],
       [
-        "只在支持组合的任务中提供。切换格式刷新当前样本预览；图像作为附件，不把图片地址误作普通正文。",
-        "Offer this setting only for composable tasks. Refresh the sample preview on change. Provide images as attachments rather than substituting their addresses as prose."
+        "只在支持组合的任务中提供。切换格式刷新当前样本预览；图像作为附件，不把图片地址误作普通正文。仅当两个或以上字段需要组合时，才显示排序和格式。单字段直接预览原值；多字段切回单字段时取消拼接，再加字段可恢复草稿中的格式。多图独立检测不做拼接。",
+        "Offer this setting only for composable tasks. Refresh the sample preview on change. Provide images as attachments rather than substituting their addresses as prose. Only show ordering and encoding for two or more fields that are combined. Preview a single value directly. Removing the other fields stops composition; adding them back restores the draft format. Independent image detection does not concatenate images."
       ],
       [
-        "将格式与有序字段一起写入运行的输入定义。重新判断重复结果时，须区分同一批字段的不同编码。",
-        "Persist the encoding alongside ordered fields in the run’s input definition. Distinguish different encodings of the same fields when checking for previous results."
+        "将格式与有序字段一起写入运行的输入定义。重新判断重复结果时，须区分同一批字段的不同编码。新建单字段方案和运行采用原值，预览和请求不额外包裹字段名或 JSON；恢复历史运行保留原请求。",
+        "Persist the encoding alongside ordered fields in the run’s input definition. Distinguish different encodings of the same fields when checking for previous results. New single-field schemes and runs use the raw value, without field labels or a JSON wrapper in the preview or request. Resuming a historical run keeps its original request."
       ]
     ],
     "links": [
@@ -1432,8 +1454,8 @@
         "Choose whether to avoid duplicate inference or produce new results for samples already processed."
       ],
       [
-        "关闭时跳过输出和输入定义相同的已有有效结果；打开后恢复这些样本的资格。调整时立即重算本次应处理数。",
-        "When off, skip samples with usable results for the same input and output definitions. Turning it on restores those samples to eligibility and updates the execution count."
+        "关闭时跳过输出和输入定义相同的已有有效结果；打开后恢复这些样本的资格。调整时立即重算本次应处理数。仅在输出定义有效且本批已有匹配结果时提供此选项，标明可重处理条数。更换输入或输出后重新匹配，默认仍跳过。",
+        "When off, skip samples with usable results for the same input and output definitions. Turning it on restores those samples to eligibility and updates the execution count. Offer this option only after defining the output and finding usable matches. Show how many items can be reprocessed. Recheck matches after input or output changes, and skip by default."
       ],
       [
         "保存运行的重复处理选项和被跳过的样本标识。重新处理另存结果，不能抹去原标注。",
@@ -1500,8 +1522,8 @@
         "Display skipped samples for this batch; show zero when reprocessing is enabled. A failed earlier attempt alone never qualifies as reusable."
       ],
       [
-        "在同一版本、子集、任务、主字段、有序输入及输出定义下匹配有效结果。切片任务还应比对切分方式与指定切点，再按样本去重。",
-        "Match usable results on version, subset, task, primary field, ordered recipe and output definition. For segmentation also compare method and explicit cut points, then deduplicate sample identifiers."
+        "在同一版本、子集、任务、主字段、有序输入及输出定义下匹配有效结果。切片任务还应比对切分方式与指定切点，再按样本去重。单字段按原值匹配，不因为旧平台方案保留了无效的组合格式而重复执行。",
+        "Match usable results on version, subset, task, primary field, ordered recipe and output definition. For segmentation also compare method and explicit cut points, then deduplicate sample identifiers. Match single fields by raw value. An unused composition preference in an older platform scheme should not trigger duplicate work."
       ]
     ],
     "links": [
@@ -1528,8 +1550,8 @@
         "Show how many samples the task will actually receive instead of treating the selection total as the execution volume."
       ],
       [
-        "以样本条数展示。为零时解释现有结果已覆盖本批，阻止无工作量的提交；多图调用次数另列。",
-        "Display samples. At zero, explain that prior results cover the selection and block an empty submission. Show image-field calls as a separate quantity."
+        "以样本条数展示。为零时解释现有结果已覆盖本批，阻止无工作量的提交；多图调用次数另列。输出定义完成后再显示跳过数和应处理数。选好本体后重新匹配；全部命中时可以勾选重新处理，或更换输出定义。",
+        "Display samples. At zero, explain that prior results cover the selection and block an empty submission. Show image-field calls as a separate quantity. Show skip and eligible counts only once the output is defined. Match again when an ontology is selected. If every item matches, enable reprocessing or change the output."
       ],
       [
         "在有效选择清单内排除本次跳过的标识。执行固定该名单，后续浏览页改筛选不会改变已提交运行。",
@@ -2464,11 +2486,23 @@
         "Pass with the member count when at least one member exists. At zero, block and state the requirement to add a sample."
       ],
       [
+        "有执行权限的管理员可从零条提示进入当前草稿的导入页。完成至少一条有效写入后重新打开检查，核对新修订并再次确认；取消导入不创建发布版。",
+        "With run access, a manager can start an import into this draft from the empty-state notice. After a successful write, reopen review and acknowledge the new revision. Canceling import creates no release."
+      ],
+      [
         "检查当前草稿完整成员清单的长度，而不是当前分页的可见行数或历史版本样本总量。",
         "Check the complete draft manifest length, not visible page rows or a historical version’s sample total."
       ]
     ],
     "links": [
+      [
+        "OVW-IMPORT-01",
+        "opens",
+        [
+          "导入补充的是此草稿的成员，完成后再重检。",
+          "Import adds members to this draft before the next review."
+        ]
+      ],
       [
         "OVW-FREEZE-02",
         "source",
@@ -3832,6 +3866,104 @@
     ]
   },
   {
+    "id": "QUAL-DIST",
+    "archetype": "filter",
+    "title": [
+      "核对测量分布和命中分母",
+      "Check measurement distributions and denominators"
+    ],
+    "sections": [
+      [
+        "指标卡只列本次勾选项。选卡或切换分布指标都读取同一回执。连续值按可测样本升序，P50 和 P95 取从零起算的 round((n−1)×p) 项，均值为总和除以 n。24 个等宽分箱左闭右开，末箱含最大值，同值集中在一箱。",
+        "Cards show executed checks only. Switching cards or metrics reads the same receipt. With n measured items sorted ascending, P50 and P95 use zero-based round((n−1)×p); mean is sum/n. The 24 equal bins include their left edge and only the final right edge. Ties share one bin."
+      ],
+      [
+        "输入上下限或拖动滑块，两端都包含，橙色表示命中。4 条测得 0、8、8、未知，区间 [8,8] 为 2/3，未知状态为 1/4；全不可测时不显示伪零。展开明细按 ID 核对全部输入，修改区间不产生扫描。",
+        "Bounds and sliders are inclusive. Orange marks hits. For 0, 8, 8 and unknown, [8,8] yields 2/3; Unknown uses 1/4. No measurements means no fabricated zero. Expand details to check every input by ID. Editing bounds does not start a scan."
+      ]
+    ],
+    "links": [
+      [
+        "QUAL-HITS",
+        "opens",
+        [
+          "按同一阈值回查样本，核对分布是否对应原成员。",
+          "Trace this interval back to individual IDs."
+        ]
+      ],
+      [
+        "DISC-FIX",
+        "opens",
+        [
+          "交接当天命中时冻结成员，不让次日扫描改变名单。",
+          "Freeze today’s hits for handoff before the next scan."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "DUP-REVIEW",
+    "archetype": "workflow",
+    "title": [
+      "复核相同字段与保留决定",
+      "Review equal values and retention decisions"
+    ],
+    "sections": [
+      [
+        "先核对回执中的方法、字段和运行号。输入 A、B、C、D 中 A 和 B 同值、C 唯一、D 空白，得 1 组、组内 2/4、无依据 1。默认 A 保留、B 待复核；C 保留，D 为未知。展开查看当时的原值与可用分类、划分或来源。",
+        "Check method, field and run ID. With A=B, C unique and D blank, one group covers 2/4 and one lacks evidence. A is retained by default, B awaits review, C stays and D is unknown. Expand the group for original values and available class, split or source."
+      ],
+      [
+        "管理者在当前草稿选 B 并保存后，dup.is_kept 为 false 的只有 A；若两条用途不同，选整组保留则两条都为 true。改选另存新回执；未提交时禁止交接，切换回执放弃临时修改。旧范围、修订不符或非生效结果不能改选。",
+        "A manager retaining B in the active draft leaves only A with dup.is_kept=false. Keep all sets both true for distinct uses. Saving creates a new receipt. Pending changes block handoff and are discarded on receipt switch. Changed scope, revision or inactive outputs prevent edits."
+      ],
+      [
+        "道路草稿 day 的 240 张图按 weather 精确比较，三组各 80 张。每组默认保留首张，待复核 3 × 79 = 237 张。天气相同的图可能拍到不同路口。第一组选「整组保留」并保存，再浏览未保留项，只剩 2 × 79 = 158 张。原来的 240 张都还在。",
+        "Compare weather exactly across the 240 day images in the road draft. Each of three groups has 80 images. Keeping the first in each leaves 3 × 79 = 237 for review. The same weather can occur at different intersections. Keep the entire first group, save and browse the remaining 2 × 79 = 158 candidates. All 240 originals remain."
+      ],
+      [
+        "近似文本在本机把相邻字符对散列到 48 维并比较余弦。阈值 0.95 时若 AB=0.97、BC=0.96、AC=0.90，按 A、B、C 顺序仅 AB 成组。最低分来自组内所有对；近似及前缀只可保存复核名单，不生成淘汰标记。",
+        "Local text similarity hashes adjacent characters into 48 dimensions and uses cosine. At 0.95, AB=.97, BC=.96, AC=.90 in A,B,C order groups AB only. The minimum covers all pairs. Similarity and prefix leads can be saved for review but never mark records for removal."
+      ]
+    ],
+    "links": [
+      [
+        "DUP-MODE",
+        "source",
+        [
+          "先确定是否有完整比对依据，再解释保留标记。",
+          "The comparison method determines whether retention flags exist."
+        ]
+      ],
+      [
+        "DISC-FIX",
+        "opens",
+        [
+          "固定未保留 ID 供同事复核，原始数据不变。",
+          "Freeze non-retained IDs for review without changing source records."
+        ]
+      ]
+    ],
+    "sectionHeadings": [
+      [
+        "同值、唯一值和缺失值",
+        "Equal, unique and missing values"
+      ],
+      [
+        "改选后何时生效",
+        "When retention changes take effect"
+      ],
+      [
+        "为什么还要复核 158 张图",
+        "Why 158 images still need review"
+      ],
+      [
+        "近似分组的限制",
+        "Limits of approximate groups"
+      ]
+    ]
+  },
+  {
     "id": "QUAL-RECEIPT",
     "archetype": "filter",
     "title": [
@@ -3952,12 +4084,12 @@
     ],
     "sections": [
       [
-        "打开设置只切换检查方式。精确比对生成可追溯的正式字段；文本前缀只生成候选回执。两者均不移出成员。",
-        "Opening settings only selects a check. Exact comparison produces traceable formal fields; text prefixes produce candidate receipts only. Neither removes members."
+        "打开设置只切换检查方式。已发布版本不可执行精确写回，草稿精确比对生成可追溯的正式字段；前缀及本地近似只生成候选回执。任何方式均不移出成员。",
+        "Opening settings only selects a check. Published versions block exact writeback. Exact comparison on a draft produces traceable formal fields; prefix and local similarity checks produce review candidates only. No check removes members."
       ],
       [
-        "有管理权的草稿用户可在当前精确组中比较原值，另行确认改选一个保留成员；改选保存为新结果，旧运行不变。",
-        "A draft manager can inspect originals in a current exact group, select one representative and confirm a new result. The old run remains unchanged."
+        "有管理权的草稿用户可在当前精确组中比较原值，另行确认保留一条或整组；改选保存为新结果，旧运行不变。",
+        "A draft manager can inspect originals in a current exact group, keep one or all and confirm a new result. The old run remains unchanged."
       ]
     ],
     "links": [
@@ -4449,6 +4581,20 @@
           "Open this job’s members and check the two separate annotation values and source locations."
         ]
       ]
+    ],
+    "sectionHeadings": [
+      [
+        "列的去向与重名冲突",
+        "Column destinations and name conflicts"
+      ],
+      [
+        "区分真值与预标注",
+        "Ground truth versus pre-labels"
+      ],
+      [
+        "核对新增与按 ID 补写",
+        "Verify additions and updates by ID"
+      ]
     ]
   },
   {
@@ -4492,8 +4638,8 @@
         "Direct the batch to an existing or new subset of the writable draft, establishing membership."
       ],
       [
-        "更换子集后清除旧映射并重新指定适用划分。新建目标应校验名称唯一；只读发布版本不得接收追加。",
-        "Changing target clears stale mappings and resets the split to a valid choice. Check uniqueness for new subsets and reject writes to immutable releases."
+        "更换目标子集后返回字段确认，按新目标重新映射和预检。新子集名称不得与已有名称或编号相同。发布版本只读。",
+        "Changing subsets returns to field review and reruns mapping and preflight for the new target. A new subset must not reuse a name or ID. Released versions are read-only."
       ],
       [
         "已有数据集：版本设置确认后回到来源步骤，标题显示实际草稿；根据该草稿重新核对子集与划分。例：道路 V1.1 发布后明确建 V1.2，任务只记录 V1.2 的目标。提交时目标已发布则拒绝建任务，不改投新草稿。仅从目录新建数据集时，最终确认才建立数据集、V1.0 草稿及 default 子集；同时确认首批导入才生成任务。",
@@ -4524,8 +4670,8 @@
         "Choose between sending new members to a single split and assigning them by a reproducible ratio."
       ],
       [
-        "固定方式要求选本子集的一个划分；比例方式显示训练、验证、测试比例与随机种子，不能同时套用固定划分。",
-        "For fixed assignment select one split of the target subset. Ratio mode exposes train, validation and test shares and a seed instead of a fixed split."
+        "已有子集没有训练、验证、测试中的任何划分时，只能指定单一划分。按比例时三项不能全为零；在当前页修改后重新预检。",
+        "Use a single split when an existing subset has no train, validation or test split. Ratio shares cannot all be zero. Correct them on this page to rerun preflight."
       ],
       [
         "新子集按 train、validation、test 三个比例分配；已有子集只允许向已定义的划分分配正数份额。先按最大余数确定各自条数，再按种子分配成员。只追加字段时保留原成员划分。",
@@ -4744,8 +4890,8 @@
         "Allow correction of the source, pairing or mappings before submission while retaining still-applicable choices."
       ],
       [
-        "按实际经过的步骤返回，跳过免配对来源不需要的步骤；处理或预检未结束时不得重入并修改名单。",
-        "Follow the actual path, skipping pairing for sources that do not need it. Block re-entry while processing or preflight is outstanding."
+        "结构化清单从字段确认直接返回来源。文件预览返回来源后仍可加减文件；不改输入时保留映射和选择。解析或预检期间请等待完成。",
+        "From structured records, Back returns from field mapping to the source. From file preview, Back allows further additions and removals. Unchanged inputs retain mappings and choices. Wait for parsing or preflight to finish."
       ]
     ],
     "links": [
@@ -4808,8 +4954,8 @@
         "Proceed to field mapping after determining how source files form records."
       ],
       [
-        "没有组成样本、存在未解决的冲突或空映射时阻止继续；通过后使用实际配对结果作为映射输入。",
-        "Block when no samples form or unresolved collisions or empty mappings remain. Pass the reviewed pairing output into mapping."
+        "没有样本、仍有阻断冲突或来源字段名无效时不能继续。只保留已核对的预览行进入字段映射。",
+        "Block an empty batch, unresolved collisions or invalid source field names. Map only the reviewed preview rows."
       ]
     ],
     "links": [
@@ -4864,8 +5010,8 @@
         "Freeze validated inputs and destination in a traceable job that can continue after leaving the page."
       ],
       [
-        "仅在可写草稿、权限有效、预检完成且问题已解决时允许提交；没有可写项时，仅明确的全部跳过批次可提交跳过回执。",
-        "Require a writable draft, valid authorization, completed checks and no unresolved blockers. An empty write set is accepted only as an explicitly all-skipped receipt."
+        "提交前确认仍有来源、目标可写、配对结果和补充目标有效。若权限、目标修订或成员变化，应停止提交并重新预检。没有可写项时只允许明确的全部跳过回执。",
+        "Before submission, verify the input, writable destination, groups and update matches again. Stop for a new preflight if access, revision or membership changes. With no writable items, only an explicit all-skipped receipt is allowed."
       ],
       [
         "在用户确认时核对是否仍是预检时的可写草稿和修订。其他标签页已发布、修改版本资料、移动成员或新提交导入时，应拒绝旧预检并提示重新核对。固定来源、映射、目标版本、子集、划分与排除名单，分配任务标识，防止重复提交生成两批成员。记录逐行成功、失败与跳过。",
@@ -6192,6 +6338,10 @@
     ],
     "sections": [
       [
+        "例：V1.0 发布时许可未设置，后来在数据集资料中首次补设 CC-BY-4.0 并锁定。再次导出 V1.0 时，dataset_card.md 保留发布时的「未设置」，manifest.json 的 license 写 CC-BY-4.0。公开分享按当前许可和来源授权确认校验；下载还要有读取与导出权。旧归档不改写。",
+        "Example: V1.0 was released without a license. Later, assigning CC-BY-4.0 to the dataset locks it. A new export of V1.0 keeps the unset release value in dataset_card.md and records CC-BY-4.0 in manifest.json under license. Public sharing checks the current license and source authorization acknowledgment. Downloads require read and export rights. Existing archives stay unchanged."
+      ],
+      [
         "声明使用与再分发数据时适用的许可，为管理员决定是否公开提供依据。",
         "Declare terms for use and redistribution so administrators can assess whether public access is permissible."
       ],
@@ -6212,6 +6362,24 @@
           "开放对外访问前必须确认许可证和来源授权。",
           "Enabling public access requires license and source authorization checks."
         ]
+      ]
+    ],
+    "sectionHeadings": [
+      [
+        "补设许可后再导出旧版",
+        "Export an older release after assigning a license"
+      ],
+      [
+        "许可适用范围",
+        "License scope"
+      ],
+      [
+        "何时锁定",
+        "When the license locks"
+      ],
+      [
+        "提交时复核",
+        "Recheck on save"
       ]
     ]
   },
@@ -7104,8 +7272,8 @@
         "Identify the present owner separately from the acting administrator, successor and other managers."
       ],
       [
-        "只读显示实际负责人，不能因由租户管理员代办就显示为管理员本人。",
-        "Show the actual owner read-only, even when a tenant administrator is performing the transfer."
+        "可读该集的空间 Owner 代办交接时，仍展示数据集本身的负责人。例：林悦替周明办理交接，原负责人显示周明。",
+        "When a workspace Owner with read access acts on behalf of the dataset owner, show the latter. If Lin handles a transfer for Zhou, Zhou remains the displayed outgoing owner."
       ],
       [
         "从所选数据集的有效所有权记录读取，不从账户昵称或当前登录角色推断。",
@@ -7168,8 +7336,8 @@
         "Identify the person who will take ownership responsibility for this dataset."
       ],
       [
-        "按姓名和账号标识选择当前仍能管理此数据集的成员；Viewer 和原负责人不在候选内。提交前接管人若已降为 Viewer，保留原负责人。",
-        "Select a current managing member by name and account identifier. Exclude viewers and the incumbent. If the chosen member becomes a viewer before confirmation, retain the original owner."
+        "选择当前负责人以外、已加入本空间且账号有效的该集管理者。接管人须有执行权；即使是空间 Owner，也不能仅凭角色接管。若提交前降为 Viewer，保留原负责人。",
+        "Select another active member who manages this dataset and can run jobs. The workspace Owner role alone does not qualify. If the successor becomes a Viewer before submission, retain the existing owner."
       ],
       [
         "提交时用该成员的身份替换数据集所有者，不改变样本归属、存储目标或租户。",
@@ -7232,8 +7400,8 @@
         "Transfer responsibility for the selected asset from its incumbent owner to one eligible managing member."
       ],
       [
-        "复核操作者权限、目标资产和接管资格，变更所有权并保留交接原因；不迁移原件或修改版本内容。",
-        "Recheck actor authority, target identity and successor eligibility, then change ownership and retain the transfer reason. Do not migrate objects or modify version contents."
+        "提交时再核对双方资格。成功后记录数据集、操作人、前后负责人和时间，原因留空也记一笔。保留已有协作者，不移动原件或改写版本。",
+        "Recheck both parties on submission. Record the dataset, actor, outgoing owner, successor and time even if the reason is blank. Keep collaborators, files and versions intact."
       ]
     ],
     "links": [
@@ -8536,12 +8704,12 @@
         "Quantify writes for the batch and distinguish unwritten source entries from records added to the dataset."
       ],
       [
-        "普通批次显示成功数和本批输入总数；数据湖同步单列写入和跳过，两者均明确标注单位。",
-        "Show successful writes and submitted input count for standard imports. For lake synchronization label writes and skips separately."
+        "已处理数为成功、失败和执行跳过之和，分母是提交时应处理的记录数。预检去重和主动排除都不进分母。回查本次写入只列成功的输出 ID。",
+        "Processed items include writes, failures and execution skips. Divide by the number submitted for processing. Exclude preflight duplicates and manual exclusions from the denominator. Only successful output IDs appear in the batch view."
       ],
       [
-        "成功数只取已提交写入的记录；跳过数来自同步回执。不得把跳过加进成功数或当作格式错误。",
-        "Count committed records as successes. Read skips from the synchronization receipt; never count a skip as a write or automatically classify it as malformed."
+        "提交 3 条，写入 2 条、执行时发现同一来源 ID 跳过 1 条，进度为 3/3，成功仍为 2。若提交前已排除同一条，另两条都写入，进度为 2/2，执行跳过为 0。数据湖预检已去掉所有重复时没有待写记录，单列预检去重数量。",
+        "Submit three records. If two are written and one duplicate source ID is skipped during execution, progress is 3/3 and writes remain 2. Exclude that record before submission and the two writes yield 2/2 with zero execution skips. If lake preflight removes every duplicate and leaves nothing to write, show the preflight count separately."
       ]
     ],
     "links": [
@@ -8552,6 +8720,20 @@
           "出现数量差异时从此批次详情追查输入处理原因。",
           "Use the batch receipt to investigate discrepancies in counts."
         ]
+      ]
+    ],
+    "sectionHeadings": [
+      [
+        "本批实际写入量",
+        "Actual writes"
+      ],
+      [
+        "处理进度的分母",
+        "Progress denominator"
+      ],
+      [
+        "同一条记录在提交前后剔除的区别",
+        "Excluding before submission versus skipping during execution"
       ]
     ]
   },
@@ -8620,16 +8802,16 @@
     ],
     "sections": [
       [
-        "区分每个文件各成一条、多个文件配成一条，以及按已知身份补充已有样本。",
-        "Distinguish one sample per file, several paired files per sample and attachment to an existing sample identity."
+        "一份两行的 TXT 仍是一条样本，预览保留换行。两个无关的普通文本各自成条；一组同名图文或左右图可合成一条。",
+        "A two-line TXT is one item with its line break preserved. Unrelated text files remain separate. An image and caption sharing a name, or left and right views, can form a single item."
       ],
       [
-        "只有文件型输入需要选择；结构化清单直接按记录解析。补充已有样本需有可匹配的目标子集，不能隐式改为创建新身份。",
-        "Offer for file inputs; structured manifests are read as records. Appending needs a target subset and must not silently create identities for unmatched files."
+        "只有多个可分组文件才显示配对。补充已有样本要求已确认字段的目标子集，且文件名去掉扩展名后至少能唯一命中一条未删除的样本。只列可命中的 ID、纯数字编号或文本字段；跳过已有值，保留原划分。",
+        "Offer pairing only for multiple groupable files. Updating requires an existing subset with confirmed fields and at least one file stem matching a single live item. List only matching IDs, numeric item numbers or text fields. Preserve nonempty values and original splits."
       ],
       [
-        "在导入准备配置保存组织方式。它决定成员构造方法，不等同于目标版本的写入策略。",
-        "Store the organization mode in import preparation. It determines row construction, separately from the target version’s write strategy."
+        "文件增删后重新判断可用方式。提交时重算配对或命中结果；若目标已变化，不能把未命中的补充改作新增样本。",
+        "Reassess available modes when files change. Recompute pairs or target matches before submission. A changed target must never turn an unmatched update into a new item."
       ]
     ],
     "links": [
@@ -8656,8 +8838,8 @@
         "Determine which images, captions or other files belong to the same logical sample without relying on upload order."
       ],
       [
-        "支持按文件主干、目录、捕获键或已提供的清单配对；没有配对清单时不提供该选项。改变规则立即重算缺配与冲突。",
-        "Offer filename stem, directory, captured key or a supplied manifest. Hide the manifest choice without a manifest and recompute missing and conflicting matches on change."
+        "有子目录才可按目录分组。按文件名时可忽略 _left、_right 等后缀，按正则时采用捕获值。调整会重算分组及冲突。清单中引用的文件跟随所在记录，不另外成条。",
+        "Folder grouping needs subdirectories. Stem matching can ignore suffixes such as _left and _right. Regex matching uses the captured value. Changes recalculate groups and conflicts. Referenced files belong to their manifest records and do not create extra items."
       ],
       [
         "保存规则类型及其参数；同一配对键形成候选样本，再按来源字段映射填入各列。",
@@ -8728,8 +8910,8 @@
         "Focus the preview on groups needing repair instead of reviewing every complete sample."
       ],
       [
-        "勾选仅收窄预览行，不能排除实际准备导入的完整样本，也不改变统计分母；取消恢复当前预览。",
-        "Limit the preview only. Do not exclude complete rows from import or change count denominators. Clear the option to restore the preview."
+        "先从全部候选行筛出缺配和阻断冲突，再最多显示 50 条。筛选本身不改变提交数量；选择跳过缺配才移除这些行。",
+        "Filter all candidate rows for missing fields or blocking conflicts before showing up to 50. The filter alone never changes the submission count. Skipping incomplete items removes them."
       ]
     ],
     "links": [
@@ -8884,12 +9066,12 @@
         "Count groups containing materials for all expected source fields before any write to the dataset."
       ],
       [
-        "按组显示条数，零表示没有配齐的组。字段齐全仍可能存在同一字段的多文件冲突，须另看冲突项。",
-        "Report a group count, including zero. A field-complete group may still have multiple files in one field; check conflict counts separately."
+        "缺少右图的组单独计入缺配。同一列有两个文件时，先解决冲突，再计入完整组。",
+        "A missing right view counts as a partial group. If two files compete for a field, resolve the collision before counting the group as complete."
       ],
       [
-        "每个分组键若没有缺失预期字段则计一条，与预览显示了多少行无关。",
-        "Count one per grouping key with no missing expected fields, independently of the preview limit."
+        "按配对键计数，排除缺字段和仍然阻断的组，不受预览条数限制。",
+        "Count grouping keys without missing fields or blocking collisions, independent of the preview limit."
       ]
     ],
     "links": [
@@ -9008,8 +9190,8 @@
     ],
     "sections": [
       [
-        "决定保留不完整但仍有价值的样本，还是仅将字段齐备的行交给后续导入。",
-        "Choose whether to retain useful incomplete samples or continue only with field-complete groups."
+        "有缺字段的组时才显示。即使选择跳过，仍可改回保留。",
+        "Shown only for incomplete groups. You can restore them after choosing to skip them."
       ],
       [
         "保留时缺失列为空，不填造内容；跳过时整组不进入下一步。两种处理均不能隐去原始缺配计数。",
@@ -9040,8 +9222,8 @@
     ],
     "sections": [
       [
-        "明确无法配对的来源是否仍有独立样本价值，避免无声丢弃或硬塞入错误组合。",
-        "Decide whether unmatched files are useful on their own instead of silently dropping them or forcing a false pairing."
+        "只有规则未能为文件提取配对键时才显示。调整规则后重新计数，全部匹配时收起。",
+        "Shown only when a file has no pairing key. Changing the rule recounts unmatched files and hides this choice when all match."
       ],
       [
         "非清单配对可选跳过或独立成条。独立成条时保留该文件自身映射，不从其他样本补齐字段。",
@@ -14100,6 +14282,10 @@
     ],
     "sections": [
       [
+        "道路回件另存为 ground_truth_external_review。若 240 张只有两张回件，以它作参考且预测覆盖全部时只能评价 2 张；另外 238 张是参考不可用。切回 gt_detections 才是原真值口径。取消绑定时不能把预测当真值，可转到难例挖掘按分歧或置信度另建任务。",
+        "Road returns use ground_truth_external_review. Two returns among 240 frames with full prediction coverage permit only two comparisons; 238 lack references. Choose gt_detections for original truth. With no reference, do not assume predictions are correct; open Hard Cases for a new confidence or disagreement run."
+      ],
+      [
         "统计页的红车框只能说明检测器报出了什么。需要定量判断时，在评估页先核对范围（当前筛选或子集全部），选目标 screenshot，分别选 gt_detections 和任务 PRE-ROAD-001。用同一版本、样本和图像资源配对；另一摄像头 screenshot_right 即使同样有框也不能拼过来。参考若也是模型结果，只能作为示例对照。",
         "Red-vehicle statistics describe what the detector returned. To quantify error, choose filtered members or the entire subset in Evaluation, set screenshot as the target and pair gt_detections with PRE-ROAD-001 by version, sample and image resource. Boxes on screenshot_right cannot stand in for the target camera. A model-produced reference supports only an example comparison."
       ],
@@ -14232,6 +14418,10 @@
     ],
     "sections": [
       [
+        "清空或超出 0.10–0.95 时暂停计分和保存，覆盖仍按材料可用性统计；恢复 0.50 后重新核对矩阵。",
+        "Blank or outside 0.10–0.95 pauses scoring and saving, not material coverage. Restore 0.50 to recheck the matrix."
+      ],
+      [
         "规定预测框必须与同类真值框重合到什么程度，才算一次正确定位。",
         "Set how closely a predicted box must overlap a ground-truth box of its class to count as a correct localization."
       ],
@@ -14259,6 +14449,10 @@
       "Set minimum detection confidence"
     ],
     "sections": [
+      [
+        "0 表示不过滤低分预测；清空不能当作 0。空值或超出 0–1 时禁用保存，恢复 0.25 后按当前映射重新计算。",
+        "Zero retains low scores; blank is not zero. A blank or out-of-range value outside 0–1 prevents saving. Restore 0.25 to recompute with the current aliases."
+      ],
       [
         "模拟按指定置信度保留检测结果，评估精确率与召回率的取舍。",
         "Assess the precision–recall tradeoff when suppressing detections below a chosen confidence."
@@ -15112,6 +15306,10 @@
     ],
     "sections": [
       [
+        "无独立真值时，确认表示值得继续复核或标注。即使 A 给出车辆、B 给出行人，仍不能只凭分歧判错。保存人工决定后再勾选需要精标的道路主图；确认数与已经回流的成员数分别计算。",
+        "Without independent truth, confirmation indicates review or labeling value. A car from A and a pedestrian from B do not tell you which is wrong. Save decisions before selecting road images for labeling. Confirmations and returned members are counted separately."
+      ],
+      [
         "道路 #43 的已映射红车 P1→R1 不能确认为红车漏检。对 #46，应先核对左侧远处红车 R3 和唯一的行人预测 P1→R4，再写明理由、确认。缺预测或参考的另一张图即使也在“待复核”中，也不能保存为真难例。待复核是工作状态，不是错误类型。",
         "On road #43 the mapped red car prediction P1 matches R1; do not confirm a red-car miss. On #46 verify the distant red car R3 on the left against the sole prediction, pedestrian P1→R4, before giving a reason and confirming. Another pending frame with missing prediction or reference cannot be saved as a confirmed case. Pending is a work status, not a type of error."
       ],
@@ -15143,6 +15341,18 @@
       ]
     ],
     "sectionHeadings": [
+      [
+        "无真值时确认什么",
+        "Confirmation without ground truth"
+      ],
+      [
+        "红车对照：043 与 046",
+        "Red car comparison: 043 and 046"
+      ],
+      [
+        "改判与解除送修",
+        "Changing a decision or lifting a hold"
+      ],
       [
         "选择人工去向",
         "Choose the review outcome"
@@ -15440,6 +15650,10 @@
       [
         "合并计数后求分数",
         "Compute F1 after pooling counts"
+      ],
+      [
+        "四条参考为什么只计三条",
+        "Why only three of four references count"
       ]
     ]
   },
@@ -15972,6 +16186,160 @@
       [
         "能回读什么",
         "What the settings establish"
+      ]
+    ]
+  },
+  {
+    "id": "DISC-RANK",
+    "archetype": "workflow",
+    "title": [
+      "从筛选交集进入命中画布",
+      "Plot only ranked matches within filters"
+    ],
+    "sections": [
+      [
+        "先按版本、子集、划分、关键词和普通条件缩小候选，再核对目标非空、索引成员及可用签名。筛选后 8 条，其中 6 条有向量，排除其中 1 个参考，最多返回 3 条时覆盖为 6/8，最多展示 3 条。分数筛选还可能减少结果。",
+        "Version, subset, split, keywords and ordinary filters narrow candidates first. Check nonblank inputs, index membership and available signatures. With 6 indexed among 8 filtered and one indexed reference excluded, Top 3 shows at most 3; coverage remains 6/8. Score filters may reduce hits further."
+      ],
+      [
+        "本地文本搜图使用字段和描述线索模拟排序，图片参考使用本地特征，不是模型置信度。缺少参考向量先补建或移除参考；零命中时检查条件，不回退全量。仅查看命中传递当前 ID 上限，与画布可用成员取交集。普通画布入口仍按子集和划分打开。",
+        "Local text-to-image ranking uses field and caption cues; image examples use simulated features, not model confidence. Index or remove missing references. Zero hits never fall back to all rows. Plot results only caps the canvas at current result IDs intersected with available members. The standalone canvas uses subset and split."
+      ]
+    ],
+    "links": [
+      [
+        "CAN-OMIT-01",
+        "opens",
+        [
+          "命中但没有坐标时，在未显示明细中核对原因。",
+          "Inspect omissions when a hit lacks coordinates."
+        ]
+      ]
+    ],
+    "sectionHeadings": [
+      [
+        "索引覆盖与返回上限",
+        "Index coverage and result limit"
+      ],
+      [
+        "画布能收到哪些成员",
+        "Which members reach the canvas"
+      ]
+    ]
+  },
+  {
+    "id": "DISC-ADD",
+    "archetype": "entry",
+    "title": [
+      "提交圈选并核对新增成员",
+      "Commit a preview and verify additions"
+    ],
+    "sections": [
+      [
+        "框选产生临时名单，可在右侧逐条取消。已选 A、B，圈中 B、C、D，再取消 C，提交只新增 D。翻页不把同页其他成员加入；重复点击不重复计数。",
+        "Box selection creates a preview. Uncheck individual rows on the right. Given A,B already selected, preview B,C,D and remove C: only D is added. Paging never selects neighboring rows. Repeated additions do not double count."
+      ],
+      [
+        "提交后查看可见已选。筛选隐藏 A 时，页面仍保留 A、B、D，固定可见已选仅包含 B、D。要处理全部选择先清除筛选核对。",
+        "After committing, inspect visible selections. Hiding A leaves A,B,D selected on the page, but saving visible selections includes only B,D. Clear filters to review the full selection."
+      ]
+    ],
+    "links": [
+      [
+        "CAN-BOX-01",
+        "source",
+        [
+          "框选的边界决定临时成员。",
+          "Box boundaries define the preview."
+        ]
+      ],
+      [
+        "DISC-FIX",
+        "opens",
+        [
+          "跨次复用须再保存，临时选择不等于固定名单。",
+          "Save explicitly to reuse the selection later."
+        ]
+      ]
+    ],
+    "sectionHeadings": [
+      [
+        "取消和去重",
+        "Exclusions and duplicates"
+      ],
+      [
+        "筛选隐藏的选择",
+        "Selections hidden by filters"
+      ]
+    ]
+  },
+  {
+    "id": "DISC-FIX",
+    "archetype": "workflow",
+    "title": [
+      "按成员 ID 保存固定名单",
+      "Save a fixed list by member ID"
+    ],
+    "sections": [
+      [
+        "接着复核道路 day 的 158 张未保留项，用文本「行人」搜索，覆盖 158/158，取前 20 条。只把命中带进画布，框选全部，在右侧第二页取消 road_000083，再加入当前选择。没有其他勾选时，固定可见已选并命名 Ref19。",
+        "Search the 158 remaining road day candidates with the query “行人” (pedestrian). Coverage is 158/158. Plot only the top 20 matches, select all on the canvas, uncheck road_000083 on page two of the preview, then add to selection. With no prior selection, save visible selections as Ref19."
+      ],
+      [
+        "刷新重开 Ref19，核对 19/19，重新选择这 19 条并确认加入。导出已选样本，解压后逐行对照 day.jsonl：19 个不同 ID 应与名单完全相同，且不含 road_000083。改为子集全部会扩大范围。",
+        "Reopen Ref19 after refresh, verify 19/19, select all 19 again and confirm. Export selected samples. The 19 distinct IDs in day.jsonl must match the list exactly and exclude road_000083. Exporting the whole subset expands the scope."
+      ],
+      [
+        "质量命中、重复复核及画布可见已选都可生成固定名单。核对版本、子集、划分、来源和去重 ID；取消 B 后保存 A、C，刷新后从数据浏览的筛选与排序 → 已保存视图重开，仍只有 A、C。打开时清空旧勾选，交接前再核对并选择。",
+        "Save quality hits, duplicate review candidates or visible canvas selections. Check version, subset, split, source and distinct IDs. Uncheck B and save A,C. After refresh reopen in Browse → Filter & sort → Saved views. Only A,C remain. Prior checkmarks clear; verify and select before handoff."
+      ],
+      [
+        "需管理权限；本机同子集最多五个视图。空名单、空名、重名不能保存；空间不足时保留弹窗供重试。固定的是成员，不复制内容；成员移出当前范围时显示可见数与原数，不自动补位。普通视图重放条件。",
+        "Management access is required. The local subset holds five views. Empty lists, blank names and duplicate names cannot be saved. Storage failure keeps the dialog open. Membership is fixed, not contents; unavailable IDs reduce visible counts without replacement. Ordinary views replay conditions."
+      ]
+    ],
+    "links": [
+      [
+        "BRW-SAVED-01",
+        "opens",
+        [
+          "从已保存视图按名称重开并核对来源和成员。",
+          "Reopen by name to verify source and members."
+        ]
+      ],
+      [
+        "HX-SCOPE",
+        "opens",
+        [
+          "核对导出是否只含所选的 19 条。",
+          "Check that only the 19 selected items are exported."
+        ]
+      ],
+      [
+        "DUP-REVIEW",
+        "source",
+        [
+          "核对 158 张的来源。",
+          "Trace the 158 candidates."
+        ]
+      ]
+    ],
+    "sectionHeadings": [
+      [
+        "从 20 条命中留下 19 条",
+        "Keep 19 of 20 matches"
+      ],
+      [
+        "重开名单并核对下载",
+        "Reopen and reconcile the download"
+      ],
+      [
+        "名单来源与勾选状态",
+        "List sources and selection state"
+      ],
+      [
+        "保存限制与成员移出",
+        "Save limits and unavailable members"
       ]
     ]
   },
@@ -17283,6 +17651,10 @@
       "Open prediction label mapping"
     ],
     "sections": [
+      [
+        "提示中列出当前配对材料内未见同名参考的预测类别。缺少同名类也可能是本次范围里没有该类真值，不应为提高匹配数强制映射。仅映射车辆 car→car 时为 35/48/94，映射行人后才是 68/15/61。",
+        "The warning lists predictions without same-name references in the paired sample. A class may simply be absent here; never force aliases to increase matches. Mapping only 车辆 car to car yields 35/48/94 TP/FP/FN. Also map the pedestrian alias to get 68/15/61."
+      ],
       [
         "在两个来源使用不同标签命名时，为本次评价建立预测与参考的同义对应。",
         "Reconcile naming differences between the two sources for this evaluation."
@@ -19832,8 +20204,8 @@
     ],
     "sections": [
       [
-        "恢复同一子集先前保存的查询范围，用相同条件复查新增或修订过的样本。",
-        "Restore a query saved for this subset and recheck new or revised samples under the same conditions."
+        "普通视图重放查询。固定名单按版本、子集、划分和原始 ID 重开，不纳入新增样本；打开时清空旧选择，再筛选只缩小名单。",
+        "Ordinary views replay queries. A fixed list reopens by version, subset, split and original IDs, excluding new arrivals. Opening clears old selections; further filtering narrows the list."
       ],
       [
         "选中命名视图后载入其查询与展示配置；选全部数据清除当前视图查询。字段条件仍有未应用草稿时阻止切换，提示先应用或取消；新建与管理选项各自打开视图管理。",
@@ -20804,12 +21176,12 @@
     ],
     "sections": [
       [
-        "从使用者能访问的本地文件准备一次导入，可提交记录文件或有配对关系的媒体目录。",
-        "Prepare an import from files available to the user, including record files and directories of paired media."
+        "本地可选文件、文件夹或一个 ZIP。普通文本按文件保存；CSV、JSON、JSONL 与 Parquet 按记录读取。",
+        "Select files, a directory, or one ZIP. Plain text produces one item per file. CSV, JSON, JSONL and Parquet produce one item per record."
       ],
       [
-        "第一步点击本地来源后显示文件、文件夹和格式选择。选择来源本身不写入草稿；已有读取或映射工作时，按向导的更换来源确认处理，不能把旧预览作为新来源的校验结果。",
-        "Selecting Local in step one exposes file, folder and format controls. Choosing a source writes no draft rows. If a read or mapping already exists, use the source-change confirmation and never treat the old preview as validation of the new source."
+        "第一步点击本地来源后选择文件或文件夹，读取后核对识别结果。选择来源本身不写入草稿；已有读取或映射工作时，按向导的更换来源确认处理，不能把旧预览作为新来源的校验结果。",
+        "Select files or a folder first, then review detected structure. Choosing a source writes no draft rows. If a read or mapping already exists, use the source-change confirmation and never treat the old preview as validation of the new source."
       ]
     ],
     "links": [
@@ -20872,8 +21244,8 @@
         "Select objects in an authorized bucket or container while preserving references to originals, without first downloading large files to the user’s computer."
       ],
       [
-        "点击后进入连接与对象范围选择，只提供启用、已核对且有可读位置的来源。用户尚未选择对象时不能用其他桶的旧回执继续。切换至此不会改变桶的访问权限。",
-        "Open connection and object-scope selection. Offer only enabled, verified sources with a readable location. Do not accept an old receipt from another bucket before objects are selected. Entering this mode changes no storage grants."
+        "先选可读连接与文件再检查。按读到的记录结构和已授权的媒体关系判断，不按后缀猜测。独立媒体可在检查后校正解析方式；更换连接或路径清空识别和手工选择。需要本地原件时改用上传。",
+        "Select a readable connection and files first. Check actual record structure and granted media relationships, not extensions. Adjust parsing for independent media after the check. Changing connections or paths clears detection and overrides. Upload locally when original bytes are needed."
       ]
     ],
     "links": [
@@ -20900,8 +21272,8 @@
         "Select a group of individual files for record parsing or pairing in the organization step."
       ],
       [
-        "点击打开支持多选的系统文件选择器。确认后以本次选择替换待读清单，显示读取结果或具体失败文件；单批超过 20 GB 时要求拆分或改用对象存储。取消选择不提交任务。",
-        "Open a multi-file system picker. Confirming replaces the pending file selection and yields a read receipt or a specific failing filename. Above 20 GB per batch, request a smaller batch or object storage. Cancelling submits nothing."
+        "再次选择会追加文件，同路径替换；取消选择保留原批次。移除或替换文件后重新读取，清除旧配对、排除名单和预检。本地单批上限 20 GB；ZIP 单独选择，压缩前后各不超过 128 MiB，最多 5000 个成员，保留空标签，跳过 __MACOSX 和 .DS_Store。",
+        "Additional selections extend this batch and replace matching paths. Cancel leaves it intact. Removing or replacing a file invalidates grouping, exclusions and preflight. Limit each batch to 20 GB. Choose a ZIP alone, up to 128 MiB both compressed and expanded and 5,000 members. Preserve empty labels; skip __MACOSX and .DS_Store."
       ]
     ],
     "links": [
@@ -20947,21 +21319,21 @@
     "id": "IMP-FMT-01",
     "archetype": "field",
     "title": [
-      "数据集格式（可选）",
-      "Dataset format (optional)"
+      "从来源判断一条数据的边界",
+      "Identify what makes one item"
     ],
     "sections": [
       [
-        "文件夹可能是分类目录，也可能是图像与掩码配对；允许上传前指定行业格式，以消除这种歧义。",
-        "A folder may encode classes or contain image/mask pairs. Allow an explicit dataset format before upload to disambiguate."
+        "先选文件，再看原件数量与候选条数。TXT 文稿即使多行也只成一条；CSV 表头不成条；JSONL 一行一个对象。ZIP 是封装，展开后按成员解析；TAR 需核对成员与样本键，不能只看后缀。",
+        "Choose files first. Compare file and candidate counts. A multiline TXT is one item; skip CSV headers and read JSONL objects by line. Inspect ZIP members and TAR keys before interpreting a package."
       ],
       [
-        "本地文件与对象存储默认自动识别；仓库来源读取仓库元信息，不显示此选项。单选项按五组组织，只列当前阶段开放的格式。选择掩码提示同名配对，选择目录分类提示目录名用作标签；普通表格和原始媒体继续自动读取。",
-        "Default local and object-store sources to auto-detection. Repository metadata supplies the format for repository imports, so omit the selector there. Group available standards into five families and expose only enabled formats. Masks require matching stems; class folders contribute labels. Read ordinary tables and raw media automatically."
+        "试选 stereo.zip：三张图先按文件预览，下一步才按左右后缀分组。普通图片目录不生成类别。LeRobot 按 meta/info.json 和索引解释；医疗包必须走脱敏检查。未知文件留在清单供移除或替换，不产生托管回执。",
+        "Try stereo.zip. Preview three files before grouping left and right views. Folders do not imply labels. LeRobot uses metadata and indexes; medical imports require de-identification checks. Unsupported files stay in the selection for correction without a storage receipt."
       ],
       [
-        "ImportDraft.format (enum)：auto 或选定的标准格式键，如 coco、tree、mask。保存的是解析约定，不改变源文件扩展名或媒体类型。",
-        "ImportDraft.format (enum) is auto or a selected standard key such as coco, tree or mask. It changes parser selection, not source extensions or media types."
+        "recognizeBatch → SourcePicker：container 表示封装，members 为数据成员数，k 为本次解释；records、locations 与 problems 按来源对应。先校验路径与可读内容，再交给专用解析器。",
+        "recognizeBatch → SourcePicker: container describes packaging, members counts data files and k selects interpretation. Preserve alignment across records, locations and problems. Check paths and readable content before specialized parsing."
       ]
     ],
     "links": [
@@ -20969,9 +21341,23 @@
         "IMP-FMT-02",
         "context",
         [
-          "读取后沿用同一组选项纠正解析；修改必须使条数与字段预览一起更新。",
-          "Reuse the same format choices after reading; correcting a format changes both counts and fields."
+          "有第二种合理解释时复核候选。",
+          "Review alternatives when more than one interpretation fits."
         ]
+      ]
+    ],
+    "sectionHeadings": [
+      [
+        "文件、封装与候选条数",
+        "Files, containers and candidate counts"
+      ],
+      [
+        "核对压缩包中的成员",
+        "Check archive members"
+      ],
+      [
+        "识别结果如何交给向导",
+        "Recognition data passed to the wizard"
       ]
     ]
   },
@@ -20979,21 +21365,21 @@
     "id": "IMP-FMT-02",
     "archetype": "field",
     "title": [
-      "切换解析格式",
-      "Change detected format"
+      "复核本批识别",
+      "Review the interpretation"
     ],
     "sections": [
       [
-        "当自动识别结果不符合文件组织方式时，不必重新选择文件即可纠偏。",
-        "Correct a misidentified package without selecting the files again."
+        "只在当前材料能支持多种读法时提供更改入口。图片目录可选择上一级目录作为类别；根目录散图不猜标签。对象来源只使用授权范围实际支持的解释。",
+        "Offer changes only when the selection supports alternatives. Use the immediate parent as a class only by choice. Loose images imply no label. Remote options depend on authorized evidence."
       ],
       [
-        "回执显示格式、条数和已知标注数。只在可重读的来源显示纠偏控件。用同一批 images/ 与 masks/ 文件从掩码切换到目录分类时，应把配对样本改为各目录的分类成员，并更新预览；无效格式提示缺少的结构，不沿用旧的成功回执。",
-        "Show detected format, record count and annotation count when known. Offer correction only for rereadable sources. Switching paired images/masks to class folders rebuilds folder-labeled members and field previews. On an incompatible format show the missing structure rather than stale success."
+        "选择 cats/a.png 与 dogs/a.png 所在目录；展开更改识别，应用文件夹分类，检查两个 category 和两条路径。恢复自动后，分类列应消失。",
+        "Select a folder containing cats/a.png and dogs/a.png. Apply folder labels and compare both category values and paths. Restore detection to remove the class column."
       ],
       [
-        "ImportDraft.format (enum) 保存修改后的格式；解析预览的 records (array) 是重新组织后的样本，problems (array) 按源文件记录失败原因。纠偏不会提交导入，也不会修改既有数据集成员。",
-        "ImportDraft.format (enum) stores the corrected parser. Preview records (array) are rebuilt members and problems (array) report source-level errors. Correction neither submits an import nor modifies existing membership."
+        "保留 File 选择，切换解释时废弃上一次 run，清空字段映射、配对、排除与预检。失败时停留在来源，禁止沿用上一次样本。",
+        "Keep selected files. Invalidate the previous run, mappings, pairing, exclusions and checks. On failure stay at source and never reuse prior items."
       ]
     ],
     "links": [
@@ -21001,9 +21387,325 @@
         "IMP-FMT-01",
         "source",
         [
-          "上传前与识别后必须使用同一套可用格式，避免出现无法重选的值。",
-          "Pre-upload and correction selectors share the available standard formats."
+          "返回本批识别证据和数量。",
+          "Return to the evidence and counts."
         ]
+      ]
+    ],
+    "sectionHeadings": [
+      [
+        "何时可以更改识别",
+        "When interpretation can change"
+      ],
+      [
+        "用父目录作为类别",
+        "Use parent folders as classes"
+      ],
+      [
+        "更改后哪些结果要重做",
+        "What must be recomputed"
+      ]
+    ]
+  },
+  {
+    "id": "IMP-SAMPLE-EVIDENCE",
+    "archetype": "field",
+    "title": [
+      "抽看本批代表样本",
+      "Inspect representative items"
+    ],
+    "sections": [
+      [
+        "按顺序跨批选取最多五条，短批全部展示；路径、行或样本键用于复核。这里显示候选输入，目标约束在提交前检查。",
+        "Show up to five spaced items across the selection, all items for shorter batches. Trace paths, rows or keys. These are candidates; target validation follows."
+      ],
+      [
+        "打开文件和样本详情核对截断字段；进入配对后，以保留或跳过策略重新统计，再展开异常。SampleRows 仅读取 bundle.records，不另造示例。",
+        "Expand the manifest for truncated values. After pairing, recount with the chosen keep or skip rule and inspect issues. SampleRows reads bundle.records without synthetic examples."
+      ]
+    ],
+    "links": [
+      [
+        "IMP-MANIFEST",
+        "context",
+        [
+          "追到原始成员。",
+          "Trace original members."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "IMP-INTERPRET",
+    "archetype": "field",
+    "title": [
+      "确认冲突的记录或配文",
+      "Resolve competing interpretations"
+    ],
+    "sections": [
+      [
+        "对话与偏好混排时，通用记录保留所有列；选专用解释会逐行检查对应必需字段。图片同名数字文本可能是框也可能是配文，确认后才可继续。",
+        "For mixed conversation and preference rows, generic records preserve all columns. Specialized choices validate their required fields per row. Confirm whether numeric text next to an image means boxes or a caption."
+      ],
+      [
+        "试选包含 messages 与 chosen/rejected 的两行 JSONL。按原字段读取应保留两行；选 SFT 时第二行应报缺失消息。不要把自定义 JSON 当作 COCO。",
+        "Try two JSONL rows with messages and chosen/rejected respectively. Keep both as generic fields; with SFT, report missing messages on row two. Do not assume custom JSON is COCO."
+      ]
+    ],
+    "links": [
+      [
+        "IMP-FMT-02",
+        "context",
+        [
+          "在本批调整解释。",
+          "Adjust this selection."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "IMP-RESET-AUTO",
+    "archetype": "field",
+    "title": [
+      "撤销本次解释",
+      "Undo the interpretation"
+    ],
+    "sections": [
+      [
+        "恢复自动会重新读取当前选择；若仍有冲突，应再次等待确认。不会撤销已经提交的任务。",
+        "Re-read the current selection. If ambiguity remains, ask again. Submitted jobs remain intact."
+      ],
+      [
+        "选择分类后恢复自动，再添加一个文件；确认旧的 category、映射和预检结果均不存在。",
+        "Restore auto-detection after applying folder labels. Add a file and verify that category, old mappings and checks are gone."
+      ]
+    ],
+    "links": [
+      [
+        "IMP-FMT-01",
+        "source",
+        [
+          "重新核对样本边界。",
+          "Verify item boundaries again."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "ROAD-FILTER",
+    "archetype": "filter",
+    "title": [
+      "交叉筛选复核候选与排序",
+      "Filter and order review candidates"
+    ],
+    "sections": [
+      [
+        "结果状态说明本次是否能评分；复核去向读取人工决定，没提交过的为待复核；候选信号只表示系统发现的线索。选择疑似错标看高置信冲突，其他有效评价排除此类冲突；双源分歧任务改为查看命中分歧规则的成员。三者与已应用的阈值取交集。",
+        "Result status describes scorability. Review outcome uses saved decisions, defaulting to pending. Candidate signals are clues: inspect high-confidence conflicts, or other evaluated items without them. For dual predictions, inspect rows meeting the disagreement rule. Filters intersect with the applied cutoff."
+      ],
+      [
+        "在 043、044、046 三条回查结果中，两条确认后按确认筛选剩 044、046。漏检数优先时 046 的 3 框排在 044 的 2 框之前；改 ID 升序先看 044。对象 F1 越低越难，同分按 ID 排，未评分在难度序末尾。清除阈值不重置人工去向、信号、状态或排序。",
+        "Filter three reviewed rows to the two confirmed items, 044 and 046. Hardest first places 046 (three misses) before 044 (two); ascending ID reverses them. Lower object F1 ranks harder. Ties use ID and unscored items come last by difficulty. Clearing the cutoff retains outcome, signal, status and sort."
+      ]
+    ],
+    "links": [
+      [
+        "ROAD-SELECT",
+        "opens",
+        [
+          "先核对筛选后的条数，再决定是否跨页选择。",
+          "Check the filtered count before selecting across pages."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "ROAD-SELECT",
+    "archetype": "entry",
+    "title": [
+      "勾选单条或全部筛选结果",
+      "Select rows or all filtered results"
+    ],
+    "sections": [
+      [
+        "勾选单行按样本 ID 切换。加入全部筛选结果按 ID 去重追加全部页，含未评分和排除项，不等于当前命中指标或本页 50 条。若有 52 条且已选其中 2 条，追加后这组仍为 52 条。空结果不能追加。",
+        "Toggle an individual ID or add all filtered pages, including unscored and excluded rows. This differs from scored hits and the 50-row page. Adding 52 results with two already selected leaves 52 distinct IDs in that group. Empty results cannot be added."
+      ],
+      [
+        "精标名单只取筛选内已勾选、人工确认、无送修限制且尚无回流的当前修订。批量查看或导出候选材料不自动具备这层限制，也不会替代复核决定。",
+        "A labeling batch uses only selected, filtered, confirmed, current revisions without holds or returns. Browsing or exporting candidate material does not imply these checks or replace the review decision."
+      ]
+    ],
+    "links": [
+      [
+        "ROAD-SEND",
+        "opens",
+        [
+          "核对符合条件的 ID 与跳过量后再生成。",
+          "Verify eligible IDs and skips before generating a batch."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "ROAD-EVAL",
+    "archetype": "entry",
+    "title": [
+      "从难例任务检查已有预测",
+      "Inspect existing predictions from Hard Cases"
+    ],
+    "sections": [
+      [
+        "先核对范围和预测来源。道路 V1.1 / day 从检索命中的 20 条进入时默认只评这 20 条。复算前点「更改范围」→「子集全部（240 条）」。首次打开 screenshot 默认使用 YOLO26，240 张可评，TP/FP/FN 为 566/40/111。保持 screenshot 和独立真值 gt_detections，切换预测到 PRE-ROAD-001，覆盖变为 45/240。切换不发起推理，返回时请重新核对当前来源。",
+        "Check the scope and prediction source. Entering Road V1.1 / day from 20 search results limits evaluation to those 20 by default. To reproduce the example, choose Change scope → Entire subset (240). The initial YOLO26 field on screenshot covers all 240 frames with 566/40/111 TP/FP/FN. Keep screenshot and the independent gt_detections reference. Switching to PRE-ROAD-001 gives 45/240 coverage without running inference. Check the active source again when returning."
+      ],
+      [
+        "若无独立真值，不把两次预测的差异当成错误。返回难例挖掘，按低置信度或双源分歧检查候选。即使人工决定值得精标，也不能据此计算错误率。",
+        "Without independent truth, disagreement is not proof of error. Return to Hard Cases to prioritize low confidence or disagreement. Selecting an item for labeling does not establish an error rate."
+      ],
+      [
+        "已保存的双映射评估中，点 car 行的漏检 47，按样本去重得到 34 张。勾选 043、044、046 从评估回查，核对三张合计 TP 2、FP 0、FN 7，再提交。043 有其他漏检，不代表红车漏检。",
+        "In the saved two-alias evaluation, drill into the 47 car misses: 34 distinct frames. Select 043, 044 and 046 for review. Verify 2 TP, 0 FP and 7 FN across the three before submitting. Other misses in 043 do not mean its red car was missed."
+      ]
+    ],
+    "links": [
+      [
+        "EVL-PRED-01",
+        "source",
+        [
+          "换来源会改变可配对成员和计数。",
+          "Changing sources changes paired membership and counts."
+        ]
+      ],
+      [
+        "MIN-ORIGIN-01",
+        "opens",
+        [
+          "按来源范围重算所选证据。",
+          "Replay selected evidence against its source scope."
+        ]
+      ]
+    ],
+    "sectionHeadings": [
+      [
+        "核对预测来源",
+        "Check the prediction source"
+      ],
+      [
+        "没有独立真值时",
+        "Without independent ground truth"
+      ],
+      [
+        "从 47 个漏检框回查 34 张图",
+        "Trace 47 missed boxes to 34 images"
+      ]
+    ]
+  },
+  {
+    "id": "ROAD-SEND",
+    "archetype": "workflow",
+    "title": [
+      "生成精标名单与取回原批次",
+      "Create and retrieve a labeling batch"
+    ],
+    "sections": [
+      [
+        "道路主图正式检测任务中，核实红车后将 043 排除；确认需要复查的 044、046，分别写理由并保存。勾选三条，筛选内选中 3，跳过 1，名单只有 044、046。待复核、排除、送修或已有回件不进入新批。切换筛选会改变本次可选范围，不会扩张旧批。",
+        "In a formal road detection run on the main image, exclude 043 after checking its red car. Save separate reasons for confirming 044 and 046. Select all three: three in filter, one skipped and only 044 and 046 in the batch. Pending, excluded, held or returned items stay out. Changing filters affects new selections only."
+      ],
+      [
+        "需要可管理草稿、运行和导出权限。生成时核对修订，固定 batch_id、run_id、父版本、子集、划分、本体和每行 item_id、revision、asset、note。交付的是引用，另给接收方原图访问权；下载不说明外部已收。重新下载沿用本机原批次，重复生成则是新批。",
+        "Requires an editable draft, management, run and export access. Check revisions and freeze batch_id, run_id, parent version, subset, split, ontology and each item_id, revision, asset and note. Provide image access separately; downloading references is not delivery confirmation. Download again reuses a local batch; creating another makes a new ID."
+      ]
+    ],
+    "links": [
+      [
+        "MIN-WRITEVERDICT-01",
+        "source",
+        [
+          "未保存的复核决定不计入。",
+          "Unsaved decisions do not qualify."
+        ]
+      ],
+      [
+        "ROAD-RETURN",
+        "opens",
+        [
+          "对照冻结名单验收回件。",
+          "Reconcile returns against the frozen list."
+        ]
+      ],
+      [
+        "ROAD-BUNDLE",
+        "context",
+        [
+          "普通待标材料允许未评分候选，不能当本批回件。",
+          "General candidate bundles can include unscored items and are not batch returns."
+        ]
+      ]
+    ],
+    "sectionHeadings": [
+      [
+        "为何只送 044 和 046",
+        "Why only 044 and 046 are sent"
+      ],
+      [
+        "批次身份与原图访问",
+        "Batch identity and image access"
+      ]
+    ]
+  },
+  {
+    "id": "ROAD-RETURN",
+    "archetype": "workflow",
+    "title": [
+      "核对精标回件与补交",
+      "Reconcile labeling returns and retry"
+    ],
+    "sections": [
+      [
+        "在原运行选择本机批次，保留 JSON 表头与各行身份，可只交一部分 items。外部质检通过后填写 qa=\"approved\"，objects 示例为 [{\"label\":\"car\",\"bbox\":[0.1,0.2,0.3,0.4]}]。左上角 x、y 加正宽高，归一化且不得越界；类别只接受 car、pedestrian、traffic_light。[] 表示已核无目标，null 是未填写。",
+        "Select the local batch on its original run. Keep JSON headers and row identities; a subset of items is allowed. After QA set qa=\"approved\" and supply objects, e.g. [{\"label\":\"car\",\"bbox\":[0.1,0.2,0.3,0.4]}]. Use normalized top-left x, y and positive width, height within the image. Only car, pedestrian and traffic_light are accepted. [] confirms an empty image; null is missing."
+      ],
+      [
+        "选文件即写入可管理草稿的独立 ground_truth_external_review，保留 gt_detections 和预测。按本批有回执的唯一成员数 / 本批固定 ID 数统计：046 合法、044 越界显示 1/2；仅补 044 后为 2/2。重传跳过已有值；同文件重复 ID 全部拒绝该 ID。父版本或本体不符整批不写，换回原批件。",
+        "Selecting a file writes immediately to ground_truth_external_review on a managed draft, retaining gt_detections and predictions. Count distinct receipts for this batch over fixed IDs: valid 046 and invalid 044 give 1/2; retry 044 to reach 2/2. Existing values are skipped; repeated IDs within a file are rejected together. Wrong parent version or ontology rejects the whole file. Use the original batch."
+      ],
+      [
+        "本机只校验文件声明，无法替外部质检签名。回件不改原评估、复核结论或已发布版本；需要重新评估时另选回流真值。",
+        "Local validation checks declarations, not external QA signatures. Receipts leave the original evaluation, decisions and published versions intact. Select returned truth explicitly for a new evaluation."
+      ]
+    ],
+    "links": [
+      [
+        "ROAD-SEND",
+        "source",
+        [
+          "按原名单定位缺项，避免拿整个子集作分母。",
+          "Use the original list, not the subset, to find missing items."
+        ]
+      ],
+      [
+        "HX-RETURN",
+        "context",
+        [
+          "概览的单条演示不代表本批已收。",
+          "A single Overview demo receipt does not count for this batch."
+        ]
+      ]
+    ],
+    "sectionHeadings": [
+      [
+        "质检声明与框坐标",
+        "QA declaration and box coordinates"
+      ],
+      [
+        "部分写入、补交和重复 ID",
+        "Partial writes, retries and duplicate IDs"
+      ],
+      [
+        "回件的证据边界",
+        "What returned labels establish"
       ]
     ]
   },
@@ -21840,8 +22542,12 @@
         "Match a text label file under labels to the corresponding image under images. Category and normalized coordinates make up each detection. A missing file and an intentionally empty label file are different cases."
       ],
       [
-        "按图片相对路径查找对应标签。无精确匹配时列出同名候选，缺失或歧义行须排除或更正源文件；已匹配的空文件是零个对象的有效负样本。",
-        "Use the corresponding relative label path. Without an exact match, list namesake candidates and require exclusion or corrected source files. A matched empty label file is a valid negative sample with zero objects."
+        "classes.txt 从 0 开始每行一个名称。缺表或越界时按 TXT 路径、行号、编号修正再重选。空文件和无标签文件分别记 empty、missing，均保留图片和空 objects；无效行不能当成负样本。",
+        "Use one class per line from zero in classes.txt. Fix missing or out-of-range IDs by TXT path and line. Empty and absent labels yield empty and missing statuses with no boxes; invalid rows are never negatives."
+      ],
+      [
+        "试用 0 .5 .5 .2 .3，对照 classes.txt 首行，预检绑定 image 后应得到同名类别和左上角 0.4、0.35。",
+        "Try 0 .5 .5 .2 .3 with the first class. Bind image and verify the label and top-left corner 0.4, 0.35."
       ]
     ],
     "links": [
@@ -21986,6 +22692,10 @@
       [
         "images 与 masks 下面相配的文件共同描述一条分割数据。查看映射中的原图与掩码，调色板仅解释像素值，不是新的图像成员。",
         "Corresponding files under images and masks form one segmentation example. Inspect both mappings; a palette explains pixel values and is not an extra image member."
+      ],
+      [
+        "8 位灰度 PNG 用 ID；不透明 RGB PNG 可用 R,G,B，黑色也写作 0,0,0。class_map.json 的键须覆盖实测像素；漏值补表，尺寸不符重新对齐。按预标注绑定 image，检查入库 segmentation.mask、encoding、class_map、width、height。",
+        "Use IDs for 8-bit grayscale PNG or R,G,B keys for opaque RGB, including 0,0,0. Cover every observed value in class_map.json and align dimensions. Bind image for pre-labeling and verify persisted mask, encoding, class_map, width and height in segmentation."
       ],
       [
         "缺掩码和掩码全为背景是不同事实。不把没有文件当作全背景，也不为未知颜色擅自命名业务类别。",
@@ -22888,6 +23598,10 @@
         "Two connections may point to identically named buckets. Identify the source by service, grant and ID suffix. Select returns that connection ID to this import; it does not select every object listed on the card."
       ],
       [
+        "从集成详情进入时先选有操作权的数据集，再带入当前连接。目标列表为空就先核对数据集权限；能查看连接不代表能改写已发布版本。",
+        "From Integrations first select a dataset you can manage, then carry this connection into the wizard. Check dataset access if no target is offered. Seeing a connection never makes a published version editable."
+      ],
+      [
         "有至少一个可读位置、已启用且无需核对，才提供选择。选新连接后仍须选位置及文件；若已准备数据，先确认是否放弃，取消即保留旧配置。关闭弹窗不替用户选择第一条。",
         "Offer Select only for an enabled, verified connection with at least one readable location. A different connection needs a new location and file selection. If data is prepared, ask before discarding it; cancellation keeps the previous configuration. Closing the picker never selects the first card."
       ]
@@ -22988,6 +23702,14 @@
         "Listable locations also allow selection in a browser. A remote CSV/JSONL manifest must itself be readable. Uploading a local manifest supplies paths only, not the referenced media. Recheck after changing mode; a full URI does not grant access outside the prefix."
       ],
       [
+        "浏览只展开当前目录。进入子目录或返回上级不丢失跨目录勾选；展开已选文件，按完整键核对同名项，取消勾选后不再读取它。粘贴时“加入路径列表”才把补充框的值放进范围。",
+        "Browsing opens one folder at a time. Going up retains selections in other folders. Check full keys for same-name files, and deselect those you do not want read. The extra text box counts only after Add to path list."
+      ],
+      [
+        "下载 CSV 得到当前前缀的示例键，不是桶内文件清单。切换清单来源会清除文件和远端键；切回本地后，空文件框不能读取上次所选文件。清单格式行有错可排除或修改原表再选。",
+        "The CSV download contains sample keys for the prefix, not a bucket listing. Changing manifest sources clears both the file and remote key. An empty file input cannot reuse the old selection. Exclude malformed rows or repair the original manifest and select it again."
+      ],
+      [
         "独立路径保留物理行号；关系清单保留清单名、行号及同组对象键。例如 drive_lake/pairs.jsonl 的 road-demo 行引用两个 SVG，应得两个参与文件、一条候选，清单本身不额外成条。",
         "Independent paths retain their physical line numbers. A relationship row keeps its manifest name, line and grouped object keys. The road-demo row of drive_lake/pairs.jsonl references two SVGs: two participating files, one candidate, no extra record for the manifest."
       ]
@@ -23024,6 +23746,14 @@
         "Count participating files separately from assembled candidates. Excluded lines are counted apart from unresolved issues. Exclusion deletes no remote object and creates no execution failure."
       ],
       [
+        "CSV 第 1 行为 path，后四行依次为已授权的 A、越界的 B、不可读的 C、A 的完整 URI。按同一位置下完整对象键去重，只有第 2 行参与，问题 3 行。把 B 改为另一个可读键，排除第 4、5 行，复检得到文件 2、候选 2、问题 0、排除 2。",
+        "With a path header, enter granted A, out-of-scope B, unreadable C and the full URI for A. Compare full keys in this location. Only line 2 participates; three lines have issues. Replace B with another readable key and exclude lines 4 and 5. Recheck: two files, two candidates, zero issues and two exclusions."
+      ],
+      [
+        "历史提示按当前版本未删除样本的连接 ID、位置 ID 和完整对象键比对。一个键被三条样本引用也只提示一个文件；不比较字节或行号。需避免重复时展开逐行检查并排除；保留会追加，不能当成更新原样本。",
+        "The warning compares connection ID, location ID and full key against undeleted samples in this version. Three references to one key count once. This is not a byte or line comparison. Exclude matching rows and recheck to avoid appending. Keeping them adds samples instead of updating existing ones."
+      ],
+      [
         "逐行修改会使原检查失效。若权限修订变化，回到位置重选并读取；若问题只在提交后的写入，则去原作业核对失败名单，不在这里把成功输入重做一遍。",
         "A row edit invalidates its previous check. Re-select and read the location if the grant changes. For failures after submission, inspect the original job’s failed members instead of replaying successful inputs here."
       ]
@@ -23058,6 +23788,14 @@
       [
         "至少一条候选、无未处理问题且授权修订仍匹配才可确认。确认固定本次参与文件、候选数、输入方式及排除行号；不是作业提交，更不是发布版本。",
         "Confirm only when at least one candidate remains, no issue is unresolved and the grant revision still matches. Confirmation fixes participating files, candidate count, input mode and excluded lines; it neither submits the import nor publishes a version."
+      ],
+      [
+        "先核对读取证据。记录预览取第一份成功读取且未排除的记录；媒体引用只有可访问性和对象键，不代表解码了媒体内容。清单中的 path 和扩展名都不足以认定是 COCO。两列媒体按清单声明成组；仅在独立媒体参与时才可调整解析。",
+        "Check the evidence first. Preview shows the first readable, included record. A media reference confirms access to a key, not decoding. Neither a path column nor an extension proves COCO. A relationship manifest groups media explicitly; parsing controls require independent media."
+      ],
+      [
+        "在目标页用连接尾号、位置、授权修订和清单类型核对来源。回执文件数按实际提交的不同对象键，源范围排除保留原行号，后续记录检查另计。任务完成后按作业 ID 回查成功成员，失败时先核对当前权限再重试。",
+        "At the destination check the connection suffix, location, grant revision and manifest type. Receipt file count covers distinct submitted keys. Original excluded line numbers are separate from later record checks. Inspect written members by job ID and verify current access before retrying a failure."
       ],
       [
         "确认后进入后续成条或字段核对。若改路径，原确认失效，下一步重新受检查约束。验收时排除第 2 行，只核对第 1 行的来源字段；再返回改路径，不能用上次的成功回执直接继续。",
@@ -23112,8 +23850,8 @@
     ],
     "sections": [
       [
-        "精确模式比较完整值或可读取原件；前缀模式仅对文本去空白后取前 24 字符，保存命中的 ID、前缀和来源运行，不写 dup.group_id/dup.is_kept，不改变生效版本、筛选或导出。",
-        "Exact mode compares the entire value or readable original. Prefix mode takes the first 24 non-whitespace text characters and records matching IDs, prefix and run only. It does not write dup.group_id/dup.is_kept or change active results, filters or exports."
+        "精确模式比较完整值或可读取原件；空白、空容器或无法读取的媒体不参与分组。文本近似为本地字符特征模拟，取值大于 0 且不超过 1，默认 0.95，组内每一对都要达标；前缀模式仅对文本去空白后取前 24 字符，保存命中的 ID、前缀和来源运行，不写 dup.group_id/dup.is_kept，不改变生效版本、筛选或导出。",
+        "Exact mode compares the entire value or readable original, excluding blanks, empty containers and inaccessible media. Local text similarity uses character features. Every pair must meet the cutoff in (0,1], default 0.95. Prefix mode takes the first 24 non-whitespace text characters and records matching IDs, prefix and run only. It does not write dup.group_id/dup.is_kept or change active results, filters or exports."
       ],
       [
         "展开候选组核对各成员原文。例如，批准与拒绝退款可以有相同前缀，仍应保留两条。需要精确结果时，保持原范围和比较字段，切换到精确重复并重新运行；只有完整值相同的成员才会成组。不能从前缀回执直接确认淘汰。",
@@ -23632,6 +24370,46 @@
     ]
   },
   {
+    "id": "VER-CONTENT",
+    "archetype": "metric",
+    "title": [
+      "区分标注、字段值和结构变化",
+      "Separate annotation, value and schema changes"
+    ],
+    "sections": [
+      [
+        "准备发布时，先看共有成员是否被改写。A、B 各 10 条、共有 9 条，表示新增和移除各 1 条。共有成员中同一 ID 改了两个框和一句描述，标注变化和其他值变化各记 1 条，不能相加成两条样本。框位置改变也会计入，即使类别总数没有变化。",
+        "Check edits to retained members before publishing. Two sets of ten with nine shared IDs imply one addition and one removal. If one shared ID has two boxes and a caption edited, count one annotation change and one other value change. Those counts overlap. Moving a box counts even when category totals stay flat."
+      ],
+      [
+        "逐个 ID 比较两侧同名同类型字段的存储值，包括数组顺序。只改划分看迁移；增删子集、字段、划分或改变类型、角色、目标绑定、结构编号，按受影响子集计一次。新增列没有旧值可比。数据卡逐项看 A、B；只改描述或版本显示名不产生样本变化。",
+        "Compare stored values, including array order, for fields matching by name and type. A split move is separate. Count each subset once for added or removed subsets, columns or splits, or changes to type, role, target binding or schema ID. New columns lack a prior value. Compare card metadata separately: editing a description or display name does not change membership."
+      ],
+      [
+        "展开后按 B 的子集定位名单。发布版只读；要纠正错误，管理员回草稿处理后重开预检。变化数仅供核查，不增加发布条件。",
+        "Expand to open the affected list in B by subset. Releases are read-only. A manager corrects the draft and reopens review. The counts inform review without adding publication requirements."
+      ]
+    ],
+    "links": [
+      [
+        "VER-MEMBERS",
+        "opens",
+        [
+          "先核对成员身份，再判断是原样本修改还是替换。",
+          "Check identity to distinguish edits from replacements."
+        ]
+      ],
+      [
+        "OVW-RELEASE-01",
+        "context",
+        [
+          "发布前重新检查修正后的草稿范围。",
+          "Recheck the corrected draft before publishing."
+        ]
+      ]
+    ]
+  },
+  {
     "id": "VER-PAIR",
     "archetype": "filter",
     "title": [
@@ -23639,6 +24417,10 @@
       "Choose the direction of a version comparison"
     ],
     "sections": [
+      [
+        "从预检查看差异会离开确认页，不会发布。默认 A 为上一可读版本，B 为草稿；没有可读草稿时用最近两个发布版，从旧到新。",
+        "Inspecting changes leaves preflight without publishing. Compare the previous readable release with the draft, or the two latest readable releases in chronological order when no draft is visible."
+      ],
       [
         "A 是基准，B 是对比目标。以未删除的成员 ID 分别建集合；仅 B 有的是新增，仅 A 有的是移除。共同 ID 改了划分或子集计为迁移，不按名称相同推定同一条。",
         "A is the baseline and B the target. Compare live member IDs: B-only means added, A-only means removed. A common ID whose split or subset changed is moved. Similar names do not establish identity."
@@ -24544,8 +25326,8 @@
     ],
     "sections": [
       [
-        "文本前缀记录的是等待人工核对的业务线索，可展开看成员和原文；它没有“查看冗余”入口。仅当前精确结果能按正式标记打开冗余名单，组内改选需管理权、草稿及显式确认。",
-        "Text prefix records leads for human review, with member IDs and original text. It has no redundant-items shortcut. Only the current exact result can open a formal redundant list; changing a representative requires a manager, a draft and confirmation."
+        "文本近似或前缀记录的是等待人工核对的业务线索，可展开看成员和原文；它没有“查看冗余”入口。仅当前精确结果能按正式标记打开冗余名单，组内改选需管理权、草稿及显式确认。",
+        "Local similarity and prefix checks record leads for human review, with member IDs and original text. It has no redundant-items shortcut. Only the current exact result can open a formal redundant list; changing a representative requires a manager, a draft and confirmation."
       ],
       [
         "探索 §7.9.7 的语义目标仍为兼容向量、默认 0.95、任意两条达标及可改保留项。本地前缀并非该能力；正式移出是独立确认动作。本项不自动移出或覆盖历史。",
@@ -24635,13 +25417,17 @@
     "id": "IMP-READBACK",
     "archetype": "entry",
     "title": [
-      "打开导入目标核对新增数据",
-      "Open the destination to verify an import"
+      "查看本次写入的样本",
+      "View items written by this import"
     ],
     "sections": [
       [
-        "从本次任务回到其目标版本和子集，查看新增样本与既有样本共存。浏览页取全部划分，不承诺列表仅含这次导入的数据。",
-        "Return from the task to its target version and subset. Browse includes existing rows and all splits; it is not a task-output-only list."
+        "只列出任务实际新增或补充成功的样本。写入同一划分时直接打开该划分，跨划分时合并显示。跳过和失败的记录不在其中。",
+        "See only items added or updated successfully. A single split opens directly; results across splits appear together. Failed and skipped records are excluded."
+      ],
+      [
+        "进入时清空旧勾选和搜索，回到第一页。勾选后再发起预标注；全选只加入当前结果。点「查看子集全部」移除批次范围并清空勾选。缺少写入名单的历史任务不开放此入口。",
+        "Start on page one with search and selection cleared. Select items before pre-labeling; select all includes only current results. Show entire subset clears the batch and selection. A historical job without a list of writes cannot open this view."
       ],
       [
         "排队、运行、零成功或目标已不可读，均不得跳转；刷新后仍应从原作业的版本和子集定位，只读者不能透过链接看到草稿。两行 JSONL 成功后以报告的输出 ID 核对这两行，不拿目标子集总数当作本批成功数。",
@@ -24660,6 +25446,24 @@
           "回执给出本批输出的身份及来源。",
           "The receipt identifies this batch’s outputs and source."
         ]
+      ]
+    ],
+    "sectionHeadings": [
+      [
+        "哪些样本属于本次写入",
+        "Which items belong to this import"
+      ],
+      [
+        "从本批选择预标注输入",
+        "Select pre-label inputs from this batch"
+      ],
+      [
+        "无法打开时如何核对",
+        "Availability and reconciliation"
+      ],
+      [
+        "部分写入与全部失败",
+        "Partial writes and total failure"
       ]
     ]
   },
@@ -25039,7 +25843,7 @@
     "sections": [
       [
         "基础功能包含 35 项；扩展功能增加 5 项，包括只读 SQL 导入；全部功能再增加 8 项，包括知识工作台。普通点击切换当前浏览器的演示范围，不授予空间或数据集权限，也不改动样本。",
-        "Core features includes 35 items. Extended features adds five, including read-only SQL import. All features adds eight more, including the knowledge workbench. Selecting a scope changes the demo in this browser; it neither changes samples nor grants workspace or dataset access."
+        "Core includes 35 features. Extended adds five, including read-only SQL import. All adds eight more, including the knowledge workbench. Selecting a scope changes the demo in this browser; it neither changes samples nor grants workspace or dataset access."
       ],
       [
         "要找特定入口，可打开功能清单。清单按首次出现的范围分组；点条目按需扩大范围并前往原页面。遇到不可用的操作，核对当前账号和版本；已下线的条目没有入口。正式服务仍需在读取版本、运行或导出时逐项校验权限。",
@@ -26678,8 +27482,8 @@
     ],
     "sections": [
       [
-        "把可用的推理服务登记为工作空间可以配置和试用的模型。",
-        "Register an inference service so workspace members can configure and try its model."
+        "空间 Owner 登记服务后，有执行权的成员才可试用符合部署与区域条件的连接。",
+        "A workspace Owner registers the service. Members with run rights may try it when deployment and region allow."
       ],
       [
         "从模型广场点击接入模型打开新连接表单，选择商业接口、私有端点或可用的托管方式。需要管理权限；仅打开表单不会创建端点、预留算力或计费。",
@@ -26710,8 +27514,8 @@
         "Go from the model catalog to connection management to inspect provider access, scopes or credentials."
       ],
       [
-        "点击“集成管理 · 模型服务”进入集成管理中的模型服务页签。跳转只改变位置，不更改当前模型状态或轮换凭证。",
-        "Open the Model services tab in Integrations. This navigation neither changes model availability nor rotates provider credentials."
+        "空间 Owner 或有组织安全权限的成员可点击“集成管理 · 模型服务”进入集成管理中的模型服务页签。进入页签不授予模型配置权，跳转只改变位置，不更改当前模型状态或轮换凭证。",
+        "Workspace Owners and members with workspace security access can open Model services in Integrations. Entering the tab does not confer configuration rights. This navigation neither changes model availability nor rotates provider credentials."
       ]
     ],
     "links": [
@@ -27090,8 +27894,8 @@
         "Provide a preferred visual model for new detection or segmentation jobs instead of forcing a new directory search for every batch."
       ],
       [
-        "仅管理员可改，只能选择当前可用模型。任务需要掩码时仍要核对分割能力，不能以检测框替代分割输出。",
-        "Require an administrator and an available model. For a mask task, still validate segmentation support; bounding boxes are not a substitute."
+        "仅空间 Owner 可改，只能选择当前可用模型。任务需要掩码时仍要核对分割能力，不能以检测框替代分割输出。",
+        "Require a workspace Owner and an available model. For a mask task, still validate segmentation support; bounding boxes are not a substitute."
       ],
       [
         "在当前空间登记视觉任务的模型标识。新任务按具体标准任务核对后取用；变更不替换已有运行的模型。",
@@ -27122,8 +27926,8 @@
         "Choose the initial connection for understanding or parsing tasks without requiring every operator to know the provider catalog."
       ],
       [
-        "只列可用候选；解析文档时还要校验文档模态与解析输出。通用理解不能自动视为具有版面解析能力。",
-        "Offer available candidates. Document parsing also requires document input and parsing output; general understanding is not evidence of layout extraction support."
+        "空间 Owner 从可用候选中选择；解析文档时还要校验文档模态与解析输出。通用理解不能自动视为具有版面解析能力。",
+        "The workspace Owner selects an available candidate. Document parsing also requires document input and parsing output; general understanding is not evidence of layout extraction support."
       ],
       [
         "按空间保存该场景首选标识；记录具体作业实际解析到的模型，以后切换默认不改变既有解析产物。",
@@ -27154,8 +27958,8 @@
         "Preselect a speech-capable connection to keep transcription provenance consistent across new jobs in one workspace."
       ],
       [
-        "仅已启用且可用于语音识别的模型可选择。停用或数据边界不符时不能继续把该标识作为有效默认。",
-        "Allow enabled speech recognition models only. A disabled model or a model outside the permitted boundary cannot remain an effective default."
+        "空间 Owner 只能选择可用的语音识别模型。停用或数据边界不符时不能继续把该标识作为有效默认。",
+        "The workspace Owner can select an available speech recognition model only. A disabled model or a model outside the permitted boundary cannot remain an effective default."
       ],
       [
         "将转写场景的模型引用保存至该空间；旧转写文本、时间段和说话人信息保留原模型归属。",
@@ -27186,8 +27990,8 @@
         "Set the preferred model for new text generation or rewriting jobs rather than defaulting to an endpoint that does not accept text."
       ],
       [
-        "限有管理权限者选择可调用文本模型。若原首选已停用，展示实际可用默认；无候选时保持空态。",
-        "Allow administrators to choose a callable text model. If a preference becomes unavailable show the effective eligible default or none when no candidate remains."
+        "限空间 Owner 选择可调用文本模型。若原首选已停用，展示实际可用默认；无候选时保持空态。",
+        "Allow workspace Owners to choose a callable text model. If a preference becomes unavailable show the effective eligible default or none when no candidate remains."
       ],
       [
         "把文本场景与模型标识成对存入空间设置，不覆盖其他场景的选择或历史生成结果。",
@@ -27218,8 +28022,8 @@
         "Prefer the workspace embedding model for new indexes and retain the conditions used to produce each vector artifact."
       ],
       [
-        "在向量与重排分类内，只能设置可生成向量且支持目标字段的模型。仅能为已有候选排序的端点不能充当索引编码器。",
-        "Within embedding and reranking services, require a model that generates embeddings and fits the input. A reranker alone cannot encode an index."
+        "在向量与重排分类内，空间 Owner 只能设置可生成向量且支持目标字段的模型。仅能为已有候选排序的端点不能充当索引编码器。",
+        "Within embedding and reranking services, the workspace Owner must choose a model that generates embeddings and fits the input. A reranker alone cannot encode an index."
       ],
       [
         "保存空间表征模型引用。已有向量材料按原模型和输入字段复用，更换默认不重算也不混合不同向量空间。",
@@ -27250,8 +28054,8 @@
         "Preselect a model capable of returning structured per-question answers for binary and score-based curation."
       ],
       [
-        "只允许已启用并有决策能力的候选。打开具体任务时再与目标素材类型比对；不兼容时采用该任务可用的候选或提示缺模型。",
-        "Require an enabled decision-capable model. On opening a job, also match the material type, falling back to an eligible candidate or reporting that none is available."
+        "空间 Owner 只能选可用且支持决策的模型。打开具体任务时再与目标素材类型比对；不兼容时采用该任务可用的候选或提示缺模型。",
+        "The workspace Owner must select an available decision-capable model. On opening a job, also match the material type, falling back to an eligible candidate or reporting that none is available."
       ],
       [
         "将结构化决策默认值按工作空间保存。任务内改选只作用于当前策展配置，不反向修改空间首选。",
@@ -27277,6 +28081,10 @@
       "Load a single trial sample"
     ],
     "sections": [
+      [
+        "在 dino-x-pro 选「道路」，置信度设为 0.50 后运行。预览框显示「车辆」，英文界面显示 Vehicle。展开查看原始 JSON，input 仍是「道路」，label 仍是「车辆」，置信度为 0.84。仅内置道路样例的显示文字随界面语言切换。",
+        "In dino-x-pro, select Road and run at 0.50 confidence. The box reads Vehicle in English and 车辆 in Chinese. The raw JSON keeps input 道路, label 车辆 and confidence 0.84. Only the built-in road overlay uses this translated label."
+      ],
       [
         "用与当前任务相符的一条素材检查请求和输出；视觉试用可分别检查道路、结节或机械臂场景。",
         "Inspect a request and output with one task-appropriate sample. Visual trials can use road, nodule or robot-arm material."
@@ -27306,16 +28114,16 @@
     ],
     "sections": [
       [
-        "用自己的单条文件测试模型是否适合业务材料，与使用已有样例互斥。",
-        "Try the model on one user-supplied file instead of a preset to check suitability for actual material."
+        "按任务使用「选择图片」「选择音频」或「选择文本文件」。可用 Tab 聚焦，按 Enter 或空格打开文件选择器。未上传时显示「未选择文件」，仍可使用内置样例。取消选择保留现有输入。",
+        "Use Choose image, Choose audio or Choose text file for the task. Tab to the button and press Enter or Space to open the picker. No file selected still permits a built-in sample. Canceling preserves the current input."
       ],
       [
         "按任务接受图片、音频或文本。要求文件非空且不超过 25 MB；不能接受的类型显示原因，旧输出不得继续冒充此次结果。",
         "Accept image, audio or text according to the task. Require a nonempty file no larger than 25 MB, explain rejected types and never present stale output as the result of the new file."
       ],
       [
-        "保留试用输入的文件名及内容引用；文本试用最多取前一万二千个字符。上传不会写入数据集或扩展批量作业范围。",
-        "Retain the file name and content reference for the trial, reading up to 12,000 characters for text. Upload neither writes a dataset nor broadens a batch job."
+        "例如选中 street.png 后显示原文件名，先前的示例框和回执消失。再次选择同一文件也要重新运行。切回内置样例后清空文件名。文本仅接受 .txt、.md，最多读取前 12,000 个字符；试用不写入数据集。",
+        "Selecting street.png shows its original name and removes the previous sample box and receipt. Reselecting the same file also requires a new run. Returning to a preset clears the file name. Text accepts .txt and .md, using the first 12,000 characters at most. Trials do not write to the dataset."
       ]
     ],
     "links": [
@@ -27402,12 +28210,12 @@
     ],
     "sections": [
       [
-        "在模型详情试用一条素材，检查这个任务将返回什么结构。冻结版使用本地示例或输入构建回执，不以示例中的框、转写或耗时证明线上模型精度、延迟或可用性。",
-        "Try one input in model details to inspect the expected output shape. The frozen playground builds output locally from a fixture or the supplied input. Sample boxes, transcripts and timing do not establish live accuracy, latency or availability."
+        "用一条素材检查输出结构，不写入数据集。道路样例可比较阈值高于或低于 0.84 时的检测结果。示例回执不代表线上精度或延迟。",
+        "Inspect output structure with a single input without writing to a dataset. Compare road detections above and below the 0.84 threshold. Sample output does not measure live accuracy or latency."
       ],
       [
-        "试用前重新检查是否启用。用道路示例比较阈值高于与低于 0.84 的结果；上传自有音频时，未连接 ASR 服务不能返回虚构转写。切换素材后旧结果不应覆盖新输入。一次试用不会写入数据集。",
-        "Recheck enablement before a trial. On the road fixture, compare thresholds above and below 0.84. An uploaded audio file without a connected ASR service must not receive a fabricated transcript. Old results must not overwrite new input; trials never write to a dataset."
+        "运行时复查本空间执行权及服务状态。周明选好素材后若降为 Viewer，只能看规格；换素材不沿用旧结果。自有音频没有可用转写服务时不生成转写。批量预标注另查目标草稿管理权、字段和费用。",
+        "Recheck workspace run rights and service status at submission. If Zhou becomes a Viewer after choosing an input, he can only inspect specifications. Never carry results across inputs or invent transcripts without ASR. Batch jobs separately check draft management, fields and cost."
       ]
     ],
     "links": [
@@ -27458,12 +28266,12 @@
     ],
     "sections": [
       [
-        "在同一个模型身份下更新服务地址、鉴权引用或部署参数，让后续调用改用审核过的修订。",
-        "Update a service address, credential reference or deployment parameter under the existing model identity so later calls use the reviewed revision."
+        "更新本空间同一模型的端点、鉴权引用或部署参数，让后续调用使用新修订。个人凭证不会随角色移交，历史样例不能转为正式连接。",
+        "Revise the endpoint, credential reference or deployment for future calls in this workspace. Personal credentials do not transfer with a role, and historical examples cannot become live connections."
       ],
       [
-        "管理员从详情打开预填连接表单。更改影响连通性的参数须重新测试；打开或取消不会替换当前生效配置。",
-        "Administrators open a prefilled connection form. Changes affecting connectivity require a new test; opening or cancelling leaves the effective configuration untouched."
+        "仅空间 Owner 可从详情编辑。修改连通参数后须重新测试；旧页失去权限后不能测试或保存。取消保留原修订。",
+        "Only a workspace Owner may edit from details. Retest after changing connection parameters. Losing privileges blocks testing and saving even on an open form. Cancel keeps the current revision."
       ]
     ],
     "links": [
@@ -27486,20 +28294,16 @@
     ],
     "sections": [
       [
-        "让空间管理员暂停使用某个模型，而不删除历史任务使用的模型标识和输出。",
-        "Let a workspace administrator suspend a model without deleting the identity or outputs recorded in historical jobs."
+        "空间 Owner 可暂停本空间的新调用，保留在途任务和历史输出。",
+        "Workspace Owners can pause new calls here while preserving in-flight jobs and past outputs."
       ],
       [
-        "仅管理员可操作。点击已启用的开关先核对模型标识和停用影响；取消保留当前状态。确认后，新任务候选和有效默认模型中移除此模型，既有试用记录仍可查阅。",
-        "Only administrators can change availability. Selecting the enabled switch shows the model ID and the impact. Cancel keeps it enabled. Confirming removes the model from new-job choices and effective defaults; historical trials remain available."
+        "可用时显示“停用”。点击后核对模型标识与影响，取消不变；确认后从新任务候选及有效默认中移除。停用后点“启用”恢复候选资格，仍须满足任务能力。",
+        "An available model offers Disable. Review the ID and impact; cancelling changes nothing. Confirmation removes it from new-job choices and effective defaults. Enable restores eligibility subject to task compatibility."
       ],
       [
-        "已排队或正在运行的本地任务沿用提交时记录的模型和连接修订。停用不取消任务、不改写输出，也不保证外部服务仍在线。",
-        "Queued and running local jobs keep the model and connection revision saved at submission. Disabling the model neither cancels those jobs nor rewrites outputs. It does not guarantee an external endpoint is online."
-      ],
-      [
-        "写入该空间模型连接的启用标记。启动新调用时重新检查此标记，不能只相信先前打开的选择列表。",
-        "Store the enabled flag on the workspace connection. Recheck before a new invocation rather than trusting an already-open picker."
+        "新调用复查当前空间的连接状态。已排队或运行中的任务沿用提交时的连接修订，停用不改写历史，也不保证外部端点仍在线。",
+        "New calls recheck workspace availability. Queued and running jobs keep the submitted connection revision. Disabling never rewrites history or guarantees endpoint uptime."
       ]
     ],
     "links": [
@@ -27682,12 +28486,12 @@
     ],
     "sections": [
       [
-        "在排查连接时定位实际接收请求的服务，而不是只知道模型别名或区域。",
-        "Locate the service that receives inference requests when troubleshooting, beyond the model alias or region label."
+        "空间 Owner 排查连接时可核对实际推理地址。仅有执行权的成员按提供方、区域和模型标识核对服务。",
+        "Workspace Owners inspect the effective endpoint for troubleshooting. Operators identify the service by provider, region and model ID."
       ],
       [
-        "展示当前地址及必要路径，不展示密钥、授权头或临时凭据。查看地址本身不会发送模型请求。",
-        "Show the current address and required path without keys, authorization headers or temporary credentials. Viewing the endpoint makes no inference request."
+        "仅展示地址及必要路径，连 Owner 也不能读取原密钥或授权头。查看不发送请求，更换凭据后须重新验证。",
+        "Show only the address and required path. Even Owners cannot read secrets or authorization headers. Viewing sends no request. Retest after rotating credentials."
       ],
       [
         "读取当前模型连接的有效端点；不得用正在编辑的草稿地址替换正在服务的地址。",
@@ -27962,8 +28766,8 @@
         "Distinguish endpoints available to new jobs from disabled registrations that still exist."
       ],
       [
-        "显示已启用或已停用。停用仍可查阅历史与规格；仅查看状态不能启用模型，也不保证运行时网络连通。",
-        "Display Enabled or Disabled. Disabled models retain history and specifications. Reading this flag cannot enable a model and does not prove endpoint health."
+        "目录卡片只标“已停用”，可用模型不重复贴标。详情规格列出实际启用状态；停用后仍能读历史与规格，启用不保证网络连通。",
+        "Only disabled catalog cards carry a status badge. Details show the actual availability flag. History and specifications survive deactivation; an enabled flag does not prove connectivity."
       ],
       [
         "新任务提交时重新核对启用状态。已排队或正在运行的本地任务按提交时保存的模型与连接修订继续；从任务详情可查原修订和输出。",
@@ -32410,6 +33214,10 @@
         "Register existing customer object locations, storing a source and its grants without creating a bucket or copying source files. A source name is required; if blank, focus the name and show the error."
       ],
       [
+        "用连接 ID 区分同名来源。修订表示已保存配置，最近验证是检查时间，停用或恢复会改变访问代次。停用保留旧任务，阻止新读取；恢复后须重选，不能复用停用前的范围。可见引用按有权查看的引用记录计，不按文件数计，一次任务引用两个键仍可只占一条。",
+        "Use the connection ID to distinguish names. Revision identifies a saved configuration; last verified is a timestamp. Disabling or restoring changes the access epoch. Preserve historical jobs, stop new reads while disabled and reselect after restoration. Visible references count accessible records, so one job with two keys may count once."
+      ],
+      [
         "验证并保存按所选存储服务和每个位置检查配置；本页面明确是本地样例，成功不证明生产凭据有效。旧授权待核对时保留原路径；有引用的位置不能借编辑改指另一桶。",
         "Verify & Save checks configuration per provider and location in a local fixture. A pass does not prove production credentials. Legacy grants retain their original paths; a referenced location cannot be repointed to a different bucket."
       ]
@@ -32442,6 +33250,10 @@
         "Adding a row does not expand the saved grant. Keep at least one row and preserve referenced or legacy paths. Exact-read access does not imply prefix listing, and read does not imply write."
       ],
       [
+        "同桶 refunds 与 refunds/ 保存为同一前缀，重复位置须合并后再保存。相邻的 refunds-old/ 不属于该范围。展开位置核对服务端点和授权引用；写后读未通过时只用作可读来源，不作写入目标。",
+        "Within one bucket refunds and refunds/ normalize to one prefix. Remove duplicates before saving. The sibling refunds-old/ is outside it. Expand the location to check endpoint and reference. Without a successful read-after-write check a readable grant is a source only."
+      ],
+      [
         "保存源连接及其位置标识。复测两个同桶不同前缀时，后续导入必须引用所选位置，不能将另一个前缀自动合并进范围。",
         "Persist source identity and location IDs. With two prefixes in one bucket, a later import must reference the selected location rather than implicitly granting the other prefix."
       ]
@@ -32472,6 +33284,10 @@
       [
         "更换认证方式时清除上一方式的凭据。显示或隐藏只影响可见性；填入本机示例可生成测试参数和两个示例前缀，不是从客户云账号发现授权。",
         "Switching methods clears the previous credentials. Reveal/hide affects visibility only. Filling the local example supplies test parameters and two sample prefixes; it does not discover grants from a customer cloud account."
+      ],
+      [
+        "区域、账号、项目和端点用于定位服务。按所选方式提供测试字段；角色授权不能用上一种方式留下的密钥代替。演示校验可模拟仅精确读、浏览加读取、写后读或凭证失效；编辑仅精确读连接时，不应默认扩大为可浏览。",
+        "Region, account, project and endpoint locate the service. Supply test fields for the selected mode. A previous access key cannot stand in for role authorization. Simulate exact read, list and read, read-after-write or expiration. Editing an exact-read grant must not default to listing."
       ],
       [
         "不要写入生产密钥。已有引用时服务定位字段可能只读；要连接另一个账号或端点，先检查是否应新建独立数据源。",
@@ -34362,6 +35178,10 @@
     ],
     "sections": [
       [
+        "同一版本可生成多个同名 ZIP。按任务号、子集、条数和范围辨认新归档：selection 是勾选名单，result 是筛选结果，all 是整个子集，version 是整个发布版。旧文件不反推缺失的范围。",
+        "One release may produce identically named archives. Identify new files by job, subsets, count and scope: selection for checked IDs, result for filtered matches, all for one subset, version for the entire release. Do not infer missing scope for older files."
+      ],
+      [
         "标识使用者最终会收到的文件，保留生成时指定的扩展名。",
         "Identify the file a recipient will receive, including its original extension."
       ],
@@ -34490,6 +35310,10 @@
     ],
     "sections": [
       [
+        "文件中心取回原始字节；若归档丢失，返回来源重新导出并独立验收。内置示例按客服 V1.0 生成，不能跟随新版本。",
+        "Retrieve the archived bytes. If missing, export from the source again and verify separately. Built-in examples use Support V1.0 even after later releases."
+      ],
+      [
         "取回选中行对应的交付内容，在浏览器中按其原始文件名保存。",
         "Retrieve the selected delivery and save it under its original filename."
       ],
@@ -34507,6 +35331,20 @@
           "The suggested save name and extension come from the selected file row."
         ]
       ]
+    ],
+    "sectionHeadings": [
+      [
+        "归档缺失时",
+        "Missing archives"
+      ],
+      [
+        "保存文件名",
+        "Download filename"
+      ],
+      [
+        "权限、内置样例和审计",
+        "Permissions, built-in examples and audit"
+      ]
     ]
   },
   {
@@ -34517,6 +35355,10 @@
       "Rebuild a failed export"
     ],
     "sections": [
+      [
+        "新示例保存有序成员内容摘要 rowsSha256。重试按原顺序取同一快照；同 ID 的内容改变、摘要不匹配或旧清单缺少内容摘要时，保留失败记录，请重新核对来源并发起新导出。",
+        "New example receipts contain rowsSha256 for the ordered content. Retry reads the same snapshot in order. When content changes under an ID, a digest differs or a legacy receipt lacks that digest, keep the failure, verify the source and request a fresh export."
+      ],
       [
         "失败发生在文件生成阶段时，允许按当时的版本和样本范围重新生成，避免使用者重选样本或意外导出最新草稿。",
         "Recover from generation failure using the original version and sample selection, without making the user reconstruct the selection or export today’s draft."
@@ -34786,6 +35628,14 @@
     ],
     "sections": [
       [
+        "若发布时未设置许可，后来首次补设 CC-BY-4.0，重新生成的 manifest.json 在 license 记录 CC-BY-4.0，dataset_card.md 仍显示发布时未设置。文件中心取回旧包时，两份文件均保持原样。",
+        "If CC-BY-4.0 was first assigned after release, a newly generated manifest.json records CC-BY-4.0 under license while dataset_card.md still shows the unset release value. Retrieving an older archive preserves both files unchanged."
+      ],
+      [
+        "解包后按 manifest.json 的 dataset_id、version、revision 确认来源；members 按输入顺序列出 item_id、subset 和 split。逐个子集核对 JSONL 的 ID、条数，再对 files 中每个载荷按原字节计算 SHA-256。清单自身不自签；重新生成的时间可变。重复或失效 ID 应返回重选，不以其他成员凑数。",
+        "Check dataset_id, version and revision in manifest.json. Members preserve input order with item_id, subset and split. Reconcile each subset against its JSONL IDs and count, then hash each payload byte for byte against files using SHA-256. The manifest does not sign itself; generation time may change. Reselect missing or repeated IDs instead of substituting members."
+      ],
+      [
         "依据界面选定的数据集版本、合格名单、字段和格式构建压缩包。要求来源可读、有导出权且范围非空，草稿另需确认；执行时再次核对资格。",
         "Build an archive for the selected version, eligible list, columns and format. Require readable source data, export permission and a nonempty scope, plus acknowledgment for drafts. Recheck eligibility on execution."
       ],
@@ -34802,6 +35652,24 @@
           "按来源版本取回已归档文件。",
           "Retrieve the archived bytes for the source version."
         ]
+      ]
+    ],
+    "sectionHeadings": [
+      [
+        "本次许可与历史数据卡",
+        "Current license and historical card"
+      ],
+      [
+        "按清单验包",
+        "Verify the package against its manifest"
+      ],
+      [
+        "生成条件",
+        "Generation requirements"
+      ],
+      [
+        "再次下载和来源修订",
+        "Repeat downloads and source revisions"
       ]
     ]
   },
@@ -34822,8 +35690,8 @@
         "Example: a subset contains A and B in train and C in val. Browse matches A and B in train; check only A. Selected samples should give A, Filtered results should give A and B, and only Whole subset should bring in C. An empty scope shows zero and blocks generation; never substitute the whole subset."
       ],
       [
-        "三种范围都属于当前版本。若来源是未发布草稿，改范围须再确认；确认不等于发布。若从已发布版本发起，清单应记录该快照，不能用同名新草稿的修订替换。",
-        "All three populations belong to the current version. Changing the scope of an unpublished draft requires a fresh acknowledgment, which does not publish it. From a released version, the manifest identifies that snapshot; a later draft revision cannot replace it."
+        "已发布版另可选整个发布版，忽略筛选和勾选。道路 V1.1 的 day 240 条加 night 120 条等于 360 条，清单 scope 为 version；切回 day 子集全部则为 all、240 条。整版字段选择按同名列跨子集生效。若来源是未发布草稿，改范围须再确认；确认不等于发布。若从已发布版本发起，清单应记录该快照，不能用同名新草稿的修订替换。",
+        "Entire release ignores selection and filters: road V1.1 has 240 day plus 120 night items, so scope version contains 360. Whole subset for day has scope all and 240. Column choices apply across subsets by name. Changing the scope of an unpublished draft requires a fresh acknowledgment, which does not publish it. From a released version, the manifest identifies that snapshot; a later draft revision cannot replace it."
       ]
     ],
     "links": [
@@ -34834,6 +35702,20 @@
           "范围影响此次确认的草稿条数。",
           "Scope determines the draft count being acknowledged."
         ]
+      ]
+    ],
+    "sectionHeadings": [
+      [
+        "可选范围",
+        "Available populations"
+      ],
+      [
+        "同一子集的三种导出结果",
+        "Three exports from one subset"
+      ],
+      [
+        "整版 360 条与 day 240 条",
+        "360 in the release versus 240 in day"
       ]
     ]
   },
@@ -34958,8 +35840,8 @@
     ],
     "sections": [
       [
-        "在普通表格导出中，选中时将该版本、该样本的有效或有效空预标注写入 annotations。失败或异常不能作为确认标签；关闭不删除源任务或源标注列。",
-        "For ordinary tabular exports, include valid or valid-empty pre-label outputs for the matching version and item in annotations. Failed or invalid output is not a confirmed label. Turning this off does not delete source tasks or annotation columns."
+        "发布版只读取封存的预标注，历史未留存时清单标为 not_recorded，不补入当前任务。普通表格导出中，选中时将该版本、该样本的有效或有效空预标注写入 annotations。失败或异常不能作为确认标签；关闭不删除源任务或源标注列。",
+        "Releases use sealed pre-labels only. Older snapshots without them report not_recorded instead of substituting current jobs. For ordinary tabular exports, include valid or valid-empty pre-label outputs for the matching version and item in annotations. Failed or invalid output is not a confirmed label. Turning this off does not delete source tasks or annotation columns."
       ],
       [
         "有原标注列的样本可同时带源字段与独立 annotations；下游不可按列名把失败输出算作人工复核。",
@@ -36826,12 +37708,12 @@
     ],
     "sections": [
       [
-        "在云服务空间核对订阅方案、点数用量和预算，判断下次任务能否正常发起。",
-        "Inspect the subscription, credit consumption and budget for a cloud workspace before submitting more runs."
+        "空间 Owner 在云端核对套餐、余额、预算与流水，私有部署核对许可。执行者在预标注中看本次报价和任务结果。",
+        "Workspace Owners inspect the cloud plan, balance, budget and ledger or the private license. Operators see job estimates and results in pre-labeling."
       ],
       [
-        "限有账务权限的负责人进入。展示当前空间账务，不因打开页签创建订单或修改额度；私有化授权有单独信息入口。",
-        "Limit this cloud billing view to the authorized owner. Opening the tab creates no order and changes no quota. Private license information has a separate destination."
+        "打开账单不创建订单。Member 确认未知价后可运行获授的任务，不生成零元流水，也不能因此查看空间账单。",
+        "Opening billing creates no order. Members can confirm unknown pricing for an authorized run. This neither posts a zero charge nor unlocks workspace billing."
       ]
     ],
     "links": [
@@ -37058,12 +37940,12 @@
     ],
     "sections": [
       [
-        "核对本人已加入哪些工作空间及所承担的角色，区分已生效成员关系和待接受邀请。",
-        "Inspect active workspace memberships and roles separately from invitations awaiting acceptance."
+        "按本人邮箱核对已加入的组织和各自角色。待接受邀请不授予权限。模型试用取决于执行权，连接配置和账单限空间 Owner，数据集另看名单。",
+        "Check joined workspaces and roles by account email. Pending invitations grant nothing. Trials require run rights, configuration and billing require workspace ownership, and datasets have separate grants."
       ],
       [
-        "按本人的有效成员记录列出组织。查看列表不切换空间；主动选择目标后才进入其授权范围。",
-        "List organizations from the caller’s active membership records. Viewing the list does not switch workspaces; entering one explicitly changes scope."
+        "查看列表不会切换空间。若周明在研发中心是 Member，在视觉研发部改为 Viewer，切入后只能读获授的发布版，不能沿用试用权限。",
+        "Viewing the list does not switch workspaces. If Zhou is a Member in R&D but a Viewer in Vision, switching to Vision allows granted releases only and does not carry over model trials."
       ]
     ],
     "links": [
@@ -37870,8 +38752,8 @@
     ],
     "sections": [
       [
-        "在自定义角色中分别授权读数据、运行、复核、下载或组织治理。此处配置空间角色，不能据此越过特定数据集、版本或文件的访问限制。",
-        "Grant data reading, execution, review, download or workspace governance rights to a custom role. A workspace role does not bypass dataset, revision or file access controls."
+        "在自定义角色中分别授权读数据、运行、复核、下载或组织治理。只能授予本人已有的权限。此处配置空间角色，不能据此越过特定数据集、版本或文件的访问限制。",
+        "Grant data reading, execution, review, download or workspace governance rights to a custom role. Only grant rights you hold. A workspace role does not bypass dataset, revision or file access controls."
       ],
       [
         "勾选运行、复核、下载或成员管理会补上读取；角色管理、组织安全还需成员管理。取消成员管理应同时移除依赖它的角色管理和组织安全。Alt 点击只解释这项规则。",
@@ -38078,12 +38960,12 @@
         "Adjust permitted operations for an existing workspace member while preserving identity and memberships elsewhere."
       ],
       [
-        "仅允许分配存在且可授权的角色；变更负责人须由负责人执行，不许降级最后一位负责人。失败时保留原角色。",
-        "Allow only existing, grantable roles. Owner changes require an owner, and the final owner cannot be demoted. Preserve the former role on failure."
+        "管理成员时，原角色和目标角色均须在可授权范围内。只有空间 Owner 可授予或变更 Owner，且不能降级最后一位有效 Owner。停用账号不可改派。",
+        "Both current and proposed roles must be grantable. Only workspace Owners may assign or change Owner, and the last active Owner cannot be demoted. Disabled accounts cannot be reassigned."
       ],
       [
-        "冻结版在本机当前空间更新该账号的角色。跨设备撤权和并发删除最后一名负责人的事务保护需要服务端另验。",
-        "The demo updates this account in the local workspace. Cross-device revocation and transactional protection against concurrent removal of the final owner require server-side testing."
+        "周明接管道路集后，须先移交才能改为 Viewer。若尚未接管，改为 Viewer 后失去草稿和试用权，获授的发布版仍可读。",
+        "After taking over Road, Zhou must transfer it before becoming a Viewer. Otherwise a downgrade removes draft and trial access while keeping grants to releases."
       ]
     ],
     "links": [
@@ -38099,23 +38981,71 @@
   },
   {
     "id": "SET-MEMBER-04",
-    "archetype": "metric",
+    "archetype": "permissions",
     "title": [
-      "成员的有效访问范围摘要",
-      "Member access scope summary"
+      "角色与动作对照：成员访问范围",
+      "Role and action matrix: member access"
     ],
     "sections": [
       [
-        "解释账号在此空间的访问边界，尤其区分仅限已授权发布版本的查看者。",
-        "Summarize the account’s workspace access boundary, especially viewers limited to authorized published versions."
+        "角色与动作对照｜先核对账号是否有效、是否已加入当前空间，再看角色允许的动作。数据集名单和模型状态还会收窄范围。平台运营身份、个人令牌和演示切换都不授予客户数据权限。",
+        "Role and action matrix | Check the active account and accepted workspace membership first. Dataset grants and service status narrow the actions allowed by the role. Platform operations, personal tokens and demo switches do not grant customer data access."
       ],
       [
-        "查看者显示已授权的发布版本，其余显示空间与角色约束；摘要不承诺可见空间内全部数据集。",
-        "For viewers show authorized published versions. Otherwise show the workspace and role constraint without promising access to all datasets."
+        "邀请与成员管理｜Owner 可邀请、改角色和移除成员；Member、Viewer 不可。待接受只占席，撤回或到期释放席位。",
+        "Invite and manage members | Owners invite, reassign and remove members. Members and Viewers cannot. Pending invitations reserve seats until accepted, revoked or expired."
       ],
       [
-        "读取当前空间的角色归属与资源级授权共同判定；仅用于提示，业务读写仍须逐项鉴权。",
-        "Interpret the workspace role together with resource grants. This is explanatory; actual reads and writes still require authorization."
+        "自定义角色｜以当前空间保存的动作及前置权限为准。管理成员不能直接改角色定义；管理角色也不能授予本人没有的权限。",
+        "Custom roles | Use saved actions and prerequisites in this workspace. Managing members does not grant role editing. Role editors cannot delegate rights they lack."
+      ],
+      [
+        "空间交接｜仅 Owner 可变更 Owner。先把梅子提升为 Owner，再降级林悦。若梅子尚未加入或已停用，林悦仍是最后一位有效负责人，不能降级或移除。",
+        "Workspace handover | Only Owners may change Owner assignments. Promote Mei before demoting Lin. If Mei has not joined or is disabled, Lin is still the last active Owner and cannot be demoted or removed."
+      ],
+      [
+        "读发布版｜Owner、Member、Viewer 均须满足该集访问或管理范围。周明默认看不到道路集。只加访问名单，可读 V1.0；再加管理名单，才可编辑 V1.1 草稿。",
+        "Read a release | All roles need a dataset grant. Zhou cannot see Road initially. Reader access opens published V1.0. Adding him as a manager lets him edit draft V1.1."
+      ],
+      [
+        "编辑与发布｜Owner、Member 还须是数据集负责人或获授管理权，才可编辑草稿、检查并发布。Viewer 即使在管理名单也不能写入。",
+        "Edit and publish | Owners and Members must own or manage the dataset to edit a draft, check it and publish. Even a listed manager cannot write with the Viewer role."
+      ],
+      [
+        "分享｜能读该版即可复制定位链接；修改管理与访问名单须有该集管理权和执行权。收件人打开链接时按自己的身份重新判断。",
+        "Share | Readers can copy a version link. Changing grants requires dataset management and run permission. Each recipient opens the link with their own permissions."
+      ],
+      [
+        "数据集交接｜发起人至少能读该集一个版本，且是空间 Owner 或有执行权的该集负责人。普通管理者不能代办。林悦先把周明列为道路集管理者，再交给他。接管人须已加入、账号有效且可执行，不会因此成为空间 Owner。原因选填，交接仍留记录。",
+        "Dataset transfer | The initiator must be able to read at least one version and be a workspace Owner or the dataset owner with run rights. Management alone is insufficient. Lin adds Zhou as a Road manager before transferring to him. He must be an active member with run rights and does not become a workspace Owner. The transfer is recorded even without a reason."
+      ],
+      [
+        "撤权｜交接前，将周明从道路集管理名单和访问名单都移除，保存后旧页和直达链接均不可读。周明接管后，只有将失去执行权或被移出空间时才须先移交给其他合格管理者。保留执行权的角色变更无需移交。最后一位有效空间 Owner 另受保护，不能降级或移除。",
+        "Revocation | Before transfer, remove Zhou from both Road lists and save. Open pages and direct links lose access. After he takes over, transfer to another eligible manager first only if he would lose run rights or leave the workspace. Role changes retaining run rights need no transfer. Separately, the last active workspace Owner cannot be demoted or removed."
+      ],
+      [
+        "下载已有文件｜三个内置角色均有下载权（export）。须在对应部署和空间中，来源版本仍可读、文件已就绪且满足该交付类型的条件。只取原包，不扩大范围。",
+        "Download an existing file | All built-in roles have export rights. The deployment and workspace must match, the source version must remain readable and the file must be ready and eligible for delivery. Download only the original package."
+      ],
+      [
+        "发起新导出｜须有来源版本读取权、下载权（export）和非空范围。内置 Viewer 可从已获授权的客服集 V1.0 生成 CSV 包，不能读 V1.1 草稿。草稿另须管理权并确认。自定义角色只有读取权时，不能下载或新建包。",
+        "Start a new export | Require read access to the source version, export rights and a nonempty scope. A built-in Viewer can generate a CSV package from a granted Support V1.0 release but cannot read the V1.1 draft. Draft exports require management and acknowledgment. Read-only custom roles cannot download or create packages."
+      ],
+      [
+        "单条试用｜Owner 和 Member 有执行权，可试用当前可用模型；Viewer 可看规格，不能试用。试用不写入数据集，切换空间后重新检查。",
+        "Single trial | Owners and Members may try an available model. Viewers may inspect specifications but cannot run it. Trials do not write to datasets. Switching workspaces rechecks access."
+      ],
+      [
+        "批量预标注｜Owner 和 Member 还需目标数据集管理权、可写草稿和兼容服务。模型停用后不能发起新调用；在途任务保留提交时修订，历史结果仍按当前权限查看。",
+        "Batch pre-labeling | Owners and Members also need dataset management, a writable draft and a compatible service. Disabling blocks new calls. Active jobs keep the submitted revision; current permissions govern historical results."
+      ],
+      [
+        "连接与密钥｜只有空间 Owner 可接入、测试、修改默认和停用连接。平台目录受部署和区域限制，连接只在本空间生效。个人凭证不随交接转移，详情不回显原密钥。",
+        "Connections and secrets | Only workspace Owners register, test, set defaults and disable connections. Deployment and region limit the catalog. Connections belong to one workspace. Personal credentials do not transfer, and details never reveal raw secrets."
+      ],
+      [
+        "费用｜执行者可核对任务报价。单价未知时分别确认试跑和全量，不按零元入账。仅空间 Owner 可看套餐、余额与流水；私有部署查看许可。",
+        "Costs | Operators see estimates for their jobs. Confirm trial and full runs separately for unknown prices; no zero-cost entry is posted. Only workspace Owners see the plan, balance and ledger, or the private deployment license."
       ]
     ],
     "links": [
@@ -38123,11 +39053,28 @@
         "SET-MEMBER-03",
         "source",
         [
-          "成员角色变更后访问范围提示须同步更新。",
-          "Refresh the scope summary when the assigned role changes."
+          "核对成员在当前空间的实际角色。",
+          "Check the member’s assigned workspace role."
+        ]
+      ],
+      [
+        "OVW-OWNER-01",
+        "access",
+        [
+          "移交数据集不改变空间角色。",
+          "Dataset transfer does not change workspace roles."
+        ]
+      ],
+      [
+        "MDL-TRY-05",
+        "access",
+        [
+          "对照执行权和当前模型的可用性。",
+          "Verify run permission and availability of the selected model."
         ]
       ]
-    ]
+    ],
+    "sectionHeadings": []
   },
   {
     "id": "SET-MEMBER-05",
@@ -38170,8 +39117,8 @@
         "End access derived from the target membership while retaining account identity and historical audit attribution."
       ],
       [
-        "提交时复核操作者权限和目标资格；涉及负责人时须由负责人执行，最后一位负责人禁止移除。",
-        "Recheck operator authority and target membership. Only an owner may remove another owner, and the final owner must remain."
+        "只能移除本人有权管理的其他成员。仅 Owner 可移除其他 Owner，须留下有效 Owner。周明已接管道路集时须先交出该集。",
+        "Remove only other members you may manage. Only Owners may remove other Owners and one active Owner must remain. If Zhou took over Road, transfer it first."
       ],
       [
         "按空间与目标账号删除成员关系并释放席位；事务内检查负责人数量，更新访问授权，保留历史业务记录。",
@@ -38234,12 +39181,12 @@
     ],
     "sections": [
       [
-        "规定这批收件人接受邀请后将获得什么权限，避免默认赋予负责人权限。",
-        "Define what rights recipients gain on acceptance without implicitly elevating them to owners."
+        "只有空间 Owner 可邀请他人成为 Owner。自定义角色持有人须有成员管理权，且不能授予超出自身权限的角色。",
+        "Only workspace Owners can invite another Owner. Custom roles need member management rights and cannot grant permissions they lack."
       ],
       [
-        "只列空间有效角色；授予负责人需操作者本身有负责人授权。要给不同成员不同角色时应分批提交。",
-        "Use active workspace roles only; granting ownership requires owner authority. Submit separate batches for recipients requiring different roles."
+        "仅在可分配时预选 Member；否则须另选。邮箱忽略大小写去重，混入已加入或待接受邮箱时整批不创建。重发替换原码；撤回或过期释放占位，旧码不可恢复。",
+        "Preselect Member only when grantable. Deduplicate addresses ignoring case and reject the batch for an existing member or pending address. Renewal replaces the code. Revocation or expiry frees the seat; an old code cannot be revived."
       ],
       [
         "将拟授予角色引用写在每条邀请上，接受时重新校验，发出邀请本身不激活相应权限。",
@@ -38575,8 +39522,8 @@
         "IMP-FMT-01",
         "opens",
         [
-          "进入来源步骤后可选行业格式，快捷入口不替用户设定解析方式。",
-          "The source step offers a format choice; the shortcut does not preselect a parser."
+          "先选择来源，读取后再核对样本边界。",
+          "Choose the source first and review item boundaries after reading."
         ]
       ]
     ]
@@ -38738,8 +39685,8 @@
     ],
     "sections": [
       [
-        "通过邮箱定位登录账号，并把注册、找回密码和验证码验证绑定到同一收件人。",
-        "Identify the sign-in account and bind registration, recovery and code verification to the same recipient."
+        "邮箱用于定位平台账号和验证收件人。账号停用后空间角色不再生效。登录成功仍须核对已加入的空间和单集授权，运营身份不授予客户数据权限。",
+        "Email identifies the platform account and verification recipient. Disabling an account suspends workspace rights. After sign-in, check membership and dataset grants. Platform operations access confers no customer data rights."
       ],
       [
         "非单点登录方式使用邮箱输入框，初始为空。提交和请求验证码前去除首尾空白并转为小写；无有效地址时提示输入有效邮箱。更换收件地址后旧验证码不能用于新地址。",
