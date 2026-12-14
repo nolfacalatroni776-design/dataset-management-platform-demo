@@ -36,15 +36,6 @@
     "rule": "以 stem、时间戳或 call_id 匹配文件，按本体和坐标验证后成条。"
   },
   {
-    "feature": "F05",
-    "chain": [
-      "DocumentFile",
-      "FolderTag",
-      "ParentDocument"
-    ],
-    "rule": "文件夹层级提取部门、年份、密级；加密或损坏文件隔离。"
-  },
-  {
     "feature": "F06",
     "chain": [
       "SqlConnection",
@@ -96,7 +87,7 @@
       "SplitAssignment",
       "Membership"
     ],
-    "rule": "按条件或比例调整草稿成员，发布快照不变。"
+    "rule": "按比例、分组和种子预览草稿成员，可保留原测试集；保存不改已发布版本。"
   },
   {
     "feature": "F12",
@@ -210,10 +201,10 @@
     "feature": "F24",
     "chain": [
       "ProjectionPoint",
-      "LassoPolygon",
+      "SelectionRectangle",
       "Selection"
     ],
-    "rule": "圈选二维点，回到来源样本并保留成员清单。"
+    "rule": "框选二维点，回到来源样本并保留成员清单。"
   },
   {
     "feature": "F25",
@@ -322,42 +313,6 @@
       "OutputRevision"
     ],
     "rule": "追踪处理、探索和写回结果。"
-  },
-  {
-    "feature": "F37",
-    "chain": [
-      "ParentDocument",
-      "PageBlock",
-      "ParsedRevision"
-    ],
-    "rule": "写入 Markdown 和 HTML 表格，可对照来源并撤回。"
-  },
-  {
-    "feature": "F38",
-    "chain": [
-      "ParsedDocument",
-      "NoiseDecision",
-      "EligibleDocument"
-    ],
-    "rule": "识别失效、重复和异常原件，保留剔除原因。"
-  },
-  {
-    "feature": "F39",
-    "chain": [
-      "PageBlock",
-      "KnowledgeChunk",
-      "SourceCitation"
-    ],
-    "rule": "按章节和完整表格拆样，固化页码与 bbox；可回到来源页。"
-  },
-  {
-    "feature": "F40",
-    "chain": [
-      "GoldenQuestion",
-      "RankedChunks",
-      "FuelArchive"
-    ],
-    "rule": "核对 Top-3 召回并导出片段、向量和引用清单。"
   },
   {
     "feature": "F41",

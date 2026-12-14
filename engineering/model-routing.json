@@ -44,14 +44,13 @@
   "models": [
     {
       "id": "dino-x-pro",
-      "provider": "IDEA DINO-X",
-      "deployZone": "中国 (CN)",
-      "serviceOrigin": "IDEA DINO-X · CN-East (Shanghai)",
+      "provider": "AWS",
+      "deployZone": "亚太 (APAC)",
+      "serviceOrigin": "AWS · AP-Southeast (Singapore)",
       "phase": 1,
-      "tier": "⚖️ 均衡主力",
+      "tier": "🏆 旗舰精度",
       "unit": "张",
       "rate": 15,
-      "protocol": "IDEA DINO-X · CN-East (Shanghai)",
       "driver": "vision-serverless-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -69,14 +68,13 @@
     },
     {
       "id": "sam-3.1",
-      "provider": "Fal.ai Serverless",
+      "provider": "AWS",
       "deployZone": "北美 (US)",
-      "serviceOrigin": "Fal.ai Serverless · US-East (Virginia)",
+      "serviceOrigin": "AWS · US-East (Virginia)",
       "phase": 1,
       "tier": "🏆 旗舰精度",
       "unit": "张",
       "rate": 20,
-      "protocol": "Fal.ai Serverless · US-East (Virginia)",
       "driver": "async-job-poll-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -98,14 +96,13 @@
     },
     {
       "id": "yolo26-l",
-      "provider": "Fal.ai Serverless",
+      "provider": "AWS",
       "deployZone": "北美 (US)",
-      "serviceOrigin": "Fal.ai Serverless · US-East (Virginia)",
+      "serviceOrigin": "AWS · US-East (Virginia)",
       "phase": 1,
       "tier": "⚖️ 均衡主力",
       "unit": "张",
       "rate": 10,
-      "protocol": "Fal.ai Serverless · US-East (Virginia)",
       "driver": "vision-serverless-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -121,40 +118,37 @@
     },
     {
       "id": "gemini-embedding-2",
-      "provider": "阿里云百炼",
-      "deployZone": "亚太 (APAC)",
-      "serviceOrigin": "阿里云百炼 · AP-Southeast (Singapore)",
+      "provider": "Google Cloud",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "Google Cloud · US-Central (Iowa)",
       "phase": 1,
-      "tier": "⚖️ 均衡主力",
+      "tier": "🏆 旗舰精度",
       "unit": "张图或 5K 字",
       "rate": 1,
-      "protocol": "阿里云百炼 · AP-Southeast (Singapore)",
       "driver": "embedding-batch-v1",
       "family": "专用任务模型",
       "supported_tasks": [
         "向量表征 (Embedding)"
       ],
       "input_modalities": [
-        "image",
         "text"
       ],
       "output_primitives": [
         "vector"
       ],
       "traits": [
-        "多模态向量"
+        "文本向量"
       ]
     },
     {
       "id": "qwen3-embedding-8b",
-      "provider": "阿里云百炼",
+      "provider": "AWS",
       "deployZone": "亚太 (APAC)",
-      "serviceOrigin": "阿里云百炼 · AP-Southeast (Singapore)",
+      "serviceOrigin": "AWS · AP-Southeast (Singapore)",
       "phase": 1,
-      "tier": "⚖️ 均衡主力",
+      "tier": "🏆 旗舰精度",
       "unit": "张图或 5K 字",
       "rate": 1,
-      "protocol": "阿里云百炼 · AP-Southeast (Singapore)",
       "driver": "embedding-batch-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -172,40 +166,13 @@
     },
     {
       "id": "jina-embeddings-v4",
-      "provider": "Jina AI",
+      "provider": "Google Cloud",
       "deployZone": "欧洲 (EU)",
-      "serviceOrigin": "Jina AI · EU-Central (Frankfurt)",
+      "serviceOrigin": "Google Cloud · EU-Central (Frankfurt)",
       "phase": 1,
       "tier": "⚖️ 均衡主力",
       "unit": "张图或 5K 字",
       "rate": 1,
-      "protocol": "Jina AI · EU-Central (Frankfurt)",
-      "driver": "embedding-batch-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "向量表征 (Embedding)"
-      ],
-      "input_modalities": [
-        "image",
-        "text"
-      ],
-      "output_primitives": [
-        "vector"
-      ],
-      "traits": [
-        "多模态向量"
-      ]
-    },
-    {
-      "id": "siglip-2-so400m",
-      "provider": "OpenAI",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "OpenAI · US-East (Virginia)",
-      "phase": 1,
-      "tier": "⚖️ 均衡主力",
-      "unit": "张图或 5K 字",
-      "rate": 1,
-      "protocol": "OpenAI · US-East (Virginia)",
       "driver": "embedding-batch-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -222,15 +189,40 @@
       ]
     },
     {
-      "id": "qwen3-asr",
-      "provider": "阿里云百炼",
-      "deployZone": "中国 (CN)",
-      "serviceOrigin": "阿里云百炼 · CN-East (Shanghai)",
+      "id": "siglip-2-so400m",
+      "provider": "Google Cloud",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "Google Cloud · US-East (Virginia)",
       "phase": 1,
       "tier": "⚖️ 均衡主力",
+      "unit": "张图或 5K 字",
+      "rate": 1,
+      "driver": "embedding-batch-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "向量表征 (Embedding)"
+      ],
+      "input_modalities": [
+        "image",
+        "text"
+      ],
+      "output_primitives": [
+        "vector"
+      ],
+      "traits": [
+        "多模态向量",
+        "Apache 2.0"
+      ]
+    },
+    {
+      "id": "qwen3-asr",
+      "provider": "AWS",
+      "deployZone": "亚太 (APAC)",
+      "serviceOrigin": "AWS · AP-Southeast (Singapore)",
+      "phase": 1,
+      "tier": "🏆 旗舰精度",
       "unit": "分钟",
       "rate": 2,
-      "protocol": "阿里云百炼 · CN-East (Shanghai)",
       "driver": "async-job-poll-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -240,7 +232,8 @@
         "audio"
       ],
       "output_primitives": [
-        "time_segment"
+        "time_segment",
+        "open_text"
       ],
       "traits": [
         "说话人分离",
@@ -250,14 +243,13 @@
     },
     {
       "id": "deepgram-nova-3",
-      "provider": "Deepgram",
+      "provider": "Google Cloud",
       "deployZone": "北美 (US)",
-      "serviceOrigin": "Deepgram · US-West (Oregon)",
+      "serviceOrigin": "Google Cloud · US-West (Oregon)",
       "phase": 1,
-      "tier": "⚖️ 均衡主力",
+      "tier": "🏆 旗舰精度",
       "unit": "分钟",
       "rate": 2,
-      "protocol": "Deepgram · US-West (Oregon)",
       "driver": "async-job-poll-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -267,7 +259,8 @@
         "audio"
       ],
       "output_primitives": [
-        "time_segment"
+        "time_segment",
+        "open_text"
       ],
       "traits": [
         "说话人分离",
@@ -276,15 +269,14 @@
       ]
     },
     {
-      "id": "qwen3.6-plus",
-      "provider": "阿里云百炼",
+      "id": "qwen3.7-plus",
+      "provider": "AWS",
       "deployZone": "亚太 (APAC)",
-      "serviceOrigin": "阿里云百炼 · AP-Southeast (Singapore)",
+      "serviceOrigin": "AWS · AP-Southeast (Singapore)",
       "phase": 1,
       "tier": "⚖️ 均衡主力",
       "unit": "条",
       "rate": 3,
-      "protocol": "阿里云百炼 · AP-Southeast (Singapore)",
       "driver": "openai-chat-v1",
       "family": "通用基础大模型",
       "supported_tasks": [
@@ -308,43 +300,14 @@
       ]
     },
     {
-      "id": "deepseek-v4.1-flash",
-      "provider": "DeepSeek 官方",
-      "deployZone": "中国 (CN)",
-      "serviceOrigin": "DeepSeek 官方 · CN-East (Shanghai)",
-      "phase": 1,
-      "tier": "⚖️ 均衡主力",
-      "unit": "条",
-      "rate": 3,
-      "protocol": "DeepSeek 官方 · CN-East (Shanghai)",
-      "driver": "openai-chat-v1",
-      "family": "通用基础大模型",
-      "supported_tasks": [
-        "文本生成"
-      ],
-      "input_modalities": [
-        "text"
-      ],
-      "output_primitives": [
-        "open_text",
-        "kv_score",
-        "classification"
-      ],
-      "traits": [
-        "结构化输出 (JSON Schema)",
-        "长上下文"
-      ]
-    },
-    {
       "id": "gemini-4-neon",
-      "provider": "Google Vertex AI",
+      "provider": "Google Cloud",
       "deployZone": "北美 (US)",
-      "serviceOrigin": "Google Vertex AI · US-Central (Iowa)",
+      "serviceOrigin": "Google Cloud · US-Central (Iowa)",
       "phase": 1,
       "tier": "⚖️ 均衡主力",
       "unit": "条",
       "rate": 3,
-      "protocol": "Google Vertex AI · US-Central (Iowa)",
       "driver": "native-multimodal-v1",
       "family": "通用基础大模型",
       "supported_tasks": [
@@ -355,7 +318,6 @@
         "image",
         "video",
         "audio",
-        "document",
         "text"
       ],
       "output_primitives": [
@@ -370,15 +332,44 @@
       ]
     },
     {
-      "id": "gpt-6.1-sol",
-      "provider": "OpenAI",
+      "id": "gpt-6.2-sol",
+      "provider": "AWS",
       "deployZone": "北美 (US)",
-      "serviceOrigin": "OpenAI · US-East (Virginia)",
+      "serviceOrigin": "AWS · US-East (Virginia)",
       "phase": 1,
       "tier": "⚖️ 均衡主力",
       "unit": "条",
       "rate": 3,
-      "protocol": "OpenAI · US-East (Virginia)",
+      "driver": "openai-chat-v1",
+      "family": "通用基础大模型",
+      "supported_tasks": [
+        "多模态理解",
+        "文本生成"
+      ],
+      "input_modalities": [
+        "image",
+        "video",
+        "text"
+      ],
+      "output_primitives": [
+        "kv_score",
+        "open_text",
+        "classification"
+      ],
+      "traits": [
+        "结构化输出 (JSON Schema)",
+        "图/视/音多模态输入"
+      ]
+    },
+    {
+      "id": "gpt-6.1-sol",
+      "provider": "AWS",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "AWS · US-East (Virginia)",
+      "phase": 1,
+      "tier": "⚖️ 均衡主力",
+      "unit": "条",
+      "rate": 3,
       "driver": "openai-chat-v1",
       "family": "通用基础大模型",
       "supported_tasks": [
@@ -402,15 +393,257 @@
       ]
     },
     {
-      "id": "qwen3.6-max",
-      "provider": "阿里云百炼",
+      "id": "claude-opus-5-5",
+      "provider": "AWS",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "AWS · US-East (Virginia)",
+      "phase": 1,
+      "tier": "🏆 旗舰精度",
+      "unit": "条",
+      "rate": 3,
+      "driver": "native-multimodal-v1",
+      "family": "通用基础大模型",
+      "supported_tasks": [
+        "多模态理解",
+        "文本生成"
+      ],
+      "input_modalities": [
+        "image",
+        "video",
+        "text"
+      ],
+      "output_primitives": [
+        "kv_score",
+        "open_text",
+        "classification"
+      ],
+      "traits": [
+        "结构化输出 (JSON Schema)",
+        "图/视/音多模态输入",
+        "长上下文"
+      ]
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "provider": "AWS",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "AWS · US-East (Virginia)",
+      "phase": 1,
+      "tier": "⚖️ 均衡主力",
+      "unit": "条",
+      "rate": 3,
+      "driver": "native-multimodal-v1",
+      "family": "通用基础大模型",
+      "supported_tasks": [
+        "多模态理解",
+        "文本生成"
+      ],
+      "input_modalities": [
+        "image",
+        "video",
+        "text"
+      ],
+      "output_primitives": [
+        "kv_score",
+        "open_text",
+        "classification"
+      ],
+      "traits": [
+        "结构化输出 (JSON Schema)",
+        "图/视/音多模态输入",
+        "长上下文"
+      ]
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "provider": "AWS",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "AWS · US-East (Virginia)",
+      "phase": 1,
+      "tier": "⚡ 极速经济",
+      "unit": "条",
+      "rate": 3,
+      "driver": "native-multimodal-v1",
+      "family": "通用基础大模型",
+      "supported_tasks": [
+        "多模态理解",
+        "文本生成"
+      ],
+      "input_modalities": [
+        "image",
+        "video",
+        "text"
+      ],
+      "output_primitives": [
+        "kv_score",
+        "open_text",
+        "classification"
+      ],
+      "traits": [
+        "结构化输出 (JSON Schema)",
+        "图/视/音多模态输入",
+        "长上下文"
+      ]
+    },
+    {
+      "id": "gemini-4-carbon",
+      "provider": "Google Cloud",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "Google Cloud · US-Central (Iowa)",
+      "phase": 1,
+      "tier": "🏆 旗舰精度",
+      "unit": "条",
+      "rate": 3,
+      "driver": "native-multimodal-v1",
+      "family": "通用基础大模型",
+      "supported_tasks": [
+        "多模态理解",
+        "文本生成"
+      ],
+      "input_modalities": [
+        "image",
+        "video",
+        "audio",
+        "text"
+      ],
+      "output_primitives": [
+        "kv_score",
+        "open_text",
+        "classification"
+      ],
+      "traits": [
+        "结构化输出 (JSON Schema)",
+        "深度推理",
+        "图/视/音多模态输入",
+        "长上下文"
+      ]
+    },
+    {
+      "id": "gemini-4-argon",
+      "provider": "Google Cloud",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "Google Cloud · US-Central (Iowa)",
+      "phase": 1,
+      "tier": "⚡ 极速经济",
+      "unit": "条",
+      "rate": 3,
+      "driver": "native-multimodal-v1",
+      "family": "通用基础大模型",
+      "supported_tasks": [
+        "多模态理解",
+        "文本生成"
+      ],
+      "input_modalities": [
+        "image",
+        "video",
+        "audio",
+        "text"
+      ],
+      "output_primitives": [
+        "kv_score",
+        "open_text",
+        "classification"
+      ],
+      "traits": [
+        "结构化输出 (JSON Schema)",
+        "图/视/音多模态输入",
+        "长上下文"
+      ]
+    },
+    {
+      "id": "gpt-6-luna",
+      "provider": "AWS",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "AWS · US-East (Virginia)",
+      "phase": 1,
+      "tier": "⚡ 极速经济",
+      "unit": "条",
+      "rate": 1,
+      "driver": "openai-chat-v1",
+      "family": "通用基础大模型",
+      "supported_tasks": [
+        "多模态理解",
+        "文本生成"
+      ],
+      "input_modalities": [
+        "image",
+        "video",
+        "text"
+      ],
+      "output_primitives": [
+        "kv_score",
+        "open_text",
+        "classification"
+      ],
+      "traits": [
+        "结构化输出 (JSON Schema)",
+        "图/视/音多模态输入"
+      ]
+    },
+    {
+      "id": "qwen3.8-omni-flash",
+      "provider": "AWS",
       "deployZone": "亚太 (APAC)",
-      "serviceOrigin": "阿里云百炼 · AP-Southeast (Singapore)",
+      "serviceOrigin": "AWS · AP-Southeast (Singapore)",
+      "phase": 1,
+      "tier": "⚖️ 均衡主力",
+      "unit": "条",
+      "rate": 3,
+      "driver": "openai-chat-v1",
+      "family": "通用基础大模型",
+      "supported_tasks": [
+        "多模态理解",
+        "文本生成"
+      ],
+      "input_modalities": [
+        "image",
+        "video",
+        "text"
+      ],
+      "output_primitives": [
+        "kv_score",
+        "open_text",
+        "classification"
+      ],
+      "traits": [
+        "结构化输出 (JSON Schema)",
+        "图/视/音多模态输入",
+        "长上下文"
+      ]
+    },
+    {
+      "id": "rf-detr-large",
+      "provider": "AWS",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "AWS · US-East (Virginia)",
+      "phase": 1,
+      "tier": "🏆 旗舰精度",
+      "unit": "张",
+      "rate": 15,
+      "driver": "vision-serverless-v1",
+      "family": "专用任务模型",
+      "supported_tasks": [
+        "目标检测"
+      ],
+      "input_modalities": [
+        "image"
+      ],
+      "output_primitives": [
+        "box_2d"
+      ],
+      "traits": [
+        "Apache 2.0"
+      ]
+    },
+    {
+      "id": "qwen4-max",
+      "provider": "AWS",
+      "deployZone": "亚太 (APAC)",
+      "serviceOrigin": "AWS · AP-Southeast (Singapore)",
       "phase": 1,
       "tier": "🏆 旗舰精度",
       "unit": "千 Token",
       "rate": 1,
-      "protocol": "阿里云百炼 · AP-Southeast (Singapore)",
       "driver": "openai-chat-v1",
       "family": "通用基础大模型",
       "supported_tasks": [
@@ -432,14 +665,13 @@
     },
     {
       "id": "deepseek-v4-pro",
-      "provider": "DeepSeek 官方",
+      "provider": "AWS",
       "deployZone": "中国 (CN)",
-      "serviceOrigin": "DeepSeek 官方 · CN-East (Shanghai)",
+      "serviceOrigin": "AWS · CN-East (Shanghai)",
       "phase": 1,
       "tier": "🏆 旗舰精度",
       "unit": "千 Token",
       "rate": 1,
-      "protocol": "DeepSeek 官方 · CN-East (Shanghai)",
       "driver": "openai-chat-v1",
       "family": "通用基础大模型",
       "supported_tasks": [
@@ -461,14 +693,13 @@
     },
     {
       "id": "claude-fable-5-2",
-      "provider": "Anthropic",
+      "provider": "AWS",
       "deployZone": "北美 (US)",
-      "serviceOrigin": "Anthropic · US-East (Virginia)",
+      "serviceOrigin": "AWS · US-East (Virginia)",
       "phase": 1,
       "tier": "🏆 旗舰精度",
       "unit": "千 Token",
       "rate": 1,
-      "protocol": "Anthropic · US-East (Virginia)",
       "driver": "native-multimodal-v1",
       "family": "通用基础大模型",
       "supported_tasks": [
@@ -490,14 +721,13 @@
     },
     {
       "id": "gpt-6.2-astra",
-      "provider": "OpenAI",
+      "provider": "AWS",
       "deployZone": "北美 (US)",
-      "serviceOrigin": "OpenAI · US-East (Virginia)",
+      "serviceOrigin": "AWS · US-East (Virginia)",
       "phase": 1,
       "tier": "🏆 旗舰精度",
       "unit": "千 Token",
       "rate": 1,
-      "protocol": "OpenAI · US-East (Virginia)",
       "driver": "openai-chat-v1",
       "family": "通用基础大模型",
       "supported_tasks": [
@@ -513,20 +743,18 @@
       ],
       "traits": [
         "结构化输出 (JSON Schema)",
-        "深度推理",
-        "长上下文"
+        "深度推理"
       ]
     },
     {
       "id": "qwen3-reranker-4b",
-      "provider": "阿里云百炼",
+      "provider": "AWS",
       "deployZone": "亚太 (APAC)",
-      "serviceOrigin": "阿里云百炼 · AP-Southeast (Singapore)",
+      "serviceOrigin": "AWS · AP-Southeast (Singapore)",
       "phase": 2,
       "tier": "⚖️ 均衡主力",
       "unit": "条",
       "rate": 1,
-      "protocol": "阿里云百炼 · AP-Southeast (Singapore)",
       "driver": "embedding-batch-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -542,14 +770,13 @@
     },
     {
       "id": "jina-reranker-v3",
-      "provider": "Jina AI",
+      "provider": "Google Cloud",
       "deployZone": "欧洲 (EU)",
-      "serviceOrigin": "Jina AI · EU-Central (Frankfurt)",
+      "serviceOrigin": "Google Cloud · EU-Central (Frankfurt)",
       "phase": 2,
       "tier": "⚖️ 均衡主力",
       "unit": "条",
       "rate": 1,
-      "protocol": "Jina AI · EU-Central (Frankfurt)",
       "driver": "embedding-batch-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -564,90 +791,14 @@
       "traits": []
     },
     {
-      "id": "mineru-2.5-pro",
-      "provider": "OpenDataLab MinerU",
-      "deployZone": "中国 (CN)",
-      "serviceOrigin": "OpenDataLab MinerU · CN-East (Shanghai)",
-      "phase": 3,
-      "tier": "⚖️ 均衡主力",
-      "unit": "页",
-      "rate": 4,
-      "protocol": "OpenDataLab MinerU · CN-East (Shanghai)",
-      "driver": "async-job-poll-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "文档解析 (OCR)"
-      ],
-      "input_modalities": [
-        "document"
-      ],
-      "output_primitives": [
-        "doc_block"
-      ],
-      "traits": [
-        "异步轮询"
-      ]
-    },
-    {
-      "id": "deepseek-ocr-v2",
-      "provider": "合合 TextIn",
-      "deployZone": "中国 (CN)",
-      "serviceOrigin": "合合 TextIn · CN-East (Shanghai)",
-      "phase": 3,
-      "tier": "⚖️ 均衡主力",
-      "unit": "页",
-      "rate": 4,
-      "protocol": "合合 TextIn · CN-East (Shanghai)",
-      "driver": "async-job-poll-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "文档解析 (OCR)"
-      ],
-      "input_modalities": [
-        "document"
-      ],
-      "output_primitives": [
-        "doc_block"
-      ],
-      "traits": [
-        "异步轮询"
-      ]
-    },
-    {
-      "id": "paddleocr-vl",
-      "provider": "Mistral AI",
-      "deployZone": "欧洲 (EU)",
-      "serviceOrigin": "Mistral AI · EU-Central (Frankfurt)",
-      "phase": 3,
-      "tier": "⚖️ 均衡主力",
-      "unit": "页",
-      "rate": 4,
-      "protocol": "Mistral AI · EU-Central (Frankfurt)",
-      "driver": "async-job-poll-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "文档解析 (OCR)"
-      ],
-      "input_modalities": [
-        "document"
-      ],
-      "output_primitives": [
-        "doc_block"
-      ],
-      "traits": [
-        "异步轮询"
-      ]
-    },
-    {
       "id": "gpu/yolo26-l",
-      "provider": "平台托管 GPU",
+      "provider": "AWS",
       "deployZone": "北美 (US)",
-      "serviceOrigin": "平台托管 GPU · US-East (Virginia)",
+      "serviceOrigin": "AWS · US-East (Virginia)",
       "phase": 3,
       "tier": "⚖️ 均衡主力",
       "unit": "",
       "rate": 0,
-      "protocol": "平台托管 GPU · US-East (Virginia)",
       "driver": "vision-serverless-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -663,14 +814,13 @@
     },
     {
       "id": "gpu/sam-3.1",
-      "provider": "平台托管 GPU",
+      "provider": "AWS",
       "deployZone": "北美 (US)",
-      "serviceOrigin": "平台托管 GPU · US-East (Virginia)",
+      "serviceOrigin": "AWS · US-East (Virginia)",
       "phase": 3,
       "tier": "🏆 旗舰精度",
       "unit": "",
       "rate": 0,
-      "protocol": "平台托管 GPU · US-East (Virginia)",
       "driver": "async-job-poll-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -692,14 +842,13 @@
     },
     {
       "id": "gpu/siglip-2",
-      "provider": "平台托管 GPU",
+      "provider": "AWS",
       "deployZone": "北美 (US)",
-      "serviceOrigin": "平台托管 GPU · US-East (Virginia)",
+      "serviceOrigin": "AWS · US-East (Virginia)",
       "phase": 3,
       "tier": "⚖️ 均衡主力",
       "unit": "",
       "rate": 0,
-      "protocol": "平台托管 GPU · US-East (Virginia)",
       "driver": "embedding-batch-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -719,14 +868,13 @@
     },
     {
       "id": "gpu/qwen3-asr",
-      "provider": "平台托管 GPU",
+      "provider": "AWS",
       "deployZone": "北美 (US)",
-      "serviceOrigin": "平台托管 GPU · US-East (Virginia)",
+      "serviceOrigin": "AWS · US-East (Virginia)",
       "phase": 3,
-      "tier": "⚖️ 均衡主力",
+      "tier": "🏆 旗舰精度",
       "unit": "",
       "rate": 0,
-      "protocol": "平台托管 GPU · US-East (Virginia)",
       "driver": "async-job-poll-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -736,7 +884,8 @@
         "audio"
       ],
       "output_primitives": [
-        "time_segment"
+        "time_segment",
+        "open_text"
       ],
       "traits": [
         "说话人分离",
@@ -745,40 +894,14 @@
       ]
     },
     {
-      "id": "gpu/mineru",
-      "provider": "平台托管 GPU",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "平台托管 GPU · US-East (Virginia)",
-      "phase": 3,
-      "tier": "⚖️ 均衡主力",
-      "unit": "",
-      "rate": 0,
-      "protocol": "平台托管 GPU · US-East (Virginia)",
-      "driver": "async-job-poll-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "文档解析 (OCR)"
-      ],
-      "input_modalities": [
-        "document"
-      ],
-      "output_primitives": [
-        "doc_block"
-      ],
-      "traits": [
-        "异步轮询"
-      ]
-    },
-    {
       "id": "sam-3-lite",
-      "provider": "Fal.ai Serverless",
+      "provider": "AWS",
       "deployZone": "北美 (US)",
-      "serviceOrigin": "Fal.ai Serverless · US-East (Virginia)",
+      "serviceOrigin": "AWS · US-East (Virginia)",
       "phase": 1,
       "tier": "⚡ 极速经济",
       "unit": "张",
       "rate": 5,
-      "protocol": "Fal.ai Serverless · US-East (Virginia)",
       "driver": "async-job-poll-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -797,14 +920,13 @@
     },
     {
       "id": "yolo26-n",
-      "provider": "Fal.ai Serverless",
+      "provider": "Google Cloud",
       "deployZone": "北美 (US)",
-      "serviceOrigin": "Fal.ai Serverless · US-East (Virginia)",
+      "serviceOrigin": "Google Cloud · US-East (Virginia)",
       "phase": 1,
       "tier": "⚡ 极速经济",
       "unit": "张",
       "rate": 2,
-      "protocol": "Fal.ai Serverless · US-East (Virginia)",
       "driver": "vision-serverless-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -820,37 +942,39 @@
     },
     {
       "id": "rf-detr-seg-small",
-      "provider": "Fal.ai Serverless",
+      "provider": "Google Cloud",
       "deployZone": "北美 (US)",
-      "serviceOrigin": "Fal.ai Serverless · US-East (Virginia)",
+      "serviceOrigin": "Google Cloud · US-East (Virginia)",
       "phase": 1,
       "tier": "⚡ 极速经济",
       "unit": "张",
       "rate": 2,
-      "protocol": "Fal.ai Serverless · US-East (Virginia)",
-      "driver": "vision-serverless-v1",
+      "driver": "async-job-poll-v1",
       "family": "专用任务模型",
       "supported_tasks": [
-        "目标检测"
+        "图像/视频分割"
       ],
       "input_modalities": [
-        "image"
+        "image",
+        "video"
       ],
       "output_primitives": [
-        "box_2d"
+        "polygon_mask"
       ],
-      "traits": []
+      "traits": [
+        "异步轮询",
+        "Apache 2.0"
+      ]
     },
     {
       "id": "rf-detr-nano",
-      "provider": "Fal.ai Serverless",
+      "provider": "AWS",
       "deployZone": "北美 (US)",
-      "serviceOrigin": "Fal.ai Serverless · US-East (Virginia)",
+      "serviceOrigin": "AWS · US-East (Virginia)",
       "phase": 1,
       "tier": "⚡ 极速经济",
       "unit": "张",
       "rate": 3,
-      "protocol": "Fal.ai Serverless · US-East (Virginia)",
       "driver": "vision-serverless-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -868,14 +992,13 @@
     },
     {
       "id": "yoloe-v2-l",
-      "provider": "Fal.ai Serverless",
+      "provider": "AWS",
       "deployZone": "北美 (US)",
-      "serviceOrigin": "Fal.ai Serverless · US-East (Virginia)",
+      "serviceOrigin": "AWS · US-East (Virginia)",
       "phase": 1,
-      "tier": "⚡ 极速经济",
+      "tier": "⚖️ 均衡主力",
       "unit": "张",
       "rate": 5,
-      "protocol": "Fal.ai Serverless · US-East (Virginia)",
       "driver": "vision-serverless-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -887,20 +1010,17 @@
       "output_primitives": [
         "box_2d"
       ],
-      "traits": [
-        "开放词表"
-      ]
+      "traits": []
     },
     {
-      "id": "deepseek-v4.1-flash",
-      "provider": "阿里云百炼",
+      "id": "deepseek-flash",
+      "provider": "AWS",
       "deployZone": "亚太 (APAC)",
-      "serviceOrigin": "阿里云百炼 · AP-Southeast (Singapore)",
+      "serviceOrigin": "AWS · AP-Southeast (Singapore)",
       "phase": 1,
       "tier": "⚡ 极速经济",
       "unit": "条",
       "rate": 1,
-      "protocol": "阿里云百炼 · AP-Southeast (Singapore)",
       "driver": "openai-chat-v1",
       "family": "通用基础大模型",
       "supported_tasks": [
@@ -925,14 +1045,13 @@
     },
     {
       "id": "gemini-3.5-flash-lite",
-      "provider": "Google Vertex AI",
+      "provider": "Google Cloud",
       "deployZone": "北美 (US)",
-      "serviceOrigin": "Google Vertex AI · US-Central (Iowa)",
+      "serviceOrigin": "Google Cloud · US-Central (Iowa)",
       "phase": 1,
       "tier": "⚡ 极速经济",
       "unit": "条",
       "rate": 1,
-      "protocol": "Google Vertex AI · US-Central (Iowa)",
       "driver": "native-multimodal-v1",
       "family": "通用基础大模型",
       "supported_tasks": [
@@ -943,7 +1062,6 @@
         "image",
         "video",
         "audio",
-        "document",
         "text"
       ],
       "output_primitives": [
@@ -959,14 +1077,13 @@
     },
     {
       "id": "whisper-large-v3-turbo",
-      "provider": "OpenAI",
+      "provider": "Google Cloud",
       "deployZone": "北美 (US)",
-      "serviceOrigin": "OpenAI · US-East (Virginia)",
+      "serviceOrigin": "Google Cloud · US-East (Virginia)",
       "phase": 1,
       "tier": "⚡ 极速经济",
       "unit": "分钟",
       "rate": 1,
-      "protocol": "OpenAI · US-East (Virginia)",
       "driver": "async-job-poll-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -976,33 +1093,8 @@
         "audio"
       ],
       "output_primitives": [
-        "time_segment"
-      ],
-      "traits": [
-        "时间戳",
-        "异步轮询"
-      ]
-    },
-    {
-      "id": "deepgram-nova-3",
-      "provider": "Fal.ai Serverless",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "Fal.ai Serverless · US-East (Virginia)",
-      "phase": 1,
-      "tier": "⚡ 极速经济",
-      "unit": "分钟",
-      "rate": 1,
-      "protocol": "Fal.ai Serverless · US-East (Virginia)",
-      "driver": "async-job-poll-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "语音识别 (ASR)"
-      ],
-      "input_modalities": [
-        "audio"
-      ],
-      "output_primitives": [
-        "time_segment"
+        "time_segment",
+        "open_text"
       ],
       "traits": [
         "时间戳",
@@ -1011,14 +1103,13 @@
     },
     {
       "id": "siglip-2-base",
-      "provider": "Fal.ai Serverless",
+      "provider": "AWS",
       "deployZone": "北美 (US)",
-      "serviceOrigin": "Fal.ai Serverless · US-East (Virginia)",
+      "serviceOrigin": "AWS · US-East (Virginia)",
       "phase": 1,
       "tier": "⚡ 极速经济",
       "unit": "张",
       "rate": 0.5,
-      "protocol": "Fal.ai Serverless · US-East (Virginia)",
       "driver": "embedding-batch-v1",
       "family": "专用任务模型",
       "supported_tasks": [
@@ -1038,14 +1129,13 @@
     },
     {
       "id": "qwen3-embedding-0.6b",
-      "provider": "阿里云百炼",
-      "deployZone": "亚太 (APAC)",
-      "serviceOrigin": "阿里云百炼 · AP-Southeast (Singapore)",
+      "provider": "AWS",
+      "deployZone": "北美 (US)",
+      "serviceOrigin": "AWS · US-East (Virginia)",
       "phase": 1,
       "tier": "⚡ 极速经济",
       "unit": "条",
       "rate": 0.5,
-      "protocol": "阿里云百炼 · AP-Southeast (Singapore)",
       "driver": "embedding-batch-v1",
       "family": "专用任务模型",
       "supported_tasks": [

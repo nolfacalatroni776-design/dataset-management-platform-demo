@@ -1,8 +1,8 @@
 # Tars 产品研发需求审阅稿
 
-本稿收录 1319 条逐点手写的需求。编号用于定位同一条中英文规格。未收录的功能不能视为已完成。
+本稿收录 1294 条逐点手写的需求。编号用于定位同一条中英文规格。未收录的功能不能视为已完成。
 
-## 数据集管理（836）
+## 数据集管理（822）
 
 ### SHL-NAV-01 · 打开数据集目录 / Open the dataset catalog
 
@@ -423,9 +423,9 @@ Browse receives the source run ID, subset and submitted split. Filter against th
 Choose one source column for the whole question set. Each answer must refer to the material in that sample, never to the preceding sample.
 
 
-允许文本、图像、视频、音频及文档；切换后重新筛选能读该类型的模型，废弃旧试跑。单条缺值进入待核对，不当作否。
+允许文本、图像、视频、音频；切换后重新筛选能读该类型的模型，废弃旧试跑。单条缺值进入待核对，不当作否。
 
-Allow text, images, video, audio and documents. Recheck model compatibility and invalidate a previous trial on change. Missing material goes to review rather than becoming a negative answer.
+Allow text, images, video and audio. Recheck model compatibility and invalidate a previous trial on change. Missing material goes to review rather than becoming a negative answer.
 
 
 运行记录保存数据集版本、子集和源字段名称，使复核人员能从答案找到当时送判的素材。
@@ -3972,24 +3972,6 @@ Hiding collapses charts and their summaries only. Preserve columns, sort and fil
 
 - BRW-DIST-01 · 数值列值域 / Numeric range [口径联动 / Related behavior]：微图打开时数值列会展示当前范围的值域。 / Numeric range summaries are visible when header charts are enabled.
 
-### BRW-PARSE-01 · 准备解析文档字段 / Prepare parsing for a document field
-
-入口动作 / Entry action
-
-
-从某个文档列发起版面解析配置，以得到对应文档的页面结构和可检索文本。
-
-Start layout-parsing configuration for a particular document column to obtain page structure and searchable text.
-
-
-仅在支持解析的可写草稿展示；携带当前列名打开配置，打开并不等于已创建任务或已有解析结果。
-
-Show in a writable draft with parsing available. Pass the selected column to configuration; opening does not create a job or imply results exist.
-
-**关联需求 / Related requirements**
-
-- BRW-ATTACH-02 · 客服说明文档 / Support reference manual [上游数据 / Data source]：解析输入来自选择的文档字段原件。 / Parsing uses the source document in the selected field.
-
 ### BRW-RANDOM-01 · 选择按数量或比例抽样 / Choose count or percentage sampling
 
 筛选与视图 / Filter or view
@@ -5565,52 +5547,6 @@ Recheck authority, typed confirmation and current eligibility. On acceptance sho
 
 - CAT-RECOVER-02 · 恢复截止时刻 / Restore deadline [口径联动 / Related behavior]：提前结束恢复使原截止时间不再是可恢复承诺。 / Ending retention early supersedes the previous restoration deadline.
 
-### BRW-DOCFILE-01 · 交付资料的原文档 / Original document in a delivery sample
-
-指标与展示 / Metric
-
-
-标明一条交付资料所引用的原文件，供浏览者核对页内信息及启动解析。
-
-Identify the original file referenced by a delivery sample so reviewers can inspect page evidence or initiate parsing.
-
-
-有有效文件引用时允许预览；缺少原件须明确显示缺失。不能把已提取正文或封面图当作原件。
-
-Offer preview for an available reference and indicate a missing original explicitly. Extracted text and covers are not substitutes for the source.
-
-
-从本版样本的文档资源引用读取，预览计数仅纳入实际可预览的样本，不按页数重复统计。
-
-Read the document reference on this version’s sample. Preview coverage counts previewable samples once, regardless of page count.
-
-**关联需求 / Related requirements**
-
-- BRW-PARSE-01 · 准备解析文档字段 / Prepare parsing for a document field [触发目标 / Opens]：解析配置需要明确定位待处理的原文档列。 / Parsing configuration must identify the original document column.
-
-### BRW-DOCTITLE-01 · 交付资料的文档标题 / Title of a delivery document
-
-指标与展示 / Metric
-
-
-用可读标题辨认交付手册、回执和邮件，方便查找目标资料而不必打开每个文件。
-
-Identify delivery manuals, receipts and messages by readable title without opening every file.
-
-
-展示样本登记的标题并保留原始文字及扩展名；同名文件仍分别占用自己的样本行。
-
-Display the recorded title, preserving its text and any extension. Files with the same title remain separate sample rows.
-
-
-读取版本内该样本的标题字段，无标题不根据其他行补写；标题不是文档或样本的唯一标识。
-
-Read the title on that version’s sample without borrowing from another row. A title is not a document or sample identifier.
-
-**关联需求 / Related requirements**
-
-- BRW-DOCFILE-01 · 交付资料的原文档 / Original document in a delivery sample [口径联动 / Related behavior]：标题用于定位资料，原文档列承担实际内容读取。 / The title locates material while the document column provides its content.
-
 ### BRW-QUICK-01 · 展开常用筛选条件 / Expand frequently used filters
 
 入口动作 / Entry action
@@ -5634,9 +5570,9 @@ Collapse hides shortcuts without removing applied predicates. Reopening must ref
 筛选与视图 / Filter or view
 
 
-挑出当前子集中有图像、视频、音频或文档字段值的样本，避免逐行检查空单元格。
+挑出当前子集中有图像、视频或音频字段值的样本，避免逐行检查空单元格。
 
-Find samples with a value in the indicated image, video, audio or document field without checking empty cells individually.
+Find samples with a value in the indicated image, video or audio field without checking empty cells individually.
 
 
 按钮标明实际媒体类型；选中加入对应字段的有值条件，再点仅撤销该项。存在字段值不表示资源已通过解码或质检。
@@ -7400,14 +7336,14 @@ Remove only the selected position and disable removal for the final item. Rechec
 表单配置 / Form field
 
 
-在需要上下文才能理解问题时额外传递说明文本、文档或结构化资料。
+在需要上下文才能理解问题时额外传递说明文本或结构化资料。
 
-Attach explanatory text, a document or structured material when a question cannot be understood on its own.
+Attach explanatory text or structured material when a question cannot be understood on its own.
 
 
-提供当前子集中适合承载背景的文本、文档和结构化字段，排除主输入；选“不使用背景”明确取消，不填充虚构内容。
+提供当前子集中适合承载背景的文本和结构化字段，排除主输入；选“不使用背景”明确取消，不填充虚构内容。
 
-Offer suitable text, document and structured columns from the subset, excluding the primary input. Choosing no context removes the reference without inventing content.
+Offer suitable text and structured columns from the subset, excluding the primary input. Choosing no context removes the reference without inventing content.
 
 
 保存可空的背景字段引用；执行时由每条样本取对应值，不能拿第一条样本的背景复用到整批。
@@ -8073,9 +8009,9 @@ Display a hash and six-digit number above the stable sample ID. Open details by 
 入口动作 / Entry action
 
 
-在有图像、录音、视频、文档或附件组的样本上直接查看相应资源，不必先打开详情再寻找字段。
+在有图像、录音、视频或附件组的样本上直接查看相应资源，不必先打开详情再寻找字段。
 
-Open the relevant image, recording, video, document or attachment collection without finding the field again in the sample viewer.
+Open the relevant image, recording, video or attachment collection without finding the field again in the sample viewer.
 
 
 只有字段存在可预览资源时才显示可点击缩略图。点击携带样本标识和字段名进入详情；音视频显示播放提示。未上传与暂不可预览分别显示文字，不提供失效按钮。
@@ -9501,60 +9437,6 @@ Use the pane control to toggle playback. Play a readable original audio source w
 **关联需求 / Related requirements**
 
 - VWR-CLOCK-01 · 同步播放或暂停当前样本 / Play or pause a sample in sync [口径联动 / Related behavior]：多素材样本中的音频窗格可与共享播放同步。 / An audio pane in a multi-material sample can follow the shared clock.
-
-### VWR-PDF-01 · 回到上一页文档预览 / Return to the previous document page
-
-入口动作 / Entry action
-
-
-在原页预览与提取内容之间对照时回看上一页，核实跨页信息。
-
-Check the preceding document page while comparing extracted text with page images across a boundary.
-
-
-页码减一，第一页不可再回退。同步换成该页的缩略图、文本块和可用识别框，不换文档。
-
-Decrement the page number and disable at page one. Switch the thumbnail, text blocks and available recognition boxes together without changing documents.
-
-**关联需求 / Related requirements**
-
-- VWR-PDF-03 · 在当前页查看原始 PDF / Inspect the original PDF at the current page [口径联动 / Related behavior]：打开原件时应从回退后当前页继续核对。 / Opening the original should start at the currently inspected page.
-
-### VWR-PDF-02 · 查看下一页文档预览 / Inspect the next document page
-
-入口动作 / Entry action
-
-
-逐页核对解析是否遗漏后续页面和跨页内容。
-
-Inspect later pages in sequence to detect missing or incomplete extraction.
-
-
-只在还有下一页时推进；最后一页禁用。切换到另一份文档从该文档第一页开始，页数取自其解析结果。
-
-Advance only while another page exists; disable at the last page. Start a different document at its first page and use that document’s parsed page count.
-
-**关联需求 / Related requirements**
-
-- VWR-PDF-01 · 回到上一页文档预览 / Return to the previous document page [口径联动 / Related behavior]：向前和向后翻页共享同一文档与页码边界。 / Forward and backward navigation share the same document and bounds.
-
-### VWR-PDF-03 · 在当前页查看原始 PDF / Inspect the original PDF at the current page
-
-入口动作 / Entry action
-
-
-从结构化解析结果回到对应原页，核实文本、布局和图片是否忠于原文件。
-
-Return from structured extraction to the source page to verify text, layout and images against the original file.
-
-
-仅当存在可读 PDF 原件时提供；展开后定位当前页，收起返回解析视图。没有原件时不能以预览图冒充原件。
-
-Offer only for a readable original PDF. Expand at the current page and collapse back to extraction. Do not substitute a preview image for an unavailable original.
-
-**关联需求 / Related requirements**
-
-- VWR-PDF-02 · 查看下一页文档预览 / Inspect the next document page [口径联动 / Related behavior]：翻页会改变原件查看时使用的目标页码。 / Page navigation changes the source page opened for comparison.
 
 ### MIN-ROBOT-01 · 查看具身失败轨迹证据 / Inspect failed robot episode evidence
 
@@ -12905,75 +12787,6 @@ Sample.grasp_phases is a temporal annotation collection with phase classes and s
 
 - BRW-ROBOT-01 · 前视相机视频 / Front camera stream [口径联动 / Related behavior]：阶段时间须落在该条轨迹的前视视频时间范围内。 / Phase timing belongs to the front stream of this specific episode.
 
-### BRW-OCR-01 · 票据页图像 / Receipt page image
-
-指标与展示 / Metric
-
-
-提供文字检测与识别所使用的原始页面，以核对分行位置和内容。
-
-Provide the source page used for text detection and recognition so line positions and content can be checked.
-
-
-展示该页缩略预览，可进入详情检查文字框。页面缺失时保留所属样本及识别结果，不能从其他票据借图。
-
-Show a page thumbnail that opens text-box inspection. If the image is missing retain its sample and OCR results without borrowing another receipt’s page.
-
-
-Sample.page_image（图像引用）是该票据行的原始页面，layout 坐标以该图为基准，预览缩放不改写原始位置。
-
-Sample.page_image references the source page for this receipt row. Layout coordinates use that image as their basis; preview zoom never rewrites source positions.
-
-**关联需求 / Related requirements**
-
-- BRW-OCR-02 · 票据文字版面框 / Receipt text layout boxes [口径联动 / Related behavior]：文字框只有与该票据页面配对后才能定位到具体行。 / Text boxes locate receipt lines only when paired with their own page.
-
-### BRW-OCR-02 · 票据文字版面框 / Receipt text layout boxes
-
-指标与展示 / Metric
-
-
-核对每行票据文字在扫描页上的位置，发现漏行、错行或重复识别区域。
-
-Inspect each text line’s location on a receipt scan to find missing, shifted or duplicated regions.
-
-
-以对象数概览版面，详情在对应票据图上叠加框。一个框是一处文字区域，不能直接当作一个字符或一个商品。
-
-Summarize by object count and overlay boxes on the associated receipt in detail. A box represents a text region, not one character or necessarily one purchased item.
-
-
-Sample.layout（检测对象集合）按对象保存文本、标识和归一化 xywh 框，目标为 page_image；同名文字区域仍按不同对象保留。
-
-Sample.layout stores detected regions with text, ID and normalized xywh boxes targeting page_image. Preserve separate regions even when their text matches.
-
-**关联需求 / Related requirements**
-
-- BRW-OCR-03 · 票据识别全文 / Recognized receipt text [口径联动 / Related behavior]：同一批文字区域按行读取后构成票据识别全文。 / Reading the receipt regions in line order yields its recognized text.
-
-### BRW-OCR-03 · 票据识别全文 / Recognized receipt text
-
-指标与展示 / Metric
-
-
-在不逐框点击的情况下阅读票据识别出的多行文字，核对文字遗漏。
-
-Read recognized receipt lines without opening every individual box and inspect for omissions.
-
-
-保留换行、数字和货币符号，表格过长时可展开。缺少识别内容不表示原页没有文字。
-
-Preserve line breaks, numbers and currency symbols; allow long table values to expand. Missing OCR output does not mean the page contained no text.
-
-
-Sample.ocr_text（字符串）保存当前票据页面的识别文字，按来源行顺序组合。不要按金额或类别重新排列文本。
-
-Sample.ocr_text is the recognized string for the receipt page in the original line order. Do not reorder its lines by price or class.
-
-**关联需求 / Related requirements**
-
-- BRW-OCR-01 · 票据页图像 / Receipt page image [口径联动 / Related behavior]：文字有疑义时需返回同一样本的源页图像核对。 / Resolve ambiguous recognition against the source page of the same sample.
-
 ### BRW-TICKET-02 · 工单界面截图 / Support ticket screenshot
 
 指标与展示 / Metric
@@ -13341,52 +13154,6 @@ Sample.screen_video references the screen recording. Resource metadata records s
 **关联需求 / Related requirements**
 
 - BRW-MEDIA-01 · 从媒体单元格预览原件 / Preview a media field [口径联动 / Related behavior]：录屏单元格必须把样本及录屏字段同时传入查看器。 / The cell passes both the sample and its screen-recording field into the viewer.
-
-### BRW-ATTACH-02 · 客服说明文档 / Support reference manual
-
-指标与展示 / Metric
-
-
-让复核人员查看工单引用的操作说明或政策文件，以核对回答依据。
-
-Inspect the instruction or policy document referenced by a support ticket when reviewing its answer.
-
-
-文档可以预览时定位该附件；不可访问时提示无预览。多个工单引用同一份说明书不应复制出不同文档内容。
-
-Open this attachment when a preview exists and report unavailable previews. Tickets sharing a manual should not acquire divergent copies of its content.
-
-
-Sample.manual（文档引用）指向参考说明文件，页数取文档元数据。引用关系不意味着工单负责人能够修改源手册。
-
-Sample.manual references a support document. Page count comes from its document metadata. A reference does not grant the ticket owner edit rights on the manual.
-
-**关联需求 / Related requirements**
-
-- BRW-MEDIA-01 · 从媒体单元格预览原件 / Preview a media field [口径联动 / Related behavior]：文档预览需解析说明文件的引用，并保留原工单上下文。 / Resolve the manual reference for preview while preserving the originating ticket.
-
-### BRW-ATTACH-03 · 工单补充附件 / Supplementary ticket file
-
-指标与展示 / Metric
-
-
-保留客户提交的凭证或其他补充资料，不将其与固定参考手册混为一类。
-
-Keep customer-supplied evidence and supplementary files separate from common reference manuals.
-
-
-显示附件状态与可用入口。没有浏览器预览能力时保留附件引用和缺少预览提示，不宣称文件已损坏。
-
-Show attachment status and available actions. If browser preview is unsupported, retain the file reference and explain the missing preview without declaring corruption.
-
-
-Sample.attachment（文件资源引用）定位工单的补充文件；文件类型和访问能力取资源记录，不能仅由用户填写的名称决定。
-
-Sample.attachment references a supplementary ticket file. Determine media type and access capability from its resource record, not just a user-supplied filename.
-
-**关联需求 / Related requirements**
-
-- BRW-HIST-03 · 按媒体能否预览筛选 / Filter by media preview availability [口径联动 / Related behavior]：该附件是否具备可预览资源影响本字段的可用性分布。 / The attachment’s actual preview availability contributes to this field’s availability distribution.
 
 ### BRW-ATTACH-04 · 工单图片组 / Ticket photo collection
 
@@ -14542,9 +14309,9 @@ Select a readable connection and files first. Check actual record structure and 
 入口动作 / Entry action
 
 
-一次选择一组散文件，用于读取记录或在后续组织步骤中配对。
+清单按记录读取，图片和配文可按文件名配对。TXT、Markdown 按纯文本处理。遇到 PDF、Word 等文档（含压缩包内的文件）会提示文件名并停止本批读取。请移除原件，或在平台外先核对内容，再将每条样本写成一行 JSONL 或 CSV。
 
-Select a group of individual files for record parsing or pairing in the organization step.
+Read records or pair images and captions by filename. TXT and Markdown are plain text. A document such as PDF or Word, including an archive member, stops the batch and identifies the file. Remove it or verify the content externally and supply one sample per JSONL or CSV row.
 
 
 再次选择会追加文件，同路径替换；取消选择保留原批次。移除或替换文件后重新读取，清除旧配对、排除名单和预检。本地单批上限 20 GB；ZIP 单独选择，压缩前后各不超过 128 MiB，最多 5000 个成员，保留空标签，跳过 __MACOSX 和 .DS_Store。
@@ -15592,24 +15359,6 @@ This does not prove readable actions or images. A consumable episode would requi
 
 - R2-FMT-ROBOT · 由动作与机位资料组成一个 Episode / Assemble an episode from actions and cameras [口径联动 / Related behavior]：原件登记与验证多机位动作表是不同交付。 / File intake and multiview action verification are distinct outcomes.
 
-### R2-FMT-OCR · 按 OCR 页面关联版面标注 / Associate layout annotations with each OCR page
-
-表单配置 / Form field
-
-
-页面图和 COCO 版面索引通过 image_id 关联，样例一页一个框输出一行，字段含 page_image、layout 和文件名。框是页面内对象，不新增一行。
-
-Join the page image and COCO layout index by image_id. A one-page, one-box fixture yields one row with page_image, layout and filename. A box is an object within the page, not another sample.
-
-
-此导入读取已有框，不运行 OCR、不证明字符识别准确率。缺图或错配的页面应可追到索引行。
-
-This imports supplied boxes; it neither runs OCR nor measures text accuracy. Trace missing and mismatched images to their index record.
-
-**关联需求 / Related requirements**
-
-- IMP-MANIFEST · 区分输入文件、原件和组织后的样本 / Distinguish source files, originals and organized samples [上游数据 / Data source]：分别核对页面原图和布局索引。 / Reconcile page originals separately from the layout index.
-
 ### R2-CLEAR-KEY · 撤掉已提交的关键词 / Remove the submitted keyword
 
 入口动作 / Entry action
@@ -16383,9 +16132,9 @@ Expand a candidate group to read each original. An approval and a refusal may sh
 Alignment compares available image and caption cues. Duplicate-pair detection finds one media reference paired with different nonempty texts. Multiple descriptions alone do not establish a wrong caption.
 
 
-切到字幕音频偏移或 OCR 页面没有相应对照证据时，提示原因并禁止运行。切换检查类型不生成运行记录。
+核对字幕和音频的时间偏移需要逐词时间锚点；缺失时说明原因并禁用运行。
 
-Switching to subtitle drift or OCR alignment without the required comparison evidence displays the reason and prevents execution. Changing the check type creates no run.
+Checking subtitle drift requires word timestamps. Explain what is missing and block the run when they are unavailable.
 
 **关联需求 / Related requirements**
 
@@ -16532,7 +16281,7 @@ Use an image at exactly 300 px and video at exactly 480 px on the shorter side: 
 
 - ANL-FIELD-01 · 指定质量扫描目标字段 / Select the field to inspect for quality [上游数据 / Data source]：目标字段的媒体类型决定参考范围。 / The target field’s modality determines the reference range.
 
-### QUAL-READABLE · 检查媒体或文档是否可读取 / Check whether a media or document asset can be read
+### QUAL-READABLE · 检查媒体是否可读取 / Check whether a media asset can be read
 
 表单配置 / Form field
 
@@ -16625,52 +16374,16 @@ Read the format header for WAV. Without original rate or reliable metadata, show
 
 **关联需求 / Related requirements**
 
-- QUAL-READABLE · 检查媒体或文档是否可读取 / Check whether a media or document asset can be read [口径联动 / Related behavior]：能播放不一定能证明原始采样规格。 / Playable audio does not necessarily establish the source rate.
+- QUAL-READABLE · 检查媒体是否可读取 / Check whether a media asset can be read [口径联动 / Related behavior]：能播放不一定能证明原始采样规格。 / Playable audio does not necessarily establish the source rate.
 
-### QUAL-PAGES · 核对文档实际页数 / Inspect document page count
-
-表单配置 / Form field
-
-
-取有依据的页数或幻灯片数作为文档长度。页数不等于文件数量；三份文件的清单不能直接写成每份三页。
-
-Measure supported page or slide count as document length. File count is not page count: a three-file manifest does not imply three pages per document.
-
-
-文档不可解析或格式无页数依据时，区分无法测量和真实单页文件。PDF 页和 PPTX 幻灯片可计数；TXT、Markdown、邮件和未排版的 DOCX 正文不推算页数。
-
-Distinguish an unreadable or unpaginated document from a measured one-page file. Count PDF pages and PPTX slides; do not infer pages from sections of TXT, Markdown, email or unpaginated DOCX.
-
-**关联需求 / Related requirements**
-
-- QUAL-DENSITY · 检查可提取文字的每页密度 / Inspect extractable characters per page [口径联动 / Related behavior]：每页文字密度使用可解释的页数。 / Per-page text density needs a meaningful page count.
-
-### QUAL-DENSITY · 检查可提取文字的每页密度 / Inspect extractable characters per page
+### QUAL-BYTES · 按原文件字节数筛查大文件 / Identify large files by original file size
 
 表单配置 / Form field
 
 
-按原件文字层字符数除以页数。扫描版的文字层可能为空；零文字密度不代表原页没有业务内容，也不能当作 OCR 已执行。
+读取文件本身或有依据的原始字节数，除以一百万换算为 MB；不是压缩缩略图大小、对象存储总配额。
 
-Divide extractable text-layer characters by page count. Scanned pages may lack a text layer. Zero density does not mean empty business content or successful OCR.
-
-
-页数未知或不能读原件时不计算。可用一份有文本层和一份扫描原件对照，扫描页可有零个文字层字符；无分页依据时显示无法测量。
-
-Do not calculate without page count or a readable original. Compare a text-layer document with a scan and distinguish a scan with zero text-layer characters from an unpaginated document with no measurable density.
-
-**关联需求 / Related requirements**
-
-- QUAL-PAGES · 核对文档实际页数 / Inspect document page count [上游数据 / Data source]：页数是密度分母。 / Page count is the density denominator.
-
-### QUAL-BYTES · 按原文件字节数筛查大文档 / Identify large documents by original file size
-
-表单配置 / Form field
-
-
-读取文件本身或有依据的原始字节数，除以一百万换算为 MB；不是压缩缩略图大小、文档页数或对象存储总配额。
-
-Read the file or its sourced original byte count and divide by one million for MB. This is independent of thumbnail size, page count and bucket quota.
+Read the file or its sourced original byte count and divide by one million for MB. This is independent of thumbnail size, bucket quota.
 
 
 只选体积时不应为了得到大小而要求抽取全部文字。来源未提供大小且无法读取时记未知，不当作空文件。
@@ -16679,7 +16392,7 @@ A size-only check need not extract all text. If bytes are unknown and the file u
 
 **关联需求 / Related requirements**
 
-- QUAL-READABLE · 检查媒体或文档是否可读取 / Check whether a media or document asset can be read [口径联动 / Related behavior]：已知字节数也不证明文档结构能被解析。 / A known byte count does not prove the document can be parsed.
+- QUAL-READABLE · 检查媒体是否可读取 / Check whether a media asset can be read [口径联动 / Related behavior]：已知字节数也不证明文件可读取。 / A known byte count does not prove the file is readable.
 
 ### BRW-CARD-OPEN · 从画廊卡片打开指定样本与字段 / Open a specific sample and field from a gallery card
 
@@ -17075,9 +16788,9 @@ An ambiguous source cannot be opened here. Ordinary Browse and explicitly saved 
 The manifest shows file names or relative paths and sizes, while the sample preview shows the records going into mapping. The counts can differ. Show an unknown size as unavailable rather than zero bytes.
 
 
-一个两行本地 JSONL 对应一个文件、两条记录；从平台桶带入六个文件则形成六条对象元数据记录。企业文档包的索引文件描述原件，本身不算业务文档。验收以每条记录的源路径与目标字段对应为准。
+一个两行本地 JSONL 对应一个文件、两条记录；从平台桶带入六个文件则形成六条对象元数据记录。验收以每条记录的源路径与目标字段对应为准。
 
-One local two-line JSONL gives one file and two records. Six platform-bucket files instead give six object-metadata records. A document-bundle index describes originals but is not itself a business document. Verify each source path against its mapped target fields.
+One local two-line JSONL gives one file and two records. Six platform-bucket files instead give six object-metadata records. Verify each source path against its mapped target fields.
 
 
 保留本次选择及相对路径。后续更换来源、重新配对或改格式时须重新核对清单；不沿用前一次显示的总条数。
@@ -17421,9 +17134,9 @@ Image–text mode scores comparable cues and flags values below the threshold. I
 Write derived results and a run by sample ID. A proposed caption swap requires improvements in both directions. Running a check leaves source captions untouched.
 
 
-冻结版缺逐词时间锚点、独立原页位置对照，分别禁用音频偏移与 OCR 对齐。复测切换这两类时应见原因且不能运行，不生成虚构测量。
+示例录音未提供逐词时间锚点，不能据此计算字幕偏移。
 
-The demo lacks word-level timing anchors and independent page layout references. Audio drift and OCR alignment are therefore blocked. Switching to either should explain the missing evidence and prevent a fabricated result.
+The sample lacks word timestamps, so subtitle drift cannot be measured.
 
 
 双向交换都需优于原配对且均达阈值。冻结实现只在前 100 个疑似样本中比较，每条最多给三项建议；没有建议不是全库不存在更佳配对。
@@ -17684,9 +17397,9 @@ J01 used setting A: the source class table identifies index 0 on labels/a.txt:1 
 筛选与视图 / Filter or view
 
 
-基础功能包含 35 项；扩展功能增加 5 项，包括只读 SQL 导入；全部功能再增加 8 项，包括知识工作台。普通点击切换当前浏览器的演示范围，不授予空间或数据集权限，也不改动样本。
+基础功能包含 34 项；扩展功能增加 5 项，包括只读 SQL 导入；全部功能再增加 4 项，包括 Agent 轨迹评估。普通点击切换当前浏览器的演示范围，不授予空间或数据集权限，也不改动样本。
 
-Core includes 35 features. Extended adds five, including read-only SQL import. All adds eight more, including the knowledge workbench. Selecting a scope changes the demo in this browser; it neither changes samples nor grants workspace or dataset access.
+Core includes 34 features. Extended adds five, including read-only SQL import. All adds four more, including agent trace evaluation. Selecting a scope changes the demo in this browser; it neither changes samples nor grants workspace or dataset access.
 
 
 要找特定入口，可打开功能清单。清单按首次出现的范围分组；点条目按需扩大范围并前往原页面。遇到不可用的操作，核对当前账号和版本；已下线的条目没有入口。正式服务仍需在读取版本、运行或导出时逐项校验权限。
@@ -17695,7 +17408,7 @@ Open Feature list to find an entry. Each item appears in the group where it firs
 
 **关联需求 / Related requirements**
 
-- RK-PARSE · 从企业交付资料原件提取正文与表格 / Extract text and tables from the delivery documents [口径联动 / Related behavior]：核对全部功能中的工作台与草稿运行权。 / Compare workbench visibility with permission to parse a draft.
+- DEMO-PACKAGE · 选择要查看的物理包模板 / Choose a sample package layout [口径联动 / Related behavior]：对照可用的接入模板。 / Compare the available import templates.
 
 ### DEMO-PACKAGE · 选择要查看的物理包模板 / Choose a sample package layout
 
@@ -17725,9 +17438,9 @@ After choosing a template, check its selected state, file tree and sample input.
 入口动作 / Entry action
 
 
-用此入口查看当前环节对应的工作页面。行业名称决定示例；选择具身或医疗示例不会自行开通专业查看，选择企业示例也不会授予知识治理权限。
+用此入口查看当前环节对应的工作页面。行业名称决定示例；选择具身或医疗示例不会自行开通专业查看，选择企业示例也不会改变数据集权限。
 
-Use this action to visit the page for the selected activity. The industry selects an example. An episode or CT example does not enable the specialist viewer, and a document example does not grant knowledge-workbench access.
+Use this action to visit the page for the selected activity. The industry selects an example. An episode or CT example does not enable the specialist viewer, and selecting an enterprise example does not change dataset access.
 
 
 普通点击只按当前环节导航。在目标页核对数据集和版本，再决定是否操作；若页面没有所需功能，检查演示范围与账号权限后重开。导航成功不能当作已解析、已训练或已导出的回执。
@@ -18721,19 +18434,19 @@ Model.tier is the registered catalog cost band. Match it exactly without inferri
 筛选与视图 / Filter or view
 
 
-只比较指定服务方提供的模型，区分模型名称与提供推理服务的机构。
+项目要求道路图片只能发往指定云平台。先选 AWS 或 Google Cloud，再核对模型卡片上的部署区域和目标检测能力。这里选的是承接推理的服务方，模型名称可以不同。
 
-Compare models supplied by a selected provider, distinguishing the serving organization from the model name.
-
-
-候选来自目录中实际出现的服务方，单选；“不限”恢复全部服务方。切换后立即刷新目录，不会更改集成管理中的连接或密钥。
-
-List actual providers from the catalog, with one selection or Any. Refresh the catalog immediately without changing integration credentials or connections.
+If road images must stay with an approved cloud, select AWS or Google Cloud and check each endpoint’s region and detection capability. The provider hosts inference; the model name can differ.
 
 
-优先匹配 Model.provider（字符串，服务方），未填写时使用 engine（字符串，服务引擎）。选项去重，同一服务方不同区域的模型不会因此合并成一张卡。
+示例只列 AWS 和 Google Cloud。选择「不限」清除服务方限制；要在内网运行，请在「接入形态」选「客户私有部署」，系统会清除云服务方条件。切换后立即刷新目录，不会更改集成管理中的连接或密钥。
 
-Prefer Model.provider, the serving organization string, falling back to engine when absent. Deduplicate options, not model cards: endpoints in different regions can still appear separately.
+The demo uses AWS and Google Cloud. Choose Any to clear this filter. Choosing a private deployment clears the cloud filter. Refresh the catalog immediately without changing integration credentials or connections.
+
+
+按已登记的服务方去重。内网推理框架不列为云服务方；从内网切回具体云服务方时清除私有部署条件。同一服务方不同区域的模型不会因此合并成一张卡。
+
+Exclude private runtimes. Choosing a cloud clears a private deployment filter. Deduplicate options, not model cards: endpoints in different regions can still appear separately.
 
 **关联需求 / Related requirements**
 
@@ -19098,24 +18811,24 @@ Store the visual route’s model identifier in the workspace. Resolve it against
 
 - MDL-CONTRACT-01 · 模型接受的输入及返回的结果形态 / Accepted model inputs and output shapes [上游数据 / Data source]：默认值必须支持该任务需要的图像输入与结果形态。 / The default must support the image input and output shape required by the job.
 
-### MDL-DEFAULT-02 · 多模态理解与文档解析的默认模型 / Default for multimodal understanding and document parsing
+### MDL-DEFAULT-02 · 多模态理解的默认模型 / Default for multimodal understanding
 
 表单配置 / Form field
 
 
-指定新建理解或解析任务时首先考虑的连接，而不要求每位用户都认识全部厂商与型号。
+指定新建多模态理解任务时首先考虑的连接，而不要求每位用户都认识全部厂商与型号。
 
-Choose the initial connection for understanding or parsing tasks without requiring every operator to know the provider catalog.
-
-
-空间 Owner 从可用候选中选择；解析文档时还要校验文档模态与解析输出。通用理解不能自动视为具有版面解析能力。
-
-The workspace Owner selects an available candidate. Document parsing also requires document input and parsing output; general understanding is not evidence of layout extraction support.
+Choose the initial connection for multimodal tasks without requiring every operator to know the provider catalog.
 
 
-按空间保存该场景首选标识；记录具体作业实际解析到的模型，以后切换默认不改变既有解析产物。
+空间 Owner 从可用候选中选择，运行前仍须核对模型声明的输入类型。
 
-Persist the workspace preference and record the actual model resolved for each job. Later default changes do not modify existing parsed output.
+The workspace Owner selects an available candidate. Verify the input type against the model before running.
+
+
+按空间保存该场景首选标识；记录具体作业实际解析到的模型，以后切换默认不改变既有运行结果。
+
+Persist the workspace preference and record the actual model resolved for each job. Later default changes do not modify existing results.
 
 **关联需求 / Related requirements**
 
@@ -20355,9 +20068,9 @@ Store the driver identifier on the revision. Running jobs continue decoding with
 表单配置 / Form field
 
 
-把服务响应解释为分类、二维框、多边形、时间段、文档块、分值、文本或向量，供下游按正确类型消费。
+把服务响应解释为分类、二维框、多边形、时间段、分值、文本或向量，供下游按正确类型消费。
 
-Interpret provider output as classifications, boxes, masks, segments, document blocks, scores, text or vectors for downstream consumers.
+Interpret provider output as classifications, boxes, masks, segments, scores, text or vectors for downstream consumers.
 
 
 变更输出类型后必须重新验证最小响应；响应缺少对应类型的关键字段时阻止启用。
@@ -20419,9 +20132,9 @@ Expand separate task and input modality selections. Collapsing retains choices; 
 表单配置 / Form field
 
 
-标明可发送图像、音频、文本、文档或视频中的哪些材料，防止向纯文本端点派发音频。
+标明可发送图像、音频、文本或视频中的哪些材料，防止向纯文本端点派发音频。
 
-Specify which images, audio, text, documents or video may be sent so audio is not dispatched to a text-only endpoint.
+Specify which images, audio, text or video may be sent so audio is not dispatched to a text-only endpoint.
 
 
 允许多选且至少一项；与支持任务分别维护。改变模态后旧协议校验不能继续作为启用依据。
@@ -24032,7 +23745,7 @@ Offer disable or enable according to the stored state. First show the impact; op
 
 - INT-HEALTH-01 · 连接当前可用性 / Current connection availability [口径联动 / Related behavior]：确认后列表应重新读取该连接的可用性。 / The list reloads availability after the change is confirmed.
 
-## 文件与导出（50）
+## 文件与导出（39）
 
 ### SHL-NAV-06 · 打开交付下载中心 / Open the delivery center
 
@@ -24116,14 +23829,14 @@ Advance one page only when another exists. Show at most ten records. Disable on 
 筛选与视图 / Filter or view
 
 
-在同一个下载中心区分数据集整包、运行结果、精标交接包和知识包。文件扩展名相同也可能来自不同业务。
+在同一个下载中心区分数据集整包、运行结果和精标交接包。文件扩展名相同也可能来自不同业务。
 
-Distinguish dataset packages, run results, annotation handoffs and knowledge packages even when they share a file extension.
+Distinguish dataset packages, run results, and annotation handoffs even when they share a file extension.
 
 
-默认全部来源。切换来源保留文件状态，回到第一页；未开放知识工作台时不提供知识包选项。没有匹配文件时允许直接换回全部。
+默认全部来源。切换来源保留文件状态，回到第一页。没有匹配文件时允许直接换回全部。
 
-Start with all sources. Changing the source preserves the status and returns to page one. Offer knowledge packages only when the knowledge workspace is enabled. Keep the selector available for empty results.
+Start with all sources. Changing the source preserves the status and returns to page one. Keep the selector available for empty results.
 
 
 ExportFile.type（枚举）记录创建文件的业务类型。在调用者可读取的空间及版本内与所选类型精确匹配；不根据文件名推测类型。
@@ -24396,9 +24109,9 @@ The event identifies the file, dataset, originating version, run and actor. Rebu
 入口动作 / Entry action
 
 
-当前账号打开不可读或已不存在的页面时，不披露对象名称或内容。提示账号无法访问，并提供返回目录的操作；从未授权的知识资料链接进入，不出现解析、打包或下载。
+当前账号打开不可读或已不存在的页面时，不披露对象名称或内容。提示账号无法访问，并提供返回目录的操作。
 
-When the account cannot read a page or the record no longer exists, do not disclose its name or contents. Explain that the page is unavailable and offer the catalog. Opening an unauthorized knowledge dataset link does not expose parsing, packaging or download.
+When the account cannot read a page or the record no longer exists, do not disclose its name or contents. Explain that the page is unavailable and offer the catalog.
 
 
 普通点击回到当前空间可见的数据集，不申请或授予权限，也不下载文件。按 Alt 阅读本说明时留在拒绝页；需要访问时另向空间负责人核实。
@@ -24800,213 +24513,6 @@ The action is disabled without management rights. Opening the form provides no t
 
 - INF-ADD-01 · 为本批预标注登记推理服务 / Register an inference service for this batch [口径联动 / Related behavior]：核对模型服务登记与推理调用的区别。 / Distinguish registering a service from invoking it.
 
-### RK-PARSE · 从企业交付资料原件提取正文与表格 / Extract text and tables from the delivery documents
-
-入口动作 / Entry action
-
-
-在演示控制台选择“全部功能”，打开企业交付资料集概览的知识工作台。为提取手册正文，按本版本 manuals 子集中未删除成员的 file 字段读取原件；即使从票据页签进入，也应在回执中看到手册标题。若附件缺失，先补回该手册自己的原件，不能借用票据。
-
-Select All features in the demo console to see the knowledge workbench on the enterprise delivery dataset overview. To extract the manuals, read the file of each retained member in the manuals subset of this version. Even from the receipts tab, the parse receipt should name the manuals. Restore a missing manual attachment at its source; do not substitute a receipt.
-
-
-零件验收规范的“电源模块”单元格内还含“电压｜24 V”子表。解析 HTML 必须保留子表，不能只保留外表或通用对象占位文字。
-
-The Power module cell in the acceptance specification contains a Voltage / 24 V subtable. Preserve that nested table in derived HTML, not just its outer cell or an object placeholder.
-
-
-仅在可运行的草稿、尚无片段时可解析。解析后母文档保留，正文和表格分别写入 parsed_markdown、parsed_html_tables；加密或空附件在回执里列明，不能把一份坏附件当作整批成功。
-
-Parse a writable draft with run permission and no existing chunks. Keep source files and write derived text and tables to parsed_markdown and parsed_html_tables. Report encrypted and missing attachments separately instead of claiming the entire batch succeeded.
-
-**关联需求 / Related requirements**
-
-- RK-RECEIPT · 核对每份文档的解析与取舍 / Review per-document parsing and retention [触发目标 / Opens]：逐份查看能否进入拆样。 / Inspect each source before chunking.
-
-### RK-RECEIPT · 核对每份文档的解析与取舍 / Review per-document parsing and retention
-
-入口动作 / Entry action
-
-
-展开回执按原件标题显示解析单元数或失败原因。Word 正文算一个解析单元，不代表物理页数。“可用母文档”只计无解析错误且未被排除的原件。
-
-Expand the receipt for parsed-part counts or failure reasons by source title. A Word body counts as one parsed part regardless of physical pagination. Usable documents exclude parse failures and cleaning exclusions.
-
-
-示例中加密 PDF 要求可读取副本，缺附件提示源字段为空。展开或收起不会修复文件、重跑解析或删除原件。
-
-The encrypted PDF needs a readable copy; a missing attachment reports an empty source field. Expanding or collapsing does not repair, reparse or delete anything.
-
-**关联需求 / Related requirements**
-
-- RK-CLEAN · 决定哪些母文档可以拆成知识片段 / Determine which source documents can be chunked [触发目标 / Opens]：去噪将在解析结果上增记排除原因。 / Cleaning adds exclusion reasons to these parse results.
-
-### RK-CLEAN · 决定哪些母文档可以拆成知识片段 / Determine which source documents can be chunked
-
-入口动作 / Entry action
-
-
-先解析，再对同批文档去噪。保留解析错误，检查空白或连续乱码、标题废止或过期标记；只有已保留的正文才能用于排除后续完全相同的副本。若先读到废止稿、再读到同文有效稿，应保留有效稿。
-
-Parse first, then clean the batch. Retain parse errors; check blank or corrupt text and expired or withdrawn titles. Only accepted text can exclude a later exact copy. If a withdrawn file precedes a current file with identical text, keep the current one.
-
-
-去噪只影响候选切片，不移除 manuals 原件。完成后展示切分上限与预览，已生成片段时不允许再改这批文档的取舍。
-
-Cleaning changes chunk eligibility without removing manuals. It reveals the size limit and preview; once chunks exist, this action cannot revise the source decisions.
-
-**关联需求 / Related requirements**
-
-- RK-LIMIT · 设定文本片段的目标长度 / Set the target text length for chunks [触发目标 / Opens]：下一步核对切分规则。 / Review the splitting rule next.
-
-### RK-LIMIT · 设定文本片段的目标长度 / Set the target text length for chunks
-
-表单配置 / Form field
-
-
-按母文档逐页切分，默认目标 180，可输入 20 至 4000；输入值限制在此范围。长度按正文而非模型 token 计算。
-
-Split each document page independently. The target defaults to 180 and input is clamped to 20–4000. This counts text length rather than model tokens.
-
-
-标题开始新组，表格独立保留；不可再拆的单个块或表可以超过上限。修改数字会显示新的预览，不会立即替换已保存片段。
-
-A heading starts a new group and a table stays intact. An indivisible block or table may exceed the target. Editing the number opens an updated preview without replacing saved chunks.
-
-
-只有执行拆样才把本次上限随草稿记录。
-
-The draft records this target only when chunks are generated.
-
-**关联需求 / Related requirements**
-
-- RK-PREVIEW · 查看本次切分位置 / Preview proposed split positions [触发目标 / Opens]：先比较预览中的片段标识及开头。 / Compare preview IDs and opening text before writing.
-
-### RK-PREVIEW · 查看本次切分位置 / Preview proposed split positions
-
-入口动作 / Entry action
-
-
-去噪后展开或收起待生成的片段列表，以母文档 ID、页码、页内顺序及正文开头核对分界。已排除的原件不应出现。
-
-After cleaning, toggle the proposed chunk list. Use document ID, page, within-page position and leading text to inspect boundaries. Excluded sources should be absent.
-
-
-预览采用当前长度设置，但并未创建子集或导出文件。可先改上限，再重新展开比较同一页。
-
-Preview uses the current target and creates neither a subset nor a file. Change the limit and compare the same page again.
-
-**关联需求 / Related requirements**
-
-- RK-COMMIT · 在草稿中生成或重建知识片段子集 / Generate or rebuild the draft knowledge subset [触发目标 / Opens]：确认位置后执行拆样。 / Generate chunks after reviewing their boundaries.
-
-### RK-COMMIT · 在草稿中生成或重建知识片段子集 / Generate or rebuild the draft knowledge subset
-
-入口动作 / Entry action
-
-
-以已保留的原件与预览规则重建 knowledge_chunks/default。每条有 chunk_id、正文、上下文摘要、示例问题、母文档标识、页码与 bbox。原件和其他子集保留。
-
-Rebuild knowledge_chunks/default from retained sources and the preview rules. Each row carries a chunk ID, body, context summary, example questions, source document ID, page and bounding box. Keep originals and other subsets.
-
-
-只对可写草稿且至少有一个待生成片段开放。重复提交是替换该子集，不是追加；旧的召回评测在重建后失效，应重新运行。摘要与问题为本地派生文本。
-
-Require a writable draft and at least one planned chunk. Repeating replaces this subset instead of appending; rebuild invalidates the previous recall evaluation. Summaries and questions are locally derived text.
-
-**关联需求 / Related requirements**
-
-- RK-CHUNK · 从片段定位母文档及页面框 / Locate the document page behind a chunk [触发目标 / Opens]：按生成的片段逐条回看依据。 / Inspect the evidence for the generated rows.
-
-### RK-CHUNK · 从片段定位母文档及页面框 / Locate the document page behind a chunk
-
-入口动作 / Entry action
-
-
-选择列表中的 chunk_id，同时切换正文、摘要、示例问题和右侧来源页。单击只更换查看对象，不修改文档或运行召回。
-
-Select a chunk ID to update the body, summary, sample questions and source page together. Selection neither edits the document nor evaluates recall.
-
-
-有页图时显示该页。只有已核实的原页坐标才画框；没有坐标的扫描页仍能看图。只有结构化正文时读正文，不画替代框。跨页续表逐条核对引用的原页和坐标；缺一页不借用下一页。
-
-Show the referenced page image when available, even if the scan has no verified coordinates. Draw a box only when original coordinates are known. Text alone gets no substitute box. Inspect each page of a continued table independently; a later page cannot stand in for a missing one.
-
-
-对 Word 正文、邮件等没有原页码的解析结果，以母文档 ID、解析单元序号、块范围和片段正文定位。解析单元 1 不等于原件第 1 页；重排显示的框不得作为原件 bbox 导出。缺母文档、缺页或缺坐标分别留空，不用相邻片段补证。
-
-Locate unpaginated Word text or email by source document ID, parsed part, block range and chunk text. Parsed part 1 does not prove physical page 1. Never export a reconstructed display box as source coordinates. Missing document, page and coordinates remain distinct; do not borrow evidence from another chunk.
-
-**关联需求 / Related requirements**
-
-- RK-RECEIPT · 核对每份文档的解析与取舍 / Review per-document parsing and retention [上游数据 / Data source]：据解析回执区分原页影像与结构化正文。 / Distinguish page imagery from structured text using the document receipt.
-- RK-PACK · 导出可追溯的离线知识 ZIP / Export a traceable offline knowledge ZIP [口径联动 / Related behavior]：下载包的引用清单应保留定位所需标识和坐标。 / The package citation manifest preserves identifiers and coordinates for this lookup.
-
-### RK-EVAL · 用四道内置问题复核前三位召回 / Check top-three recall with four built-in questions
-
-入口动作 / Entry action
-
-
-对已生成片段运行本地检索。用字符与相邻字符构成 128 维归一化向量，按相似度取前三，再比对预期母文档标题和目标词；不是外部模型质量评估。
-
-Run local retrieval over generated chunks. Normalized 128-dimensional character and bigram vectors rank the top three; a hit must match the expected source title and term. This is not an external model evaluation.
-
-
-展开每道题查看前三位 ID、相似度和首个计分片段；点击候选核对正文与原页。真实运行按未舍入得分排序，完全同分保留片段在当前输入行中的顺序。同题有两个匹配也只计首个。若原件存在但前三无匹配，检查原件取舍、目标词与切分位置。
-
-Expand a question for the top three IDs, their similarities and the first scoring match. Select a candidate to inspect its text and source. Live runs rank unrounded scores; exact ties preserve input row order. Only the first match counts, even if a second candidate qualifies. If the source exists but the top three miss, check exclusions, expected terms and split positions.
-
-
-显示命中数/题数、平均相关性及每题结果，未命中按零分计入均值。示例缺少退税制度原件时显示“源文档缺失”；不要求四题全部命中才能下载。
-
-Display hits out of questions, average score and per-question outcome, with misses scored zero in the mean. The missing tax-policy document yields “source document missing”; download does not require all four hits.
-
-**关联需求 / Related requirements**
-
-- RK-PACK · 导出可追溯的离线知识 ZIP / Export a traceable offline knowledge ZIP [触发目标 / Opens]：本次评测结束才出现打包动作。 / The packaging action appears after evaluation.
-
-### RK-PACK · 导出可追溯的离线知识 ZIP / Export a traceable offline knowledge ZIP
-
-入口动作 / Entry action
-
-
-完成召回评测后下载 tars-rag-fuel.zip。chunks.jsonl 按片段给出正文与上下文，embeddings_index.json 以 chunk_id 关联离线 128 维向量，citations_manifest.json 给出母文档、页码、原页定位框（bbox）和引用列表。README.txt 记录生成时的数据集标识与版本；包内没有母文档二进制。
-
-After recall evaluation, download tars-rag-fuel.zip. chunks.jsonl contains chunk text and context; embeddings_index.json links offline 128-dimensional vectors by chunk ID. citations_manifest.json records source documents, pages, original-page bounding boxes (bbox) and reference lists. README.txt records the dataset ID and version at export; original document binaries are absent.
-
-
-在“全部功能”范围内，从文件与导出找到生成时的数据集版本；再次下载前须仍有该版本读权和导出权。若无权，保留原归档，恢复授权后再取同一份文件；以字节摘要核对两次下载。README 的导入说明不能作为已写入外部知识库的回执。
-
-With All features selected, find the archive for the producing dataset version in Files & Exports. Check version access and export permission again on download. If access has been lost, keep the archive and retrieve that same file after authorization is restored. Compare the two byte digests. The import instructions in the README are not evidence of a write to an external knowledge base.
-
-
-“查看来源版本”打开文件行登记的数据集版本概览，可与 README 核对；若草稿已修改，不会恢复导出时的草稿、页签或片段。示例包的母文档来自 manuals。核对一段话时，以包内 chunk_id、母文档 ID、解析块和可用页码定位。
-
-View source version opens the dataset version registered on the file row; compare it with the README. If the draft changed, the link does not restore its earlier contents, tab or chunks. The sample package draws its source documents from manuals. Verify a passage using the archived chunk ID, source document ID, parsed blocks and available page number.
-
-**关联需求 / Related requirements**
-
-- EXP-SRC-01 · 查看导出来源版本 / View export source version [触发目标 / Opens]：打开文件所属版本，再与包内引用对照。 / Open the archived file’s version and compare it with the citation in the package.
-- EXP-FILE-01 · 下载就绪文件 / Download a ready file [触发目标 / Opens]：用文件中心的记录与首次下载比对。 / Compare the archive entry with the original download.
-
-### RK-RESET · 撤回本次母文档解析与知识拆样 / Discard derived parsing and chunks from this draft
-
-入口动作 / Entry action
-
-
-在可写草稿且已有解析记录时撤回。本次生成的两列解析结果、知识片段子集、去噪状态及当前评测结果被移除，母文档原件保留。
-
-Reset when a writable draft has parse results. Remove the two derived parse columns, chunk subset, cleaning state and current evaluation, while retaining the source documents.
-
-
-撤回后回到先解析的状态。文件中心先前已归档的 ZIP 仍可在有权时取回；撤回草稿派生内容不能撤销外部已取得的文件。
-
-After reset, parsing is available again. A previously archived ZIP remains retrievable with permission; resetting derived draft data cannot revoke copies already obtained.
-
-**关联需求 / Related requirements**
-
-- RK-PARSE · 从企业交付资料原件提取正文与表格 / Extract text and tables from the delivery documents [触发目标 / Opens]：以保留的原件重新开始。 / Start again from retained originals.
-
 ### EXP-ATTEMPT-LINK · 核对失败交付与后续尝试 / Trace a failed delivery to its next attempt
 
 指标与展示 / Metric
@@ -25029,29 +24535,6 @@ Match the successor’s previousTask to the original task exactly, never by file
 **关联需求 / Related requirements**
 
 - EXP-RETRY-01 · 按原参数重试失败导出 / Rebuild a failed export [上游数据 / Data source]：重试会对原固定名单创建独立尝试。 / Retry creates a distinct attempt over the original captured selection.
-
-### RK-RECALL-RATE · 读懂黄金题召回的分母与未命中原因 / Read the gold recall denominator and missed questions
-
-指标与展示 / Metric
-
-
-切片团队要知道某道题能否从资料中找回依据。四道固定题各检索三个片段；命中要求来源标题和片段正文的目标词同时匹配。
-
-The chunking team needs to know whether a question can retrieve supporting evidence. Each of four fixed questions retrieves three chunks. A hit needs both the expected source title and a target term in the chunk body.
-
-
-按命中题数／四题展示，同一题的三个片段最多计一次。平均相关性为各题命中片段分数之和除以四，未命中按零。缺少母文档与母文档存在但切片未命中分开呈现。
-
-Report questions hit out of four; three retrieved chunks can contribute at most one hit per question. Mean score sums one hit score per question and divides by four, assigning misses zero. Distinguish a missing source document from an existing document whose chunks missed.
-
-
-只比较本轮知识片段的本地字符向量，不能据此声称线上检索准确率。重建片段会清掉上轮评测；重新运行后核对缺原件的退税题仍未命中。
-
-Compare this batch’s local character vectors only; the result does not measure production search accuracy. Rebuilding chunks clears the previous evaluation. Run again and verify the tax question still misses when its source is absent.
-
-**关联需求 / Related requirements**
-
-- RK-EVAL · 用四道内置问题复核前三位召回 / Check top-three recall with four built-in questions [上游数据 / Data source]：在同一批片段上运行四题才会生成这份读数。 / Run the four questions against the same batch to obtain this reading.
 
 ## 空间设置（136）
 

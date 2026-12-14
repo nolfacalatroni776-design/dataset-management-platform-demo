@@ -50,18 +50,6 @@
       "rule": "以 stem、时间戳或 call_id 匹配文件，按本体和坐标验证后成条。"
     },
     {
-      "id": "F05",
-      "name": "企业多格式母文档整包入库",
-      "route": "importFlow?dataset=ds_doc_202609",
-      "phase": 1,
-      "objects": [
-        "DocumentFile",
-        "FolderTag",
-        "ParentDocument"
-      ],
-      "rule": "文件夹层级提取部门、年份、密级；加密或损坏文件隔离。"
-    },
-    {
       "id": "F06",
       "name": "SQL 数据库与数仓只读查询导入",
       "route": "importFlow?screen=datalake",
@@ -123,15 +111,15 @@
     },
     {
       "id": "F11",
-      "name": "Train / Val / Test 划分与成员管理",
-      "route": "browse",
+      "name": "自动划分训练集、验证集和测试集",
+      "route": "allocation?dataset=ds_road_202611&version=V1.1&subset=day&split=all",
       "phase": 1,
       "objects": [
         "DraftItem",
         "SplitAssignment",
         "Membership"
       ],
-      "rule": "按条件或比例调整草稿成员，发布快照不变。"
+      "rule": "按比例、分组和种子预览草稿成员，可保留原测试集；保存不改已发布版本。"
     },
     {
       "id": "F12",
@@ -279,15 +267,15 @@
     },
     {
       "id": "F24",
-      "name": "二维语义画布与套索圈选",
+      "name": "二维语义画布与框选复核",
       "route": "e_canvas",
       "phase": 1,
       "objects": [
         "ProjectionPoint",
-        "LassoPolygon",
+        "SelectionRectangle",
         "Selection"
       ],
-      "rule": "圈选二维点，回到来源样本并保留成员清单。"
+      "rule": "框选二维点，回到来源样本并保留成员清单。"
     },
     {
       "id": "F25",
@@ -432,54 +420,6 @@
         "OutputRevision"
       ],
       "rule": "追踪处理、探索和写回结果。"
-    },
-    {
-      "id": "F37",
-      "name": "复杂文档版面与跨页表格解析",
-      "route": "overview?dataset=ds_doc_202609",
-      "phase": 3,
-      "objects": [
-        "ParentDocument",
-        "PageBlock",
-        "ParsedRevision"
-      ],
-      "rule": "写入 Markdown 和 HTML 表格，可对照来源并撤回。"
-    },
-    {
-      "id": "F38",
-      "name": "文档价值与时效去噪",
-      "route": "overview?dataset=ds_doc_202609",
-      "phase": 3,
-      "objects": [
-        "ParsedDocument",
-        "NoiseDecision",
-        "EligibleDocument"
-      ],
-      "rule": "识别失效、重复和异常原件，保留剔除原因。"
-    },
-    {
-      "id": "F39",
-      "name": "带原页 bbox 溯源的知识片段子集",
-      "route": "overview?dataset=ds_doc_202609",
-      "phase": 3,
-      "objects": [
-        "PageBlock",
-        "KnowledgeChunk",
-        "SourceCitation"
-      ],
-      "rule": "按章节和完整表格拆样，固化页码与 bbox；可回到来源页。"
-    },
-    {
-      "id": "F40",
-      "name": "黄金题召回评测与 RAG 燃料包",
-      "route": "overview?dataset=ds_doc_202609",
-      "phase": 3,
-      "objects": [
-        "GoldenQuestion",
-        "RankedChunks",
-        "FuelArchive"
-      ],
-      "rule": "核对 Top-3 召回并导出片段、向量和引用清单。"
     },
     {
       "id": "F41",

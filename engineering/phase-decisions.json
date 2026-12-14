@@ -24,12 +24,6 @@
     "phase": 1
   },
   {
-    "id": "F05",
-    "name": "企业多格式母文档整包入库",
-    "route": "importFlow?dataset=ds_doc_202609",
-    "phase": 1
-  },
-  {
     "id": "F06",
     "name": "SQL 数据库与数仓只读查询导入",
     "route": "importFlow?screen=datalake",
@@ -61,8 +55,8 @@
   },
   {
     "id": "F11",
-    "name": "Train / Val / Test 划分与成员管理",
-    "route": "browse",
+    "name": "自动划分训练集、验证集和测试集",
+    "route": "allocation?dataset=ds_road_202611&version=V1.1&subset=day&split=all",
     "phase": 1
   },
   {
@@ -139,7 +133,7 @@
   },
   {
     "id": "F24",
-    "name": "二维语义画布与套索圈选",
+    "name": "二维语义画布与框选复核",
     "route": "e_canvas",
     "phase": 1
   },
@@ -214,30 +208,6 @@
     "name": "全局处理与探索运行记录",
     "route": "e_saved",
     "phase": 1
-  },
-  {
-    "id": "F37",
-    "name": "复杂文档版面与跨页表格解析",
-    "route": "overview?dataset=ds_doc_202609",
-    "phase": 3
-  },
-  {
-    "id": "F38",
-    "name": "文档价值与时效去噪",
-    "route": "overview?dataset=ds_doc_202609",
-    "phase": 3
-  },
-  {
-    "id": "F39",
-    "name": "带原页 bbox 溯源的知识片段子集",
-    "route": "overview?dataset=ds_doc_202609",
-    "phase": 3
-  },
-  {
-    "id": "F40",
-    "name": "黄金题召回评测与 RAG 燃料包",
-    "route": "overview?dataset=ds_doc_202609",
-    "phase": 3
   },
   {
     "id": "F41",
