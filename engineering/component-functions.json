@@ -356,8 +356,8 @@
         "Open a dataset to inspect its versions, sample count and subsets. Datasets with the same display name remain separate destinations."
       ],
       [
-        "有读取权限才能看到卡片。标题显示 Dataset.name；点击标题或用 Enter 激活，按卡片的稳定标识打开概览。浏览者只进入可读版本；此动作不会创建草稿。",
-        "Only readable datasets appear. The title shows Dataset.name. Click it or press Enter to open the overview using the card’s stable identifier. Readers land on an accessible version; opening the card does not create a draft."
+        "有读取权限才能看到卡片。标题显示 Dataset.name；点击封面、标题、卡片正文或“查看”，也可以在标题上按 Enter，均按数据集 ID 打开同一份概览。打开概览无需复制全部样本或历史版本。浏览者只进入可读版本；此动作不会创建草稿。",
+        "Only readable datasets appear. The title shows Dataset.name. Click the cover, title, body or Open, or press Enter on the title. All open the same overview by dataset ID without copying samples or historical versions. Readers land on an accessible version; opening the card does not create a draft."
       ]
     ],
     "links": [
@@ -42109,6 +42109,10 @@
         "Check which account is signed in, open its profile or end its session."
       ],
       [
+        "菜单向上打开，完整显示个人中心和退出登录。演示模式下，切换身份的选项单独展示；打开菜单不会自动切换身份。",
+        "The menu opens upwards with Profile and Sign Out fully visible. Demo identities appear in a separate group. Opening the menu does not change the signed-in account."
+      ],
+      [
         "侧栏底部显示头像或姓名首字及角色；激活姓名展开菜单，再次激活收起。未登录时不显示此入口。展开时不切换工作空间。",
         "Show an avatar or initial and the workspace role at the bottom of the sidebar. Activate the account name to expand or collapse the menu. Hide the entry when signed out; opening it keeps the same workspace."
       ]
@@ -42501,8 +42505,8 @@
     ],
     "sections": [
       [
-        "取景框沿数据流移动，框内的声波代表音频。品牌标语始终可读，表单无需等待动画加载。",
-        "A moving frame follows the data stream and carries a waveform. The tagline stays visible and the form is ready independently of the animation."
+        "取景框沿数据流移动，框内的声波代表音频。中英文界面均显示品牌标语 “Data Builds AI.”，表单无需等待动画加载。",
+        "A moving frame follows the data stream and carries a waveform. Both languages show “Data Builds AI.” The form is ready independently of the animation."
       ],
       [
         "暂停后停留在当前画面，再播放时从这里继续。系统开启减少动态效果时显示静帧。播放状态不影响登录方式、输入或验证码倒计时。",
