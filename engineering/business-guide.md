@@ -1,8 +1,8 @@
 # Tars 产品研发需求审阅稿
 
-本稿收录 1294 条逐点手写的需求。编号用于定位同一条中英文规格。未收录的功能不能视为已完成。
+本稿收录 1364 条逐点手写的需求。编号用于定位同一条中英文规格。未收录的功能不能视为已完成。
 
-## 数据集管理（822）
+## 数据集管理（891）
 
 ### SHL-NAV-01 · 打开数据集目录 / Open the dataset catalog
 
@@ -5327,28 +5327,23 @@ Open confirmation with separate treatment of exclusive files, shared files and e
 
 - CAT-RECOVER-02 · 恢复截止时刻 / Restore deadline [口径联动 / Related behavior]：确认提前清理将结束原本尚未到期的恢复机会。 / Confirming early cleanup ends an otherwise valid restore window.
 
-### CAT-ACTIONS-01 · 目录列表中的数据集操作 / Actions on a catalog dataset
+### CAT-ACTIONS-01 · 从目录打开数据集 / Open a dataset from the catalog
 
-指标与展示 / Metric
-
-
-说明当前账号可对列表里这一份数据集执行哪些动作。
-
-Identify which actions the current account may take on the dataset in this row.
+入口动作 / Entry action
 
 
-查看进入所选数据集；有管理权限时另列删除，并在删除前打开影响确认。
+画廊和紧凑列表都只提供“查看”。点击卡片、列表行或“查看”，打开所选数据集。
 
-Open enters the selected dataset. Managers also see deletion, which first opens an impact review.
+Gallery cards and list rows offer a single action: Open. Select the card, row or Open button to view that dataset.
 
 
-根据目标数据集的有效读取与管理授权决定按钮，不以目录中其他资产的权限推断。
+删除会影响全部版本。管理者先打开数据集，核对名称和 ID，再从页头“更多”选择“删除数据集”。只读成员不能发起删除。
 
-Resolve controls from effective read and management grants on the target, independently of permissions on other catalog entries.
+Deleting a dataset affects every version. Managers first open the dataset, verify its name and ID, then choose More → Delete Dataset in the header. Viewers cannot start a deletion.
 
 **关联需求 / Related requirements**
 
-- CAT-DELETE-01 · 待移入回收站的数据集 / Dataset identified for recycling [触发目标 / Opens]：删除前必须再次标明即将处理的数据集。 / Deletion review identifies the selected dataset once again.
+- OVW-REMOVE-01 · 进入数据集删除确认 / Review a dataset deletion [口径联动 / Related behavior]：在数据集详情中核对删除范围和恢复期限。 / Review the scope and recovery period from the dataset details.
 
 ### CAT-STEP-02 · 了解建立数据集后的可选导入步骤 / Inspect the optional import step
 
@@ -6780,6 +6775,11 @@ Use intersection for All and union for Any. A group’s operator affects only it
 Identify the field and source being compared so similarly named prediction layers remain distinguishable.
 
 
+筛车辆时，类别、置信度和面积占比必须由同一对象满足。置信度与面积占比只接受 0 到 1 的值，含两端；没有可用面积或置信度的对象不能满足对应区间。摘要须保留这些边界。
+
+Match class, confidence and area ratio on one object. Confidence and area ratio accept values from 0 to 1 inclusive. Missing values cannot meet bounds. Show every bound in the summary.
+
+
 显示字段名称、来源和类型；改选后重置原运算符、取值和对象条件，采用新字段支持的运算符。候选不足时不猜测字段。
 
 Display name, source and type. On change clear prior operands and object restrictions and choose an operator supported by the new field. Never guess an absent field.
@@ -7876,19 +7876,19 @@ Sample.id (string) identifies a member; Sample.deleted (boolean) marks removal. 
 指标与展示 / Metric
 
 
-查看本版有多少有效成员已经有标注，不把一条样本上的多个标注当成多条数据。
+项目负责人要知道还剩多少样本需要跑模型。当前版本中，模型已返回有效或合法空结果，或导入时明确用作预标注且解析成功的样本，都算已覆盖。
 
-Measure the share of live members already carrying annotations without multiplying samples that have several annotations.
-
-
-显示一位小数和百分号，下方给出已覆盖条数与总条数。分母为零显示“—”；有成员但都未标注显示 0.0%。
-
-Show one decimal and a percent sign, with the covered and total counts underneath. An empty denominator shows “—”; a populated version with no annotated members shows 0.0%.
+To plan the next model run, count samples with valid or valid-empty model results or successfully parsed imports explicitly designated as pre-labels in this version.
 
 
-Sample.hasAnnotation (boolean) 表示该版本成员已具有标注。对未删除成员按 Sample.id 去重，覆盖率 = 标记为真的成员数 ÷ 去重成员数 × 100。切换版本或成员标注状态变化时刷新。
+同一样本即使有多个结果也只算一次。只导入真值或未指定用途的标注不会提高覆盖条数。仅原文、未提供和解析失败都不算预标注完成。
 
-Sample.hasAnnotation (boolean) marks a version member as annotated. Deduplicate live members by Sample.id. Coverage = annotated member count / live distinct member count × 100. Refresh on version or annotation membership changes.
+Count an item once even if multiple sources match. Ground truth, unspecified use, raw-only records, missing labels and failed parses do not establish pre-label coverage.
+
+
+分母是本版未删除的不同样本数。例如原有 46 / 360，新增两条只有真值的样本后是 46 / 362。显示一位小数；没有样本显示“—”。浏览中的“有标注”还包括真值，不能直接用它计算预标注覆盖。
+
+Divide by distinct live items in the version. Adding two items with only ground truth changes 46 / 360 to 46 / 362. Show one decimal place or a dash for an empty version. The broader annotation filter also includes ground truth.
 
 **关联需求 / Related requirements**
 
@@ -17446,6 +17446,1236 @@ A regular click follows the activity’s route. On the destination page, check t
 
 - DEMO-SCOPE · 选择要演示的功能范围 / Choose which features to demonstrate [口径联动 / Related behavior]：查看可选功能范围。 / Check the available feature scopes.
 
+### HF-OBJECT · 导入后怎样筛出小汽车 / Finding small cars after import
+
+筛选与视图 / Filter or view
+
+
+在标注字段选 detections，类别选汽车，面积占比上限填 0.02，对象数设为大于等于 1。汽车框宽乘高不能超过图像面积的 2%。按图片计数，一张图里有三辆符合条件的车也只命中一条样本。
+
+Select detections, Car, a maximum area of 0.02 and at least one object. The car box must cover at most 2% of the image. Three qualifying cars in one image count as one matching sample.
+
+
+框面积与置信度的范围均为 0 到 1，下限不能超过上限。条件摘要保留已填的边界。同一对象缺少所需面积或分数时不命中。来源类别词表给出 3 是汽车，独立的图片分类字典不参与判断。
+
+Area and confidence range from 0 to 1. Reject inverted bounds and include active limits in the summary. A missing score or area cannot satisfy a bound. Only the source object vocabulary maps 3 to car; image classification is separate.
+
+
+导入的检测框按预标注展示，格式正确不代表可以作为真值。普通 JSON 只按已登记的属性筛选。即使采集信息里有一个 score，也不能当作检测框的置信度。
+
+Imported boxes remain pre-labels. A valid format does not establish ground truth. Ordinary JSON exposes only registered filter fields. A capture score is not a detection confidence.
+
+**关联需求 / Related requirements**
+
+
+### HF-BATCH-01 · 从 Hugging Face 选择整仓或多个划分 / Choose a repository or several Hugging Face splits
+
+入口动作 / Entry action
+
+
+要把两个配置一起放入已有草稿，在原仓库入口选择「整仓导入」。只读一个 config 和 split 时仍可使用单选，也可以直接选仓库文件。
+
+Choose the repository import mode to bring two configs into the current draft. For a single config and split, use the original selector. Repository files remain a separate choice.
+
+
+仓库名和固定版本随任务保存。未访问远程仓库。图片来自本地；label 按 CIFAR-10 编码，框类别按 COCO 编码，首条两框仅用于演示坐标转换。road、everyday 各有 4 条，8 是内置记录数，不代表远程仓库实际规模。修改仓库或版本会重新开始选择。
+
+Jobs retain the repository and pinned revision. No remote repository is queried. The local images use CIFAR-10 labels and COCO object categories. The first two boxes illustrate coordinate conversion. Each config contains four items. Eight counts only these examples, never the remote dataset. Editing the repository or revision restarts selection.
+
+**关联需求 / Related requirements**
+
+- HF-BATCH-02 · 核对选择范围与顺序 / Check selection scope and order [触发目标 / Opens]：整仓会选中当前清单的全部配置和划分。 / Entire repository selects every listed config and split.
+
+### HF-BATCH-02 · 核对选择范围与顺序 / Check selection scope and order
+
+表单配置 / Form field
+
+
+清空后先选 everyday/test，再选 road/train，预览依次给出 1 条、2 条。再次全选整仓只补入尚未选中的来源。
+
+Clear the list and select everyday/test before road/train. Preview shows one item and then two. Selecting the repository again adds only missing sources.
+
+
+一个 config/split 组合只出现一次。取消后重新勾选会把它排到末尾；同一划分名出现在不同配置下仍是不同来源。没有来源时不能预览。
+
+A config/split pair appears once. Reselecting a removed pair moves it to the end. The same split in different configs remains distinct. Preview requires at least one source.
+
+**关联需求 / Related requirements**
+
+- HF-BATCH-03 · 指定每个来源的目标子集和划分 / Map each source to a subset and split [口径联动 / Related behavior]：每个入选来源有自己的保存位置。 / Every selected pair has its own destination.
+
+### HF-BATCH-03 · 指定每个来源的目标子集和划分 / Map each source to a subset and split
+
+表单配置 / Form field
+
+
+例如把 road/validation 写到 cv_road/test，其他行仍按原映射写入。多个划分可以共用一个新子集，保存时只创建一次。
+
+Map road/validation to cv_road/test without changing any other row. Several splits can share one new subset, created only once.
+
+
+输入已有子集标识时只能选其现有划分，已定义的字段类型、用途和必填项也须兼容。冲突时改用新子集，名称限 1–64 位字母、数字、下划线或短横线。
+
+An existing subset accepts its registered splits and requires compatible field types, roles and required values. For incompatible data, use a new name with 1–64 letters, digits, underscores or hyphens.
+
+**关联需求 / Related requirements**
+
+- HF-BATCH-04 · 处理汇入同一目标和重复追加 / Resolve shared targets and repeated appends [口径联动 / Related behavior]：多个来源指向同一划分时须再核对。 / Check when more than one source reaches a destination.
+
+### HF-BATCH-04 · 处理汇入同一目标和重复追加 / Resolve shared targets and repeated appends
+
+表单配置 / Form field
+
+
+若 road/test 和 everyday/test 都指向 cv_road/test，先分开目标或明确勾选合并。合并保留两个来源的样本，不根据图片内容去重。
+
+If road/test and everyday/test both point to cv_road/test, separate the targets or confirm a merge. A merge keeps both sources without deduplicating image content.
+
+
+同草稿已有相同仓库版本、来源和目标的批量任务且正在执行或已经写入时，会列出任务号。再次追加产生新的样本标识，不覆盖原记录。
+
+When a batch job for this draft, repository revision, source and destination is running or has written rows, its ID appears. Appending again creates fresh item IDs and preserves previous items.
+
+**关联需求 / Related requirements**
+
+- HF-BATCH-05 · 逐条预览转换后的数据 / Inspect each prepared item [触发目标 / Opens]：解决所有冲突后核对实际记录。 / Resolve conflicts before reviewing the prepared records.
+
+### HF-BATCH-05 · 逐条预览转换后的数据 / Inspect each prepared item
+
+入口动作 / Entry action
+
+
+展开 road/train 第 1 条，对照图像尺寸、数字 label 和 objects 中两组框。配置字段转换后，展开内容和字段清单应反映转换结果。
+
+Expand the first road/train item to compare image dimensions, numeric label and the two boxes under objects. Field conversions appear in the record and in its field list.
+
+
+预览只读，不创建子集或任务。来源行数与转换结果对不上、字段处理报错或目标冲突时应返回修正，不允许把下一来源的数据错位写入。
+
+Preview creates neither subsets nor jobs. Correct a changed row count, conversion error or destination conflict before writing so the next source cannot inherit misplaced records.
+
+**关联需求 / Related requirements**
+
+- HF-BATCH-06 · 按映射提交到当前草稿 / Submit mapped items to the current draft [触发目标 / Opens]：确认每条记录的去向后再提交。 / Confirm each destination before submitting.
+
+### HF-BATCH-06 · 按映射提交到当前草稿 / Submit mapped items to the current draft
+
+核心业务流 / Workflow
+
+
+有写入权限的管理者确认后，每个来源生成一个导入任务。整仓示例产生 6 个任务，按共同批次号关联。提交条数不能替代写入成功数。
+
+After a manager with write access confirms, each source gets an import job. The example creates six jobs sharing one batch ID. Submitted counts do not prove successful writes.
+
+
+提交时复核目标草稿修订、连接与存储权限。若中途无法继续登记任务，保留已登记的任务并指出首个未提交的来源，重新选择剩余范围即可。
+
+Submission rechecks draft revision, connection and storage access. If job registration stops partway, the receipt preserves earlier jobs and names the first unsubmitted source. Reselect only the remaining scope.
+
+**关联需求 / Related requirements**
+
+- HF-BATCH-07 · 从批次追查任务和样本 / Trace a batch to jobs and written items [触发目标 / Opens]：执行结果按各任务的写入回执核对。 / Verify results against each job receipt.
+
+### HF-BATCH-07 · 从批次追查任务和样本 / Trace a batch to jobs and written items
+
+入口动作 / Entry action
+
+
+例如 road/train 的任务成功写入 2 条，点击「查看本次写入」只打开这两个样本。即使其他来源也写到相同目标，其样本不混入本次名单。
+
+When road/train writes two items, View written items opens just those two. Items from other sources stay out of the list even if the destination is shared.
+
+
+任务详情可核对仓库、固定版本、来源配置与划分、目标和实际写入数。刷新后可从导入历史按批次号辨认各任务。没有成功名单时不提供本次写入链接。
+
+The job shows repository, pinned revision, config, split, destination and actual writes. After a reload, match the batch ID in import history. Without a successful ID list there is no link to written items.
+
+**关联需求 / Related requirements**
+
+- HF-BATCH-03 · 指定每个来源的目标子集和划分 / Map each source to a subset and split [上游数据 / Data source]：回执中的目标来自提交时的逐行映射。 / The submitted mapping supplies each receipt destination.
+
+### NEST-COCO-01 · 识别 COCO 检测框 / Recognize COCO boxes
+
+入口动作 / Entry action
+
+
+同一对象下有类别数组和像素框数组时，建议将相同下标的值配成一个目标。
+
+When category and pixel box arrays share a parent, pair values at the same position into one object.
+
+
+目标类别来自该数组，独立于样本顶层 label。转出的检测框通过平台的标注字段筛选。
+
+Object categories come from this array independently of the sample label. Use the standard annotation filter for converted boxes.
+
+**关联需求 / Related requirements**
+
+- NEST-MODE-01 · 转换检测框或仅保留原值 / Convert boxes or keep originals only [触发目标 / Opens]：选择如何保留并使用这些值。 / Choose how to retain and use these values.
+
+### NEST-MODE-01 · 转换检测框或仅保留原值 / Convert boxes or keep originals only
+
+表单配置 / Form field
+
+
+默认增加绑定图像的 detections 标注字段，保留原始数组。选择仅保留原值时不转换。
+
+By default add detections bound to the image and retain the original arrays. Keep originals only skips conversion.
+
+
+普通 JSON 无需在导入时配置。已有 detections 时不会再次转换或覆盖。
+
+Ordinary JSON needs no import setup. Existing detections are never converted again or overwritten.
+
+**关联需求 / Related requirements**
+
+- NEST-CHECK-01 · 定位检测框异常 / Locate invalid boxes [口径联动 / Related behavior]：只有转换时才校验框与图像尺寸。 / Validate boxes and dimensions only for conversion.
+
+### NEST-TARGET-01 · 确认检测框来源 / Confirm box sources
+
+表单配置 / Form field
+
+
+来源唯一时自动使用。多组数组或多个图像、尺寸、类别字段都符合时，只需确认有歧义的来源。
+
+Use unambiguous sources automatically. Confirm only competing array groups, images, dimensions or category fields.
+
+
+选定的一组数组必须属于同一张图。无法确认时可仅保留原值。
+
+The chosen arrays must describe one image. If unsure, keep the originals only.
+
+**关联需求 / Related requirements**
+
+- NEST-PREVIEW-01 · 核对图像上的框 / Check boxes on the image [口径联动 / Related behavior]：对照图像检查选择。 / Verify the choice against the image.
+
+### NEST-CHECK-01 · 定位检测框异常 / Locate invalid boxes
+
+指标与展示 / Metric
+
+
+各数组必须等长。两个框只有一个面积时，提示记录位置、area[1] 和两列长度。
+
+Arrays must have equal lengths. Two boxes with one area identify the row, area[1] and both lengths.
+
+
+检查图像、正整数尺寸、类别、框边界、可选的框 ID 和面积。转换失败时整批保留原值，避免截断错配。
+
+Check the image, positive integer dimensions, categories, box bounds, optional IDs and areas. A failed conversion preserves the entire batch without truncation.
+
+**关联需求 / Related requirements**
+
+- NEST-TARGET-01 · 确认检测框来源 / Confirm box sources [上游数据 / Data source]：先核对来源是否正确。 / Check the sources first.
+
+### NEST-PREVIEW-01 · 核对图像上的框 / Check boxes on the image
+
+指标与展示 / Metric
+
+
+按原图宽高换算像素坐标 [x,y,w,h]，在图上叠加检测框并显示类别与可用的 ID、面积。
+
+Normalize pixel [x,y,w,h] using image dimensions. Overlay boxes and show categories and available IDs and areas.
+
+
+无法读取本地图像时仅显示框位。预览不会修改原始数组。
+
+When the local image is unavailable, show positions alone. Preview leaves the original arrays intact.
+
+**关联需求 / Related requirements**
+
+- NEST-PAGE-01 · 切换预览样本 / Navigate samples [触发目标 / Opens]：切换记录继续核对。 / Check another record.
+
+### NEST-PAGE-01 · 切换预览样本 / Navigate samples
+
+入口动作 / Entry action
+
+
+按来源顺序切换图像和对应的检测框。
+
+Step through images and their boxes in source order.
+
+
+首尾处禁止越界，翻页不改变本批导入方式。
+
+Stop at the first and last samples. Navigation preserves the batch import mode.
+
+**关联需求 / Related requirements**
+
+- NEST-PREVIEW-01 · 核对图像上的框 / Check boxes on the image [口径联动 / Related behavior]：同一张图中的框一起显示。 / Show all boxes in an image together.
+
+### FLD-DICT-MODE · 为编码字段选择类别字典 / Choose a class dictionary for a coded field
+
+表单配置 / Form field
+
+
+在图片记录的 label 都是 0 至 9 的整数时预选 CIFAR-10；空值不参与判断。若编码代表其他含义，可选自定义或仅保留原值。
+
+Preselect CIFAR-10 for image records whose non-null label values are integers from 0 to 9. Choose custom names or raw values if the codes mean something else.
+
+
+名称只解释当前字段。数字 0 仍按数字导入，不写成飞机，不创建本体、标注结果或训练目标。切换字典后重新检查整批记录。
+
+Names describe this field only. Numeric 0 stays numeric. No ontology, annotation or training target is created. Recheck the batch when the dictionary changes.
+
+**关联需求 / Related requirements**
+
+- FLD-DICT-PREVIEW · 核对当前批次的原值与名称 / Review raw codes and names in this batch [口径联动 / Related behavior]：导入前核对实际编码对应的名称。 / Review names for the observed codes before import.
+
+### FLD-DICT-EDIT · 逐行设置原始编码与名称 / Map raw codes to names line by line
+
+表单配置 / Form field
+
+
+在等号左侧填写整数或双引号包裹的字符串，右侧填写名称。数字 1 和字符串 "1" 可分别命名，字符串 "01" 保留前导零。
+
+Enter an integer or double-quoted string before the equals sign and a name after it. Numeric 1 and string "1" are distinct; "01" retains its leading zero.
+
+
+忽略空行。编码重复、整数超出安全范围、编码格式错误或名称为空时标出字典行号；至少保留一项。不同编码可以同名，筛选仍按编码进行。
+
+Ignore blank lines. Report line numbers for duplicate, unsafe or malformed codes and empty names. Require at least one entry. Codes may share a name and remain separately filterable.
+
+**关联需求 / Related requirements**
+
+- FLD-DICT-REV · 识别本次导入的字典修订 / Identify the dictionary revision for this import [口径联动 / Related behavior]：修订取决于保存的映射内容。 / The saved mapping determines the revision.
+
+### FLD-DICT-REV · 识别本次导入的字典修订 / Identify the dictionary revision for this import
+
+指标与展示 / Metric
+
+
+依据有序编码、名称和预置译名计算修订标识。改名或重排会改变标识；切换界面语言或改变样本数量不会。
+
+The revision reflects ordered codes, names and preset translations. Renaming or reordering entries changes it. Switching languages or changing the sample count does not.
+
+
+字段随附字典来源、修订、完整映射与缺失处理策略。浏览用传入版本的字段快照解释原值，不从其他版本补取名称。
+
+The field carries its dictionary source, revision, full mapping and missing-value policy. Browse uses the supplied version snapshot without looking up names from another version.
+
+**关联需求 / Related requirements**
+
+- FLD-BROWSE-EXPORT · 下载匹配原值和字段字典 / Download matching raw values and field dictionaries [上游数据 / Data source]：导出时携带同一份字段快照。 / Export includes this same field snapshot.
+
+### FLD-DICT-PREVIEW · 核对当前批次的原值与名称 / Review raw codes and names in this batch
+
+指标与展示 / Metric
+
+
+按首次出现的顺序展示最多二十种原值及其名称。省略数量指其余原值种数，校验依然覆盖所有行。
+
+Show the first twenty distinct raw values and their names in encounter order. The remainder counts additional values; validation still covers every row.
+
+
+破折号表示缺失，未映射表示当前字典没有对应项。核对来源后再补充映射，避免把相同名称下的编码合并。
+
+A dash indicates missing data. Unmapped means no entry was found. Check the source before adding names to avoid merging distinct codes.
+
+**关联需求 / Related requirements**
+
+- FLD-DICT-STRICT · 决定缺失或未映射编码能否导入 / Decide whether missing or unmapped codes may pass [口径联动 / Related behavior]：缺少映射能否继续由该字段的选项决定。 / The field policy determines whether incomplete mappings can proceed.
+
+### FLD-DICT-STRICT · 决定缺失或未映射编码能否导入 / Decide whether missing or unmapped codes may pass
+
+表单配置 / Form field
+
+
+默认保留原始记录，缺失不填零，字典外的值不猜测名称。括号内按受影响的记录条数统计，重复编码逐行计数。
+
+Keep the original records by default. Never fill gaps with zero or infer unknown names. The count includes every affected row, even for repeated codes.
+
+
+开启阻断后，缺值或编码未收录均须先修正。启用字典时，对象、列表等不合法编码始终阻断。
+
+With blocking enabled, resolve missing values and unknown codes before importing. Objects, arrays and other invalid codes always block a dictionary field.
+
+**关联需求 / Related requirements**
+
+- FLD-ERRORS · 定位并修正阻断项 / Locate and correct blocking issues [触发目标 / Opens]：按字段和原记录行定位问题。 / Locate issues by field and source row.
+
+### FLD-MEDIA-CHECK · 区分内嵌图片和独立文件 / Distinguish embedded images from separate files
+
+指标与展示 / Metric
+
+
+按实际选用的图片单元格计数。同一条记录含多列图片时分别计数；同时有字节和路径只计一次，阻断项另列。
+
+Count selected image cells. Multiple image columns count separately; a cell with both bytes and a path counts once. Blocking issues are listed separately.
+
+
+只有相对地址或 HTTP(S) 地址时保留原定位，同步检查路径格式，不承诺文件存在、可访问或长期可读。内嵌字节与已绑定文件则检查图片容器结构。
+
+Preserve relative and HTTP(S) locations. Checking path syntax cannot establish file existence, access or future availability. Check the container structure for embedded bytes and attached files.
+
+**关联需求 / Related requirements**
+
+- FLD-MEDIA-DEMO · 试读两条内嵌图片样例 / Inspect two embedded image examples [口径联动 / Related behavior]：用两条离线图片记录查看不同的字节表示。 / Inspect two offline examples of byte representations.
+
+### FLD-MEDIA-ORDER · 确定字节与路径冲突时的来源 / Resolve conflicting image sources
+
+表单配置 / Form field
+
+
+仅在同一图片同时提供非空路径和非空值字节字段时显示优先级。默认选择内嵌字节；路径优先时使用独立文件；选择阻断则逐行报告冲突。
+
+Show priority only for an image with a nonempty path and non-null bytes. Prefer embedded bytes by default, prefer the file when requested, or report each conflict in blocking mode.
+
+
+只有一方时直接使用。空字节串或空数组属于已提供但无效；所选内容损坏不回退到另一方。保存原路径、冲突标记、选择规则和实际来源。
+
+Use the sole source if only one exists. Empty strings or arrays are present but invalid bytes. A damaged selection never falls back. Retain the original path, conflict flag, priority and chosen source.
+
+**关联需求 / Related requirements**
+
+- FLD-BROWSE-MEDIA · 追溯图片来源与预览状态 / Trace image origin and preview state [口径联动 / Related behavior]：在样本详情复核生效来源和保留的路径。 / Inspect the chosen source and retained path on the record.
+
+### FLD-MEDIA-FILES · 为记录中的路径匹配本地文件 / Attach local files to record paths
+
+核心业务流 / Workflow
+
+
+从当前批次去重后的路径中按文件名精确匹配。多条记录引用同一路径时共用绑定；同名不同目录、多选重名、已绑定或无对应路径时，本次选择整批不生效。
+
+Match filenames exactly against distinct paths in this batch. Rows sharing a path share an attachment. Ambiguous directories, duplicate filenames, existing bindings or missing matches cancel this selection.
+
+
+选中独立文件后才使用绑定内容。解除绑定恢复路径引用，不删除本地文件。绑定内容也须经过图片结构检查，失败后可解除并重选。
+
+Use attached content only when the file source wins. Detaching restores the reference without deleting local files. Attached content must pass structure checks; detach and reselect to fix failures.
+
+**关联需求 / Related requirements**
+
+- FLD-MEDIA-ORDER · 确定字节与路径冲突时的来源 / Resolve conflicting image sources [口径联动 / Related behavior]：绑定文件不会改变来源优先级。 / Attaching a file does not switch the source priority.
+
+### FLD-MEDIA-PREVIEW · 预览本批选中的图片 / Preview selected images in this batch
+
+指标与展示 / Metric
+
+
+按原行序预览至多三处已检查的图片或冲突选择。只有普通路径时不批量加载缩略图，避免把路径当成已读取的文件。
+
+Preview up to three checked images or conflict selections in source order. Do not bulk-load thumbnails for path-only inputs.
+
+
+PNG、JPEG、GIF 和 WebP 先检查容器结构。通过结构检查不保证像素可解码。预览失败单独显示，不更换图片，不把网络错误记为字节损坏。
+
+Check PNG, JPEG, GIF and WebP framing first. Valid framing does not guarantee pixel decoding. Show preview failure separately, keep the selection and distinguish network failure from damaged bytes.
+
+**关联需求 / Related requirements**
+
+- FLD-ERRORS · 定位并修正阻断项 / Locate and correct blocking issues [口径联动 / Related behavior]：导入阻断只依据同步检查结果。 / Import blocking uses the synchronous checks.
+
+### FLD-MEDIA-DEMO · 试读两条内嵌图片样例 / Inspect two embedded image examples
+
+入口动作 / Entry action
+
+
+船的编码是 8，图片以 Base64 保存，同时提供 examples/ship.png；汽车编码是 1，图片使用字节数组且路径为空。两张图片都能离线预览。
+
+The ship has code 8, Base64 bytes and the path examples/ship.png. The car has code 1, an array of bytes and no path. Both preview offline.
+
+
+示例只用于讲解。下载的是这两条固定记录，不包含当前子集数据。把示例 JSON 作为新输入时，可比较默认选择和阻断冲突的结果。
+
+The guide uses only these two fixed rows. The sample download contains no subset data. Import the sample JSON separately to compare the default priority with conflict blocking.
+
+**关联需求 / Related requirements**
+
+- FLD-MEDIA-ORDER · 确定字节与路径冲突时的来源 / Resolve conflicting image sources [口径联动 / Related behavior]：只有船的路径和字节会触发冲突选择。 / Only the ship exercises source priority.
+
+### FLD-ERRORS · 定位并修正阻断项 / Locate and correct blocking issues
+
+核心业务流 / Workflow
+
+
+按字段和从一开始的原行号定位问题，字典输入错误按编辑框行号显示。错误数量按问题计，一条记录可能有多项。
+
+Identify the field and one-based source row, or the editor line for mapping errors. The count is per issue; one row may have several.
+
+
+记录条数、次序不因错误改变。修复后重检整批；仍有问题时不得提交。若字节已误解码成文本，须从原文件重新按二进制读取。
+
+Preserve the number and order of records. Recheck the whole batch after correction and block submission while errors remain. Read the original binary again if bytes were decoded as text.
+
+**关联需求 / Related requirements**
+
+- FLD-MEDIA-CHECK · 区分内嵌图片和独立文件 / Distinguish embedded images from separate files [上游数据 / Data source]：路径检查与字节检查适用不同边界。 / Path and byte validation have different limits.
+
+### FLD-BROWSE-COUNT · 核对当前范围内的匹配数 / Check match counts in the current scope
+
+指标与展示 / Metric
+
+
+分母是当前数据集版本、子集与划分传入的样本总数。各编码和媒体来源的计数基于这个完整范围，不随翻页改变。
+
+The denominator is the supplied population for the dataset version, subset and split. Code and media counts use that full population regardless of pagination.
+
+
+分子按本栏全部条件的交集计算。没有匹配时显示零并提交空 ID 列表，不将空结果解释为取消筛选。
+
+The numerator counts the intersection of this panel’s filters. Zero matches yields an empty ID list, distinct from clearing the filters.
+
+**关联需求 / Related requirements**
+
+- FLD-BROWSE-CLASS · 按字典中的原始编码筛选 / Filter by original class code [口径联动 / Related behavior]：类别计数按编码区分。 / Class counts distinguish original codes.
+
+### FLD-BROWSE-CLASS · 按字典中的原始编码筛选 / Filter by original class code
+
+筛选与视图 / Filter or view
+
+
+按当前字段修订并列显示编码、名称和样本数。字典中未出现的类别也显示零；缺失与字典外原值单列，重名类别互不合并。
+
+Show code, name and count for the current revision, including zero-count entries. Separate missing values and unknown codes. Identical display names never merge codes.
+
+
+单击选中一个编码，同字段另选时替换，再次单击取消。跨字段取交集，按原序将实际命中样本 ID 传回浏览列表。
+
+Select one code per field, replace it with another or click again to remove it. Intersect across fields and send matching sample IDs to the browser in source order.
+
+**关联需求 / Related requirements**
+
+- FLD-BROWSE-ROW · 逐条核对编码与名称 / Inspect raw codes and names per sample [口径联动 / Related behavior]：在命中样本上核对原始类型和名称。 / Check original types and names on matching records.
+
+### FLD-BROWSE-FILE · 按生效媒体来源筛选 / Filter by active media source
+
+筛选与视图 / Filter or view
+
+
+以导入时实际选择的来源区分内嵌和独立文件。即使绑定的本地文件已能离线预览，仍按独立文件计数。
+
+Use the source selected at import. A locally attached file remains a separate file even when it can be previewed offline.
+
+
+一个图片字段只选一种来源，与类别条件共同生效。普通历史图片字段没有媒体配置时不新增来源控件。
+
+Select one source per image field and combine it with class filters. Historical image fields without media configuration add no source controls.
+
+**关联需求 / Related requirements**
+
+- FLD-BROWSE-MEDIA · 追溯图片来源与预览状态 / Trace image origin and preview state [上游数据 / Data source]：详情提供原路径与冲突策略供复核。 / Details include the source path and conflict policy.
+
+### FLD-BROWSE-RESET · 清除本栏的所有筛选 / Clear filters in this panel
+
+筛选与视图 / Filter or view
+
+
+撤销类别和图片来源限制，将空值传回浏览页。当前版本、子集与划分继续生效，不改写样本或字段配置。
+
+Remove all class and media restrictions and return a null filter to the browser. Keep the version, subset and split. Do not modify samples or fields.
+
+
+清除后从第一条重新查看。切换范围或重置页面时不沿用上一个范围的编码选择与样本位置。
+
+Return to the first record. A scope switch or reset discards the previous codes and record position.
+
+**关联需求 / Related requirements**
+
+- FLD-BROWSE-COUNT · 核对当前范围内的匹配数 / Check match counts in the current scope [口径联动 / Related behavior]：清除后匹配数恢复到本栏分母。 / Clearing restores the full population in this panel.
+
+### FLD-BROWSE-ROW · 逐条核对编码与名称 / Inspect raw codes and names per sample
+
+入口动作 / Entry action
+
+
+按命中顺序查看样本 ID 和位置，并排列出字典字段的原值与名称。带引号的编码是字符串，原始数字不会因切换语言而改变。
+
+Step through matching IDs in order. Compare raw values and names for each dictionary field. Quoted codes are strings. Language changes never rewrite numeric codes.
+
+
+首条不能向前，末条不能向后。改变筛选回到首条，零命中时隐藏上一条记录的图片和名称。
+
+Disable previous at the start and next at the end. Restart at the first match after filtering and hide stale images and names when no rows match.
+
+**关联需求 / Related requirements**
+
+- FLD-BROWSE-MEDIA · 追溯图片来源与预览状态 / Trace image origin and preview state [口径联动 / Related behavior]：媒体详情跟随同一条样本。 / Media details follow the same sample.
+
+### FLD-BROWSE-MEDIA · 追溯图片来源与预览状态 / Trace image origin and preview state
+
+指标与展示 / Metric
+
+
+显示选用来源、原路径、检查状态和可取得的格式、字节数、尺寸。存在冲突时补充优先策略；没有路径不虚构文件名作为来源。
+
+Show the selected source, original path, check status and available MIME type, byte count and dimensions. Include priority for conflicts. Do not invent a source path.
+
+
+浏览器无法解码或加载时保留来源信息。只有当前范围允许导出且有可保存的图片内容时才显示保存入口，普通路径不代为抓取。
+
+Keep provenance visible on decode or load failure. Offer saving only for available image content with export access in this scope. Do not fetch a path on behalf of the user for download.
+
+**关联需求 / Related requirements**
+
+- FLD-BROWSE-EXPORT · 下载匹配原值和字段字典 / Download matching raw values and field dictionaries [权限约束 / Access policy]：单张保存和结果下载使用同一导出授权。 / Saving an image and exporting matches use the same permission.
+
+### FLD-BROWSE-EXPORT · 下载匹配原值和字段字典 / Download matching raw values and field dictionaries
+
+角色与权限 / Roles and permissions
+
+
+仅当前范围明确允许导出时显示；无授权或授权未知时不可下载，零命中时禁用。导出本栏全部命中记录，不只导出正在查看的一条。
+
+Show only with explicit export access in the current scope. No download for absent or unknown permission. Disable for zero matches. Include every match in this panel, not just the displayed record.
+
+
+JSON 包含范围标识、字段快照与原序记录。类别原值保留类型，字典随字段携带来源、修订和完整映射；图片保留选用内容或路径及资源定位信息。
+
+JSON contains the scope identifier, field snapshot and ordered records. Codes keep their types. Dictionaries include source, revision and the full mapping. Images keep selected content or paths and provenance.
+
+**关联需求 / Related requirements**
+
+- FLD-DICT-REV · 识别本次导入的字典修订 / Identify the dictionary revision for this import [上游数据 / Data source]：接收方按随包修订解释原值。 / Recipients interpret codes using the included revision.
+
+### HF-UPDATE · 关联仓库更新与本地修改（二期方案） / Linked repository updates and local edits (phase two)
+
+核心业务流 / Workflow
+
+
+只有导入时保留来源关系的草稿才提供手动检查。将上次接受的仓库修订与本次固定修订逐项对照；列出新增、内容变更、来源标注修订、移除、字段或字典变化。无法可靠对齐的数据留给管理者确认。
+
+Offer manual checks for linked drafts. Compare the last accepted revision with a pinned source revision. Separate additions, content edits, source label revisions, removals and schema or dictionary changes. Flag uncertain matches for review.
+
+
+管理者确认后只写可编辑的草稿。新增内容沿用已确认的映射；字段或类别变化要重新核对。外部删除不直接删除本地数据，外部标注另存修订，人工修改有冲突时逐条确认。
+
+Apply approved changes to editable drafts only. Reuse confirmed mappings for additions and review changed fields or classes. Keep local data after upstream removals, add source labels as revisions and resolve conflicts with reviewed labels individually.
+
+
+按来源修订、目标草稿和成员记录回执。只重试失败项，未解决的差异继续列出，已发布版本和既有使用快照保持原样。
+
+Record outcomes by source revision, draft and member. Retry only failures, retain pending differences, and preserve published versions and historical snapshots.
+
+**关联需求 / Related requirements**
+
+
+### SH-ENTRY · 大批数据从哪里开始读 / Choosing a source for large imports
+
+入口动作 / Entry action
+
+
+先问数据放在哪里。几份小文件可以直接上传；如果客户已有几 TB 的道路影像和清单，先授权读取对象存储目录或固定仓库修订，让读取服务靠近数据运行。用户不必先下载整个目录。
+
+For a few small files use local upload. For terabytes of road imagery, authorize the storage path or pin the repository revision and run a reader near the data. No one needs to download the entire directory first.
+
+
+20 MB 的单记录文件限制和本地 Parquet 十万行限制只约束浏览器解析路径。超过时改用分片清单和服务端读取。已挂载的道路样例有独立清单，不能把它的行数报成刚填写的仓库规模。
+
+The 20 MB record file and 100,000-row Parquet limits apply to local browser parsing only. Use a server reader and a manifest for larger inputs. The mounted road sample has its own manifest; its counts do not describe the repository in the form.
+
+**关联需求 / Related requirements**
+
+- SH-MANIFEST · 清单大小和记录条数分别说明什么 / What bytes and row counts tell you [触发目标 / Opens]：先登记文件，才能知道本次扫描的范围。 / Register files to establish the scope of the scan.
+
+### SH-MANIFEST · 清单大小和记录条数分别说明什么 / What bytes and row counts tell you
+
+指标与展示 / Metric
+
+
+分片是一批数据拆出的物理文件。同一子集可以跨很多分片，不能按文件数量建子集。记录清单修订、文件路径、大小和版本依据，先显示文件数和字节数。
+
+A shard is a physical part of a collection. Many files can belong to one subset. Capture manifest revision, path, size and file version, and show file count and bytes first.
+
+
+如果缺少可信总行数，允许抽样，行数只报已索引数。读取期间换了文件，停止旧快照的翻页，重新扫描后只复用没有变化且已校验的分片。
+
+When a reliable total is missing, allow sampling and show only indexed rows. If files change, stop paging through the stale snapshot. On rescan reuse only unchanged, verified shards.
+
+**关联需求 / Related requirements**
+
+
+### SH-INDEX · 中断或部分失败后从哪里继续 / Resuming interrupted or partial reads
+
+核心业务流 / Workflow
+
+
+行索引回答“第几行存在哪里”。管理者确认后，读取服务逐片校验并记录行偏移，进度按已处理字节计算。暂停后保留检查点和清单版本，继续时先验证源未变化。
+
+A row index locates a record. Once a manager starts the job, the reader validates each shard and stores row offsets. Progress measures bytes processed. Resume from a checkpoint only after checking the manifest revision.
+
+
+读取失败时列出文件、行号和原因。临时失败只重试问题分片；修复源数据后先重新扫描。没有通过校验的范围不能按整批发布或交付，已经发布的版本不受影响。
+
+Identify failed files, lines and reasons. Retry only failed shards for transient errors. Rescan after source corrections. Never release an unverified range as a complete batch. Existing releases remain intact.
+
+**关联需求 / Related requirements**
+
+
+### SH-READ · 抽样与按索引取数 / Samples and indexed pages
+
+筛选与视图 / Filter or view
+
+
+抽样用于确认字段和媒体关系，可以限定一个分片。校验完成后才显示准确总量和按页读取。选用本页只替换本次预览，仍需确认字段、写入目标和提交。
+
+Sample a shard to check fields and media. Exact totals and random page access follow validation. Using a page replaces the preview only. Confirm fields and destinations before submitting.
+
+
+生产环境做全量导入时，提交清单快照和选定范围，由后台分批写入。发布前核对成功、失败和排除项；训练平台只能读取已确认的交付范围。不能把当前页、读取进度或预览成功数当成写入回执。
+
+For a full production import, submit a manifest snapshot and selected range for background writes. Reconcile successes, failures and exclusions before release. Training consumers receive only the approved scope. A page or read progress is never a write receipt.
+
+**关联需求 / Related requirements**
+
+
+### ADAPTER-MODE · 选择标注的解析方式 / Choose how to parse an annotation
+
+表单配置 / Form field
+
+
+平台标准格式直接校验现有标注。自定义字段映射把原文转换为所选标注类型；仅保留原文不会产生标准值。
+
+Platform format validates an existing annotation. Custom mapping converts the source into the selected annotation type. Original only produces no standard value.
+
+
+切换方式只更新当前预览。解析方式不指定真值或预标注用途，也不建立类别与本体的对应关系。
+
+Switching modes updates the current preview. Parsing neither assigns ground-truth or pre-label use nor links categories to an ontology.
+
+**关联需求 / Related requirements**
+
+- ADAPTER-PREVIEW · 核对样本的标准标注 / Inspect the standard annotation for a sample [口径联动 / Related behavior]：在预览中核对选择后的结果。 / Check the result in the preview.
+
+### ADAPTER-OBJECT · 选择原文中的对象及类别 / Select source objects and categories
+
+表单配置 / Form field
+
+
+从样本中选择对象所在的字段。一个对象产生一项；数组中的各对象按原顺序转换；单个文本值可直接作为分类标签。字段名含点号时按原名读取。
+
+Pick the field containing the objects. A single object yields one item; an array preserves item order. A text value can itself be the category. A dot inside a key is part of the key.
+
+
+类别是对象中的原始类别名，不从样本其他位置补猜。某条记录缺少选定的对象来源会报错；列表确实存在但没有元素时才是空标注。单标签分类必须有且只有一个标签。
+
+Read the source category from the selected object. Do not substitute another sample property. An absent selected source fails, an existing empty list is empty, and single-label classification requires exactly one label.
+
+**关联需求 / Related requirements**
+
+- ADAPTER-ATTR · 保留对象属性与置信度 / Preserve object attributes and confidence [口径联动 / Related behavior]：属性和置信度与所选对象逐项对应。 / Attributes and confidence belong to each selected object.
+
+### ADAPTER-GEOMETRY · 还原框、轮廓和关键点的位置 / Resolve boxes, contours and keypoints
+
+表单配置 / Form field
+
+
+检测框可来自四个字段或一个四元数组。先指明角点对、左上角与宽高或中心与宽高，再选择像素或归一化单位。以宽 200、高 100 的图为例，像素角点 [20,10,80,50] 转为 [0.1,0.1,0.3,0.4]。
+
+A box may come from four fields or one four-number array. Choose opposite corners, corner and size, or center and size, then pixels or normalized units. Pixel corners [20,10,80,50] in a 200 × 100 image become [0.1,0.1,0.3,0.4].
+
+
+四个字段可位于同一对象，也可选择样本中的四列。单框可以读取四个数值；多框时每列都须与对象列表等长，按下标一一配对。重新解析依赖的样本列必须仍然存在，不截断或广播缺失的值。
+
+Choose four fields inside each object or four columns on the sample. One box can use four scalars. Multiple boxes require columns of equal length matching object order. Re-parsing requires the source columns to remain available; mismatched columns are never truncated or broadcast.
+
+
+多边形至少三个顶点，关键点保留第三位可见性（0、1、2）。像素换算使用绑定图像或原文所选的宽高；尺寸缺失或冲突、坐标越界、框宽高非正都阻断该样本。没有原图时只绘制相对位置。
+
+Polygons need at least three vertices. Keypoints retain visibility (0, 1 or 2). Pixel conversion uses bound image dimensions or the selected source fields. Missing or conflicting dimensions, out-of-bounds geometry or a nonpositive box size fail the sample. Without an image, preview relative positions only.
+
+**关联需求 / Related requirements**
+
+- ADAPTER-LOCATION · 绑定图像下标和视频位置 / Bind image and video positions [口径联动 / Related behavior]：多图与视频还需要定位到具体资源。 / Image lists and video also require a media position.
+
+### ADAPTER-LOCATION · 绑定图像下标和视频位置 / Bind image and video positions
+
+表单配置 / Form field
+
+
+图像列表使用从 0 开始的 resource_index。下标 1 引用第二张图；下标缺失、非整数或超出绑定列表时拒绝该对象。像素换算以对应图像尺寸为准。
+
+A zero-based resource_index identifies an image; 1 refers to the second image. Reject missing, fractional or out-of-range indices. Convert pixels using that image’s dimensions.
+
+
+视频空间对象至少选择一个非负整数帧号或毫秒时间戳。已知帧数或时长时同时核对上限；不把秒数或列表序号猜作视频位置。
+
+Video geometry needs a nonnegative integer frame index or a timestamp in milliseconds. Check known frame-count or duration limits. Never infer a video position from seconds or object order.
+
+**关联需求 / Related requirements**
+
+- ADAPTER-GEOMETRY · 还原框、轮廓和关键点的位置 / Resolve boxes, contours and keypoints [口径联动 / Related behavior]：定位后才能核对图像上的位置。 / Use the bound position to verify the geometry.
+
+### ADAPTER-TIMELINE · 转换时段、转写和说话人 / Convert intervals, transcripts and speakers
+
+表单配置 / Form field
+
+
+逐段选择开始、结束及单位。2.5 到 4 秒转换为 2500 到 4000 毫秒；视频事件也可保留整数帧区间。不得混用单位、倒置区间或超过已知媒体时长。
+
+Select start, end and unit. An interval from 2.5 to 4 seconds becomes 2500 to 4000 milliseconds; video events can instead retain integer frame intervals. Reject mixed units, reversed intervals or endpoints outside known media duration.
+
+
+音频片段需要转写或类别，可额外选择说话人。整段转写从 0 到绑定媒体的实际时长，没有时长时不能推算。时间线突出显示当前片段，并在明细中列出标准起止值。
+
+Audio segments require a transcript or category and can include a speaker. A full-length transcript spans zero to the actual bound media duration and fails if duration is unavailable. The timeline highlights the selected interval; details list its standard boundaries.
+
+**关联需求 / Related requirements**
+
+- ADAPTER-PREVIEW · 核对样本的标准标注 / Inspect the standard annotation for a sample [口径联动 / Related behavior]：逐段检查文字、说话人与起止。 / Inspect each transcript, speaker and interval.
+
+### ADAPTER-3D · 映射三维框的中心、尺寸与朝向 / Map 3D box center, size and heading
+
+表单配置 / Form field
+
+
+中心和尺寸分别读取三个数值，尺寸每一项必须大于零。偏航角读取独立数值字段，零是有效朝向；缺失时不以零补齐。
+
+Center and size each require three numbers. All sizes must be positive. Yaw comes from its own numeric field: zero is valid, but never substituted for a missing angle.
+
+
+明细保留点云坐标系的原始轴顺序与数值，不套用图像宽高归一化。
+
+Details retain the point cloud axis order and values without image normalization.
+
+**关联需求 / Related requirements**
+
+- ADAPTER-PREVIEW · 核对样本的标准标注 / Inspect the standard annotation for a sample [口径联动 / Related behavior]：在明细中核对三个轴和偏航角。 / Check all three axes and yaw in the details.
+
+### ADAPTER-ATTR · 保留对象属性与置信度 / Preserve object attributes and confidence
+
+表单配置 / Form field
+
+
+属性可映射为一个对象，也可从所选对象增加独立字段，例如将颜色或遮挡状态放入 attributes。缺失的可选值不填；同名属性冲突时提示修改映射。
+
+Map an attributes object or add individual object fields such as color or occlusion. Omit absent optional values; conflicting attribute names require a mapping change.
+
+
+置信度保留来源中的 0–1 数值，包括 0。不把百分数自动除以 100，也不以置信度替代类别或用途。
+
+Preserve numeric confidence in [0,1], including zero. Do not automatically convert percentages or use confidence as a category or annotation purpose.
+
+**关联需求 / Related requirements**
+
+- ADAPTER-OBJECT · 选择原文中的对象及类别 / Select source objects and categories [上游数据 / Data source]：从每个选定的对象读取附属信息。 / Read these values from each selected object.
+
+### ADAPTER-PREVIEW · 核对样本的标准标注 / Inspect the standard annotation for a sample
+
+指标与展示 / Metric
+
+
+使用当前样本、规则及绑定媒体即时计算。解析成功显示对象数量和明细；多对象可逐个切换。合法空标注显示零个对象，与没有提供原值、仅保留原文区分。
+
+Compute from the current sample, rule and bound media. A successful preview shows object count and details with navigation between objects. A valid empty annotation has zero objects, distinct from a missing input or an original-only value.
+
+
+任何对象失败时列出原因和可定位的对象下标，不展示部分成功的标准值。更改预览选项不写入规则库或改动历史修订。
+
+If any object fails, show reasons and object indices where available and withhold the partial standard result. Preview edits do not save a library rule or alter earlier revisions.
+
+**关联需求 / Related requirements**
+
+- ADAPTER-MODE · 选择标注的解析方式 / Choose how to parse an annotation [口径联动 / Related behavior]：解析方式决定是否应当存在标准值。 / Parsing mode determines whether a standard value should exist.
+
+### ADP-LIB · 下一批沿用哪套解析规则 / Reuse a rule on the next delivery
+
+表单配置 / Form field
+
+
+供应商每周交付一次。先选同一工作空间里、适用于这个标注类型的规则版本，换几条样本检查框的位置或片段起止。名称相同不能代替检查。
+
+For weekly deliveries, pick a version saved for this annotation type in this workspace. Check boxes or time ranges on several items. A matching name is not enough.
+
+
+自定义规则留空名称只用于这批数据。命名后随成功提交保存。原样沿用不增加版本；修改最新版产生新版本。若其他人已更新，重新选择或换名保存。
+
+Leave a custom rule unnamed for one batch. Named rules are saved on successful submission. Unchanged rules keep their version. Editing the latest creates a new one. If someone else updated it, reselect or rename.
+
+**关联需求 / Related requirements**
+
+
+### ADP-HISTORY · 从结果追溯到交付原文 / Trace a result to its source
+
+入口动作 / Entry action
+
+
+在子集的字段规则中选定标注字段，核对绑定资源、导入任务和样本。每条结果用独立修订号记录当时采用的解析规则。规则 V2 与结果 R2 不是同一件事。
+
+In the subset schema, choose an annotation field. Check its target, import job and item. The result revision identifies the rule used at the time. Rule V2 and result R2 are separate records.
+
+
+以前导入的数据若没有原文，仍可查看原结果。要重新解释坐标，需从供应商文件补齐依据，不能从当前框倒推。
+
+Older imports without source data retain their existing results. Obtain the original file before reinterpreting coordinates. Do not infer them backwards from an existing box.
+
+**关联需求 / Related requirements**
+
+
+### ADP-EDIT · 已有框画错了，如何修正 / Correct existing boxes
+
+入口动作 / Entry action
+
+
+供应商确认四个数是左上和右下坐标。管理者在可写草稿里选择已有标注字段，使用保存的原文重新解析。字段名、用途、所标资源保持不变。
+
+A supplier confirms the numbers describe opposite corners. A manager can reparse retained inputs in a writable draft. The field name, purpose and target stay fixed.
+
+
+查看发布版本时只能核对记录。若要修正已发布的数据，先从对应版本建立草稿。
+
+Published records are read-only. Create a draft from that version to correct them.
+
+**关联需求 / Related requirements**
+
+- ADP-PREVIEW · 核对哪些样本会变化 / Check which items will change [触发目标 / Opens]：必须先比较整列结果。 / Compare the entire field first.
+
+### ADP-PREVIEW · 核对哪些样本会变化 / Check which items will change
+
+指标与展示 / Metric
+
+
+预览覆盖当前子集所选字段的全部划分。逐条比较状态和标准值，并列出错误位置。未提供结果的样本不补空框，缺原文的旧记录保留原值。
+
+Preview the selected field across every split in the subset. Compare states and normalized values and list errors. Missing results do not become empty boxes. Old results without source data stay intact.
+
+
+同一组数按两种格式都可能合法。切换样本核对叠框位置；音频要核对单位和时间范围。修改配置后再比较。
+
+Both coordinate formats may pass validation. Inspect overlays on several images. For audio check units and ranges. Compare again after edits.
+
+**关联需求 / Related requirements**
+
+
+### ADP-COMMIT · 确认后哪些结果会更新 / What changes on confirmation
+
+入口动作 / Entry action
+
+
+保存前再次检查成员权限、草稿和修订。新解析出现异常时，整列保留原结果。确认成功后逐条增加结果修订，重新统计当前来源。
+
+Recheck access, draft status and revision. A parsing error leaves the entire field intact. On success advance each processed revision and recompute current source counts.
+
+
+改的是导入结果，不会发起模型调用。原有评估、已固定的交付和发布版继续使用当时的结果；需要新指标时明确发起新评估。
+
+This changes imported data without calling a model. Existing evaluations, pinned deliveries and releases keep the old revisions. Run a new evaluation for updated metrics.
+
+**关联需求 / Related requirements**
+
+
+### ADP-EXPORT · 下载某次修订或整列依据 / Export a revision or field history
+
+入口动作 / Entry action
+
+
+有下载权限时，可单独核对当前样本的指定修订，或下载字段原文和各次修订。文件含样本标识、版本依据与结果，不额外授予媒体访问权。
+
+With export rights, download one revision of an item or the entire field with sources and history. IDs, rules and results do not grant access to media.
+
+**关联需求 / Related requirements**
+
+
+### ADP-MAP · 确认来源类别与本体是否等价 / Confirm equivalent labels
+
+表单配置 / Form field
+
+
+先核对词表。car 如果只指轿车，就不能直接归到包含货车的车辆类别。选择含义相同的本体版本和类别，保留来源用词。不确定的先不关联。
+
+Check the vocabulary first. Do not equate passenger cars with all vehicles. Select a category with the same meaning in a specific ontology version. Keep the original label and leave uncertain classes unmapped.
+
+**关联需求 / Related requirements**
+
+
+### ADP-CROSS · 跨来源找出同一类样本 / Find matching items across sources
+
+筛选与视图 / Filter or view
+
+
+同一图片字段、同类任务且本体版本与类别标识一致时，任一个来源命中即可。A 只有导入框，B 只有模型框，C 两者都有：各来源两张，合并三张。
+
+Match the same target, task type, ontology version and category ID in any source. A has an imported box, B a model box, C both. Each source matches two images, the union three.
+
+
+每张图片只出现一次，来源框不合并，也不据此改变真值或把两个框认作同一个实例。
+
+Count each image once. Keep original boxes separate; matching categories neither identify the same instance nor establish ground truth.
+
+**关联需求 / Related requirements**
+
+
+### ADP-DETAIL · 为什么没有画出标注 / Why no annotation appears
+
+入口动作 / Entry action
+
+
+合法空表示已经成功解析且没有对象。仅原文、未提供和解析失败都不能证明图中没有目标；有原文时可展开核对。
+
+Valid empty means parsing succeeded with no objects. Raw, missing and failed results cannot establish that a scene is empty. Inspect the original where available.
+
+**关联需求 / Related requirements**
+
+
+### INTAKE-RULE · 为一个标注字段选择解析方式 / Choose how an annotation field is parsed
+
+核心业务流 / Workflow
+
+
+先选标注类型及它描述的对象字段，再决定本批来源值的结构。标准格式沿用平台已有对象格式；自定义格式把来源字段对齐到选定标注类型；仅原文不产生标准标注。已有子集的标注类型、对象和用途继续沿用字段配置。
+
+First choose the annotation type and the field it describes. Standard format reads the platform representation; a custom rule maps source values to that type. Raw only retains the source without producing a standard annotation. An existing field keeps its type, target and purpose.
+
+
+每个来源字段对整批使用同一规则。配置解析不改变真值或预标注用途，也不创建类别词表。在预检通过并确认提交时固定规则快照；之后改动同名规则，不重算此前导入的样本。
+
+One rule applies to the entire source column. Parsing neither changes truth or prediction purpose nor creates a class vocabulary. Confirmation pins the rule snapshot; later edits to a rule with the same name do not reprocess earlier imports.
+
+**关联需求 / Related requirements**
+
+- INTAKE-SAMPLE · 切换标注解析预览的来源记录 / Switch source records in the annotation preview [口径联动 / Related behavior]：用不同样本验证相同的配置。 / Try one configuration on different samples.
+- INTAKE-CHECK · 逐条核对标注解析结果 / Inspect individual annotation results before import [口径联动 / Related behavior]：提交之前检查整个来源列。 / Check the entire column before submitting.
+
+### INTAKE-SAMPLE · 切换标注解析预览的来源记录 / Switch source records in the annotation preview
+
+表单配置 / Form field
+
+
+按输入顺序列出记录，并保留文件及行号。初次定位第一条提供标注的记录，也可以选缺失、空数组或格式不同的记录。同一个样本的预览采用它实际绑定的资源及尺寸。
+
+List records in input order with their file and row. Start at the first present annotation; missing, empty and differently shaped values remain selectable. The preview uses the resource and dimensions bound to that sample.
+
+
+切换样本只更换预览输入，不创建新规则，不覆盖其他记录。若第二条的框路径不存在，预览该条时显示失败原因；最终预检也必须报告这条失败。
+
+Changing samples replaces only the preview input. It creates no rule and changes no record. A missing box path in the second sample appears as a preview error and again during batch preflight.
+
+**关联需求 / Related requirements**
+
+- INTAKE-RULE · 为一个标注字段选择解析方式 / Choose how an annotation field is parsed [口径联动 / Related behavior]：所有样本共用当前字段规则。 / All samples share the current field rule.
+
+### INTAKE-CHECK · 逐条核对标注解析结果 / Inspect individual annotation results before import
+
+核心业务流 / Workflow
+
+
+在待提交范围内，每条样本的每个已映射标注字段独立出一条结果，以来源位置和目标字段定位。有效表示已得到标准标注；合法空表示明确提供了零个对象；未提供表示来源值缺失；仅原文表示按所选策略不解析；解析失败附具体原因。
+
+Each mapped annotation on each included record has a separate result, identified by source location and output field. Valid means a standard annotation exists; valid empty explicitly contains zero objects. Missing means there was no source value. Raw only is a deliberate choice; a parse failure includes the reason.
+
+
+排除一条样本会排除该条的所有字段。修正后按本批相同的规则重新检查；仅切换表格页面不会改变提交范围。缺失、仅原文和失败的标准字段均留空。
+
+Excluding a record excludes all of its fields. A correction is checked under the same batch rule. Paging changes neither the selection nor the submission. Missing, raw-only and failed results leave the standard field null.
+
+**关联需求 / Related requirements**
+
+- INTAKE-RETAIN · 保留解析失败原文并继续提交 / Keep failed source values and continue [口径联动 / Related behavior]：仅解析失败项可以选择原文待补。 / Failed parses may explicitly be kept for repair.
+
+### INTAKE-RETAIN · 保留解析失败原文并继续提交 / Keep failed source values and continue
+
+表单配置 / Form field
+
+
+出现解析失败时默认不允许提交。用户可返回调整规则、修正或排除记录；也可明确勾选保留失败原文。勾选后失败状态及原因原样保留，标准值为 null，不能把它显示成零对象。
+
+An unresolved parse failure blocks submission by default. Change the rule, edit or exclude the record, or explicitly keep failed source values. Retained failures keep their errors and a null standard value; they are never zero-object annotations.
+
+
+该选择仅适用于本批标注解析。非法 JSON 行、匹配不到的样本 ID、缺失必填字段或目标草稿失去写权限，仍按原规则处理。更换来源或修改映射后，需要重新确认保留失败项。
+
+This choice applies only to annotation parsing in this batch. Invalid JSON rows, unmatched item IDs, missing required fields and loss of draft write access retain their usual checks. Changing the source or mapping requires a fresh decision.
+
+**关联需求 / Related requirements**
+
+- INTAKE-CHECK · 逐条核对标注解析结果 / Inspect individual annotation results before import [口径联动 / Related behavior]：保留前仍须能核对失败原因。 / Failure reasons remain available before retaining the input.
+
+### INTAKE-APPEND · 按平台样本 ID 补充 JSON 标注 / Append JSON annotations by platform item ID
+
+核心业务流 / Workflow
+
+
+在“仅补充已有样本”中选择有样本的草稿子集。JSON 数组和 JSONL 每条记录指向一个已有样本；选择含平台样本 ID 的来源列，按完整字符串精确匹配。该列只用于定位，不另写成数据字段。不存在或重复的 ID 逐条报告，不生成新样本。
+
+Select a populated draft subset and choose to update existing items. Each JSON or JSONL record identifies one existing item. Select the source column containing exact platform item IDs; the match column is not imported as a field. Unknown and repeated IDs are reported without creating items.
+
+
+其他来源列可映射至已有标注字段，或确认新增标注字段并绑定已有资源。写入时保持原样本及划分；有标准值或已留存原文的字段不覆盖，旧的“未提供”可由此次实际提供的结果补上。
+
+Map other columns to existing annotation fields or confirm new fields bound to existing resources. Keep the original item and split. Never overwrite standard values or retained originals; a previously missing annotation may be filled with a supplied value.
+
+**关联需求 / Related requirements**
+
+- INTAKE-RULE · 为一个标注字段选择解析方式 / Choose how an annotation field is parsed [口径联动 / Related behavior]：新增和补充标注使用同一结构解析机制。 / New and appended annotations use the same parser.
+
+### INTAKE-EXAMPLE · 下载街景检测框的 JSONL 样例 / Download a street-scene box example as JSONL
+
+入口动作 / Entry action
+
+
+下载的四条街景记录有 photo 图片引用与可选 findings 标注。将 photo 设为图片，findings 设为标注检测框并绑定 photo；选择自定义格式，将 name 对到类别、rect 对到归一化 XYWH 框。图片路径是来源引用，不随样例派发媒体。
+
+The four street-scene records contain photo references and optional findings. Set photo to Image, bind findings as detections on photo, then map name to the category and rect to a normalized XYWH box. The image references are not bundled media.
+
+
+按文件顺序，第 1 条有行人框，第 2 条明确给出空数组，第 3 条省略 findings，第 4 条框宽为问号而失败。下载不替换当前来源；作为本地文件上传后，四种情况可依次预览并进入整批预检。
+
+In file order: a pedestrian box, an explicit empty array, an omitted findings field, and a box with a nonnumeric width. Downloading does not replace the current input. Upload the file to preview and preflight all four cases.
+
+**关联需求 / Related requirements**
+
+- INTAKE-CHECK · 逐条核对标注解析结果 / Inspect individual annotation results before import [口径联动 / Related behavior]：核对四条记录的不同结果。 / Check the four outcomes against the submitted file.
+
+### ADP-STATS-SOURCE · 选择导入批次、字段和标注修订 / Select an import, field and annotation revision
+
+表单配置 / Form field
+
+
+同一字段可以由不同批次填充。只展示所选版本、子集、划分内仍可读取的结果；来源显示批次、字段和当前记录使用的修订。
+
+Several imports can populate one field. List readable results within the selected version, subset and split. Identify the import, field and revision applied to those records.
+
+
+切换来源后重算覆盖与分布。同叫 car 的两个来源不会自动共享类别；修改规则库不会改变旧记录。导入预标注也不产生模型调用。
+
+Changing the source recomputes its coverage and distributions. Two sources using “car” do not automatically share a class. Library edits leave existing records unchanged; importing pre-annotations creates no model calls.
+
+**关联需求 / Related requirements**
+
+- ADP-STATS-COVERAGE · 区分导入标注的五种结果 / Distinguish five import outcomes [口径联动 / Related behavior]：所选来源决定五态计数的样本范围。 / The source defines which samples enter the state counts.
+
+### ADP-STATS-COVERAGE · 区分导入标注的五种结果 / Distinguish five import outcomes
+
+指标与展示 / Metric
+
+
+每个样本在所选字段与修订下只占一格：有效标注、合法空、未提供、仅原文或解析失败。缺少原值不等于提供了空列表；保留失败原文也不等于标注成功。
+
+Within a field revision each sample occupies one state: valid annotations, valid empty, not provided, raw only, or parse failed. Missing input differs from an explicitly empty list. Retaining failed input does not make it usable.
+
+
+例如五条记录各处一态，实例覆盖率的可统计分母为两条：有效与合法空。若有效记录中有两辆车，则有车样本为一条，占可统计样本的 50%。
+
+If five samples each occupy a different state, two are eligible: valid and valid empty. If the valid sample contains two cars, one of the two eligible samples contains cars (50%).
+
+**关联需求 / Related requirements**
+
+- ADP-STATS-COUNT-BINS · 按每条样本的对象数分组 / Group samples by instance count [口径联动 / Related behavior]：仅可判断的对象数量进入分桶。 / Only known instance counts enter the histogram.
+
+### ADP-STATS-CLASSES · 分开统计类别实例与样本 / Count class instances and samples separately
+
+指标与展示 / Metric
+
+
+同一张图包含两辆车和一名行人时，车计两个实例、一个样本；行人计一个实例、一个样本。重复读取同一样本不会增大计数。
+
+In an image with two cars and one pedestrian, cars count as two instances in one sample; pedestrians count as one instance in one sample. Reading the sample twice adds nothing.
+
+
+对象标识在样本、资源和帧范围内解释，不把其他图片里的相同编号算成同一个对象。缺少稳定编号时按标准列表中的独立位置计数。
+
+Interpret an object ID within its sample, resource and frame. Reusing an ID in another image does not merge instances. Without a stable ID, count separate positions in the canonical list.
+
+**关联需求 / Related requirements**
+
+- ADP-FILTER-OBJECTS · 先判断同一对象，再比较数量 / Match each object before comparing counts [口径联动 / Related behavior]：类别明细和对象筛选使用同一份标准结果。 / Class details and object filters use the same canonical result.
+
+### ADP-STATS-COUNT-BINS · 按每条样本的对象数分组 / Group samples by instance count
+
+指标与展示 / Metric
+
+
+一张无目标图片只有在成功解析为合法空时进入 0 个对象组。未提供、仅原文和解析失败均无可判断的对象数，不进入任何数量组。
+
+An image with no targets enters the zero bin only after a valid empty parse. Missing, raw-only and failed inputs have no known count and enter no bin.
+
+
+一条样本里有三个不同实例时，只为“3”这一组增加一个样本。语义掩膜未给出独立实例时，不推断对象个数。
+
+Three distinct instances in one sample add one sample to the “3” bin. A semantic mask with no instance list does not imply any instance count.
+
+**关联需求 / Related requirements**
+
+- ADP-STATS-COVERAGE · 区分导入标注的五种结果 / Distinguish five import outcomes [口径联动 / Related behavior]：未分桶的样本仍保留原解析状态。 / Samples outside the histogram retain their parse state.
+
+### ADP-FILTER-STATE · 按导入解析状态找样本 / Find samples by parse status
+
+表单配置 / Form field
+
+
+先选择批次、字段与修订，再选择一个或多个状态。例如选择“仅原文”和“解析失败”可一起找出两个需要补解析的群组。其他批次的样本不参与正选或排除。
+
+Choose an import, field and revision, then select one or more states. Selecting raw only and parse failed finds both groups awaiting resolution. Other imports do not enter inclusion or exclusion matches.
+
+
+状态筛选读取已保存的解析结果，不重新执行规则，不展开原文，也不会请求模型预测。
+
+Read the stored parse outcome without rerunning the rule, displaying raw input, or requesting a prediction.
+
+**关联需求 / Related requirements**
+
+- ADP-FILTER-OBJECTS · 先判断同一对象，再比较数量 / Match each object before comparing counts [口径联动 / Related behavior]：需要按对象数筛选时，改选同来源的标注对象。 / Choose annotation objects from the same source to filter by count.
+
+### ADP-FILTER-OBJECTS · 先判断同一对象，再比较数量 / Match each object before comparing counts
+
+表单配置 / Form field
+
+
+类别、置信度与面积条件必须由同一个对象同时满足。汽车置信度 0.3，另一个行人置信度 0.9 时，“置信度至少 0.8 的汽车”数量是零。
+
+Class, confidence and area limits must all hold on one object. A car at 0.3 confidence and a pedestrian at 0.9 give a count of zero for cars at or above 0.8.
+
+
+只有可统计的样本才可以命中“数量等于 0”。未解析或失败不是零，排除“至少一个目标”时也不命中。模型任务按自己的类别键查找，显示名称相同的不同选项仍可分别选择。
+
+Only eligible samples can satisfy “count equals zero”. Unparsed and failed inputs remain unknown even when negating “at least one”. Model outputs use the run’s category keys, so options with the same display name remain independently selectable.
+
+**关联需求 / Related requirements**
+
+- ADP-STATS-CLASSES · 分开统计类别实例与样本 / Count class instances and samples separately [口径联动 / Related behavior]：类别计数与筛选复用相同的对象身份。 / Class counts and filters share object identities.
+
+### BOUNDARY-EVAL · 哪些导入标注参与评估 / Which imported annotations can be scored
+
+指标与展示 / Metric
+
+
+在所选样本范围内分别检查参考字段和预测字段。导入结果按未提供、仅原文、解析失败、合法空、有效报数；前三类不进入本次指标的分母，也不产生误检或漏检。模型运行按自己的运行状态统计。
+
+Check the selected reference and prediction independently. Count missing, original-only, failed, valid-empty and valid imports. The first three do not enter the metric denominator or produce false positives or negatives. Model runs keep their own execution states.
+
+
+如果检测参考有一辆车，预测明确返回标准空框列表，可以计一次漏检；若同一预测只是未解析的原文，就没有可比较的结果。保存检测评估时固定两侧使用的字段、每项导入结果修订与当时的标准对象，之后重新解析只影响新评估。
+
+One reference car against an explicitly empty prediction can produce a miss. Unparsed prediction text supplies no comparable result. Saving a detection evaluation freezes its sources, imported result revisions and standard objects. Later re-parsing affects new evaluations only.
+
+**关联需求 / Related requirements**
+
+- ADAPTER-PREVIEW · 核对样本的标准标注 / Inspect the standard annotation for a sample [上游数据 / Data source]：查看该条原文是否产生了可用的标准结果。 / Inspect whether the source produced a usable standard result.
+
+### BOUNDARY-TRAIN · 训练名单为何纳入或排除一条标注 / Why a label enters or leaves the training list
+
+指标与展示 / Metric
+
+
+以已发布版本的成员和结果构建名单。选择导入字段作监督目标时，有效且指定为真值的结果可以纳入；仅原文、解析失败和未提供各自列入排除原因。待复核的候选或用途未指定的标注不作监督真值。
+
+Build membership from the selected release and its results. A valid imported field designated as ground truth may supply a supervised target. Record original-only, parse-failed and missing results as separate exclusions. A candidate or an import with unspecified use is not a supervised reference.
+
+
+例如解析成功得到零个框，只证明来源给出了空集合。训练和独立评测不把它当作已审核负样本；若有人工明确确认无目标，选择对应审核层。只做数据分析时可以保留合法空状态。保存后的使用快照固定每个成员的结果修订，配置外部使用时继续引用同一名单。
+
+Zero parsed boxes prove only that the source returned an empty collection. Training and final evaluation need an explicit reviewed-negative result from the review layer. Analysis may retain a valid empty import. A saved usage snapshot pins each member’s result revision, and external uses cite that same list.
+
+**关联需求 / Related requirements**
+
+- BOUNDARY-EVAL · 哪些导入标注参与评估 / Which imported annotations can be scored [口径联动 / Related behavior]：比较空预测和参考结果时采用评估侧的配对规则。 / Evaluating an empty prediction uses the comparison rules for its reference.
+
+### BOUNDARY-DELIVERY · 交付哪些标注内容和结果修订 / Annotation contents and revisions in a delivery
+
+表单配置 / Form field
+
+
+按用户选择的字段交付标准结果。通用数据格式保留样本；未提供、仅原文或解析失败时标准值为空，合法空保留该类型的空结构。清单按样本、字段及绑定资源记录本包所取结果的状态和修订；原文、解析规则及历次结果不随样本发送。
+
+Deliver the standard values of the selected fields. General formats retain the sample: unavailable results have no standard value, while valid empty annotations retain their typed empty structure. The manifest associates each delivered import state and revision with its item, field and target. Raw text, parsing rules and historical results stay out of the delivery.
+
+
+COCO 缺少对象和 YOLO 的空标签文件都可能被读成“没有目标”。若所选检测字段未提供、仅有原文或解析失败，阻止整包生成，列出受影响样本；可调整范围或改用 JSONL。再次下载已有包复用生成时的文件，不将新的标注修订混入旧包。
+
+An image without COCO objects or an empty YOLO label file can be read as a negative. Block the package and identify affected items if a selected detection result is missing, original-only or failed. Change the scope or use JSONL. Downloading an existing package again returns its original files, with no later revisions mixed in.
+
+**关联需求 / Related requirements**
+
+- BOUNDARY-TRAIN · 训练名单为何纳入或排除一条标注 / Why a label enters or leaves the training list [口径联动 / Related behavior]：用于训练的交付仍应核对人工审核与真值用途。 / For training, also check review evidence and ground-truth use.
+
 ## 本体管理（45）
 
 ### SHL-NAV-02 · 打开空间本体库 / Open the workspace ontology library
@@ -24531,7 +25761,7 @@ Match the successor’s previousTask to the original task exactly, never by file
 
 - EXP-RETRY-01 · 按原参数重试失败导出 / Rebuild a failed export [上游数据 / Data source]：重试会对原固定名单创建独立尝试。 / Retry creates a distinct attempt over the original captured selection.
 
-## 空间设置（136）
+## 空间设置（137）
 
 ### SHL-NAV-07 · 打开空间治理设置 / Open workspace settings
 
@@ -26687,9 +27917,9 @@ Open the recorded job when a failure event carries its dataset, version and job 
 Email identifies the platform account and verification recipient. Disabling an account suspends workspace rights. After sign-in, check membership and dataset grants. Platform operations access confers no customer data rights.
 
 
-非单点登录方式使用邮箱输入框，初始为空。提交和请求验证码前去除首尾空白并转为小写；无有效地址时提示输入有效邮箱。更换收件地址后旧验证码不能用于新地址。
+云版首次进入时聚焦空邮箱框；在密码、验证码、注册和找回密码之间切换时保留已填地址。目录账号单独选择，不覆盖手填邮箱。请求验证码和提交前去除首尾空白并转为小写，地址无效则提示更正。
 
-Start with an empty email input for non-SSO flows. Trim and lowercase before submission or code issuance. Reject an invalid address and require a new verification challenge when the recipient changes.
+Focus the empty email field on first entry to Cloud. Keep the typed address across password, code, registration and recovery steps. Selecting a directory identity never overwrites it. Trim and lowercase before issuing a code or submitting, and flag invalid addresses.
 
 
 Account.email（非空字符串）是归一化的登录名。注册时拒绝同地址的第二个账号，已有账号登录不覆盖成员的显示姓名。
@@ -26733,9 +27963,9 @@ Account.name is a nonempty display string, not a unique login key. Membership re
 Verify possession of the current password for the supplied account email.
 
 
-只在密码登录显示，遮盖输入并允许密码管理器填写现有密码。切换方式即清空。凭据错误不进入空间；连续五次失败进入十五分钟锁定。
+遮盖输入并允许密码管理器填入当前密码。云版可从密码旁进入找回流程。离开密码登录时清空输入，返回时不恢复。凭据错误不进入空间；连续五次失败锁定十五分钟。
 
-Mask the value in password sign-in and allow current-password autofill. Clear it when the method changes. Reject invalid credentials; five consecutive failed attempts lock sign-in for fifteen minutes.
+Mask the input and allow password managers to fill the current password. Cloud offers recovery beside the password label. Clear the value on departure and never restore it on return. Reject incorrect credentials and lock sign-in for fifteen minutes after five consecutive failures.
 
 
 LoginRequest.password（必填字符串）只用于比对账户凭证。不得回显、记入访问日志或作为个人资料返回；成功登录清除失败记录。
@@ -26802,9 +28032,9 @@ PasswordReset.newPassword is a required input used to derive a replacement crede
 Prove control of the supplied email for passwordless sign-in, registration or recovery.
 
 
-输入六位数字并保留前导零。提交时核对收件邮箱、完整数字和五分钟有效期；不匹配或过期时显示错误，继续停留在原步骤。切换方式清空输入和原挑战。
+输入框接收六位数字，保留前导零。提交时核对收件邮箱、登录或注册或重设用途、最新签发的数字与五分钟有效期。错误时选中输入供更正；过期后须重新获取。切换语言不重新签发验证码。
 
-Accept six digits as text, preserving leading zeroes. On submit verify the recipient, full digits and five-minute validity window. Show an error in place on mismatch or expiry. Changing method clears both input and challenge.
+Accept six digits and preserve leading zeros. Match the recipient, sign-in, registration or recovery purpose, latest code and five-minute validity window. Select incorrect input for correction. Require a fresh code after expiry. Language changes do not issue new codes.
 
 
 VerificationChallenge.email（字符串）是归一化收件人，expiresAt（时间戳）是到期时刻，code（六字符输入）仅供验证。不同邮箱的相同数字不是同一次挑战。
@@ -26820,14 +28050,14 @@ VerificationChallenge.email is the normalized recipient and expiresAt is the exp
 入口动作 / Entry action
 
 
-使用已注册邮箱和密码验证账户身份，再进入有成员资格的工作空间。
+云版默认显示登录邮箱和密码。收不到验证码的成员可在登录按钮下方改用密码；私有化部署从企业单点登录下方进入密码登录。
 
-Use an existing email and password to authenticate before entering an authorized workspace.
+Cloud starts with email and password. Members without access to an email code can switch to a password below Sign in. On-premises deployments offer password access below the SSO form.
 
 
-切换后展示邮箱和当前密码，清除其他方式留下的密码、验证码和错误提示；切换本身不创建会话。
+回到密码登录时保留已填写的邮箱，清空密码、验证码和上一步错误。邮箱有效时聚焦密码，否则聚焦邮箱。切换语言保留当前步骤，切换登录方式不建立会话。
 
-Show email and current password, clearing secrets, codes and errors from the prior method. Switching alone does not create a session.
+On return keep the typed email, clear passwords, codes and previous errors, and focus the password if the address is valid or email otherwise. Language changes preserve the step. Switching methods does not start a session.
 
 **关联需求 / Related requirements**
 
@@ -26843,13 +28073,13 @@ Show email and current password, clearing secrets, codes and errors from the pri
 Offer one-time email verification for registered members without requiring a password as well.
 
 
-切换后仅要求邮箱和该邮箱的有效验证码，不显示密码框。切换邮箱后不得沿用发给其他地址的验证码。
+云版在登录按钮下方提供「使用邮箱验证码登录」。切换后保留邮箱、移除密码和找回入口，改为六位验证码及获取按钮。修改收件地址即作废旧码，切回密码登录也不能恢复。
 
-Request email and a valid code for that address and omit the password field. A code for another address must not survive an email change.
+On Cloud, Use an email code sits below Sign in. Keep the address and replace the password and recovery link with the code field and Send code. Changing recipients or switching back to a password invalidates the code.
 
 **关联需求 / Related requirements**
 
-- AUTH-ISSUE-01 · 为当前邮箱获取演示验证码 / Get a demo code for the current email [触发目标 / Opens]：用户必须为当前邮箱取得登录用途的验证码。 / Sign-in requires a code issued to the current address for this purpose.
+- AUTH-ISSUE-01 · 获取邮箱验证码 / Request an email code [触发目标 / Opens]：用户必须为当前邮箱取得登录用途的验证码。 / Sign-in requires a code issued to the current address for this purpose.
 
 ### AUTH-TAB-03 · 选择企业单点登录 / Choose single sign-on
 
@@ -26861,9 +28091,9 @@ Request email and a valid code for that address and omit the password field. A c
 Delegate authentication to a configured organization directory and use its active mapping to a platform account.
 
 
-按部署环境展示可用目录提供方，不要求本平台密码。未映射账号或无有效空间成员资格时说明原因，不自动授予角色。
+云版将企业单点登录单列在邮箱登录下方，返回时恢复此前的密码或验证码方式。私有化部署默认显示企业单点登录，只允许切换至密码登录，不开放邮箱验证码、自助注册或找回密码。
 
-Offer identity providers configured for this deployment without asking for a local password. Missing mappings or workspace membership must not create roles automatically.
+Cloud separates SSO from email sign-in. Back restores the previous password or code method. On-premises starts with SSO and offers only password sign-in as an alternative, without email codes, self-registration or password recovery.
 
 **关联需求 / Related requirements**
 
@@ -26879,9 +28109,9 @@ Offer identity providers configured for this deployment without asking for a loc
 Start an account for a new user and keep account creation separate from membership in a workspace.
 
 
-进入后填写姓名、邮箱、新密码及验证码。尚未完成邮箱验证时不进入组织，也不占用邀请席位。
+从云版登录页底部进入注册，填写邮箱、姓名、邮箱验证码和密码。返回登录时恢复原登录方式，丢弃注册密码和验证码，不创建账号或占用席位。
 
-Collect name, email, a new password and verification code. Do not enter an organization or consume an invitation seat before email verification.
+Open registration at the bottom of the Cloud sign-in page. Collect email, name, verification code and password. Back restores the prior method and discards the registration password and code without creating an account or using a seat.
 
 **关联需求 / Related requirements**
 
@@ -26897,27 +28127,27 @@ Collect name, email, a new password and verification code. Do not enter an organ
 Allow users who control their registered address to recover access when their old password is unavailable.
 
 
-展示邮箱、验证码及新密码。开始找回不会立即修改密码或登录，未完成验证仍可返回其他登录方式。
+云版在密码标签右侧显示「忘记密码？」。沿用输入的邮箱，要求单独获取找回用途的验证码并设置新密码。中途返回密码登录时丢弃这两项，原密码仍可用。
 
-Show email, verification code and new password. Starting recovery neither changes credentials nor signs in, and the user may return before verification.
+Forgot password? sits beside the password label on Cloud. Keep the email and request a separate recovery code and a new password. Back clears both and leaves the existing credential valid.
 
 **关联需求 / Related requirements**
 
 - AUTH-RESET-01 · 重设账户密码 / Reset an account password [触发目标 / Opens]：只有完成验证码及新密码校验才可更新凭据。 / Credentials can be changed only after verifying the code and the replacement password.
 
-### AUTH-ISSUE-01 · 为当前邮箱获取演示验证码 / Get a demo code for the current email
+### AUTH-ISSUE-01 · 获取邮箱验证码 / Request an email code
 
 入口动作 / Entry action
 
 
-冻结版在本页为当前邮箱生成六位验证码，并在页面状态提示中显示，有效期五分钟。此流程不发送邮件，不能证明操作者拥有该邮箱。
+校验邮箱格式后，向该邮箱发送仅供本次登录、注册或重设密码使用的六位码。五分钟内有效；获取成功后聚焦验证码输入框，表单只提示有效期，不回显数字。
 
-The frozen app generates a six-digit code for the supplied email, displays it on this page and gives it a five-minute lifetime. No email is sent and this does not prove mailbox ownership.
+Validate the address and deliver a six-digit code for the current sign-in, registration or reset. Focus the code field and show the five-minute validity period without displaying the digits on the form.
 
 
-格式不合法时不签发。获取新码替换旧码，切换登录方式清除当前挑战。正式认证建议向邮箱投递、限制频率并隐藏验证码；生产服务及频控策略待定。
+重新获取立即替换旧码。更换收件人、离开当前验证步骤或超时后，清除已填数字和原挑战。演示时仅在展开的演示控制台查看样例码或选择快速体验身份，收起后两者都不可见。
 
-Reject malformed addresses. Requesting a new code replaces the previous one; switching methods clears the challenge. For production, deliver to the mailbox, throttle requests and conceal the code; service and rate policy are undecided.
+A resend replaces the prior code. Changing recipients, leaving the step or reaching expiry clears the input and challenge. In the demo, the sample code and role shortcuts appear only in the expanded Demo Console. Collapsing it hides both.
 
 **关联需求 / Related requirements**
 
@@ -27023,31 +28253,31 @@ Mismatch → record failure. Valid challenge without workspace → deny business
 
 **关联需求 / Related requirements**
 
-- AUTH-ISSUE-01 · 为当前邮箱获取演示验证码 / Get a demo code for the current email [上游数据 / Data source]：服务端必须核对此前专为该邮箱登录签发的挑战。 / Validation requires a challenge issued specifically for login at this address.
+- AUTH-ISSUE-01 · 获取邮箱验证码 / Request an email code [上游数据 / Data source]：服务端必须核对此前专为该邮箱登录签发的挑战。 / Validation requires a challenge issued specifically for login at this address.
 
 ### AUTH-SSO-01 · 以目录身份进入空间 / Enter a workspace through single sign-on
 
 核心业务流 / Workflow
 
 
-选择演示目录身份进入其获准空间。当前流程检查本地账号及空间成员关系，不会跳转到企业身份提供方。
+让成员使用组织目录验证身份，沿用平台已授予该账号的空间权限。
 
-Enter an authorized workspace using a demo directory identity. The current flow checks a local account and its workspace membership, without redirecting to an enterprise identity provider.
-
-
-点击登录前可切换身份，不生成会话；提交后只有样例目录身份或登记了目录映射的账号可继续，无可用空间时显示错误。
-
-Changing the selection does not sign in. On submit only a fixture directory identity or a directory-mapped account can proceed. An account with no accessible workspace receives an error.
+Authenticate through the organization directory and retain existing workspace grants.
 
 
-正式接入建议在认证回调验证签名、受众、有效期与请求状态，并以可信主体查成员资格。冻结版没有这段服务端回调；所属协议和接入方待产品确认。
+选择提供方和已映射的目录账号后才能提交。更换提供方时清空所选账号。选择操作不创建会话，停用账号不能进入。
 
-For production, validate signature, audience, expiry and request state at a trusted callback and resolve membership by verified subject. The frozen app has no such callback; protocol and provider remain undecided.
+Require a provider and a mapped directory account. Changing providers clears the selected account. Selection alone creates no session, and disabled accounts cannot enter.
 
 
-复测同一空间下的 Owner 和 Viewer：登录身份可以不同，空间设置与权限页仍需按成员角色单独检查。成功登录不授予额外管理权。
+由服务端校验身份提供方返回的认证结果。OIDC 回调需核对签名、受众、有效期和请求状态，再按提供方及主体标识查找账号和有效成员关系。
 
-Retest Owner and Viewer in the same workspace. Authentication may succeed for both, while settings and permission screens still enforce the current member role. Sign-in does not grant extra management rights.
+Verify the provider response on the server. For OIDC, validate signature, audience, expiration and state, then resolve the account and active membership by provider and subject.
+
+
+无映射或无可用空间时留在登录页。通过后进入获准空间的数据集目录；同一空间的 Viewer 仍无 Owner 的成员管理权限。
+
+Stay on sign-in if no mapping or workspace is available. Otherwise open the authorized dataset catalog. Viewers do not acquire the workspace owner’s membership controls.
 
 **关联需求 / Related requirements**
 
@@ -27063,9 +28293,9 @@ Retest Owner and Viewer in the same workspace. Authentication may succeed for bo
 Carry the verified address, name and new credential into workspace creation or invitation acceptance.
 
 
-要求邮箱尚未注册、姓名非空、密码达标且验证码有效。首步成功仅进入空间选择；若注册竞争导致邮箱已被占用，提交前再次检查并提示。
+邮箱未注册、姓名非空、密码达标且验证码有效时，清空明文凭证，进入创建空间或使用邀请码加入的步骤。返回注册时只保留邮箱和姓名，须重新验证。完成加入或创建时再次检查邮箱唯一性。
 
-Require an unregistered address, nonblank name, valid password and code. Success opens workspace selection only. Recheck uniqueness at commit in case another registration has claimed the address.
+Require an unused email, nonblank name, valid password and code. Clear plaintext credentials and offer workspace creation or invitation redemption. Back keeps only email and name and requires fresh verification. Recheck email uniqueness when committing membership.
 
 **关联需求 / Related requirements**
 
@@ -27099,7 +28329,7 @@ Invalid challenge → leave the account unchanged. On success return to password
 
 - AUTH-PASS-03 · 重设账号密码 / Choose a replacement password [上游数据 / Data source]：重设操作写入的是经过校验的新密码，不可沿用输入框中的旧值。 / Reset commits the validated replacement password, never a stale current-password entry.
 
-### SHL-HOME-01 · 从 Tars 标识返回目录 / Return to the catalog from Tars
+### SHL-HOME-01 · Tars 标识与目录入口 / Tars logo and catalog shortcut
 
 入口动作 / Entry action
 
@@ -27112,6 +28342,11 @@ Give signed-in users a way back to the dataset catalog of their current workspac
 点击侧栏顶部标识直接打开目录，保留登录身份和工作空间。目录中的私有数据仍按当前成员权限显示。
 
 Activate the logo at the top of the sidebar to open the catalog with the same identity and workspace. Private datasets remain subject to membership permissions.
+
+
+侧栏标识始终静止。首次打开平台或读取已保存的版本时，页面中央的标识表示内容正在加载。内容就绪后立即显示，不等动画播完。开启系统“减少动态效果”后，加载标识也保持静止。
+
+The sidebar logo stays still. A centered logo indicates that the app is opening or loading saved versions. Show the content as soon as it is ready, even mid-animation. Keep the loading logo still when Reduce Motion is on.
 
 **关联需求 / Related requirements**
 
@@ -27427,3 +28662,20 @@ The siem string stores the receiver. CSV export separately uses the current filt
 **关联需求 / Related requirements**
 
 - SET-AUD-02 · 导出审计 CSV / Export audit CSV [口径联动 / Related behavior]：需要实际取得当前查询结果，可在审计页导出 CSV。 / Export CSV in the audit view to obtain the current result set.
+
+### ADP-FILM · 登录页的品牌动画 / Sign-in animation
+
+入口动作 / Entry action
+
+
+取景框沿数据流移动，框内的声波代表音频。品牌标语始终可读，表单无需等待动画加载。
+
+A moving frame follows the data stream and carries a waveform. The tagline stays visible and the form is ready independently of the animation.
+
+
+暂停后停留在当前画面，再播放时从这里继续。系统开启减少动态效果时显示静帧。播放状态不影响登录方式、输入或验证码倒计时。
+
+Pause holds the current frame. Play resumes from there. Reduced motion shows a still. Playback leaves the sign-in method, input and verification timer intact.
+
+**关联需求 / Related requirements**
+
