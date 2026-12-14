@@ -9115,24 +9115,19 @@ Confirm only after the clipboard write succeeds. Keep the value available for ma
 指标与展示 / Metric
 
 
-确认所有窗格、标注和时间轴展示的是同一条样本，避免将相似素材的记录混淆。
+换了排序，列表里的第一条可能已经是另一条样本。复核时用当前版本的条目 ID 找回原记录，不要用列表位置、文件名或窗格编号代替。
 
-Confirm that the panes, annotations and timeline describe one sample rather than another visually similar recording.
-
-
-与样本展示序号分开呈现稳定标识；上一条或下一条切换时一起更新。
-
-Show the stable identity separately from its display number. Update it whenever the reviewer moves to another sample.
+Sorting can put another sample at the top. Use the item ID from the selected version to find the record again. A list position, file name or pane number cannot identify the item.
 
 
-从当前版本成员读取样本标识，不能以素材名、列表位置或窗格顺序代替。
+点击「上一条」或「下一条」后，核对条目 ID 和版本。各窗格的素材、标注和时间轴都要跟着切换，预测框和阶段标签留在各自的图层。
 
-Read the identifier from the selected version member, not from its file name, list position or pane order.
+After choosing Previous or Next, check the item ID and version. Media, annotations and timelines follow the selected item. Predictions and phase labels stay on their own layers.
 
 
-从时间段或结节候选进入后，先核对查看器的成员 ID、字段与版本。预测框或阶段标签仍归原层；若该成员的图像或视频未加载，保留这些记录，但不能用上一成员画面证明当前帧有目标或没有目标。
+如果当前图片或视频加载失败，保留这条样本的记录并提示加载失败。清空上一条的画面，避免把旧图当成这条样本的原图。
 
-After opening an episode or nodule candidate, verify the member ID, field and version. A model box or phase label stays in its own layer. If the current image or video cannot load, keep the records; a previous member’s pixels establish neither presence nor absence in this frame.
+If the image or video fails to load, keep the current records and show a load error. Clear the previous image so reviewers can tell which item they are looking at.
 
 **关联需求 / Related requirements**
 
@@ -13495,19 +13490,19 @@ Leave a rate undefined when its denominator is zero. Omit recordings with no com
 筛选与视图 / Filter or view
 
 
-帮助复核人找到预测转写里具体的错字、漏字和多字，而不仅是看到一个错误率。
+看到字错误率后，复核人还要找出具体哪个字识别错了。打开录音时默认逐字对照，标出预测相对参考多了哪些字、漏了哪些字、哪些字不同。关闭对照后，参考段和播放位置都保留。再次开启时显示当前录音的差异，原转写保持不变。
 
-Locate individual substitutions, omissions and insertions instead of only reporting an aggregate error rate.
-
-
-默认选中；显示预测与参考的编辑差异，关闭后保留参考段和播放位置。再次开启按当前录音重新呈现，开关不会改写转写内容。
-
-Enable by default to show edits between prediction and reference. Disabling keeps reference segments and playback position intact. Re-enabling shows the current recording’s comparison without modifying either transcript.
+Reviewers need to find the words behind an error rate. Character comparison starts on and highlights insertions, omissions and substitutions. Turning it off keeps the reference segments and playback position. Turn it back on to see the current recording’s differences without editing the transcript.
 
 
-段数相等、段 ID 非空且唯一、同序且对应时间相交才逐段比。参考四段而预测三段时，分别读两套时间和全文。不能按段号判替换；全文字误仍可统计，不能可靠归给某位说话人时不作归因。
+参考分成四段、预测只有三段时，第三段可能说的已经是另一句话。此时分别查看两条时间线，按全文计算字错误率。只有两边段数相同、段 ID 非空且唯一、顺序一致且对应时间相交时，才逐段比较。无法确认是谁说的，就不把错误归到某个说话人。
 
-Compare individually only with equal counts, unique nonempty IDs in order and overlapping paired intervals. With four reference and three predicted segments, inspect each timeline and the complete texts. Segment numbers do not prove substitutions. Recording-wide text errors can still be measured but cannot automatically be assigned to a speaker.
+If the reference has four segments and the prediction has three, the third segments may contain different sentences. Review the two timelines separately and calculate CER over the full text. Pair segments only when the counts match, IDs are present, unique and in the same order, and paired intervals overlap. Leave errors unattributed if the speaker is unclear.
+
+
+字错误率（CER）用增删改的总次数除以参考字数。说话人分离错误率（DER）按固定说话人标识比较，两人同时说话时，两人的参考时长分别累计。任一侧有片段缺少说话人标识，或参考说话人总时长为零，DER 显示为 —。
+
+CER divides character edits by the reference character count. DER compares fixed speaker IDs. During overlapping speech, count reference time for each active speaker. DER shows a dash if either side lacks a speaker ID on any segment or the total reference speaker time is zero.
 
 
 audio_000001 的参考为“订单”，预测为“定单”。整条录音去标点后 41 字，一次替换，CER 为 1/41。仅原始四对四：首段晚起 0.42 秒、第二段说话人错配 2.4385 秒，在 8.9979 参考说话人秒中占 31.77%；这解释 DER，不是第二个错字。任一段无角色则 DER 不适用。参考字数或参考说话人时长为零时，相应比率无定义。
@@ -15836,14 +15831,14 @@ Read and export rights are required. Confirm access to originals and agree to re
 表单配置 / Form field
 
 
-在数据划分中按划分 ID 保存用途。改名不改用途，设置用途不移动成员。管理者在可写草稿中修改，确认时校验修订，发布后固定。旧版只认标准 ID train、validation、test；default、eval 等未指定。
+管理者在可写草稿的「数据划分」里设置用途。系统按划分 ID 保存，确认时核对草稿修订，发布后该版本的用途就固定了。改名不影响用途，修改用途也不会移动样本。旧版本没有用途记录时，只识别 train、validation 和 test 这三个标准 ID，default 和 eval 等仍显示「未指定」。
 
-Store purpose by split ID. Renaming does not change purpose; assigning purpose does not move members. Managers edit a writable draft and confirm against its revision. Publishing pins the result. Only legacy train, validation and test IDs imply a purpose. Leave default and eval unassigned.
+Managers set purposes in Data splits on a writable draft. The system stores each purpose by split ID, checks the draft revision on confirmation and fixes the purpose on release. Renaming preserves purpose. Changing purpose leaves samples in place. For legacy data, only train, validation and test IDs have defaults. Other IDs such as default and eval remain unassigned.
 
 
-比例分配需每种正份额用途有唯一目标。外部读取不预选成员。训练可同时选择训练和验证，分开读取；独立评测只读测试。分析可以选训练、验证和仅分析，未指定用途不能交给外部程序。
+按比例划分时，每个占比大于零的用途都要对应唯一的目标划分。外部读取时，使用者自己勾选范围。训练集和验证集可以一起选，读取时分开。独立评测只用独立测试集。数据分析可选训练、验证和仅分析。若用途为「未指定」，需先在草稿里设置用途，再发布新版本。
 
-Each positive share needs a unique destination. No members are preselected. Read training and validation separately even when both are selected. Final evaluation takes only independent tests. Analysis accepts training, validation and analysis splits. Unassigned splits are unavailable.
+Each nonzero share needs one destination. External readers start with no selection. Training and validation can be selected together but are read separately. Final evaluation uses only independent test data. Analysis accepts training, validation and analysis-only splits. Assign missing purposes in the draft and publish a new release before use.
 
 **关联需求 / Related requirements**
 
@@ -15854,14 +15849,14 @@ Each positive share needs a unique destination. No members are preselected. Read
 表单配置 / Form field
 
 
-详情的「身份与修订」按数据集 ID、版本和条目 ID 查找同一条。内容修订按非标注业务字段和资源依据计算；只改划分、展示名称或标注，不改内容修订。每个媒体字段单独记版本或校验依据。
+要核对两版用的是否为同一份原件，在详情的「信息」里展开「身份与修订」，按数据集 ID 和条目 ID 找到同一条样本，再对照各版本的记录。以道路样本为例，前视图和右视图各有自己的资源修订，更换右视图时可以单独核对右图。
 
-In Identity and revisions, locate an item by dataset, version and item ID. Hash data fields and resource evidence independently of split, display name and labels. Record version or checksum evidence for each media field.
+To check whether two versions use the same source file, open Identity and revisions under Info. Match the dataset ID and item ID across versions. For example, each camera in a road sample has its own resource revision, so you can check a replacement right image independently.
 
 
-只有引用时展示引用摘要。地址相同不能证明源文件没有被替换。读取原件前仍需校验外部版本或内容，不能以预览图作证。
+条目修订取决于非标注业务字段和资源记录。只改标注、划分或展示名称，条目修订保持不变。核对原图时，先看对应字段的资源版本或校验值。如果只有「引用摘要」，两版摘要相同只能说明引用地址相同。源文件可能在原地址被替换，还要核对原件的版本或内容。预览图无法代替这一步。
 
-A reference digest alone cannot detect replacement at the same path. Check the original version or content before reading. Preview images are not evidence.
+The item revision covers data fields other than annotations, plus resource records. Changing only labels, split or display name leaves it unchanged. Check the resource version or checksum for each image. Matching reference digests tell you the address stayed the same. A file can be replaced at that address, so verify the original version or content rather than relying on the preview.
 
 **关联需求 / Related requirements**
 
@@ -15872,14 +15867,14 @@ A reference digest alone cannot detect replacement at the same path. Check the o
 表单配置 / Form field
 
 
-按发布版选择普通目标列、参考标注、审核批次或分析用预测。展示来源、输入绑定、本体和结果修订。有值不代表已审；预测不补真值。跨子集类型、来源、绑定或本体不一致时分开建快照。
+同一张图可能既有模型预测，又有人工审核结果。先选发布版，再确认输入字段和标注来源。普通目标列和参考标注有值，也要查审核记录才能确定是否通过。预测只供分析，不能用来补缺失的真值。跨子集时，若字段类型、来源、输入绑定或本体不同，分别建快照。每条结果都可以核对修订。
 
-Choose a target column, reference, review batch or analysis prediction from the release. Inspect provenance, input binding, ontology and revision. A value is not review evidence. Never fill a reference gap with predictions. Separate incompatible types, sources, bindings or ontologies.
+One image may have both predictions and human reviews. Choose a release and check the input field and label source. Values in a target column or reference field still need review evidence. Predictions are for analysis and cannot fill missing ground truth. Create separate snapshots when types, sources, input bindings or ontologies differ across subsets. Inspect each result revision separately.
 
 
-道路 V1.0 的 day/train 选 screenshot 和 QA-front-01，144 条里保留 140 条审核通过和 1 条确认无目标。待审、驳回、缺标各 1 条，核对后显式排除。分析预测时，任务未覆盖、空预测、失败和格式错误分开列出。
+以道路 V1.0 的 day/train 为例，输入选 screenshot，审核批次选 QA-front-01。144 条里有 140 条审核通过，另有 1 条经人工确认无目标，可以作为负样本。待审、驳回和缺标各 1 条，核对并确认排除后，快照保留 141 条。分析预测时，结果里分别列出未覆盖、空预测、执行失败和格式错误。
 
-On Road V1.0 day/train choose screenshot and QA-front-01. Keep 140 approvals and one confirmed negative out of 144. Explicitly exclude one pending, one rejected and one missing row. Distinguish uncovered rows, empty predictions, failures and invalid results.
+For Road V1.0 day/train, choose screenshot and QA-front-01. Of 144 samples, 140 passed review and one confirmed negative is eligible. Review and exclude one pending, one rejected and one missing label to keep 141. Prediction analysis distinguishes uncovered samples, empty predictions, failures and invalid formats.
 
 **关联需求 / Related requirements**
 
@@ -15890,14 +15885,14 @@ On Road V1.0 day/train choose screenshot and QA-front-01. Keep 140 approvals and
 表单配置 / Form field
 
 
-同一发布版可跨子集选择划分，不继承浏览勾选。先预览逐条去向，再保存用途、输入、目标、成员、修订及排除原因。训练必须有训练成员；空名单或重复 ID 不能保存。
+在「训练 / 评测使用」里重新选择范围，浏览页的勾选不会带过来。同一发布版可以跨子集选划分。预览时逐条核对去向，保存后快照会记下用途、输入和目标，也会保留入选名单、修订及排除原因。名单为空、ID 重复，或训练任务没有合格的训练样本时，无法保存。
 
-Select splits across subsets of one release independently of Browse selections. Preview each decision, then pin purpose, inputs, targets, members, revisions and exclusion reasons. Training needs training rows. Block empty and duplicate lists.
+Choose the scope in Training and evaluation usage. Browse selections do not carry over. Combine splits across subsets of one release. Preview each decision, then save the purpose, inputs, targets, members, revisions and exclusion reasons. An empty list, duplicate IDs or a training selection without eligible training samples blocks saving.
 
 
-相同依据复用同一快照编号。快照不复制原文件。重开和下载需有当前读取与导出权限，按发布版复算不一致时停止。
+如果两次保存的范围、规则和修订都相同，就沿用原快照编号。快照不复制原文件。重新打开或下载时，系统会检查当前读取和导出权限，并按发布版重新核对快照。核对不一致时停止操作。
 
-Identical evidence reuses one snapshot ID. No original files are copied. Reopening and downloading require current read and export access. Stop if release evidence no longer matches.
+Identical selections, rules and revisions reuse the snapshot ID. Snapshots do not copy source files. Reopening or downloading requires current read and export permissions. The operation stops if the snapshot no longer matches the release.
 
 **关联需求 / Related requirements**
 
@@ -15908,14 +15903,14 @@ Identical evidence reuses one snapshot ID. No original files are copied. Reopeni
 表单配置 / Form field
 
 
-每次确认用途并生成 HTTP API 或 PyTorch 配置只新增一条使用记录。下载 JSON 与 Python 示例不含凭证、原图和被排除成员。分页和重试沿用同一使用编号。
+同一份快照先生成 HTTP API 配置，再生成 PyTorch 配置，使用记录里会有两条。重复下载同一份配置不会新增记录。分页和重试都沿用原使用编号。下载的 JSON 和 Python 示例不含访问凭证、原图或已排除的样本。
 
-Confirm the scope to issue one usage record per HTTP API or PyTorch configuration. JSON and Python examples omit credentials, original images and excluded members. Pages and retries keep the use ID.
+Generate HTTP API and PyTorch configurations from one snapshot to get two usage records. Downloading either again adds no record. Pagination and retries reuse the same use ID. JSON and Python examples omit credentials, original images and excluded samples.
 
 
-示例接口按快照、使用编号与用途读取。生成配置不记为外部调用，读取也不能证明训练成功。外部平台负责执行并提供运行结果。
+示例接口按快照、使用编号和用途读取。使用记录里的「已生成配置」说明配置已经备好。要查外部程序有没有读取数据，看外部调用记录；要查训练是否成功，看训练平台返回的运行结果。
 
-The example API reads by snapshot, use ID and purpose. Configuration is not a request; a request is not a successful training run. The external system executes the job and reports its outcome.
+The example API reads by snapshot, use ID and purpose. Configured means the configuration is ready. Check external request records for reads and the training platform for job results.
 
 **关联需求 / Related requirements**
 
