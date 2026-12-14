@@ -968,8 +968,8 @@
         "Validate that the questions can be answered, inspect their answer distributions and estimate the full run before creating result columns."
       ],
       [
-        "在可执行草稿中，按当前子集顺序取范围内前二十条；不足二十条取全部。检查模型可用、问题与列名合法并已确认试跑报价。",
-        "In a writable draft, take the first twenty eligible samples in subset order, or all if fewer. Check model eligibility, question and column validity, and trial quote acceptance."
+        "从数据浏览的 AI 策展进入时，以已应用的筛选名单为输入，按子集原顺序试跑其中前二十条。道路 day 全部时试 20/240；从固定名单 Ref19 进入则试 19/19。检查模型可用、问题与列名合法并已确认试跑报价。",
+        "AI curate in Browse trials the first twenty applied-filter members in subset order. All of road day yields 20/240; fixed list Ref19 yields 19/19. Check model eligibility, question and column validity, and trial quote acceptance."
       ],
       [
         "返回逐样本逐题的答案、置信度和待核对原因。全量估算按该模型计价单位与范围计算，同一素材上的问题数不重复计费。",
@@ -1008,8 +1008,8 @@
         "In the pedestrian example, person mapped to pedestrian retains boxes above the threshold. Ignoring person emits no candidate for that source class. Where attributes are available, select the class before the attribute and value; changing class clears both. Confirm with Next. After changing the mapping, rerun the trial before submitting. Center each source class against its target selector. Place optional attributes and values below the selector."
       ],
       [
-        "映射属于当前运行的输出配置。教学候选 B01 可追溯到来源类、所选本体版本和目标定义；不会把模型输出名改写为全局词表，也不改历史预测。在定量评估中对齐预测与真值名称是另一项设置。",
-        "The mapping belongs to the run configuration. Teaching candidate B01 traces back to its source class, ontology version and target definition. This does not rewrite a global vocabulary or old predictions. Aligning prediction and reference names during evaluation is a separate setting."
+        "映射属于当前运行的输出配置。示例候选框 B01 可追溯到来源类、所选本体版本和目标定义；不会把模型输出名改写为全局词表，也不改历史预测。在定量评估中对齐预测与真值名称是另一项设置。",
+        "The mapping belongs to the run configuration. Example box B01 traces back to its source class, ontology version and target definition. This does not rewrite a global vocabulary or old predictions. Aligning prediction and reference names during evaluation is a separate setting."
       ]
     ],
     "links": [
@@ -1101,7 +1101,7 @@
         "PRE-CASE-IMAGE",
         "context",
         [
-          "教学案例：从行人原图到检测框",
+          "行人检测：从原图到检测框",
           "Worked example: from a street image to a detection box"
         ]
       ],
@@ -1109,7 +1109,7 @@
         "PRE-CASE-AUDIO",
         "context",
         [
-          "教学案例：从一通电话到两段转写",
+          "电话转写：如何定位到两段原话",
           "Worked example: from one call to two timed transcripts"
         ]
       ]
@@ -1276,8 +1276,8 @@
     ],
     "sections": [
       [
-        "确定要让模型执行的工作，例如从图片定位对象或把音频转成带时间段的文本，以此决定需要何种输入和输出。",
-        "Specify the work, such as locating objects in an image or transcribing audio into timed text. This determines the required input and output."
+        "确定要让模型执行的工作，例如从图片定位对象或把音频转为全文或带起止秒的转写。仅全文用 audio.asr_text.v1；要求分段时，audio.asr_segments.v1 的每段必有 start_sec、end_sec、text，需 0 ≤ 起点 < 终点 ≤ 原音时长，speaker 和 confidence 未返回时省略。仅有全文不能通过分段校验，以此决定需要何种输入和输出。",
+        "Specify the work, such as locating objects in an image or transcribing audio as text (audio.asr_text.v1) or timed segments (audio.asr_segments.v1). Each segment requires text and 0 ≤ start_sec < end_sec ≤ recording duration. Omit unavailable speaker and confidence. Text alone fails a timed request. This determines the required input and output."
       ],
       [
         "仅列子集字段能够支持的任务；更换任务时优先保留兼容主字段，否则选择兼容字段，并重新检查模型服务、默认本体和输出定义。先按本次选择检查实际有值的字段。只在道路子集追加一条文本、只选这条时，空图片列不能让目标检测成为默认任务。更换任务仍保留可组合的输入及顺序。刚导入就打开配置时，成功通知和异常通知都要保留在抽屉之外，不能挡住标题、取消或下一步。",
@@ -1477,13 +1477,13 @@
     "id": "BRW-RECIPE-09",
     "archetype": "metric",
     "title": [
-      "预标注范围中的已选样本",
-      "Samples in the pre-labeling selection"
+      "预标注带入的样本范围",
+      "Samples in this pre-label batch"
     ],
     "sections": [
       [
-        "显示本次带入的样本量，作为核对跳过与实际处理数的起点。",
-        "Show the size of the incoming selection as the starting point for reconciling skips and actual work."
+        "已有勾选时显示已选数；无勾选从 AI 策展进入，显示本次临时使用的筛选命中数，退出不改变批量操作范围。",
+        "Show the checked count or, when AI curate opens with nothing checked, the temporary match count. Leaving the panel preserves the scope of bulk actions."
       ],
       [
         "以条为单位，与跳过和应处理分别列出。跨页全选时不截成表格当前页的行数。",
@@ -3079,7 +3079,7 @@
   },
   {
     "id": "OVW-SUBACT-01",
-    "archetype": "metric",
+    "archetype": "entry",
     "title": [
       "子集列表的行操作",
       "Actions available for a subset"
@@ -3090,8 +3090,8 @@
         "Identify actions scoped to the listed subset rather than the whole version."
       ],
       [
-        "分别提供配置与更多操作。配置可核对字段和划分；移出等改写操作受草稿状态限制。",
-        "Offer separate configuration and more-actions controls. Configuration exposes fields and splits; mutations such as removal require a draft."
+        "可管理的草稿可直接点「数据划分」预览分配。「配置」用于核对字段和划分定义；「更多」用于复制或移出子集。",
+        "On a manageable draft, Split data opens allocation. Config lists fields and split definitions. More offers duplication and removal."
       ],
       [
         "以该行的子集标识与当前版本确定目标，复制和移出前分别校验可写状态。",
@@ -3552,6 +3552,10 @@
       [
         "仅管理用户在原因与确认齐备后提交；复查是否已经回收，以及是否还有导入、复制、预标注或素材写入未结束。",
         "Require management access, reason and acknowledgement. Recheck existing trash state and outstanding import, copy, prelabel or material writes."
+      ],
+      [
+        "例：道路预标注仍在排队中或等待资源，即使尚未写出一个结果，删除也必须阻断。去任务记录核原作业；当冲突作业结束后再重新检查。仅打开删除讲解、填写原因或查看失败回执不会启动清理。",
+        "For example, a Road pre-label job that is queued or waiting for capacity blocks deletion even before the first result is written. Find the original job and recheck after it ends. Opening the walkthrough, entering a reason or inspecting a failure receipt does not initiate cleanup."
       ],
       [
         "按数据集标识原子登记删除人、原因、删除时刻与恢复截止，保留版本和成员关系；重复提交不能生成新的保留期限。",
@@ -4436,8 +4440,8 @@
         "For reference “a” and prediction “a b c d”, three insertions against one reference word give 300%. Add “a” against a valid empty string: four edits over two words give 200%. Inspect either ID in the details. A missing reference adds no insertion; zero total reference words gives a dash."
       ],
       [
-        "汇总可评价配对的词替换、删除、插入数，再除以参考词总数；不平均各条百分比。预测正常返回空文本时计删除。",
-        "Sum word substitutions, deletions and insertions over evaluable pairs, then divide by total reference words. Do not average row rates; a valid empty prediction contributes deletions."
+        "原文各段直接连接，保留已有空白；任一侧含非拉丁字母时无可靠分词，排除于词分母，仅算 CER。对其余配对汇总词替换、删除、插入数，再除以参考词总数；不平均各条百分比。预测正常返回空文本时计删除。",
+        "Join segment text verbatim. When either side contains non-Latin letters, there is no supported word tokenizer: exclude that pair from WER and report CER. For remaining pairs sum word substitutions, deletions and insertions over evaluable pairs, then divide by total reference words. Do not average row rates; a valid empty prediction contributes deletions."
       ]
     ],
     "links": [
@@ -4477,8 +4481,8 @@
         "EVL-WORD-01",
         "context",
         [
-          "两项使用同一有资格的配对范围，分词单位不同。",
-          "Both rates use the same eligible pairs but different token units."
+          "CER 接受中文未分词全文；WER 只汇总可按原文空白分词的配对。",
+          "CER includes unsegmented Chinese text. WER pools only pairs eligible for source-whitespace tokenization."
         ]
       ]
     ]
@@ -4492,8 +4496,8 @@
     ],
     "sections": [
       [
-        "有读取权限的人点编号只打开原版本、子集和划分中的该样本。转写列是该行编辑数，分割列含背景一致像素，多标签列是去重标签个数。若编号不在明细，从覆盖中的缺失或超限名单回查。",
-        "A dataset reader can open a single ID in its original version, subset and split. Transcription shows row edits; grid agreement includes matching background; tag columns count distinct labels. If an ID is absent, inspect missing inputs or the pair limit under coverage."
+        "有读取权限的人点编号只打开原版本、子集和划分中的该样本。中文未分词的行保留 CER，词编辑数显示不可用；其他转写行显示词编辑数，分割列含背景一致像素，多标签列是去重标签个数。若编号不在明细，从覆盖中的缺失或超限名单回查。",
+        "A dataset reader can open a single ID in its original version, subset and split. Unsegmented Chinese rows retain CER with unavailable word edit counts; eligible transcript rows show word edits; grid agreement includes matching background; tag columns count distinct labels. If an ID is absent, inspect missing inputs or the pair limit under coverage."
       ],
       [
         "显示可评价明细总数并最多列出前一百条；显示上限仅影响预览，不改变上方汇总分母。",
@@ -4519,6 +4523,10 @@
       "Compare input fields with a target subset"
     ],
     "sections": [
+      [
+        "0 行不是首次确认的判据。仍有规则的空子集继续映射已有字段；同一结构更换来源也沿用这些规则。只有尚无规则的子集才能首次确认保存名、类型和用途。",
+        "Zero rows do not reopen field definition. An empty subset with a schema still maps to existing fields, even when the next batch uses another source. Initial names, types and roles are set only for an unconfirmed schema."
+      ],
       [
         "在映射前决定参照哪一套字段规则，避免把同名来源列写入错误的子集。",
         "Choose the schema to compare against before mapping, so a familiar column name does not direct data into the wrong subset."
@@ -4674,8 +4682,8 @@
         "Use a single split when an existing subset has no train, validation or test split. Ratio shares cannot all be zero. Correct them on this page to rerun preflight."
       ],
       [
-        "新子集按 train、validation、test 三个比例分配；已有子集只允许向已定义的划分分配正数份额。先按最大余数确定各自条数，再按种子分配成员。只追加字段时保留原成员划分。",
-        "For a new subset, allocate train, validation and test by their shares. For existing subsets, only configured splits may have positive shares. Round batch counts by largest remainder, then assign members using the seed. Field-only updates keep the original memberships."
+        "先选材料、确认成条方式和字段，再选划分。首次建库仍建立 V1.0 / default；固定方式只写 default，主动选比例则一并建立 train、validation、test，保留 default。空建不预设三个标准划分。已有子集只向已定义的划分分配正数份额；追加字段不重排成员。",
+        "Choose the materials, item boundaries and fields before assigning splits. Initial creation still establishes V1.0 / default. Fixed assignment writes to default; explicitly choosing a ratio adds train, validation and test alongside default. Empty creation does not add them. Only existing splits may receive positive shares in an established subset. Field-only updates keep memberships."
       ]
     ],
     "links": [
@@ -4720,6 +4728,149 @@
         ]
       ]
     ]
+  },
+  {
+    "id": "IMP-SPLIT-RATIO",
+    "archetype": "field",
+    "title": [
+      "给三个标准划分设置份额",
+      "Set the shares of the three standard splits"
+    ],
+    "sections": [
+      [
+        "依次填写 train、validation、test 的相对权重，8:1:1 与 80:10:10 等价。按最大余数换算为本批目标条数；同余时按上述顺序。已有子集缺少的目标必须填 0，自定义划分可用固定方式。",
+        "Enter relative weights in train, validation, test order; 8:1:1 equals 80:10:10. Largest remainders determine target counts, with ties resolved in that order. A missing split in an existing subset must have zero weight. Choose fixed assignment for a custom split."
+      ],
+      [
+        "train 用于学习；validation 用于选模型和调参；test 用于方案冻结后的独立评测。例如不向 test 分新样本可填 8:2:0。若新增样本只能继承已有 test 组，将提示冲突，不移动该组。",
+        "Use train for learning, validation for model selection and tuning, and test for independent evaluation after the design is frozen. Use 8:2:0 to send no new items to test. An incoming group already pinned to test then conflicts and is never moved."
+      ]
+    ],
+    "links": []
+  },
+  {
+    "id": "IMP-SPLIT-SEED",
+    "archetype": "field",
+    "title": [
+      "复现本次分配",
+      "Reproduce a batch assignment"
+    ],
+    "sections": [
+      [
+        "输入 0 至 2147483647 的整数。预览使用样本在本次成条清单中的位置，排除一行不会改变其他行的标识。批次、顺序、映射、已有组归属、份额与种子相同，分配可重复。",
+        "Enter an integer from 0 through 2147483647. Item IDs in preflight are positions in the assembled batch; excluding one does not renumber the rest. The same ordered input, field mapping, existing group memberships, weights and seed reproduce the allocation."
+      ]
+    ],
+    "links": []
+  },
+  {
+    "id": "IMP-SPLIT-GROUP",
+    "archetype": "field",
+    "title": [
+      "让同组样本进入同一划分",
+      "Keep each group in one split"
+    ],
+    "sections": [
+      [
+        "可选已纳入且类型为标量的目标字段。例如选 patient：三份同患者报告必须同划分，不保证精确比例。遇到当前目标子集已存在的患者，新增记录沿用该组原划分；其他子集与已删除成员不作依据。",
+        "Select a mapped scalar destination field. For example, three reports with the same patient ID must share one split even when the ratio shifts. A patient already in the target subset pins new reports to the existing split. Deleted members and other subsets do not pin a group."
+      ],
+      [
+        "缺值可修正、排除该行或换列。已有组跨划分、已有组目标不参与分配必须处理后再提交；不会挪动旧成员以凑足目标数。",
+        "Correct a missing value, exclude the row or change the field. An existing group spanning splits, or pinned to an inactive destination, blocks submission. Existing members are never moved to meet a target."
+      ]
+    ],
+    "links": []
+  },
+  {
+    "id": "IMP-SPLIT-STRATA",
+    "archetype": "field",
+    "title": [
+      "按一个类别字段尽量平衡",
+      "Balance a single class field"
+    ],
+    "sections": [
+      [
+        "例如按 intent 让“退款”和“物流”尽量分布到三个目标，可同时按 customer 保组。两个字段不能相同，数组或整份标注不能充当类别。一个稀有类别只有一条时，无法覆盖三个划分。",
+        "With intent selected, distribute refund and shipping examples across the targets where possible. Grouping by customer can be active at the same time. Choose distinct fields; arrays and annotation objects are not class values. A class with one item cannot cover three splits."
+      ]
+    ],
+    "links": []
+  },
+  {
+    "id": "IMP-SPLIT-PREVIEW",
+    "archetype": "metric",
+    "title": [
+      "核对本批分配差额",
+      "Compare assigned counts with batch targets"
+    ],
+    "sections": [
+      [
+        "仅对通过逐行检查、未排除、未被数据湖预检判重的本批样本分配。目标来自份额，差额为分配数减目标数；同组不拆优先于数量。修正、排除或恢复输入、更换条件时重新核对。",
+        "Allocate only incoming items that pass row checks and remain after exclusions and warehouse preflight deduplication. Difference is assigned minus target; keeping groups intact takes precedence. Repairs, removals, restorations and changed settings refresh this preview."
+      ]
+    ],
+    "links": []
+  },
+  {
+    "id": "IMP-SPLIT-CLASSES",
+    "archetype": "entry",
+    "title": [
+      "查看每类在各划分的条数",
+      "Inspect counts per class and split"
+    ],
+    "sections": [
+      [
+        "展开当前类别字段的分布，按取值列出本批的 train、validation、test 条数。某格为 0 表示该类在此划分中没有本批样本；展开或收起不会改变分配。",
+        "Expand the selected class field to see train, validation and test counts for each value. Zero means this batch has no item of that class in that split. Expanding or collapsing keeps assignments intact."
+      ]
+    ],
+    "links": []
+  },
+  {
+    "id": "IMP-SPLIT-ROWS",
+    "archetype": "entry",
+    "title": [
+      "查看来源样本的确定去向",
+      "Inspect each source item’s destination"
+    ],
+    "sections": [
+      [
+        "展开清单，逐项比对来源位置、选定的组值及类别值和实际分配。提交使用这里的逐项名单。执行时发现重复 ID，只跳过相应行，不再计算其余行的去向。",
+        "Expand to compare source locations, chosen group and class values, and assigned destinations. Submission uses this item list. A duplicate ID found during execution skips that row without reallocating the rest."
+      ]
+    ],
+    "links": []
+  },
+  {
+    "id": "IMP-SPLIT-PAGE",
+    "archetype": "entry",
+    "title": [
+      "翻阅本批分配清单",
+      "Page through this batch’s assignments"
+    ],
+    "sections": [
+      [
+        "每页最多 20 条，按来源顺序翻页；首页不能向前、末页不能向后。翻页只改变当前查看的行，不重算、不截断提交范围。",
+        "Show up to 20 rows per page in source order. Previous is unavailable on the first page and Next on the last. Paging changes only the rows in view; all planned rows remain in scope."
+      ]
+    ],
+    "links": []
+  },
+  {
+    "id": "IMP-SPLIT-WRITTEN",
+    "archetype": "metric",
+    "title": [
+      "按成功成员统计最终划分",
+      "Count final splits from successful member IDs"
+    ],
+    "sections": [
+      [
+        "用任务回执中的成功成员 ID 查询提交时固定的划分，仅统计已成功写入的数据。预检排除、执行跳过和失败均不计；后续移动样本不改写本批历史。没有完整名单的旧任务不展示推算结果。",
+        "Use successful member IDs from the receipt and their frozen assignments. Preflight exclusions, execution skips and failures do not count. Later membership moves leave batch history intact. Legacy jobs without a complete list show no inferred breakdown."
+      ]
+    ],
+    "links": []
   },
   {
     "id": "IMP-COUNT-01",
@@ -6584,8 +6735,8 @@
         "Identify added, removed and reassigned members to explain analysis differences between releases."
       ],
       [
-        "至少有两个可读版本才提供入口。对同一数据集内的指定版本比较，不能因为可查看差异而授予源对象访问权限。",
-        "Require two readable versions of the same dataset. Viewing a diff grants no new access to underlying resources."
+        "至少有两个可读版本才提供入口。若旧链接指向的集合只剩一个可读版本，提示需要两个版本，不把它误报为缺少写权限。换到样本详情后，上一操作的提示随之收起。查看差异不授予源对象访问权限。",
+        "Offer comparison only for two readable versions of the same dataset. If an old link now has only one accessible version, explain that a second version is needed. This is not a write permission error. Dismiss the notice on entering sample details. Viewing a diff grants no access to source objects."
       ]
     ],
     "links": [
@@ -6747,6 +6898,34 @@
         [
           "浏览器应保留被点选划分并返回对应成员。",
           "Browse must retain the clicked split and show its members."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "OVW-SPLIT-PLAN",
+    "archetype": "entry",
+    "title": [
+      "给当前子集划分训练、验证与测试数据",
+      "Allocate training, validation and test samples for this subset"
+    ],
+    "sections": [
+      [
+        "管理者从草稿概览的子集行进入「数据划分」。比例分配以该行的全部有效成员为范围。点 train 旁的数量则只浏览现有训练数据，不打开分配表单。",
+        "A manager opens Split data on a draft subset row. Ratio allocation uses every active member of that subset. Clicking its train count only opens the existing training rows for browsing."
+      ],
+      [
+        "例如道路 V1.1 的 day 共 240 条。原有 48 条测试记录固定后，训练和验证按 8:2 分配剩余 192 条，预览为 154 / 38 / 48。确认前不改归属，确认后也不改 night 的 120 条或 V1.0 快照。",
+        "For example, day in road V1.1 has 240 members. Locking 48 test rows and dividing the other 192 at 8:2 previews 154 / 38 / 48. Nothing moves before confirmation. The 120 night members and V1.0 snapshot remain intact."
+      ]
+    ],
+    "links": [
+      [
+        "R2-ALLOC-MODE",
+        "opens",
+        [
+          "进入后选择按比例、手动选择或按视图指定，再核对各自影响范围。",
+          "Choose ratio, manual or view assignment and verify the affected population."
         ]
       ]
     ]
@@ -8417,7 +8596,7 @@
         "PRE-CASE-IMAGE",
         "context",
         [
-          "教学案例：从行人原图到检测框",
+          "行人检测：从原图到检测框",
           "Worked example: from a street image to a detection box"
         ]
       ],
@@ -8425,7 +8604,7 @@
         "PRE-CASE-AUDIO",
         "context",
         [
-          "教学案例：从一通电话到两段转写",
+          "电话转写：如何定位到两段原话",
           "Worked example: from one call to two timed transcripts"
         ]
       ]
@@ -9370,8 +9549,8 @@
     ],
     "sections": [
       [
-        "只复核分数达到指定可靠程度的实例，例如排查高置信的错误判断。",
-        "Review instances at or above a specified score, for example to investigate confident mistakes."
+        "只复核分数达到指定可靠程度的实例，例如排查高置信的错误判断。退款电话 B 示例中，填 0.90 留下三个 0.94 的片段；最短时长再填 2000 毫秒，只剩第二句。按样本去重，两次都命中同一通电话。",
+        "Review instances at or above a specified score, for example to investigate confident mistakes. In refund call B, a 0.90 minimum retains three segments scored 0.94. A minimum duration of 2000 ms then leaves only the second line. Both filters lead to one distinct call."
       ],
       [
         "输入零至一的数值，含下界；留空不设下限。填写后无置信度的实例不命中，零分仍是有效分数。",
@@ -9458,8 +9637,8 @@
         "For PRE-ROAD-001, filter red vehicles (14 boxes in 13 frames), then heavy occlusion. Browsing the hit list should show only road_000043. In JSONL, layer_id, target_field, sample_id, instance_id and attributes identify that box on that frame. A same-named frame in another run does not replace the source. This proves the detector returned this combination; a missed detection requires independent truth."
       ],
       [
-        "把实例级统计落到可逐条检查的样本，使复核者能定位原图、文本或预测对象。",
-        "Turn instance-level statistics into reviewable samples with access to the original image, text or predicted object."
+        "把实例级统计落到可逐条检查的样本。退款电话示例中，三段命中同一条 audio_000001，浏览页只列一行；仅全文的返回按一个文本实例下钻，没有可定位片段。",
+        "Review distinct samples behind the counts. Three matching segments of audio_000001 lead to one row in Browse. A full-text response instead links to a single text instance without a seek target."
       ],
       [
         "携带来源层、版本、子集、划分、去重样本名单及每条首个匹配实例；清除不相干的旧查询和选择，零命中不回退为全量。",
@@ -12994,21 +13173,29 @@
     ],
     "sections": [
       [
-        "查阅当前样本中各非标注字段的值，区分字段身份、类型与实际内容。",
-        "Inspect non-annotation fields in the current sample, distinguishing the field name and type from its actual value."
+        "先看样本结果和任务，再核对场景、序号等属性。以 episodes_0001 为例，属性中的「按时释放」概括整条示教；暂停在第 2 秒时，时间轴显示的是该帧夹爪闭合。两处回答的是不同问题。",
+        "Read the outcome and instruction first, then check the scene and episode index. For episodes_0001, “Released on time” describes the whole attempt. At 2 s, the timeline shows the gripper closed at that frame. These answer different questions."
       ],
       [
-        "信息是详情侧栏默认页签；点击后只替换侧栏正文，保留媒体窗格和样本位置。切换到另一条时读新样本的字段值。",
-        "Info is the initial sidebar tab. Selecting it replaces only the sidebar body, preserving media panes and position. Moving to another sample reads that sample’s values."
+        "信息是详情侧栏默认页签。切换页签保留当前媒体和样本位置；换样本则读取新成员的值。资源引用与结构化内容按需展开。",
+        "Info is the default inspector tab. Switching tabs keeps the current media and position. Changing samples loads the new member’s values. Expand references and structured data on demand."
       ]
     ],
     "links": [
+      [
+        "VWR-TECH-01",
+        "opens",
+        [
+          "需要核查原始引用或逐帧读数时，展开技术字段。",
+          "Expand technical fields to verify source references or individual frame readings."
+        ]
+      ],
       [
         "BRW-PANES-04",
         "context",
         [
           "侧栏核对字段身份后，可在指定窗格内进一步查看其内容。",
-          "After identifying a field in the sidebar, assign it to a pane for closer inspection."
+          "After identifying a field in the inspector, assign it to a pane for closer inspection."
         ]
       ]
     ]
@@ -13026,8 +13213,8 @@
         "Inspect human and predicted objects layer by layer, distinguishing identical class names from different sources."
       ],
       [
-        "标注页签括号内是标注字段数量，并非检测对象数。点击打开分层内容，切换侧栏不修改标注；没有对象与没有定义图层应分别表达。",
-        "The tab count is the number of annotation fields, not detected objects. Open the layered content without editing annotations. Distinguish an empty layer from no defined layers."
+        "标注页签括号内是标注字段数量，并非检测对象数。无对象和未定义图层分别呈现。点击夹取阶段的时间段会定位至起点；它没有画面几何范围，因此不提供显示或隐藏框的开关。切换页签不修改标注。",
+        "Count annotation fields, not detections. Distinguish an empty layer from no defined layers. Select the grasp interval to seek to its start. It has no image geometry, so it needs no overlay toggle. Switching tabs never edits annotations."
       ]
     ],
     "links": [
@@ -13134,6 +13321,154 @@
     ]
   },
   {
+    "id": "VWR-LAYOUT-01",
+    "archetype": "entry",
+    "title": [
+      "选择样本详情的观察布局",
+      "Configure the sample viewer layout"
+    ],
+    "sections": [
+      [
+        "想同时观察两路相机，或要单独核对一张原图时，在「布局」里选择观察位置的数量和排列。数字表示当前窗格数，不是文件数。",
+        "Choose Layout to review two cameras together or inspect one image alone. The number on the control counts panes, not files."
+      ],
+      [
+        "打开菜单先显示当前配置。只查看后关闭，原样本、字段和时间不变。更改布局只调整查看偏好，不会修改其他人打开子集时的默认配置。",
+        "Open the menu to see the current settings. Closing it without a change preserves the sample, fields and time. Personal changes do not redefine the subset for other viewers."
+      ]
+    ],
+    "links": [
+      [
+        "BRW-PANES-01",
+        "opens",
+        [
+          "增加观察位置可再选一个字段。",
+          "Add a pane to inspect another field."
+        ]
+      ],
+      [
+        "BRW-PANES-03",
+        "opens",
+        [
+          "不再需要个人组合时，可恢复子集的默认查看布局。",
+          "Restore the subset layout when the personal arrangement is no longer useful."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "VWR-SIDEBAR-01",
+    "archetype": "entry",
+    "title": [
+      "收起或展开样本属性栏",
+      "Hide or show the sample inspector"
+    ],
+    "sections": [
+      [
+        "在小屏上对照前视和腕部画面时，收起右栏，把空间留给两个画面；需要核对结果或追查来源时再展开。",
+        "Hide the inspector to give both camera feeds more room on a smaller display. Reopen it to check an outcome or trace a source."
+      ],
+      [
+        "收起只影响面板可见性。例：在 episodes_0001 暂停到 2 秒后收起再展开，仍应看到这一条的第 24 帧，两个机位和已选样本不变。",
+        "Only the visibility of the inspector changes. Pause episodes_0001 at 2 s, hide and reopen the panel. Both cameras should still be at frame 24 of this episode, with the same sample selection."
+      ]
+    ],
+    "links": [
+      [
+        "BRW-PANES-05",
+        "context",
+        [
+          "放大单窗会隐藏其他窗格；收起属性仍可并排看两路相机。",
+          "Maximizing a pane hides its siblings. Hiding the inspector keeps both camera views visible."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "VWR-PRIMARY-01",
+    "archetype": "entry",
+    "title": [
+      "把需要细看的机位换到主视角",
+      "Bring a camera into the primary pane"
+    ],
+    "sections": [
+      [
+        "前视用来判断物体位置，腕部画面更适合核对接触细节。将腕部设为主视角时，原前视移到腕部所在位置，其他窗格不动。",
+        "Use the front view for object position and the wrist view for contact. Promoting the wrist view moves the front view into its former position and leaves other panes intact."
+      ],
+      [
+        "主从布局中至少需要两个可见窗格。主窗的切换动作交换前两窗；从其他窗格发起则交换该窗与第一窗。只交换显示位置，时间、样本 ID 和标注指向的原字段不变。",
+        "This action needs two visible panes in the primary layout. Swap on the primary exchanges the first two. Set primary on another pane exchanges it with the first. Preserve time, sample ID and each annotation’s target field."
+      ]
+    ],
+    "links": [
+      [
+        "VWR-CLOCK-04",
+        "context",
+        [
+          "换主视角后应继续核对同一时刻，不能从零重新播放。",
+          "After swapping, inspect the same instant instead of restarting playback."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "VWR-TECH-01",
+    "archetype": "entry",
+    "title": [
+      "核对原始资源路径和结构化字段",
+      "Inspect original asset references and structured values"
+    ],
+    "sections": [
+      [
+        "先读任务和结果。若怀疑机位接反，再展开原始字段，核对 front_camera、wrist_camera 各自的资源引用，以及 joint_trace 中同一时刻的读数。",
+        "Read the instruction and outcome first. If the camera feeds seem reversed, expand the raw fields and compare the front_camera and wrist_camera references with the matching joint_trace reading."
+      ],
+      [
+        "例如 episodes_0001 的腕部字段指向 wrist.mp4，预览视频是 480 × 360、每秒 12 帧、6 秒共 72 帧。尺寸和帧率读视频流，不能用封面尺寸代替。资源引用和封面都不能证明原片已经加载，展开详情也不改变访问权限。",
+        "The wrist field of episodes_0001 points to wrist.mp4. Its 480 × 360 preview contains 72 frames at 12 fps over six seconds. Read dimensions and rate from the stream, not its poster. Neither the reference nor the poster proves the video loaded. Expanding details grants no additional access."
+      ]
+    ],
+    "links": [
+      [
+        "VWR-COPY-01",
+        "opens",
+        [
+          "需要复查时单独复制所选字段的值。",
+          "Copy just the field needed for investigation."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "VWR-COPY-01",
+    "archetype": "entry",
+    "title": [
+      "复制当前字段的完整值",
+      "Copy a complete field value"
+    ],
+    "sections": [
+      [
+        "把单个字段交给同事核对，避免手工选中时漏掉长文本或嵌套记录。复制腕部路径得到该字段的引用，复制关节轨迹得到完整 JSON，不会复制视频文件。",
+        "Share one field without losing long text or nested records to a partial selection. Copying the wrist field gives the reference; copying the joint trace gives its full JSON. Neither copies the video file."
+      ],
+      [
+        "只在剪贴板写入成功后提示已复制。失败时保留原值，允许手动选择。复制不会更改样本、生成下载包或授予读取资源的权限。",
+        "Confirm only after the clipboard write succeeds. Keep the value available for manual selection on failure. Copying neither edits the sample nor creates an export or grants access to the referenced asset."
+      ]
+    ],
+    "links": [
+      [
+        "VWR-IDENTITY-01",
+        "context",
+        [
+          "切换样本后复制的是新成员的值，先核对稳定标识。",
+          "Check the stable ID before copying, since navigation changes the source member."
+        ]
+      ]
+    ]
+  },
+  {
     "id": "VWR-IDENTITY-01",
     "archetype": "metric",
     "title": [
@@ -13222,8 +13557,8 @@
         "Inspect annotation fields linked to the current material to compare alternative results on an image or video."
       ],
       [
-        "存在匹配标注字段才提供此入口。括号内统计已开启的匹配图层数，不是对象个数；打开选项不会自行切换图层。",
-        "Offer only when matching annotation fields exist. The count is the number of enabled matching layers, not the number of objects. Opening options does not toggle a layer."
+        "存在匹配的画面图层才提供此入口。括号内统计已开启的图层数，不是对象个数。夹取阶段只有起止时间，在片段卡和时间轴核对，不为它显示画面叠加或置信度菜单。",
+        "Show this control for matching visual layers. Count enabled layers, not objects. A grasp interval only has time boundaries: inspect it in the segment card and timeline, without offering a visual overlay or confidence menu for it."
       ]
     ],
     "links": [
@@ -13450,8 +13785,8 @@
         "Allow dragging or keyboard adjustment from zero to the sample timeline end in fifty-millisecond steps. Move the playhead and synced panes together without editing annotation boundaries."
       ],
       [
-        "在每秒 12 帧的具身样本上定位到 1 秒时，应核对本条第 12 帧的关节记录。若该帧缺失，曲线在此断开；保留同条前视、腕视与阶段标记，不用第 13 帧的读数填补，也不能仅凭阶段标记确定掉落时刻。",
-        "At one second in a 12 fps episode, inspect frame 12 of that episode’s joint trace. If that frame is absent, leave a gap in the trace. Keep the front view, wrist view and phase annotation for the same episode; frame 13 cannot supply the missing reading, and a phase annotation alone does not establish when an object fell."
+        "每秒 12 帧时，帧号取秒数乘 12 后向下取整。0001 的夹取标注到 5.08 秒；5.10 秒对应第 61 帧，joint_trace 中夹爪仍闭合。整条轨迹的 gripper 表示释放时机，不能替代当前帧读数。第 6 秒是结束位置，缺第 72 帧就留空，不补前后帧。",
+        "At 12 fps, round seconds × 12 down. In 0001 the grasp annotation ends at 5.08 s, yet frame 61 at 5.10 s still shows a closed gripper in joint_trace. The episode gripper field describes release timing, not current grip. At the six-second endpoint there is no frame 72. Leave a gap instead of substituting a neighboring frame."
       ]
     ],
     "links": [
@@ -13510,12 +13845,12 @@
     ],
     "sections": [
       [
-        "在观看画面的位置直接控制播放，无需移到页面底部寻找时间轴。",
-        "Control playback beside the image under inspection rather than moving to the bottom timeline."
+        "视频未加入同步组时，可以在它自己的窗格内独立播放，便于查看没有共同时间基准的素材。",
+        "Play a video independently in its pane when it has no common time reference with the other media."
       ],
       [
-        "从当前样本时间继续或暂停。参与同步的视频与共享游标一致；只有具备可读原件时才显示原视频画面。",
-        "Resume or pause at the current sample time. Synchronized video follows the shared playhead; original footage requires a readable source."
+        "独立播放只从该窗格的当前位置继续或暂停。两台已同步的相机在底部共用播放按钮，不重复显示两套看似独立的操作。",
+        "Independent playback resumes or pauses only this pane. Two synchronized cameras share the transport below them, with no duplicate play buttons."
       ]
     ],
     "links": [
@@ -13523,8 +13858,8 @@
         "VWR-CLOCK-01",
         "context",
         [
-          "窗格播放和共享播放控制的是同一样本的时间状态。",
-          "Pane and shared playback act on the same sample clock."
+          "要让两路相机同时暂停在夹取瞬间，使用共享播放控制。",
+          "Use the shared transport to pause both cameras at the instant of contact."
         ]
       ]
     ]
@@ -13542,8 +13877,8 @@
         "Inspect the immediately preceding image near an action boundary to check when a target appeared."
       ],
       [
-        "每次按键将时间向前移动约三十三毫秒，起点钳制为零。此步长是时间定位，不代表对任意帧率素材都精确回退一个编码帧。",
-        "Seek backward about 33 milliseconds per press and clamp at zero. This time-based step is not a guarantee of exactly one encoded frame for every source frame rate."
+        "以每秒 12 帧的双机位为例，暂停在 2 秒（第 24 帧），回退一步，两路一起定位到第 23 帧，约 1.917 秒。起点不再回退。帧率未知时显示 −33 ms，只移动时间，不承诺切换到上一编码帧。",
+        "Pause both 12 fps cameras at 2 s (frame 24). One step back seeks both to frame 23, about 1.917 s. Stop at zero. With an unknown rate, show −33 ms: this is a time shift, not a guaranteed previous frame."
       ]
     ],
     "links": [
@@ -13570,8 +13905,8 @@
         "Inspect a nearby moment in the video pane without repeatedly playing the clip or guessing a seek percentage."
       ],
       [
-        "每次增加约三十三毫秒，不超过样本时长。同步窗格读取新位置，不会延长标注片段或改变原视频。",
-        "Advance about 33 milliseconds up to sample duration. Synced panes read the new position without extending an annotation or changing the source video."
+        "每秒 12 帧时，从第 24 帧前进一步到第 25 帧，约 2.083 秒。同步视频及关节读数一起更新。6 秒时已到末端，不能再造一帧读数。帧率未知时按 +33 ms 微调；未同步的视频只改变自己的位置。",
+        "At 12 fps, step from frame 24 to 25 at about 2.083 s. Both synchronized videos and the joint reading advance together. At the six-second endpoint, do not invent another frame. Use +33 ms when the rate is unknown. Independent panes seek only their own media."
       ]
     ],
     "links": [
@@ -13598,8 +13933,8 @@
         "Jump from a caption, speaker segment or action phase to its start in the material to verify it in context."
       ],
       [
-        "片段列表和同步轨道都以标注起点定位。通常按起点包含、终点排除判断当前段；最后一段允许落在样本末尾。点击不改写片段。",
-        "Seek to the annotated start from either the segment list or timeline track. Treat intervals as start-inclusive and end-exclusive except at the final endpoint. Seeking never edits a segment."
+        "在 episodes_0001 悬停夹取标注，核对 1.67 至 5.08 秒的范围；此时播放位置不变。点击片段卡或时间轨上的夹取区间，两个机位一起定位到 1.67 秒，不更改标注。",
+        "Hover over the grasp interval in episodes_0001 to inspect its 1.67–5.08 s span without seeking. Select its card or the interval on the track to seek both cameras to 1.67 s, leaving the annotation intact."
       ]
     ],
     "links": [
@@ -13814,6 +14149,34 @@
     ]
   },
   {
+    "id": "VWR-JOINTS-01",
+    "archetype": "filter",
+    "title": [
+      "单独观察左关节或右关节曲线",
+      "Isolate a joint trace"
+    ],
+    "sections": [
+      [
+        "两条线难以分辨时，点右关节图例只隐藏右侧曲线，再点一次恢复。角度以弧度显示；图例开关不会隐藏夹爪记录，也不会移动播放位置。",
+        "If the curves are hard to distinguish, toggle the right joint off to inspect the left curve alone. Toggle again to restore it. Values are radians. Visibility does not affect the gripper record or playhead."
+      ],
+      [
+        "隐藏一条线是查看偏好，缺帧则是源记录没有对应读数。前者可以重新显示，后者只能回查数据。不能把缺帧视为数值 0 或夹爪张开。",
+        "A hidden trace is a display choice. A missing frame means the source has no reading. Only the former can be restored with the legend. A gap is neither zero radians nor an open gripper."
+      ]
+    ],
+    "links": [
+      [
+        "VWR-ROBOT-01",
+        "context",
+        [
+          "显隐曲线时保留横轴比例，便于对照同一时刻。",
+          "Keep the same time scale when hiding curves to preserve alignment."
+        ]
+      ]
+    ]
+  },
+  {
     "id": "VWR-ROBOT-01",
     "archetype": "entry",
     "title": [
@@ -13826,8 +14189,12 @@
         "Correlate front and wrist camera frames with left and right joint-angle curves at the same instant to pinpoint an early gripper release or drop."
       ],
       [
-        "仅当该样本包含关节轨迹且当前阶段启用共享时间轴时显示。点击曲线按本轨迹时长定位共享时间并联动视频与帧读数；不会修改源遥测数据，也不会混入相邻轨迹的读数。",
-        "Show when the sample contains a joint trace and the shared timeline is enabled in the active phase. Clicking seeks the shared clock within this episode’s duration and updates synced video and frame readouts without editing telemetry or borrowing adjacent episodes."
+        "有轨迹且共享回放可用时，左右关节按弧度绘制，横轴与片段、游标同宽同起点。6 秒示教中，点横轴三分之一应让两路视频定位到 2 秒，读取 joint_trace 第 24 帧。末条读数在 5.917 秒，不能把它拉伸到 6 秒。缺帧处断开，不借用前后读数。",
+        "When synchronized playback and joint data are available, plot both joints in radians against the same scale as the intervals and playhead. One third of a six-second recording seeks both videos to 2 s and reads joint_trace frame 24. Keep the last reading at 5.917 s, not 6 s. Leave gaps where frames are missing."
+      ],
+      [
+        "切到第 4 秒，episodes_0001 和 episodes_0003 的第 48 帧都是左 0.896、右 −0.675 rad，但前者夹爪闭合，后者张开。夹爪状态从本帧 gripper 读取，不能根据角度曲线或整条任务结果推算。",
+        "At 4 s, frame 48 in episodes_0001 and episodes_0003 reads 0.896 rad on the left and −0.675 rad on the right. The first grip is closed and the second open. Read gripper from the frame, never infer it from joint angles or the overall outcome."
       ]
     ],
     "links": [
@@ -14642,8 +15009,8 @@
         "Trace a class confusion at the intersection of truth and prediction, or use the background row and missed column for spurious and missing detections."
       ],
       [
-        "格内数字是对象事件数。非零可打开包含这些事件的去重样本名单；同一样本多个事件只列一次。零格禁用，不发起空名单跳转。",
-        "The cell counts object events. Open a nonzero cell to browse distinct samples containing its events; multiple events can belong to one sample. Disable empty cells."
+        "非零格同时显示对象事件数和去重图数。道路 47 个 car 漏框来自 34 张图，点击交叉格打开这 34 张；按类别指标表的 car 行还含匹配或误检涉及的图。零格不打开名单。",
+        "Each nonzero cell displays event and distinct-image counts. The 47 missed car boxes in the road example occupy 34 images; the cell opens those 34, whereas the per-class car row also includes images with matches or false positives. Empty cells do not drill down."
       ]
     ],
     "links": [
@@ -18172,8 +18539,8 @@
         "Preserve reference segment order and allow overlap between speakers. Do not invent text when no reference exists. Choosing a lane block seeks to its offset from recording start."
       ],
       [
-        "Sample.gt_asr_segments（片段数组）：speaker 为说话人标识，start_sec 与 end_sec 为秒，text 为原文。每段满足起点小于终点；命中区间左闭右开。",
-        "Sample.gt_asr_segments is an array with speaker ID, start_sec and end_sec in seconds, and text. Require start before end; use inclusive starts and exclusive ends for playback matching."
+        "Sample.gt_asr_segments（片段数组）：speaker 为可选说话人标识，start_sec 与 end_sec 为秒，text 为原文。每段满足起点小于终点；命中区间左闭右开。",
+        "Sample.gt_asr_segments is an array with optional speaker ID, start_sec and end_sec in seconds, and text. Require start before end; use inclusive starts and exclusive ends for playback matching."
       ]
     ],
     "links": [
@@ -18360,8 +18727,8 @@
         "Expose the least certain predicted interval so local recognition problems remain visible even in a readable transcript."
       ],
       [
-        "以 0–1 小数显示；没有带有效分数的预测段时显示缺失，不用 0 代替。此值不是整条录音平均分。",
-        "Display a decimal from 0 to 1. Show missing when no predicted segment has a valid score, not zero. The value is not the mean confidence of the recording."
+        "以 0–1 小数显示；没有带有效分数的预测段时显示缺失，不用 0 代替。例如 [null, 0, 0.94, null] 只有 2/4 段有分，最低 0；四段全缺时显示 —。",
+        "Display a decimal from 0 to 1. Show missing when no predicted segment has a valid score, not zero. For [null, 0, 0.94, null], 2/4 segments are scored and the minimum is zero. If all four are missing, show a dash."
       ],
       [
         "Sample.min_seg_conf（可空数值）取当前预测片段内有限且在 0–1 范围的 confidence 最小值；更新预测层时重算。参考段不参与。",
@@ -20048,8 +20415,8 @@
         "Narrow the current subset by speaker, noise or error type, then open a recording with comparable reference and prediction segments. Each row shows scores for the entire recording. Filtering does not rescore the selected intervals."
       ],
       [
-        "生产查询应先限定有权读取的版本和成员。字符错误率用替换、删除和插入次数之和除以参考字符数。说话人分离错误率以参考说话人秒为分母，累计漏报、多报和身份错配的说话人秒；直接比较固定身份标识，不做最佳重排，不给边界留宽限时间。若两名参考说话人同时说一秒，分母增加两说话人秒。",
-        "Query only members the reviewer may read in this version. Character error rate divides substitutions, deletions and insertions by the reference character count. Diarization error rate divides missed, extra and misassigned speaker time by reference speaker time. Compare fixed speaker IDs without remapping or a boundary tolerance. One second with two distinct reference speakers contributes two speaker-seconds to the denominator."
+        "生产查询应先限定有权读取的版本和成员。字符错误率用替换、删除和插入次数之和除以参考字符数。说话人分离错误率以参考说话人秒为分母，累计漏报、多报和身份错配的说话人秒；直接比较固定身份标识，不做最佳重排，不给边界留宽限时间。任一侧有段缺角色，DER 显示 —。若两名参考说话人同时说一秒，分母增加两说话人秒。",
+        "Query only members the reviewer may read in this version. Character error rate divides substitutions, deletions and insertions by the reference character count. Diarization error rate divides missed, extra and misassigned speaker time by reference speaker time. Compare fixed speaker IDs without remapping or a boundary tolerance. DER is unavailable if any segment in either layer lacks a speaker. One second with two distinct reference speakers contributes two speaker-seconds to the denominator."
       ],
       [
         "对应分母为零时不显示零分；没有可对照的参考段时，该成员不列入分段统计，仍可回到浏览页检查原件。验收时从统计行打开录音，核对成员编号和两项分数；关闭后原筛选保留，查看口径不应打开录音或触发播放。",
@@ -20084,8 +20451,12 @@
         "Enable by default to show edits between prediction and reference. Disabling keeps reference segments and playback position intact. Re-enabling shows the current recording’s comparison without modifying either transcript."
       ],
       [
-        "audio_000001 的参考为“订单”，预测为“定单”。整条录音去标点后 41 字，一次替换，CER 为 1/41。首段晚起 0.42 秒、第二段说话人错配 2.4385 秒，在 8.9979 参考说话人秒中占 31.77%；这解释 DER，不是第二个错字。参考字数或参考说话人时长为零时，相应比率无定义。",
-        "In audio_000001, the reference reads 订单 and the model writes 定单. One substitution over 41 reference characters after punctuation removal gives a CER of 1/41. The first segment starts 0.42 s late and the second assigns 2.4385 s to the wrong speaker. Those intervals account for 31.77% of the 8.9979 reference speaker-seconds; they explain DER, not another character error. A zero reference character count or zero reference speaker duration leaves the corresponding rate undefined."
+        "段数相等、段 ID 非空且唯一、同序且对应时间相交才逐段比。参考四段而预测三段时，分别读两套时间和全文。不能按段号判替换；全文字误仍可统计，不能可靠归给某位说话人时不作归因。",
+        "Compare individually only with equal counts, unique nonempty IDs in order and overlapping paired intervals. With four reference and three predicted segments, inspect each timeline and the complete texts. Segment numbers do not prove substitutions. Recording-wide text errors can still be measured but cannot automatically be assigned to a speaker."
+      ],
+      [
+        "audio_000001 的参考为“订单”，预测为“定单”。整条录音去标点后 41 字，一次替换，CER 为 1/41。仅原始四对四：首段晚起 0.42 秒、第二段说话人错配 2.4385 秒，在 8.9979 参考说话人秒中占 31.77%；这解释 DER，不是第二个错字。任一段无角色则 DER 不适用。参考字数或参考说话人时长为零时，相应比率无定义。",
+        "In audio_000001, the reference reads 订单 and the model writes 定单. One substitution over 41 reference characters after punctuation removal gives a CER of 1/41. On the original four-versus-four timeline only, the first segment starts 0.42 s late and the second assigns 2.4385 s to the wrong speaker. Those intervals account for 31.77% of the 8.9979 reference speaker-seconds; they explain DER, not another character error. Missing speaker IDs on either layer make DER unavailable. A zero reference character count or zero reference speaker duration leaves the corresponding rate undefined."
       ]
     ],
     "links": [
@@ -20148,8 +20519,8 @@
         "Start pre-labeling, binary or score-based curation, vector indexing or random sampling from the current results."
       ],
       [
-        "选择预标注需要管理权限及命中样本；已有勾选时保留，无勾选则带入命中集合。决策策展带入筛选后的标识，索引与抽样各进自己的配置。打开菜单不会执行推理。",
-        "Pre-labeling needs management access and matching rows. Preserve a selection if present; otherwise carry all matches. Decision curation receives filtered IDs, while indexing and sampling open their respective configurations. Merely opening this menu never starts inference."
+        "选择预标注需要管理权限及命中样本；有勾选时只带入勾选项。无勾选时仅在本次配置中使用跨页筛选结果；取消、关闭、返回或提交均不替浏览列表勾选。导入批次需要先勾选。决策策展带入筛选后的标识，索引与抽样各进自己的配置。打开菜单不会执行推理。",
+        "Pre-labeling needs management access and matching rows. Use checked items if present. Otherwise use matches across pages for this configuration only. Cancel, close, back and submit leave the Browse checkboxes unchanged. Import batches require an explicit selection. Decision curation receives filtered IDs, while indexing and sampling open their respective configurations. Merely opening this menu never starts inference."
       ]
     ],
     "links": [
@@ -20157,8 +20528,8 @@
         "BRW-BULK-01",
         "context",
         [
-          "预标注前可跨页确认选择集，避免只处理当前分页。",
-          "Select all matching pages before pre-labeling when the intended scope exceeds one page."
+          "若其他批量操作也要用全部命中项，请在浏览列表显式跨页全选。",
+          "Explicitly select all matching pages in Browse to use them for other bulk actions."
         ]
       ]
     ]
@@ -20692,6 +21063,10 @@
     ],
     "sections": [
       [
+        "在尚未重试的道路 PRE-ROAD-001 核对：固定 48 条，成功 45（含 4 条合法空结果），失败 3。点「仅重试失败 3 条」，本机第二次仅执行 3 个主图字段，成功后 48/48，未新建运行号。费用显示演示未计费；只读案例不会替用户执行这次重试。",
+        "Before retrying Road PRE-ROAD-001, verify 48 fixed items, 45 successes including four valid empty outputs and three failures. Retry 3 failed items processes only three main-image fields on the second attempt. Local success gives 48/48 under the same run ID, and the demo is unbilled. Reading the case does not trigger retry."
+      ],
+      [
         "当前运行中失败或结果无效的项目构成重试候选；有效空结果是成功，不因为没有标注对象就重算。多图片字段任务可能只重试失败字段。",
         "Failed and invalid outputs are retry candidates. A valid empty output is successful and must not be retried just because it has no annotations. A multi-image task can retry individual failed fields."
       ],
@@ -20777,7 +21152,7 @@
         "PRE-CASE-IMAGE",
         "context",
         [
-          "教学案例：从行人原图到检测框",
+          "行人检测：从原图到检测框",
           "Worked example: from a street image to a detection box"
         ]
       ],
@@ -20785,7 +21160,7 @@
         "PRE-CASE-AUDIO",
         "context",
         [
-          "教学案例：从一通电话到两段转写",
+          "电话转写：如何定位到两段原话",
           "Worked example: from one call to two timed transcripts"
         ]
       ]
@@ -20836,12 +21211,12 @@
         "Distinguish classification, detection and transcription jobs that used different fields of the same samples."
       ],
       [
-        "先显示业务任务名称，再显示该次作业选定的输入字段组合；多输入不可只显示第一列。",
-        "Show the business task followed by the input field combination actually selected for this run. Preserve all inputs for composite recipes."
+        "显示任务与实际输入字段组合。转写另列格式要求和成功回件的实际类型。例如允许全文或分段时，同一运行可同时出现仅全文和分段；逐条打开结果可核对。",
+        "Show the task and all selected fields. For speech, separate required format from successful responses. A run allowing either may contain both text-only and segmented results. Inspect each result to check."
       ],
       [
-        "按任务配置中的 taskType 与输入配方解析，不按当前子集默认主字段推断历史输入。",
-        "Resolve the captured task type and input recipe rather than inferring historical inputs from the current subset default."
+        "按该次任务与输入配方解析，不套用当前子集默认值。失败无可用输出；历史文本未记录格式时明确标未知，不补时间、说话人或分数。",
+        "Use the saved task and recipe, not current defaults. Failures have no usable output. Mark missing historical formats unknown; never add times, speakers or scores."
       ]
     ],
     "links": [
@@ -21180,6 +21555,10 @@
         "Select files, a directory, or one ZIP. Plain text produces one item per file. CSV, JSON, JSONL and Parquet produce one item per record."
       ],
       [
+        "单独选择 note.txt，内容即使是 0 0.5 0.5 0.2 0.3，逐文件预览也应保留完整文本，不生成检测框或附件占位。选择同批图片、标签及类别表并声明检测格式后，才按检测任务读取这些数字。",
+        "Choose note.txt alone with the contents 0 0.5 0.5 0.2 0.3: the file preview retains literal text, not a box or attachment placeholder. Interpret those numbers as detection coordinates only when the detection package supplies images, labels and class names."
+      ],
+      [
         "第一步点击本地来源后选择文件或文件夹，读取后核对识别结果。选择来源本身不写入草稿；已有读取或映射工作时，按向导的更换来源确认处理，不能把旧预览作为新来源的校验结果。",
         "Select files or a folder first, then review detected structure. Choosing a source writes no draft rows. If a read or mapping already exists, use the source-change confirmation and never treat the old preview as validation of the new source."
       ]
@@ -21197,7 +21576,7 @@
         "IMP-CASE-YOLO",
         "context",
         [
-          "教学案例：把图片和标签导成一条数据",
+          "数据导入：把图片和标签配成一条样本",
           "Worked example: import an image and its label as one item"
         ]
       ]
@@ -21610,8 +21989,8 @@
     ],
     "sections": [
       [
-        "道路主图正式检测任务中，核实红车后将 043 排除；确认需要复查的 044、046，分别写理由并保存。勾选三条，筛选内选中 3，跳过 1，名单只有 044、046。待复核、排除、送修或已有回件不进入新批。切换筛选会改变本次可选范围，不会扩张旧批。",
-        "In a formal road detection run on the main image, exclude 043 after checking its red car. Save separate reasons for confirming 044 and 046. Select all three: three in filter, one skipped and only 044 and 046 in the batch. Pending, excluded, held or returned items stay out. Changing filters affects new selections only."
+        "从难例库记下 044、046 的来源任务号，在该正式检测任务的结果中展开“精标交接”；概览 → 外部生态交接 → 导出精标数据进入通用导出页；选择子集全部才按 day 的 240 条另行导出。道路主图正式检测任务中，核实红车后将 043 排除；确认需要复查的 044、046，分别写理由并保存。勾选三条，筛选内选中 3，跳过 1，名单只有 044、046。待复核、排除、送修或已有回件不进入新批。切换筛选会改变本次可选范围，不会扩张旧批。",
+        "Find 044 and 046 in the library, follow their source run and expand Labeling on its results. Overview → External labeling → Export for labeling opens the dataset export page; choosing the whole day subset exports its 240 members separately. In a formal road detection run on the main image, exclude 043 after checking its red car. Save separate reasons for confirming 044 and 046. Select all three: three in filter, one skipped and only 044 and 046 in the batch. Pending, excluded, held or returned items stay out. Changing filters affects new selections only."
       ],
       [
         "需要可管理草稿、运行和导出权限。生成时核对修订，固定 batch_id、run_id、父版本、子集、划分、本体和每行 item_id、revision、asset、note。交付的是引用，另给接收方原图访问权；下载不说明外部已收。重新下载沿用本机原批次，重复生成则是新批。",
@@ -22046,8 +22425,8 @@
         "For interactive cases ask which requirement failed in this attempt. Select the bound environment and Agent version, members, repeats and end-state, reply or process rules. Events, scores and hits belong to a single run, attempt and item revision. A successful reply from a different attempt cannot supply missing trace evidence."
       ],
       [
-        "打开该次轨迹，对照失败步骤、规则和证据引用。缺轨迹使依赖过程的规则不可判，不抹掉有独立证据的终态命中；环境或评分器错误不是 Agent 业务错误。试跑、破损记录及无已证实命中的尝试不能确认为真难例。人工确认附理由，送修或排除改走相应去向。",
-        "Open the trace and inspect the failed step, rule and evidence references. Missing events leave process rules undetermined without erasing an independently evidenced end-state hit. An environment or scorer error does not prove Agent failure. Trials, damaged records and attempts without evidenced failure cannot be confirmed. Record a reason to confirm, refer for correction or exclude."
+        "seed 17 下 first-refund@3 的 seq=1 是 reset，seq=2 查列表，seq=3 读旧单，是第二次工具调用；seq=4 才读新单。打开该次轨迹，对照失败步骤、规则和证据引用。缺轨迹使依赖过程的规则不可判，不抹掉有独立证据的终态命中；环境或评分器错误不是 Agent 业务错误。试跑、破损记录及无已证实命中的尝试不能确认为真难例。人工确认附理由，送修或排除改走相应去向。",
+        "At seed 17, first-refund@3 starts with reset (seq=1), lists refunds (seq=2) and reads the old refund on its second tool call (seq=3). The new refund is read at seq=4. Open the trace and inspect the failed step, rule and evidence references. Missing events leave process rules undetermined without erasing an independently evidenced end-state hit. An environment or scorer error does not prove Agent failure. Trials, damaged records and attempts without evidenced failure cannot be confirmed. Record a reason to confirm, refer for correction or exclude."
       ],
       [
         "另存复评在同一尝试上追加评分，保留原评分；复测则另起有关联的运行。重新评分本身不等于人已确认；两次尝试也不能使库内同一样本出现两行。",
@@ -22510,6 +22889,10 @@
     ],
     "sections": [
       [
+        "north/A.jpg 与 south/A.jpg 同时出现时，仅写 file_name=A.jpg 不得任取其一；修为完整相对路径后再解析。image_id 解决框到清单行的关系，不能代替清单行到物理原图的路径。",
+        "With north/A.jpg and south/A.jpg, a bare file_name=A.jpg is ambiguous. Supply the exact relative path and reread. image_id links boxes to manifest rows; it does not resolve an ambiguous physical image path."
+      ],
+      [
         "以 images 中每个图像为一条、用 image_id 关联标注和类别。用源宽高转换边界框；图片即使含多个框也只产生一条图像样本。",
         "Create one row per images entry, joining annotations by image_id and resolving categories. Convert boxes using source dimensions; multiple boxes on one image still form one image row."
       ],
@@ -22563,7 +22946,7 @@
         "IMP-CASE-YOLO",
         "context",
         [
-          "教学案例：把图片和标签导成一条数据",
+          "数据导入：把图片和标签配成一条样本",
           "Worked example: import an image and its label as one item"
         ]
       ]
@@ -22805,6 +23188,10 @@
       "Import de-identified DICOM series"
     ],
     "sections": [
+      [
+        "同一 UID 的 0002.dcm 和 0001.dcm 按 InstanceNumber 排序并关联报告。仅提供 findings.csv 而没有切片，物理包沙盘也不能产出空序列。",
+        "Sort 0002.dcm and 0001.dcm within one UID by InstanceNumber and attach the matching report. A findings.csv with no DICOM slices cannot produce an empty series in the package sandbox."
+      ],
       [
         "两份合成 DICOM 的 SeriesInstanceUID 都是 2.25.42，映射预览出现一条序列、两个来源路径。不能按文件数宣称成功两条。",
         "Two synthetic DICOM instances sharing SeriesInstanceUID 2.25.42 produced one series with two input paths. Two source files do not mean two successful rows."
@@ -23394,8 +23781,8 @@
         "Ratio allocation covers every member of the writable draft subset. Move Selected acts only on the selection. Filter-based allocation also requires a destination for nonmatches."
       ],
       [
-        "从划分配置底部进入时入口会清空现有选择名单，不能假定当前已选仍有效。发布版本不能提交。",
-        "The entry from split settings clears an existing selection. Do not assume a prior selection is still available. Published versions cannot be submitted."
+        "手动选择会带入仍属于当前子集的浏览勾选项，也可按成员 ID 查找并增减。道路 day 有 240 条，只勾一条仍应预览全部 240 条的保存后分布。",
+        "Manual selection starts with the current Browse selection in this subset. Search by ID to add or remove members. Selecting one item in road day must still preview the final distribution across all 240."
       ]
     ],
     "links": [
@@ -23413,17 +23800,17 @@
     "id": "R2-ALLOC-RATIO",
     "archetype": "field",
     "title": [
-      "给两个划分分配比例与可复现顺序",
-      "Specify split ratios and reproducible ordering"
+      "自动划分：按训练、验证、测试比例分配整个子集",
+      "Automatic split allocation: training, validation and test percentages"
     ],
     "sections": [
       [
-        "两项比例均为正数、最多两位小数、合计 100；随机种子为 0 到 2147483647 的整数。预览先分配整数，剩余名额按余数大小、同余数按划分名分配。",
-        "Enter two positive percentages, at most two decimal places, totaling 100. The seed is an integer from 0 to 2147483647. Allocate integer counts first, then assign remaining seats by fractional remainder, breaking ties by split name."
+        "全量重分默认 80% / 10% / 10%，非负百分比合计须为 100%。固定测试集时改填其余目标的相对权重，无需凑足 100。各项最多两位小数；种子为 0 至 2147483647 的整数。目标先取整，余量按小数余数、同余按目标显示顺序分配。",
+        "Full reassignment defaults to 80% / 10% / 10%; nonnegative percentages must total 100%. With a fixed test set enter relative weights for the remaining splits. They need not sum to 100. Use up to two decimals and an integer seed of 0–2147483647. Floor targets and assign remaining seats by remainder, breaking ties by target order."
       ],
       [
-        "例如 1,200 条按 75:25 应显示 900 与 300；修改比例或种子后须重新预览。本演示不证明并发写入的生产事务隔离。",
-        "For 1,200 members, 75:25 should preview 900 and 300. A new ratio or seed requires a new preview. The demo does not establish production transaction isolation."
+        "道路 day 240 条解除测试集固定、不开分组时，全量目标为 192 / 24 / 24。同一名单、配置、种子可重现去向；改比例、种子、分组、分层或固定选项后原预览失效。",
+        "With road day’s 240 members unlocked and no grouping, full reassignment targets 192 / 24 / 24. The same input, settings and seed reproduce membership. Changing weights, seed, grouping, stratification or the test lock discards the preview."
       ]
     ],
     "links": [
@@ -23433,6 +23820,118 @@
         [
           "比例本身不移动成员。",
           "Editing percentages does not move members."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "R2-ALLOC-STANDARD",
+    "archetype": "field",
+    "title": [
+      "补齐缺少的标准划分或仅用现有划分",
+      "Add missing standard splits or keep existing splits"
+    ],
+    "sections": [
+      [
+        "train、val、test 已齐时复用 val，不额外创建 validation。自定义划分保留名称和 ID，默认权重为零。若缺少标准用途，必须明确勾选补齐，或只用已有划分并自行配平。",
+        "A train / val / test subset reuses val without adding validation. Custom split names and IDs remain intact and start with zero weight. If a standard role is missing, explicitly add it or use existing splits and adjust their weights."
+      ],
+      [
+        "例如只有 archive 时，勾选补齐再取消预览，archive 仍是唯一划分。确认才随成员和规则一次保存新增划分；多个划分争用同一用途时先在设置核对，不能覆盖原名单。",
+        "For an archive-only subset, choosing to add the standard splits and cancelling the preview leaves archive alone. Confirmation saves new splits, membership and rule together. If standard roles are ambiguous, review split names before proportional allocation."
+      ]
+    ],
+    "links": [
+      [
+        "R2-ALLOC-COMMIT",
+        "opens",
+        [
+          "确认草稿写入时才建立划分。",
+          "Create splits only on confirmed draft save."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "R2-ALLOC-LOCK",
+    "archetype": "field",
+    "title": [
+      "固定现有测试集，保护独立评测名单",
+      "Fix existing test membership for independent evaluation"
+    ],
+    "sections": [
+      [
+        "有测试成员时默认固定：测试框只读，显示实际数量及其占全子集比例，不填写测试权重。道路 day 显示 48 条、占 20%；剩余 192 条按 80:10 得 171 / 21。改为 8:2 得 154 / 38，原 48 个测试 ID 不变。",
+        "Lock existing test members by default. The read-only test field shows its actual count and share of the subset and takes no weight. Road day shows 48 members, 20%. Weights of 80:10 split the remaining 192 into 171 / 21; 8:2 gives 154 / 38 with the same 48 test IDs."
+      ],
+      [
+        "解除固定才按全子集计算测试目标。把含 test 与非 test 的同一来源保持在一起，与固定名单冲突时应点名来源并阻止预览；不可静默扩大测试集。",
+        "Unlocking lets the whole subset determine the test target. A group containing both test and non-test members conflicts with a fixed test list. Name the source and block preview instead of expanding the test set."
+      ]
+    ],
+    "links": [
+      [
+        "R2-ALLOC-GROUP",
+        "context",
+        [
+          "核对同组与固定名单的边界。",
+          "Check the group boundary against the frozen list."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "R2-ALLOC-GROUP",
+    "archetype": "field",
+    "title": [
+      "同源不拆：按字段保留完整分组，检查目标偏差",
+      "Grouped allocation: keep source groups intact and inspect quota differences"
+    ],
+    "sections": [
+      [
+        "选择本子集有实际标量值的字段；同值成员归入同一划分。若参与行缺值或是数组、对象，不可生成可保存预览。整个来源组不可拆开凑比例。",
+        "Choose a scalar field present in the subset. Equal values stay in one split. A missing value, array or object on a participating row blocks a committable preview. Keep the source group intact even if it exceeds its target."
+      ],
+      [
+        "道路 day 全部 240 条的 source 相同。解除测试固定并按 source 分组，全组应去同一个划分；逐条核对来源，检查实际与目标差值及空集警示，再决定是否保存。",
+        "All 240 road day members share a source. Unlock test and group by source: the entire group should have one destination. Inspect member sources, differences and empty-split warnings before saving."
+      ]
+    ],
+    "links": [
+      [
+        "R2-ALLOC-PRE",
+        "opens",
+        [
+          "整组约束可能令目标数和实际数不同。",
+          "Whole groups can make actual counts differ from targets."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "R2-ALLOC-STRATA",
+    "archetype": "field",
+    "title": [
+      "分层划分：按 weather 等类别字段平衡各划分",
+      "Stratified allocation: balance splits by weather or another category"
+    ],
+    "sections": [
+      [
+        "从本子集实际标量字段选一列，尽量让不同划分覆盖其类别。可另选同组字段，但两个字段不能相同。已经固定的测试名单不因类别分布而变动。",
+        "Choose one scalar column to balance category coverage. A different grouping field may be combined with it. The frozen test list does not change to satisfy category balance."
+      ],
+      [
+        "道路 day 选 weather，预览逐行列出晴天、阴天、雨天，各行显示该天气总数与每个划分实际数。兼顾完整来源组或遇到少数类时不承诺严格均匀；以实际交叉统计为准。",
+        "For road day, choosing weather produces a row each for sunny, cloudy and rainy samples, with totals and actual counts per split. Rare classes or indivisible groups can prevent exact balance; review the cross-tab."
+      ]
+    ],
+    "links": [
+      [
+        "R2-ALLOC-PRE",
+        "opens",
+        [
+          "核对按类别的实际分配量。",
+          "Inspect the actual allocation by category."
         ]
       ]
     ]
@@ -23478,8 +23977,8 @@
         "Invalid percentages, missing destinations or an empty selection in Selected mode must produce an explanation rather than a committable preview. Preview changes no membership."
       ],
       [
-        "核对对象是整个参与范围，不限当前浏览页；确认前应能看到版本、子集、数量及分配方式。",
-        "Verify the full participating scope, not just the visible Browse page. Show the version, subset, count and allocation mode before commitment."
+        "实际数始终汇总保存后的全子集；手选未动成员计回原划分，待解决冲突另计。比例模式逐划分比较原数、目标、实际、差值，并列出受影响数、空集及可搜索的逐成员去向。能唯一识别测试集时，列出移入和移出条数；即使移入和移出各一张、总数不变，也需核对是否更换了验收样本。取消预览不动草稿。",
+        "After counts cover the entire subset. Unselected members stay in their original splits and unresolved conflicts are listed separately. For ratios compare before, target, after and differences, inspect the moved count, empty splits and searchable per-member destinations. Where the test split is unambiguous, show entries and exits. Even a one-for-one swap changes the benchmark. Cancelling changes no draft data."
       ]
     ],
     "links": [
@@ -23502,12 +24001,12 @@
     ],
     "sections": [
       [
-        "确认使用预览时固定的版本、修订、原成员及其归属和目标映射。待选成员全部有唯一归属、仍有管理权且草稿可写才可保存；没有变化的行不处理。",
-        "Confirm the version, revision, source memberships and destination mapping captured at preview. Save only when every conflict has a unique destination and the draft remains manageable and writable. Leave unchanged rows alone."
+        "确认时检查版本、草稿修订、管理权限和变动成员的审查状态。仅写有变化的成员位置；把明确选择新增的划分与本次规则、分布、名单、历史记录一起保存到草稿。原子集字段、其他子集、已发布快照和已有记录保留。",
+        "Confirmation rechecks version, draft revision, management rights and review holds on affected members. Save only changed positions. Save explicitly requested new splits, allocation rule, distribution and member list in the same draft transaction. Preserve existing subset fields, other subsets, releases and earlier records."
       ],
       [
-        "预览后在另一会话移动一个成员，旧预览应整批拒绝，保留另一会话写入；重新加载并预览才可继续。历史发布版与已固定名单不随草稿分配变化。",
-        "Move a member in another session after preview. Reject the original submission as a whole and preserve the other write. Reload and preview again before continuing. Published releases and fixed lists retain their membership."
+        "在另一页先保存或发布，再确认旧预览应整批拒绝；撤销管理权同样不能写。无移动且无待补齐划分时不追加记录。成功后刷新同版本和子集，在已保存的分配规则中核对逐成员去向。",
+        "Another page saving or publishing first must invalidate the whole submission; revoked management access also blocks it. No moves and no new splits means no history entry. After success, reload the version and subset and inspect individual destinations in Saved allocation rules."
       ]
     ],
     "links": [
@@ -23517,6 +24016,34 @@
         [
           "移动成员与删除划分是两个不同动作。",
           "Moving members and deleting a split are separate actions."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "R2-ALLOC-HISTORY",
+    "archetype": "workflow",
+    "title": [
+      "回看草稿已保存的分配规则和成员去向",
+      "Review saved draft allocation rules and destinations"
+    ],
+    "sections": [
+      [
+        "确认后保留该次方法、范围、修订、目标数、实际数、受影响条数和逐成员去向。比例模式另存算法版本、权重、种子、测试固定、分组、分层及类别统计；视图模式保留来源条件、命中名单和冲突选择。",
+        "On confirmation save the method, scope, reviewed revision, target and actual counts, number moved and per-member destinations. Ratio records also capture the algorithm version, weights, seed, test lock, groups, category field and cross-tab. View records include source conditions, matching IDs and conflict choices."
+      ],
+      [
+        "刷新再进同版本和子集，按保存时间选择一条记录，按成员 ID 对照当时去向。取消、无任何成员或结构变化的预览、失效提交均不应追加记录或替换已有元数据。",
+        "Refresh, reopen the same version and subset, select a saved time and look up a member’s destination then. Cancellation, a no-change preview or a rejected write cannot append history or replace existing metadata."
+      ]
+    ],
+    "links": [
+      [
+        "R2-ALLOC-COMMIT",
+        "source",
+        [
+          "记录来自成功的同一次草稿提交。",
+          "The record comes from the successful draft save."
         ]
       ]
     ]
@@ -25178,8 +25705,8 @@
         "The demo clip_pairs membership lacks the input signatures required by the builder for reuse. Coverage does not prove persisted vectors, and new vectors are not search matches."
       ],
       [
-        "若覆盖 80/200 而参考本身无向量，不能把这 80 条当作近邻；先补参考。参考已覆盖时也只在被覆盖且满足其他条件的人群中排名。 相似检索教学中用 T06 作参考，选标题 / v1：6 张命中，排除参考后 5 张都有向量，但 T06 缺向量，尚未计算相似度或生成名单。补齐后沿用原参考、字段、模型、关键词和返回上限。参考有效且没有候选时才记为空候选；若只是部分候选缺向量，已有向量的照常排名，其余单列为未评分。",
-        "With coverage of 80/200 but no vector for the reference, the 80 are not neighbors. Prepare the reference first. If covered, rank only covered candidates meeting the other conditions. In the similarity lesson, use T06 with title/v1: six tickets match and five other tickets have vectors, but T06 lacks one. No scores or result list exist yet. Fill its vector and resume with the same reference, fields, model, keyword and limit. With a valid reference, no candidates is a completed empty query. If only some candidates lack vectors, rank the covered ones and mark the rest as unscored."
+        "若覆盖 80/200 而参考本身无向量，不能把这 80 条当作近邻；先补参考。参考已覆盖时也只在被覆盖且满足其他条件的人群中排名。 相似检索案例中用 T06 作参考，选标题 / v1：6 张命中，排除参考后 5 张都有向量，但 T06 缺向量，尚未计算相似度或生成名单。补齐后沿用原参考、字段、模型、关键词和返回上限。参考有效且没有候选时才记为空候选；若只是部分候选缺向量，已有向量的照常排名，其余单列为未评分。",
+        "With coverage of 80/200 but no vector for the reference, the 80 are not neighbors. Prepare the reference first. If covered, rank only covered candidates meeting the other conditions. In the similarity search example, use T06 with title/v1: six tickets match and five other tickets have vectors, but T06 lacks one. No scores or result list exist yet. Fill its vector and resume with the same reference, fields, model, keyword and limit. With a valid reference, no candidates is a completed empty query. If only some candidates lack vectors, rank the covered ones and mark the rest as unscored."
       ]
     ],
     "links": [
@@ -25595,13 +26122,13 @@
     "id": "PRE-CASE-IMAGE",
     "archetype": "workflow",
     "title": [
-      "教学案例：从行人原图到检测框",
+      "行人检测：从原图到检测框",
       "Worked example: from a street image to a detection box"
     ],
     "sections": [
       [
-        "教学示例 I01：front_image 引用 street.jpg@v3。原件是本页可看的合成街景，按显示方向解码为 1280 × 720 像素。单图无需列表序号；输入是列表时另保留 resourceIndex。教学编号和原回包均为手写，没有线上模型调用。",
-        "Teaching fixture I01: front_image refers to street.jpg@v3, the synthetic street scene shown here, decoded upright at 1280 × 720 pixels. A single image needs no list index; a list result also retains resourceIndex. IDs and raw responses are illustrative; no online model was called."
+        "街景样本 I01：front_image 引用 street.jpg@v3。原件是本页可看的合成街景，按显示方向解码为 1280 × 720 像素。单图无需列表序号；输入是列表时另保留 resourceIndex。编号和模型响应均为示例。",
+        "Street image I01: front_image refers to street.jpg@v3, the synthetic street scene shown here, decoded upright at 1280 × 720 pixels. A single image needs no list index; a list result also retains resourceIndex. IDs and raw responses are illustrative; no online model was called."
       ],
       [
         "样例 detector-A@2 返回 person、0.94 和 [0.50,0.50,0.25,0.50]。模型契约规定这是相对整张原图的中心 x、中心 y、宽、高；没有裁剪或补边。中心 (640,360)，框宽 320、高 360，像素角点为 (480,180) 到 (800,540)。坐标解释来自模型适配，类别解释来自项目映射。",
@@ -25664,8 +26191,8 @@
         "When the evidence is missing"
       ],
       [
-        "本次确认的映射快照（教学）",
-        "Confirmed mapping snapshot (teaching example)"
+        "示例批次的映射快照",
+        "Mapping snapshot for this example"
       ]
     ]
   },
@@ -25673,24 +26200,24 @@
     "id": "PRE-CASE-AUDIO",
     "archetype": "workflow",
     "title": [
-      "教学案例：从一通电话到两段转写",
+      "电话转写：如何定位到两段原话",
       "Worked example: from one call to two timed transcripts"
     ],
     "sections": [
       [
-        "教学示例 A01：recording 引用 call.wav@v2，一段 12 秒的本地合成语音，包含“您好。”和“我想改地址。”。任务要逐段文字与原录音起止时间，不限定词汇、角色或类别；本体为空。可选带时间戳的 ASR，或先切分再逐段转写。本页没有向服务发送录音。",
-        "Teaching fixture A01: recording refers to call.wav@v2, a 12-second locally synthesized voice recording saying “Hello” and “I want to change my address” in Mandarin. The task needs text and boundaries on the original clock; vocabulary and roles are unrestricted, so no ontology is selected. Use timestamped ASR or segment first and transcribe each clip. This page sends no audio to a service."
+        "通话样本 A01：recording 引用 call.wav@v2，一段 12 秒的本地合成语音，包含“您好。”和“我想改地址。”。任务要逐段文字与原录音起止时间，不限定词汇、角色或类别；本体为空。可选带时间戳的 ASR，或先切分再逐段转写。本页没有向服务发送录音。",
+        "Sample call A01: recording refers to call.wav@v2, a 12-second locally synthesized voice recording saying “Hello” and “I want to change my address” in Mandarin. The task needs text and boundaries on the original clock; vocabulary and roles are unrestricted, so no ontology is selected. Use timestamped ASR or segment first and transcribe each clip. This page sends no audio to a service."
       ],
       [
         "手写 ASR 回包以切块起点为零，单位秒。C1 从原录音 0.00 秒起，返回 1.20–3.40；C2 从 5.00 秒起，返回 0.10–2.00。把 C2 偏移加回，得到 5.10–7.00。纯切分只给边界；clips 的 startSeconds / endSeconds 是片段引用，不能据此补出转写。",
         "In the handwritten ASR responses, seconds start at each chunk boundary. C1 begins at original time 0.00 and returns 1.20–3.40; C2 begins at 5.00 and returns 0.10–2.00. Adding the C2 offset gives 5.10–7.00 on the source. Segmentation alone yields boundaries: startSeconds / endSeconds in clips are references and provide no words."
       ],
       [
-        "适配原子 time_segment 使用 start_sec / end_sec（秒）和 text；转写任务结果使用 segments[].start / end（秒）及 text。若另经导入生成标注字段，segments 类型的 items[] 才写 start_ms / end_ms（毫秒）：1200–3400、5100–7000。一个样本、两个不重叠片段，合计 4.10 秒；原件仍为 12 秒。",
-        "The time_segment atom uses start_sec / end_sec (seconds) and text. The transcription job uses segments[].start / end (seconds) and text. A separately imported segments annotation field uses items[] with start_ms / end_ms (milliseconds): 1200–3400 and 5100–7000. One sample contains two non-overlapping segments totaling 4.10 seconds; the source is still 12 seconds long."
+        "适配原子 time_segment 使用 start_sec / end_sec（秒）和 text；转写任务结果使用 segments[].start_sec / end_sec（秒）及 text。speaker、confidence 只在原响应提供时写入；仅全文用 audio.asr_text.v1，不补时间。若另经导入生成标注字段，segments 类型的 items[] 才写 start_ms / end_ms（毫秒）：1200–3400、5100–7000。一个样本、两个不重叠片段，合计 4.10 秒；原件仍为 12 秒。",
+        "The time_segment atom uses start_sec / end_sec (seconds) and text. The transcription job uses segments[].start_sec / end_sec (seconds) and text. Preserve speaker and confidence only when supplied. Text alone uses audio.asr_text.v1 without timestamps. A separately imported segments annotation field uses items[] with start_ms / end_ms (milliseconds): 1200–3400 and 5100–7000. One sample contains two non-overlapping segments totaling 4.10 seconds; the source is still 12 seconds long."
       ],
       [
-        "在上方选第二段，可从同一份原录音 5.10 秒听到 7.00 秒。教学来源为 R02、asr-B@4、两块输入的偏移和原回包；转写原话不随界面语言改变。若人工改字，另留引用该原段与原修订的审核记录；本例不保存人工决定。",
+        "在上方选第二段，可从同一份原录音 5.10 秒听到 7.00 秒。可追溯到 R02、asr-B@4、两块输入的偏移和原回包；转写原话不随界面语言改变。若人工改字，另留引用该原段与原修订的审核记录；本例不保存人工决定。",
         "Play the second segment above to hear 5.10–7.00 on the same source recording. The example traces to R02, asr-B@4, both chunk offsets and their raw replies. The recorded Mandarin words are unchanged across UI languages. A human correction would cite the original segment and revision in a separate review; this example saves no decision."
       ],
       [
@@ -25751,12 +26278,12 @@
     "id": "IMP-CASE-YOLO",
     "archetype": "workflow",
     "title": [
-      "教学案例：把图片和标签导成一条数据",
+      "数据导入：把图片和标签配成一条样本",
       "Worked example: import an image and its label as one item"
     ],
     "sections": [
       [
-        "教学批次 J01 提供 images/a.jpg（与行人案例原图相同的字节）、labels/a.txt 及类别声明 0=person。两份数据文件按 images/→labels/、保留嵌套路径、替换扩展名来配对；类别表是解释依据，不另成样本。不能只按文件名 a 配对。",
+        "导入批次 J01 提供 images/a.jpg（与行人案例原图相同的字节）、labels/a.txt 及类别声明 0=person。两份数据文件按 images/→labels/、保留嵌套路径、替换扩展名来配对；类别表是解释依据，不另成样本。不能只按文件名 a 配对。",
         "Example batch J01 supplies images/a.jpg (the same bytes as the street image), labels/a.txt and the class declaration 0=person. Pair the two data files by replacing images/ with labels/, preserving subdirectories and replacing the extension. The class declaration is metadata, not another sample. The basename a alone cannot identify a pair."
       ],
       [
@@ -25828,8 +26355,8 @@
         "Missing file, empty file and missing class table"
       ],
       [
-        "本次确认的映射快照（教学）",
-        "Confirmed mapping snapshot (teaching example)"
+        "示例批次的映射快照",
+        "Mapping snapshot for this example"
       ]
     ]
   },
@@ -25869,6 +26396,10 @@
       "Choose a sample package layout"
     ],
     "sections": [
+      [
+        "双机位 episode 需要动作表和两路不同相机原件；重复同一路视频不能凑成两路。共享分片时保留每条轨迹的相机时间区间与动作索引。CT 按 UID 聚合切片、按序号排序，只有报告不能生成序列。",
+        "A two-camera episode requires an action table and two distinct camera sources. Repeating one video cannot satisfy both slots. Keep camera time ranges and action indices when shards are shared. CT groups slices by series UID and sorts by instance number; a report alone cannot produce a series."
+      ],
       [
         "在导入沙盘选择一种格式，比较同一批文件靠什么键成条。SQL 模板展示只读连接；MCAP 模板展示按主题和时间整理消息。选择模板只换示例和待预检输入，不上传、不建立作业。",
         "Choose a format in Package pairing to see how files form records. The SQL example shows a read-only connection; the MCAP example groups messages by topic and time. Selecting a template replaces the example and preflight input without uploading files or creating a job."
@@ -28334,8 +28865,8 @@
         "Group supported input modalities and output types on opposite sides of a direction marker. Supported alternatives do not imply every call returns every type."
       ],
       [
-        "读取当前连接生效的能力描述。实际请求必须同时满足输入和任务契约，不能只按模型名称猜测。",
-        "Read the effective capability description. Requests must satisfy both input and task contracts rather than relying on the model name."
+        "读取当前连接生效的能力描述。实际请求必须同时满足输入和任务契约，不能只按模型名称猜测。语音转写需 audio 输入，open_text 只承接全文；要求片段时需 time_segment。",
+        "Read the effective capability description. Requests must satisfy both input and task contracts rather than relying on the model name. ASR needs audio input. open_text supplies text only; timed results require time_segment."
       ]
     ],
     "links": [
@@ -35396,12 +35927,8 @@
     ],
     "sections": [
       [
-        "展开“失败交付示例”，在所示版本按交付顺序输入样本 ID。保存时为这一次选择分配任务号；先下载清单，才能把事后生成的文件与故障前的选择作比较。",
-        "Expand Failed delivery example and enter sample IDs in the order you want to receive them. Saving assigns a job number to this selection. Keep the receipt so you can compare the eventual output against evidence that predates the failure."
-      ],
-      [
-        "校验空间导出权、版本读权以及每个 ID 的存在性；空输入或重复、未知 ID 不保存。生产环境应在提交导出时持久化空间、数据集、版本、格式、有序名单、任务号和创建时间，按这些字段计算摘要。示例将同一清单保存在本机并下载；相同 ID 换序应得到不同的输入。",
-        "Check workspace export and version read access, and reject empty, duplicate or unknown IDs. At submission the production service should retain the workspace, dataset, version, format, ordered IDs, job number and creation time, and hash that record. This example stores the record locally and downloads a copy. Reordering the same IDs must change the captured input."
+        "在交付讲解的“取回原包或重试”中，把 7、2、5 对应的客服样本 ID 按需要排序。点固定名单后，LAB-01 保留此次输入；空、重复及示例之外的编号不会通过。",
+        "In Retrieve or retry, order the Support IDs ending in 7, 2 and 5. Capturing the selection fixes it on LAB-01. Empty, duplicate or unknown sample IDs are rejected."
       ]
     ],
     "links": [
@@ -35409,67 +35936,41 @@
         "EXP-INPUT-FAIL",
         "opens",
         [
-          "确认已留存清单后，才在同一任务上模拟故障。",
-          "Once the receipt is saved, simulate failure for that job."
+          "固定名单后可模拟失败。",
+          "Capture the selection before simulating failure."
         ]
       ]
     ]
   },
   {
     "id": "EXP-INPUT-COPY",
-    "archetype": "entry",
+    "archetype": "field",
     "title": [
-      "取回先前保存的输入清单",
-      "Retrieve the original input receipt"
+      "核对原交付名单",
+      "Check the original delivery list"
     ],
     "sections": [
       [
-        "浏览器没有保留首次下载时，可按原任务号再次下载清单。文件内的版本、有序样本和摘要来自当时保存的记录，重新筛选样本不会改变它。",
-        "If the first download was lost, use the job number to retrieve another copy. The version, ordered samples and digest come from the saved record and stay the same when the browsing selection changes."
-      ],
-      [
-        "生产服务在返回清单前重新校验空间、版本读权与导出权。文件包含输入对象及其 SHA-256；对输入对象的紧凑 UTF-8 JSON 按留存字段顺序计算，结果应与摘要相同。再次下载不生成新任务。",
-        "Before returning a receipt, the service must verify the workspace, version read access and export rights. Hash the compact UTF-8 JSON of the input object in stored field order and compare it with the enclosed SHA-256. Fetching another copy must leave the job count unchanged."
+        "LAB-01 旁显示示例版本和按原顺序排列的样本编号，可与 LAB-02 逐项对照；不下载或存档。",
+        "LAB-01 shows the example version and original order for comparison with LAB-02. It creates no download or archive."
       ]
     ],
-    "links": [
-      [
-        "EXP-INPUT-SAVE",
-        "source",
-        [
-          "这是创建示例时留存的同一份输入。",
-          "The receipt is the one retained when the example was created."
-        ]
-      ]
-    ]
+    "links": []
   },
   {
     "id": "EXP-INPUT-FAIL",
     "archetype": "entry",
     "title": [
-      "模拟清单留存后的交付故障",
-      "Simulate failure after capturing the input"
+      "模拟交付失败",
+      "Simulate a delivery failure"
     ],
     "sections": [
       [
-        "此操作仅为演示。已保存输入的人可在仍有当前空间导出权和来源版本读权时，让选中任务出现失败记录。生产任务应由实际生成服务写入失败原因，不能靠手工模拟确认线上故障。",
-        "This action is for the example. With export and version read access, create a failed delivery for the selected saved input. A real production failure must be recorded by the generating service; a simulated failure provides no evidence about a live job."
-      ],
-      [
-        "执行前重新读取清单、核对摘要；每个任务只建立一条原始失败记录。失败不写交付文件，不改变清单。先确认行内任务号与下载清单相同，然后从失败行重试，比较新号、前序号和最终文件。",
-        "Read back the saved input and verify its digest. Record at most one original failure for that job, with no output file and no change to the receipt. Match the row to the job number in the receipt, then retry from that row and compare the child number, parent number and delivered file."
+        "仅将示例任务 LAB-01 标为失败。按原名单重试显示 LAB-02、前序号与相同顺序。切换步骤或关闭讲解会清除状态；业务文件、审计、真实重试均不改变。",
+        "Mark only LAB-01 as failed in the example. Retrying shows LAB-02, its parent and the same ordered IDs. Leaving the step or closing the walkthrough clears the example state. Business files, audit and actual retries are unchanged."
       ]
     ],
-    "links": [
-      [
-        "EXP-RETRY-01",
-        "opens",
-        [
-          "失败行的后续尝试读取此清单。",
-          "The next attempt reads this captured input."
-        ]
-      ]
-    ]
+    "links": []
   },
   {
     "id": "EXP-LIST-01",
@@ -36244,6 +36745,10 @@
         "Select All features in the demo console to see the knowledge workbench on the enterprise delivery dataset overview. To extract the manuals, read the file of each retained member in the manuals subset of this version. Even from the receipts tab, the parse receipt should name the manuals. Restore a missing manual attachment at its source; do not substitute a receipt."
       ],
       [
+        "零件验收规范的“电源模块”单元格内还含“电压｜24 V”子表。解析 HTML 必须保留子表，不能只保留外表或通用对象占位文字。",
+        "The Power module cell in the acceptance specification contains a Voltage / 24 V subtable. Preserve that nested table in derived HTML, not just its outer cell or an object placeholder."
+      ],
+      [
         "仅在可运行的草稿、尚无片段时可解析。解析后母文档保留，正文和表格分别写入 parsed_markdown、parsed_html_tables；加密或空附件在回执里列明，不能把一份坏附件当作整批成功。",
         "Parse a writable draft with run permission and no existing chunks. Keep source files and write derived text and tables to parsed_markdown and parsed_html_tables. Report encrypted and missing attachments separately instead of claiming the entire batch succeeded."
       ]
@@ -36268,8 +36773,8 @@
     ],
     "sections": [
       [
-        "展开回执按原件标题显示页数或原因。“可用母文档”仅计无解析错误且尚未被去噪排除的原件，不能用总行数计算成功率。",
-        "Expand the receipt for page counts or reasons by source title. The usable count excludes parsing errors and documents rejected by cleaning; total dataset rows are not the denominator for a parse success claim."
+        "展开回执按原件标题显示解析单元数或失败原因。Word 正文算一个解析单元，不代表物理页数。“可用母文档”只计无解析错误且未被排除的原件。",
+        "Expand the receipt for parsed-part counts or failure reasons by source title. A Word body counts as one parsed part regardless of physical pagination. Usable documents exclude parse failures and cleaning exclusions."
       ],
       [
         "示例中加密 PDF 要求可读取副本，缺附件提示源字段为空。展开或收起不会修复文件、重跑解析或删除原件。",
@@ -36296,8 +36801,8 @@
     ],
     "sections": [
       [
-        "先解析，再对同一批文档执行去噪。保留原有解析错误，检查空白或连续乱码、标题带废止或过期标记，以及前文已出现的相同正文。被排除的文档在回执中说明原因。",
-        "Parse first, then clean that document batch. Preserve parse errors and check for blank or corrupt text, expired or withdrawn titles, and exact text already encountered. Show an exclusion reason per rejected source."
+        "先解析，再对同批文档去噪。保留解析错误，检查空白或连续乱码、标题废止或过期标记；只有已保留的正文才能用于排除后续完全相同的副本。若先读到废止稿、再读到同文有效稿，应保留有效稿。",
+        "Parse first, then clean the batch. Retain parse errors; check blank or corrupt text and expired or withdrawn titles. Only accepted text can exclude a later exact copy. If a withdrawn file precedes a current file with identical text, keep the current one."
       ],
       [
         "去噪只影响候选切片，不移除 manuals 原件。完成后展示切分上限与预览，已生成片段时不允许再改这批文档的取舍。",
@@ -36454,6 +36959,10 @@
       [
         "对已生成片段运行本地检索。用字符与相邻字符构成 128 维归一化向量，按相似度取前三，再比对预期母文档标题和目标词；不是外部模型质量评估。",
         "Run local retrieval over generated chunks. Normalized 128-dimensional character and bigram vectors rank the top three; a hit must match the expected source title and term. This is not an external model evaluation."
+      ],
+      [
+        "展开每道题查看前三位 ID、相似度和首个计分片段；点击候选核对正文与原页。真实运行按未舍入得分排序，完全同分保留片段在当前输入行中的顺序。同题有两个匹配也只计首个。若原件存在但前三无匹配，检查原件取舍、目标词与切分位置。",
+        "Expand a question for the top three IDs, their similarities and the first scoring match. Select a candidate to inspect its text and source. Live runs rank unrounded scores; exact ties preserve input row order. Only the first match counts, even if a second candidate qualifies. If the source exists but the top three miss, check exclusions, expected terms and split positions."
       ],
       [
         "显示命中数/题数、平均相关性及每题结果，未命中按零分计入均值。示例缺少退税制度原件时显示“源文档缺失”；不要求四题全部命中才能下载。",
@@ -37738,6 +38247,10 @@
       [
         "确认组织当前的单点登录接入，并找到管理自己命令行令牌的位置。",
         "Inspect organization sign-on and locate the personal command-line token controls."
+      ],
+      [
+        "私有演示使用本机目录主体，不探测客户 IdP。安全页描述可以配置的认证方式；打开详情或通过本机演示登录，均不能证明真实 OIDC/SAML 会话已经建立。",
+        "The private demo uses local directory identities and does not probe a customer IdP. Security describes configurable authentication methods. Opening the card or signing in locally does not establish a real OIDC or SAML session."
       ],
       [
         "按空间安全权限显示页签。组织身份提供方与个人令牌分开管理；打开状态卡不产生新令牌或修改登录策略。",
@@ -40617,21 +41130,21 @@
     ],
     "sections": [
       [
-        "点击后复查版本可读性。对当前子集和划分取最多 100 条未删除记录，按实际数据计算条数和字节数；展开只预览前两条。",
-        "Recheck version access on click. Return up to 100 undeleted rows in the selected subset and split, count the actual rows and encoded bytes, and preview at most two rows."
+        "在交付讲解中读取第一页，再用返回的游标核对第 2、3 页。固定 240 个示例编号，每页分别为 100、100、40 条。",
+        "In the delivery walkthrough, read the first page and follow its cursor twice. The 240 sample IDs yield pages of 100, 100 and 40."
       ],
       [
-        "成功时新增本地请求 ID，记录操作者、版本、划分和结果，不能将读者记成数据集负责人。权限已失效时不返回数据、不记成功。此操作不调用外部接口。",
-        "Create a local request ID on success and record the caller, version, split and outcome. Do not attribute a reader’s request to the dataset owner. If access has expired, return no data and record no success. No external endpoint is called."
+        "分页示例只在面板中显示编号和游标，不读取当前版本，也不产生请求和审计记录，关闭后重开从第一页开始。实际 SDK、HTTP 示例仍在业务面板。",
+        "The example displays IDs and cursors in memory, reads no active version and writes no request or audit event. Reopening starts over. The business panel still provides SDK and HTTP examples."
       ]
     ],
     "links": [
       [
-        "SET-AUD-07",
+        "PRF-READ-HTTP",
         "context",
         [
-          "空间审阅人可用该请求 ID 对照审计对象和执行结果。",
-          "A workspace auditor can match the request ID to the audited object and outcome."
+          "查看业务请求参数。",
+          "Inspect the business request parameters."
         ]
       ]
     ]
