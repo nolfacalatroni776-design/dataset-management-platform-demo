@@ -2091,19 +2091,19 @@ Open activity for this dataset across versions and dataset-wide operations. Insp
 
 - OVW-ACT-01 · 了解数据集操作记录字段 / Understand dataset activity fields [口径联动 / Related behavior]：完整记录沿用最近操作所解释的范围与对象口径。 / Full history uses the same scope and target definitions as recent activity.
 
-### OVW-LABEL-01 · 展开外部精标导出与回流 / Open external annotation handoff options
+### OVW-LABEL-01 · 只给已有样本补标注或文件 / Add labels or files to existing items only
 
 入口动作 / Entry action
 
 
-将外部标注分为交付数据和接回标注两个方向，让负责人选择正确的交接步骤。
+一批照片昨天已入库，今天收到对应的检测框。负责人在可写草稿点「导入数据 → 上传本地文件」，勾选「仅补充已有样本的标注或文件」，先确认目标子集，再上传每张图对应的文件。
 
-Separate sending data for external annotation from bringing completed labels back so the owner chooses the correct direction.
+The photos arrived yesterday and their boxes arrived today. In a writable draft, open Import → Upload Local Files, choose Only add annotations or files to existing items, check the subset and upload one file per image.
 
 
-展开显示导出精标数据和导入标注结果。展开本身不生成文件，回流入口仅对有管理权限的用户可用。
+匹配遍及该子集的全部有效样本，不沿用浏览勾选。没有匹配时停在来源页；只匹配一部分时，预览列出命中和跳过原因。提交前要确认新增字段和标注对象。
 
-Reveal export-for-labeling and import-annotations actions. Expanding creates no file; returning annotations requires dataset management permission.
+Match across all active items in that subset regardless of selection. With no matches, stay at Source. For partial matches, inspect matched items and skips. Confirm new fields and annotation targets before submission.
 
 **关联需求 / Related requirements**
 
@@ -14748,9 +14748,9 @@ In the saved two-alias evaluation, drill into the 47 car misses: 34 distinct fra
 
 **为何只送 044 和 046 / Why only 044 and 046 are sent**
 
-从难例库记下 044、046 的来源任务号，在该正式检测任务的结果中展开“精标交接”；概览 → 外部生态交接 → 导出精标数据进入通用导出页；选择子集全部才按 day 的 240 条另行导出。道路主图正式检测任务中，核实红车后将 043 排除；确认需要复查的 044、046，分别写理由并保存。勾选三条，筛选内选中 3，跳过 1，名单只有 044、046。待复核、排除、送修或已有回件不进入新批。切换筛选会改变本次可选范围，不会扩张旧批。
+从难例库记下 044、046 的来源任务号，在该正式检测任务的结果中展开“精标交接”；数据浏览 → 导出进入通用导出页；选择子集全部才按 day 的 240 条另行导出。道路主图正式检测任务中，核实红车后将 043 排除；确认需要复查的 044、046，分别写理由并保存。勾选三条，筛选内选中 3，跳过 1，名单只有 044、046。待复核、排除、送修或已有回件不进入新批。切换筛选会改变本次可选范围，不会扩张旧批。
 
-Find 044 and 046 in the library, follow their source run and expand Labeling on its results. Overview → External labeling → Export for labeling opens the dataset export page; choosing the whole day subset exports its 240 members separately. In a formal road detection run on the main image, exclude 043 after checking its red car. Save separate reasons for confirming 044 and 046. Select all three: three in filter, one skipped and only 044 and 046 in the batch. Pending, excluded, held or returned items stay out. Changing filters affects new selections only.
+Find 044 and 046 in the library, follow their source run and expand Labeling on its results. Browse → Export opens the dataset export page; choosing the whole day subset exports its 240 members separately. In a formal road detection run on the main image, exclude 043 after checking its red car. Save separate reasons for confirming 044 and 046. Select all three: three in filter, one skipped and only 044 and 046 in the batch. Pending, excluded, held or returned items stay out. Changing filters affects new selections only.
 
 **批次身份与原图访问 / Batch identity and image access**
 
@@ -16063,24 +16063,24 @@ Frozen pools and scheduling are demo settings. Selecting compute does not change
 
 - VEC-PLAN · 核对哪些向量可复用、哪些要新建 / Inspect vector reuse and new work [口径联动 / Related behavior]：计划中的工作量决定本次任务，而不是存储桶容量。 / The build workload belongs to this job, not the storage bucket capacity.
 
-### R2-EXPORT-LABEL · 从概览进入精标数据导出 / Open labeling-data export from Overview
+### R2-EXPORT-LABEL · 按浏览范围导出待标数据 / Export items for labeling from Browse
 
 入口动作 / Entry action
 
 
-常规业务入口在概览的“外部生态交接”展开区；“导出精标数据”转到数据集导出配置，不会在点击时立即下载交接 ZIP。
+先确定标注团队要哪批图片。只交两张就在数据浏览勾选两张，点「导出」，核对实际导出范围为已选样本；委托整个白天子集时才选子集全部。
 
-The regular entry is in the external labeling section of Overview. Export for Labeling opens dataset export configuration; it does not immediately download a handoff ZIP.
+Agree on the images to send. For two, select them in Browse, choose Export and verify Selected samples. Choose Whole subset only when the team needs all daytime images.
 
 
-先在导出配置核对数据集、版本和范围；生成文件前应复核版本读取权与导出权。若范围不对，返回概览重新选择。另一个入口在演示飞轮的生态交接中：“导出核验清单”会单独生成核验包，它的归档回执不能证明概览中选定的数据已发给标注方。
+导出需要读取和导出权。确认原件是否随包交付，约定回件带上样本 ID。需要批次号和缺件跟踪时，从原难例任务的精标交接发起。
 
-Check the dataset, version and scope on the export form. Before producing a file, verify access to the source version and permission to export it. Return to Overview if the scope is wrong. The verification manifest in the Flywheel handoff is a separate demo download. Its archive receipt does not establish that the chosen data was sent to a labeler.
+Read and export rights are required. Confirm access to originals and agree to return files named by item ID. Start from the original hard-case job for batch tracking and outstanding items.
 
 **关联需求 / Related requirements**
 
-- OVW-LABEL-01 · 展开外部精标导出与回流 / Open external annotation handoff options [上游数据 / Data source]：从当前版本和划分的概览展开交接。 / Expand the handoff at the current version and split.
-- HX-STANDARD · 配置外部精标所用的数据导出 / Configure a dataset export for a labeler [口径联动 / Related behavior]：查看此入口的通用导出配置。 / Review the dataset export form that this entry opens.
+- OVW-LABEL-01 · 只给已有样本补标注或文件 / Add labels or files to existing items only [口径联动 / Related behavior]：收到独立文件后，给原样本补字段。 / Attach individual returned files to existing items.
+- HX-STANDARD · 配置外部精标所用的数据导出 / Configure a dataset export for a labeler [口径联动 / Related behavior]：核对导出范围和资源。 / Check scope and assets before export.
 
 ### USE-ROLE · 划分名称与实际用途 / Split names and purposes
 
@@ -24663,7 +24663,7 @@ The file center’s source action is separate and restores only the originating 
 
 **关联需求 / Related requirements**
 
-- HX-STANDARD · 配置外部精标所用的数据导出 / Configure a dataset export for a labeler [上游数据 / Data source]：概览是其中一个入口。 / Overview is one entry point.
+- HX-STANDARD · 配置外部精标所用的数据导出 / Configure a dataset export for a labeler [上游数据 / Data source]：在数据浏览中选择本次范围。 / Choose a scope in Browse.
 
 ### HX-HANDOFF-SCOPE · 选择要交接的数据集与成员范围 / Choose the dataset and members for a handoff
 
@@ -24689,9 +24689,9 @@ Opening a scope navigates to that dataset overview. On a dataset page, the panel
 入口动作 / Entry action
 
 
-概览中展开外部精标交接，点击导出后进入当前数据集的通用导出页。道路集 day 示例会显示 240 条、草稿版本、导出字段、格式、资源原件和标注选项。
+在数据浏览选择「导出」。以道路集 V1.1 / day 为例，选子集全部是 240 条；若只交 044 和 046，应先勾选并核对已选样本为 2 条。
 
-Expand external labeling on Overview and choose Export to open the dataset export form. In the day subset of the road demo, inspect 240 rows, the draft version, fields, format, media and annotation options.
+Choose Export in Browse. The road V1.1 / day subset has 240 items. To send only 044 and 046, select both and verify two selected samples.
 
 
 进入配置没有生成文件。先确认范围与草稿提示，再执行该页的检查和生成；选择 COCO 与在飞轮弹窗下载核验清单是两条不同路径。
@@ -24700,27 +24700,27 @@ Opening the form creates no file. Review scope and the draft notice before check
 
 **关联需求 / Related requirements**
 
-- HX-ZIP · 下载当前范围的外部精标核验包 / Download the handoff manifest for the current scope [口径联动 / Related behavior]：若目的是交付带校验值的清单，请核对专用包的内容。 / For manifests with integrity checks, inspect the dedicated package contents.
-- R2-EXPORT-LABEL · 从概览进入精标数据导出 / Open labeling-data export from Overview [口径联动 / Related behavior]：核对概览入口与飞轮生成核验包的差别。 / Compare the Overview export entry with the Flywheel manifest producer.
+- HX-ZIP · 下载当前范围的外部精标核验包 / Download the handoff manifest for the current scope [口径联动 / Related behavior]：核验清单单独生成。 / Generate the verification manifest separately.
+- R2-EXPORT-LABEL · 按浏览范围导出待标数据 / Export items for labeling from Browse [口径联动 / Related behavior]：确认标注方需要哪些图片。 / Confirm which images the labeler needs.
 
 ### HX-IMPORT · 接收外部人员交回的标注文件 / Receive returned annotation files
 
 入口动作 / Entry action
 
 
-在概览选择“导入标注结果”，实际到达通用“导入数据 → 选择来源”，默认本地文件；可指定 COCO、CVAT XML 等格式。此处没有按交接任务取回文件的专用向导，也不调用单样本演示回流。
+先看回件有没有难例批次号。有批号的回原任务验收。按图片单独交回的文件，在可写草稿的「导入数据 → 上传本地文件」选择仅补充，不能拿整份 COCO 清单按单个文件名找图片。
 
-Import annotations on Overview actually opens the general Import Data → Choose Source step with local files selected. COCO and CVAT XML are among the formats. There is no job-specific retrieval wizard here, and the action does not run a demo return.
-
-
-点击入口本身不更新真值。导入前应确认返回标注与本数据集样本、目标字段的对应关系；无管理权时入口禁用。
-
-Opening the workflow does not update ground truth. Before importing, check how returned annotations map to dataset samples and target fields. The entry is disabled without management rights.
+Check for a hard-case batch ID first. Accept a batch in its original job. For per-image files, use the existing-items-only option under Import → Upload Local Files in a writable draft. A full COCO manifest cannot be matched as one image by filename.
 
 
-复核回流时分开标记成员 ID、目标资源和结果层：交付包中的模型框不是人工回件；本机演示新增的框也不是外部人员已标完的回执。若只有已生成的清单，没有接收方返回的文件，就只能核出包范围。
+有管理权的用户核对目标子集。文件名去掉扩展名后按样本 ID、编号或所选文本字段唯一匹配。确认目标图片字段和用途；未匹配的文件跳过，非空值不覆盖，原 ID 与划分保留。
 
-Check the member ID, target resource and result layer separately on return. Model boxes in an outbound package are not human returns; a locally demonstrated annotation is not an external completion receipt. With only an outbound manifest and no returned file, verify package membership only.
+A dataset manager checks the subset. Match the filename stem uniquely by ID, number or a selected text field. Confirm the target image field and purpose. Skip unmatched files and preserve nonempty values, IDs and splits.
+
+
+回执先列提交前未命中和冲突的文件数，再按已提交的样本统计执行结果。复核时分开看成员 ID、目标资源和结果层：交付包中的模型框不是人工回件；本机演示新增的框也不是外部人员已标完的回执。若只有已生成的清单，没有接收方返回的文件，就只能核出包范围。
+
+Report unmatched and conflicting files separately from submitted item outcomes. Check the member ID, target resource and result layer separately. Model boxes in an outbound package are not human returns; a locally demonstrated annotation is not an external completion receipt. With only an outbound manifest and no returned file, verify package membership only.
 
 **关联需求 / Related requirements**
 
@@ -24762,7 +24762,7 @@ Create the field if it is absent from the editable draft. Reuse an existing fiel
 
 **关联需求 / Related requirements**
 
-- HX-IMPORT · 接收外部人员交回的标注文件 / Receive returned annotation files [口径联动 / Related behavior]：实际已有标注文件从概览进入导入流程。 / Use Overview to import an actual annotation file.
+- HX-IMPORT · 接收外部人员交回的标注文件 / Receive returned annotation files [口径联动 / Related behavior]：收到逐张图片的标注文件后，通过导入数据补充。 / Use Import for per-image annotations.
 
 ### HX-EVAL · 交接后打开当前数据集的评估页 / Open dataset evaluation after handoff
 
