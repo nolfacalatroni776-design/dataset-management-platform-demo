@@ -1,8 +1,8 @@
 # Tars 产品研发需求审阅稿
 
-本稿收录 1314 条逐点手写的需求。编号用于定位同一条中英文规格。未收录的功能不能视为已完成。
+本稿收录 1319 条逐点手写的需求。编号用于定位同一条中英文规格。未收录的功能不能视为已完成。
 
-## 数据集管理（831）
+## 数据集管理（836）
 
 ### SHL-NAV-01 · 打开数据集目录 / Open the dataset catalog
 
@@ -16076,6 +16076,96 @@ Check the dataset, version and scope on the export form. Before producing a file
 
 - OVW-LABEL-01 · 展开外部精标导出与回流 / Open external annotation handoff options [上游数据 / Data source]：从当前版本和划分的概览展开交接。 / Expand the handoff at the current version and split.
 - HX-STANDARD · 配置外部精标所用的数据导出 / Configure a dataset export for a labeler [口径联动 / Related behavior]：查看此入口的通用导出配置。 / Review the dataset export form that this entry opens.
+
+### USE-ROLE · 划分名称与实际用途 / Split names and purposes
+
+表单配置 / Form field
+
+
+在数据划分中按划分 ID 保存用途。改名不改用途，设置用途不移动成员。管理者在可写草稿中修改，确认时校验修订，发布后固定。旧版只认标准 ID train、validation、test；default、eval 等未指定。
+
+Store purpose by split ID. Renaming does not change purpose; assigning purpose does not move members. Managers edit a writable draft and confirm against its revision. Publishing pins the result. Only legacy train, validation and test IDs imply a purpose. Leave default and eval unassigned.
+
+
+比例分配需每种正份额用途有唯一目标。外部读取不预选成员。训练可同时选择训练和验证，分开读取；独立评测只读测试。分析可以选训练、验证和仅分析，未指定用途不能交给外部程序。
+
+Each positive share needs a unique destination. No members are preselected. Read training and validation separately even when both are selected. Final evaluation takes only independent tests. Analysis accepts training, validation and analysis splits. Unassigned splits are unavailable.
+
+**关联需求 / Related requirements**
+
+- R2-ALLOC-LOCK · 固定现有测试集，保护独立评测名单 / Fix existing test membership for independent evaluation [口径联动 / Related behavior]：按用途识别固定测试名单。 / Identify fixed test members by purpose.
+
+### USE-ID · 同一条数据在两个版本里有什么变化 / Compare an item across versions
+
+表单配置 / Form field
+
+
+详情的「身份与修订」按数据集 ID、版本和条目 ID 查找同一条。内容修订按非标注业务字段和资源依据计算；只改划分、展示名称或标注，不改内容修订。每个媒体字段单独记版本或校验依据。
+
+In Identity and revisions, locate an item by dataset, version and item ID. Hash data fields and resource evidence independently of split, display name and labels. Record version or checksum evidence for each media field.
+
+
+只有引用时展示引用摘要。地址相同不能证明源文件没有被替换。读取原件前仍需校验外部版本或内容，不能以预览图作证。
+
+A reference digest alone cannot detect replacement at the same path. Check the original version or content before reading. Preview images are not evidence.
+
+**关联需求 / Related requirements**
+
+- USE-SNAP · 保存可复用的数据使用快照 / Save a reusable usage snapshot [口径联动 / Related behavior]：查看该次使用的修订。 / Inspect the revisions in a snapshot.
+
+### USE-LABEL · 选定标注来源并核对覆盖 / Select labels and check coverage
+
+表单配置 / Form field
+
+
+按发布版选择普通目标列、参考标注、审核批次或分析用预测。展示来源、输入绑定、本体和结果修订。有值不代表已审；预测不补真值。跨子集类型、来源、绑定或本体不一致时分开建快照。
+
+Choose a target column, reference, review batch or analysis prediction from the release. Inspect provenance, input binding, ontology and revision. A value is not review evidence. Never fill a reference gap with predictions. Separate incompatible types, sources, bindings or ontologies.
+
+
+道路 V1.0 的 day/train 选 screenshot 和 QA-front-01，144 条里保留 140 条审核通过和 1 条确认无目标。待审、驳回、缺标各 1 条，核对后显式排除。空预测、失败和格式错误分开列出。
+
+On Road V1.0 day/train choose screenshot and QA-front-01. Keep 140 approvals and one confirmed negative out of 144. Explicitly exclude one pending, one rejected and one missing row. Distinguish empty predictions, failures and invalid results.
+
+**关联需求 / Related requirements**
+
+- USE-ID · 同一条数据在两个版本里有什么变化 / Compare an item across versions [口径联动 / Related behavior]：展开成员核对结果修订。 / Expand a member to inspect its label revision.
+
+### USE-SNAP · 保存可复用的数据使用快照 / Save a reusable usage snapshot
+
+表单配置 / Form field
+
+
+同一发布版可跨子集选择划分，不继承浏览勾选。先预览逐条去向，再保存用途、输入、目标、成员、修订及排除原因。训练必须有训练成员；空名单或重复 ID 不能保存。
+
+Select splits across subsets of one release independently of Browse selections. Preview each decision, then pin purpose, inputs, targets, members, revisions and exclusion reasons. Training needs training rows. Block empty and duplicate lists.
+
+
+相同依据复用同一快照编号。快照不复制原文件。重开和下载需有当前读取与导出权限，按发布版复算不一致时停止。
+
+Identical evidence reuses one snapshot ID. No original files are copied. Reopening and downloading require current read and export access. Stop if release evidence no longer matches.
+
+**关联需求 / Related requirements**
+
+- USE-LOG · 区分配置、调用与训练结果 / Distinguish configuration, reads and training [触发目标 / Opens]：用同一份名单配置两次读取。 / Issue two configurations for the same list.
+
+### USE-LOG · 区分配置、调用与训练结果 / Distinguish configuration, reads and training
+
+表单配置 / Form field
+
+
+每次确认用途并生成 HTTP API 或 PyTorch 配置只新增一条使用记录。下载 JSON 与 Python 示例不含凭证、原图和被排除成员。分页和重试沿用同一使用编号。
+
+Confirm the scope to issue one usage record per HTTP API or PyTorch configuration. JSON and Python examples omit credentials, original images and excluded members. Pages and retries keep the use ID.
+
+
+示例接口按快照、使用编号与用途读取。生成配置不记为外部调用，读取也不能证明训练成功。外部平台负责执行并提供运行结果。
+
+The example API reads by snapshot, use ID and purpose. Configuration is not a request; a request is not a successful training run. The external system executes the job and reports its outcome.
+
+**关联需求 / Related requirements**
+
+- PRF-READ-HTTP · 查看按版本分页读取的 HTTP 示例 / Inspect the versioned HTTP read example [口径联动 / Related behavior]：区分普通分页与固定快照读取。 / Compare ordinary pages with pinned reads.
 
 ### IMP-USE-CONN · 用这条连接继续选文件 / Use this connection to choose files
 
