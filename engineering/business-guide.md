@@ -1802,6 +1802,11 @@ Determine applicability from the dataset’s access scope. Record the actor’s 
 表单配置 / Form field
 
 
+逐个子集列出划分 ID 与用途。同一划分用途较上一发布版变化时，展示原用途和新用途。只改用途不会增加迁移条数。
+
+Show each subset’s split IDs and purposes. Compare changed purposes with the prior release. A purpose edit alone does not count as a move.
+
+
 要求提交人在最后一步确认已核对成员、字段规则及划分，避免只看版本名称就意外发布。
 
 Require final acknowledgement of membership, field rules and splits so a version name alone cannot trigger accidental publication.
@@ -3936,9 +3941,9 @@ Open prelabel history for the active dataset, version, subset and split without 
 入口动作 / Entry action
 
 
-让研发人员从当前浏览范围获取对应版本、子集与划分的读取参数。
+在数据浏览的表格或画廊顶部点「API 与 SDK」。要固定外部输入，再点「训练 / 评测使用」，重新选择发布版和名单。通用读取示例从当前浏览范围获取对应版本、子集与划分的读取参数。
 
-Give developers version, subset and split parameters for reading the data they are currently inspecting.
+Open API & SDK above the table or gallery. For pinned external inputs choose Training and evaluation usage and select a release and splits separately. General examples provide version, subset and split parameters for reading the data they are currently inspecting.
 
 
 打开读取说明，区分已发布版本与需显式允许的草稿。示例只包含凭据占位符，打开不创建导出文件。
@@ -16123,9 +16128,9 @@ A reference digest alone cannot detect replacement at the same path. Check the o
 Choose a target column, reference, review batch or analysis prediction from the release. Inspect provenance, input binding, ontology and revision. A value is not review evidence. Never fill a reference gap with predictions. Separate incompatible types, sources, bindings or ontologies.
 
 
-道路 V1.0 的 day/train 选 screenshot 和 QA-front-01，144 条里保留 140 条审核通过和 1 条确认无目标。待审、驳回、缺标各 1 条，核对后显式排除。空预测、失败和格式错误分开列出。
+道路 V1.0 的 day/train 选 screenshot 和 QA-front-01，144 条里保留 140 条审核通过和 1 条确认无目标。待审、驳回、缺标各 1 条，核对后显式排除。分析预测时，任务未覆盖、空预测、失败和格式错误分开列出。
 
-On Road V1.0 day/train choose screenshot and QA-front-01. Keep 140 approvals and one confirmed negative out of 144. Explicitly exclude one pending, one rejected and one missing row. Distinguish empty predictions, failures and invalid results.
+On Road V1.0 day/train choose screenshot and QA-front-01. Keep 140 approvals and one confirmed negative out of 144. Explicitly exclude one pending, one rejected and one missing row. Distinguish uncovered rows, empty predictions, failures and invalid results.
 
 **关联需求 / Related requirements**
 
@@ -24593,9 +24598,9 @@ After generation inspect derived_fields for column names and producing versions.
 入口动作 / Entry action
 
 
-打开本地使用说明，帮助接收方决定如何消费已导出的文件。阅读不创建文件、下载或向接收方投递。
+按当前范围和格式说明怎样读取文件、核对 manifest.json 条数与 dataset_card.md 许可，以及何时需要原件权限。阅读不创建文件、下载或向接收方投递。
 
-Open local guidance to help recipients decide how to use exported files. Reading does not generate, download or deliver a package.
+Explain the selected format, counts in manifest.json, license in dataset_card.md and permissions for referenced assets. Reading does not generate, download or deliver a package.
 
 
 关闭说明回到原导出配置；如要取得文件，仍需确认当前范围。
