@@ -8211,6 +8211,10 @@
     ],
     "sections": [
       [
+        "标签旁的数字取自当前范围内该字段的非空字符串，列表中相同标签出现两次计两次。选中标签后按样本行返回，同一行不会因为重复标签而展示两次。",
+        "Label counts include every nonempty string within the scoped field, including repeated list entries. Selecting a label returns the matching sample row once."
+      ],
+      [
         "允许同时查看多个类别，例如普通话和英语客服记录，而无需分别查找。",
         "Review multiple categories together, such as Mandarin and English support records, in a single result set."
       ],
@@ -9333,6 +9337,94 @@
     ]
   },
   {
+    "id": "RUN-DISTRIBUTION",
+    "archetype": "filter",
+    "title": [
+      "从统计分布找到具体结果",
+      "Find individual results from a distribution"
+    ],
+    "sections": [
+      [
+        "打开 PRE-EPISODE-001 时，16 段合计 47.56 秒。点 1.66 秒这一柱，图上仍可比较 4 段和 12 段，但明细和合计只取这 4 段：6.64 秒 ÷ 4 = 1.66 秒。移动到数字或用 Tab 聚焦，可以看到计数依据，关闭演示栏仍可查。",
+        "PRE-EPISODE-001 starts with 16 clips totaling 47.56 s. Select 1.66 s: the chart retains both bars (4 and 12), while the table and total use the four matches: 6.64 s ÷ 4 = 1.66 s. Hover or focus a number to inspect its basis even when the demo bar is closed."
+      ],
+      [
+        "图表暂时忽略已选柱，保留其余筛选。只取有该指标的实例。不同值不超过五个时逐值列出，否则等宽分五组，面积固定按 1% 和 10% 分界。柱高以本图最高计数为基准，不表示样本占比。",
+        "Charts omit the selected bin but keep other filters. Include only measured instances. Show up to five distinct values individually, otherwise use five equal ranges. Area uses fixed cutoffs at 1% and 10%. Bar height is relative to the highest count, not the share of samples."
+      ],
+      [
+        "时间来自所选结果的起止时间或记录的时长，按片段累加，重叠不合并。平均值仅除以有时长的命中段数，取至毫秒。缺时间的全文转写仍可查文字，不补零秒。帧定位优先用时间戳，缺时间戳但有帧率时用帧号除以帧率。",
+        "Sum stored durations or end minus start per segment, counting overlap separately. Divide by timed matches only and round to milliseconds. Untimed transcripts remain searchable without adding zero seconds. Seek by timestamp, or by frame index divided by frame rate if known."
+      ],
+      [
+        "类别占比按当前非分类实例计算。属性占比的分母仅取本类，但包括未填写该属性的对象。属性多选可重复贡献到不同选项。统计关系时，两个端点必须能在同一样本中找到，至少一端命中当前筛选。",
+        "Class shares use matching non-classification instances. Attribute shares use all matches of that class, including missing attributes. An instance may contribute to several options. Relation endpoints must resolve in the same sample, with at least one matching the filters."
+      ],
+      [
+        "运行状态按任务输入名单核对。先区分正常空结果、失败和未处理，再从对应名单打开样本。它们没有可用于计算时长或面积的实例，不受这些筛选条件影响。",
+        "Check valid empty, failed and unprocessed samples against the run inputs. Open the relevant list to inspect them. They have no measured instances, so duration and area filters do not apply to these lists."
+      ],
+      [
+        "看到四段夹取比其余十二段短，复核人首先需要知道是哪四段。分布和明细使用同一批结果。点时长柱，明细只列出符合条件的片段；同一条视频命中两段，就列两行，样本数只加一。",
+        "Four grasps are shorter than the other twelve. Select the duration bar to identify them. The chart and list use the same results. Two matching clips from one video appear on two rows but count as one sample."
+      ],
+      [
+        "时长按结束时间减开始时间计算。分布按秒展示，导出保留毫秒。点击分组按原始值匹配，连续区间包含下限、不含上限，最后一组包含上限。点击同一柱取消条件。划分和来源字段可以继续缩小名单，运行成功数不随之改变。",
+        "Duration is the end time minus the start. Display seconds and export milliseconds. Use unrounded values for membership. Adjacent bins include the lower bound; only the last includes its upper bound. Select the same bar to clear it. Filtering by split or source field narrows matches without changing run coverage."
+      ],
+      [
+        "检测要区分框数与图片数，实例分割看掩码面积，实体抽取看字符范围。分类按问题统计已回答的样本。摘要、翻译和图像描述按文本长度抽查，结构化抽取分别看各字段有值和缺失的记录。这些分布不能说明结果是否正确。",
+        "Separate boxes from images, examine mask area and inspect entity spans. Classification shares use answered samples per question. Sample summaries, translations and captions by length. For extraction, inspect present and missing values for each field. None of these measures establishes correctness."
+      ]
+    ],
+    "links": [
+      [
+        "RUN-OPEN-HIT",
+        "opens",
+        [
+          "选择分布后，从对应明细回看原始样本。",
+          "Inspect the source of an individual match."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "RUN-OPEN-HIT",
+    "archetype": "entry",
+    "title": [
+      "从命中明细定位原始样本",
+      "Inspect a match in its source sample"
+    ],
+    "sections": [
+      [
+        "episodes_0007 的夹取从 1.67 秒开始，3.33 秒结束。1.66 秒是持续时间。点「定位片段」时，前视和腕部都停在 1.67 秒。切换样本只在命中名单内移动，关闭详情保留筛选和页码。",
+        "The grasp in episodes_0007 starts at 1.67 s and ends at 3.33 s. Its duration is 1.66 s. Go to clip pauses both cameras at 1.67 s. Navigate only among matching samples. Close the viewer to keep the filters and list page."
+      ],
+      [
+        "同一录音命中多句话时，使用点中的那一句的起点。纯文本转写不生成时间戳。双图检测按对应字段和对象定位，帧内检测有时间依据才跳转。导入标注沿用所选批次、字段和修订，不借用另一份结果。",
+        "Seek to the selected utterance, even when several match in the same recording. Plain transcripts do not acquire timestamps. Use the correct image field and object for two-view detections. Seek to a frame only with a time reference. Keep imported results tied to their batch, field and revision."
+      ]
+    ],
+    "links": [
+      [
+        "RUN-HITS-01",
+        "context",
+        [
+          "需要批量查看时，把去重后的样本名单带回数据浏览。",
+          "Send distinct matching samples to Browse for batch review."
+        ]
+      ],
+      [
+        "VWR-CLOCK-04",
+        "context",
+        [
+          "时间定位使用同一条样本时间轴。",
+          "Timed matches use the sample timeline."
+        ]
+      ]
+    ]
+  },
+  {
     "id": "RUN-LAYER-01",
     "archetype": "entry",
     "title": [
@@ -9377,8 +9469,8 @@
         "List readable sources for the current version and subset. Two tasks may use the same result layer name. Switch by task ID, clear the previous class, attribute and confidence filters, and open only the matching members of the selected task."
       ],
       [
-        "覆盖分母始终沿用所选来源的输入清单；后续实例筛选单独计算命中数。",
-        "Use the input manifest of the selected source for coverage. Calculate filtered instance and sample hits separately."
+        "运行按原始输入 ID 与当前可读范围求交。标注字段按当前子集、划分读取，导入结果还须匹配批次、字段和解析修订。顶部覆盖不响应实例筛选。展开运行统计则重新核对整份固定输入。",
+        "Intersect frozen run inputs with readable sample IDs. Field sources use the selected subset and split. Imported results also match batch, field and revision. Instance filters leave headline coverage unchanged. Expanded run statistics use the complete frozen input list."
       ]
     ],
     "links": [
@@ -9386,8 +9478,8 @@
         "RUN-COUNT-01",
         "source",
         [
-          "更换来源后必须读取该来源自己的固定输入数。",
-          "A source change requires its own frozen input count."
+          "切换来源后按新来源的范围重新计数。",
+          "Recalculate the scope for the selected source."
         ]
       ]
     ]
@@ -9653,8 +9745,8 @@
         "Show distinct samples per answer divided by distinct samples answering the question. Multi-select percentages may sum to more than one hundred."
       ],
       [
-        "点击先按问题和答案选中样本，再在其中应用实例条件；未回答的问题不作为任何具体答案。",
-        "Select samples by question and answer, then apply instance conditions within those samples. Missing answers never stand in for a specific response."
+        "未筛选时按成功样本核对已回答与缺失，包含正常空结果；筛选后仅看命中实例所在样本。点击答案保留回答该选项的样本，同一张图上的其他标注仍可复核。",
+        "Start with all successful samples, including valid empties. After filtering, check answers and missing responses on matching sample IDs only. Selecting an answer keeps those samples and allows review of their other annotations."
       ]
     ],
     "links": [
@@ -11925,8 +12017,8 @@
         "Listen to the recording on a sample card to compare speech quality across samples. The detail viewer offers the same playback action."
       ],
       [
-        "首次点击读取此条样本的音频。开始播放后才将按钮切换为暂停，并暂停之前播放的录音。暂停保留当前秒数；读取失败就地提示录音不可读。退出查看器终止其中的播放。",
-        "Read this sample’s audio on first play. Switch the button to pause when playback starts and pause the previously playing recording. Pausing preserves the position. Report an unreadable recording in place; closing the viewer stops it."
+        "卡片进入可视区后可读取波形，用户点播放才发声。开始播放后才将按钮切换为暂停，并暂停之前播放的录音。暂停保留当前秒数；读取失败就地提示录音不可读。退出查看器终止其中的播放。",
+        "Load waveform data when the card comes into view. Sound starts only on Play. Switch the button to pause when playback starts and pause the previously playing recording. Pausing preserves the position. Report an unreadable recording in place; closing the viewer stops it."
       ]
     ],
     "links": [
@@ -11949,12 +12041,12 @@
     ],
     "sections": [
       [
-        "从可见的声音峰值或说话人片段直接定位原声，核对转写是否过早或过晚。",
-        "Use a visible amplitude peak or speaker interval to hear the original speech and check transcript timing."
+        "复核一句话有没有被切掉开头时，先看这条录音的声音峰值，再回听说话人片段的起点。波形取自原录音；没有峰值时只显示进度，不能把缺少波形当成静音。",
+        "To check whether a word was cut off, compare the onset of sound with the speaker interval, then listen from its start. Peaks come from the recording. If they are unavailable, show only the seek bar. Missing peaks do not indicate silence."
       ],
       [
-        "横轴从零到录音总时长。点击或拖动到比例 p 时，跳到 p × 时长秒；拖出两端时停在起点或终点。左右方向键移动一秒。按分段色块跳到该段开始时间，高亮满足“起点 ≤ 当前秒 < 终点”的转写，静音区不高亮。",
-        "The horizontal axis spans the full duration. A pointer at fraction p seeks to p times the duration, clamped at either end. Arrow keys move one second. A speaker block seeks to its start; highlight a transcript only when start ≤ playback time < end, leaving silence unhighlighted."
+        "画廊里拖动波形下方的进度条，点波形本身则打开详情。进入详情后可直接点波形回听。以 4.62 秒的会议录音为例，在进度条六成处定位到约 2.77 秒。左右方向键移动一秒，不能超过录音起止点。按分段色块跳到该段开始时间，高亮满足“起点 ≤ 当前秒 < 终点”的转写，静音区不高亮。",
+        "In the gallery, drag the bar below the waveform to seek. Click the waveform to open details, where the waveform itself supports seeking. On a 4.62 s clip, 60% corresponds to about 2.77 s. Arrow keys move one second within the recording. A speaker block seeks to its start; highlight a transcript only when start ≤ playback time < end, leaving silence unhighlighted."
       ]
     ],
     "links": [
@@ -12670,8 +12762,8 @@
         "BRW-AUDIO-02",
         "context",
         [
-          "色块定位和波形拖动操作的是同一条录音时间轴。",
-          "The segment blocks and draggable waveform address the same recording timeline."
+          "说话人色块和进度条都定位到同一条录音。",
+          "Speaker blocks and the seek bar address the same recording."
         ]
       ]
     ]
@@ -12689,12 +12781,12 @@
         "Show the playhead position and recording duration independently of the transcript segment count."
       ],
       [
-        "以 分:秒 / 分:秒 显示，秒数补足两位并向下取整；播放、暂停或跳段后读数与媒体时钟一致。此读数不能直接编辑。",
-        "Display m:ss / m:ss with two-digit seconds rounded down. Playback, pause and seeking keep the reading aligned with the media clock. The readout is not editable."
+        "画廊并列显示当前位置和总时长。短于 10 秒的录音保留一位小数，例如 0:02.8 / 0:04.6，避免把不足一秒的片段显示成零秒。暂停和定位后以播放器读数为准。",
+        "Show elapsed and total time together. For recordings under ten seconds, include tenths, for example 0:02.8 / 0:04.6, so short clips do not look empty. Pause and seek follow the media clock."
       ],
       [
-        "当前位置取媒体播放秒数（非负数）；总长优先取已加载录音的时长，载入前用样本登记时长，未知暂显示 0:00。",
-        "Read elapsed seconds as a nonnegative number from the media playhead. Prefer the loaded recording duration; before loading use the registered sample duration, or 0:00 if unknown."
+        "当前位置取媒体播放秒数（非负数）；总长优先取已加载录音的时长，载入前用样本登记时长，未知显示占位符，读取失败可重试。",
+        "Read elapsed seconds as a nonnegative number from the media playhead. Prefer the loaded recording duration; before loading use the registered sample duration, or a dash if unknown. Offer a retry if loading fails."
       ]
     ],
     "links": [
@@ -13601,8 +13693,8 @@
     ],
     "sections": [
       [
-        "同时观察同一时间点的视频、声音和事件标注，避免在独立播放器上分别校时。",
-        "Inspect video, sound and event annotations at the same instant without aligning independent players manually."
+        "检查一次抓取时，先看正面机位确认目标，再对照腕部机位看夹爪何时接触物体。两路视频从一期起就能同步播放、暂停和定位；二期增加关节曲线，不改变视频的播放方式。",
+        "For a grasp, identify the target in the front view and check when the gripper makes contact in the wrist view. Both videos share play, pause and seek in Phase 1. Phase 2 adds joint traces without changing playback."
       ],
       [
         "从当前共享位置继续，暂停时保留进度。只有加入同步的字段联动；缺少原媒体时不能把时间轴推进当作成功播放了原片。",
@@ -13693,8 +13785,8 @@
         "Allow dragging or keyboard adjustment from zero to the sample timeline end in fifty-millisecond steps. Move the playhead and synced panes together without editing annotation boundaries."
       ],
       [
-        "每秒 12 帧时，帧号取秒数乘 12 后向下取整。0001 的夹取标注到 5.08 秒；5.10 秒对应第 61 帧，joint_trace 中夹爪仍闭合。整条轨迹的 gripper 表示释放时机，不能替代当前帧读数。第 6 秒是结束位置，缺第 72 帧就留空，不补前后帧。",
-        "At 12 fps, round seconds × 12 down. In 0001 the grasp annotation ends at 5.08 s, yet frame 61 at 5.10 s still shows a closed gripper in joint_trace. The episode gripper field describes release timing, not current grip. At the six-second endpoint there is no frame 72. Leave a gap instead of substituting a neighboring frame."
+        "episodes_0001 的夹取标注到 5.08 秒。定位到 5.10 秒，两路视频都显示第 61 帧（5.10 × 12 向下取整）。二期可对照 joint_trace，看到这一帧夹爪仍闭合。整条轨迹的 gripper 表示释放时机，不能替代当前帧读数。第 6 秒是结束位置，没有第 72 帧的读数，留空。",
+        "The grasp in episodes_0001 ends at 5.08 s. At 5.10 s both cameras show frame 61 (round 5.10 × 12 down). In Phase 2, joint_trace shows that the gripper is still closed at this frame. The episode’s gripper field describes release timing, not the current grip. At the six-second endpoint there is no reading for frame 72. Leave it blank."
       ]
     ],
     "links": [
@@ -13813,8 +13905,8 @@
         "Inspect a nearby moment in the video pane without repeatedly playing the clip or guessing a seek percentage."
       ],
       [
-        "每秒 12 帧时，从第 24 帧前进一步到第 25 帧，约 2.083 秒。同步视频及关节读数一起更新。6 秒时已到末端，不能再造一帧读数。帧率未知时按 +33 ms 微调；未同步的视频只改变自己的位置。",
-        "At 12 fps, step from frame 24 to 25 at about 2.083 s. Both synchronized videos and the joint reading advance together. At the six-second endpoint, do not invent another frame. Use +33 ms when the rate is unknown. Independent panes seek only their own media."
+        "播放中点「+1 帧」，两路视频暂停并停在下一帧。每秒 12 帧时，从第 24 帧前进到第 25 帧，约 2.083 秒。有同步关节曲线时，读数随画面更新。到 6 秒末端停止。帧率未知时按 +33 ms 微调；未同步的视频只改变自己的位置。",
+        "Select +1f during playback to pause both cameras on the next frame. At 12 fps, step from frame 24 to 25 at about 2.083 s. If a joint trace is visible, its reading follows the video. Stop at the six-second endpoint. Use +33 ms when the rate is unknown. Independent panes seek only their own media."
       ]
     ],
     "links": [
@@ -20967,12 +21059,24 @@
     ],
     "sections": [
       [
-        "打开本次运行的类别分布、覆盖率以及失败或正常为空的样本组。",
-        "Open class counts, coverage and samples grouped by failure or valid empty output for this execution."
+        "展开整次运行统计，按提交时的固定输入和样本 ID 对照保存的结果。版本、子集、划分、模型、输入配方和输出定义来自该次运行。统计时间是本次读取快照的时间。更新统计不会再次调用模型。",
+        "Expand the entire run to match frozen inputs to saved results by sample ID. Version, subset, split, model, input recipe and output definition come from the run. Snapshot time records when statistics were read. Refresh never calls the model."
       ],
       [
-        "按行内运行标识并带入固定版本、子集与划分；没有封存输入时禁用统计入口。切换分析不触发重复推理。",
-        "Use the row’s run identifier and captured version, subset and split. Disable analysis without captured inputs. Opening it never repeats inference."
+        "范围内输入为快照条数减范围外条数。成功包含非空和正常空结果，失败包含执行失败和结构异常。成功率用成功数除以范围内输入数，有输出率仅以非空成功数作分子。结构通过率为成功数除以成功数与结构异常数之和。分母为零时显示横线。",
+        "Subtract outside rows from snapshot rows for in-run inputs. Success includes nonempty and valid empty returns. Failures include execution and validation errors. Divide successes or nonempty successes by in-run inputs for success or output rate respectively. Schema pass rate divides successes by successes plus invalid outputs. A zero denominator displays a dash."
+      ],
+      [
+        "类别按本体版本、特征、选项分组，数量按对象累计，涉及样本按 ID 去重。仅对成功对象的有效分数分档，含下界，仅末档包含 100%。柱长相对本图最大值。点击柱条查看对应样本，部分字段失败的样本不混入成功分布。",
+        "Group objects by ontology version, feature and option. Count objects individually and samples by distinct ID. Bin valid scores of successful objects only, including lower bounds and 100% in the final bin. Scale bars to the chart maximum. Open a bar to inspect its samples; failed samples with partial outputs stay out of success distributions."
+      ],
+      [
+        "字段覆盖率按非空成功结果计算，缺失和 null 不计，0 和 false 计入。文本长度按 Unicode 码点。片段和文本块按返回列表计数，时长仅累加可用区间，重叠分别计算。",
+        "Field coverage uses nonempty successes, excluding missing and null values but including zero and false. Text lengths count Unicode code points. Count returned segments and blocks. Sum only known durations, counting overlaps separately."
+      ],
+      [
+        "明细按固定输入顺序每页 20 条，状态按钮从整次运行重新筛选。批量选择覆盖匹配的所有页，仅加入当前可见的样本。运行变化时先更新统计。悬停或聚焦指标、列头和页码可查计算与来源。",
+        "Details follow input order, 20 per page. Status filters restart from the entire run. Bulk selection covers all matching pages but only eligible visible IDs. Refresh changed runs first. Hover or focus metrics, headers and page counts for formulas and sources."
       ]
     ],
     "links": [
@@ -21215,12 +21319,12 @@
     ],
     "sections": [
       [
-        "本地可选文件、文件夹或一个 ZIP。普通文本按文件保存；CSV、JSON、JSONL 与 Parquet 按记录读取。",
-        "Select files, a directory, or one ZIP. Plain text produces one item per file. CSV, JSON, JSONL and Parquet produce one item per record."
+        "数据在本机时，可以选择文件、文件夹、ZIP 或 TAR。上传区直接列出 CSV、JSON、JSONL、Parquet 和常用媒体类型，用户在选择文件前就能判断是否需要转换或拆分。",
+        "Choose files, folders, ZIP or TAR from this device. The upload area lists CSV, JSON, JSONL, Parquet and common media types so users can check compatibility before choosing files."
       ],
       [
-        "单独选择 note.txt，内容即使是 0 0.5 0.5 0.2 0.3，逐文件预览也应保留完整文本，不生成检测框或附件占位。选择同批图片、标签及类别表并声明检测格式后，才按检测任务读取这些数字。",
-        "Choose note.txt alone with the contents 0 0.5 0.5 0.2 0.3: the file preview retains literal text, not a box or attachment placeholder. Interpret those numbers as detection coordinates only when the detection package supplies images, labels and class names."
+        "记录文件按行或记录读取，独立文本和媒体可按文件生成样本。文件夹和归档保留相对路径，用于匹配媒体与标注；WebDataset 分片按样本键分组。读取后核对文件数、候选样本数和字段，再决定是否继续。",
+        "Read records by row or object. Standalone text and media can form one item per file. Preserve relative paths in folders and archives to match media with annotations. Group WebDataset members by sample key. Review file counts, candidate items and fields before proceeding."
       ],
       [
         "第一步点击本地来源后选择文件或文件夹，读取后核对识别结果。选择来源本身不写入草稿；已有读取或映射工作时，按向导的更换来源确认处理，不能把旧预览作为新来源的校验结果。",
@@ -21228,6 +21332,14 @@
       ]
     ],
     "links": [
+      [
+        "IMP-LOCAL-FORMATS",
+        "context",
+        [
+          "选择原件前可查格式和大小限制。",
+          "Check file types and size limits before selecting files."
+        ]
+      ],
       [
         "IMP-FILE-01",
         "opens",
@@ -21242,6 +21354,38 @@
         [
           "数据导入：把图片和标签配成一条样本",
           "Worked example: import an image and its label as one item"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "IMP-LOCAL-FORMATS",
+    "archetype": "entry",
+    "title": [
+      "查看本地上传格式与限制",
+      "Check local upload formats and limits"
+    ],
+    "sections": [
+      [
+        "在上传区展开即可查看扩展名和大小限制。打开或收起不改变文件清单、识别结果或映射。新增样本和补充已有样本分开列出，补充模式按样本 ID 读取的标注清单仅限 JSON、JSONL。",
+        "Expand the list before choosing files. Toggling it retains the selection, detected structure and mappings. List formats by intent. When updating existing samples, only JSON and JSONL annotation manifests can match by sample ID."
+      ],
+      [
+        "本地每批最多 20 GB。普通记录文件每个最多 20 MB，单个 Parquet 还须不超过 10 万行，支持未压缩和 Snappy。遇到其他压缩编码时说明编码和可选转换方式。这里的限制适用于本地读取，不是数据集容量上限。",
+        "Local batches are limited to 20 GB. A regular record file may be up to 20 MB. Each Parquet file may have up to 100,000 rows and must be uncompressed or use Snappy. Identify unsupported codecs and offer conversion options. Local reader limits do not cap dataset size."
+      ],
+      [
+        "ZIP 和未压缩 TAR 每包最多 5,000 个文件、128 MiB，ZIP 解压后也要检查大小。一般归档一次选一个，符合 WebDataset 结构的 TAR 可同时选择多片。不同分片出现同一样本键时提示冲突，不静默合并。",
+        "Each ZIP or uncompressed TAR may contain up to 5,000 files and use up to 128 MiB. Check the extracted ZIP size too. Choose one ordinary archive or several compatible WebDataset shards. Report duplicate sample keys across shards rather than merging them."
+      ]
+    ],
+    "links": [
+      [
+        "IMP-FMT-01",
+        "context",
+        [
+          "归档内的文件数与最终样本数可能不同。",
+          "Archive members and candidate items can have different counts."
         ]
       ]
     ]
@@ -21287,8 +21431,8 @@
         "Select objects in an authorized bucket or container while preserving references to originals, without first downloading large files to the user’s computer."
       ],
       [
-        "先选可读连接与文件再检查。按读到的记录结构和已授权的媒体关系判断，不按后缀猜测。独立媒体可在检查后校正解析方式；更换连接或路径清空识别和手工选择。需要本地原件时改用上传。",
-        "Select a readable connection and files first. Check actual record structure and granted media relationships, not extensions. Adjust parsing for independent media after the check. Changing connections or paths clears detection and overrides. Upload locally when original bytes are needed."
+        "选好文件，点击「检查并预览」。按读到的记录结构和已授权的媒体关系判断，检查通过后直接预览。独立媒体可在检查后校正解析方式；更换连接或路径清空识别和手工选择。需要本地原件时改用上传。",
+        "Choose files and select Check and preview. Validate readable records and authorized media relationships, then open the preview. Adjust parsing for independent media after the check. Changing connections or paths clears detection and overrides. Upload locally when original bytes are needed."
       ]
     ],
     "links": [
@@ -21371,12 +21515,12 @@
         "Choose files first. Compare file and candidate counts. A multiline TXT is one item; skip CSV headers and read JSONL objects by line. Inspect ZIP members and TAR keys before interpreting a package."
       ],
       [
-        "试选 stereo.zip：三张图先按文件预览，下一步才按左右后缀分组。普通图片目录不生成类别。LeRobot 按 meta/info.json 和索引解释；医疗包必须走脱敏检查。未知文件留在清单供移除或替换，不产生托管回执。",
-        "Try stereo.zip. Preview three files before grouping left and right views. Folders do not imply labels. LeRobot uses metadata and indexes; medical imports require de-identification checks. Unsupported files stay in the selection for correction without a storage receipt."
+        "独立 TXT 保留正文，不凭数字排列推断检测框。只有文件之间的对应关系和所选格式能确定标注含义时，才按标注读取。存在多种解释时，由用户确认。同样，图片目录只有在选择按目录分类后才生成类别。",
+        "Keep standalone TXT as literal text. Numeric patterns alone do not establish detection labels. Check the selected format and file relationships, and ask the user to resolve ambiguity. Use folder names as classes only when folder classification is selected."
       ],
       [
-        "recognizeBatch → SourcePicker：container 表示封装，members 为数据成员数，k 为本次解释；records、locations 与 problems 按来源对应。先校验路径与可读内容，再交给专用解析器。",
-        "recognizeBatch → SourcePicker: container describes packaging, members counts data files and k selects interpretation. Preserve alignment across records, locations and problems. Check paths and readable content before specialized parsing."
+        "文件数按展开后的成员计，候选样本数来自本次读取的记录或分组。预检排除和提交失败都可能使实际写入数减少，最终以本次回执为准。",
+        "Count extracted members as files and parsed records or groups as candidate items. Preflight exclusions and write failures can reduce the final count. Use the receipt for actual writes."
       ]
     ],
     "links": [
@@ -23937,8 +24081,8 @@
         "Evaluate listing and reading separately. Read without list allows known paths but offers no directory browser. Changing location clears selected files, manifest, exclusions and checks. Enter a known path, switch location and verify the previous path cannot be confirmed."
       ],
       [
-        "确认范围时记录位置 ID 和修订、连接 ID 和修订及访问代次；路径来自这个位置。单看名称相同不能复用上批授权。",
-        "Confirmation records location and connection IDs and revisions plus the access epoch. Paths belong to that location; a matching name alone cannot reuse an earlier grant."
+        "检查通过后记录位置 ID 和修订、连接 ID 和修订及访问代次；路径来自这个位置。单看名称相同不能复用上批授权。",
+        "Successful validation captures location and connection IDs and revisions plus the access epoch. Paths belong to that location; a matching name alone cannot reuse an earlier grant."
       ]
     ],
     "links": [
@@ -23997,24 +24141,16 @@
     ],
     "sections": [
       [
-        "要独立导入三个退款文件，可逐行粘贴完整路径；例如 refunds/T-042.json。要把两个相机视角放进同一条，改用关系清单，同一行给 key、left_path 和 right_path。不要仅凭相似文件名猜配对。",
-        "Paste one full path per line for separate refund files, for example refunds/T-042.json. To put two camera views in one sample, use a relationship manifest with key, left_path and right_path on the same line. Similar filenames alone do not declare a pair."
+        "能列目录时，可以跨目录勾选，在已选文件中核对完整路径并取消勾选。不能列目录但有读取权限时，使用清单或按行粘贴已知路径。完整 URI 也必须在授权位置内。",
+        "When listing is allowed, select across folders and use the selection to review or remove full paths. With read-only access to known keys, use a manifest or paste one path per line. Full URIs must also fall within the grant."
       ],
       [
-        "可列举的位置还能逐项勾选。远端 CSV/JSONL 清单本身也须能读取；本地上传清单只提交路径表，不上传其中所指的媒体。切换方式后重新检查；范围外路径不因写成完整 URI 而获准读取。",
-        "Listable locations also allow selection in a browser. A remote CSV/JSONL manifest must itself be readable. Uploading a local manifest supplies paths only, not the referenced media. Recheck after changing mode; a full URI does not grant access outside the prefix."
+        "CSV 或 JSONL 清单用 path 指定单个文件；要把多个媒体放进同一条样本，在同一行列出各个资源字段。清单本身不额外生成样本。逐行保留来源行号和关联的对象键。",
+        "Use path for individual files in CSV or JSONL. For a sample with several media files, provide the resource fields on the same row. Keep the source line and object keys. The manifest itself never adds a sample."
       ],
       [
-        "浏览只展开当前目录。进入子目录或返回上级不丢失跨目录勾选；展开已选文件，按完整键核对同名项，取消勾选后不再读取它。粘贴时“加入路径列表”才把补充框的值放进范围。",
-        "Browsing opens one folder at a time. Going up retains selections in other folders. Check full keys for same-name files, and deselect those you do not want read. The extra text box counts only after Add to path list."
-      ],
-      [
-        "下载 CSV 得到当前前缀的示例键，不是桶内文件清单。切换清单来源会清除文件和远端键；切回本地后，空文件框不能读取上次所选文件。清单格式行有错可排除或修改原表再选。",
-        "The CSV download contains sample keys for the prefix, not a bucket listing. Changing manifest sources clears both the file and remote key. An empty file input cannot reuse the old selection. Exclude malformed rows or repair the original manifest and select it again."
-      ],
-      [
-        "独立路径保留物理行号；关系清单保留清单名、行号及同组对象键。例如 drive_lake/pairs.jsonl 的 road-demo 行引用两个 SVG，应得两个参与文件、一条候选，清单本身不额外成条。",
-        "Independent paths retain their physical line numbers. A relationship row keeps its manifest name, line and grouped object keys. The road-demo row of drive_lake/pairs.jsonl references two SVGs: two participating files, one candidate, no extra record for the manifest."
+        "远端清单和清单中的对象分别检查读取权限。本地清单只提供路径关系。下载的 CSV 只是格式示例。切换清单来源时清空旧文件和旧路径，不能在空文件框下继续读取上次的清单。",
+        "Check access to the remote manifest and each member separately. A local manifest supplies only path relationships. The downloadable CSV illustrates the layout. Changing the manifest source clears both the previous file and the path."
       ]
     ],
     "links": [
@@ -24022,8 +24158,8 @@
         "IMP-PATH-CHECK",
         "opens",
         [
-          "先检查每行是否在授权范围。",
-          "Check each line against the grant."
+          "检查选中的路径并预览。",
+          "Check selected paths and preview."
         ]
       ]
     ]
@@ -24032,33 +24168,25 @@
     "id": "IMP-PATH-CHECK",
     "archetype": "workflow",
     "title": [
-      "检查、修正或排除有问题的路径",
-      "Check, correct or exclude a problem path"
+      "检查文件并预览样本",
+      "Check files and preview samples"
     ],
     "sections": [
       [
-        "在映射字段前发现无法读取的原件，保留正常行，不因一行报错而重做全部配置。",
-        "Find unreadable source objects before mapping fields while retaining good rows."
+        "选好文件后点击「检查并预览」。系统逐行核对授权、路径、可读性和重复引用。全部通过且能生成样本时，直接打开样本预览，不需要再次确认文件范围。此时还没有创建导入任务。",
+        "Choose Check and preview to validate access, paths, readability and duplicates. If all checks pass and at least one sample can be assembled, open the preview without a separate scope confirmation. No import job has been created yet."
       ],
       [
-        "输入一条授权内文件和一条越界路径。检查应分别列出物理行号；即使第一行可用，也不能确认。修改问题路径或显式排除该行，重新检查后再确认。恢复已排除的坏行会再次阻断。",
-        "Enter one permitted file and one path outside the grant. Check reports the physical lines. Even with one good file, confirmation stays blocked. Correct or exclude the problem line, then recheck. Restoring that bad line blocks confirmation again."
+        "有问题时停在来源页，展开文件明细，把问题行排在前面，保留原行号。可修改粘贴或清单中的错误路径，或明确排除整行；清单结构有误时可修复原文件后重选。检查未通过或全部排除时不能继续。",
+        "Stay on the source page and expand file details with problem rows first and original line numbers intact. Correct an invalid path in a pasted list or manifest, explicitly exclude a whole line, or repair a malformed manifest and reselect it. Unresolved issues and empty batches block preview."
       ],
       [
-        "文件数只计参与文件；候选数按成条结果计算；问题数不含已排除的行。排除不删除云端对象，也不创建一次执行失败。",
-        "Count participating files separately from assembled candidates. Excluded lines are counted apart from unresolved issues. Exclusion deletes no remote object and creates no execution failure."
+        "同批按授权位置和完整对象键查重，重复行指向首次出现的行号。已有样本引用同一文件时，按当前版本未删除样本的连接、位置和完整对象键核对。用户要么排除该行，要么明确保留并预览；继续导入会新增样本。",
+        "Within a batch, compare full keys in the same location and point duplicates to the first line. Check existing references against active samples in this version using connection, location and full key. Exclude the line or explicitly keep the duplicate for preview. Importing it adds a sample."
       ],
       [
-        "CSV 第 1 行为 path，后四行依次为已授权的 A、越界的 B、不可读的 C、A 的完整 URI。按同一位置下完整对象键去重，只有第 2 行参与，问题 3 行。把 B 改为另一个可读键，排除第 4、5 行，复检得到文件 2、候选 2、问题 0、排除 2。",
-        "With a path header, enter granted A, out-of-scope B, unreadable C and the full URI for A. Compare full keys in this location. Only line 2 participates; three lines have issues. Replace B with another readable key and exclude lines 4 and 5. Recheck: two files, two candidates, zero issues and two exclusions."
-      ],
-      [
-        "历史提示按当前版本未删除样本的连接 ID、位置 ID 和完整对象键比对。一个键被三条样本引用也只提示一个文件；不比较字节或行号。需避免重复时展开逐行检查并排除；保留会追加，不能当成更新原样本。",
-        "The warning compares connection ID, location ID and full key against undeleted samples in this version. Three references to one key count once. This is not a byte or line comparison. Exclude matching rows and recheck to avoid appending. Keeping them adds samples instead of updating existing ones."
-      ],
-      [
-        "逐行修改会使原检查失效。若权限修订变化，回到位置重选并读取；若问题只在提交后的写入，则去原作业核对失败名单，不在这里把成功输入重做一遍。",
-        "A row edit invalidates its previous check. Re-select and read the location if the grant changes. For failures after submission, inspect the original job’s failed members instead of replaying successful inputs here."
+        "问题数只计未排除且检查失败的行。恢复或修正一行后重新检查，不沿用之前的结果。排除不删除对象，也不计作任务执行失败。",
+        "Count failed input lines that are still included. Restoring or correcting a line requires another check. Exclusions do not delete objects or count as execution failures."
       ]
     ],
     "links": [
@@ -24066,8 +24194,8 @@
         "IMP-PATH-CONFIRM",
         "opens",
         [
-          "检查无阻断后才交接范围。",
-          "Hand off the scope after checks pass."
+          "检查通过后核对文件和候选样本。",
+          "Review files and candidates after checks pass."
         ]
       ],
       [
@@ -24084,25 +24212,25 @@
     "id": "IMP-PATH-CONFIRM",
     "archetype": "entry",
     "title": [
-      "把已核对的候选交给导入向导",
-      "Pass checked candidates to the import wizard"
+      "核对来源文件和候选样本",
+      "Review source files and candidate samples"
     ],
     "sections": [
       [
-        "至少一条候选、无未处理问题且授权修订仍匹配才可确认。确认固定本次参与文件、候选数、输入方式及排除行号；不是作业提交，更不是发布版本。",
-        "Confirm only when at least one candidate remains, no issue is unresolved and the grant revision still matches. Confirmation fixes participating files, candidate count, input mode and excluded lines; it neither submits the import nor publishes a version."
+        "参与文件按检查通过且未排除的对象键计数，候选样本按解析和分组后的记录计数。多个资源可以组成一条样本。已排除行只在有排除时显示，按原始输入行计数。",
+        "Count distinct, included object keys that passed checks. Count candidates after parsing and grouping. Several files may form one sample. Show the excluded input line count only when nonzero."
       ],
       [
-        "先核对读取证据。记录预览取第一份成功读取且未排除的记录；媒体引用只有可访问性和对象键，不代表解码了媒体内容。清单中的 path 和扩展名都不足以认定是 COCO。两列媒体按清单声明成组；仅在独立媒体参与时才可调整解析。",
-        "Check the evidence first. Preview shows the first readable, included record. A media reference confirms access to a key, not decoding. Neither a path column nor an extension proves COCO. A relationship manifest groups media explicitly; parsing controls require independent media."
+        "在预览表核对字段和值。展开来源文件与记录详情，可看完整对象路径、已知大小和前五条记录。媒体引用表示该对象可访问，不代表已解码。只依据可读内容或清单声明判断格式，独立媒体可调整解析方式。",
+        "Review fields and values in the preview table. Expand source details for object keys, available sizes and the first five records. An accessible media reference does not imply decoding. Use readable content or declared relationships to determine the format. Independent media allow a parsing adjustment."
       ],
       [
-        "在目标页用连接尾号、位置、授权修订和清单类型核对来源。回执文件数按实际提交的不同对象键，源范围排除保留原行号，后续记录检查另计。任务完成后按作业 ID 回查成功成员，失败时先核对当前权限再重试。",
-        "At the destination check the connection suffix, location, grant revision and manifest type. Receipt file count covers distinct submitted keys. Original excluded line numbers are separate from later record checks. Inspect written members by job ID and verify current access before retrying a failure."
+        "预览保留输入方式、连接与位置修订、访问代次、参与文件版本和排除行号。返回时可复用未改动的预览。更换连接、位置、文件或路径后原结果失效；授权变化时须重新选择并检查。",
+        "Preview retains the input mode, connection and location revisions, access epoch, object versions and excluded lines. Going back preserves an unchanged preview. Changing connections, locations, files or paths invalidates it. A grant change requires reselection and validation."
       ],
       [
-        "确认后进入后续成条或字段核对。若改路径，原确认失效，下一步重新受检查约束。验收时排除第 2 行，只核对第 1 行的来源字段；再返回改路径，不能用上次的成功回执直接继续。",
-        "Next inspect assembly or field mapping. Editing a path invalidates confirmation and requires another check. Exclude line 2 and verify only line 1 contributes fields; go back and edit a path and confirm the prior successful check no longer unlocks continuation."
+        "最后核对目标和字段后，点击「开始导入」才提交任务。回执中的文件数按实际提交的对象键去重，预检排除和执行失败分别记录。",
+        "Submit only with Start import after reviewing fields and destination. The receipt counts distinct submitted keys and keeps preflight exclusions separate from execution failures."
       ]
     ],
     "links": [
@@ -24593,8 +24721,8 @@
         "Clicking the card content opens that sample with the displayed field in focus. Clicking the second pairs image should open image on pair_000002, rather than selecting the first row or searching for neighbors."
       ],
       [
-        "卡片编号、复选框、找相似分别用于打开整条记录、改选择、创建参考查询。返回画廊后保留浏览范围和原来的选择；未预览的媒体不能伪装成已读取原件。",
-        "The number opens the full record, the checkbox changes selection and Similar starts a reference query. Returning should preserve browse scope and prior selections. An unavailable preview must not be represented as a successfully loaded original."
+        "在会议语音转写集里，点第二张卡片的波形、正文、空白处、详情或编号，打开第二条录音并停止画廊试听。播放键只试听，波形下的进度条只定位。勾选与找相似分别处理，关闭详情后保留原有筛选和勾选。",
+        "On the second meeting card, click the waveform, transcript, background, Details or sample number to stop the preview and open the second recording. Play previews the audio. The bar below the waveform seeks without opening the sample. Selection and similarity search are separate actions. Closing details preserves filters and selections."
       ]
     ],
     "links": [
@@ -25153,8 +25281,12 @@
         "The manifest shows file names or relative paths and sizes, while the sample preview shows the records going into mapping. The counts can differ. Show an unknown size as unavailable rather than zero bytes."
       ],
       [
-        "一个两行本地 JSONL 对应一个文件、两条记录；从平台桶带入六个文件则形成六条对象元数据记录。验收以每条记录的源路径与目标字段对应为准。",
-        "One local two-line JSONL gives one file and two records. Six platform-bucket files instead give six object-metadata records. Verify each source path against its mapped target fields."
+        "文件清单按所选文件计数。识别归档时，文件数按展开后参与识别的成员计算。CSV、JSON、JSONL 和 Parquet 按解析出的记录计数；媒体与配套标注按配对结果生成候选样本，WebDataset 按样本键分组。",
+        "The selection counts files. For archives, detection counts the members it reads. Count parsed records for CSV, JSON, JSONL and Parquet. Group media with matching annotations and group WebDataset members by sample key to count candidate items."
+      ],
+      [
+        "候选样本数用于核对解析结果。预检排除、跳过或写入失败的记录不计入写入量。导入完成后，按任务回执核对实际写入的样本及其源文件。",
+        "Use the candidate count to check parsing. Excluded, skipped and failed records do not count as writes. Check the completed import receipt for items written and their source files."
       ],
       [
         "保留本次选择及相对路径。后续更换来源、重新配对或改格式时须重新核对清单；不沿用前一次显示的总条数。",
@@ -25807,12 +25939,12 @@
     ],
     "sections": [
       [
-        "打开时固定所选版本、子集与划分中的可读成员名单，不受分页影响。图表标出统计成员数，列表另报当前命中数。",
-        "On opening, fix the readable members of this version, subset and split across all pages. Show the chart population separately from the list match count."
+        "打开时固定所选版本、子集与划分中的可读成员名单，不受分页影响。只固定 ID，按目前仍可读的行取值。列头小图跟随当前列表，侧栏名单在用户主动更新前保持不变。",
+        "On opening, fix the readable members of this version, subset and split across all pages. Store IDs only. Read values from rows still accessible today. Column charts follow list matches. The panel keeps its population until explicitly updated."
       ],
       [
-        "数值 0 计入有效值、均值与零值分组。缺字段、null 和空字符串计入缺失或空；非法数值不进均值，不得显示为 0。",
-        "Count numeric zero in valid observations, the mean and the zero group. Missing properties, null and empty strings count as missing or empty. An invalid number is excluded from the mean and must not become a zero."
+        "数值分组按数值升序列前八个不同值；普通类别按频次列前八组。百分比分母含所有有效行，条长以最大组为基准。均值和中位数包含重复值和 0。缺字段、null 和空字符串计入缺失或空；非法数值不进均值，不得显示为 0。",
+        "Show the first eight distinct numbers in ascending order or the eight most frequent categories. Shares use all valid rows. Bar length is relative to the largest group. Means and medians include repeats and zero. Missing properties, null and empty strings count as missing or empty. An invalid number is excluded from the mean and must not become a zero."
       ],
       [
         "应用分组条件只缩小列表；明确按当前筛选结果更新统计后，才以新名单重算。列表字段按成员计数：空列表计入缺失或空，类型不符计入无效；多个元素仍只占一个成员。JSON 对象或数组按原结构预览，不合类型的值不计入有效。类别占比以有合法值的成员数为分母；没有合法值时占比为 —，数值最小、最大、均值、中位数四个位置均为 —。类别按实际值筛，JSON 只预览原结构并打开对应成员，不把未知路径当作统计字段。",
@@ -27754,6 +27886,10 @@
       [
         "切换来源后重算覆盖与分布。同叫 car 的两个来源不会自动共享类别；修改规则库不会改变旧记录。导入预标注也不产生模型调用。",
         "Changing the source recomputes its coverage and distributions. Two sources using “car” do not automatically share a class. Library edits leave existing records unchanged; importing pre-annotations creates no model calls."
+      ],
+      [
+        "从样本的导入绑定读取任务 ID，缺失时取来源渠道，再缺失用 import。批次、字段、标注修订、规则 ID 和规则版本共同区分来源。R 表示标注修订，v 表示规则版本。标准字段只统计没有适配绑定的记录。",
+        "Read the import job ID from the sample binding, falling back to channel and then import. Group by source, field, annotation revision R, rule ID and rule version v. Standard fields include only records without adapter bindings."
       ]
     ],
     "links": [
@@ -27782,6 +27918,10 @@
       [
         "例如五条记录各处一态，实例覆盖率的可统计分母为两条：有效与合法空。若有效记录中有两辆车，则有车样本为一条，占可统计样本的 50%。",
         "If five samples each occupy a different state, two are eligible: valid and valid empty. If the valid sample contains two cars, one of the two eligible samples contains cars (50%)."
+      ],
+      [
+        "侧栏先固定本范围未删除样本的 ID 名单，按当前筛选更新后才换成全部命中名单，字段值仍读取当前可见记录。标注分析页的覆盖则取该来源追加筛选前的全量。按样本 ID 去重后，五态之和为来源样本数；未知适配状态归解析失败。",
+        "The sidebar fixes live IDs in scope and replaces them with all list matches only on refresh. Values remain current. Annotation analysis uses the full source before additional filters. The five states sum to distinct source samples. Unknown adapter states count as failures."
       ]
     ],
     "links": [
@@ -27810,6 +27950,10 @@
       [
         "对象标识在样本、资源和帧范围内解释，不把其他图片里的相同编号算成同一个对象。缺少稳定编号时按标准列表中的独立位置计数。",
         "Interpret an object ID within its sample, resource and frame. Reusing an ID in another image does not merge instances. Without a stable ID, count separate positions in the canonical list."
+      ],
+      [
+        "样本内用目标字段、资源序号、帧序号、毫秒时间戳与对象 ID 联合去重，重复保留首项。类别优先用本体版本、特征和选项组合，否则依次取类别 ID、特征 ID、标签。实例数按标注项累加，含分类项；各类别样本数不能相加当总样本数。",
+        "Within a sample, keep the first entry for each target field, resource index, frame, timestamp in milliseconds and object ID. Prefer the ontology version, feature and option key, then class ID, feature ID or label. Instance totals include classifications. Class sample counts can overlap."
       ]
     ],
     "links": [
@@ -27838,6 +27982,10 @@
       [
         "一条样本里有三个不同实例时，只为“3”这一组增加一个样本。语义掩膜未给出独立实例时，不推断对象个数。",
         "Three distinct instances in one sample add one sample to the “3” bin. A semantic mask with no instance list does not imply any instance count."
+      ],
+      [
+        "左列为去重后的确切实例个数，按数量升序；右列为恰有该数量的不同样本 ID 数。每个样本最多入一组，有效但没有可提取实例的结果仍算可统计样本，因此各组之和可能小于可统计样本数。",
+        "The left column is an exact distinct instance count, sorted ascending. The right counts distinct sample IDs with that count. A sample enters at most one bin. Valid results without extractable instances are eligible but unbinned, so bin totals may be lower than eligibility."
       ]
     ],
     "links": [
@@ -27866,6 +28014,10 @@
       [
         "状态筛选读取已保存的解析结果，不重新执行规则，不展开原文，也不会请求模型预测。",
         "Read the stored parse outcome without rerunning the rule, displaying raw input, or requesting a prediction."
+      ],
+      [
+        "状态来自导入时保存的字段解析记录。以样本为筛选单位，同一条件内选中多个状态时满足任一即可，不按对象数重复返回。",
+        "Read the stored field parse state. A sample can match any selected state in one inclusion condition and is not repeated per object."
       ]
     ],
     "links": [
@@ -27894,6 +28046,10 @@
       [
         "只有可统计的样本才可以命中“数量等于 0”。未解析或失败不是零，排除“至少一个目标”时也不命中。模型任务按自己的类别键查找，显示名称相同的不同选项仍可分别选择。",
         "Only eligible samples can satisfy “count equals zero”. Unparsed and failed inputs remain unknown even when negating “at least one”. Model outputs use the run’s category keys, so options with the same display name remain independently selectable."
+      ],
+      [
+        "先在样本内去重，再检查同一对象的全部条件，最后比较匹配个数。置信度和面积占比的上下限均含边界，按 0 至 1 输入。设置面积条件时只接受正面积，优先用框宽乘高，否则计算多边形面积。只有掩膜而没有对象列表时，数量未知。",
+        "Deduplicate within a sample, test all constraints on each object, then compare the surviving count. Confidence and area fraction use inclusive bounds from 0 to 1. Area constraints require positive area, using box width times height first, then polygon area. A mask without an object list has unknown count."
       ]
     ],
     "links": [
