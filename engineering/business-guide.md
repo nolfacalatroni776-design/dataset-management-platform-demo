@@ -1,8 +1,8 @@
 # Tars 产品研发需求审阅稿
 
-本稿收录 1395 条逐点手写的需求。编号用于定位同一条中英文规格。未收录的功能不能视为已完成。
+本稿收录 1428 条逐点手写的需求。编号用于定位同一条中英文规格。未收录的功能不能视为已完成。
 
-## 数据集管理（922）
+## 数据集管理（955）
 
 ### SHL-NAV-01 · 打开数据集目录 / Open the dataset catalog
 
@@ -14619,11 +14619,11 @@ In the saved two-alias evaluation, drill into the 47 car misses: 34 distinct fra
 
 核心业务流 / Workflow
 
-**为何只送 044 和 046 / Why only 044 and 046 are sent**
+**确认与送修怎样影响名单 / How confirmations and holds affect membership**
 
-从难例库记下 044、046 的来源任务号，在该正式检测任务的结果中展开“精标交接”；数据浏览 → 导出进入通用导出页；选择子集全部才按 day 的 240 条另行导出。道路主图正式检测任务中，核实红车后将 043 排除；确认需要复查的 044、046，分别写理由并保存。勾选三条，筛选内选中 3，跳过 1，名单只有 044、046。待复核、排除、送修或已有回件不进入新批。切换筛选会改变本次可选范围，不会扩张旧批。
+从难例库记下已确认样本的来源任务号，在该正式检测任务的结果中展开“精标交接”；数据浏览 → 导出进入通用导出页；选择子集全部才按 day 的 240 条另行导出。若排除 043 且确认 044 和 046，分别保存理由并勾选三条，则跳过 043，名单有两条。若 044 送修，此时只留 046。待复核、排除、送修或已有回件不进入新批。切换筛选会改变本次可选范围，不会扩张旧批。
 
-Find 044 and 046 in the library, follow their source run and expand Labeling on its results. Browse → Export opens the dataset export page; choosing the whole day subset exports its 240 members separately. In a formal road detection run on the main image, exclude 043 after checking its red car. Save separate reasons for confirming 044 and 046. Select all three: three in filter, one skipped and only 044 and 046 in the batch. Pending, excluded, held or returned items stay out. Changing filters affects new selections only.
+Find confirmed items in the library, follow their source run and expand Labeling on its results. Browse → Export opens the dataset export page; choosing the whole day subset exports its 240 members separately. If 043 is excluded and both 044 and 046 are confirmed, save the reasons and select all three. Skip 043 and issue two. Holding 044 leaves only 046. Pending, excluded, held or returned items stay out. Changing filters affects new selections only.
 
 **批次身份与原图访问 / Batch identity and image access**
 
@@ -14649,9 +14649,9 @@ Select the local batch on its original run. Keep JSON headers and row identities
 
 **部分写入、补交和重复 ID / Partial writes, retries and duplicate IDs**
 
-选文件即写入可管理草稿的独立 ground_truth_external_review，保留 gt_detections 和预测。按本批有回执的唯一成员数 / 本批固定 ID 数统计：046 合法、044 越界显示 1/2；仅补 044 后为 2/2。重传跳过已有值；同文件重复 ID 全部拒绝该 ID。父版本或本体不符整批不写，换回原批件。
+选文件即写入可管理草稿的独立 ground_truth_external_review，保留 gt_detections 和预测。按本批有回执的唯一成员数 / 本批固定 ID 数统计。若只发 046 且合法，首轮就是 1/1。若同时发两张，046 合法、044 越界显示 1/2；仅补 044 且通过后为 2/2。重传跳过已有值；同文件重复 ID 全部拒绝该 ID。父版本或本体不符整批不写，换回原批件。
 
-Selecting a file writes immediately to ground_truth_external_review on a managed draft, retaining gt_detections and predictions. Count distinct receipts for this batch over fixed IDs: valid 046 and invalid 044 give 1/2; retry 044 to reach 2/2. Existing values are skipped; repeated IDs within a file are rejected together. Wrong parent version or ontology rejects the whole file. Use the original batch.
+Selecting a file writes immediately to ground_truth_external_review on a managed draft, retaining gt_detections and predictions. Count distinct receipts for this batch over fixed IDs. If only 046 was issued and is valid, this is 1/1. If both were issued, valid 046 and invalid 044 give 1/2; an approved retry for 044 gives 2/2. Existing values are skipped; repeated IDs within a file are rejected together. Wrong parent version or ontology rejects the whole file. Use the original batch.
 
 **回件的证据边界 / What returned labels establish**
 
@@ -18958,6 +18958,635 @@ Plain text supports search but cannot locate a sentence. Reject text alone when 
 **关联需求 / Related requirements**
 
 - BRW-ASR-02 · 模型切分与识别文本 / Predicted segments and recognition text [口径联动 / Related behavior]：区分全文和可定位片段。 / Separate full text from timed intervals.
+
+### F80-CLASS · 为什么要回到任务当时的本体？ / Why use the ontology pinned to the run?
+
+核心业务流 / Workflow
+
+
+复核员要确认同一个对象是否满足统计口径。查 PRE-ROAD-001 保存的目标字段 screenshot、本体版本 ontv_road_10 和映射 class_1 → f_car。评估时还要对照人工 car 的定义，不能靠翻译猜测。
+
+To check whether an object belongs in a count, inspect screenshot, ontology ontv_road_10 and class_1 → f_car from PRE-ROAD-001. Compare the human definition of car before scoring. Translations alone do not establish equivalence.
+
+
+001 第一个框记录了轿车、部分遮挡，没记录颜色。筛选前两项会命中；再要求红色就不命中。去掉红色条件应恢复这个框。修订本体的负责人另发新版本，不能改写旧任务。
+
+The first box on 001 records a partly occluded sedan and no color. It matches both attributes until red is required. Removing red restores the hit. An ontology owner releases changes separately; the old run keeps its binding.
+
+**关联需求 / Related requirements**
+
+- PRED-CLASS · 类别、属性和置信度分别从哪里来？ / Where do labels, attributes and confidence come from? [上游数据 / Data source]：核实模型词表和对象属性。 / Verify the vocabulary and object attributes.
+
+### F80-BOX · 调高门槛后能否直接说漏检？ / Does raising a cutoff establish a miss?
+
+核心业务流 / Workflow
+
+
+算法工程师按运行、样本、目标列和对象 ID 取回 001 第一条预测。横坐标和宽度乘图片宽度，纵坐标和高度乘图片高度；右图或裁剪图不能直接套用这个框。
+
+Retrieve the first prediction on 001 by run, sample, field and object ID. Multiply x and width by image width, y and height by image height. This box cannot be copied onto the other camera or a crop.
+
+
+0.55 达到 0.35，未达到 0.60。试算只改可见性，既不产生模型调用，也不改变原结果。确认漏检还需独立参考、类别对照和 IoU。试用者不能借讲解提交预标注任务。
+
+A score of 0.55 clears 0.35 but falls below 0.60. The preview changes visibility only. It makes no model call and preserves the original result. Misses require independent references, label alignment and IoU. The guide cannot submit a labeling run.
+
+**关联需求 / Related requirements**
+
+- BRW-BOX-02 · 道路检测模型预测框 / Road detector predictions [口径联动 / Related behavior]：按图片尺寸核对位置。 / Verify positions against image size.
+
+### F80-ROUTE · 复核结论怎样改变下一批精标？ / How does review change the next labeling batch?
+
+核心业务流 / Workflow
+
+
+复核人逐图记录决定。仅交接本次选中、确认且当前修订无送修或旧回件的样本。044 送修后，若 043 已排除、046 已确认并选中，则只发 046。取消最后一项就没有批次。
+
+A reviewer decides per image. Only selected, confirmed revisions without a hold or prior return qualify. Hold 044 and exclude 043: only a selected, confirmed 046 goes out. Clear the last selection and no batch exists.
+
+
+交接人按原批号验收，管理者只能在有管理权的可写草稿中追加独立参考。只发 046 时，该行合格即为 1/1，无需补 044。若两张都发出，044 越界则先收 046；仅原版合格补件能把 1/2 变为 2/2。
+
+The coordinator checks the issued batch. Managers can add separate references only to writable drafts they manage. Issuing only 046 gives 1/1 when valid; there is no 044 retry. If both were issued, reject an out-of-bounds 044 and accept 046. Only a valid retry under the original version changes 1/2 to 2/2.
+
+
+切换说明、数据流与案例保留最新选择。改判不重写已发名单；新批须另行冻结，回件仍需核对当前资格。复制链接仅带示例选项；重置恢复原示例，独立沙盘使用自己的数据。
+
+Keep selections across explanations, traces and examples. Rulings do not rewrite the issued list. Freeze each new batch explicitly and recheck eligibility on return. Links carry example choices only. Reset restores the example; standalone sandboxes use separate data.
+
+**关联需求 / Related requirements**
+
+- ROAD-SEND · 生成精标名单与取回原批次 / Create and retrieve a labeling batch [权限约束 / Access policy]：检查当前修订的交接资格。 / Check revision eligibility.
+
+### INT80-SOURCE · 交付的来源与格式怎么确认？ / How do we establish source and format?
+
+核心业务流 / Workflow
+
+
+同一组道路图可以从本地交来，也可以列在获准的对象清单中。来源决定取件方式；文件可能只是一张图、一行图文索引，或包含按 image_id 关联的 COCO 对象。只有成功读到可解释的内容才能确认格式。
+
+The same photos can arrive locally or through authorized object keys. Location determines the read path. The material may be a photo, a manifest row or COCO objects linked by image_id. Confirm the format from successfully read contents.
+
+
+取得 COCO 只说明包装方式。标注任务是否为检测、标注应绑定哪一列、来源是审核真值还是模型候选，须分别确认。数据来源字段不能替代这三项。
+
+COCO identifies a representation. Establish the annotation task, target field and provenance as reviewed truth or model candidate separately. A source location supplies none of them.
+
+**关联需求 / Related requirements**
+
+- IMP-PATH-CHECK · 检查文件并预览样本 / Check files and preview samples [上游数据 / Data source]：核对本次内容是否可读。 / Check that the selected material can be read.
+
+### INT80-UNIT · 四个文件如何形成三条图片样本？ / How do four files become three image samples?
+
+核心业务流 / Workflow
+
+
+图片与 COCO 组成的交付中，三张 JPG 加一份 instances.json 是四个文件；按 images 里的图片建三条，annotations 通过 image_id 填回图片，一张图上两个框仍是一条。单图模式下只交三个 JPG，就有三个文件、三条候选。
+
+Three JPGs and instances.json are four files. Build three image rows from images and resolve boxes through annotation.image_id; two boxes on one image remain one sample. Deliver just the JPGs in single-file mode for three files and three candidates.
+
+
+换成交付三张图和三份 TXT，用共同键填图文两列，六个文件仍是三条。换成三行 JSONL 与三张被引用的图，按清单行成三条；清单本身不另算一条。保留原件、行号或配对键，供回执反查。
+
+Three photos and three TXT captions fill two columns per key: six files, three samples. With a three-line JSONL and the images, the three lines define the samples; the manifest is not an extra sample. Keep original paths, line numbers or pairing keys for receipt lookup.
+
+**关联需求 / Related requirements**
+
+- IMP-PAIRKEY-01 · 预览中的配对键 / Pairing key in the preview [上游数据 / Data source]：核对成组用的键。 / Check the key used to group the files.
+
+### INT80-FIELD · 哪一列是原图，哪一列画在图上？ / Which field holds the photo and which is drawn on it?
+
+表单配置 / Form field
+
+
+道路样本的 screenshot 保存前视图片资源，caption 保存文字。相同路径可以是用于定位的元数据，也可以作为取图片的输入；是否能展示媒体，要看绑定的资源和实际可读性。
+
+The road sample stores its front image in screenshot and its text in caption. A path can be provenance metadata or an input used to resolve an image. Media display depends on the bound resource and its availability.
+
+
+绑定检测时同时确认字段类型、用途、目标列和坐标。即便前视和右视使用同一文件名，同一套前视框也不能复制到右图。有确认过的目标结构时按已有字段映射；只补空值应按原成员 ID 匹配，不产生新成员。
+
+Confirm detection type, purpose, target field and coordinates together. Identical filenames do not make front and right views interchangeable. Map to confirmed fields; when filling an empty cell, match the existing item ID instead of creating a member.
+
+**关联需求 / Related requirements**
+
+- ADP-HISTORY · 从结果追溯到交付原文 / Trace a result to its source [上游数据 / Data source]：核对字段绑定和原始来源。 / Inspect field binding and source history.
+
+### INT80-PARSE · 原文怎样变成可核对的标准框？ / How does a raw payload become a verifiable detection?
+
+核心业务流 / Workflow
+
+
+若供应方确认 marks[].xy 为 xywh 像素，按所绑定图片的宽高转成归一化框；同样四个数字若来自 xyxy 则要先算宽高。对象缺坐标时保留失败位置，不能截短数组或补零。
+
+For a confirmed pixel xywh in marks[].xy, normalize with the bound image dimensions. With xyxy, derive width and height first. Missing coordinates preserve a failure location; never truncate an array or fill absent coordinates with zero.
+
+
+应分别显示：有效框、成功解析出的空列表、仅保存原文、解析失败、没有提供。只有前两项是可解释的标准结果；没有提供标注不表示画面无目标。可查看原文时，切换记录能核对具体输入和对象。
+
+Distinguish valid boxes, a valid empty list, retained raw input, parsing failure and missing input. Only the first two are normalized results. Missing annotations do not establish an empty scene. Inspect the actual input and object for each row where available.
+
+
+管理且有运行权限者在可写草稿比较同一子集字段全部划分；旧记录没有解析原文的保留原值。新解析异常则整列不替换，确认前重新校验修订及权限。规则 V2 和对象结果 R2 各自留史，不会重跑模型或改动旧评估。
+
+Managers with run permission compare the draft field across all splits. Retain old results without parse input. New parse errors block the entire replacement. Recheck revision and access on confirmation. Rule V2 and result R2 have separate histories; neither reruns a model nor changes prior evaluations.
+
+**关联需求 / Related requirements**
+
+- ADP-PREVIEW · 核对哪些样本会变化 / Check which items will change [上游数据 / Data source]：对照整列五态与错误位置。 / Compare field states and error locations.
+- ADP-COMMIT · 确认后哪些结果会更新 / What changes on confirmation [口径联动 / Related behavior]：确认重新解析的写入边界。 / Check the reparse commit boundary.
+
+### INT80-MAP · 类别名能直接当本体 ID 吗？ / Can a label name serve as an ontology ID?
+
+表单配置 / Form field
+
+
+先读类别表还原 category_id，再与业务人员确定两边是否具有相同含义。确认的示例 car 对应道路已发布本体 ontv_road_10 / f_car；目标 ID 和来源词同时保留。含义未知时只保留来源，不冒认对应项。
+
+Resolve category_id with the source vocabulary, then confirm semantics with a domain owner. In the confirmed example car maps to ontv_road_10 / f_car. Preserve the target identity and original term. Without known equivalence, retain the source alone.
+
+
+同一字段、同一标注类型且本体版本与类别有效对齐后，才可以跨来源按统一类别检索。不要把多个来源的框认作同一实例，也不要把导入候选自动升级为人工参考。
+
+Search across sources by a shared category only with the same field and task and aligned ontology version and category. Do not merge instances across layers or promote imported candidates to reviewed truth.
+
+**关联需求 / Related requirements**
+
+- ADP-MAP · 确认来源类别与本体是否等价 / Confirm equivalent labels [上游数据 / Data source]：核对词表等价关系。 / Verify vocabulary equivalence.
+
+### INT80-CHECK · 缺件、同键冲突和任务失败在哪一步处理？ / Where are missing parts, key conflicts and job failures handled?
+
+核心业务流 / Workflow
+
+
+预检按申请的规则检查每行或每组。若要求 044 的图片与 TXT 齐全，缺文不能借 046 的配文；两份 TXT 争用同一字段也不能任取一份。待处理时暂不提交；明确排除后仅将剩余组送入任务。
+
+Check each required group or line. If 044 lacks its required TXT, never borrow 046’s caption. Two TXT files claiming one field require resolution. Hold unresolved batches; after explicit exclusion send only the remaining groups to the job.
+
+
+预检通过后原件可能暂时读不到。执行中失败计入失败名单；预检排除不算失败或执行跳过。重复配对冲突也不意味着所有重用对象路径的导入都会自动去重。
+
+An original can become temporarily unreadable after preflight. Record execution failures on the failure list. Do not count preflight exclusions as job failures or runtime skips. A pairing conflict does not imply universal deduplication of reimported paths.
+
+**关联需求 / Related requirements**
+
+- IMP-MISSING-01 · 处理配对样本缺失的字段 / Handle missing fields in paired samples [上游数据 / Data source]：核对缺件策略。 / Inspect the missing-part policy.
+
+### INT80-RECEIPT · 成员数以哪份名单为准？ / Which list establishes the actual member count?
+
+指标与展示 / Metric
+
+
+回执应区分物理文件、候选组、提交、成功输出、写入失败和预检排除。示例三组提交，其中 044 写入失败时，只有 043、046 两个成功输出；候选三不等于写入三。
+
+Separate files, candidate groups, submitted rows, successful outputs, write failures and preflight exclusions. With three submitted groups and a write failure on 044, only 043 and 046 have successful outputs. Three candidates do not establish three writes.
+
+
+回查成功输出能见该组原件路径、图文配对或清单行。失败及排除保留来源键和原因，不生成成功成员 ID。重试依据失败清单与原输入，不能把已成功项重复累计。教学回执没有业务任务或真实写入。
+
+A successful output traces to its source paths, caption pair or manifest line. Failures and exclusions retain their source key and cause without a successful member ID. Retry against the recorded failed input without double counting successes. Teaching receipts create no business job or write.
+
+**关联需求 / Related requirements**
+
+- IMP-READBACK · 查看本次写入的样本 / View items written by this import [上游数据 / Data source]：对照任务实际成功输出。 / Inspect successful job outputs.
+
+### INT80-MEMBER · 044 没预测框，为什么还能评价？ / Why can 044 be evaluated without predicted boxes?
+
+核心业务流 / Workflow
+
+
+由教学交付切换到已存在的道路数据时明确证据边界。固定成员 road_000044、V1.1 / day、screenshot 与 PRE-ROAD-001。展示参考层 gt_43_1 车辆和 gt_43_p 行人；预测正常返回空数组，按这两个类计 TP 0、FP 0、FN 2。
+
+Mark the transition from reconstructed delivery to the existing road fixture. Pin road_000044, V1.1 / day, screenshot and PRE-ROAD-001. Show reference car gt_43_1 and pedestrian gt_43_p. A valid empty prediction yields zero TP, zero FP and two FN across those classes.
+
+
+提供 043、044、046 的切换与评估入口。选择固定的是样本，不是刚才图文包的成员 ID 或真实历史导入任务。缺预测与正常空预测须分开，不能凭没有框把失败样本计作空预测。
+
+Offer 043, 044 and 046 and carry the selected sample into evaluation. This pins the fixture item, not a historical import job or a member ID from the reconstructed package. Do not convert a missing or failed prediction into a valid empty result.
+
+**关联需求 / Related requirements**
+
+- EVL-VALIDEMPTY-01 · 正常返回的空结果 / Valid empty outputs [上游数据 / Data source]：核对有效空预测。 / Inspect the valid-empty prediction.
+
+### INT80-SCOPE · 成员去向、运行名单与版本怎样对账？ / How do split membership, run scope and version reconcile?
+
+核心业务流 / Workflow
+
+
+在 V1.1 / day，train 144、validation 48、test 48 共 240；PRE-ROAD-001 读取前 48 个 ID 并跨划分，不能用测试集的 48 当作输入名单。新导入只有实际写入的成员落实固定或比例划分，原跑批名单不随草稿变化。
+
+V1.1 / day has 144 train, 48 validation and 48 test members. PRE-ROAD-001 reads the first 48 IDs across splits; its list differs from the 48 test IDs. Only written imports receive fixed or proportional destinations. An existing run keeps its input list.
+
+
+有管理权的示例成员可读 V1.1 草稿的 day 240 和 night 120；只读成员只见 V1.0 的 day 240。回看发布版时，草稿后来新增的子集、成员修订或划分改动都不得混入。
+
+A manager can read day 240 plus night 120 in the V1.1 draft; a reader can see day 240 in V1.0. Later draft subsets, item revisions and split changes must never leak into release readback.
+
+**关联需求 / Related requirements**
+
+- IMP-SPLIT-WRITTEN · 按成功成员统计最终划分 / Count final splits from successful member IDs [上游数据 / Data source]：以写入成功成员落实划分。 / Allocate successfully written members.
+- USE-SNAP · 保存可复用的数据使用快照 / Save a reusable usage snapshot [口径联动 / Related behavior]：查看固定的使用范围。 / Inspect the pinned consumption scope.
+
+### INT80-STORAGE · 有外部文件地址，是否等于拥有原件？ / Does an external key establish possession of the bytes?
+
+核心业务流 / Workflow
+
+
+管理员把身份、桶、前缀和用途授权给指定数据集。对范围内的完整键试读需要 GetObject，浏览目录另需 ListObjects；越界不发起读取。换连接、位置、范围或授权后须重检，不能沿用旧预览。
+
+An administrator grants an identity, bucket, prefix and purpose for the dataset. Reading an exact in-scope key needs GetObject; browsing needs ListObjects. Never read outside the grant. A changed connection, location, scope or grant invalidates the old preview.
+
+
+原位引用日后仍需对原版本的读取权。托管副本须有读源、写目标以及成功复制的依据；选择可写平台桶仅决定存放位置。客户自有目标须验证写后读回。已核验的独立副本不会随源对象自动更新。
+
+References still need access to the original version. A managed copy requires source read, destination write and a successful copy record. A writable managed bucket only defines a destination. A customer destination needs write and read-back verification. An independently verified copy does not automatically follow source changes.
+
+
+同路径换字节时，比较已登记的对象修订或内容摘要；缺少依据时说明无法确认。原清单应重新扫描，历史回执仍保留，不能断言旧字节可恢复。
+
+If bytes change under the same key, compare the registered object revision or digest. Without evidence report the uncertainty. Rescan the manifest and retain the historical receipt without claiming that old bytes can be recovered.
+
+**关联需求 / Related requirements**
+
+- IMP-PATH-CHECK · 检查文件并预览样本 / Check files and preview samples [上游数据 / Data source]：核对已授权的对象范围。 / Check the granted object scope.
+- STR-OBJECT-13 · 对象登记的来源版本 / Registered source revision of an object [口径联动 / Related behavior]：区分对象修订与数据集版本。 / Distinguish object and dataset revisions.
+
+### INT80-SHARDS · 几 TB 的清单何时可以报告总行数？ / When can a multi-terabyte delivery report a total row count?
+
+核心业务流 / Workflow
+
+
+本地记录文件上限 20 MB；单个 Parquet 最多十万行，仅未压缩或 Snappy。本地未压缩 TAR 每包最多 5,000 文件、128 MiB；WebDataset 在片内按键组装同一条，跨片同键不能静默合并。TB 级服务端按固定清单、文件和行组读的部署设计不等于本版已接入客户 TB 数据。
+
+Local record files allow 20 MB. Each local Parquet file allows 100,000 rows with no compression or Snappy. Uncompressed TAR allows 5,000 files and 128 MiB per archive. Group WebDataset parts by key and resolve cross-shard duplicates. A TB server design pinned to manifests, files and row groups is not a live TB integration in this build.
+
+
+独立道路清单的四片示例只抽四行确认结构；不能提前报 48 行均通过。第三片临时失败可只重试该片，输入替换则先重扫。旧快照停止翻页，未改且已验证的片才可复用。全部通过后可选择第二页四行确认字段；索引、翻页与实际提交仍分开。
+
+The separate four-shard road example samples four rows for schema inspection. Do not report all 48 as verified. Retry shard three alone for a transient failure; rescan first if it was replaced. Stop paging stale snapshots and reuse only unchanged verified parts. After all pass, page two supplies four rows for field review. Indexing, paging and submission remain separate.
+
+**关联需求 / Related requirements**
+
+- SH-INDEX · 中断或部分失败后从哪里继续 / Resuming interrupted or partial reads [上游数据 / Data source]：核对失败片与检查点。 / Check failed shards and checkpoints.
+- SH-READ · 抽样与按索引取数 / Samples and indexed pages [口径联动 / Related behavior]：区分抽样、分页和写入。 / Separate samples, pages and writes.
+
+### RV80-PAIR · 先判定能否比较，再报对象数 / Establish eligibility before reporting objects
+
+核心业务流 / Workflow
+
+
+在道路 V1.1 / day 的全部 240 张图中，审核人要查 PRE-ROAD-001 是否漏车。两侧须锁定同一条目的 screenshot、图像修订和独立参考 gt_detections。首次打开工作台可能是 YOLO26，不能把它的全量覆盖归给指定运行。
+
+To inspect missed cars in the 240 Road V1.1 / day images, pair PRE-ROAD-001 and independent gt_detections on the same item, screenshot and asset revision. The default workbench may show YOLO26. Its full coverage does not belong to the named run.
+
+
+048 以内的 48 张入批，45 张有有效预测，含 4 张正常空；017、034 超时，029 结构无效，另外 192 张未入批。上述三类不可用原因各自保留。若参考缺失，不判错；若人工已确认空，有预测对象才是多报。
+
+The first 48 IDs entered the run. There are 45 usable replies including four valid empty lists. 017 and 034 timed out; 029 returned an invalid structure; 192 images were never submitted. Preserve these distinct causes. Missing truth prevents judgment. A prediction on reviewed-empty truth is an extra object.
+
+
+当一张图有两个参考而预测成功返回空，应计 0/0/2；改为失败或无效后应移出可评图，不产生漏报。两侧均明确为空仍有一张可评图，但没有可计数的对象。
+
+Two references and a valid empty result produce 0/0/2. Switching to failed or invalid removes the image from scoring without creating misses. Two explicitly empty layers yield one eligible image and no countable objects.
+
+**关联需求 / Related requirements**
+
+- EVL-VALIDEMPTY-01 · 正常返回的空结果 / Valid empty outputs [上游数据 / Data source]：核对正常空和不可用预测。 / Distinguish valid empty from unavailable predictions.
+
+### RV80-MATCH · 固定回放与新任务采用各自的计分口径 / Keep replay separate from new-task matching
+
+核心业务流 / Workflow
+
+
+复用已保存评估时，以当时的范围、输入层、类别映射、阈值、规则和逐图结果为准。45 张的 68/15/61 与三图的 2/0/7 是两个不同范围。若版本、来源或计数核对不符，回原评估排查，不覆写旧结论。
+
+Replay the saved scope, layers, mapping, thresholds, rule and image counts. The 45-image 68/15/61 result and the three-image 2/0/7 result have different denominators. If revisions, origins or totals disagree, investigate the original evaluation without overwriting it.
+
+
+新任务先筛置信度，再由高分预测优先寻找未占用的同类参考。选 IoU 最大且达标的一项；命中、剩余预测、剩余参考分别进入 TP、FP、FN。IoU = 交集面积 / 并集面积；每个对象最多配对一次。
+
+In a new task, filter by confidence and process higher-scoring predictions first. Choose the unused same-class reference with greatest qualifying intersection-over-union. Matches, leftover predictions and leftover references are TP, FP and FN. Each object may participate in at most one pair.
+
+
+043 的独立竞争示例中，0.90 的 P2 稍偏，IoU 约 0.667；0.60 的 P1 完全重合。IoU 门槛由 0.5 改为 0.7，R1 从 P2 换配 P1。对象数可相同，但证据应显示占用它的是哪个框。
+
+In the separate 043 competition example P2 scores 0.90 with IoU about 0.667; P1 scores 0.60 with perfect overlap. Raising the cutoff from 0.5 to 0.7 changes the owner of R1 from P2 to P1. Counts can stay equal while the object evidence changes.
+
+**关联需求 / Related requirements**
+
+- MIN-MATCH-01 · 在同类对象间进行一对一匹配 / Match objects of one class one to one [上游数据 / Data source]：查新任务一对一匹配规则。 / Inspect one-to-one matching for new tasks.
+
+### RV80-ALIGN · 类别只查一次，坐标能还原才画 / Map labels once and draw only traceable geometry
+
+核心业务流 / Workflow
+
+
+预测原类“车辆 car”在确认表中查一次得到 car；即使另有 car → truck，也不二次替换。若同一源类分别指向 car 和 pedestrian，须展示冲突行并停止这次计分。不能为了一个数字选择最后一条。
+
+Look up the original 车辆 car label exactly once to obtain car. A further car → truck entry does not apply to that object. If one source maps to car and pedestrian, show the conflicting lines and stop the calculation rather than choosing the last entry.
+
+
+同图归一化 xywh 可以直接比较；像素框需要来源和目标尺寸，裁剪或缩放还要可核验的变换。追溯失败时保留原对象 ID、坐标和原因；若预测层所有对象均不可还原，单列不可评图，不能用正常空代替。
+
+Normalized xywh boxes on the same image can be compared directly. Pixel boxes need source and target dimensions; a crop or resize requires a verified transform. Keep the object ID, coordinates and reason when alignment fails. A wholly unusable prediction layer is unscorable rather than valid empty.
+
+
+选择 046 的未知裁剪示例后，应只看见可定位的参考框；原始 P1 仍可点开查看输入值。恢复原三图后，行人 P1/R4 的对象编号、坐标与 IoU 必须重新对应同一个框对。
+
+With the unknown 046 crop, draw only the traceable reference boxes but allow inspection of the original P1. Restoring the three road inputs must reconnect the pedestrian P1/R4 IDs, coordinates and IoU to the same pair.
+
+**关联需求 / Related requirements**
+
+- EVL-GEOMETRY-01 · 追查未计分的检测框 / Inspect excluded detection boxes [上游数据 / Data source]：核对框的目标原图。 / Check each box against its target asset.
+
+### RV80-QUEUE · 同一图只排一次，保留每个漏框 / Queue each image once and retain every missed box
+
+核心业务流 / Workflow
+
+
+从保存评估的 car × 漏检格下钻，47 个车参考框对应 34 张唯一图片。类别整行还包括已匹配或多报车辆，不能替代该单元格。回查名单按 ID 去重，不能丢失对象编号。
+
+The saved car × missed cell contains 47 reference cars on 34 unique images. The full class row also contains matched and extra cars. Drill from the cell and retain object IDs while deduplicating image IDs.
+
+
+在 043 / 044 / 046 中，整图共 7 个漏框，只有 5 个是车，分布为 1、1、3。046 虽有三个漏车证据，也只派一个整图复核任务。点击 R3 看左侧远车，不能从七个漏框推出七辆红车。
+
+Among 043, 044 and 046, seven objects were missed; five were cars, distributed 1, 1 and 3. The three car citations on 046 create one image review. Inspect R3 for the distant vehicle on the left. Seven misses do not imply seven red cars.
+
+**关联需求 / Related requirements**
+
+- EVL-MATRIX-02 · 混淆矩阵的真值与预测轴 / Truth and prediction axes [上游数据 / Data source]：区分单元格对象数和唯一图片数。 / Separate object counts from distinct image IDs.
+
+### RV80-DECIDE · 复核结论决定去向，不能改写评估 / Review decisions route items without editing scores
+
+核心业务流 / Workflow
+
+
+043 的红车 P1 已命中 R1，可排除这条红车线索，其他漏框保留。044 无预测但有两个人工框，可确认整图精标；若参考可疑，改送参考修正。046 的 P1 是行人，漏红车证据是 R3，不能把这二者配在一起。
+
+P1 already matches red car R1 on 043. Exclude that lead and retain the other misses. With no predictions and two references, 044 can merit full-image labeling or reference correction if the labels are suspect. On 046, P1 is a pedestrian and the missed red car is R3; these are not a pair.
+
+
+当三图都勾选、初始未收件、修订不变时，排除 043、确认 044/046 得到两项；把 044 改送修只剩 046。三个都排除应得空名单且不能发批。重新确认只影响当前资格和之后新批，之前发件范围与保存评估均不变。
+
+With all three selected, unchanged revisions and no receipts, excluding 043 and confirming 044/046 yields two eligible members. Sending 044 for correction leaves only 046. Excluding all produces an empty list and prevents issue. Reconfirmation changes pending eligibility and future batches, not old issued membership or saved scores.
+
+**关联需求 / Related requirements**
+
+- MIN-VERDICT-01 · 确认难例、送修或排除 / Confirm, refer for correction or exclude [上游数据 / Data source]：复核确认、送修与排除。 / Review confirmation, correction and exclusion.
+
+### RV80-SIGNAL · 没有真值时，分数只能决定优先看谁 / Without truth a score can only prioritize review
+
+核心业务流 / Workflow
+
+
+在独立示例中，检测框置信度 0.42，低分线为 0.50 时进入候选，改到 0.30 时不命中。两者都没有 TP/FP/FN。有效空没有对象分数，有框无分单列，两者均不能伪造 0 分。
+
+In the separate example a 0.42 box falls below a 0.50 cutoff but not a 0.30 cutoff. Neither setting yields TP/FP/FN. Valid empty has no object score. A present object without a score is a separate case; neither is score zero.
+
+
+分类不确定性依赖可用的类别概率；两个检测器或两个转写器的分歧只说明值得复核。回到原始数据和独立依据，由复核人确认、送修或排除。
+
+Classification uncertainty requires usable class probabilities. Disagreement between detectors or transcripts is only a review signal. Inspect the source with independent evidence before confirming, correcting or excluding.
+
+**关联需求 / Related requirements**
+
+- MIN-UNEV-01 · 查看预测分布与不确定性 / Inspect prediction uncertainty evidence [上游数据 / Data source]：无真值时只解释线索。 / Read no-truth findings as leads only.
+
+### RV80-MODES · 根据输出结构选择判断依据 / Choose judgment evidence for the output
+
+核心业务流 / Workflow
+
+
+单选对照一条记录的两个标签，经混淆单元格定位误判；宏 F1 按类等权。多选先去重，逐样本比较集合完全匹配，再汇总微 F1。仅命中退款而遗漏物流，标签有部分命中，整条仍不完全正确。
+
+For single-label outputs compare one label per record and inspect directional confusion; macro F1 weights classes equally. For multilabel outputs deduplicate first, check exact set match and pool micro F1. Predicting refund while missing shipping earns partial label credit but fails exact match.
+
+
+多边形分割比较同图前景区域，在 64×64 网格按类算近似 mIoU。正文的半宽方形右移四分之一图宽得到约 33.33%，对齐时为 100%。未解码的 RLE、外部 mask 不参与通用多边形评估。
+
+For polygons compare foreground regions on the same image using per-class approximate mIoU on a 64×64 grid. Shifting a half-width square by a quarter image gives about 33.33%; alignment gives 100%. Undecoded RLE and external masks are outside generic polygon scoring.
+
+
+转写以同一录音对齐；拼接片段不添加空格，CER 忽略空白并保留标点。合法空预测产生删除；无参考字符时无比率。无可靠中文词界不报 WER。时间、说话人须有分段证据，不能由全文错字数推断。生成问答评分属于难例向导，不冒充通用检测或转写评估。
+
+Pair transcripts on the same recording and join segments without added spaces. CER ignores whitespace and retains punctuation. A valid empty prediction causes deletions; a zero reference length has no rate. Do not report Chinese WER without supported word boundaries. Timing and speakers need segmented evidence. Rubric-based generation scoring belongs to the mining wizard.
+
+**关联需求 / Related requirements**
+
+- EVL-MODE-01 · 选择评价任务类型 / Choose the evaluation task [上游数据 / Data source]：按评估页开放的任务验收。 / Verify the modes actually available in Evaluation.
+
+### RV80-RECEIPT · 冻结批次，先对版本，再逐条补交 / Freeze the batch, verify the parent, then retry members
+
+核心业务流 / Workflow
+
+
+只把已确认、修订有效且未有回执的已选成员发件。批号、来源任务、数据集、父版、子集、划分、本体、目标字段与框格式都应固定。交回 V1.0 给 V1.1 批次时整件阻断，不因看似合法的框写入一行。
+
+Issue only selected, confirmed, current and unreceived members. Pin the batch, source run, dataset, parent, subset, split, ontology, target and box format. Reject a V1.0 return against a V1.1 batch before accepting any valid-looking row.
+
+
+合格 046 可先接收；044 的右边界为 1.2，退回修复，不默默截断。只补 044 后按不同成员累计为 2/2；重复传回 046，新增 0，已收内容不覆盖。若原批次只有 046，就一直以一条为分母。
+
+Accept valid 046 first. Reject 044 with right edge 1.2 for correction without clipping it. Retry only 044 to reach 2/2 distinct members. Resending 046 adds zero and preserves its content. A batch issued for 046 alone keeps a denominator of one.
+
+**关联需求 / Related requirements**
+
+- ROAD-RETURN · 核对精标回件与补交 / Reconcile labeling returns and retry [上游数据 / Data source]：核对批头、成员、质检与部分回执。 / Verify header, membership, QA and partial receipts.
+
+### RV80-DEST · 新参考有自己的修订，训练另固定用途 / Keep new reference revisions and pin training purpose separately
+
+核心业务流 / Workflow
+
+
+精标回件进入草稿的新参考字段 ground_truth_external_review；同一图片不因此产生新资源。旧参考和旧评估保留。用新列评估时缺失单列，不能借旧列凑齐覆盖。负责人另行发布，再比较前后字段、结果与资源修订。
+
+Store accepted labels in the new draft reference field ground_truth_external_review. The image asset does not change solely because its label does. Preserve old references and evaluations. Keep missing new references separate without backfilling from old truth. An owner may then publish and compare fields, results and asset revisions.
+
+
+交给外部训练方要另固定已发布版本、子集、训练用途、成员、输入与标注结果修订。独立 V1.0 / day / train 例：QA-front-01 确认排除待审、驳回、缺标的三项后保留 141/144，其中确认空的 001 是负样本。将前视框用于右图应阻断。读取配置或生成 ZIP 都不是训练完成回执。
+
+For an external trainer, separately pin the release, subset, training purpose, member IDs, inputs and label revisions. In V1.0 / day / train, QA-front-01 retains 141/144 after explicit exclusion of pending, rejected and missing rows; reviewed-empty 001 is a negative. Block front labels on the right image. Reader configurations and ZIP files do not establish completed training.
+
+**关联需求 / Related requirements**
+
+- VER-REVISION · 识别有明确来源的样本修订 / Identify explicitly linked sample revisions [上游数据 / Data source]：区分标注变化与原图变化。 / Separate label changes from asset changes.
+- USE-SNAP · 保存可复用的数据使用快照 / Save a reusable usage snapshot [上游数据 / Data source]：外部使用快照另固定范围。 / Pin external usage independently.
+
+### CUR80-INPUT · 决定拿哪张图、哪个版本作比较 / Choose the field and revision to compare
+
+核心业务流 / Workflow
+
+
+策展人从 V1.1 / day / all 取 043、044、046 的 screenshot 作三图对照。保留样本 ID、字段与原件修订，历史检测来源固定为 PRE-ROAD-001。该任务负责检测，并未为本例生成向量。044 的空框是正常完成，不能因此移出图像候选。
+
+Take screenshot from 043, 044 and 046 in V1.1 / day / all. Preserve item ID, field and source revision, with PRE-ROAD-001 as the saved detection source. This detector did not create the example vectors. Valid empty detections for 044 do not remove its image from the pool.
+
+
+进入示例时列出三维手算材料：043 [4,3,0]，044 [4,0,3]，046 [12,5,0]。它们代表教学图文编码空间 A/v1 的输出；不是生产特征、检测概率或三张图的人工标签。按 ID 可回查对应主图和原文。
+
+Display the worked inputs: 043 [4,3,0], 044 [4,0,3] and 046 [12,5,0]. They stand in for outputs of teaching image-text space A/v1. They are not production embeddings, detection probabilities or human labels. Open each front image and caption by ID.
+
+**关联需求 / Related requirements**
+
+- SIM-INDEX · 按实际索引字段解释相似结果 / Identify what the selected index compares [上游数据 / Data source]：核对索引材料的字段与模型。 / Inspect index fields and model.
+
+### CUR80-COVER · 判断缺席的样本应当补索引还是改查询 / Determine whether a missing item needs new indexing or a different query
+
+核心业务流 / Workflow
+
+
+在候选范围内核对同一字段、输入配方、编码器版本及原件签名，再确定可复用条数。若仅 044 的原图修订变化，原三条索引中两条仍有效，044 显示失效原因，其余两条继续比较。切换未建索引的右图字段或新编码器版本时，旧材料不能补位。
+
+Check field, input recipe, encoder revision and source signature within the candidate pool. If only the 044 source changes, two entries remain usable; show the reason for excluding 044 and score the other two. An unindexed right field or new encoder revision cannot borrow the old vectors.
+
+
+文本搜图要求查询编码器与图片索引属于兼容的图文空间。若文本来自 B/v1，即使也是三维且数值相同，应保留图像覆盖数，停止排名。只有能比较且未达分数线才算低分。
+
+Text-to-image lookup needs a compatible paired space. A B/v1 text vector with equal dimension and identical numbers still blocks ranking; preserve the image coverage count. Only a scored item below the cutoff can be called low scoring.
+
+**关联需求 / Related requirements**
+
+- SIM-COVER · 区分索引覆盖、查询命中和待构建量 / Distinguish coverage, matches and build work [上游数据 / Data source]：检查可参与检索的覆盖范围。 / Check which items may be searched.
+
+### CUR80-RANK · 用同一组数解释排名、分数线和名额 / Explain rank, minimum score and result slots with the same inputs
+
+核心业务流 / Workflow
+
+
+当查询是配套文本 [1,0,0] 时，系统应以点积除两向量长度之积算余弦。046 为 12/13，043 与 044 均为 4/5。同分按 ID 升序。分数线含边界：≥0.80、K=2 得 046、043；≥0.95 时没有命中，但仍有三条索引覆盖。
+
+With paired text [1,0,0], divide the dot product by the product of both norms. Scores are 12/13 for 046 and 4/5 for 043 and 044. Break ties by ascending ID. At the inclusive minimum 0.80 and K=2 return 046 and 043. At 0.95 return none while all three remain covered.
+
+
+若改用 044 主图作参考，先找到它在有效索引中的向量，再比较其余成员；044 本身不占名额。若该图签名失效，应提示参考不可用而非显示其余成员全部低分。调整 K 或阈值只重筛排序结果，不模拟重跑编码。
+
+When 044 becomes the reference, obtain its valid index vector and compare only other members; 044 consumes no result slot. A stale reference blocks ranking and cannot label all other items low scoring. Changing K or minimum filters the ranking without encoding again.
+
+**关联需求 / Related requirements**
+
+- SIM-ANCHOR · 核对参考样本 / Inspect the query example [上游数据 / Data source]：核对参考样本及自排除。 / Inspect the anchor and self-exclusion.
+
+### CUR80-DUP · 分开回答文件是否相同、画面是否相近、主题是否接近 / Distinguish identical bytes, similar content and related meaning
+
+核心业务流 / Workflow
+
+
+要确认同一文件，核对原件全字节或同算法计算的原件内容指纹。若只有路径和预览，应保留“证据不足”。裁切、重编码会改变字节；近内容需核对画面、视角、标注位置，不能用高语义分证明是同一画面。
+
+Confirm file identity with full original bytes or their same-algorithm content digests. A path and a preview leave the question unresolved. Cropping and recompression can change bytes; review the visible scene, camera and annotation positions. A high semantic score does not prove frame identity.
+
+
+若只是要找相近主题，沿用已覆盖的三图向量，独立判每一对。043 对 046 的点积 63，长度积 65，余弦约 0.9692。候选线从 0.90 升至 0.98 时这对退出，不因传递相似合并第三条，不写未保留标志。
+
+For semantic candidates, test every covered pair independently. For 043 and 046 the dot product is 63 and the norm product 65, giving about 0.9692. Raising the cutoff from 0.90 to 0.98 removes this pair. Do not merge a third row transitively or mark any row as discarded.
+
+**关联需求 / Related requirements**
+
+- DUP-MODE · 区分完全相同和疑似重复 / Distinguish identical values from possible duplicates [上游数据 / Data source]：区分精确比较和近似候选。 / Separate exact comparison from approximate candidates.
+
+### CUR80-PAIR · 按交付目的保留素材与配对关系 / Preserve assets and associations for the requested handoff
+
+核心业务流 / Workflow
+
+
+独立案例 012、015 的 caption 逐字相同，但右图不同，真值框分别有 2 和 3 个。只交文案时，可交一段文字并列两个来源 ID；交图文或标注时必须保留两条。若原图相同而描述不同，检查每份描述后保留有效配对，不因图片复用消失一个答案。
+
+Separate example: captions on 012 and 015 match exactly, but the right images differ and have distinct records with two and three reference boxes respectively. A wording-only handoff can share one caption with both source IDs. A paired-media or label handoff retains both rows. For one image with different captions, preserve each valid association after inspection.
+
+
+天气分组是现有的另一份结果，不是文件去重。day 的三组各 80 条，各保留第一条时余 237 条待看；晴天整组保留后余 158 条。原草稿仍有 240 条，只有有权修改当前草稿的人才能在业务功能保存决定。
+
+Weather groups are a separate result, not file deduplication. Each day group has 80 members. Keeping its first item yields 237 candidates; keeping all sunny items reduces that pool to 158. The draft still has 240 rows. Saving actual decisions requires edit rights on the active draft.
+
+**关联需求 / Related requirements**
+
+- DUP-REVIEW · 复核相同字段与保留决定 / Review equal values and retention decisions [上游数据 / Data source]：查有效结果和保留决定。 / Inspect the active result and its retention decisions.
+
+### CUR80-MAP · 二维图用于找点，原始余弦决定检索顺序 / Use the map to locate items and the original cosine to rank hits
+
+核心业务流 / Workflow
+
+
+当检索得出固定顺序的命中 ID 时，先按该名单取同批有效向量。将向量除以长度后，教学图允许在 x/y 与 x/z 两种投影之间切换；保留原余弦和 ID，不从第三维缺失的平面距离还原语义分。此处没有运行 UMAP、t-SNE 或新模型。
+
+Start with the ordered hit IDs and their valid vectors. Normalize by length and switch the teaching plot between x/y and x/z. Preserve IDs and original cosine; planar distance without the third coordinate cannot reconstruct semantic rank. No UMAP, t-SNE or new encoder runs here.
+
+
+未命中或不可见成员不得画入圈选范围。检索 K 缩小后即使空出位置，也不补查别的样本。已有完整道路画布采用独立 20 命中数据流，不把本图三条解释成其成员。
+
+Exclude non-hits and hidden members from selection. Reducing K does not backfill missing map points with other rows. The separate road canvas trace uses 20 actual example hits; do not treat the three teaching rows as those members.
+
+**关联需求 / Related requirements**
+
+- CAN-OMIT-01 · 查看未显示的画布成员 / Inspect members missing from the canvas [上游数据 / Data source]：区分未绘制与未命中。 / Distinguish unplotted items from non-hits.
+
+### CUR80-FREEZE · 只固定本次可见、框内且勾选的 ID / Freeze only visible, in-box, checked IDs
+
+核心业务流 / Workflow
+
+
+圈选取可见投影点与闭合矩形的交集。拖框和键盘预设都应按同一坐标判断；复核人可以取消单条。只看 044 后执行全框，即使此前另外两条也勾选，也不能把隐藏项写入。
+
+Intersect the visible points with the inclusive rectangle. Dragging and keyboard-accessible presets use identical coordinates. Reviewers may uncheck an item. After narrowing visibility to 044, boxing the full map must exclude previously checked hidden rows.
+
+
+显式固定后保留这次 ID 的副本。再改范围、投影或排名应保持名单不变；只有再次固定才替换。空选择应保存空名单，不能回退到全选。演示名单不可替代精标资格名单，也不会更改来源预测和参考。
+
+Store a copy on explicit freeze. Changing scope, projection or query leaves it intact until the next freeze. Freezing an empty selection yields an empty list, never all rows. A walkthrough list cannot override labeling eligibility or change saved references and predictions.
+
+**关联需求 / Related requirements**
+
+- CAN-PICK-01 · 增减画布待选样本 / Toggle a provisional canvas sample [上游数据 / Data source]：查看预览与最终已选成员的区别。 / Compare preview with final selection.
+
+### CUR80-QUALITY · 指定测量、单位与区间后再复核命中 / Specify measurement, units and interval before reviewing flags
+
+核心业务流 / Workflow
+
+
+对照三张主图时，caption 按 Unicode 码点计数，短边取原图宽高较小者。046 的描述长 37，044 的原图 333×500。区间 35～37 命中 046；短边上限从 300 调到 350 时 044 加入。阈值命中仅表示需要查看原件，不自动判低质。
+
+For the three-image case, count Unicode code points in caption and use the smaller original image dimension for short side. Caption 046 has 37 characters; 044 is 333×500. An inclusive 35–37 range flags 046. Raising the short-side maximum from 300 to 350 adds 044. A flag prompts source inspection, not a low-quality verdict.
+
+
+若缺少原件或解码依据，不能估算清晰度或亮度并补作零；跨模态检查需要双方可验证的线索。道路 001 不能仅根据英文滑行描述自动判定图文矛盾。完整 240 条描述的扫描与三图对照分开，固定名单按扫描条件和 ID 对账。
+
+Do not estimate brightness or sharpness without source and decode evidence or fill them with zero. Cross-modal checks require cues from both sides; the English skating caption for 001 cannot by itself establish a mismatch. Keep the full 240-caption scan separate from the three-row comparison and reconcile its fixed receipt by scan condition and ID.
+
+**关联需求 / Related requirements**
+
+- QUAL-DIST · 核对测量分布和命中分母 / Check measurement distributions and denominators [上游数据 / Data source]：对照实测分布。 / Inspect the measured distribution.
+
+### CUR80-DECISION · 保留初判，区别置信阈值、人工评分和整条待核状态 / Preserve proposals and distinguish confidence, review scores and item status
+
+核心业务流 / Workflow
+
+
+在独立道路决策案例中，screenshot 和四题随配置固定；先模拟前 20 张，共 80 个回答，不写列。确认权限与报价后才可全量。置信度用于判断回答是否足以落列，并不是模型给的清晰度等级。配置中的模型名不代表本页有远程调用。
+
+The separate road decision case fixes screenshot and four questions. Trial the first 20 for 80 answers with no column writes. A full run requires rights and estimate approval. Confidence determines whether an answer can populate a field; it is not the clarity grade. A model name in the setup does not indicate a remote call from this page.
+
+
+003 初判清晰度 2/5，置信度 0.67。门槛 0.72 时评分列 null；按 ≥1 筛不到。若人工回看给 3 分，保留初判、单独记录 3。门槛 0.65 时可直接落 2。是非题的低置信不能写否；整条仍有任一题待核就不能移出复核队列。
+
+For 003 the proposal is 2/5 at confidence 0.67. At cutoff 0.72 store null, excluded by ≥1. If a reviewer assigns 3, retain the proposal and store the human value separately. At 0.65 store 2. Never interpret uncertain binary answers as no. Keep an item in review while any question remains unresolved.
+
+**关联需求 / Related requirements**
+
+- CUR-JUDGE · 逐题核对不确定的策展回答 / Resolve uncertain curation answers [上游数据 / Data source]：核对模型结果与人工确认。 / Compare proposals and human resolutions.
+
+### CUR80-TICKET · 用工单核查输入配方改变的覆盖 / Use support tickets to inspect coverage under a changed input recipe
+
+核心业务流 / Workflow
+
+
+单独切到现有 T01～T06 工单。示例编码器按词项计数，参考为 T01，不与道路向量比较。T05 标题同为 Card refund，可参加只看标题的检索；改用标题加备注后 T05 缺输入，不可评分。T06 有原文但未建索引，应当补索引。
+
+Explicitly switch to the existing T01–T06 tickets. Their encoder counts terms, with T01 as anchor; these vectors never mix with road images. T05 shares the title Card refund and can join a title-only query. Title plus note excludes T05 because the note is missing. T06 has source text but lacks an index entry, which can be supplemented.
+
+**关联需求 / Related requirements**
+
+- BRW-SIM-02 · 按指定字段查找相似数据 / Find neighbors by one field [上游数据 / Data source]：在原客服沙盘更换输入字段。 / Change the input fields in the original support sandbox.
 
 ### TIMELINE-SCOPE · 哪些片段在同一条时间轴上 / Which clips share a timeline
 
