@@ -28148,6 +28148,802 @@
     ]
   },
   {
+    "id": "ANALYSIS-PROFILE",
+    "archetype": "metric",
+    "title": [
+      "按任务查看结果分布",
+      "Read results by task"
+    ],
+    "sections": [
+      [
+        "同一张图有三辆车，检测会产生三个框，图像分类可能只回答一次“雨天”。先看所选来源的任务类型，再看这次实际返回的字段。上方的范围与成功数始终按样本计；点选分布后，命中数同时给出实例数和去重后的样本数。",
+        "Three cars in an image may yield three boxes, but one scene classification such as rain. Use the task and the fields actually returned. Scope and success always count samples. Selecting a bar reports both matching instances and distinct samples."
+      ],
+      [
+        "检测先看各类框的数量和置信度；分割先看面积，视频帧检测先看帧号。选择车辆后才列出车身颜色等属性，颜色和置信度须落在同一个框上。更多筛选里可按实际存在的天气或划分缩小样本范围。没有置信度就不展示分数筛选，也不补零。",
+        "For detection check class counts and scores, for segmentation area, and for video frame detection the frame number. Select vehicles for attributes such as body color. Color and score must match the same box. More filters includes varying weather or split values. Absent scores are neither offered nor filled with zeros."
+      ],
+      [
+        "查转写时可以搜原话、选说话人、听对应片段。查实体时先看类别和实体长度。分类逐题统计选择各答案的样本数；生成文本看长度和关键词；结构化抽取直接列各字段的有值与缺失记录。切分按片段时长筛选，要判断原片是否漏切，再进入时间检查。",
+        "Find a transcript by its words or speaker and play that interval. Review entities by class and length. Classification counts answering samples per question. Search generated text by keyword and check its length. Extraction reports presence and missing values by field. Filter clips by duration and check gaps on the source timeline."
+      ]
+    ],
+    "links": [
+      [
+        "RUN-OPEN-HIT",
+        "context",
+        [
+          "核对实例来自哪些样本。",
+          "Review the samples behind the matches."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "ANALYSIS-COMPARE",
+    "archetype": "metric",
+    "title": [
+      "比较两次预标注的变化",
+      "Compare two pre-annotation runs"
+    ],
+    "sections": [
+      [
+        "更换模型或调高阈值后，先确认两次读的是同一批输入。只在有可比较运行时显示入口。结果分布里选中的类别和置信度不会单独套到一侧，返回分布时仍保留这些条件。",
+        "After a model or threshold change, check which inputs are comparable. The control requires a compatible run. Distribution filters such as class and score never narrow just one side. Return to the distribution to resume those filters."
+      ],
+      [
+        "道路样例用同一批 48 张图，把阈值从 0.35 调到 0.70。两边都成功的 45 张图中，框数从 83 个变成 31 个。打开差异样本核对哪些低分框被过滤。换到另一模型时只有 44 张图能配对，需先确认比较范围。",
+        "In the road example, raise the threshold from 0.35 to 0.70 on 48 identical images. Detections fall from 83 to 31 on the 45 joint successes. Inspect the removed low scores by sample. A different model shares only 44 images, so confirm the scope first."
+      ],
+      [
+        "例如旧模型返回一辆车，新模型请求超时，先记执行状态变化，不能说车辆消失。只有两次都成功才核对框数、类别和具体位置。即使两次都返回一个框，也要打开同一张图检查框是否移动；没有参考标注不能据此判断准确率。",
+        "If the first model detects a car and the second times out, the status changed. The car did not necessarily disappear. Compare counts, labels and locations only after two successful runs. Even with one box on both sides, check for movement on the image. Accuracy needs a reference."
+      ]
+    ],
+    "links": [
+      [
+        "RUN-LAYER-02",
+        "source",
+        [
+          "当前选中的运行作为对比基准。",
+          "The selected run is the baseline."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "PRED-REQUEST",
+    "archetype": "workflow",
+    "title": [
+      "模型需要知道什么？",
+      "What must the model receive?"
+    ],
+    "sections": [
+      [
+        "提交时固定样本和资源修订、输入字段、任务类型、模型版本、参数、适配器版本及本体映射。平台用任务、样本和字段关联回执。即使两个机位的文件同名、返回顺序颠倒，也能找到各自的原图。",
+        "Pin item and resource revisions, fields, task, model version, parameters, adapter version and ontology mapping at submission. Match replies by task, item and field, even if files have identical names or replies arrive out of order."
+      ],
+      [
+        "检测器按接口接收图像，类别编号由随模型发布的词表解释。能约束输出的大模型还要收到允许的类别、坐标基准、无目标时的写法和响应 Schema。不能约束时，先用样例验证适配器能否稳定读出必填字段。只能返回描述的模型可以辅助复核，不能把一段话当作检测框。",
+        "A detector takes an image and uses its own vocabulary. For a constrained LLM, specify allowed labels, coordinate convention, empty response and response schema. Otherwise test whether an adapter reliably extracts all required fields. A caption can assist a reviewer but cannot serve as a box."
+      ],
+      [
+        "模型不负责生成平台记录。以标框为例，模型返回类别、位置和可用分数。平台校验后补上对象 ID、目标字段与本体版本，写入本次运行的预标注层。",
+        "Models do not create platform records. A detector supplies class, location and any available score. After validation the platform adds object ID, target field and ontology version, then stores the prediction in this run’s layer."
+      ]
+    ],
+    "links": [
+      [
+        "MDL-ADAPTER-01",
+        "source",
+        [
+          "核对模型实际返回的字段和单位。",
+          "Check the model’s actual fields and units."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "PRED-CLASS",
+    "archetype": "workflow",
+    "title": [
+      "类别、属性和置信度分别从哪里来？",
+      "Where do labels, attributes and confidence come from?"
+    ],
+    "sections": [
+      [
+        "先按模型词表把编号 2 还原成 car，再按确认过的映射找到车辆的本体 ID。导入标注和模型结果只有在类别指向同一含义时才能一起筛选，仍须保留各自的来源与修订。JSON 键名和翻译都不能证明类别相同。",
+        "Resolve model ID 2 to car, then use the confirmed vehicle ID. Filter imported and predicted labels together only when their meanings align. Keep their sources and revisions separate. A JSON key or translation is insufficient."
+      ],
+      [
+        "若已确认 red_sedan 代表红色轿车，车型和颜色可以写在同一辆车上。遮挡情况未知时留空。没有这条规则，不能拆字符串来补属性。筛选红色且高置信度的车辆时，两项必须命中同一个框。",
+        "If a confirmed rule defines red_sedan as a red sedan, attach both attributes to that vehicle. Leave occlusion unknown. Never split strings heuristically. Color and confidence filters must match the same box."
+      ],
+      [
+        "检测分数只属于对应预测，不能复制给颜色或车型。单选分类按接口约定把 logits 换算成概率，再选最高项并检查阈值。已有概率不重复换算，缺失分数不补零。两个模型即使都给出 0.9，也不能仅据此判定准确率相同。",
+        "A detection score belongs to the prediction, not its color or body type. For a single-label logits contract, compute probabilities, choose the highest and apply the threshold. Do not transform probabilities again or fill missing scores with zero. Equal scores across models do not establish equal accuracy."
+      ]
+    ],
+    "links": [
+      [
+        "PRE-ONTOLOGY-MAP",
+        "source",
+        [
+          "核对本次任务固定的类别对应关系。",
+          "Verify the class mapping pinned for this run."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "PRED-VALIDATE",
+    "archetype": "workflow",
+    "title": [
+      "返回了 JSON，为什么仍然没有框？",
+      "Why can valid JSON fail to produce a box?"
+    ],
+    "sections": [
+      [
+        "先核对必填字段、类型和数量。接口要求每个框都有类别和分数时，两个框只有一个分数就无法可靠配对。保留这一输入的原始响应和错误路径，不截短数组，也不把半条结果写进去。",
+        "Check required fields, types and lengths first. If every box needs a score, two boxes and one score cannot be paired reliably. Keep the raw reply and error path for that input. Do not truncate or save a partial detection."
+      ],
+      [
+        "再按资源核对含义。坐标要有明确的顺序、单位和原图尺寸；裁剪或缩放后，只有变换可追溯才能还原。四个数也可能左右颠倒。音频要满足开始早于结束且不超出原片。最后核对类别和属性是否能落到所选本体版本。",
+        "Next validate meaning against the source. Require coordinate order, unit and original size. Undo crops or resizing only with a known transform. Four numbers can still reverse the edges. Audio must start before it ends and stay within the source. Finally check class and attribute mappings against the selected ontology version."
+      ],
+      [
+        "字段名不符时，若已有适配规则明确说明两端含义，按规则转换；若只知道 box 有四个数，无法判定后两项是宽高还是右下角，不能猜。缺少映射时应先确认类别，原样重发同一请求解决不了映射问题。",
+        "Use a declared adapter for known aliases. Four numbers called box cannot tell you whether the last pair means size or the opposite corner. An unmapped class requires mapping review, not an identical inference request."
+      ]
+    ],
+    "links": [
+      [
+        "PRED-CLASS",
+        "source",
+        [
+          "区分类别映射与字段解析。",
+          "Separate field parsing from class mapping."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "PRED-RETRY",
+    "archetype": "workflow",
+    "title": [
+      "重试后，统计采用哪次结果？",
+      "Which attempt counts after a retry?"
+    ],
+    "sections": [
+      [
+        "没有响应时标记执行失败。大模型返回缺字段的响应，若允许纠错，重试时给出具体字段路径、预期类型和顺序，只重发失败输入。每次尝试保留响应或超时原因。本例限重试一次，次数取决于运行策略。",
+        "A timeout is an execution failure. If correction is allowed for missing fields, supply the field path, expected type and order. Retry only the failed input. Retain each reply or timeout reason. The example permits one retry; the run policy sets the limit."
+      ],
+      [
+        "同一输入第二次通过时，第一次仅用于排查。两次均不合格，记录一次无效输出，不计有效实例。双机位只成功一路时保留该字段，当前整条样本暂计失败，另一机位补齐后再统计。改模型或映射后重新处理须保留旧运行依据，不能改变历史报表。",
+        "If the second attempt passes, keep the first for diagnosis only. Two rejected attempts mean one invalid result and no instances. Preserve a successful camera but exclude the failed item until its other view succeeds. Changes to models or mappings must not rewrite earlier reports."
+      ],
+      [
+        "合法空列表和有效框全部低于阈值都计成功，实例数为零。两者均不能证明图中确实没有车。要判断漏检，需另取同一张图的有效参考标注。",
+        "A valid empty array and valid detections all below threshold both count as successes with no instances. Neither proves there is no car. Inspect a valid reference for the same image to assess missed detections."
+      ]
+    ],
+    "links": [
+      [
+        "RUN-PRERETRY-01",
+        "context",
+        [
+          "查看可重试的样本和字段。",
+          "Inspect retryable items and fields."
+        ]
+      ],
+      [
+        "ANALYSIS-COMPARE",
+        "context",
+        [
+          "区分同一输入的重试与两次运行的差异。",
+          "Distinguish retry history from a comparison of runs."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "PRED-SPEECH",
+    "archetype": "workflow",
+    "title": [
+      "一份转写何时能按句回听？",
+      "When can reviewers replay a transcript by sentence?"
+    ],
+    "sections": [
+      [
+        "要求按句复核时，模型需要返回每段起止位置和文字。把 utterances 中的 transcript 写入对应段的 text，550 到 2000 毫秒换算成 0.55 到 2 秒。说话人和分数只跟随原段，缺失时不推算。",
+        "Sentence review needs boundaries and text for each segment. Map transcript in each utterance to text. Convert 550–2000 ms to 0.55–2 s. Keep speaker and score with their original segment, if present."
+      ],
+      [
+        "只要求全文时，纯文本可以检索，但不能定位到某一句。要求时间戳却只返回全文，记输出无效。合规的无语音空列表才计有效空结果。不同模型可以断句不同，比较时按原录音时间定位，不按段号拼接。",
+        "Plain text supports search but cannot locate a sentence. Reject text alone when timestamps are required. A valid empty segment array can represent silence. Compare different segmentations by source time rather than segment number."
+      ]
+    ],
+    "links": [
+      [
+        "BRW-ASR-02",
+        "context",
+        [
+          "区分全文和可定位片段。",
+          "Separate full text from timed intervals."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "TIMELINE-SCOPE",
+    "archetype": "metric",
+    "title": [
+      "哪些片段在同一条时间轴上",
+      "Which clips share a timeline"
+    ],
+    "sections": [
+      [
+        "使用当前版本、子集、划分和结果层内可读的记录。按样本 ID、目标字段和资源下标分组。单个资源没有下标；列表的第一个资源下标为 0，界面显示 #1。同一样本的前视与腕部不能合并，即使两段视频同步播放。",
+        "Use readable records from the current version, subset, split and result layer. Group by sample ID, target field and resource index. A single asset has no index; list index 0 appears as #1. Front and wrist cameras remain separate even during synchronized playback."
+      ],
+      [
+        "先用上方条件选资源，再还原各自的全部片段。若原片分为 0–2 秒和 2–8 秒，点选 2 秒柱会选中这份资源，时间分析仍覆盖 0–8 秒。若另一资源没有命中，不因样本相同而带入。样本数按 ID 去重。",
+        "Apply the upper filters to select resources, then restore all clips on each. For clips at 0–2 and 2–8 seconds, selecting the two-second bin still analyzes 0–8. Another asset on the same sample must independently match. Count distinct sample IDs."
+      ]
+    ],
+    "links": [
+      [
+        "RUN-DISTRIBUTION",
+        "source",
+        [
+          "从片段分布选择要核对的资源。",
+          "Select resources from the clip distribution."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "TIMELINE-RANGE",
+    "archetype": "metric",
+    "title": [
+      "覆盖时长和重叠时长如何相加",
+      "How covered and overlapping time add up"
+    ],
+    "sections": [
+      [
+        "按原片毫秒时间计算，含起点、不含终点。0–4、2–6、3–5 秒三个片段逐段相加为 10 秒，合并后覆盖 0–6 秒，共 6 秒。每份资源独立计算，再跨资源相加。",
+        "Use source milliseconds, including starts and excluding ends. Clips at 0–4, 2–6 and 3–5 seconds sum to 10 seconds but cover a union of 0–6, or 6 seconds. Measure each resource before adding durations across resources."
+      ],
+      [
+        "上述例子从 2 秒到 5 秒一直至少有两段同时覆盖，算一个重叠区间、共 3 秒。3–4 秒虽然有三段也只计一次。仅在端点相接的片段不重叠。时间条按各自原片长度缩放，重叠色覆盖在并集之上。",
+        "At least two clips are active continuously from 2 to 5 seconds: one overlap lasting 3 seconds. Triple coverage from 3 to 4 counts once. Touching endpoints do not overlap. Each bar uses its own source length, with overlap drawn on top of the union."
+      ]
+    ],
+    "links": [
+      [
+        "TIMELINE-DURATION",
+        "context",
+        [
+          "核对哪些原片能确定完整时间范围。",
+          "Check which sources have known bounds."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "TIMELINE-DURATION",
+    "archetype": "metric",
+    "title": [
+      "完整度的分母来自哪里",
+      "Where the completeness denominator comes from"
+    ],
+    "sections": [
+      [
+        "优先读任务输入快照，字段标注使用当前可读样本。取对应资源元数据 duration_ms（毫秒）或 duration（秒）；单一输入也可取运行结果 mediaDuration（秒）。统一到毫秒后若不一致、非正或缺失，不能用末段终点、其他镜头或播放器默认值补足。",
+        "Use the task input snapshot when available, or the readable sample for field annotations. Read duration_ms in milliseconds or duration in seconds from the bound asset. A single input can also use the run’s mediaDuration in seconds. Missing, nonpositive or conflicting lengths after millisecond conversion cannot be replaced by the last endpoint, another camera or a player default."
+      ],
+      [
+        "只有可核算的资源同时进入分子和分母。两份原片分别覆盖 2/2 秒与 4/8 秒，合计为 6/10 = 60%。另有一段覆盖 3 秒但原片时长未知时，覆盖时长可显示 9 秒，比例仍为 60%。没有可核算资源时比例显示 —。",
+        "Use the same measurable resources in both sums. Coverage of 2/2 and 4/8 seconds gives 6/10 = 60%. Another 3 seconds on a source of unknown length brings observed coverage to 9 seconds while the ratio stays 60%. Show a dash if no denominator exists."
+      ],
+      [
+        "失败、未处理或缺少片段的有效记录不推断整片缺口。起止缺失、负起点、非正区间、越界或时长不符的片段单列；同资源其余有效段可看，整份资源退出比例与缺口计算。明确成功返回空列表且原片时长可靠时，覆盖为零，按任务约束解释留白。",
+        "Failed, pending or unexpectedly missing clip data never implies a whole-source gap. Isolate missing bounds, negative starts, nonpositive spans, overruns and duration mismatches. Retain other valid clips but exclude that resource from ratios and gaps. An explicitly successful empty result with reliable duration has zero coverage; interpret it under the task policy."
+      ]
+    ],
+    "links": [
+      [
+        "TIMELINE-GAP",
+        "context",
+        [
+          "同一段未覆盖时间在不同任务中含义不同。",
+          "Uncovered time has different meanings under different task policies."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "TIMELINE-GAP",
+    "archetype": "metric",
+    "title": [
+      "何时需要复核缺口",
+      "When uncovered time warrants gap review"
+    ],
+    "sections": [
+      [
+        "要求完整切分时，取原片从 0 到总时长范围内并集的补集，包括开头和结尾。8 秒原片只返回 1–3 和 4–7 秒，缺口为 0–1、3–4 和 7–8 秒。按语音停顿设切点仍保留全部时间；明确去静音才允许静音区留白。",
+        "For full splitting, take the complement of the union from zero to source end, including leading and trailing spans. An eight-second source with clips at 1–3 and 4–7 has gaps at 0–1, 3–4 and 7–8. Cutting at pauses preserves time; silence removal allows intentional omissions."
+      ],
+      [
+        "抓取示教 episodes_0007 的前视原片为 6 秒，夹取阶段为 1.67–3.33 秒。覆盖 1.66 秒，另有 4.34 秒未覆盖。该任务只标阶段，两处留白都能定位，不作为漏切或执行失败。",
+        "The front camera on episodes_0007 runs for 6 seconds. Its 1.67–3.33 grasp phase covers 1.66 seconds, leaving 4.34 seconds uncovered. Both uncovered spans are seekable. A phase-only task does not treat them as missed cuts or execution failures."
+      ]
+    ],
+    "links": [
+      [
+        "TIMELINE-INSPECT",
+        "context",
+        [
+          "从空白起点回看原片。",
+          "Review the source at the start of the uncovered interval."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "TIMELINE-SHORT",
+    "archetype": "metric",
+    "title": [
+      "如何识别短段",
+      "How short clips are identified"
+    ],
+    "sections": [
+      [
+        "默认阈值为 1 秒，按合并前每个有效片段的终点减起点判断。阈值为 1.66 秒时，1659 毫秒算短段，1660 毫秒不算。重叠的两个短段分别计数，缺口和推算出的重叠区间不参与。",
+        "The default threshold is 1 second. Compare end minus start for each valid original clip before merging. At 1.66 seconds, 1,659 ms qualifies but 1,660 ms does not. Count overlapping short clips separately and exclude derived gaps and overlaps."
+      ],
+      [
+        "输入非负秒数，最多三位小数，设为 0 关闭提示。调整阈值只改变复核名单和短段数量，不修改切点、任务状态或原片。",
+        "Enter nonnegative seconds with up to three decimals. Zero turns off the flag. Adjusting the threshold changes the review list and count without editing cuts, run states or media."
+      ]
+    ],
+    "links": [
+      [
+        "TIMELINE-FILTER",
+        "context",
+        [
+          "只查看含短段的资源。",
+          "Limit the list to resources with short clips."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "TIMELINE-FILTER",
+    "archetype": "field",
+    "title": [
+      "明细筛选影响哪些数字",
+      "What the detail filter changes"
+    ],
+    "sections": [
+      [
+        "明细条件只筛下面的资源和展开区间，不改变上方汇总或数据浏览名单。一份资源含三个短段时，短段汇总为 3，明细资源数为 1。选择无法核算可查看原因，选择异常片段可逐条核对原始端点。",
+        "The detail filter narrows resource rows and expanded intervals without changing the summary or Browse selection. Three short clips on one asset count as three clips and one resource. Unavailable explains exclusions; invalid clips show the supplied boundaries."
+      ]
+    ],
+    "links": [
+      [
+        "TIMELINE-SCOPE",
+        "context",
+        [
+          "区分上方的来源范围和下方的复核条件。",
+          "Distinguish the source scope from the local review filter."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "TIMELINE-INSPECT",
+    "archetype": "field",
+    "title": [
+      "从哪一刻开始复核原片",
+      "Where playback starts for review"
+    ],
+    "sections": [
+      [
+        "展开资源，选择定位。原片段沿用实例 ID；缺口、未覆盖与重叠只带推算区间，不借用相邻标注。按当前样本、字段和资源下标跳到起点，保留终点供核对。1.67–3.33 秒应从 1.67 秒开始，不能跳到时长 1.66 秒。",
+        "Expand a resource and seek. Original clips retain their instance IDs. Derived gaps, uncovered ranges and overlaps never borrow an adjacent annotation. Seek on the selected sample, field and asset to the start, retaining the end for review. A 1.67–3.33 clip starts at 1.67, not its duration of 1.66 seconds."
+      ],
+      [
+        "异常片段只显示可用的原始毫秒值和原因，不发起定位。复核不会新建片段、删除重叠或写入标注层。",
+        "Invalid clips show the available original millisecond values and a reason without offering a seek action. Review creates no clips, removes no overlaps and writes no annotations."
+      ]
+    ],
+    "links": [
+      [
+        "TIMELINE-RANGE",
+        "source",
+        [
+          "查看推算区间的形成方式。",
+          "See how derived intervals are calculated."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "RUN-COMPARE-PICK",
+    "archetype": "metric",
+    "title": [
+      "选择对照运行 B",
+      "Choose comparison run B"
+    ],
+    "sections": [
+      [
+        "A 固定为统计页当前预标注任务。B 从本页可选的其他预标注任务中选择，优先列出当前可读名单完整一致的运行。导入标注层和真值字段不能作为运行。",
+        "A is the pre-annotation run selected in statistics. Choose B from the other available runs, with complete readable matches first. Imported layers and truth fields are not runs."
+      ],
+      [
+        "同一数据集、版本和子集内，任务类型、主输入、字段顺序、字段类型和输入格式都要一致。用 screenshot_right 做检测，或用 screenshot 做分割，均不能与 screenshot 的目标检测混比。模型或阈值可以不同。",
+        "Require the same dataset, version, subset, task type, primary input, ordered typed fields and serialization. Neither detection on screenshot_right nor segmentation on screenshot can replace detection on screenshot. Models and thresholds may differ."
+      ]
+    ],
+    "links": [
+      [
+        "ANALYSIS-COMPARE",
+        "source",
+        [
+          "从当前统计任务进入。",
+          "Start from the current statistics run."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "RUN-COMPARE-SCOPE",
+    "archetype": "metric",
+    "title": [
+      "核对可读名单与输入快照",
+      "Verify readable inputs"
+    ],
+    "sections": [
+      [
+        "先排除被删除、不可读及当前划分以外的记录，再按固定名单中的样本 ID 找运行快照与结果。两次名单即使排列相反也能配对。只读其中一条时，范围数和样本选择均只反映这一条。",
+        "Remove deleted, unreadable and out-of-split records first. Join frozen inputs and results by sample ID, even for reversed lists. If only one record is readable, both counts and navigation reflect only that record."
+      ],
+      [
+        "同一 ID 下核对各输入值、内容修订、资源修订和保存的媒体信息。正文改动、图片替换、快照重复或结果指向另一任务时都排除该对。缺少处理结果但输入完整的样本仍可核对执行状态。",
+        "For each shared ID verify input values, content revisions, resource revisions and stored media evidence. Exclude edits, replaced images, duplicate snapshots and results linked to another run. An intact input without a result still participates in status checks."
+      ]
+    ],
+    "links": [
+      [
+        "RUN-COMPARE-PICK",
+        "source",
+        [
+          "换一组运行后重新匹配。",
+          "Changing runs recomputes the pairs."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "RUN-COMPARE-CONFIRM",
+    "archetype": "metric",
+    "title": [
+      "明确同意只比较交集",
+      "Confirm the matched subset"
+    ],
+    "sections": [
+      [
+        "例如 A 有 48 条、B 有 44 条，B 的输入全部可与 A 核对。先显示仅 A 的 4 条和可比的 44 条；确认前不展示对比指标与样本结果。确认后两侧都用这 44 条。",
+        "If all 44 inputs in B match a run of 48 in A, show four A-only records and 44 matches first. Withhold metrics and sample outputs until confirmation. Both sides then use the 44 matches."
+      ],
+      [
+        "即使两侧总数相等，只要有独有样本或未核实的输入，也须确认。换对照或改变配对名单后重新判断；没有可核实交集的任务不可选。",
+        "Equal totals still require confirmation if either side has unmatched or unverified records. Recheck when the run or cohort changes. Runs with no verified pairs are unavailable."
+      ]
+    ],
+    "links": [
+      [
+        "RUN-COMPARE-SCOPE",
+        "context",
+        [
+          "先看排除了多少输入。",
+          "Check how many inputs were excluded."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "RUN-COMPARE-CONFIG",
+    "archetype": "metric",
+    "title": [
+      "区分模型、版本和配置变化",
+      "Identify model, version and setting changes"
+    ],
+    "sections": [
+      [
+        "展开后逐行核对两次任务保存的模型名称、ID、执行版本、服务固定版本或 Hub 修订。模型 ID 一致也可能切换了版本；没有单独保存的版本不从名称猜测。",
+        "Expand to check recorded names, IDs, execution versions, service pins or Hub revisions. One model ID can span versions. Never infer an absent version from a display name."
+      ],
+      [
+        "阈值、指令、生成长度、切点、本体和类别映射按任务实际保存值展示。高亮不同项。若模型和阈值同时改变，仅凭两次输出不能把差异归因给某一项。",
+        "Show saved thresholds, instructions, token limits, cuts, ontologies and mappings. Highlight differences. When both model and threshold changed, these runs alone cannot establish which caused the output change."
+      ]
+    ],
+    "links": [
+      [
+        "RUN-COMPARE-OUTPUT",
+        "context",
+        [
+          "结合配置解释输出变化。",
+          "Interpret outputs alongside settings."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "RUN-COMPARE-EXEC",
+    "archetype": "metric",
+    "title": [
+      "用同一批输入核算执行状态",
+      "Measure execution on matched inputs"
+    ],
+    "sections": [
+      [
+        "每侧逐条读取本次配对样本的结果状态，不沿用整次任务的总数。成功率为成功有输出与成功为空之和除以配对样本数；多张图属于同一记录时按记录统计。",
+        "Read each paired result instead of copying the original run totals. Divide valid outputs plus valid empties by all paired records. Multiple image fields in a record still count once."
+      ],
+      [
+        "请求超时计执行失败，返回结构错误计结果无效，尚无结果计未处理。三者均不记为模型完成后没有检出目标。",
+        "A timeout is a failure, a malformed return is invalid and a missing result is pending. None indicates a successful inference with no detections."
+      ]
+    ],
+    "links": [
+      [
+        "RUN-COMPARE-RESULT",
+        "context",
+        [
+          "回看该条的实际状态与原因。",
+          "Inspect the recorded status and reason."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "RUN-COMPARE-OUTPUT",
+    "archetype": "metric",
+    "title": [
+      "只在双侧成功时比较输出",
+      "Compare outputs on joint successes"
+    ],
+    "sections": [
+      [
+        "两侧均成功才计入输出分布。正常空结果留下并贡献零个实例；任一侧失败则两侧都移除此条的业务输出。没有双侧成功样本时说明无法比较，不展示虚假的零值。",
+        "Include only joint successes. A valid empty contributes zero instances. Failure on either side removes both outputs for that sample. If no pair succeeded, report unavailable metrics instead of zeros."
+      ],
+      [
+        "检测数框、分类数标签、切分数片段。全文字符按 Unicode 码点累加；抽取结果统计已返回且不是 null 的顶层字段，空字符串、0 和 false 均算有值。置信度只平均实际数值并报告数量。更多输出或更高自评分都不等于更准确。",
+        "Count boxes, labels or clips for the corresponding task. Count Unicode code points in full text and non-null fields at the top level in extraction, including empty strings, 0 and false. Average reported numeric scores and give their count. More output or a higher self-reported score does not prove accuracy."
+      ]
+    ],
+    "links": [
+      [
+        "RUN-COMPARE-EXEC",
+        "source",
+        [
+          "先检查两侧执行状态。",
+          "Check both execution states first."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "RUN-COMPARE-CLASS",
+    "archetype": "metric",
+    "title": [
+      "按返回类别核对实例",
+      "Inspect counts by returned class"
+    ],
+    "sections": [
+      [
+        "合并双侧成功样本中出现过的类别名称，按名称分别计数。同图两辆车计两个实例；只有 A 返回行人时 B 侧行人计零。",
+        "Take the union of class names across joint successes and count each side separately. Two cars count twice. If only A returned pedestrians, B shows zero pedestrians."
+      ],
+      [
+        "同名类别在不同本体中可能定义不同，异名也可能指同一类。先核对映射，再查看样本，平台不自动合并近义标签。",
+        "Identical names can mean different things across ontologies, and aliases may refer to one class. Check mappings and examples. Synonyms are not merged automatically."
+      ]
+    ],
+    "links": [
+      [
+        "RUN-COMPARE-CONFIG",
+        "context",
+        [
+          "核对类别映射版本。",
+          "Inspect label mappings and versions."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "RUN-COMPARE-FILTER",
+    "archetype": "metric",
+    "title": [
+      "按差异类型缩小复核范围",
+      "Filter differences for review"
+    ],
+    "sections": [
+      [
+        "全部差异按样本去重。一条样本可以同时有类别和位置变化，因此分项数量不可相加。对象只调整排列或换了运行内编号不计变化；框数相同但坐标变化仍能检出。",
+        "All differences counts distinct samples. A class and location may both change, so filter counts are not additive. Reordering or assigning new local IDs is ignored. Moved boxes remain detectable even when counts match."
+      ],
+      [
+        "若 B 超时，A 有输出，该条有状态差异，也属于未能双侧比较。双方均失败不标为输出一致。筛选只改变下方复核名单，保留上方统计分母。",
+        "A valid result against a timeout is a status change and also lacks joint success. Two failures do not count as matching outputs. Filtering changes only the review list, preserving the metric denominators."
+      ]
+    ],
+    "links": [
+      [
+        "RUN-COMPARE-RESULT",
+        "context",
+        [
+          "定位两次结果的具体变化。",
+          "Inspect the actual change."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "RUN-COMPARE-SEARCH",
+    "archetype": "metric",
+    "title": [
+      "按样本 ID 搜索配对记录",
+      "Find a pair by sample ID"
+    ],
+    "sections": [
+      [
+        "在当前配对名单内按 ID 片段查找，忽略大小写和首尾空格，同时保留差异筛选。输入 000002 可定位对应道路样本。无命中时清除旧结果，提示调整条件。",
+        "Search paired IDs by substring, ignoring case and surrounding spaces while retaining the difference filter. Enter 000002 to find the corresponding road sample. No matches clears the old result and prompts a filter change."
+      ]
+    ],
+    "links": [
+      [
+        "RUN-COMPARE-FILTER",
+        "context",
+        [
+          "搜索与差异条件同时生效。",
+          "Search and difference filters apply together."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "RUN-COMPARE-SAMPLE",
+    "archetype": "metric",
+    "title": [
+      "指定同一条样本同步查看",
+      "Select one sample on both sides"
+    ],
+    "sections": [
+      [
+        "选项显示样本 ID 及 A、B 状态。选择后两侧同时定位到该 ID 的快照和结果；原任务行号不同不影响定位。列表不包含单侧独有或输入已冲突的记录。",
+        "Options show each sample ID and both statuses. Selecting one displays both snapshots and results by ID, independent of original row positions. Unmatched or conflicting inputs are absent."
+      ]
+    ],
+    "links": [
+      [
+        "RUN-COMPARE-SCOPE",
+        "source",
+        [
+          "仅在核实的输入范围中选择。",
+          "Choose only verified inputs."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "RUN-COMPARE-PREV",
+    "archetype": "metric",
+    "title": [
+      "退回上一条匹配样本",
+      "Return to the preceding match"
+    ],
+    "sections": [
+      [
+        "按当前筛选顺序回退一条，同时更新两侧结果和序号，不跳回完整名单。位于第一条时按钮不可用。",
+        "Step back within the filtered list and update both results and the position together. The first match has no previous action."
+      ]
+    ],
+    "links": [
+      [
+        "RUN-COMPARE-SAMPLE",
+        "context",
+        [
+          "核对当前样本 ID。",
+          "Check the current ID."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "RUN-COMPARE-NEXT",
+    "archetype": "metric",
+    "title": [
+      "继续检查下一条匹配样本",
+      "Inspect the next match"
+    ],
+    "sections": [
+      [
+        "例如筛选位置变化后，前进只访问下一条位置有变化的记录。到达末条时停止，不从头循环，也不更改运行或筛选。",
+        "With location changes selected, advance to the next record with a location change. Stop at the final match without wrapping, switching runs or clearing filters."
+      ]
+    ],
+    "links": [
+      [
+        "RUN-COMPARE-FILTER",
+        "context",
+        [
+          "调整下一轮复核条件。",
+          "Change the review criteria."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "RUN-COMPARE-RESULT",
+    "archetype": "metric",
+    "title": [
+      "并排复核两次原结果",
+      "Review both original results"
+    ],
+    "sections": [
+      [
+        "显示共同样本 ID 与差异类型，左右分别使用各自的运行、固定输入和原结果。可核对图上的检测框、转写时间和原文，或展开输入确认处理内容。",
+        "Show the shared sample ID and change types. Each side uses its own run, frozen input and original result. Inspect boxes, transcript timing or text, and expand the source to verify the input."
+      ],
+      [
+        "若任一侧执行失败，仍可检查另一侧返回及失败原因，不代填空输出。查看样本不会重跑推理、改写标注或指定真值。",
+        "When a run fails, inspect its reason and the other output without inventing an empty prediction. Review does not rerun inference, change labels or designate ground truth."
+      ]
+    ],
+    "links": [
+      [
+        "RUN-COMPARE-EXEC",
+        "context",
+        [
+          "区分失败与合法空结果。",
+          "Distinguish failures from valid empties."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "RUN-COMPARE-CLOSE",
+    "archetype": "metric",
+    "title": [
+      "结束本次对比，返回分布",
+      "Leave comparison for the distribution"
+    ],
+    "sections": [
+      [
+        "返回 A 的结果分布，不把 B、交集确认或差异搜索条件写入统计筛选。下次重新进入时按当时可读的名单再次核对。",
+        "Return to the distribution for A without applying B, overlap confirmation or the sample search to statistics. Recheck readable records on the next visit."
+      ]
+    ],
+    "links": [
+      [
+        "ANALYSIS-PROFILE",
+        "context",
+        [
+          "继续分析当前运行。",
+          "Continue analyzing the current run."
+        ]
+      ]
+    ]
+  },
+  {
     "id": "SHL-NAV-02",
     "archetype": "entry",
     "title": [
