@@ -15,7 +15,7 @@
     },
     {
       "id": "F02",
-      "name": "tars-cli / SDK / OpenAPI 批量上传",
+      "name": "Tars CLI / SDK / OpenAPI 批量上传",
       "route": "importFlow?screen=program",
       "phase": 1,
       "objects": [
@@ -323,7 +323,8 @@
         "HealthCheck",
         "RegisteredModel"
       ],
-      "rule": "验证协议与认证设置后登记 API 或自有推理服务。"
+      "rule": "Owner 填写提供方、Model ID、地址与凭证；系统自动识别或读取声明能力并执行最小连接探测，不要求配置 Adapter、驱动、测试任务或输出类型。连接失败阻断保存并保留原修订；保存后保留全部能力供预标注分任务试跑，异常输出不写入错误标注。",
+      "ruleEn": "Owners enter provider, Model ID, endpoint and credential; Tars recognizes or reads declared capabilities and runs a minimal probe automatically without adapter, driver, test task or output type settings. Connection failures block saving and keep the active revision; saving preserves full capabilities for separate pre-labeling trials and invalid outputs never write erroneous annotations."
     },
     {
       "id": "F29",
@@ -515,7 +516,9 @@
         "WorkspacePolicy",
         "Session"
       ],
-      "rule": "空间设置展示部署绑定的 SSO 状态；按成员角色执行访问控制。"
+      "rule": "空间设置展示部署绑定的 SSO 状态。第一、二期仅分配内置角色；第三期开放自定义角色编辑与分配。按原角色保留已有授权与待接受邀请。",
+      "ruleEn": "Settings shows deployment-specific SSO. Only built-in roles are assignable in phases one and two. Phase three adds editing and assignment of custom roles. Preserve existing grants and pending invitations.",
+      "membershipRoute": "settings?tab=members"
     }
   ]
 }

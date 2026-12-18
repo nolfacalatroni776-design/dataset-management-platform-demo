@@ -7,7 +7,7 @@
   },
   {
     "id": "F02",
-    "name": "tars-cli / SDK / OpenAPI 批量上传",
+    "name": "Tars CLI / SDK / OpenAPI 批量上传",
     "route": "importFlow?screen=program",
     "phase": 1
   },

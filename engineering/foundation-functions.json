@@ -15,18 +15,18 @@
   },
   {
     "id": "BASE-DRIVER",
-    "name": "协议治理与配置生效",
-    "route": "studio",
+    "name": "模型自动适配与连接检查",
+    "route": "integrations?screen=models",
     "objects": [
-      "ProtocolDriver",
-      "AdapterProbe",
+      "ModelConnection",
+      "ConnectionTest",
       "CredentialRef",
       "ModelRevision"
     ],
-    "controls": "通信协议驱动|方言 Adapter|向量维度|回执方式|请求模板字段|响应映射字段|鉴权方式|最小样例响应|未生效草稿|协议草稿|流式响应",
-    "goal": "在不同请求响应协议下验证最小可运行配置",
-    "rule": "密钥密文保存，草稿与线上修订隔离。使用匹配驱动解码最小样例；维度、原子结构或必填配置失败则不启用。",
-    "source": "Driver、AdapterProbe.latency/atom、CredentialRef、ModelRevision.revision。离线检查不会探测公网。"
+    "controls": "模型与服务|服务提供方|Model ID|接口协议|识别能力|支持能力|测试连接|检查服务器连接|保存草稿|恢复草稿",
+    "goal": "接入时自动完成最小探测，预标注按方案校验并隔离异常结果",
+    "rule": "系统按提供方、标准协议与声明能力自动发起最小离线探测，不要求接入人选择 Adapter、驱动、测试任务或输出类型；探测失败阻断保存并保留原修订，探测通过保留完整能力供道路检测与客服单选等任务分别试跑。",
+    "source": "connectionTest.{scope,offline,task,kind,at}、taskCapabilities、capabilitySource 与 ModelRevision.revision。离线检查不探测公网，异常响应写入 0 条预测。"
   },
   {
     "id": "BASE-ENGINE",
@@ -173,16 +173,16 @@
   },
   {
     "id": "BASE-ROLE",
-    "name": "自定义角色权限",
-    "route": "settings",
+    "name": "空间角色权限",
+    "route": "settings?tab=members",
     "objects": [
       "Space",
       "Role",
       "Membership"
     ],
     "controls": "角色与权限|自定义角色|角色名称|保存角色权限|查看数据集|执行批量任务|人工复核|下载文件|管理成员|管理角色|组织安全",
-    "goal": "防止产生缺少前置能力的权限组合或删除仍在使用的角色",
-    "rule": "勾选任务操作自动补读权限；撤销前置权限联动取消依赖；删除检查成员和待接受邀请。",
+    "goal": "对照内置角色与实际授权范围",
+    "rule": "从标题右侧新建或从列表编辑可维护的角色。在弹窗中核对数据与管理权限，保存后才生效。关闭入口不改动已有授权。",
     "source": "Role.permissions 取依赖闭包，Membership.role 与 Invitation.role 用于引用校验。"
   },
   {
@@ -222,24 +222,40 @@
       "Membership",
       "Space"
     ],
-    "controls": "基础资料|头像|昵称|通知邮箱|手机号|职位|语言|时区|保存个人资料|我的组织|账号安全与 CLI 令牌|更新密码|当前密码|新密码",
+    "controls": "基础资料|头像|昵称|通知邮箱|手机号|职位|语言|时区|保存个人资料|我的组织|账号安全|更新密码|当前密码|新密码",
     "goal": "由本人维护个人联系方式和凭据",
     "rule": "登录邮箱只读；通知邮箱单独校验；修改密码须验证旧密码，头像受类型与大小限制。",
     "source": "Account.profile、notificationEmail、timezone、passwordDigest 与所属空间 Membership。"
   },
   {
-    "id": "BASE-TOKEN",
-    "name": "个人上传令牌",
-    "route": "profile",
+    "id": "BASE-DEVICE",
+    "name": "已授权设备",
+    "route": "profile?area=devices",
     "objects": [
       "Account",
-      "PersonalToken",
+      "DeviceSession",
       "AuditEntry"
     ],
-    "controls": "Token|CLI 授权|CLI 使用说明",
-    "goal": "让 CLI 能证明调用者身份并可撤回后续上传授权",
-    "rule": "令牌原文仅生成时可复制；清单只保存 SHA-256 和上传范围；接收器逐请求重读授权清单，拒绝已吊销令牌。",
-    "source": "PersonalToken.digest/scope/space/revoked 与本地授权清单。"
+    "controls": "已授权设备|解除授权|退出登录|历史个人令牌",
+    "goal": "本人按工作空间管理单台设备授权。",
+    "rule": "本机或远程登录请求经本人确认后，CLI 与本机 SDK 共用会话。退出或解除只结束这一台的访问。历史上传令牌只保留原记录与撤销。",
+    "source": "设备会话记录账号、空间、批准时的权限上限、最近使用和状态。每次请求复核当前权限。"
+  },
+  {
+    "id": "BASE-API-ACCESS",
+    "name": "应用 API 访问",
+    "route": "integrations?screen=access",
+    "objects": [
+      "Space",
+      "ApiApplication",
+      "ApplicationGrant",
+      "CredentialVersion",
+      "AuditEntry"
+    ],
+    "controls": "API 访问|创建应用|轮换密钥|停用|启用|吊销",
+    "goal": "Owner 在可授范围内为无人值守任务创建独立的应用身份。",
+    "rule": "应用凭据换取短期令牌。服务按当前空间、数据集、操作、状态和有效期重新鉴权。导入还需连接和路径授权。轮换重叠 24 小时，吊销后不可恢复。",
+    "source": "成功或拒绝都记请求主体和渠道；应用调用的操作人为空，模拟发起人另记。原文密钥只在创建和轮换时展示一次。"
   },
   {
     "id": "BASE-NOTICE",

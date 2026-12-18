@@ -1,6 +1,6 @@
 id,phase,name,route
 F01,一期,浏览器分片直传,importFlow
-F02,一期,tars-cli / SDK / OpenAPI 批量上传,importFlow?screen=program
+F02,一期,Tars CLI / SDK / OpenAPI 批量上传,importFlow?screen=program
 F03,一期,对象存储原位接入与 Hugging Face 导入,importFlow?screen=storage
 F04,一期,视觉与客服语音多文件配对,importFlow
 F06,二期,SQL 数据库与数仓只读查询导入,importFlow?screen=datalake
@@ -25,7 +25,7 @@ F24,一期,二维语义画布与框选复核,e_canvas
 F25,二期,跨模态图文 / 音文一致性检查,e_analysis?section=consistency
 F26,一期,本体版本与子集默认绑定,ontology
 F27,一期,模型目录与单条试用台,studio
-F28,一期,商业 API 与客户已有推理端点,studio
+F28,一期,商业 API 与客户已有推理端点（自动连接探测与分任务试跑）,studio
 F29,一期,预标注三层 Schema 与独立修订层,studio
 F30,二期,可视化自定义 JSON Schema 抽取,studio
 F31,三期,平台托管 GPU 部署与副本配置,studio
@@ -41,4 +41,4 @@ F44,三期,Agent 沙箱评测与多步轨迹挖掘,e_tasks?dataset=ds_cs_202610
 F45,三期,Dataset CI Webhook 回归门禁,e_tasks
 F46,一期,客户自有内网存储网关,storage
 F47,二期,数据不出域熔断与离线镜像交付,settings?screen=delivery
-F48,一期,企业单点登录与工作空间访问,settings?tab=security
+F48,一期,企业单点登录与工作空间访问（内置角色；三期增加自定义角色）,settings?tab=security
