@@ -9559,12 +9559,16 @@
     ],
     "sections": [
       [
+        "在导入 Step 1 样例预览浮层与需求讲解抽屉中，按真实目录层级展示原始文件树、完整文件名、目录文件数与当前展开范围（禁止使用遮挡关键文件名的省略号），并为每个文件说明类型、用途与配对关系；长路径支持目录折叠/展开与悬停/聚焦分段完整路径展示。",
+        "Both the Step 1 sample preview popover and the Requirements drawer render the real hierarchical source file tree with complete filenames (never hiding files behind ellipses), per-folder counts, current expansion scope, and natural-language type/purpose/pairing notes, with folder collapse/expand and hover/focus segmented full paths for nested paths."
+      ],
+      [
         "在全部 6 类行业专用格式（DICOM、NIfTI、LeRobot、MCAP、nuScenes、OpenLABEL）的 Step 2 首屏清晰区分「内置样例包」与「已探测文件清单」，不混淆预置样例与实测文件。",
         "Clearly distinguishes \"Built-in Sample\" from \"Probed Source Files\" above the fold in Step 2 for all six industry formats (DICOM, NIfTI, LeRobot, MCAP, nuScenes, OpenLABEL)."
       ],
       [
-        "同屏展示必需文件核验结果、聚合转换摘要（如 .dcm 按 SeriesInstanceUID 聚合、meta/info.json + Parquet + 多路视频对齐、sample/calibrated_sensor 环视与点云装配）以及目标专用字段类型徽章（MedicalVolume / TimeSeries / PointCloud / Calibration）。",
-        "Displays required-file checks, parsing/aggregation summaries, and specialized field type badges (MedicalVolume, TimeSeries, PointCloud, Calibration) in one compact bar before commit."
+        "同屏展示必需文件核验结果、聚合转换摘要（如 .dcm 按 SeriesInstanceUID 聚合、volumes/*.nii.gz 与 masks/*_seg.nii.gz 按前缀配对、meta/info.json + Parquet + 多路视频对齐、sample/calibrated_sensor 环视与点云装配）以及目标专用字段类型徽章（MedicalVolume / TimeSeries / PointCloud / Calibration）。",
+        "Displays required-file checks, parsing/aggregation summaries (DICOM SeriesInstanceUID grouping, NIfTI volumes/*.nii.gz + masks/*_seg.nii.gz prefix pairing, LeRobot meta/info.json + Parquet + multi-cam alignment, nuScenes surround & LiDAR assembly), and specialized field type badges (MedicalVolume, TimeSeries, PointCloud, Calibration) in one compact bar before commit."
       ]
     ],
     "links": [
@@ -45791,34 +45795,6 @@
     ]
   },
   {
-    "id": "SET-SSO-01",
-    "archetype": "workflow",
-    "title": [
-      "企业单点登录（OIDC / SAML 2.0 / LDAP）",
-      "Enterprise Single Sign-On (OIDC / SAML 2.0 / LDAP)"
-    ],
-    "sections": [
-      [
-        "在「常规与安全」中以单张紧凑卡片配置企业单点登录，包含启用开关、协议切换（OIDC / SAML 2.0 / LDAP）与各协议核心 3 字段，支持保存前一键测试连接。",
-        "Configure enterprise SSO in one compact card under General & Security with an enable toggle, protocol switcher (OIDC, SAML 2.0, LDAP), 3 core fields per protocol, and one-click connection testing."
-      ],
-      [
-        "OIDC 填写 Issuer URL、Client ID 与 Client Secret；SAML 2.0 填写 IdP SSO URL、Entity ID 与 X.509 证书指纹；LDAP 填写 LDAPs URL、Base DN 与 Bind DN。保存操作仅限 Owner 并记入审计日志。",
-        "OIDC takes Issuer URL, Client ID, and Client Secret; SAML 2.0 takes IdP SSO URL, Entity ID, and X.509 certificate fingerprint; LDAP takes LDAPs URL, Base DN, and Bind DN. Saving is Owner-only and audited."
-      ]
-    ],
-    "links": [
-      [
-        "SET-AUD-01",
-        "context",
-        [
-          "SSO 启用状态与协议变更记入认证安全审计事件。",
-          "SSO enablement and protocol updates write authentication audit events."
-        ]
-      ]
-    ]
-  },
-  {
     "id": "SET-ROLES-01",
     "archetype": "permissions",
     "title": [
@@ -46819,12 +46795,12 @@
     ],
     "sections": [
       [
-        "集中维护当前工作空间名称、默认数据驻留区域、私有化严格数据不出域开关以及紧凑企业单点登录（OIDC / SAML 2.0 / LDAP）配置。",
-        "Manage workspace name, default data residency, On-Prem strict data residency toggle, and compact enterprise SSO (OIDC / SAML 2.0 / LDAP) settings in one tab."
+        "集中维护当前工作空间名称、默认数据驻留区域与私有化严格数据不出域开关，不保留多余身份配置占位。",
+        "Manage workspace name, default data residency, and the On-Prem strict data residency toggle in one tab."
       ],
       [
-        "仅空间负责人可保存变更；切换页签更新地址栏参数，不会修改任何存储桶或成员权限。",
-        "Only workspace Owners can save edits; switching tabs updates the URL query without altering buckets or memberships."
+        "仅空间负责人可保存变更；切换页签更新地址栏参数（旧链接 #settings?tab=security 自动映射至此页签），不会修改任何存储桶或成员权限。",
+        "Only workspace Owners can save edits; switching tabs updates the URL query (legacy #settings?tab=security routes map cleanly here) without altering buckets or memberships."
       ]
     ],
     "links": [
@@ -46890,38 +46866,6 @@
         [
           "需要调整预算告警、升级套餐或充值点数时再展开底部折叠区。",
           "Expand the collapsible section only when configuring alerts, upgrading plans, or topping up credits."
-        ]
-      ]
-    ]
-  },
-  {
-    "id": "SET-TAB-04",
-    "archetype": "entry",
-    "title": [
-      "查看常规与安全中的企业单点登录",
-      "Inspect enterprise SSO in General & Security"
-    ],
-    "sections": [
-      [
-        "在「常规与安全」页签查看并配置企业单点登录（OIDC / SAML 2.0 / LDAP），个人已授权设备则在个人中心独立维护。",
-        "Inspect and configure enterprise SSO (OIDC / SAML 2.0 / LDAP) under General & Security; manage personal authorized devices separately in Profile."
-      ],
-      [
-        "私有演示使用本机目录主体，不探测客户 IdP。配置卡片支持切换协议并校验字段格式；打开卡片或本机演示登录不代表已建立真实外部 IdP 会话。",
-        "The private demo uses local directory identities and does not probe a customer IdP. Switching protocols and validating inputs locally does not establish a real external IdP session."
-      ],
-      [
-        "仅空间负责人可编辑并保存企业 SSO 与严格数据不出域开关；旧链接 #settings?tab=security 自动映射至此页签。",
-        "Only workspace Owners can edit SSO and the Strict Data Residency toggle; legacy #settings?tab=security routes map cleanly to this tab."
-      ]
-    ],
-    "links": [
-      [
-        "PRF-TAB-02",
-        "opens",
-        [
-          "本人在账号安全页管理已授权设备。",
-          "Manage your authorized devices in Account security."
         ]
       ]
     ]
