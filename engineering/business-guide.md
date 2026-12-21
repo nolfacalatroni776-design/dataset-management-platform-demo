@@ -1,6 +1,6 @@
 # Tars 产品研发需求审阅稿
 
-本稿收录 1499 条逐点手写的需求。编号用于定位同一条中英文规格。未收录的功能不能视为已完成。
+本稿收录 1498 条逐点手写的需求。编号用于定位同一条中英文规格。未收录的功能不能视为已完成。
 
 ## 数据集管理（1019）
 
@@ -6169,9 +6169,9 @@ Return to source selection and clear previous source, replay flags and transient
 Consolidates preview, grouping, field mapping, and preflight into one Step 2 workspace: a single top bar holds Target Subset, Write Mode (Add items / Append annotations), and the 3-group Data Format dropdown—removing the persistent dual-pane directory tree, local split paths, local Glob, regex/path-template editors, and standalone split panels.
 
 
-所有异常与辅助提示条遵循「正常无异常零占位、按需单行出现」原则：包括必需文件实时检查（✓/✗）、0% 杂项跳过轻提示 + 一键「改为导入此文件」、1%–49% 半命中 2 选 1、未引用媒体勾选条、跨模态 0% 字段重合一键「新建对应子集」与引用缺失精确指行告警。
+所有异常与辅助提示条遵循「最多 1 行轻灰汇总 + 1 行待处理提示、全部左对齐、正常零占位」原则：包括必需文件实时检查（✓/✗）、未达 ≥50% 媒体命中门槛的附带 JSON/表跳过轻提示（可展开查看文件或一键改按指定 JSON 导入）、真清单未引用媒体互斥二选一（附可展开未引用文件名列表与「不按清单，直接导全部图片」退路），以及引用缺失精确指行告警；字段 0 重合或待映射状态直接融合在预览表顶部，绝不另叠第 3 条横幅。
 
-Diagnostic strips occupy zero space when clean and appear strictly on demand: live required-file checks (✓/✗), 0%-hit misc skip notice + "Import this file instead", 1%–49% partial-hit 2-choice bar, unreferenced-media toggle, cross-modal 0%-match "Create matching subset" action, and line-numbered missing-ref alerts.
+Diagnostic strips follow a strict layout rule (at most one light gray summary + one actionable alert, all left-aligned, zero height when clean): live required-file checks (✓/✗), skipped sidecar JSON/table notice for files below the ≥50% batch-media hit threshold (with expandable file viewer and one-click JSON import switch), unreferenced-media 2-way toggle with expandable file list and "Import all images instead" escape hatch, and line-numbered missing-ref alerts; column-mapping status merges directly into the preview table header instead of stacking a third banner.
 
 
 全宽前 5 行实时预览表与底部按需栏（标注写入列 / 文本 PII / 医疗默认勾选 PHI）、折叠 1 行 Python SDK 逃生口及「开始导入（N 条）」主按钮在 1440×900 视口内一屏直达。
@@ -6189,9 +6189,9 @@ The full-width 5-row preview table, bottom on-demand bar (annotation target / te
 表单配置 / Form field
 
 
-通用表与清单统一引擎自动区分 4 种形态：纯表无媒体（Parquet/CSV/TSV/JSON/JSONL）直接 1 行 = 1 条并隐藏媒体/标注控件；表+媒体命中 ≥50%（或 metadata.*/manifest.* 命中）自动组装多路径列（支持 file_name / *_file_name / *_file_names）；命中 1%–49% 弹出顶部 2 选 1 确认条；命中 0%（如 qa-summary.json）默认判杂项跳过并附一键「改为导入此文件」。
+通用表与清单统一引擎严格区分真清单与附带 JSON/表：纯表无媒体（Parquet/CSV/TSV/JSON/JSONL）直接 1 行 = 1 条；仅当属于标准标注协议、或标准清单名（metadata.*/manifest.*）命中批次媒体、或普通 JSON/CSV 抽样路径命中 ≥50% 批次媒体文件（且总媒体数 > 2 时至少命中 ≥ 2 个文件）时才自动认定为主清单；低于该门槛的报告/配置类 JSON（如仅命中 1/11 图的 checks.json 与 0 命中的 motion.json）默认跳过并按纯图片目录导入全部图片，顶部单行轻灰条支持展开查看文件或一键改按指定 JSON 导入。
 
-The unified table/manifest engine automatically distinguishes four cases: table-only at 1 row = 1 item (hiding media/annotation controls); ≥50% or metadata.*/manifest.* hit assembling multi-path columns (file_name, *_file_name, *_file_names); 1%–49% partial-hit 2-choice bar; and 0%-hit misc auto-skip with one-click "Import this file instead".
+The unified table/manifest engine separates true manifests from incidental sidecar JSON/CSV files: table-only batches map 1 row = 1 item; a file auto-qualifies as the main manifest only if it is a standard annotation protocol, a standard manifest name (metadata.*/manifest.*) with media hits, or an ordinary JSON/CSV matching ≥50% of batch media files (and ≥2 files when media count > 2). Low-hit or zero-hit sidecar reports (e.g. checks.json hitting 1/11 images or motion.json hitting 0) are skipped by default so all images import cleanly, with a single left-aligned gray bar to inspect files or switch to importing a specific JSON.
 
 
 无表纯媒体在本地上传仅保留最直白的轻量控制：有子目录时提供「单文件单条 / 子目录作标签 / 同子目录合为一条」3 选 1（模糊时顶部提示）；平铺散文件仅在存在完全同名不同后缀文件（如 001.jpg + 001.txt）时显示「按同名合为一条」开关。
@@ -6259,9 +6259,9 @@ Because Tars enforces a strict subset schema, Step 2 embeds target-field selecto
 Column headers display inferred type badges—prominently distinguishing MedicalVolume, TimeSeries, PointCloud, and Calibration so teams verify viewer contracts before commit.
 
 
-当目标为已有子集且本次导入列与该子集已有字段重合度为 0%（例如在道路子集下选择了 DICOM CT 序列）时，顶部自动出现跨模态告警条并提供一键「新建对应子集」。
+当目标为已有子集且本次导入列与该子集已有字段 0 重合（例如将非图文表或 DICOM 序列导入图文对子集）时，不再在表外叠加独立横幅，而是直接融入预览表顶部单行提示并排提供「新建子集导入」与「+ 全部新增为字段」；部分列未映射时同样在表头行单行提示剩余列数与一键新增。
 
-When targeting an existing subset with 0% column overlap (e.g., selecting DICOM CT inside a road subset), a top alert offers one-click "Create matching subset".
+When targeting an existing subset with 0 column overlap, column-mismatch guidance merges directly into a single strip at the top of the preview card with side-by-side "New subset" and "+ Add all as fields" actions instead of stacking an extra outer banner; partial unmapped columns show the remaining count and bulk-add button in the same slot.
 
 **关联需求 / Related requirements**
 
@@ -6291,14 +6291,14 @@ Shows the first 5 rows for fast visual verification while header KPI pills and b
 表单配置 / Form field
 
 
-表 + 媒体路径命中 = 0%（如 MatrixGo-V3-qa-68c5 目录中的 qa-summary.json）时，绝不在上传阶段阻断，自动判定为非媒体杂项跳过并按纯媒体成条，同时在 Step 2 顶部给出轻提示与一键「改为导入此文件」。
+表 + 媒体中未达到 ≥50% 批次媒体文件命中门槛（且总媒体数 > 2 时至少命中 ≥2 文件）的附带 JSON/CSV（如 0 命中的 motion.json 或仅命中 1/11 图的 checks.json）默认跳过，按纯图片目录导入全部图片；顶部单行左对齐轻灰条清晰报出图片数与跳过文件名，并提供「查看文件」与「改按 JSON 导入」切换指定文件为主表，切入后仍可一键「不按清单，直接导全部图片」切回。
 
-When a table alongside media hits 0% of batch media paths (such as qa-summary.json in an image folder), upload never blocks: it auto-skips as misc, maps media as plain items, and shows a light Step 2 notice with one-click "Import this file instead".
+Incidental JSON/CSV files alongside media that fall below the ≥50% batch-media hit threshold (and ≥2 files when total media > 2) — such as 0-hit motion.json or 1/11-hit checks.json — are skipped by default so all images import directly; a single left-aligned gray bar reports counts and filenames with "View files" and "Import as JSON", plus a one-click "Import all images instead" escape hatch.
 
 
-COCO / 通用清单存在目录内未被清单引用的多余媒体文件时，Step 1 不抛错阻断；Step 2 顶部明确提示清单文件名与未引用文件数，并提供清晰的互斥 2 选 1 分段切换：「仅导入清单行（N 条，引用 N 图）」与「一并导入未引用媒体（N+M 条，含 M 条无标注）」，切换后预览表行数与底部主按钮「开始导入（最终写入 N 条）」实时联动更新。
+COCO / 通用清单存在目录内未被清单引用的多余媒体文件时，Step 1 不抛错阻断；Step 2 顶部单行左对齐提示清单文件名与未引用数量，支持一键展开「查看未引用的 K 个文件」名单，并提供互斥二选一（「仅导入清单行」｜「一并导入未引用图片」）以及普通清单场景下的「不按清单，直接导全部图片」直白退路，切换后预览行数与底部主按钮写入数实时同步。
 
-When a COCO or manifest folder contains unreferenced media files, Step 1 never blocks; Step 2 shows the manifest filename, unreferenced file count, and a mutually exclusive 2-way selector ("Manifest rows only" vs. "Include unreferenced media"), updating preview rows and the final write count on the Start Import button immediately.
+When a COCO or manifest folder contains unreferenced media files, Step 1 never blocks; Step 2 shows one left-aligned bar with the manifest filename, unreferenced count, an expandable list of the K unreferenced filenames, a mutually exclusive 2-way toggle ("Manifest only" vs. "Include unreferenced"), and an "Import all images instead" escape hatch for ordinary manifests.
 
 
 清单或标准协议引用的原件在批次内缺失时，精确提示行号与列名：必填列阻断提交，非必填列留空报数放行，并可在告警条直接切换校验策略。
@@ -14686,9 +14686,9 @@ Stage 2 splits into two tracks: the 6 industry formats (DICOM, NIfTI, LeRobot, M
 
 **识别结果如何交给向导 / Recognition data passed to the wizard**
 
-Stage 3 精准分流异常与杂项：表 + 媒体路径命中 = 0%（如 qa-summary.json）默认判非媒体杂项跳过并展示轻提示 + 一键「改为导入此文件」；命中 1%–49% 弹出顶部 2 选 1 确认条（按清单继续 vs 忽略按纯媒体）；清单未引用多余媒体默认仅导清单行并支持一键勾选「一并导入为无标注样本」；引用文件缺失按必填指行阻断、非必填留空报数处理。
+Stage 3 精准分流附带文件、未引用媒体与缺引用：未达到 ≥50% 批次媒体文件命中门槛（且总媒体数 > 2 时至少命中 ≥2 文件）的附带 JSON/CSV 默认跳过并按纯图片目录导入全部图片，顶部单行左对齐轻灰条提供「查看文件」与「改按 JSON 导入」（切换后支持一键「不按清单，直接导全部图片」）；真清单存在未引用媒体时支持展开查看具体文件名、互斥二选一及普通清单直导全部图片退路；引用文件缺失按必填指行阻断、非必填留空报数处理。
 
-Stage 3 handles edge cases cleanly: 0%-hit sidecar tables (e.g., qa-summary.json) auto-skip with a light notice and one-click "Import this file instead"; 1%–49% partial hits show a 2-choice bar; unreferenced media defaults to manifest rows only with a one-click unlabeled toggle; missing referenced files block with line numbers when required or leave empty with counts when optional.
+Stage 3 handles sidecar files, unreferenced media, and missing refs cleanly: incidental JSON/CSV files below the ≥50% batch-media hit threshold (and ≥2 files when total media > 2) are skipped by default so all images import cleanly, with a single left-aligned gray bar offering "View files" and "Import as JSON" (plus "Import all images instead" once switched); real manifests with unreferenced media offer an expandable filename list, a 2-way toggle, and a direct plain-media fallback; missing referenced files block with line numbers when required or leave empty with counts when optional.
 
 **关联需求 / Related requirements**
 
@@ -14739,19 +14739,19 @@ Header KPI pills always reflect batch-wide counts (items, columns, matched field
 
 - IMP-MANIFEST · 区分输入文件、原件和组织后的样本 / Distinguish source files, originals and organized samples [口径联动 / Related behavior]：每行左侧显示清单行号或序号便于回溯原件。 / Row indices show manifest line numbers for source traceability.
 
-### IMP-INTERPRET · 模糊目录与半命中清单的轻量 2 选 1 确认 / Lightweight 2-choice confirmation for ambiguous folders and partial manifests
+### IMP-INTERPRET · 模糊目录分组与附带 JSON 切换确认 / Ambiguous folder grouping & sidecar JSON switch
 
 表单配置 / Form field
 
 
-当纯媒体目录存在多级子目录且同时符合「子目录作标签」与「同子目录合为一条」时，在预览表上方按需展示轻量切换条，点选后实时重算前 5 行预览与表头列。
+当纯媒体目录存在多级子目录且同时符合「子目录作标签」与「同子目录合为一条」时，在预览表标题栏提供紧凑 3 选 1 切换，点选后实时重算前 5 行预览与表头列。
 
-When nested media folders fit both Subfolder as label and Combine per subfolder, an on-demand confirmation strip above the preview table lets users pick and recompute immediately.
+When nested media folders fit both Subfolder as label and Combine per subfolder, a compact 3-way switch in the preview table header lets users pick and recompute immediately.
 
 
-当表格文件与媒体并存且路径命中率介于 1%–49% 时，不静默误判，顶部展示「按清单继续」与「忽略清单按纯媒体」2 选 1 确认条。
+当普通 JSON/CSV 未达到 ≥50% 批次媒体文件命中门槛时，默认跳过并直接导入全部图片，用户可随时点击「查看文件」或「改按 JSON 导入」切为表文件导入，也可一键「不按清单，直接导全部图片」切回。
 
-When a table matches 1%–49% of co-located media paths, a top 2-choice bar lets users choose between Continue as manifest and Ignore & treat as plain media without silent guesswork.
+When an ordinary JSON/CSV falls below the ≥50% batch-media hit threshold, it is skipped so all images import directly; users can inspect skipped files, switch to importing a specific JSON, or jump back to all images in one click.
 
 **关联需求 / Related requirements**
 
@@ -22856,9 +22856,9 @@ Explain whether inference sends material to a specific cloud region or stays ins
 For commercial services identify the specific cloud region and retention policy check. For private deployments and On-Prem VPC endpoints state that sample data stays on-prem. When the residency circuit-breaker is enabled, block all public commercial endpoints automatically.
 
 
-依据连接部署类型、实际服务区域、端点地址网段及空间出域白名单策略判定，不以模型品牌推断数据边界。
+依据连接部署类型、实际服务区域、端点地址网段及空间严格数据不出域策略判定，不以模型品牌推断数据边界。
 
-Determine residency from deployment mode, registered service region, endpoint network boundary and workspace egress policy rather than model branding.
+Determine residency from deployment mode, registered service region, endpoint network boundary and workspace strict data residency policy rather than model branding.
 
 **关联需求 / Related requirements**
 
@@ -24066,9 +24066,9 @@ Read the supported task set from the historical capability declaration. Translat
 入口动作 / Entry action
 
 
-面向 Owner 与 Infra Admin 管理存储资源：云版管理平台托管桶（tars-raw-us / tars-media-sg / tars-archive-eu），私有化部署管理内网 S3 兼容主存储池（MinIO / Ceph RGW）与配额。
+面向空间 Owner 管理存储资源：云版管理平台托管桶（tars-raw-us / tars-media-sg / tars-archive-eu），私有化部署管理内网 S3 兼容主存储池（MinIO / Ceph RGW）。
 
-Available to Owners and Infra Admins: manages hosted buckets in Cloud and on-prem S3-compatible storage pools (MinIO / Ceph RGW) with quotas in On-Prem.
+Available to workspace Owners: manages hosted buckets in Cloud and on-prem S3-compatible storage pools (MinIO / Ceph RGW) in On-Prem.
 
 
 内网主存储池配置完成后自动同步至「从对象存储导入」可选连接列表，实现存储管理与数据接入无缝互通。
@@ -25713,7 +25713,7 @@ Block the entire deletion if a selected object is linked to a dataset, a local d
 Centralizes object storage, SQL warehouses, dataset hubs, model services, and OAuth API applications with optional IP CIDR allowlists.
 
 
-On-Prem 严格不出域模式下自动置顶 S3 兼容存储（MinIO / Ceph）与内网数据库，并将公网 Hugging Face 与云数仓折叠至「外部连接（需出域授权）」。
+On-Prem 严格不出域模式下自动置顶 S3 兼容存储（MinIO / Ceph）与内网数据库，并将公网 Hugging Face 与云数仓折叠至「外部连接（受严格数据不出域策略隐藏）」。
 
 Under On-Prem strict no-egress, prioritizes S3-compatible and intranet sources while folding public cloud connectors.
 
@@ -27404,9 +27404,9 @@ Reauthorize each new download-link request. An already issued storage URL may wo
 入口动作 / Entry action
 
 
-查看受控导出生成的本地包与对象存储直推清单（含 CVAT / Label Studio / SFT / DPO / RAG 模板与 PII 脱敏标记），受角色与数据集「禁止导出」策略双重校验。
+查看已生成的导出包与报告文件，支持按文件名或数据集搜索、按「全部 / 数据集导出 / 报告文件」筛选，以及行内下载、复制路径（浏览器下载包或对象存储 URI）与清理删除。
 
-Inspect local and direct object-storage exports (CVAT, Label Studio, SFT, DPO, RAG with PII redaction metadata), enforced by RBAC and dataset export locks.
+Inspect generated export archives and reports with search by filename or dataset, All / Dataset Exports / Reports filtering, and inline Download, Copy Path, and Delete actions.
 
 **关联需求 / Related requirements**
 
@@ -27492,122 +27492,102 @@ Advance one page only when another exists. Show at most ten records. Disable on 
 
 **关联需求 / Related requirements**
 
-- EXP-LIST-02 · 按交付来源筛选 / Filter by delivery source [口径联动 / Related behavior]：来源变化会丢弃旧页号，避免在更小的结果集中误显空页。 / Changing origin discards the old offset to avoid false empty pages.
+- EXP-LIST-02 · 按文件类型筛选（全部 / 数据集导出 / 报告文件） / Filter by file type (All / Dataset Exports / Reports) [口径联动 / Related behavior]：来源变化会丢弃旧页号，避免在更小的结果集中误显空页。 / Changing origin discards the old offset to avoid false empty pages.
 
-### EXP-LIST-02 · 按交付来源筛选 / Filter by delivery source
+### EXP-LIST-02 · 按文件类型筛选（全部 / 数据集导出 / 报告文件） / Filter by file type (All / Dataset Exports / Reports)
 
 筛选与视图 / Filter or view
 
 
-在同一个下载中心区分数据集整包、运行结果和精标交接包。文件扩展名相同也可能来自不同业务。
+顶部紧凑工具栏仅保留文件名/数据集搜索框与轻量类型筛选，快速区分数据集导出包（含精标交接包）与运行报告文件。
 
-Distinguish dataset packages, run results, and annotation handoffs even when they share a file extension.
-
-
-默认全部来源。切换来源保留文件状态，回到第一页。没有匹配文件时允许直接换回全部。
-
-Start with all sources. Changing the source preserves the status and returns to page one. Keep the selector available for empty results.
+Compact toolbar with filename/dataset search and lightweight type filtering separating dataset export archives from run report files.
 
 
-ExportFile.type（枚举）记录创建文件的业务类型。在调用者可读取的空间及版本内与所选类型精确匹配；不根据文件名推测类型。
+默认全部类型；切换类型或输入搜索词均即时过滤并重置页码，且仅展示当前账号有权访问的来源版本文件。
 
-ExportFile.type is the enumerated business origin recorded at creation. Match it exactly within readable workspace versions; do not infer it from the filename.
+Defaults to All Types; changing type or search query filters immediately and resets pagination while strictly scoping to authorized versions.
+
+
+归类依据记录创建时的业务类型（数据集导出包 / 交接 ZIP 归入「数据集导出」，运行结果导出归入「报告文件」）。
+
+Categorizes using creation-time origin metadata (dataset packages and handoff ZIPs under Dataset Exports; run reports under Reports).
 
 **关联需求 / Related requirements**
 
-- EXP-LIST-01 · 交付文件状态 / Export file status [口径联动 / Related behavior]：来源和状态同时生效，可单独查看交接包中尚未就绪的任务。 / Combine origin and state to isolate pending handoff packages.
+- EXP-COL-01 · 文件与格式、规模及创建时间 / File & format, scale, and creation time [口径联动 / Related behavior]：筛选结果按单层六列表格呈现文件格式、来源版本、规模、状态与目标位置、创建时间与行内操作。 / Matching rows render in a single-layer 6-column table with format, dataset/version, scale, status/target, timestamp, and row actions.
 
-### EXP-COL-01 · 导出文件名 / Delivered filename
+### EXP-COL-01 · 文件与格式、规模及创建时间 / File & format, scale, and creation time
 
 指标与展示 / Metric
 
 
-同一版本可生成多个同名导出包。按任务号、子集、条数和范围辨认归档：selection 是勾选名单，result 是筛选结果，all 是整个子集，version 是整个发布版。
+展示交付文件名、自动识别的文件格式徽标（JSONL / JSON / ZIP / Parquet 等）与任务编号，并在独立列清晰呈现样本条数、文件大小与创建时间。
 
-One release may produce identically named archives. Identify files by job ID, subsets, count and scope: selection for checked IDs, result for filtered matches, all for one subset, version for the entire release.
-
-
-标识使用者最终会收到的文件，保留生成时指定的扩展名（含 .zip、.xml、.json、.jsonl、.parquet）。
-
-Identify the delivered file while retaining its original extension (.zip, .xml, .json, .jsonl, .parquet).
+Displays the artifact filename, format badge (JSONL, JSON, ZIP, Parquet, etc.), and task ID, alongside dedicated columns for item count/file size and creation timestamp.
 
 
-ExportFile.name（非空字符串）由创建导出的业务提供；一次重试沿用原文件名，即使重建的任务标识不同。
+保留生成时的原始扩展名，下载时原样传递给浏览器；同一版本多次导出通过任务编号与创建时间区分。
 
-ExportFile.name is the nonempty filename supplied by the originating export. A retry preserves it even though the new attempt has a different task identifier.
+Preserves original extensions for browser download; multiple exports from the same version are distinguished by job ID and creation time.
 
 **关联需求 / Related requirements**
 
 - EXP-FILE-01 · 下载就绪文件 / Download a ready file [口径联动 / Related behavior]：下载时把此名称交给浏览器，保留用户可识别的版本文件。 / Pass this name to the browser when saving the selected artifact.
 
-### EXP-COL-02 · 交付来源与版本 / Delivery origin and version
+### EXP-COL-02 · 来源数据集与版本（可直达） / Originating dataset & version (clickable)
 
 指标与展示 / Metric
 
 
-回答文件由哪种业务、哪个数据集、哪个版本生成，以区分同名交付物。
+显示生成该交付物的数据集名称与固化版本号，点击数据集名称直接跳转对应来源版本概览，避免与最新草稿混淆。
 
-Disambiguate similarly named artifacts by business origin, dataset and version.
-
-
-先显示业务类型，再以斜杠分隔数据集和版本。该列只读；进入版本使用同行的来源按钮。
-
-Show the origin type first, followed by dataset and version separated by a slash. This column is read-only; the source button on the row opens that version.
+Shows the originating dataset name and pinned version; clicking the dataset name navigates straight to that source version overview.
 
 
-ExportFile.dataset 与 version 记录生成时的快照标识，后续发布新版本不改写历史文件的来源。
+ExportFile.dataset 与 version 在生成时固化，后续发布新版本不改写历史交付记录的来源。
 
-ExportFile.dataset and version capture origin identifiers at export time; later releases do not alter historical provenance.
+ExportFile.dataset and version are pinned at export time and remain immutable across subsequent releases.
 
 **关联需求 / Related requirements**
 
-- EXP-SRC-01 · 查看导出来源版本 / View export source version [上游数据 / Data source]：来源按钮用该列的两个标识定位，不从当前选中版本推断。 / Source navigation uses both stored identifiers, independent of the current version selector.
+- EXP-SRC-01 · 查看导出来源版本 / View export source version [上游数据 / Data source]：来源链接直接依据记录的 datasetId 与 version 导航，并重新校验版本读权。 / Navigation uses stored datasetId and version and re-verifies version read permissions.
 
-### EXP-COL-03 · 文件生成状态 / Artifact readiness
+### EXP-COL-03 · 状态与目标位置 / Status & delivery target
 
 指标与展示 / Metric
 
 
-区分可交付的文件、尚在生成的文件和需要处理的失败记录。
+合并呈现交付状态徽标（可下载 / 处理中 / 失败）与目标位置（浏览器下载包或对象存储 URI 如 s3://…），一眼确认文件是否就绪及落盘位置。
 
-Distinguish delivered bytes from work in progress and failed generation.
-
-
-失败行展示明确原因与来源追溯入口；发起重试后保留原失败记录并关联新任务号，仅文件写入完成的新尝试开放下载。
-
-Failed rows display diagnostics and source links; retries retain the original record with a linked child job and enable download only after completion.
+Combines readiness badge (Ready / Processing / Failed) with delivery destination (Browser download or object storage URI such as s3://...) so users immediately see readiness and location.
 
 
-ExportFile.status（枚举）取处理中、可下载、失败。状态来自该条交付的当前尝试，不以文件名或旧副本推断成功。
+失败行内联展示失败原因，并在操作列提供重试入口；对象存储路径支持通过「复制路径」一键复制。
 
-ExportFile.status reflects the current attempt’s processing, ready, or failed state; neither filename nor earlier copies imply success.
+Failed rows surface concise error diagnostics with retry in Actions; object-storage URIs can be copied in one click via Copy Path.
 
 **关联需求 / Related requirements**
 
-- EXP-RETRY-01 · 按原参数重试失败导出 / Rebuild a failed export [口径联动 / Related behavior]：按任务号查看新的生成尝试，原失败任务仍可追溯。 / Follow the new job number to its attempt; the original failure remains visible.
+- EXP-RETRY-01 · 按原参数重试失败导出 / Rebuild a failed export [口径联动 / Related behavior]：失败且保留原有序名单的导出可直接按原范围重建。 / Failed exports with captured ordered inputs can be rebuilt without altering scope.
 
-### EXP-COL-04 · 文件行可用操作 / Available delivery actions
+### EXP-COL-04 · 行内操作（下载 / 复制路径 / 删除） / Row actions (Download / Copy Path / Delete)
 
 指标与展示 / Metric
 
 
-在一行内区分获取交付物与追溯来源版本两个动作。
+聚焦交付中心最高频的 3 个动作：下载（失败可重试行切换为重试）、复制路径（复制对象存储 URI 或本地归档路径）与清理删除。
 
-Separate obtaining the artifact from inspecting its source version.
-
-
-前一个按钮随文件状态变化（下载或重试）；后一个按钮打开来源版本，不触发下载。
-
-The first action adapts to readiness (download or retry); the second opens the source version without downloading.
+Focuses on the three highest-frequency delivery actions: Download (or Retry on failed rows), Copy Path (copies object storage URI or local archive path), and Delete.
 
 
-进入列表和执行动作均重新校验工作空间权限、来源版本可读性与数据集禁止导出策略。
+下载与删除均重新校验权限并写入审计日志；删除仅清理当前交付归档记录，不影响来源数据集或已发布版本。
 
-Both listing and actions recheck workspace permissions, source-version readability, and dataset no-export policies.
+Download and Delete recheck permissions and write audit events; deleting removes only the delivery artifact record without affecting source datasets or releases.
 
 **关联需求 / Related requirements**
 
-- EXP-SRC-01 · 查看导出来源版本 / View export source version [触发目标 / Opens]：右侧按钮直接打开对应版本，文件失败也能追查输入。 / The second action opens the version even if generation failed.
+- EXP-FILE-01 · 下载就绪文件 / Download a ready file [触发目标 / Opens]：下载操作流式取回归档字节并写入审计记录。 / Download retrieves archived bytes and logs an audit entry.
 
 ### EXP-FILE-01 · 下载就绪文件 / Download a ready file
 
@@ -27627,7 +27607,7 @@ Recheck export rights and source readability before streaming bytes; if an archi
 
 **关联需求 / Related requirements**
 
-- EXP-COL-01 · 导出文件名 / Delivered filename [上游数据 / Data source]：建议保存名和扩展名来自此行文件名。 / The suggested save name and extension come from the selected file row.
+- EXP-COL-01 · 文件与格式、规模及创建时间 / File & format, scale, and creation time [上游数据 / Data source]：建议保存名和扩展名来自此行文件名。 / The suggested save name and extension come from the selected file row.
 
 ### EXP-RETRY-01 · 按原参数重试失败导出 / Rebuild a failed export
 
@@ -28162,25 +28142,25 @@ Retrieving an original is a separate request requiring raw-download permission a
 - EXP-FILE-01 · 下载就绪文件 / Download a ready file [口径联动 / Related behavior]：从文件与导出下载原包。 / Download the original package from Exports.
 - ACC-REVOKE · 权限刚收回，哪些请求会被拒绝？ / What happens immediately after access is removed? [口径联动 / Related behavior]：签发地址时再次检查。 / Recheck at link issuance.
 
-## 空间设置（139）
+## 空间设置（138）
 
 ### SHL-NAV-08 · 打开工作空间全局任务监控（Jobs） / Open Workspace Global Jobs Monitor
 
 入口动作 / Entry action
 
 
-跨数据集汇总全工作空间的导入、预标注、LLM 裁判打分、评估、难例挖掘、导出、向量索引与去重任务，支持按 Job ID、数据集、类型、状态与发起人组合检索。
+跨数据集汇总全工作空间的异步任务，顶部 4 张极简状态卡（进行中 / 失败 / 部分失败 / 已完成）支持点击快捷筛选，筛选栏收敛为搜索（任务号/名称/数据集/执行人）+ 任务类型 + 状态 3 控。
 
-Aggregates import, pre-label, LLM Judge, evaluation, mining, export, vector index, and dedup jobs across the workspace with filtering by Job ID, dataset, type, status, and actor.
+Aggregates workspace jobs across datasets with 4 clickable status summary cards (In Progress, Failed, Partial Failure, Completed) and a streamlined 3-control filter bar (Search, Type, Status).
 
 
-通知中心失败告警携带真实 Job ID 直达任务详情；任务排障面板提供「仅看失败项」开关，逐条展开失败分类、HTTP 状态码、目标端点、耗时、Trace ID、Schema 报错路径与可复制的模型/网关原始返回片段。
+点击「详情」打开精简排障抽屉，直达状态与成败统计（含一键重试失败项）、4 列失败诊断表（成员、HTTP 码、原因摘要与可复制 Trace ID）及单行结算摘要；点击「打开」直达所属数据集任务页。
 
-Failure notifications deep-link directly by Job ID; job diagnostics provide a Failed-Only filter exposing failure category, HTTP status, endpoint, latency, Trace ID, schema error path, and copyable raw response snippets.
+Details opens a focused 3-block drawer with status summary & one-click retry, a compact 4-column failure diagnostics table (Member, HTTP, Reason, copyable Trace ID), and a single-line settlement summary; Open jumps directly to the dataset task page.
 
 **关联需求 / Related requirements**
 
-- SET-AUD-01 · GDPR / ISO 27001 审计事件类别与时间范围筛选 / GDPR / ISO 27001 Audit Categories & Time Range Filter [口径联动 / Related behavior]：任务追踪 Trace ID 可与审计日志及 SIEM 转发事件一一关联。 / Job Trace IDs correlate directly with audit logs and SIEM events.
+- SET-AUD-01 · 审计事件类别与时间范围筛选 / Audit Event Category & Time Range Filter [口径联动 / Related behavior]：任务追踪 Trace ID 可与空间审计日志记录一一关联。 / Job Trace IDs correlate directly with workspace audit log records.
 
 ### SET-SPACE-01 · 当前空间名称 / Active workspace name
 
@@ -28203,80 +28183,52 @@ Resolve the name from the active authorized workspace identifier, excluding orga
 
 **关联需求 / Related requirements**
 
-- SET-TAB-01 · 查看空间常规信息 / Open general workspace information [口径联动 / Related behavior]：打开常规信息时必须读取当前空间而非上次缓存的空间。 / General information must resolve the active workspace, not a previously inspected one.
+- SET-TAB-01 · 查看空间常规与安全设置 / Open workspace general & security settings [口径联动 / Related behavior]：打开常规信息时必须读取当前空间而非上次缓存的空间。 / General information must resolve the active workspace, not a previously inspected one.
 
-### SET-EGRESS-01 · 出域网络策略与数据不出域公网熔断 / Outbound Egress Network Policy & Data Residency
-
-核心业务流 / Workflow
-
-
-私有化部署（On-Prem）在一期默认开启严格数据不出域熔断，阻断样本原件与推理请求流向公网商业模型或未授权外部云服务，同时允许管理员按审批配置受控混合云白名单。
-
-On-Prem deployments enforce strict no-egress by default in Phase 1, blocking public commercial model APIs and unapproved cloud connectors while allowing audited hybrid allowlists.
-
-
-严格不出域生效时：模型广场仅放行 On-Prem VPC 私有端点；数据源默认置顶 S3 兼容存储并折叠公网连接；数据集默认绑定内网主工作池且隐藏公开分享与二维码。切换至受控白名单须填写允许的域名/CIDR 与审批事由。
-
-Under strict no-egress: Model Hub allows On-Prem VPC endpoints only; data sources prioritize S3-compatible pools and fold external hubs; datasets bind to the primary intranet pool with public sharing disabled. Switching to allowlist mode requires explicit domains/CIDRs and an approval reason.
-
-
-所有出域策略切换持久化至租户策略配置并实时广播至网关拦截层，变更前后的开关状态、白名单列表与审批事由均记入不可篡改审计日志。
-
-Policy changes persist to tenant network configuration, propagate to the API gateway enforcement layer, and write before/after snapshots to the audit log.
-
-**关联需求 / Related requirements**
-
-- SET-AUD-01 · GDPR / ISO 27001 审计事件类别与时间范围筛选 / GDPR / ISO 27001 Audit Categories & Time Range Filter [口径联动 / Related behavior]：出域策略变更均按策略类别记入审计日志并支持 Diff 查验。 / Egress policy changes are logged under policy events with full before/after diffs.
-
-### SET-SSO-01 · 管理员自服务企业 SSO（OIDC / SAML 2.0 / LDAP-AD） / Self-Service Enterprise SSO (OIDC / SAML 2.0 / LDAP-AD)
+### SET-EGRESS-01 · 严格数据不出域开关（私有化部署） / Strict Data Residency Toggle (On-Prem)
 
 核心业务流 / Workflow
 
 
-支持企业 IT 管理员在安全设置中自助对接 OIDC、SAML 2.0 或 LDAP / Active Directory，通过安全组自动映射 Tars 职责分离角色，避免手工维护本地账号密码。
+私有化部署（On-Prem）在「常规与安全」卡片底部提供单行「严格数据不出域」开关，默认开启，确保样本原件与模型请求不出客户内网 VPC。
 
-Enable IT administrators to self-configure OIDC, SAML 2.0, or LDAP/AD, map IdP security groups to Tars separation-of-duties roles, and eliminate manual password management.
-
-
-提供协议专属配置表单：OIDC（Issuer URL、Client ID/Secret、Scopes 与只读可复制 Redirect URI）、SAML 2.0（只读可复制 ACS URL 与 Entity ID、Metadata XML 上传/粘贴、SSO URL 与 X.509 指纹）、LDAP/AD（LDAPs URL、Base DN、Bind DN 与每小时/每日定时同步）。
-
-Provides protocol-specific forms: OIDC (Issuer URL, Client ID/Secret, Scopes, copyable Redirect URI), SAML 2.0 (copyable ACS URL and Entity ID, Metadata XML upload/paste, SSO URL, X.509 fingerprint), and LDAP/AD (LDAPs URL, Base DN, Bind DN, scheduled sync).
+On-Prem deployments expose a single-row Strict Data Residency toggle under General & Security, enabled by default to keep samples and inference within the customer VPC.
 
 
-提交前可执行「测试连接与模拟登录断言」核验签名、Claim 提取与安全组到角色映射结果；SSO / 目录托管账号在个人中心隐藏本地修改密码表单，由企业 IdP 统一托管认证与 MFA。
+开启后自动阻断公网商业模型调用、收起公网数据源并关闭数据集公开分享；仅空间负责人可切换，每次切换实时写入审计日志。
 
-Administrators can run Test Connection & Assertion to verify signature checks and group-to-role resolution before saving. SSO-managed accounts hide local password forms in Profile and delegate authentication and MFA to the corporate IdP.
+When enabled, public commercial model endpoints and public dataset sharing are blocked. Only workspace Owners can toggle it, and every change is audited.
 
 **关联需求 / Related requirements**
 
-- SET-SESSIONS-01 · 全局活跃会话管理与一键强制注销（含 CLI Token） / Global Active Sessions & Force Revocation (Including CLI Tokens) [口径联动 / Related behavior]：企业目录停用或离职人员可通过活跃会话列表一键强制注销。 / Offboarded directory users can be immediately disconnected via active session revocation.
+- SET-AUD-01 · 审计事件类别与时间范围筛选 / Audit Event Category & Time Range Filter [口径联动 / Related behavior]：严格不出域状态变更实时写入审计日志并保留 Diff。 / Residency toggle changes are logged with before/after diffs.
 
-### SET-SESSIONS-01 · 全局活跃会话管理与一键强制注销（含 CLI Token） / Global Active Sessions & Force Revocation (Including CLI Tokens)
+### SET-SSO-01 · 企业单点登录（OIDC / SAML 2.0 / LDAP） / Enterprise Single Sign-On (OIDC / SAML 2.0 / LDAP)
 
-入口动作 / Entry action
-
-
-在人员离职或凭据疑似泄露时，允许空间负责人即时查看全空间所有 Web 会话与 CLI/SDK 令牌，并单条或一键强制踢下线。
-
-Allow workspace owners to inspect every active Web session and CLI/SDK token across the workspace and revoke individual or all sessions immediately upon offboarding or compromise.
+核心业务流 / Workflow
 
 
-表格展示成员姓名、角色、认证方式、来源 IP、终端设备/令牌类型与登录时间。一键强制注销保留当前操作管理员会话，立即吊销其余全部 Web 会话及 CLI/SDK 长期凭证，并写入认证审计事件。
+在「常规与安全」中以单张紧凑卡片配置企业单点登录，包含启用开关、协议切换（OIDC / SAML 2.0 / LDAP）与各协议核心 3 字段，支持保存前一键测试连接。
 
-Displays member, role, auth method, source IP, device/token type, and sign-in timestamp. Force-revoking all sessions preserves the acting owner session, invalidates all other Web and CLI/SDK tokens immediately, and emits an authentication audit event.
+Configure enterprise SSO in one compact card under General & Security with an enable toggle, protocol switcher (OIDC, SAML 2.0, LDAP), 3 core fields per protocol, and one-click connection testing.
+
+
+OIDC 填写 Issuer URL、Client ID 与 Client Secret；SAML 2.0 填写 IdP SSO URL、Entity ID 与 X.509 证书指纹；LDAP 填写 LDAPs URL、Base DN 与 Bind DN。保存操作仅限 Owner 并记入审计日志。
+
+OIDC takes Issuer URL, Client ID, and Client Secret; SAML 2.0 takes IdP SSO URL, Entity ID, and X.509 certificate fingerprint; LDAP takes LDAPs URL, Base DN, and Bind DN. Saving is Owner-only and audited.
 
 **关联需求 / Related requirements**
 
-- SET-SSO-01 · 管理员自服务企业 SSO（OIDC / SAML 2.0 / LDAP-AD） / Self-Service Enterprise SSO (OIDC / SAML 2.0 / LDAP-AD) [口径联动 / Related behavior]：被强制注销的成员需重新通过企业 SSO 鉴权后方可再次进入工作空间。 / Revoked members must re-authenticate through corporate SSO before regaining access.
+- SET-AUD-01 · 审计事件类别与时间范围筛选 / Audit Event Category & Time Range Filter [口径联动 / Related behavior]：SSO 启用状态与协议变更记入认证安全审计事件。 / SSO enablement and protocol updates write authentication audit events.
 
 ### SET-ROLES-01 · 查看空间角色与权限 / Inspect workspace roles and rights
 
 入口动作 / Entry action
 
 
-在成员与角色下切换到角色与权限，对照 Owner 的空间治理、Member 的任务执行和 Viewer 的发布版读取范围。
+在成员管理页对照 Owner 的空间治理、Member 的任务执行和 Viewer 的只读浏览与下载范围。
 
-Under Members & roles, compare Owner governance, Member execution and Viewer access to releases.
+Under Members, compare Owner governance, Member execution, and Viewer read-only browsing and download scope.
 
 
 内置角色只供查阅。可维护的角色另列，入口随当前空间能力和管理权限显示。隐藏入口时保留原有角色、成员关系和邀请。
@@ -28347,56 +28299,51 @@ Advance to older audit events under the same filter criteria.
 
 **关联需求 / Related requirements**
 
-- SET-AUD-02 · 导出合规审计日志与 SIEM 实时转发测试 / Export Audit Logs & SIEM Real-Time Forwarding [口径联动 / Related behavior]：分页仅作用于表格视图，不限制全量导出。 / Paging scopes table display only and never truncates exports.
+- SET-AUD-02 · 导出双语可读审计日志（CSV / JSONL） / Export Bilingual Audit Logs (CSV / JSONL) [口径联动 / Related behavior]：分页仅作用于表格视图，不限制全量导出。 / Paging scopes table display only and never truncates exports.
 
-### SET-AUD-01 · GDPR / ISO 27001 审计事件类别与时间范围筛选 / GDPR / ISO 27001 Audit Categories & Time Range Filter
+### SET-AUD-01 · 审计事件类别与时间范围筛选 / Audit Event Category & Time Range Filter
 
 筛选与视图 / Filter or view
 
 
-全面覆盖认证登录/SSO（含失败拦截）、成员与角色变更、数据集分享与导出权限、API Key 轮换与 IP 白名单、数据源与模型凭证、出域策略与 License、数据导出与外部读取等安全合规事件。
+覆盖认证登录/SSO、成员与角色变更、数据集分享与导出权限、API 凭证、数据源与模型凭证、出域策略与 License、数据导出与外部读取等核心事件。
 
-Covers authentication/SSO (including blocked attempts), membership/RBAC changes, dataset share & export locks, API key/IP allowlist updates, datasource/model credentials, egress/license policies, and data exports.
+Covers authentication/SSO, membership/role changes, dataset sharing and export locks, API credentials, datasource/model credentials, residency/license updates, and data exports.
 
 
-支持按事件类别、时间范围（近 24 小时 / 近 7 天 / 近 30 天 / 自定义起止日期）及关键词组合检索，并按操作人、源 IP 与 Trace ID 快速定位取证。
+支持按结构化双语类别、时间范围（近 24 小时 / 近 7 天 / 近 30 天 / 自定义起止日期）及关键词组合检索，1440px 下零横向溢出。
 
-Supports filtering by category, time range (24h, 7d, 30d, or custom dates), and keyword search across actor, source IP, target, and Trace ID.
+Supports filtering by structured bilingual category, time range (24h, 7d, 30d, or custom dates), and keyword search with zero horizontal overflow at 1440px.
 
 **关联需求 / Related requirements**
 
-- SET-AUD-02 · 导出合规审计日志与 SIEM 实时转发测试 / Export Audit Logs & SIEM Real-Time Forwarding [口径联动 / Related behavior]：CSV 与 JSONL 导出沿用当前组合筛选结果。 / CSV and JSONL exports respect the active filter intersection.
+- SET-AUD-02 · 导出双语可读审计日志（CSV / JSONL） / Export Bilingual Audit Logs (CSV / JSONL) [口径联动 / Related behavior]：CSV 与 JSONL 导出沿用当前组合筛选结果。 / CSV and JSONL exports respect the active filter intersection.
 
-### SET-AUD-02 · 导出合规审计日志与 SIEM 实时转发测试 / Export Audit Logs & SIEM Real-Time Forwarding
+### SET-AUD-02 · 导出双语可读审计日志（CSV / JSONL） / Export Bilingual Audit Logs (CSV / JSONL)
 
 入口动作 / Entry action
 
 
-支持将筛选后的合规审计记录导出为防公式注入转义的 CSV 或标准 JSONL，并支持将安全事件实时转发至企业 SIEM 平台。
+支持将当前筛选命中的全部审计记录导出为防公式注入转义的 CSV 或标准 JSONL 文件，包含时间、操作人、源 IP、双语类别、动作、目标、Trace ID、结果状态及变更前后 Diff 载荷。
 
-Export filtered compliance events as formula-safe CSV or NDJSON (JSONL), and forward live events to corporate SIEM platforms.
-
-
-SIEM 转发支持 Syslog over TLS (RFC 5424)、Splunk HEC、OTLP HTTP 与 HTTPS JSON Webhook 四种协议，可配置完整接收 URL、加密鉴权 Token 与自定义 CA（.pem），并提供「发送测试审计事件」实时返回 HTTP 状态码、延迟与 Trace ID。
-
-SIEM forwarding supports Syslog over TLS, Splunk HEC, OTLP HTTP, and HTTPS Webhook with full receiver URL, encrypted auth token, custom CA (.pem), and Send Test Audit Event returning HTTP status, latency, and Trace ID.
+Export all matching audit events as formula-safe CSV or NDJSON (JSONL), including timestamp, actor, source IP, bilingual category, action, target, Trace ID, outcome, and before/after diffs.
 
 **关联需求 / Related requirements**
 
-- SET-AUD-01 · GDPR / ISO 27001 审计事件类别与时间范围筛选 / GDPR / ISO 27001 Audit Categories & Time Range Filter [上游数据 / Data source]：导出与转发均包含源 IP、Trace ID 及变更前后 Diff 载荷。 / Both exports and SIEM payloads include Source IP, Trace ID, and before/after diffs.
+- SET-AUD-01 · 审计事件类别与时间范围筛选 / Audit Event Category & Time Range Filter [上游数据 / Data source]：导出结果严格对应当前类别、时间范围与关键词筛选交集。 / Exports strictly reflect the active category, time range, and search filters.
 
 ### SET-AUD-03 · 按操作人、源 IP、Trace ID 或目标搜索审计日志 / Search Audit Logs by Actor, Source IP, Trace ID or Target
 
 筛选与视图 / Filter or view
 
 
-支持不区分大小写检索操作人姓名/邮箱、源 IP、Trace ID、数据集 ID 与动作描述，快速串联跨系统安全事件。
+支持不区分大小写检索操作人姓名/邮箱、源 IP、Trace ID、数据集 ID 与动作描述，快速串联安全与业务事件。
 
-Case-insensitive substring search across actor, email, source IP, Trace ID, dataset ID, and action description for cross-system forensics.
+Case-insensitive substring search across actor, email, source IP, Trace ID, dataset ID, and action summary.
 
 **关联需求 / Related requirements**
 
-- SET-AUD-02 · 导出合规审计日志与 SIEM 实时转发测试 / Export Audit Logs & SIEM Real-Time Forwarding [口径联动 / Related behavior]：导出包含搜索命中的全部跨页记录。 / Exports include all matching records across pages.
+- SET-AUD-02 · 导出双语可读审计日志（CSV / JSONL） / Export Bilingual Audit Logs (CSV / JSONL) [口径联动 / Related behavior]：导出包含搜索命中的全部跨页记录。 / Exports include all matching records across pages.
 
 ### SET-AUD-04 · 审计发生时间 / Audit event time
 
@@ -28409,7 +28356,7 @@ Displays local time to the minute with full ISO-8601 offset tooltip, sorted desc
 
 **关联需求 / Related requirements**
 
-- SET-AUD-02 · 导出合规审计日志与 SIEM 实时转发测试 / Export Audit Logs & SIEM Real-Time Forwarding [口径联动 / Related behavior]：导出时间戳与页面保持同一口径。 / Exported timestamps match table display precision.
+- SET-AUD-02 · 导出双语可读审计日志（CSV / JSONL） / Export Bilingual Audit Logs (CSV / JSONL) [口径联动 / Related behavior]：导出时间戳与页面保持同一口径。 / Exported timestamps match table display precision.
 
 ### SET-AUD-05 · 审计操作人与源 IP / Audit actor & source IP
 
@@ -28435,16 +28382,16 @@ Shows a read-only summary of each action; clicking Diff opens a drawer comparing
 
 **关联需求 / Related requirements**
 
-- SET-AUD-01 · GDPR / ISO 27001 审计事件类别与时间范围筛选 / GDPR / ISO 27001 Audit Categories & Time Range Filter [口径联动 / Related behavior]：按事件类别归并展示并支持逐条审阅完整变更差异。 / Grouped by category with per-event diff inspection.
+- SET-AUD-01 · 审计事件类别与时间范围筛选 / Audit Event Category & Time Range Filter [口径联动 / Related behavior]：按事件类别归并展示并支持逐条审阅完整变更差异。 / Grouped by category with per-event diff inspection.
 
-### SET-AUD-07 · 审计目标对象与 Trace ID / Audit target object & Trace ID
+### SET-AUD-07 · 审计目标对象与完整 Trace ID（一键复制） / Audit target object & copyable Trace ID
 
 指标与展示 / Metric
 
 
-标识受影响的数据集、连接、角色或策略对象，并附唯一 Trace ID 供与上游 IdP、对象存储网关或 SIEM 日志关联。
+标识受影响的数据集、连接、角色或策略对象，并附完整 Trace ID（支持 hover 查看全值与一键复制）供排查关联。
 
-Identifies the affected dataset, connection, role, or policy alongside a unique Trace ID for correlation with IdP, storage gateway, and SIEM logs.
+Identifies the affected dataset, connection, role, or policy with a full Trace ID (hover tooltip and one-click copy) for troubleshooting correlation.
 
 **关联需求 / Related requirements**
 
@@ -28455,26 +28402,26 @@ Identifies the affected dataset, connection, role, or policy alongside a unique 
 指标与展示 / Metric
 
 
-清晰区分「成功」「已拦截（策略/权限拒绝）」「部分完成」与「失败」，确保安全拦截与运行失败均可独立追溯。
+清晰区分「成功」「已拦截」「部分失败」与「失败」，确保策略拦截与运行失败均可独立追溯。
 
-Distinguishes Success, Blocked (policy/ACL denial), Partially completed, and Failed for unambiguous security review.
+Distinguishes Success, Blocked, Partial Failure, and Failed for unambiguous security review.
 
 **关联需求 / Related requirements**
 
-- SET-AUD-02 · 导出合规审计日志与 SIEM 实时转发测试 / Export Audit Logs & SIEM Real-Time Forwarding [口径联动 / Related behavior]：CSV 与 JSONL 保留同一状态分类。 / CSV and JSONL preserve identical outcome classifications.
+- SET-AUD-02 · 导出双语可读审计日志（CSV / JSONL） / Export Bilingual Audit Logs (CSV / JSONL) [口径联动 / Related behavior]：CSV 与 JSONL 保留同一状态分类。 / CSV and JSONL preserve identical outcome classifications.
 
-### SET-MEM-01 · 搜索空间成员与按角色筛选 / Search workspace members & filter by role
+### SET-MEM-01 · 搜索空间成员与按核心角色筛选 / Search workspace members & filter by core role
 
 筛选与视图 / Filter or view
 
 
-支持按成员姓名、邮箱与 5 项内置角色（含 Security Auditor / Infra Admin）组合筛选，每页十人，不混入待接受邀请。
+在单层成员管理页顶部工具栏按成员姓名、邮箱与 3 项核心角色（Owner / Member / Viewer）组合筛选；待接受邀请以轻量折叠区域独立展示，不混入活跃成员列表。
 
-Search active workspace members by name/email and filter across all 5 built-in roles (including Security Auditor and Infra Admin), 10 per page.
+Filter active members in the single-layer Members toolbar by name, email, and the 3 core roles (Owner, Member, Viewer). Pending invitations are shown in a compact collapsible section below.
 
 **关联需求 / Related requirements**
 
-- SET-ROLES-01 · 查看空间角色与权限 / Inspect workspace roles and rights [口径联动 / Related behavior]：内置角色能力边界详见「角色与权限」矩阵表。 / See Roles & Permissions matrix for exact role boundaries.
+- SET-ROLES-01 · 查看空间角色与权限 / Inspect workspace roles and rights [口径联动 / Related behavior]：每行同步展示一句话角色权限说明，无需跳转多层权限矩阵。 / Each row displays a one-line role permission summary without nested matrices.
 
 ### SET-LICENSE-01 · 查看私有部署的年度授权 / Inspect the private deployment license
 
@@ -28936,78 +28883,78 @@ Resolve actions from notification identity, recipient and linked event target ra
 
 - NTF-COL-03 · 本人通知阅读状态 / Personal notification read state [口径联动 / Related behavior]：单条阅读操作应反映在接收人的阅读状态列。 / A single-event read action updates the recipient’s read-state column.
 
-### SET-TAB-01 · 查看空间常规信息 / Open general workspace information
+### SET-TAB-01 · 查看空间常规与安全设置 / Open workspace general & security settings
 
 入口动作 / Entry action
 
 
-确认当前所处空间及默认数据驻留区域，避免在同名资产之间混淆组织边界。
+集中维护当前工作空间名称、默认数据驻留区域、私有化严格数据不出域开关以及紧凑企业单点登录（OIDC / SAML 2.0 / LDAP）配置。
 
-Inspect the active workspace and default data residency before acting on similarly named assets.
+Manage workspace name, default data residency, On-Prem strict data residency toggle, and compact enterprise SSO (OIDC / SAML 2.0 / LDAP) settings in one tab.
 
 
-选择常规信息显示当前空间资料，并更新页签地址；此处展示空间信息不会修改任何存储桶或成员。
+仅空间负责人可保存变更；切换页签更新地址栏参数，不会修改任何存储桶或成员权限。
 
-Open the current workspace details and reflect the tab in the address. Reading this information does not modify buckets or membership.
+Only workspace Owners can save edits; switching tabs updates the URL query without altering buckets or memberships.
 
 **关联需求 / Related requirements**
 
-- SET-SPACE-02 · 空间默认数据驻留区域 / Default data residency [口径联动 / Related behavior]：常规信息中的默认区域只描述本空间。 / The residency default in General belongs only to the active workspace.
+- SET-SPACE-02 · 空间默认数据驻留区域 / Default data residency [口径联动 / Related behavior]：默认数据驻留区域与严格不出域开关仅作用于当前工作空间。 / Default residency and strict isolation apply to the active workspace.
 
-### SET-TAB-02 · 管理空间成员与角色 / Open workspace members and roles
+### SET-TAB-02 · 管理空间成员 / Open workspace members
 
 入口动作 / Entry action
 
 
-核对谁占用席位以及每人可以执行哪些操作，区分成员管理与角色定义。
+单层成员页直观展示席位占用、搜索与角色筛选、邀请成员弹窗以及 Owner / Member / Viewer 三核心角色行内切换，待接受邀请轻量折叠收纳。
 
-Inspect who occupies seats and which operations members may perform, distinguishing membership from role definitions.
+Single-layer Members view showing seat usage, search and role filters, invite modal, inline Owner/Member/Viewer role switching, and collapsible pending invitations.
 
 
-具有成员或角色查看权限时提供入口。进入后只开放获准子页，切换页签不改变席位数和任何授权。
+具有成员管理权限时开放入口；切换页签不改变席位数或既有授权。
 
-Offer the tab to accounts allowed to inspect membership or roles, exposing only authorized subviews. Navigation does not change grants or seat usage.
+Available to accounts with member management access; switching tabs never modifies seats or grants.
 
 **关联需求 / Related requirements**
 
-- SET-MEM-01 · 搜索空间成员与按角色筛选 / Search workspace members & filter by role [触发目标 / Opens]：成员清单支持继续定位要核对角色的账户。 / The member list can locate the account whose role needs review.
+- SET-MEM-01 · 搜索空间成员与按核心角色筛选 / Search workspace members & filter by core role [触发目标 / Opens]：在成员页顶部工具栏按姓名、邮箱或核心角色快速定位成员。 / Locate members by name, email, or core role from the Members toolbar.
 
-### SET-TAB-03 · 查看套餐与账单 / Open plans and billing
+### SET-TAB-03 · 查看套餐与用量 / Open plan and usage
 
 入口动作 / Entry action
 
 
-空间 Owner 在云端核对套餐、余额、预算与流水，私有部署核对许可。执行者在预标注中看本次报价和任务结果。
+云版空间 Owner 一屏查看当前套餐、剩余 Tars Credits 点数、本月用量概览与消费流水；私有部署显示离线授权管理（授权状态、到期时间、席位占用与上传 `.lic` 更新）。
 
-Workspace Owners inspect the cloud plan, balance, budget and ledger or the private license. Operators see job estimates and results in pre-labeling.
+Cloud workspace Owners view current plan, remaining Tars Credits, monthly usage summary, and credit ledger in one view; On-Prem shows License status, expiry, seats, and .lic upload.
 
 
-打开账单不创建订单。Member 确认未知价后可运行获授的任务，不生成零元流水，也不能因此查看空间账单。
+打开页面不创建订单，预算告警与套餐/充值操作收纳在底部可折叠区域，保持首屏清爽。
 
-Opening billing creates no order. Members can confirm unknown pricing for an authorized run. This neither posts a zero charge nor unlocks workspace billing.
+Opening the tab creates no orders; budget alerts, plan comparison, and top-up controls sit cleanly in a collapsible section below.
 
 **关联需求 / Related requirements**
 
-- SET-PLAN-01 · 比较四档订阅套餐 / Compare subscription plans [触发目标 / Opens]：需要比较变更方案时再展开四档套餐明细。 / Open the plan comparison only when considering a subscription change.
+- SET-PLAN-01 · 比较四档订阅套餐 / Compare subscription plans [触发目标 / Opens]：需要调整预算告警、升级套餐或充值点数时再展开底部折叠区。 / Expand the collapsible section only when configuring alerts, upgrading plans, or topping up credits.
 
-### SET-TAB-04 · 查看安全与访问设置 / Open workspace access and security
+### SET-TAB-04 · 查看常规与安全中的企业单点登录 / Inspect enterprise SSO in General & Security
 
 入口动作 / Entry action
 
 
-确认单点登录配置，前往个人中心检查已授权设备。
+在「常规与安全」页签查看并配置企业单点登录（OIDC / SAML 2.0 / LDAP），个人已授权设备则在个人中心独立维护。
 
-Inspect organization sign-on and locate your authorized devices.
-
-
-私有演示使用本机目录主体，不探测客户 IdP。安全页描述可以配置的认证方式；打开详情或通过本机演示登录，均不能证明真实 OIDC/SAML 会话已经建立。
-
-The private demo uses local directory identities and does not probe a customer IdP. Security describes configurable authentication methods. Opening the card or signing in locally does not establish a real OIDC or SAML session.
+Inspect and configure enterprise SSO (OIDC / SAML 2.0 / LDAP) under General & Security; manage personal authorized devices separately in Profile.
 
 
-按空间安全权限显示页签。组织登录策略和个人设备授权分开管理。
+私有演示使用本机目录主体，不探测客户 IdP。配置卡片支持切换协议并校验字段格式；打开卡片或本机演示登录不代表已建立真实外部 IdP 会话。
 
-Show this tab to workspace security managers. Organization policies and personal device access are independent.
+The private demo uses local directory identities and does not probe a customer IdP. Switching protocols and validating inputs locally does not establish a real external IdP session.
+
+
+仅空间负责人可编辑并保存企业 SSO 与严格数据不出域开关；旧链接 #settings?tab=security 自动映射至此页签。
+
+Only workspace Owners can edit SSO and the Strict Data Residency toggle; legacy #settings?tab=security routes map cleanly to this tab.
 
 **关联需求 / Related requirements**
 
@@ -29029,7 +28976,7 @@ Offer only with audit access. Query existing records without replaying their act
 
 **关联需求 / Related requirements**
 
-- SET-AUD-01 · GDPR / ISO 27001 审计事件类别与时间范围筛选 / GDPR / ISO 27001 Audit Categories & Time Range Filter [触发目标 / Opens]：进入后可通过审计筛选缩小排查范围。 / Audit filtering narrows the investigation after opening the log.
+- SET-AUD-01 · 审计事件类别与时间范围筛选 / Audit Event Category & Time Range Filter [触发目标 / Opens]：进入后可通过审计筛选缩小排查范围。 / Audit filtering narrows the investigation after opening the log.
 
 ### SET-SPACE-01 · 当前空间名称 / Active workspace name
 
@@ -29052,7 +28999,7 @@ Resolve the name from the active authorized workspace identifier, excluding orga
 
 **关联需求 / Related requirements**
 
-- SET-TAB-01 · 查看空间常规信息 / Open general workspace information [口径联动 / Related behavior]：打开常规信息时必须读取当前空间而非上次缓存的空间。 / General information must resolve the active workspace, not a previously inspected one.
+- SET-TAB-01 · 查看空间常规与安全设置 / Open workspace general & security settings [口径联动 / Related behavior]：打开常规信息时必须读取当前空间而非上次缓存的空间。 / General information must resolve the active workspace, not a previously inspected one.
 
 ### SET-SPACE-02 · 空间默认数据驻留区域 / Default data residency
 
@@ -29093,7 +29040,7 @@ Expand the plans and offer a change request only for alternatives to the current
 
 **关联需求 / Related requirements**
 
-- SET-TAB-03 · 查看套餐与账单 / Open plans and billing [口径联动 / Related behavior]：当前订阅来自同一空间账单，不能以其他组织的方案作基准。 / The current subscription must come from the billing workspace being compared.
+- SET-TAB-03 · 查看套餐与用量 / Open plan and usage [口径联动 / Related behavior]：当前订阅来自同一空间账单，不能以其他组织的方案作基准。 / The current subscription must come from the billing workspace being compared.
 
 ### PRF-TAB-01 · 维护个人基础资料 / Open personal profile details
 
@@ -29625,9 +29572,9 @@ Require membership access. Opening the seat view leaves role definitions unchang
 入口动作 / Entry action
 
 
-在成员与角色下切换到角色与权限，对照 Owner 的空间治理、Member 的任务执行和 Viewer 的发布版读取范围。
+在成员管理页对照 Owner 的空间治理、Member 的任务执行和 Viewer 的只读浏览与下载范围。
 
-Under Members & roles, compare Owner governance, Member execution and Viewer access to releases.
+Under Members, compare Owner governance, Member execution, and Viewer read-only browsing and download scope.
 
 
 内置角色只供查阅。可维护的角色另列，入口随当前空间能力和管理权限显示。隐藏入口时保留原有角色、成员关系和邀请。
@@ -30277,7 +30224,7 @@ Account.name is a nonempty display string, not a unique login key. Membership re
 
 **关联需求 / Related requirements**
 
-- SET-MEM-01 · 搜索空间成员与按角色筛选 / Search workspace members & filter by role [口径联动 / Related behavior]：加入成功后，空间管理员可以用该显示名搜索成员。 / After joining, the member is searchable by this name in workspace settings.
+- SET-MEM-01 · 搜索空间成员与按核心角色筛选 / Search workspace members & filter by core role [口径联动 / Related behavior]：加入成功后，空间管理员可以用该显示名搜索成员。 / After joining, the member is searchable by this name in workspace settings.
 
 ### AUTH-PASS-01 · 现有账号密码 / Existing account password
 
@@ -30971,28 +30918,28 @@ Recheck workspace, invitation ID and pending status before marking it revoked. K
 
 - SET-MEMBER-05 · 核对要移除的成员 / Review a member removal [口径联动 / Related behavior]：对已加入的人，先核对要移除的具体成员。 / For a joined account, verify the member before removal.
 
-### SET-AUD-FORWARD · 保存内网审计接收地址 / Save an internal audit receiver
+### SET-AUD-FORWARD · 核对并导出空间操作审计记录 / Review and export workspace audit records
 
 表单配置 / Form field
 
 
-私有部署管理员登记 SIEM 接收地址，以便后续接入日志转发。演示只保存设置，不推送日志，也不会产生投递成功记录。
+管理员在审计日志页按事件类别、时间范围与关键字检索操作记录，查看变更 Diff 与 Trace ID，并按当前筛选条件导出 CSV 或 JSONL 审计文件。
 
-A private deployment administrator can record a SIEM receiver for a future forwarding integration. The demo saves configuration locally and produces no delivery or delivery receipt.
-
-
-展开日志转发：带用户名密码的 URL 或公网地址不能保存。改为不含凭据的内网 HTTP(S) 地址，有管理权限时可保存；重新打开审计页应读回新值，历史事件不变。
-
-Expand Log forwarding. A public URL or a URL containing credentials cannot be saved. With management rights, save an internal HTTP(S) address without credentials; reopen the audit page to find the same value and unchanged events.
+Administrators filter workspace audit events by category, time range, and keyword, inspect change diffs and Trace IDs, and export matching records as CSV or JSONL.
 
 
-设置存放接收端 siem 字符串；CSV 另按当前筛选产生，保存此字段不代表导出过任何行。
+筛选条件与导出结果保持一致：先按对象或 Trace ID 缩小范围，再导出 CSV / JSONL，导出的记录仅覆盖当前筛选命中的行且不改动历史事件。
 
-The siem string stores the receiver. CSV export separately uses the current filters; saving the address does not export any rows.
+Exported files always match the active query. Narrow by object or Trace ID and export CSV or JSONL without altering stored history.
+
+
+审计事件包含时间、操作人、角色、来源 IP、事件类别、变更前后快照与 Trace ID；CSV 与 JSONL 均按当前筛选视图即时生成。
+
+Each audit event preserves timestamp, actor, role, source IP, category, before/after snapshot, and Trace ID; CSV and JSONL exports are generated from the active filtered view.
 
 **关联需求 / Related requirements**
 
-- SET-AUD-02 · 导出合规审计日志与 SIEM 实时转发测试 / Export Audit Logs & SIEM Real-Time Forwarding [口径联动 / Related behavior]：需要实际取得当前查询结果，可在审计页导出 CSV。 / Export CSV in the audit view to obtain the current result set.
+- SET-AUD-02 · 导出双语可读审计日志（CSV / JSONL） / Export Bilingual Audit Logs (CSV / JSONL) [口径联动 / Related behavior]：需要实际取得当前查询结果，可在审计页导出 CSV 或 JSONL。 / Export CSV or JSONL in the audit view to obtain the current result set.
 
 ### ADP-FILM · 登录页的品牌动画 / Sign-in animation
 
