@@ -240,22 +240,88 @@
     ],
     "sections": [
       [
-        "对当前数据集版本与子集执行 2D 目标检测、分类、多模态开放生成与 ASR（WER / CER / DER）定量评估，并按类别、混淆矩阵或弱势切片直接下钻错题样本。",
-        "Run quantitative evaluation for 2D detection, classification, multimodal open-gen, and ASR (WER / CER / DER) on the active dataset scope, drilling straight from classes, confusion matrices, or weak slices into error samples."
+        "将数据集内 2D 目标检测、单标签分类、多模态开放生成 / RAG 与语音转写 ASR 定量评估统一改造为 Run-First 架构，按评估运行记录组织历史基线与迭代报告。",
+        "Organize 2D detection, single-label classification, multimodal Open-Gen / RAG, and ASR quantitative evaluation under a Run-First architecture that tracks baselines and iterations as discrete runs."
       ],
       [
-        "点击模型评估保留数据集与版本上下文；打开页签仅依据已有真值与预测层实时计算指标，不触发外部模型推理。点击错题可下钻到数据浏览一键加入待复核或导出送标。",
-        "Selecting Evaluation preserves dataset and version context, computing metrics from existing truth and prediction layers without starting inference. Clicking errors drills into Browse for one-click review or labeling export."
+        "点击「模型评估」保留当前数据集与版本上下文，默认首屏呈现纯净的评估运行记录列表，不再直接裸露无主即时算出的散装结果，列表页严禁内嵌创建配置表单。",
+        "Selecting Evaluation preserves dataset and version context and lands on a pure Evaluation Runs list instead of bare ad-hoc metrics, with no inline creation form on the list page."
+      ],
+      [
+        "点击右上角「新建评估任务」或行内「重跑」拉起独立右侧侧边抽屉完成评估命名、冻结范围、真值/预测列配对与参数设置，创建后自动固化为不可变报告快照。",
+        "Clicking New Evaluation Task or Re-run opens a standalone right-side drawer for naming, scope locking, source pairing, and parameters, freezing each run into an immutable report snapshot."
+      ],
+      [
+        "点击列表任意已完成评估进入冻结评估报告详情页，完整呈现指标卡、覆盖统计、PR 曲线、混淆矩阵、尺度/语种/声学切片以及一键下钻数据浏览与高错录音波形。",
+        "Clicking any completed run opens its frozen report detail with KPI cards, coverage, PR curves, confusion matrices, scale/language/acoustic slices, and one-click Browse and waveform drill-down."
+      ],
+      [
+        "在列表勾选两条同类型已完成评估即可点击「对比选中评估（A/B）」，严格基于共同覆盖的交集样本计算 Δ 指标变化并一键下钻退化与改善样本。",
+        "Check two completed runs of the same type to open Compare Selected (A/B), computing deltas strictly on intersection samples with one-click drill-down into regressed and improved items."
+      ],
+      [
+        "进入评估页或运行评估仅复用已有真值与预测结果层，不触发外部模型推理；所有新建评估同步写入顶栏「本数据集任务」与全局「任务监控」。",
+        "Entering or running an evaluation reuses saved truth and prediction layers without starting model inference, syncing new runs with Dataset Jobs and Workspace Jobs."
+      ],
+      [
+        "验收时确认道路、客服与语音集打开「模型评估」均先看到运行列表，能通过独立抽屉新建并查看冻结报告，且道路集可直接跑通两条检测运行的 A/B 对比。",
+        "Verify Road, Support, and ASR datasets land on the runs list, create and inspect frozen reports via the standalone drawer, and run A/B comparison on Road detection runs."
       ]
     ],
     "links": [
       [
+        "EVL-RUNLIST-01",
+        "opens",
+        [
+          "打开当前数据集的 Run-First 评估运行记录列表。",
+          "Opens the Run-First Evaluation Runs list for this dataset."
+        ]
+      ],
+      [
+        "EVL-CREATE-01",
+        "opens",
+        [
+          "通过顶栏主按钮拉起独立「新建评估任务」侧边抽屉。",
+          "Launches the standalone New Evaluation Task slide-over drawer."
+        ]
+      ],
+      [
         "BRW-EVAL-REVIEW",
         "opens",
         [
-          "从评估页点击错题、弱势切片或高错录音后在数据浏览打开复核横幅。",
-          "Clicking errors, weak slices, or high-error audio opens the review banner in Browse."
+          "从冻结报告或 A/B 对比点击错题与退化样本直达数据浏览复核。",
+          "Drills from frozen reports or A/B regressions into Browse review."
         ]
+      ]
+    ],
+    "sectionHeadings": [
+      [
+        "模型评估一级页签 Run-First 定位",
+        "Run-first Model Evaluation top-level tab"
+      ],
+      [
+        "默认进入纯净评估运行列表",
+        "Landing on the pure Evaluation Runs list"
+      ],
+      [
+        "新建评估任务采用独立侧边抽屉",
+        "Creating evaluation tasks in a standalone drawer"
+      ],
+      [
+        "点进查看不可变冻结报告详情",
+        "Opening immutable frozen evaluation reports"
+      ],
+      [
+        "勾选两条同类型运行发起 A/B 对比",
+        "Comparing two same-type runs side by side"
+      ],
+      [
+        "不触发模型推理与全局任务同步",
+        "Zero model inference and Workspace Jobs sync"
+      ],
+      [
+        "验收核对要点",
+        "Acceptance checks"
       ]
     ]
   },
@@ -263,46 +329,54 @@
     "id": "OVW-TAB-05",
     "archetype": "entry",
     "title": [
-      "进入批量预标注工作台",
+      "进入批量预标注",
       "Open Batch Pre-labeling"
     ],
     "sections": [
       [
         "将数据集内所有模型批量推理与打分能力统一收口到「批量预标注」一级页签，覆盖目标检测、实例分割、图像与文本分类、语音转写、结构化抽取以及质量打分 / 裁判评判。",
-        "Consolidate all dataset-level model batch inference and scoring under the single Pre-labeling top-level tab, covering object detection, instance segmentation, image/text classification, speech transcription, structured extraction, and Quality Scoring / LLM Judge."
+        "Consolidate all dataset-level model batch inference and scoring under the single Pre-labeling top-level tab, covering object detection, instance segmentation, classification, speech transcription, structured extraction, and Quality Scoring / LLM Judge."
       ],
       [
-        "数据集一级导航保持「概览」「数据浏览」「批量预标注」「模型评估」四项简洁结构，不再保留独立的决策打分子模式外壳，也不再拆出冗余的「运行记录」一级页签。",
-        "Keep the dataset header streamlined to four top-level tabs—Overview, Browse, Pre-labeling, and Evaluation—retiring both the separate decision-scoring sub-mode shell and redundant standalone Runs tab."
+        "数据集一级导航保持「概览」「数据浏览」「批量预标注」「模型评估」四项简洁结构，与「模型评估」采用一致的 Run-First 交互心智。",
+        "Keep dataset navigation streamlined to four top-level tabs—Overview, Browse, Pre-labeling, and Evaluation—sharing one consistent Run-First interaction model with Evaluation."
       ],
       [
-        "点击页签保留当前数据集、版本、子集与划分上下文，页面上方直接展示统一批量预标注配置台（含多字段选择、模型与口径配置、3 条试跑与提交），下方承接历史预标注批次与结果统计入口。",
-        "Selecting the tab retains dataset, version, subset, and split context, placing the unified batch configurator (multi-field inputs, model and rubric/ontology setup, 3-item live trial, and submission) directly above the historical run table."
+        "点击页签默认呈现 100% 纯净的预标注运行记录列表（严禁内嵌配置大表单），点击右上角「新建预标注任务」弹出独立实底右侧抽屉完成按模型范式动态适配的配置、3 条实时试跑与提交。",
+        "Selecting the tab lands on a 100% pure Pre-label Runs list (no inline configuration form); New Pre-label Task opens a standalone opaque slide-over drawer with paradigm-aware configuration, live 3-item trial, and submission."
       ],
       [
-        "首次进入某数据集时按数据模态自动默认任务类型：道路 2D 视觉默认目标检测，语音 ASR 默认语音转写，多模态文本与对话后训练默认质量打分 / 裁判评判。",
-        "On entry, the default task type adapts automatically to dataset modality: Object Detection for 2D road vision, Speech Transcription for ASR audio, and Quality Scoring / LLM Judge for multimodal text and dialogue post-training datasets."
+        "抽屉内按数据集模态自动默认任务类型（视觉→目标检测、ASR→语音转写、多模态文本→质量打分），且闭集 YOLO 与 ASR 模型不展示 Prompt 输入框，仅 LLM/VLM 任务展示 Prompt 与评分维度。",
+        "Inside the drawer, default tasks adapt to dataset modality while Step 02 adapts to model paradigm: closed-set YOLO and ASR show zero Prompt box, while LLM/VLM tasks expose Prompt and rubric settings."
       ],
       [
-        "本页聚焦当前数据集的配置、试跑、结果写回与低分下钻；跨数据集异步作业排队监控、全局失败排查与重试统一收口在顶栏「本数据集任务」快捷按钮与左侧「任务监控」。",
-        "This tab focuses on dataset-scoped configuration, trials, result write-back, and review drill-down, while workspace-wide async job queues and global retries live under the header Dataset Jobs shortcut and Workspace Jobs."
+        "点击任意运行记录进入单次预标注运行详情页，查看冻结元数据、抽样预览、失败诊断重试，并可通过「用此结果新建模型评估」一键接通模型评估闭环。",
+        "Clicking any run opens the Run Detail Inspector with locked metadata, sampled previews, failure retry, and a one-click New Evaluation with This Result handoff into Model Evaluation."
       ],
       [
-        "具备读取权限的成员可进入本页查看默认配置与历史预标注批次；仅具备数据集执行权限的成员可提交新的批量运行与写回结果层。",
-        "Members with read access can view settings and historical pre-label batches; only members with dataset run permission can submit batch runs and write back result layers."
+        "具备读取权限的成员可查看预标注运行列表与结果详情；仅具备数据集执行权限的成员可新建批量运行与重试失败成员，作业状态同步汇入工作空间「任务监控」。",
+        "Readers can inspect the run list and results; only members with dataset run permission can create runs or retry failures, synced with Workspace Jobs."
       ],
       [
-        "验收时确认数据集一级 Tab 文案为「批量预标注 / Pre-labeling」，在道路、语音与客服三类数据集切换进入均能命中对应默认任务且无控制台报错与横向溢出。",
-        "Verify the top tab reads Pre-labeling, switching into Road, ASR, and Customer Support datasets lands on the expected default task, and layout holds zero console errors and zero overflow."
+        "验收时确认直接进入「批量预标注」展示纯净运行列表，点击新建拉起独立抽屉，YOLO 与 ASR 零 Prompt 框、质量打分含 Prompt 与 Rubric，提交后无缝衔接评估。",
+        "Verify entering Pre-labeling shows a pure list, clicking New opens the standalone drawer with paradigm-accurate fields, and completed runs bridge into Evaluation."
       ]
     ],
     "links": [
       [
-        "PRE-WORKBENCH-01",
+        "PRE-RUNLIST-01",
         "opens",
         [
-          "打开当前数据集的批量预标注统一配置台与历史批次列表。",
-          "Opens the unified Batch Pre-labeling configurator and run history."
+          "打开当前数据集的纯净批量预标注运行记录列表。",
+          "Opens the pure Batch Pre-labeling Runs list."
+        ]
+      ],
+      [
+        "PRE-CREATE-01",
+        "opens",
+        [
+          "点击右上角主按钮拉起独立新建预标注抽屉。",
+          "Opens the standalone New Pre-label Task drawer."
         ]
       ],
       [
@@ -310,7 +384,7 @@
         "context",
         [
           "需排查跨任务执行状态或重试失败作业时可点顶栏本数据集任务快捷入口。",
-          "Use the Dataset Jobs shortcut in the header to inspect async execution status or retry failures."
+          "Use the Dataset Jobs shortcut in the header to inspect async jobs across tasks."
         ]
       ]
     ],
@@ -21719,54 +21793,54 @@
     "id": "BRW-AI-01",
     "archetype": "entry",
     "title": [
-      "选择样本 AI 策展与批量预标注操作",
-      "Choose AI Curation or Batch Pre-labeling Action"
+      "选择样本 AI 策展操作",
+      "Choose AI Curation Action"
     ],
     "sections": [
       [
-        "在数据浏览工具栏集中提供「AI 策展」动作入口，帮助成员基于当前勾选或筛选出的样本直接发起批量预标注、质量打分 / 裁判评判、向量索引构建或随机抽取。",
-        "Provide a single AI Curation menu in the Browse toolbar so members can launch batch pre-labeling, Quality Scoring / LLM Judge, vector index builds, or random sampling directly from checked or filtered rows."
+        "在数据浏览工具栏集中提供「AI 策展」动作入口，帮助成员基于当前勾选或筛选出的样本直接发起批量预标注、构建向量索引或随机抽取。",
+        "Provide a single AI Curation menu in the Browse toolbar so members can launch a new pre-label run, build vector indexes, or draw a random sample directly from checked or filtered rows."
       ],
       [
-        "砍掉过去指向独立决策打分弹窗的割裂入口：选择「发起批量预标注」进入本数据集「批量预标注」页签并按模态自动默认任务；选择「质量打分 / 裁判评判（批量预标注）」同样进入「批量预标注」页签并预选质量打分任务类型。",
-        "Eliminate the split standalone decision modal entry: Start batch pre-labeling opens this dataset’s Pre-labeling tab with its modality-default task, and Quality Scoring / LLM Judge opens the same Pre-labeling tab with Quality Scoring pre-selected."
+        "菜单中仅保留单一预标注入口「发起批量预标注（New Pre-label Run）」，去除冗余拆分的重复质量打分菜单项；点击后打开独立的「新建预标注任务」右侧抽屉并按数据集模态自动默认任务类型（视觉→目标检测、ASR→语音转写、多模态文本→质量打分 / 裁判评判），用户可在抽屉内按需自由切换。",
+        "Keep a single pre-labeling entry—New Pre-label Run—without duplicate quality-scoring menu items. Selecting it opens the standalone New Pre-label Task drawer with the modality-default task pre-selected (Detection for vision, Transcription for ASR, Quality Scoring for multimodal text), switchable freely inside the drawer."
       ],
       [
-        "当浏览列表存在勾选样本时，仅带入勾选的样本 ID 作为本次预标注范围；当未勾选时，自动带入当前跨页筛选命中结果，且支持在批量预标注页一键切回子集全部。",
-        "When Browse checkboxes are selected, pass only those checked IDs as the batch scope; otherwise pass the active cross-page filtered matches, with a one-click toggle inside Pre-labeling to return to the full subset."
+        "当浏览列表存在勾选样本时，仅带入勾选的样本 ID 作为本次预标注范围；当未勾选时，自动带入当前跨页筛选命中结果，且支持在创建抽屉内一键切回子集全部。",
+        "When Browse checkboxes are selected, pass only those checked IDs as the batch scope; otherwise pass the active cross-page filtered matches, with a one-click reset to the full subset inside the drawer."
       ],
       [
-        "向量索引构建与随机抽取仍保留在本菜单内，分别跳转至语义索引构建配置页与随机抽样弹窗，与批量预标注分工清晰互不冲突。",
-        "Build vector index and Random sample remain in this menu, opening the semantic index builder and random sampling modal respectively with clear separation from batch pre-labeling."
+        "向量索引构建与随机抽取保留在同一菜单内，分别进入语义索引构建配置页与随机抽样弹窗，与批量预标注职责边界清晰互不重叠。",
+        "Build vector index and Random sample remain in the same menu, opening the semantic index builder and random sampling modal respectively without overlapping batch pre-labeling."
       ],
       [
-        "打开菜单或跳转到批量预标注页均不会自动调用模型或修改原列表勾选状态；真正触发推理须在批量预标注工作台显式点击试跑 3 条或提交批量运行。",
-        "Opening this menu or jumping to Pre-labeling never invokes a model or alters Browse checkboxes; inference runs only when the user explicitly clicks 3-item trial or Submit Batch Run."
+        "展开菜单或打开新建预标注抽屉均不会自动调用推理模型，也不修改浏览列表原勾选状态；仅在抽屉内显式点击试跑 3 条或提交批量运行时才执行推理。",
+        "Opening this menu or the creation drawer never invokes a model or alters Browse checkboxes; inference runs only when the user explicitly triggers the 3-item trial or Submit Batch Run."
       ],
       [
-        "发起批量预标注与质量打分需要数据集管理/执行权限及非空样本范围；无权限或当前筛选命中为 0 条时对应菜单项置灰并说明原因。",
-        "Launching batch pre-labeling or quality scoring requires dataset management/run permission and a non-empty scope; otherwise the action is disabled with an inline reason."
+        "发起批量预标注需要数据集管理/执行权限及非空样本范围；无权限或当前筛选命中为 0 条时对应菜单项置灰并说明原因。",
+        "Launching a new pre-label run requires dataset management/run permission and a non-empty scope; otherwise the option is disabled with an inline reason."
       ],
       [
-        "验收时确认数据浏览「AI 策展」菜单与多选操作条均不再弹出旧独立决策打分弹窗，点击质量打分直接落入「批量预标注」页并自动选中「质量打分 / 裁判评判」。",
-        "Verify neither Browse AI Curation nor the selection bar opens the retired standalone decision modal, and selecting Quality Scoring lands in Pre-labeling with Quality Scoring / LLM Judge active."
+        "验收时确认数据浏览「AI 策展」下拉与多选操作条均只保留单一「发起批量预标注」入口，点击后直接拉起独立新建预标注抽屉并正确带入范围与模态默认任务。",
+        "Verify Browse AI Curation and the selection bar each expose only one New Pre-label Run entry, opening the standalone creation drawer with scope and modality defaults loaded."
       ]
     ],
     "links": [
       [
-        "PRE-WORKBENCH-01",
+        "PRE-CREATE-01",
         "opens",
         [
-          "跳转至当前数据集的批量预标注统一配置台并带入样本范围。",
-          "Navigates to the unified Pre-labeling workspace with the sample scope loaded."
+          "跳转至批量预标注并自动拉起独立「新建预标注任务」右侧抽屉。",
+          "Opens the standalone New Pre-label Task drawer with the sample scope loaded."
         ]
       ],
       [
         "PRE-TASK-01",
         "opens",
         [
-          "选择质量打分项时自动预选「质量打分 / 裁判评判」任务类型。",
-          "Pre-selects Quality Scoring / LLM Judge when that option is chosen."
+          "按数据集模态自动默认选中对应的预标注任务类型。",
+          "Automatically selects the modality-appropriate default pre-label task type."
         ]
       ],
       [
@@ -32552,8 +32626,8 @@
     ],
     "sections": [
       [
-        "在数据集「批量预标注」一级页签内直接提供统一配置台，将目标检测、实例分割、图像与文本分类、语音转写、结构化抽取以及「质量打分 / 裁判评判」收敛在同一套操作流中，避免成员在多个弹窗与页面间来回切换。",
-        "Provide a unified configuration workspace directly inside the dataset Pre-labeling tab, bringing object detection, instance segmentation, image/text classification, speech transcription, structured extraction, and Quality Scoring / LLM Judge into one consistent workflow."
+        "在「批量预标注」点击「新建预标注任务」或从数据浏览发起时，弹出独立右侧侧边抽屉提供统一配置台，将目标检测、实例分割、分类、语音转写、结构化抽取与「质量打分 / 裁判评判」收敛在同一套操作流中。",
+        "Clicking New Pre-label Task or launching from Browse opens a standalone slide-over drawer hosting the unified configurator across object detection, instance segmentation, classification, speech transcription, structured extraction, and Quality Scoring / LLM Judge."
       ],
       [
         "取消过去拆成两套的独立决策打分模块外壳与独立弹窗；质量打分不再单独维护一套专属页面结构，而是作为标准预标注任务类型共用同一套范围栏、模型选择、试跑预览与运行记录。",
@@ -32572,8 +32646,8 @@
         "The workspace connects directly to configured BYOK cloud APIs or private on-prem inference endpoints without virtual credit balance gates or billing blocks, letting teams submit batches immediately after verifying the 3-item trial."
       ],
       [
-        "配置台下方紧接当前版本与子集的「历史预标注批次」列表，支持按关键词和状态筛选、打开单次运行详情、查看标注分布统计，以及对质量打分批次一键下钻低分样本复核。",
-        "Directly below the configurator sits the Pre-label Run History table for the active version and subset, supporting search and status filters, run detail inspection, annotation statistics, and one-click low-score review drill-down."
+        "提交批量运行后抽屉自动关闭，新批次立即置顶插入底层纯净的「批量预标注」运行列表，支持点进单次运行详情查看抽样预览、下钻低分样本复核或一键新建模型评估。",
+        "Submitting a batch closes the drawer cleanly and prepends the run to the pure Pre-label Runs list, where users can open Run Detail previews, drill into low-score review, or launch a Model Evaluation."
       ],
       [
         "仅具备数据集执行权限的成员可提交批量运行；只读成员可浏览配置参数与历史批次但提交按钮禁用。验收时确认页面在 1440×900 中英文浅深色下零横向溢出且无残留独立决策外壳。",
@@ -32658,8 +32732,8 @@
         "Users can switch to any other task supported by the active subset fields. Switching refreshes default input fields, compatible models, and output settings while clearing stale trial previews to prevent mismatched submissions."
       ],
       [
-        "从数据浏览工具栏「AI 策展」或勾选样本操作栏点击「质量打分 / 裁判评判」时，页面直接跳转到本数据集的「批量预标注」页签，自动预选「质量打分 / 裁判评判」任务并带入当前筛选或勾选样本范围。",
-        "Choosing Quality Scoring / LLM Judge from Browse AI Curation or the selection action bar navigates directly to this dataset’s Pre-labeling tab with Quality Scoring pre-selected and the active checked or filtered sample scope loaded."
+        "从数据浏览工具栏「AI 策展」或勾选样本操作栏点击单一入口「发起批量预标注」时，自动弹出独立的「新建预标注任务」右侧抽屉，带入当前筛选或勾选样本范围并按模态默认选中对应任务类型。",
+        "Clicking the single New Pre-label Run entry in Browse AI Curation or the selection action bar opens the standalone New Pre-label Task drawer with the checked or filtered scope and modality-default task loaded."
       ],
       [
         "质量打分任务支持在同一条样本中同时勾选多个输入字段（如多轮对话 messages、问题 question、回答 answer、工单上下文 ticket_context 或配对图像与字幕），系统按字段名分段拼装预览供提交前核验。",
@@ -32888,6 +32962,796 @@
       [
         "保留原始样本与历史真值不可变",
         "Preserving source samples and ground truth"
+      ],
+      [
+        "验收核对要点",
+        "Acceptance checks"
+      ]
+    ]
+  },
+  {
+    "id": "EVL-RUNLIST-01",
+    "archetype": "workflow",
+    "title": [
+      "模型评估运行记录列表（Run-First）",
+      "Model Evaluation Runs List (Run-First)"
+    ],
+    "sections": [
+      [
+        "打开数据集「模型评估」一级页签时，默认展示按时间倒序排列的评估运行记录列表，不再一进入页签就直接渲染无主的即时计算结果，建立「先建任务、再查冻结报告」的产品心智。",
+        "Opening the dataset Model Evaluation tab lands directly on a reverse-chronological Evaluation Runs list instead of rendering unowned live metrics on arrival, establishing a clear create-run-then-inspect-report workflow."
+      ],
+      [
+        "官方文档已证实：Voxel51 FiftyOne Model Evaluation Panel 按已命名的评估运行（eval_key）列出结果并支持对比，Labelbox Model Runs 将每次模型评估记录为独立的命名运行。公开信息推论：将列表作为首屏能避免随手改筛选就丢失历史评估基线。Tars 方案：评估页首屏保持 100% 纯净的运行列表，所有新建与重跑均通过独立右侧抽屉发起。",
+        "Confirmed in official docs: Voxel51 FiftyOne Model Evaluation Panel lists named evaluation runs (eval_key) for inspection and comparison, and Labelbox Model Runs records each evaluation as a discrete named run. Inferred from public info: a run-first landing prevents ad-hoc filter edits from erasing baselines. Tars design: keep the landing view a 100% pure run list and launch all creation or re-runs in a standalone slide-over drawer."
+      ],
+      [
+        "列表展示勾选框（A/B 对比用）、评估名称与 Eval ID、评估任务类型徽标、冻结的数据版本与范围、参考真值列 vs 预测来源列、核心指标摘要、运行状态、创建时间与创建人以及「查看报告 / 重跑」操作，并支持关键词搜索与按类型/状态筛选。",
+        "Each row displays an A/B checkbox, evaluation name and Eval ID, task type badge, locked version and scope, reference vs prediction source, key metrics summary, status, timestamp and creator, plus View Report and Re-run actions, paired with search and type/status filters."
+      ],
+      [
+        "每个数据集预置具有代表性的已完成评估记录，页面上方与下方均不内嵌创建表单；勾选任意两条同类型已完成运行即可启用顶栏「对比选中评估（A/B）」按钮。",
+        "Representative completed runs are pre-populated per dataset with zero inline forms above or below the table; checking any two completed runs of the same task type enables the header Compare Selected (A/B) button."
+      ],
+      [
+        "点击右上角「新建评估任务」或行内「重跑」会打开独立的右侧抽屉完成范围、真值/预测列与阈值配置；关闭抽屉或提交任务后底层列表保持干净并立刻插入新记录。",
+        "Clicking New Evaluation Task or row-level Re-run opens a standalone right-side drawer for scope, source pairing, and threshold settings; closing or submitting keeps the list clean and prepends the new run immediately."
+      ],
+      [
+        "评估运行记录写入数据集任务集合（kind = evaluate），与顶栏「本数据集任务」计数以及工作空间「任务监控」实时保持一致。",
+        "Evaluation runs are stored in the dataset task list (kind = evaluate), staying synchronized with the header Dataset Jobs counter and Workspace Jobs."
+      ],
+      [
+        "具备读取权限的成员可查看评估列表、冻结报告与 A/B 对比；仅具备数据集管理权限的成员可新建或重跑评估。验收时确认道路、客服与语音三个数据集首屏均为纯净运行列表且零横向溢出。",
+        "Readers can inspect the list, frozen reports, and A/B comparisons; only dataset managers can create or re-run evaluations. Verify Road, Support, and ASR datasets all land on a clean run list with zero horizontal overflow."
+      ]
+    ],
+    "links": [
+      [
+        "EVL-CREATE-01",
+        "opens",
+        [
+          "点击右上角「新建评估任务」打开独立右侧创建抽屉。",
+          "Clicking New Evaluation Task opens the standalone slide-over drawer."
+        ]
+      ],
+      [
+        "EVL-REPORT-01",
+        "opens",
+        [
+          "点击任意评估行或「查看报告」进入不可变冻结报告详情页。",
+          "Clicking any run or View Report opens its immutable report detail view."
+        ]
+      ],
+      [
+        "EVL-AB-COMPARE-01",
+        "opens",
+        [
+          "勾选两条同类型已完成评估后点击「对比选中评估（A/B）」进入并排对比。",
+          "Checking two completed same-type runs enables A/B side-by-side comparison."
+        ]
+      ]
+    ],
+    "sectionHeadings": [
+      [
+        "Run-First 评估记录列表定位",
+        "Run-first evaluation run list purpose"
+      ],
+      [
+        "对标机制的三层口径隔离",
+        "Three-tier benchmark isolation"
+      ],
+      [
+        "列表字段与筛选检索口径",
+        "Table columns and search/filter rules"
+      ],
+      [
+        "代表性历史评估记录与纯净列表约束",
+        "Representative run records and pure list layout"
+      ],
+      [
+        "与 A/B 对比及新建抽屉的协同",
+        "Coordination with A/B compare and creation drawer"
+      ],
+      [
+        "与全局任务监控的状态同步",
+        "Status synchronization with Workspace Jobs"
+      ],
+      [
+        "权限边界与验收核对要点",
+        "Permissions and acceptance checks"
+      ]
+    ]
+  },
+  {
+    "id": "EVL-CREATE-01",
+    "archetype": "entry",
+    "title": [
+      "新建评估任务独立侧边抽屉",
+      "Standalone New Evaluation Task Drawer"
+    ],
+    "sections": [
+      [
+        "点击「新建评估任务」或从预标注详情页点击「用此结果新建模型评估」时，以独立右侧侧边抽屉承载评估名称、冻结范围、任务类型、参考/预测列配对与评估参数配置。",
+        "Clicking New Evaluation Task—or launching from a Pre-label run detail via New Evaluation with This Result—opens a standalone slide-over drawer for naming, scope locking, task type, source pairing, and evaluation parameters."
+      ],
+      [
+        "采用独立侧边抽屉而非列表页内嵌折叠表单，避免配置控件挤压历史运行表格并防止误把未提交草稿当成正式评估报告。",
+        "Using a standalone slide-over drawer instead of an inline form keeps the run list uncluttered and prevents mistaking draft configuration for a formal evaluation report."
+      ],
+      [
+        "抽屉内先确认评估名称与冻结范围（子集与划分下拉保持 10px 间距与 36px 高度对齐），再按数据集模态智能默认评估任务类型并列出当前子集兼容的参考真值列与预测来源列。",
+        "The drawer confirms the run name and frozen scope (keeping 10px label gaps and 36px select alignment), defaults the evaluation task type by modality, and lists compatible reference and prediction columns."
+      ],
+      [
+        "预测来源下拉同时支持数据集内预测列与已完成「批量预标注」写回的结果层，界面明确说明定量评估直接复用已有预测/打分结果、不会重复调用推理模型。",
+        "The prediction selector lists both dataset prediction columns and completed Pre-labeling output layers, stating clearly that quantitative evaluation reuses existing predictions without invoking model inference."
+      ],
+      [
+        "参数区按任务类型按需展示：2D 检测配置 IoU 阈值、置信度下限与默认切片列；开放生成配置达标线、低分告警线与切片列；ASR 配置声学切片维度。",
+        "Parameters adapt by task type: IoU, confidence cutoff, and default slice for 2D detection; pass/low cutoffs and slice for Open-Gen; acoustic slice dimension for ASR."
+      ],
+      [
+        "点击「创建并运行评估」后立即关闭抽屉，将新评估任务以运行态插入列表顶部并同步写入全局任务监控，随后固化为不可变评估报告并展示「立即查看报告」快捷横幅。",
+        "Clicking Create & Run Evaluation closes the drawer immediately, prepends the active run to the list and Workspace Jobs, freezes the computed report, and offers a View Report Now banner."
+      ],
+      [
+        "抽屉在四套主题（含 Carbon 深色）与中英文 1440×900 下保持实底不透明（opacity = 1, backdrop-filter = none）、零横向滚动条且底部操作按钮不被遮挡。",
+        "Verify the drawer stays solid opaque (opacity = 1, backdrop-filter = none) across all four themes including Carbon dark at 1440×900 in ZH and EN with zero horizontal overflow."
+      ]
+    ],
+    "links": [
+      [
+        "EVL-CREATE-SUBMIT",
+        "opens",
+        [
+          "核对参数后点击底部「创建并运行评估」提交任务。",
+          "Click Create & Run Evaluation in the footer to submit the run."
+        ]
+      ],
+      [
+        "EVL-RUNLIST-01",
+        "source",
+        [
+          "由评估运行记录列表顶栏或行内重跑动作触发。",
+          "Triggered from the Evaluation Runs header or row Re-run action."
+        ]
+      ]
+    ],
+    "sectionHeadings": [
+      [
+        "独立新建评估抽屉定位",
+        "Standalone evaluation creation drawer purpose"
+      ],
+      [
+        "为什么严禁将配置表单内嵌在列表页",
+        "Why configuration is kept out of the run list"
+      ],
+      [
+        "范围冻结、任务类型与列配对规则",
+        "Scope locking, task types, and column pairing"
+      ],
+      [
+        "复用已有预测层且不重复推理原则",
+        "Reusing saved predictions without re-running inference"
+      ],
+      [
+        "按任务类型展示的评估参数",
+        "Mode-specific evaluation parameters"
+      ],
+      [
+        "提交后写入列表与全局任务中心",
+        "Inserting new runs into list and Workspace Jobs"
+      ],
+      [
+        "四主题实底呈现与验收核对",
+        "Opaque four-theme presentation and acceptance"
+      ]
+    ]
+  },
+  {
+    "id": "EVL-CREATE-SUBMIT",
+    "archetype": "entry",
+    "title": [
+      "创建并运行评估任务提交",
+      "Create & Run Evaluation Submission"
+    ],
+    "sections": [
+      [
+        "确认评估名称、冻结范围、真值/预测来源与评估参数后，创建一条拥有唯一 Eval ID 的不可变评估运行记录。",
+        "Create an immutable evaluation run with a unique Eval ID once name, scope, source pairing, and parameters are confirmed."
+      ],
+      [
+        "当名称为空、所选范围无样本、缺少合格参考或预测列、或阈值超出合法区间（如 IoU 不在 0.10–0.95、开放生成低分线高于通过线）时，按钮禁用并展示明确行内提示。",
+        "Disable submission with inline feedback if the name is blank, scope has zero rows, required sources are missing, or thresholds fall outside valid bounds."
+      ],
+      [
+        "提交瞬间写入「计算中」任务使顶栏活跃任务数与全局任务监控同步感知，完成指标计算后锁定版本、子集、划分、列配对与参数快照并将状态更新为「已完成」。",
+        "Submission inserts a Computing run immediately so the header job count and Workspace Jobs reflect execution, then locks the scope, sources, and parameter snapshot as Completed."
+      ],
+      [
+        "提交后自动收起右侧创建抽屉，底层评估运行列表保持纯净，新创建的运行记录固定置顶展示核心指标摘要。",
+        "Closing the drawer upon submission keeps the run list clean with the new evaluation pinned at the top showing its key metrics summary."
+      ],
+      [
+        "列表顶部出现可收起的完成回执横幅，提供「立即查看报告」快捷按钮直达该次冻结评估详情页。",
+        "A dismissible completion banner appears above the list with a View Report Now button linking directly to the frozen report."
+      ],
+      [
+        "仅具备数据集管理权限的成员可执行提交；提交不修改原始样本、人工真值或已有预测层，也不触发外部模型推理。",
+        "Only dataset managers can submit runs; submission never mutates source rows, ground truth, or prediction layers, and never invokes model inference."
+      ],
+      [
+        "验收时在道路集新建并提交一条 2D 检测评估，确认抽屉关闭、新记录插入列表顶部与任务监控，且点进可查看完整冻结报告。",
+        "Verify creating a 2D detection evaluation on the Road dataset closes the drawer, adds the run to the list and Workspace Jobs, and opens a complete frozen report."
+      ]
+    ],
+    "links": [
+      [
+        "EVL-REPORT-01",
+        "opens",
+        [
+          "完成后可通过回执横幅或列表行进入冻结评估报告。",
+          "Open the frozen report from the completion banner or list row."
+        ]
+      ]
+    ],
+    "sectionHeadings": [
+      [
+        "创建并运行评估动作定义",
+        "Create & Run Evaluation action definition"
+      ],
+      [
+        "参数校验与前置阻断条件",
+        "Parameter validation and pre-submit guards"
+      ],
+      [
+        "异步运行态过渡与结果快照冻结",
+        "Async running state and immutable snapshot freezing"
+      ],
+      [
+        "提交后关闭抽屉并保持列表纯净",
+        "Closing the drawer to preserve a clean run list"
+      ],
+      [
+        "完成回执与一键直达冻结报告",
+        "Completion banner and instant report jump"
+      ],
+      [
+        "重复提交防护与权限门禁",
+        "Duplicate guard and permission gates"
+      ],
+      [
+        "验收核对要点",
+        "Acceptance checks"
+      ]
+    ]
+  },
+  {
+    "id": "EVL-REPORT-01",
+    "archetype": "workflow",
+    "title": [
+      "冻结评估报告详情页",
+      "Immutable Evaluation Report Detail"
+    ],
+    "sections": [
+      [
+        "点击评估运行列表任意已完成记录后进入该次运行的冻结评估报告详情页，完整呈现此次评估锁定的范围、指标与错题分析，供团队复盘与审计。",
+        "Opening any completed evaluation run shows its frozen report detail page with locked provenance, metrics, and error analysis for team review and audit."
+      ],
+      [
+        "顶部提供「返回评估列表」按钮以及不可变元数据条，清晰固定 Eval ID、评估类型、冻结数据版本/子集/划分与样本数、参考真值 vs 预测来源、冻结参数、完成时间与创建人。",
+        "The top bar pairs a Back to Evaluation Runs button with an immutable metadata strip pinning Eval ID, task type, locked version/subset/split/count, reference vs prediction, frozen parameters, and completion timestamp."
+      ],
+      [
+        "报告主体按评估模式完整呈现核心指标卡、覆盖统计、PR 曲线、混淆矩阵、元数据切片与 COCO Small/Medium/Large 目标尺度切片、开放生成分数分布桶或 ASR 噪声/口音/说话人切片。",
+        "The report body renders full modality-specific analytics: KPI cards, coverage breakdown, PR curves, confusion matrices, metadata and COCO S/M/L scale slices, Open-Gen score buckets, or ASR acoustic/speaker slices."
+      ],
+      [
+        "所有错误统计格、弱势类别、低分分数桶与高错 ASR 录音均支持一键下钻到数据浏览复核，语音评估同时保留直达首条高错录音波形的快捷按钮。",
+        "Error matrix cells, weak classes, low-score buckets, and high-error ASR clips drill straight into Browse review, with ASR reports retaining one-click jump to the top high-error waveform."
+      ],
+      [
+        "正式报告内不再暴露可随手篡改真值列、预测列或 IoU 阈值的顶部下拉框，确保一份已归档报告始终与创建时锁定的参数严格一致。",
+        "Mutable source or threshold selectors are removed from the formal report header so an archived report always matches its locked run configuration."
+      ],
+      [
+        "当数据集存在同类型其他已完成评估时，报告右上角提供「发起 A/B 对比」快捷入口；同时提供「重跑」按钮，带入原配置打开独立创建抽屉发起新一轮评估。",
+        "When another completed run of the same type exists, the report header offers Compare A/B, alongside a Re-run button that opens the creation drawer pre-filled with the locked configuration."
+      ],
+      [
+        "验收时分别打开道路 2D 检测、客服分类/开放生成与语音 ASR 评估报告，确认顶部元数据条完整、指标与图表无退化，且错题下钻准确命中数据浏览。",
+        "Verify frozen reports on Road 2D Detection, Support Classification/Open-Gen, and ASR show complete metadata strips, intact charts, and accurate Browse drill-down."
+      ]
+    ],
+    "links": [
+      [
+        "EVL-RUNLIST-01",
+        "opens",
+        [
+          "点击左上角「返回评估列表」回到评估运行记录列表。",
+          "Click Back to Evaluation Runs to return to the run list."
+        ]
+      ],
+      [
+        "EVL-AB-COMPARE-01",
+        "opens",
+        [
+          "点击「发起 A/B 对比」与同类型另一条评估并排比对。",
+          "Click Compare A/B to compare side by side against a peer run."
+        ]
+      ],
+      [
+        "BRW-EVAL-REVIEW",
+        "opens",
+        [
+          "点击混淆矩阵、弱势切片或高错录音一键下钻数据浏览复核。",
+          "Click error cells, weak slices, or high-error clips to inspect in Browse."
+        ]
+      ]
+    ],
+    "sectionHeadings": [
+      [
+        "冻结评估报告详情页定位",
+        "Immutable evaluation report detail purpose"
+      ],
+      [
+        "不可变元数据条与溯源字段",
+        "Immutable metadata strip and provenance fields"
+      ],
+      [
+        "按模态复用的专业指标与切片分析",
+        "Modality-specific metrics and slice breakdowns"
+      ],
+      [
+        "错题与高错录音一键下钻数据浏览",
+        "One-click drill-down into Browse and audio waveform"
+      ],
+      [
+        "禁止在正式报告内篡改输入源",
+        "Preventing ad-hoc source mutation inside formal reports"
+      ],
+      [
+        "从报告页发起重跑与 A/B 对比",
+        "Triggering Re-run and A/B Compare from a report"
+      ],
+      [
+        "验收核对要点",
+        "Acceptance checks"
+      ]
+    ]
+  },
+  {
+    "id": "EVL-AB-COMPARE-01",
+    "archetype": "workflow",
+    "title": [
+      "A/B 评估并排对比（交集样本口径）",
+      "A/B Evaluation Comparison (Intersection Scope)"
+    ],
+    "sections": [
+      [
+        "在评估运行列表勾选两条同类型已完成评估并点击「对比选中评估（A/B）」，进入专门的并排对比视图，直观评估迭代模型相对基线模型的真实提升与退化。",
+        "Select two completed evaluation runs of the same task type and click Compare Selected (A/B) to open a side-by-side comparison measuring true gains and regressions against a baseline."
+      ],
+      [
+        "官方文档已证实：Labelbox Model Runs 在对比多个模型运行时基于共同覆盖样本核对指标差异，Voxel51 FiftyOne 支持对不同 eval_key 的检测/分类结果做对比下钻。公开信息推论：若两条评估的覆盖子集或可评价条数不完全一致，直接相减总分会产生口径偏差。Tars 方案：顶部显式标出「交集样本数」，严格基于两条运行共同覆盖的可评价样本重算核心指标与 Δ 差值。",
+        "Confirmed in official docs: Labelbox Model Runs compares models over shared samples and Voxel51 FiftyOne supports comparing different eval_key runs with sample drill-down. Inferred from public info: subtracting totals across mismatched scopes skews deltas. Tars design: prominently display the Intersection Sample Count and recompute KPIs and deltas strictly over samples evaluable in both runs."
+      ],
+      [
+        "仅当勾选数恰好为 2、两条运行状态均为「已完成」且评估任务类型一致时，「对比选中评估（A/B）」按钮才可用；否则置灰并给出明确提示原因。",
+        "Compare Selected (A/B) is enabled only when exactly two Completed runs of the same task type are checked; otherwise it stays disabled with an explanatory tooltip."
+      ],
+      [
+        "指标对比表按方向高亮 Δ(A − B)：对于 mAP、Precision、Recall、Accuracy、F1、均分等正向指标，提升标绿、退化标红；对于 ASR 的 WER、CER、DER 等错误率指标，下降标绿、上升标红。",
+        "Delta cells respect metric polarity: higher is green for mAP, Precision, Recall, Accuracy, F1, and Mean Score, while lower is green for ASR WER, CER, and DER."
+      ],
+      [
+        "顶部交集栏直接统计「退化样本（B 优 A 差）」与「改善样本（A 优 B 差）」条数，点击按钮即可一键带入对应样本 ID 列表进入数据浏览逐条核验。",
+        "The intersection bar counts Regressed (B > A) and Improved (A > B) samples with one-click buttons to inspect those exact IDs in Browse."
+      ],
+      [
+        "右上角支持一键「交换 A / B」切换参照基线；当评估包含元数据切片时，下方同步列出各切片的 A/B 指标差值及单切片退化样本下钻入口。",
+        "A Swap A/B button flips the candidate and baseline roles, and slice-level tables expose per-slice deltas and regressed sample drill-downs when available."
+      ],
+      [
+        "验收时在道路集勾选两条 2D 检测评估进入 A/B 对比，确认顶部展示交集样本数、Δ 变化高亮准确且点击退化样本能正常下钻数据浏览。",
+        "Verify selecting two 2D detection runs on the Road dataset opens A/B comparison with intersection count, accurate delta highlights, and working regressed drill-down."
+      ]
+    ],
+    "links": [
+      [
+        "EVL-RUNLIST-01",
+        "source",
+        [
+          "从评估运行列表勾选两条同类型已完成运行发起。",
+          "Launched by checking two completed same-type runs in the list."
+        ]
+      ],
+      [
+        "BRW-EVAL-REVIEW",
+        "opens",
+        [
+          "点击退化样本或改善样本一键下钻至数据浏览复核。",
+          "Click Regressed or Improved samples to inspect in Browse."
+        ]
+      ]
+    ],
+    "sectionHeadings": [
+      [
+        "A/B 评估并排对比定位",
+        "Side-by-side A/B evaluation comparison purpose"
+      ],
+      [
+        "交集样本对比口径与三层对标说明",
+        "Intersection-sample rule and three-tier benchmark note"
+      ],
+      [
+        "勾选两条同类型已完成评估的门禁",
+        "Selection gate for two completed same-mode runs"
+      ],
+      [
+        "核心指标 Δ 高亮与优劣方向语义",
+        "Metric delta highlights and direction semantics"
+      ],
+      [
+        "退化样本与改善样本一键下钻复核",
+        "Drilling down into regressed and improved samples"
+      ],
+      [
+        "交换 A/B 角色与切片级差值表",
+        "Swapping A/B roles and slice-level delta table"
+      ],
+      [
+        "验收核对要点",
+        "Acceptance checks"
+      ]
+    ]
+  },
+  {
+    "id": "PRE-RUNLIST-01",
+    "archetype": "workflow",
+    "title": [
+      "批量预标注运行记录列表（Run-First）",
+      "Batch Pre-labeling Runs List (Run-First)"
+    ],
+    "sections": [
+      [
+        "打开数据集「批量预标注」一级页签时，与「模型评估」保持完全一致的 Run-First 架构：默认呈现 100% 纯净的预标注运行记录列表，不再把硕大的创建表单平铺在首屏。",
+        "Opening the dataset Pre-labeling tab mirrors Model Evaluation with a Run-First architecture: landing on a 100% pure Pre-label Runs list rather than an inline creation form."
+      ],
+      [
+        "官方文档已证实：Labelbox Foundry 通过 Batch Runs 管理模型批量预标注批次、进度与输出写入，Voxel51 Delegated Operators 将批量模型执行记录为独立可追踪作业。公开信息推论：将运行记录列表作为默认首屏可以避免用户每次查阅历史批次都被冗长表单遮挡视线。Tars 方案：首屏纯净展示运行列表，所有新建任务统一通过右上角「新建预标注任务」拉起独立右侧抽屉。",
+        "Confirmed in official docs: Labelbox Foundry manages batch pre-labeling via Batch Runs with tracked outputs, and Voxel51 Delegated Operators record batch executions as tracked jobs. Inferred from public info: a clean run list keeps historical batch inspection unobstructed. Tars design: keep the landing page a pure run list and open a standalone right-side drawer via New Pre-label Task."
+      ],
+      [
+        "列表列示任务名称与 Job ID、任务类型徽标、冻结数据版本与范围、模型与输出列名、进度与产出摘要（成功/失败或质量打分均分与待复核分布）、状态与创建时间，以及「查看结果 / 浏览样本 / 重试失败」操作，支持关键词、任务类型与状态筛选。",
+        "Rows show task name and Job ID, task type badge, locked scope, model and output layer, progress and output summary (success/fail or scoring mean/review split), status and timestamp, plus View Results, Browse, and Retry actions with search and filters."
+      ],
+      [
+        "列表页上方与下方严禁内嵌预标注配置表单；提交新任务后抽屉自动关闭，新 Run 立即插入列表顶部并伴随简洁的完成回执横幅。",
+        "No configuration form is embedded above or below the run table; submitting a new run closes the drawer cleanly and prepends the run to the list with a compact receipt banner."
+      ],
+      [
+        "从数据浏览「AI 策展 → 发起批量预标注」、浏览多选条或业务飞轮第 3 步带参跳入时，页面切至「批量预标注」并自动弹出独立「新建预标注任务」侧边抽屉，预填来源范围与对应模态默认任务类型。",
+        "Deep links from Browse AI Curation (New Pre-label Run), Browse selection bar, or Flywheel Step 3 open the Pre-labeling tab and automatically open the standalone New Pre-label Task drawer with scope and modality defaults loaded."
+      ],
+      [
+        "含失败成员的历史批次可直接在行内或详情页点击「重试失败」原地恢复瞬时失败项，所有新建与重试状态同步反映到工作空间「任务监控」。",
+        "Partial-failure runs can recover transient failures via row or detail Retry actions, staying synchronized with Workspace Jobs."
+      ],
+      [
+        "验收时确认道路、客服与语音三个数据集直接点击「批量预标注」页签均呈现纯净运行列表、无内嵌大表单且零横向溢出。",
+        "Verify clicking the Pre-labeling tab directly on Road, Support, and ASR datasets renders a pure run list with no inline form and zero horizontal overflow."
+      ]
+    ],
+    "links": [
+      [
+        "PRE-CREATE-01",
+        "opens",
+        [
+          "点击「新建预标注任务」打开独立右侧创建抽屉。",
+          "Click New Pre-label Task to open the standalone creation drawer."
+        ]
+      ],
+      [
+        "PRE-DETAIL-01",
+        "opens",
+        [
+          "点击任意批次行或「查看结果」进入单次运行详情页。",
+          "Click any run row or View Results to open the Run Detail Inspector."
+        ]
+      ]
+    ],
+    "sectionHeadings": [
+      [
+        "批量预标注纯净运行列表定位",
+        "Pure run-first batch pre-labeling list purpose"
+      ],
+      [
+        "对标机制的三层口径隔离",
+        "Three-tier benchmark isolation"
+      ],
+      [
+        "列表字段、状态筛选与产出摘要",
+        "Table columns, status filters, and output summaries"
+      ],
+      [
+        "禁止在列表页内嵌配置大表单",
+        "Keeping creation forms out of the run list"
+      ],
+      [
+        "跨页面发起预标注的统一承接",
+        "Handling incoming deep links from Browse and Flywheel"
+      ],
+      [
+        "失败批次原地重试与全局任务联动",
+        "In-place retry and Workspace Jobs sync"
+      ],
+      [
+        "权限约束与验收核对要点",
+        "Permissions and acceptance checks"
+      ]
+    ]
+  },
+  {
+    "id": "PRE-CREATE-01",
+    "archetype": "entry",
+    "title": [
+      "新建预标注任务独立抽屉与按模型范式动态配置",
+      "Standalone Pre-label Drawer & Model-Paradigm Dynamic Config"
+    ],
+    "sections": [
+      [
+        "点击「新建预标注任务」或从数据浏览「AI 策展 → 发起批量预标注」发起时，弹出独立的实底不透明右侧抽屉承载范围、模型、任务参数配置与 3 条实时试跑。",
+        "Clicking New Pre-label Task or Browse AI Curation → New Pre-label Run opens a standalone solid-opaque slide-over drawer for scope, model, task settings, and 3-item live trial."
+      ],
+      [
+        "Step 02 配置区严格按「模型范式 × 任务类型」动态渲染，而不是一刀切堆砌 Prompt 输入框；切换模型后 Step 02 立即联动刷新为对应模型范式的真实参数。",
+        "Step 02 adapts dynamically to Model Paradigm × Task Type instead of showing a universal Prompt box; switching models immediately refreshes Step 02 to match that model’s real parameters."
+      ],
+      [
+        "闭集目标检测/分割模型（如 YOLO26-L / YOLO26-N / YOLO26-Seg）只展示「本体映射与置信度阈值」（写回列名、目标本体版本、类别映射与置信度阈值），严禁出现 Prompt 框；语音转写 ASR 模型（Paraformer-VAD / Qwen3-ASR / Whisper / Deepgram）只展示「转写与说话人分离设置」（写回列名、语种识别、时间戳粒度与说话人分离开关），同样严禁出现 Prompt 框。",
+        "Closed-set detectors/segmenters (YOLO26-L, YOLO26-N, YOLO26-Seg) render only Ontology Mapping & Confidence Threshold with zero Prompt box; ASR models (Paraformer-VAD, Qwen3-ASR, Whisper, Deepgram) render only Transcription & Diarization Settings with zero Prompt box."
+      ],
+      [
+        "开放词表视觉模型（SAM 3 / GroundingDINO）展示「目标类别词与置信度阈值」，默认自动带出目标本体类别词并支持增删标签，不使用长篇 LLM System Prompt；仅当选用 LLM / VLM 模型执行质量打分或生成/多模态理解任务时，才展示 Prompt、评分维度与通过阈值及 PII 脱敏切换。",
+        "Open-vocabulary vision models (SAM 3 / GroundingDINO) render Target Classes & Confidence Threshold auto-populated from the ontology without a long System Prompt; only LLM/VLM models for Quality Scoring or multimodal generation display Prompt, Rubric dimensions, thresholds, and PII redaction guards."
+      ],
+      [
+        "所有模型范式在提交全量前均支持「试跑 3 条样本」实时核对输出预览；修改模型、输入字段、阈值、类别词或 Prompt 后旧试跑回执自动失效。",
+        "Every paradigm supports a live 3-item trial before batch submission; changing model, inputs, thresholds, classes, or Prompt invalidates prior trial receipts automatically."
+      ],
+      [
+        "提交全量运行后抽屉自动关闭，新批次立即写入纯净运行列表顶部与全局「任务监控」，结果写回标准结果层且不修改原样本与人工真值。",
+        "Submitting the batch closes the drawer cleanly, prepends the run to the clean list and Workspace Jobs, and writes back the output layer without altering source rows or ground truth."
+      ],
+      [
+        "抽屉在 1440×900 中英文与四套主题下实底不透明且无冗余 PRD 防御性文案。验收时分别截图确认 YOLO 抽屉零 Prompt、ASR 抽屉零 Prompt、LLM 质量打分抽屉含 Prompt 与 Rubric。",
+        "Verify the drawer stays opaque across all four themes without PRD meta-copy, and screenshot YOLO (zero Prompt), ASR (zero Prompt), and LLM Quality Scoring (Prompt + Rubric) states."
+      ]
+    ],
+    "links": [
+      [
+        "PRE-RUNLIST-01",
+        "source",
+        [
+          "由批量预标注列表页主按钮或数据浏览 AI 策展触发。",
+          "Opened from the Pre-labeling list CTA or Browse AI Curation."
+        ]
+      ],
+      [
+        "PRE-TRIAL-01",
+        "opens",
+        [
+          "在抽屉内先试跑 3 条样本核对产出结构。",
+          "Run the 3-item live trial inside the drawer before submitting."
+        ]
+      ],
+      [
+        "PRE-DETAIL-01",
+        "opens",
+        [
+          "提交后可从回执或列表进入单次运行详情页。",
+          "Inspect the completed run from the receipt or list row."
+        ]
+      ]
+    ],
+    "sectionHeadings": [
+      [
+        "独立新建预标注抽屉定位",
+        "Standalone pre-label creation drawer purpose"
+      ],
+      [
+        "按模型范式动态切换配置区规则",
+        "Model-paradigm-driven Step 02 configuration rules"
+      ],
+      [
+        "闭集检测与 ASR 严禁出现 Prompt 框",
+        "Zero Prompt box for closed-set YOLO and ASR models"
+      ],
+      [
+        "开放词表视觉与 LLM/VLM 的精准表单",
+        "Tailored forms for open-vocab vision and LLM/VLM"
+      ],
+      [
+        "3 条实时试跑与参数变动失效机制",
+        "Live 3-item trial and stale-receipt invalidation"
+      ],
+      [
+        "提交后关闭抽屉并立即插入列表顶部",
+        "Closing drawer and prepending run to clean list"
+      ],
+      [
+        "四主题实底与验收核对要点",
+        "Opaque four-theme drawer and acceptance checks"
+      ]
+    ]
+  },
+  {
+    "id": "PRE-DETAIL-01",
+    "archetype": "workflow",
+    "title": [
+      "单次预标注运行详情页（Run Detail Inspector）",
+      "Single Pre-label Run Detail Inspector"
+    ],
+    "sections": [
+      [
+        "点击预标注运行列表任意一条记录后进入该次运行的专属详情页，集中查看冻结配置、产出统计、抽样输出与下游流转入口，顶部提供「返回预标注列表」。",
+        "Clicking any Pre-label run opens its Run Detail Inspector with Back to Pre-label Runs, locked metadata, output KPIs, sampled previews, and downstream handoffs."
+      ],
+      [
+        "运行元数据条固定展示 Job ID、任务类型、模型与端点、冻结数据版本与范围、输出列名/结果层、输入字段与创建时间，确保每批预标注结果可追溯。",
+        "The metadata strip pins Job ID, task type, model and endpoint, locked version/subset/split/count, output column/layer, input fields, and creation time for full traceability."
+      ],
+      [
+        "产出概览卡汇总覆盖条数、成功产出与失败条数，质量打分批次额外展示平均分与达标/待复核分布；下方抽样产出预览卡直观呈现 3 条代表性样本的检测框、转写片段或评分与扣分理由。",
+        "Overview KPIs summarize covered, succeeded, and failed counts (plus mean score and pass/review split for Quality Scoring), followed by 3 sampled output preview cards."
+      ],
+      [
+        "当批次存在失败或结构校验异常成员时，详情页展开失败成员诊断表并提供「重试失败成员」按钮，点击即可原地重试恢复并刷新成功计数。",
+        "When failed or invalid items exist, a Failure Diagnostics table and Retry Failed Items button recover transient errors in place and update counts."
+      ],
+      [
+        "下游衔接栏提供「在数据浏览中查看结果」与「下钻低分 / 待复核样本」（质量打分或异常/空结果样本），点击直接带入精确样本 ID 筛选条件跳转数据浏览复核。",
+        "The Next Steps bar links to View Results in Browse and Review Low / Borderline (or Empty / Failed), applying exact ID filters in Browse."
+      ],
+      [
+        "详情页右上角与下游衔接栏均提供主动作「用此结果新建模型评估」，一键跳转模型评估并自动拉起新建评估抽屉，预选本批产出作为预测来源列。",
+        "Both the header and Next Steps bar provide New Evaluation with This Result, jumping to Model Evaluation and opening the creation drawer pre-populated with this run’s output."
+      ],
+      [
+        "验收时点进客服质量打分、道路检测与语音转写运行详情，确认元数据、抽样卡片、失败重试及「用此结果新建模型评估」衔接流畅无报错。",
+        "Verify Run Detail pages across Support scoring, Road detection, and ASR runs render metadata, previews, failure retry, and the Evaluation handoff cleanly."
+      ]
+    ],
+    "links": [
+      [
+        "PRE-RUNLIST-01",
+        "opens",
+        [
+          "点击左上角「返回预标注列表」回到纯净运行列表。",
+          "Click Back to Pre-label Runs to return to the run list."
+        ]
+      ],
+      [
+        "PRE-TO-EVAL-01",
+        "opens",
+        [
+          "点击「用此结果新建模型评估」无缝接通预标注到评估闭环。",
+          "Click New Evaluation with This Result to bridge into Model Evaluation."
+        ]
+      ]
+    ],
+    "sectionHeadings": [
+      [
+        "单次预标注运行详情页定位",
+        "Single pre-label run detail inspector purpose"
+      ],
+      [
+        "运行元数据胶囊与锁定范围展示",
+        "Run metadata capsules and locked scope display"
+      ],
+      [
+        "产出概览指标与抽样预览卡",
+        "Output overview metrics and sampled output cards"
+      ],
+      [
+        "失败成员诊断与一键重试恢复",
+        "Failure diagnostics and one-click retry recovery"
+      ],
+      [
+        "在数据浏览查看结果与低分下钻",
+        "Viewing results in Browse and low-score drill-down"
+      ],
+      [
+        "下游衔接至模型评估闭环",
+        "Downstream handoff into Model Evaluation"
+      ],
+      [
+        "验收核对要点",
+        "Acceptance checks"
+      ]
+    ]
+  },
+  {
+    "id": "PRE-TO-EVAL-01",
+    "archetype": "entry",
+    "title": [
+      "用预标注结果一键新建模型评估",
+      "New Evaluation from Pre-label Run Output"
+    ],
+    "sections": [
+      [
+        "在单次预标注运行详情页或刚提交完成的回执横幅中点击「用此结果新建模型评估」，将批量预标注与模型评估打通为连贯的端到端闭环。",
+        "Clicking New Evaluation with This Result from a Pre-label run detail or completion banner connects Batch Pre-labeling directly into Model Evaluation."
+      ],
+      [
+        "系统依据该预标注批次的任务类型自动映射评估模式：目标检测映射至 2D 目标检测、语音转写映射至 ASR 评估、质量打分映射至开放生成 / RAG 评测、分类映射至单标签分类。",
+        "The handoff maps the pre-label task type automatically: object detection to 2D Detection, speech transcription to ASR, quality scoring to Open-Gen / RAG, and classification to single-label classification."
+      ],
+      [
+        "跳转时同步带入该批次的冻结子集、划分、目标资源字段以及输出层标识（如 task:PRE-... 或 rubric_score），并自动生成可读评估默认名称。",
+        "Handoff carries over the batch’s subset, split, target resource, and output identifier (task:PRE-... or rubric_score), generating a readable default evaluation name."
+      ],
+      [
+        "到达「模型评估」页签后底层保持纯净的运行记录列表，同时自动拉起独立的「新建评估任务」右侧抽屉供用户核对参考真值列与评估阈值后一键运行。",
+        "Landing on Model Evaluation keeps the underlying run list clean while automatically opening the standalone New Evaluation Task drawer to verify reference columns and thresholds."
+      ],
+      [
+        "该衔接全程只读取已落库的预标注结果层，不会重新触发模型推理，也不会改写任何原始数据或人工真值。",
+        "The handoff reads only persisted pre-label outputs without re-running inference or mutating source items or ground truth."
+      ],
+      [
+        "若目标子集尚未绑定合格参考真值列，新建评估抽屉会清晰提示缺失参考列并阻断无效提交，用户关闭抽屉后仍可安全停留在评估列表。",
+        "If the subset lacks an eligible ground-truth reference, the drawer surfaces a clear validation notice and blocks submission safely."
+      ],
+      [
+        "验收时从客服集刚提交的质量打分 Run 详情点击「用此结果新建模型评估」，确认跳至模型评估并自动弹出预填好开放生成模式与分数列的独立创建抽屉。",
+        "Verify clicking New Evaluation with This Result from a Support Quality Scoring run opens Model Evaluation with the standalone drawer pre-filled for Open-Gen and the score column."
+      ]
+    ],
+    "links": [
+      [
+        "EVL-CREATE-01",
+        "opens",
+        [
+          "自动打开预填本批预标注输出的新建评估抽屉。",
+          "Opens the standalone Evaluation creation drawer pre-filled with this batch output."
+        ]
+      ],
+      [
+        "PRE-DETAIL-01",
+        "source",
+        [
+          "由单次预标注运行详情页或提交完成横幅发起。",
+          "Triggered from a Pre-label Run Detail page or completion banner."
+        ]
+      ]
+    ],
+    "sectionHeadings": [
+      [
+        "预标注到模型评估的一键闭环",
+        "One-click Pre-labeling to Evaluation handoff"
+      ],
+      [
+        "按预标注任务类型自动映射评估模式",
+        "Automatic evaluation mode mapping by pre-label task"
+      ],
+      [
+        "自动预填预测来源列与锁定范围",
+        "Pre-filling prediction source and locked scope"
+      ],
+      [
+        "自动拉起独立新建评估抽屉",
+        "Auto-opening the standalone Evaluation creation drawer"
+      ],
+      [
+        "零重复推理与原数据只读保护",
+        "Zero duplicate inference and source protection"
+      ],
+      [
+        "缺真值列时的明确引导",
+        "Clear guidance when ground truth is missing"
       ],
       [
         "验收核对要点",
