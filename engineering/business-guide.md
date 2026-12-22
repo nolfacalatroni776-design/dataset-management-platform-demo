@@ -1,8 +1,8 @@
 # Tars 产品研发需求审阅稿
 
-本稿收录 1318 条逐点手写的需求。编号用于定位同一条中英文规格。未收录的功能不能视为已完成。
+本稿收录 1321 条逐点手写的需求。编号用于定位同一条中英文规格。未收录的功能不能视为已完成。
 
-## 数据集管理（919）
+## 数据集管理（922）
 
 ### SHL-NAV-01 · 打开数据集目录 / Open the dataset catalog
 
@@ -5813,23 +5813,56 @@ Apply the selected field and direction to all matches before pagination. Restori
 
 - BRW-SORT-01 · 按当前数据列排序 / Sort by this sample column [口径联动 / Related behavior]：菜单与表头应反映同一个生效排序。 / The menu and column headers reflect the same active order.
 
-### BRW-ANALYZE-01 · 从筛选浮层选择分析目的地 / Choose an analysis destination while browsing
+### BRW-ANALYZE-01 · 在数据浏览发起质量扫描与去重 / Launch Quality Scan & Dedup from Browse
 
 入口动作 / Entry action
 
+**数据浏览「质量与去重」双项定位 / Browse Quality & Dedup 2-item menu purpose**
 
-让正在排查样本的用户直接转向统计、标注结果或语义画布。
+将「质量与去重」下拉严格瘦身为名副其实的两项数据体检入口：数据质量扫描与 PII 脱敏、重复检测与去重，帮助成员在不离开数据浏览上下文的前提下发现脏数据、隐私风险与重复样本。
 
-Take the user investigating samples directly to statistics, annotation results or the semantic canvas.
+Keep the Quality & Dedup dropdown strictly focused on two data-hygiene workflows—Quality Scan & PII Redaction and Duplicate Detection & Dedup—so members can diagnose quality issues, PII risks, and duplicates right inside Browse.
 
+**移除错放入口实现名实相符 / Removing misplaced entries for strict clarity**
 
-根据所选动作展开浏览统计或打开相应分析视图；不把导航动作误写成一个样本过滤条件。
+已移除原先错放在此处的「标注分析」（其主入口已回归批量预标注列表与单次运行详情页）以及「派生字段管理」（已统一收纳至相邻的「更多工具」菜单），确保每个菜单名实相符。
 
-Expand browse statistics or open the selected analysis view. Navigating must not append a sample predicate.
+Annotation Analysis (whose primary entry now lives on the Pre-labeling list and Run Detail pages) and Derived Fields (now grouped under More Tools) are removed from this menu so every item matches the menu title.
+
+**内嵌体检面板打开与范围继承 / Embedded analysis panel launch and scope inheritance**
+
+选择「数据质量扫描与 PII 脱敏」或「重复检测与去重」后，在数据浏览内嵌分析面板中打开对应模块并按当前版本、子集与划分范围准备检查，不会把导航操作误写为样本筛选条件。
+
+Selecting either option opens the corresponding embedded analysis panel scoped to the active version, subset, and split without appending a filter predicate to Browse.
+
+**只读扫描与非破坏性派生写回 / Read-only scans and non-destructive derived outputs**
+
+所有体检扫描默认以只读方式计算问题清单或写回独立派生标记列，不直接删除样本也不改写原始文本或人工真值。
+
+Both checks evaluate issues read-only or write separate derived flags without deleting samples or mutating original text or ground truth.
+
+**退出面板后保留原有筛选与分页 / Preserving filters and pagination on panel close**
+
+退出内嵌体检面板后自动回到数据浏览表格并保留原有筛选条件与分页位置。
+
+Closing the embedded panel returns to the Browse table with prior filters and pagination intact.
+
+**只读查阅与执行权限边界 / Read vs manage permission boundary**
+
+具备读取权限的成员可查看既有体检报告，仅具备数据集管理权限的成员可执行新扫描或提交去重清理。
+
+Readers can inspect existing reports; only dataset managers can trigger new scans or apply deduplication actions.
+
+**验收核对要点 / Acceptance checks**
+
+验收时确认数据浏览「质量与去重」下拉仅包含「数据质量扫描与 PII 脱敏」与「重复检测与去重」两项，在 1440×900 中英文与四套主题下文字清晰不折行。
+
+Verify Quality & Dedup contains strictly Quality Scan & PII Redaction and Duplicate Detection & Dedup, rendering cleanly on one line across ZH/EN and all four themes at 1440×900.
 
 **关联需求 / Related requirements**
 
-- BRW-RUNS-01 · 从数据浏览进入预标注记录 / Inspect prelabel history from Browse [口径联动 / Related behavior]：预标注记录可用于追溯结果来自哪次任务。 / Prelabel history helps trace annotation evidence back to a run.
+- BRW-MORE-TOOLS-01 · 数据浏览「更多工具」辅助菜单 / Browse Toolbar More Tools Menu [口径联动 / Related behavior]：派生字段管理、随机抽取与构建向量索引统一收纳在相邻的「更多工具」菜单中。 / Derived Fields, Random Sample, and Build Vector Index live in the adjacent More Tools menu.
+- PRE-STATS-ENTRY-01 · 预标注统计与标注结果分析显性入口 / Explicit Pre-labeling Annotation Analytics Entries [口径联动 / Related behavior]：预标注统计与标注结果分析的主入口位于批量预标注列表与单次运行详情页。 / Annotation Analytics is accessed directly from the Pre-labeling list and Run Detail pages.
 
 ### BRW-VIEWINFO-01 · 已保存视图的标识信息 / Saved view identity and attribution
 
@@ -14318,57 +14351,57 @@ Show start and end seconds to two decimals. Selecting a timestamp marks the segm
 
 - BRW-AUDIO-07 · 按说话人轨道定位转写片段 / Seek to a transcript segment on a speaker lane [口径联动 / Related behavior]：同一参考段的文本时间戳和说话人轨道使用相同起点。 / The textual timestamp and speaker lane for a reference segment use the same start.
 
-### BRW-AI-01 · 选择样本 AI 策展操作 / Choose AI Curation Action
+### BRW-AI-01 · 在数据浏览直接发起批量预标注 / Launch Batch Pre-labeling from Browse
 
 入口动作 / Entry action
 
-**数据浏览 AI 策展菜单定位 / Browse AI Curation menu purpose**
+**数据浏览独立「批量预标注」按钮定位 / Standalone Browse Pre-label button purpose**
 
-在数据浏览工具栏集中提供「AI 策展」动作入口，帮助成员基于当前勾选或筛选出的样本直接发起批量预标注、构建向量索引或随机抽取。
+在数据浏览工具栏将「批量预标注」提为独立一级按钮（不再藏在「AI 策展」下拉中），让成员基于当前勾选或跨页筛选命中的样本一键发起批量预标注或质量打分。
 
-Provide a single AI Curation menu in the Browse toolbar so members can launch a new pre-label run, build vector indexes, or draw a random sample directly from checked or filtered rows.
+Promote Pre-label to a standalone button directly on the Browse toolbar (no longer tucked inside an AI Curation dropdown) so members can launch batch pre-labeling or quality scoring in one click from checked or filtered rows.
 
-**统一收口到批量预标注与质量打分 / Routing pre-labeling and scoring to one workspace**
+**一键拉起独立抽屉并按模态智能默认任务 / One-click creation drawer with modality defaults**
 
-菜单中仅保留单一预标注入口「发起批量预标注（New Pre-label Run）」，去除冗余拆分的重复质量打分菜单项；点击后打开独立的「新建预标注任务」右侧抽屉并按数据集模态自动默认任务类型（视觉→目标检测、ASR→语音转写、多模态文本→质量打分 / 裁判评判），用户可在抽屉内按需自由切换。
+点击「批量预标注」后切换至批量预标注页并自动拉起独立的「新建预标注任务」右侧抽屉，同时按数据集模态默认选中对应任务类型（视觉→目标检测、ASR→语音转写、多模态文本→质量打分 / 裁判评判），抽屉内可按需切换。
 
-Keep a single pre-labeling entry—New Pre-label Run—without duplicate quality-scoring menu items. Selecting it opens the standalone New Pre-label Task drawer with the modality-default task pre-selected (Detection for vision, Transcription for ASR, Quality Scoring for multimodal text), switchable freely inside the drawer.
+Clicking Pre-label switches to Pre-labeling and opens the standalone New Pre-label Task drawer with the modality-default task selected (Detection for vision, Transcription for ASR, Quality Scoring for multimodal text), switchable inside the drawer.
 
 **已选样本与当前筛选范围承接 / Passing checked items or filtered scope**
 
-当浏览列表存在勾选样本时，仅带入勾选的样本 ID 作为本次预标注范围；当未勾选时，自动带入当前跨页筛选命中结果，且支持在创建抽屉内一键切回子集全部。
+当浏览列表存在勾选样本时，仅带入勾选的样本 ID 作为本次预标注范围；当未勾选时，自动带入当前跨页筛选命中结果，并支持在抽屉顶栏一键切回子集全部。
 
-When Browse checkboxes are selected, pass only those checked IDs as the batch scope; otherwise pass the active cross-page filtered matches, with a one-click reset to the full subset inside the drawer.
+When Browse checkboxes are checked, pass only those selected IDs as batch scope; otherwise pass active cross-page filtered matches, with one-click reset to the full subset inside the drawer.
 
-**向量索引构建与随机抽取分工 / Vector indexing and random sampling entries**
+**与「更多工具」及「质量与去重」的清晰分工 / Clear separation from More Tools and Quality & Dedup**
 
-向量索引构建与随机抽取保留在同一菜单内，分别进入语义索引构建配置页与随机抽样弹窗，与批量预标注职责边界清晰互不重叠。
+随机抽取、构建向量索引与派生字段管理统一归入相邻的「更多工具」下拉菜单，数据质量扫描与重复检测归入「质量与去重」双项菜单，三者职责正交、互不重叠。
 
-Build vector index and Random sample remain in the same menu, opening the semantic index builder and random sampling modal respectively without overlapping batch pre-labeling.
+Random Sample, Build Vector Index, and Derived Fields move into the adjacent More Tools menu while Quality Scan & PII Redaction and Duplicate Detection & Dedup stay in the 2-item Quality & Dedup menu, keeping responsibilities orthogonal.
 
 **不修改浏览勾选状态与零自动推理 / Preserving Browse checkboxes without auto-inference**
 
-展开菜单或打开新建预标注抽屉均不会自动调用推理模型，也不修改浏览列表原勾选状态；仅在抽屉内显式点击试跑 3 条或提交批量运行时才执行推理。
+点击该按钮仅打开创建抽屉并预填样本范围，不会自动调用推理模型，也不修改数据浏览列表原有勾选状态；只有显式执行试跑 3 条或提交批量运行时才触发推理。
 
-Opening this menu or the creation drawer never invokes a model or alters Browse checkboxes; inference runs only when the user explicitly triggers the 3-item trial or Submit Batch Run.
+Clicking the button opens the creation drawer with scope loaded without invoking any model or altering Browse checkboxes; inference runs only when the user explicitly runs the 3-item trial or Submit Batch Run.
 
 **权限与空范围禁用说明 / Permissions and empty-scope disabled states**
 
-发起批量预标注需要数据集管理/执行权限及非空样本范围；无权限或当前筛选命中为 0 条时对应菜单项置灰并说明原因。
+发起批量预标注需要数据集管理/执行权限及非空样本范围；无权限或当前筛选命中为 0 条时按钮置灰并给出明确禁用原因。
 
-Launching a new pre-label run requires dataset management/run permission and a non-empty scope; otherwise the option is disabled with an inline reason.
+Launching batch pre-labeling requires dataset management/run permission and a non-empty scope; otherwise the button is disabled with a clear inline reason.
 
 **验收核对要点 / Acceptance checks**
 
-验收时确认数据浏览「AI 策展」下拉与多选操作条均只保留单一「发起批量预标注」入口，点击后直接拉起独立新建预标注抽屉并正确带入范围与模态默认任务。
+验收时确认数据浏览工具栏已移除「AI 策展」、直接展示独立「批量预标注」按钮且多选操作条保持单一「发起批量预标注」入口，点击即可带入范围拉起新建抽屉。
 
-Verify Browse AI Curation and the selection bar each expose only one New Pre-label Run entry, opening the standalone creation drawer with scope and modality defaults loaded.
+Verify Browse has no AI Curation dropdown, displays the standalone Pre-label button alongside a single New Pre-label Run action on the selection bar, and opens the creation drawer with scope pre-filled.
 
 **关联需求 / Related requirements**
 
 - PRE-CREATE-01 · 新建预标注任务独立抽屉与按模型范式动态配置 / Standalone Pre-label Drawer & Model-Paradigm Dynamic Config [触发目标 / Opens]：跳转至批量预标注并自动拉起独立「新建预标注任务」右侧抽屉。 / Opens the standalone New Pre-label Task drawer with the sample scope loaded.
 - PRE-TASK-01 · 批量预标注任务类型与按模态智能默认 / Pre-labeling Task Type & Modality-Aware Default [触发目标 / Opens]：按数据集模态自动默认选中对应的预标注任务类型。 / Automatically selects the modality-appropriate default pre-label task type.
-- BRW-BULK-01 · 选择跨页的全部命中样本 / Select matching samples across all pages [口径联动 / Related behavior]：若其他批量操作也要用全部命中项，请在浏览列表显式跨页全选。 / Explicitly select all matching pages in Browse to use them for other bulk actions.
+- BRW-MORE-TOOLS-01 · 数据浏览「更多工具」辅助菜单 / Browse Toolbar More Tools Menu [口径联动 / Related behavior]：随机抽取、构建向量索引与派生字段管理收纳于相邻的「更多工具」下拉。 / Random Sample, Build Vector Index, and Derived Fields live in the adjacent More Tools menu.
 
 ### BRW-ANNOTATED-01 · 按是否已有标注筛选 / Filter by annotation presence
 
@@ -15100,34 +15133,60 @@ Local upload intentionally omits split paths, Glob filters, regex/path-template 
 
 **关联需求 / Related requirements**
 
-- IMP-LOCAL-FORMATS · 查看本地上传支持格式与建议上限 / Check local upload formats and guidance [口径联动 / Related behavior]：选择原件前可展开核对支持的格式与建议单批上限。 / Expand supported formats and batch limits before picking files.
+- IMP-LOCAL-FORMATS · 本地上传数据组织方式、支持格式与体量建议 / Local upload organization patterns, supported formats & batch limits [口径联动 / Related behavior]：选择原件前可展开核对支持的格式与建议单批上限。 / Expand supported formats and batch limits before picking files.
 - IMP-COMPETITOR-01 · 行业数据上传对比与未来训练数据适配 / Industry upload comparison and future training-data fit [口径联动 / Related behavior]：对照 Hugging Face、Voxel51、Encord 上传机制与 Tars 双通道边界。 / Compare Hugging Face, Voxel51, and Encord upload paths against Tars’s two-channel design.
 - IMP-FILE-01 · 选择本地文件 / Choose local files [触发目标 / Opens]：选定文件或文件夹后直接进入 Step 2 核对预览与表头映射。 / Selecting files or a folder advances directly into Step 2 preview and inline header mapping.
 - IMP-CASE-YOLO · 数据导入：把图片和标签配成一条样本 / Worked example: import an image and its label as one item [口径联动 / Related behavior]：数据导入：把图片和标签配成一条样本 / Worked example: import an image and its label as one item
 
-### IMP-LOCAL-FORMATS · 查看本地上传支持格式与建议上限 / Check local upload formats and guidance
+### IMP-LOCAL-FORMATS · 本地上传数据组织方式、支持格式与体量建议 / Local upload organization patterns, supported formats & batch limits
 
 入口动作 / Entry action
 
+**客户上传指引定位与双区结构 / Customer upload guide purpose and two-block layout**
 
-展开后按通用表格与清单（Parquet / CSV / TSV / JSON / JSONL）、标准标注协议（COCO JSON / YOLO / CVAT XML / Label Studio JSON / 语义分割掩码双目录 images/+masks/）、行业专用格式（DICOM / NIfTI / LeRobot / MCAP / nuScenes / OpenLABEL）与媒体类型清晰列示。
+面向真实客户在上传前清晰说明「怎样组织数据可以直接上传」，展开面板分为「支持上传的 4 种数据组织方式」与「支持的高频格式与体量建议」两块结构化指引，帮助客户一次准备正确目录结构。
 
-Lists tables/manifests (Parquet, CSV, TSV, JSON, JSONL), standard annotation protocols (COCO JSON, YOLO, CVAT XML, Label Studio JSON, Segmentation Masks images/+masks/), industry formats (DICOM, NIfTI, LeRobot, MCAP, nuScenes, OpenLABEL), and media extensions.
+Provides real customers with clear pre-upload guidance organized into two structured sections—4 Ways to Organize Your Data and Supported Formats & Batch Limits—so batches parse cleanly on the first try.
 
+**支持上传的 4 种数据组织方式 / Four supported data organization patterns**
 
-打包容器（.zip / .tar / .tar.gz）在 Stage 0 自动单层拆箱，通用表与流式载体（Parquet / CSV / TSV / JSON / JSONL / WebDataset .tar）自动识别，均不放进数据格式下拉菜单。
+4 种常见组织方式覆盖：① 清单 / 表格 + 媒体文件（推荐，如 metadata.jsonl / manifest.csv / *.parquet 配合 images/、audio/）；② 标准标注数据集包（COCO JSON、YOLO、images/+masks/、CVAT XML、Label Studio JSON）；③ 纯媒体文件夹（无清单时支持单文件成条、一级子目录作分类标签或同子目录合并多视角）；④ 纯文本 / 对话结构化文件（messages JSONL、问答 CSV/Parquet、.txt / .md）。
 
-Archive containers (.zip, .tar, .tar.gz) unpack automatically in Stage 0 and generic table/stream carriers (Parquet, CSV, TSV, JSON, JSONL, WebDataset .tar) are recognized automatically—neither appears in the Data Format dropdown.
+Covers 4 practical data layouts: (1) Manifest/Table + Media (recommended: metadata.jsonl, manifest.csv, or *.parquet with images/ or audio/); (2) Standard Annotation Bundles (COCO JSON, YOLO, images/+masks/, CVAT XML, Label Studio JSON); (3) Plain Media Folders (one file per item, top-level subfolder as class label, or per-subfolder multi-view merge); (4) Text & Dialogue files (messages JSONL, Q&A CSV/Parquet, .txt, .md).
 
+**精简后的高频训练数据格式表 / Trimmed high-frequency training format list**
 
-本地上传建议单批 ≤ 2 GB 且 ≤ 5,000 文件，自动跳过系统隐藏垃圾文件；超大容量或多 TB 行业数据建议使用对象存储零拷贝接入或 CLI。
+高频格式表已精简去除低频冷门后缀：表格与清单保留 .parquet / .jsonl / .csv / .tsv / .json；图片仅保留 .jpg / .jpeg / .png / .webp（不含 .gif / .bmp / .tif / .tiff / .avif）；音频仅保留 .wav / .flac / .mp3 / .m4a（不含 .ogg / .aac）；视频仅保留 .mp4 / .mov / .webm（不含 .avi / .mkv）；文本/对话保留 .jsonl / .txt / .md。
 
-Recommended local limit is ≤ 2 GB and ≤ 5,000 files with automatic OS junk filtering; multi-GB or TB datasets should use zero-copy Object Storage or Tars CLI.
+Trims low-frequency formats to a focused training-data set: tables/manifests (.parquet, .jsonl, .csv, .tsv, .json), images (.jpg, .jpeg, .png, .webp only—excluding .gif/.bmp/.tif/.tiff/.avif), audio (.wav, .flac, .mp3, .m4a only—excluding .ogg/.aac), video (.mp4, .mov, .webm only—excluding .avi/.mkv), and text/dialogue (.jsonl, .txt, .md).
+
+**单层归档拆箱与系统垃圾过滤 / Single-layer archive unpacking and OS junk filtering**
+
+打包容器支持 .zip、.tar、.tar.gz 单层自动拆箱，自动跳过 __MACOSX 与 .DS_Store 等系统垃圾文件；打包容器与通用表格载体均由系统自动识别，不占用数据格式下拉菜单。
+
+Archive containers (.zip, .tar, .tar.gz) unpack automatically one level deep while skipping __MACOSX and .DS_Store; containers and generic tables are recognized automatically without cluttering the Data Format dropdown.
+
+**本地直传体量边界与云端/CLI 升级路径 / Local batch limits and Object Storage / CLI escalation**
+
+体量边界明确提示本地直传建议单批 ≤ 2 GB 且 ≤ 5,000 个文件；更大体量或持续增量同步建议改用「对象存储原位接入」或「Tars CLI / Python SDK」。
+
+States local upload limits clearly: recommended ≤ 2 GB and ≤ 5,000 files per batch, steering larger or continuous deliveries to zero-copy Object Storage or Tars CLI / Python SDK.
+
+**真实用户界面与内部竞品规格隔离 / Isolating real user UI from internal benchmark specs**
+
+真实用户界面中已彻底移除内部竞品调研跳转按钮（竞品对比与趋势分析仅保留在研发需求规格 IMP-COMPETITOR-01 中供内部评审查阅），保持上传面板专业克制。
+
+Removes internal competitor-comparison buttons from the real user upload interface—keeping benchmark comparisons strictly inside the internal spec IMP-COMPETITOR-01—so the customer UI stays clean and focused.
+
+**验收核对要点 / Acceptance checks**
+
+验收时在本地上传区展开「支持的格式与上传建议」，确认中英文与四套主题下 4 种组织方式排版清晰、无竞品对比按钮、无 .gif / .bmp / .tif / .avif / .ogg / .aac / .avi / .mkv 等已精简后缀且零横向溢出。
+
+Verify expanding Supported formats & upload guide across ZH/EN and all four themes shows the 4 organization cards cleanly, zero competitor-comparison button, none of the trimmed extensions, and zero horizontal overflow.
 
 **关联需求 / Related requirements**
 
 - IMP-FMT-01 · Stage 0–5 流水线与零二进制自动识别规则 / Stage 0–5 pipeline and zero-binary Auto-detect rules [口径联动 / Related behavior]：Stage 0 拆箱后的文件清单直接进入 Stage 1 零二进制轻量采样。 / Files extracted in Stage 0 flow directly into Stage 1 zero-binary lightweight sampling.
-- IMP-COMPETITOR-01 · 行业数据上传对比与未来训练数据适配 / Industry upload comparison and future training-data fit [口径联动 / Related behavior]：查看三家竞品行业数据上传对比与未来训练数据趋势适配。 / Inspect the three-competitor upload comparison and future training-data trend fit.
 - IMP-PLUGIN-01 · 行业格式、专用字段与最低可用查看器同步打穿契约 / End-to-end contract across industry formats, dedicated fields & domain viewers [口径联动 / Related behavior]：行业专用格式与专用字段及行业查看器保持统一契约。 / Industry formats align with dedicated field types and domain viewers under one contract.
 
 ### IMP-SRC-02 · 从数据库 SQL 查询导入 / Import via read-only SQL query
@@ -15231,7 +15290,7 @@ It connects local source selection to the raw file tree so format detection can 
 
 **关联需求 / Related requirements**
 
-- IMP-FMT-02 · 正交 3 组数据格式下拉与必需文件实时检查 / Orthogonal 3-group format dropdown & live required-file check [口径联动 / Related behavior]：进入 Step 2 后可随时在顶栏数据格式下拉中手动覆盖标准标注协议或显式直选行业格式。 / In Step 2, users can override standard protocols or explicitly pick any industry format from the top bar.
+- IMP-FMT-02 · 正交 3 组数据格式下拉与按需缺件告警 / Orthogonal 3-group format dropdown & on-demand missing-file alerts [口径联动 / Related behavior]：进入 Step 2 后可随时在顶栏数据格式下拉中手动覆盖标准标注协议或显式直选行业格式。 / In Step 2, users can override standard protocols or explicitly pick any industry format from the top bar.
 
 ### IMP-FILE-02 · 选择本地文件夹 / Choose a local folder
 
@@ -15285,9 +15344,9 @@ Stage 3 handles edge cases cleanly: 0%-hit sidecar tables (e.g., qa-summary.json
 
 **关联需求 / Related requirements**
 
-- IMP-FMT-02 · 正交 3 组数据格式下拉与必需文件实时检查 / Orthogonal 3-group format dropdown & live required-file check [口径联动 / Related behavior]：在 Step 2 顶栏可随时从 3 组正交下拉中覆盖标准标注协议或显式直选行业专用格式。 / Users can override standard protocols or explicitly select industry formats anytime from the Step 2 top bar.
+- IMP-FMT-02 · 正交 3 组数据格式下拉与按需缺件告警 / Orthogonal 3-group format dropdown & on-demand missing-file alerts [口径联动 / Related behavior]：在 Step 2 顶栏可随时从 3 组正交下拉中覆盖标准标注协议或显式直选行业专用格式。 / Users can override standard protocols or explicitly select industry formats anytime from the Step 2 top bar.
 
-### IMP-FMT-02 · 正交 3 组数据格式下拉与必需文件实时检查 / Orthogonal 3-group format dropdown & live required-file check
+### IMP-FMT-02 · 正交 3 组数据格式下拉与按需缺件告警 / Orthogonal 3-group format dropdown & on-demand missing-file alerts
 
 表单配置 / Form field
 
@@ -15299,15 +15358,15 @@ The dropdown contains exactly three orthogonal groups: Auto-detect, Standard Ann
 
 **用父目录作为类别 / Use parent folders as classes**
 
-本地上传与对象存储双通道展示完全一致的 3 组下拉；选中任一标准标注协议或行业格式后，顶部按需出现 1 行必需文件实时检查（✓/✗），本地选行业格式时同步提示大体积数据建议使用对象存储或 CLI。
+当「数据格式」处于自动识别且所有必选组件齐备、无歧义时，直接将识别出的格式名合并显示在右上角下拉框中（如「自动识别 · COCO JSON」/「Auto-detect · COCO JSON」），不再在预览表上方渲染多余的整行识别横条，让下方预览表立刻上移；仅当缺少必选组件（如 YOLO 缺 labels/、语义分割缺 masks/、清单缺主表）或存在识别歧义需要用户介入时，才渲染紧凑的缺件/异常告警条明确告知缺了什么以及如何处理。
 
-Both Local Upload and Object Storage share the exact same 3-group dropdown; selecting any standard or industry format shows a live single-line required-file checklist (✓/✗), plus a concise Object Storage / CLI hint when choosing an industry format locally.
+When Data format is set to Auto-detect and all required files are present without ambiguity, the detected format merges directly into the top-right dropdown label (e.g., Auto-detect · COCO JSON) and omits the redundant status strip above the preview table. A compact alert strip renders only when required components are missing (such as YOLO missing labels/ or masks missing masks/) or user disambiguation is needed.
 
 **更改后哪些结果要重做 / What must be recomputed**
 
-切换格式保留当前批次文件并即时重算前 5 行预览与表头字段映射，同步更新声明式 parse_spec 与底部 Python SDK 示例。
+切换格式或切换「新增数据 / 仅补充标注」保留当前批次文件并即时重算前 5 行预览、主键匹配与表头字段映射，表头类型胶囊紧跟字段名右侧，同步更新声明式 parse_spec 与底部 Python SDK 示例。
 
-Switching formats retains the loaded batch, immediately recomputes the 5-row preview and header mappings, and updates the declarative parse_spec and Python SDK snippet.
+Switching formats or toggling Add items / Append annotations retains the loaded batch, immediately recomputes the 5-row preview, match key, and inline header mappings (with type badges anchored beside each column name), and updates the declarative parse_spec and Python SDK snippet.
 
 **关联需求 / Related requirements**
 
@@ -15348,7 +15407,7 @@ When a table matches 1%–49% of co-located media paths, a top 2-choice bar lets
 
 **关联需求 / Related requirements**
 
-- IMP-FMT-02 · 正交 3 组数据格式下拉与必需文件实时检查 / Orthogonal 3-group format dropdown & live required-file check [口径联动 / Related behavior]：也可随时在顶栏数据格式下拉中手动指定协议格式。 / Users may also explicitly override the format in the top bar anytime.
+- IMP-FMT-02 · 正交 3 组数据格式下拉与按需缺件告警 / Orthogonal 3-group format dropdown & on-demand missing-file alerts [口径联动 / Related behavior]：也可随时在顶栏数据格式下拉中手动指定协议格式。 / Users may also explicitly override the format in the top bar anytime.
 
 ### IMP-RESET-AUTO · 恢复自动识别 / Restore Auto-detect
 
@@ -15401,7 +15460,7 @@ See Industry upload comparison and future training-data fit for the full three-l
 
 - IMP-ORGANIZE-01 · Step 2 确认预览与导入（1440×900 首屏直达） / Step 2 Preview & Import workspace (1440×900 above-the-fold) [口径联动 / Related behavior]：Step 2 预览表头直接标注 MedicalVolume、TimeSeries、PointCloud+Calib 专用字段徽章。 / Step 2 table headers highlight MedicalVolume, TimeSeries, and PointCloud+Calib badges directly.
 - IMP-COMPETITOR-01 · 行业数据上传对比与未来训练数据适配 / Industry upload comparison and future training-data fit [口径联动 / Related behavior]：核对 Hugging Face、Voxel51、Encord 三家行业上传机制与 Tars 方案。 / Review the three-layer comparison across Hugging Face, Voxel51, Encord, and Tars.
-- IMP-LOCAL-FORMATS · 查看本地上传支持格式与建议上限 / Check local upload formats and guidance [上游数据 / Data source]：上传区与对象存储通道提供完全一致的格式入口。 / Local and Object Storage channels expose the same format picker.
+- IMP-LOCAL-FORMATS · 本地上传数据组织方式、支持格式与体量建议 / Local upload organization patterns, supported formats & batch limits [上游数据 / Data source]：上传区与对象存储通道提供完全一致的格式入口。 / Local and Object Storage channels expose the same format picker.
 
 ### IMP-COMPETITOR-01 · 行业数据上传对比与未来训练数据适配 / Industry upload comparison and future training-data fit
 
@@ -15451,7 +15510,7 @@ Acceptance & handoff contract: every batch traces to source paths, pinned versio
 
 **关联需求 / Related requirements**
 
-- IMP-LOCAL-FORMATS · 查看本地上传支持格式与建议上限 / Check local upload formats and guidance [口径联动 / Related behavior]：打开本地上传支持格式与建议上限。 / Open local upload formats and limits.
+- IMP-LOCAL-FORMATS · 本地上传数据组织方式、支持格式与体量建议 / Local upload organization patterns, supported formats & batch limits [口径联动 / Related behavior]：打开本地上传支持格式与建议上限。 / Open local upload formats and limits.
 - IMP-SRC-03 · 从对象存储原位接入 / Import from object storage (zero-copy) [上游数据 / Data source]：查看对象存储原位接入。 / Open zero-copy object storage intake.
 
 ### CAN-POINT-01 · 在画布上定位一条样本 / Inspect a plotted sample
@@ -21475,11 +21534,11 @@ Opening the Pre-labeling tab automatically selects the best-fit default task by 
 
 Users can switch to any other task supported by the active subset fields. Switching refreshes default input fields, compatible models, and output settings while clearing stale trial previews to prevent mismatched submissions.
 
-**数据浏览 AI 策展统一预选入口 / Unified pre-selected entry from Browse AI Curation**
+**数据浏览独立批量预标注入口 / Standalone Pre-label entry from Browse toolbar**
 
-从数据浏览工具栏「AI 策展」或勾选样本操作栏点击单一入口「发起批量预标注」时，自动弹出独立的「新建预标注任务」右侧抽屉，带入当前筛选或勾选样本范围并按模态默认选中对应任务类型。
+从数据浏览工具栏独立「批量预标注」按钮或勾选样本操作栏点击单一入口「发起批量预标注」时，自动弹出独立的「新建预标注任务」右侧抽屉，带入当前筛选或勾选样本范围并按模态默认选中对应任务类型。
 
-Clicking the single New Pre-label Run entry in Browse AI Curation or the selection action bar opens the standalone New Pre-label Task drawer with the checked or filtered scope and modality-default task loaded.
+Clicking the standalone Pre-label button in the Browse toolbar or the single New Pre-label Run entry on the selection bar opens the standalone New Pre-label Task drawer with the checked or filtered scope and modality-default task loaded.
 
 **支持多模态与多字段组合送入 / Multimodal and multi-field input composition**
 
@@ -21880,21 +21939,21 @@ Confirmed in official docs: Labelbox Foundry manages batch pre-labeling via Batc
 
 **列表字段、状态筛选与产出摘要 / Table columns, status filters, and output summaries**
 
-列表列示任务名称与 Job ID、任务类型徽标、冻结数据版本与范围、模型与输出列名、进度与产出摘要（成功/失败或质量打分均分与待复核分布）、状态与创建时间，以及「查看结果 / 浏览样本 / 重试失败」操作，支持关键词、任务类型与状态筛选。
+列表列示任务名称与 Job ID、任务类型徽标、冻结数据版本与范围、模型与输出列名、进度与产出摘要（成功/失败或质量打分均分与待复核分布）、状态与创建时间，以及紧凑的「查看详情」「统计分析」（失败批次附「重试」）行操作；顶栏在「新建预标注任务」左侧提供「标注统计分析」二级入口，并支持关键词、任务类型与状态筛选。
 
-Rows show task name and Job ID, task type badge, locked scope, model and output layer, progress and output summary (success/fail or scoring mean/review split), status and timestamp, plus View Results, Browse, and Retry actions with search and filters.
+Rows show task name and Job ID, task type badge, locked scope, model and output layer, progress and output summary (success/fail or scoring mean/review split), status and timestamp, plus compact Details, Analytics (and Retry on partial failures) row actions. The header places an Annotation Analytics button beside New Pre-label Task along with search and filters.
 
 **禁止在列表页内嵌配置大表单 / Keeping creation forms out of the run list**
 
-列表页上方与下方严禁内嵌预标注配置表单；提交新任务后抽屉自动关闭，新 Run 立即插入列表顶部并伴随简洁的完成回执横幅。
+列表页上方与下方严禁内嵌预标注配置表单；点击任意行的「统计分析」或顶栏「标注统计分析」可携带对应 Job ID 直接进入标注结果分析页，提交新任务后抽屉自动关闭并置顶插入新记录。
 
-No configuration form is embedded above or below the run table; submitting a new run closes the drawer cleanly and prepends the run to the list with a compact receipt banner.
+No configuration form is embedded above or below the run table. Clicking row Analytics or header Annotation Analytics jumps directly into Annotation Analytics for that Job ID; submitting a new run closes the drawer cleanly and prepends the run to the list.
 
 **跨页面发起预标注的统一承接 / Handling incoming deep links from Browse and Flywheel**
 
-从数据浏览「AI 策展 → 发起批量预标注」、浏览多选条或业务飞轮第 3 步带参跳入时，页面切至「批量预标注」并自动弹出独立「新建预标注任务」侧边抽屉，预填来源范围与对应模态默认任务类型。
+从数据浏览工具栏独立「批量预标注」按钮、浏览多选条或业务飞轮带参跳入时，页面切至「批量预标注」并自动弹出独立「新建预标注任务」侧边抽屉，预填来源范围与对应模态默认任务类型。
 
-Deep links from Browse AI Curation (New Pre-label Run), Browse selection bar, or Flywheel Step 3 open the Pre-labeling tab and automatically open the standalone New Pre-label Task drawer with scope and modality defaults loaded.
+Deep links from the standalone Pre-label button in the Browse toolbar, Browse selection bar, or Flywheel open the Pre-labeling tab and automatically launch the standalone New Pre-label Task drawer with scope and modality defaults loaded.
 
 **失败批次原地重试与全局任务联动 / In-place retry and Workspace Jobs sync**
 
@@ -21911,7 +21970,8 @@ Verify clicking the Pre-labeling tab directly on Road, Support, and ASR datasets
 **关联需求 / Related requirements**
 
 - PRE-CREATE-01 · 新建预标注任务独立抽屉与按模型范式动态配置 / Standalone Pre-label Drawer & Model-Paradigm Dynamic Config [触发目标 / Opens]：点击「新建预标注任务」打开独立右侧创建抽屉。 / Click New Pre-label Task to open the standalone creation drawer.
-- PRE-DETAIL-01 · 单次预标注运行详情页（Run Detail Inspector） / Single Pre-label Run Detail Inspector [触发目标 / Opens]：点击任意批次行或「查看结果」进入单次运行详情页。 / Click any run row or View Results to open the Run Detail Inspector.
+- PRE-DETAIL-01 · 单次预标注运行详情页（精简去重） / Single Pre-label Run Detail Inspector (Deduplicated) [触发目标 / Opens]：点击任意批次行或「查看详情」进入单次运行详情页。 / Click any run row or Details to open the Run Detail Inspector.
+- PRE-STATS-ENTRY-01 · 预标注统计与标注结果分析显性入口 / Explicit Pre-labeling Annotation Analytics Entries [触发目标 / Opens]：点击顶栏「标注统计分析」或行内「统计分析」直达标注结果分析页。 / Click header Annotation Analytics or row Analytics to inspect annotation distributions.
 
 ### PRE-CREATE-01 · 新建预标注任务独立抽屉与按模型范式动态配置 / Standalone Pre-label Drawer & Model-Paradigm Dynamic Config
 
@@ -21919,9 +21979,9 @@ Verify clicking the Pre-labeling tab directly on Road, Support, and ASR datasets
 
 **独立新建预标注抽屉定位 / Standalone pre-label creation drawer purpose**
 
-点击「新建预标注任务」或从数据浏览「AI 策展 → 发起批量预标注」发起时，弹出独立的实底不透明右侧抽屉承载范围、模型、任务参数配置与 3 条实时试跑。
+点击「新建预标注任务」或从数据浏览工具栏独立「批量预标注」按钮发起时，弹出独立的实底不透明右侧抽屉承载范围、模型、任务参数配置与 3 条实时试跑。
 
-Clicking New Pre-label Task or Browse AI Curation → New Pre-label Run opens a standalone solid-opaque slide-over drawer for scope, model, task settings, and 3-item live trial.
+Clicking New Pre-label Task or the standalone Pre-label button in the Browse toolbar opens a standalone solid-opaque slide-over drawer for scope, model, task settings, and 3-item live trial.
 
 **按模型范式动态切换配置区规则 / Model-paradigm-driven Step 02 configuration rules**
 
@@ -21931,9 +21991,9 @@ Step 02 adapts dynamically to Model Paradigm × Task Type instead of showing a u
 
 **闭集检测与 ASR 严禁出现 Prompt 框 / Zero Prompt box for closed-set YOLO and ASR models**
 
-闭集目标检测/分割模型（如 YOLO26-L / YOLO26-N / YOLO26-Seg）只展示「本体映射与置信度阈值」（写回列名、目标本体版本、类别映射与置信度阈值），严禁出现 Prompt 框；语音转写 ASR 模型（Paraformer-VAD / Qwen3-ASR / Whisper / Deepgram）只展示「转写与说话人分离设置」（写回列名、语种识别、时间戳粒度与说话人分离开关），同样严禁出现 Prompt 框。
+闭集目标检测/分割模型（如 YOLO26-L / YOLO26-N / YOLO26-Seg）只展示「本体映射与置信度阈值」（写回列名、目标本体版本、可交互类别映射配置表与置信度阈值），严禁出现 Prompt 框；语音转写 ASR 模型（Paraformer-VAD / Qwen3-ASR / Whisper / Deepgram）只展示「转写与说话人分离设置」（写回列名、语种识别、时间戳粒度与说话人分离开关），同样严禁出现 Prompt 框。
 
-Closed-set detectors/segmenters (YOLO26-L, YOLO26-N, YOLO26-Seg) render only Ontology Mapping & Confidence Threshold with zero Prompt box; ASR models (Paraformer-VAD, Qwen3-ASR, Whisper, Deepgram) render only Transcription & Diarization Settings with zero Prompt box.
+Closed-set detectors/segmenters (YOLO26-L, YOLO26-N, YOLO26-Seg) render only Ontology Mapping & Confidence Threshold (including an interactive class mapping table) with zero Prompt box; ASR models (Paraformer-VAD, Qwen3-ASR, Whisper, Deepgram) render only Transcription & Diarization Settings with zero Prompt box.
 
 **开放词表视觉与 LLM/VLM 的精准表单 / Tailored forms for open-vocab vision and LLM/VLM**
 
@@ -21943,78 +22003,234 @@ Open-vocabulary vision models (SAM 3 / GroundingDINO) render Target Classes & Co
 
 **3 条实时试跑与参数变动失效机制 / Live 3-item trial and stale-receipt invalidation**
 
-所有模型范式在提交全量前均支持「试跑 3 条样本」实时核对输出预览；修改模型、输入字段、阈值、类别词或 Prompt 后旧试跑回执自动失效。
+所有模型范式在提交全量前均支持「试跑 3 条样本」实时核对输出预览；修改模型、输入字段、类别映射、阈值、类别词或 Prompt 后旧试跑回执自动失效。
 
-Every paradigm supports a live 3-item trial before batch submission; changing model, inputs, thresholds, classes, or Prompt invalidates prior trial receipts automatically.
+Every paradigm supports a live 3-item trial before batch submission; changing model, inputs, class mappings, thresholds, classes, or Prompt invalidates prior trial receipts automatically.
 
 **提交后关闭抽屉并立即插入列表顶部 / Closing drawer and prepending run to clean list**
 
-提交全量运行后抽屉自动关闭，新批次立即写入纯净运行列表顶部与全局「任务监控」，结果写回标准结果层且不修改原样本与人工真值。
+提交全量运行后抽屉自动关闭，新批次立即写入纯净运行列表顶部与全局「任务监控」，并将用户确认的类别映射快照等配置真实落库，不修改原样本与人工真值。
 
-Submitting the batch closes the drawer cleanly, prepends the run to the clean list and Workspace Jobs, and writes back the output layer without altering source rows or ground truth.
+Submitting the batch closes the drawer cleanly, prepends the run to the clean list and Workspace Jobs, and persists the confirmed class mapping snapshot without altering source rows or ground truth.
 
 **四主题实底与验收核对要点 / Opaque four-theme drawer and acceptance checks**
 
-抽屉在 1440×900 中英文与四套主题下实底不透明且无冗余 PRD 防御性文案。验收时分别截图确认 YOLO 抽屉零 Prompt、ASR 抽屉零 Prompt、LLM 质量打分抽屉含 Prompt 与 Rubric。
+抽屉在 1440×900 中英文与四套主题下实底不透明且无冗余文案。验收时核对闭集视觉零 Prompt 且可交互修改类别映射、ASR 零 Prompt、LLM 质量打分含 Prompt 与 Rubric。
 
-Verify the drawer stays opaque across all four themes without PRD meta-copy, and screenshot YOLO (zero Prompt), ASR (zero Prompt), and LLM Quality Scoring (Prompt + Rubric) states.
+Verify the drawer stays opaque across all four themes, with zero Prompt and editable class mapping on closed-set vision, zero Prompt on ASR, and Prompt + Rubric on LLM Quality Scoring.
 
 **关联需求 / Related requirements**
 
-- PRE-RUNLIST-01 · 批量预标注运行记录列表（Run-First） / Batch Pre-labeling Runs List (Run-First) [上游数据 / Data source]：由批量预标注列表页主按钮或数据浏览 AI 策展触发。 / Opened from the Pre-labeling list CTA or Browse AI Curation.
+- PRE-RUNLIST-01 · 批量预标注运行记录列表（Run-First） / Batch Pre-labeling Runs List (Run-First) [上游数据 / Data source]：由批量预标注列表页主按钮或数据浏览独立「批量预标注」按钮触发。 / Opened from the Pre-labeling list CTA or standalone Browse Pre-label button.
+- PRE-CLASSMAP-01 · 闭集视觉类别映射交互配置表 / Interactive Closed-Set Vision Class Mapping Table [触发目标 / Opens]：闭集检测/分割模型在 Step 02 提供可交互类别映射配置表。 / Closed-set vision models provide an interactive class mapping table in Step 02.
 - PRE-TRIAL-01 · 在固定配置上预览预标注样本结果 / Preview pre-label outputs for the current configuration [触发目标 / Opens]：在抽屉内先试跑 3 条样本核对产出结构。 / Run the 3-item live trial inside the drawer before submitting.
-- PRE-DETAIL-01 · 单次预标注运行详情页（Run Detail Inspector） / Single Pre-label Run Detail Inspector [触发目标 / Opens]：提交后可从回执或列表进入单次运行详情页。 / Inspect the completed run from the receipt or list row.
+- PRE-DETAIL-01 · 单次预标注运行详情页（精简去重） / Single Pre-label Run Detail Inspector (Deduplicated) [触发目标 / Opens]：提交后可从回执或列表进入单次运行详情页。 / Inspect the completed run from the receipt or list row.
 
-### PRE-DETAIL-01 · 单次预标注运行详情页（Run Detail Inspector） / Single Pre-label Run Detail Inspector
+### PRE-DETAIL-01 · 单次预标注运行详情页（精简去重） / Single Pre-label Run Detail Inspector (Deduplicated)
 
 核心业务流 / Workflow
 
 **单次预标注运行详情页定位 / Single pre-label run detail inspector purpose**
 
-点击预标注运行列表任意一条记录后进入该次运行的专属详情页，集中查看冻结配置、产出统计、抽样输出与下游流转入口，顶部提供「返回预标注列表」。
+点击预标注运行列表任意一条记录后进入该次运行的专属详情页，聚焦运行元数据、类别映射配置快照、产出统计 KPI 与失败成员诊断，顶部提供「返回预标注列表」，全页每个动作严格只出现一次。
 
-Clicking any Pre-label run opens its Run Detail Inspector with Back to Pre-label Runs, locked metadata, output KPIs, sampled previews, and downstream handoffs.
+Clicking any Pre-label run opens its Run Detail Inspector focused on locked metadata, persisted class mapping snapshot, output KPIs, and failure diagnostics, with Back to Pre-label Runs and every action appearing strictly once.
 
-**运行元数据胶囊与锁定范围展示 / Run metadata capsules and locked scope display**
+**运行元数据胶囊与类别映射快照 / Run metadata capsules and class mapping snapshot**
 
-运行元数据条固定展示 Job ID、任务类型、模型与端点、冻结数据版本与范围、输出列名/结果层、输入字段与创建时间，确保每批预标注结果可追溯。
+运行元数据条固定展示 Job ID、任务类型、模型与端点、冻结数据版本与范围、输出列名/结果层、输入字段与创建时间；闭集视觉批次同步展示已提交的类别映射配置快照（含已映射与已忽略类别明细），确保完整可追溯。
 
-The metadata strip pins Job ID, task type, model and endpoint, locked version/subset/split/count, output column/layer, input fields, and creation time for full traceability.
+The metadata strip pins Job ID, task type, model and endpoint, locked version/subset/split/count, output column/layer, input fields, and creation time; closed-set vision runs also display the persisted class mapping snapshot (mapped and ignored classes) for auditability.
 
-**产出概览指标与抽样预览卡 / Output overview metrics and sampled output cards**
+**顶栏去重后的三项主操作 / Deduplicated three primary header actions**
 
-产出概览卡汇总覆盖条数、成功产出与失败条数，质量打分批次额外展示平均分与达标/待复核分布；下方抽样产出预览卡直观呈现 3 条代表性样本的检测框、转写片段或评分与扣分理由。
+顶栏右侧仅保留三项去重后的主操作：「查看统计分析」直达带入当前 Job ID 的标注结果分析页、「在数据浏览中查看结果」打开该批样本、「用此结果新建模型评估」作为主按钮一键衔接评估抽屉，不再出现重复的中间「下游衔接」卡片。
 
-Overview KPIs summarize covered, succeeded, and failed counts (plus mean score and pass/review split for Quality Scoring), followed by 3 sampled output preview cards.
+The top bar keeps strictly three deduplicated primary actions: Annotation Analytics (deep-linking by Job ID), View in Browse, and New Evaluation from Run (primary CTA), eliminating the redundant middle Next Steps card.
 
-**失败成员诊断与一键重试恢复 / Failure diagnostics and one-click retry recovery**
+**失败成员诊断、异常下钻与单入口重试 / Failure diagnostics, anomaly drill-down, and single retry**
 
-当批次存在失败或结构校验异常成员时，详情页展开失败成员诊断表并提供「重试失败成员」按钮，点击即可原地重试恢复并刷新成功计数。
+当批次存在失败或结构校验异常成员时，底部「失败成员诊断」卡片集中展示逐条失败样本与原因，并在该卡片标题栏右侧唯一提供「下钻空结果 / 异常样本」与「重试失败成员 (N)」，顶栏不再重复放置重试按钮。
 
-When failed or invalid items exist, a Failure Diagnostics table and Retry Failed Items button recover transient errors in place and update counts.
+When failed or invalid items exist, the bottom Failure Diagnostics card lists per-sample failure reasons and places Review Empty / Failed and Retry Failed (N) exclusively in its card header, removing duplicate retry buttons from the top bar.
 
-**在数据浏览查看结果与低分下钻 / Viewing results in Browse and low-score drill-down**
+**零失败运行态与精简聚焦布局 / Clean zero-failure state and focused layout**
 
-下游衔接栏提供「在数据浏览中查看结果」与「下钻低分 / 待复核样本」（质量打分或异常/空结果样本），点击直接带入精确样本 ID 筛选条件跳转数据浏览复核。
+详情页已移除冗余的「抽样产出预览」区块，当全部样本执行成功（失败数为 0）时，底部呈现简洁的无异常确认条，并在存在待复核低分或有效空结果时提供唯一一次下钻入口。
 
-The Next Steps bar links to View Results in Browse and Review Low / Borderline (or Empty / Failed), applying exact ID filters in Browse.
+The redundant Sampled Output Preview section is removed. When zero failures occur, the bottom area displays a concise all-succeeded confirmation with a single drill-down action if low-score or valid-empty samples exist.
 
-**下游衔接至模型评估闭环 / Downstream handoff into Model Evaluation**
+**下游衔接至标注统计分析与模型评估 / Downstream handoff to Annotation Analytics and Evaluation**
 
-详情页右上角与下游衔接栏均提供主动作「用此结果新建模型评估」，一键跳转模型评估并自动拉起新建评估抽屉，预选本批产出作为预测来源列。
+成员可通过右上角「查看统计分析」继续深入核对类别分布、置信度直方图与样本明细，或在「用此结果新建模型评估」中复用本批产出层开展定量评估，全程零重复推理。
 
-Both the header and Next Steps bar provide New Evaluation with This Result, jumping to Model Evaluation and opening the creation drawer pre-populated with this run’s output.
+Members can continue directly into Annotation Analytics for class and confidence distributions or launch Model Evaluation from the persisted output layer with zero duplicate inference.
 
 **验收核对要点 / Acceptance checks**
 
-验收时点进客服质量打分、道路检测与语音转写运行详情，确认元数据、抽样卡片、失败重试及「用此结果新建模型评估」衔接流畅无报错。
+验收时打开道路集 PRE-ROAD-001 详情页，确认页面无「抽样产出预览」、「用此结果新建模型评估」计数严格等于 1、「重试失败成员」计数严格等于 1，且右上角「查看统计分析」可携带 PRE-ROAD-001 顺利进入标注结果分析页。
 
-Verify Run Detail pages across Support scoring, Road detection, and ASR runs render metadata, previews, failure retry, and the Evaluation handoff cleanly.
+Verify PRE-ROAD-001 detail view has no Sampled Output Preview, exactly 1 New Evaluation from Run button, exactly 1 Retry Failed button, and a working Annotation Analytics link carrying PRE-ROAD-001.
 
 **关联需求 / Related requirements**
 
 - PRE-RUNLIST-01 · 批量预标注运行记录列表（Run-First） / Batch Pre-labeling Runs List (Run-First) [触发目标 / Opens]：点击左上角「返回预标注列表」回到纯净运行列表。 / Click Back to Pre-label Runs to return to the run list.
-- PRE-TO-EVAL-01 · 用预标注结果一键新建模型评估 / New Evaluation from Pre-label Run Output [触发目标 / Opens]：点击「用此结果新建模型评估」无缝接通预标注到评估闭环。 / Click New Evaluation with This Result to bridge into Model Evaluation.
+- PRE-STATS-ENTRY-01 · 预标注统计与标注结果分析显性入口 / Explicit Pre-labeling Annotation Analytics Entries [触发目标 / Opens]：点击右上角「查看统计分析」携带当前 Job ID 进入标注结果分析页。 / Click Annotation Analytics to inspect distributions for this Job ID.
+- PRE-TO-EVAL-01 · 用预标注结果一键新建模型评估 / New Evaluation from Pre-label Run Output [触发目标 / Opens]：点击「用此结果新建模型评估」无缝接通预标注到评估闭环。 / Click New Evaluation from Run to bridge into Model Evaluation.
+
+### PRE-CLASSMAP-01 · 闭集视觉类别映射交互配置表 / Interactive Closed-Set Vision Class Mapping Table
+
+表单配置 / Form field
+
+**闭集视觉类别映射配置表定位 / Closed-set vision class mapping table purpose**
+
+在闭集视觉预标注（YOLO26-L / YOLO26-N 目标检测与 YOLO26-Seg 实例分割）的 Step 02 中，将只读类别胶囊升级为可交互的「模型输出 → 目标本体」映射配置表，让成员自主决定每个模型原生输出类别写入哪个目标本体类或显式忽略。
+
+Upgrade Step 02 of closed-set vision pre-labeling (YOLO26-L, YOLO26-N, YOLO26-Seg) from read-only pills to an interactive Model Output → Target Ontology mapping table so members control exactly how each native model class maps or gets skipped.
+
+**同名对齐、多对一合并与显式忽略 / Exact match, many-to-one merge, and explicit ignore**
+
+左侧固定列出所选模型原生输出类别（例如检测模型输出 car、truck、bus、person、traffic_light、bicycle，分割模型输出 car、person、bus、bicycle），真实覆盖三类常见场景：同名自动对齐（car → 车辆 car）、多对一合并（truck / bus → 车辆 car）与显式忽略（bicycle → 忽略（不写入））。
+
+The left column lists the model’s native output classes (e.g. car, truck, bus, person, traffic_light, bicycle for detection; car, person, bus, bicycle for segmentation), supporting exact auto-alignment, many-to-one merges (truck/bus → car), and explicit ignores (bicycle → Ignore).
+
+**目标本体下拉与一键同名自动匹配 / Target ontology dropdowns and one-click auto-match**
+
+右侧每行提供目标本体下拉选择器，选项完整包含当前目标本体版本的全部兼容类别及「忽略（不写入）」；顶部实时显示计数摘要（如「已映射 5 / 6 类 · 忽略 1 类」）并提供「一键同名自动匹配」按钮快速重置默认映射。
+
+Each row pairs a target ontology dropdown containing every compatible ontology class plus Ignore (Do not write). The header displays a live count summary (e.g., 5 / 6 mapped · 1 ignored) alongside an Auto-match by name reset button.
+
+**切换目标本体版本时的自动重匹配 / Automatic re-matching on ontology version switch**
+
+切换「目标本体版本」或推理模型时，系统自动按新本体重新执行一次同名与语义默认匹配，同时保留成员对任意行手动覆写映射的自由度。
+
+Switching the target ontology version or inference model automatically runs a fresh default auto-match for the new ontology while letting users manually override any row.
+
+**配置快照持久化与详情页回看 / Persisted mapping snapshot and detail inspection**
+
+提交批量预标注时，用户确认的类别映射摘要与逐类规则真实写入本次运行的配置快照，未映射的「忽略」类不会写入结果层，且可在运行详情页完整回看映射快照。
+
+Submitting the batch persists the confirmed class mapping rules and summary in the run snapshot, excludes ignored model classes from written outputs, and exposes the mapping snapshot in Run Detail.
+
+**零映射阻断与试跑回执联动失效 / Zero-mapping guard and trial receipt invalidation**
+
+若成员将全部模型输出类别均设为「忽略（不写入）」，校验会阻断试跑与提交并提示至少保留一个映射类别；修改任意行的目标类别或点击一键自动匹配都会使既有 3 条试跑回执失效，确保试跑预览与最终映射严格一致。
+
+Setting every model class to Ignore blocks trial and submission with a clear validation message; editing any mapping row or running Auto-match immediately invalidates prior 3-item trial receipts.
+
+**零 Prompt 框与多主题双语验收要点 / Zero Prompt box and four-theme bilingual checks**
+
+闭集视觉配置区始终保持零 Prompt 文本框；验收时在道路集分别测试目标检测与实例分割：将某类改为忽略、将某类改映射到其他目标类、再点击「一键同名自动匹配」恢复，并核对中英文四主题零混杂、零溢出。
+
+Closed-set vision maintains zero Prompt textareas. Verify on Road Detection and Segmentation by setting a class to Ignore, remapping another class, clicking Auto-match by name to restore defaults, and checking ZH/EN across themes.
+
+**关联需求 / Related requirements**
+
+- PRE-CREATE-01 · 新建预标注任务独立抽屉与按模型范式动态配置 / Standalone Pre-label Drawer & Model-Paradigm Dynamic Config [上游数据 / Data source]：内嵌于闭集视觉预标注创建抽屉的 Step 02。 / Embedded in Step 02 of the closed-set vision pre-labeling drawer.
+- PRE-DETAIL-01 · 单次预标注运行详情页（精简去重） / Single Pre-label Run Detail Inspector (Deduplicated) [触发目标 / Opens]：提交后映射快照可在单次预标注运行详情页中查看。 / Persisted mapping snapshots are inspectable in Run Detail.
+
+### PRE-STATS-ENTRY-01 · 预标注统计与标注结果分析显性入口 / Explicit Pre-labeling Annotation Analytics Entries
+
+入口动作 / Entry action
+
+**预标注统计与标注结果分析显性入口 / Explicit Annotation Analytics entry points**
+
+为确保 Run-First 架构下成员能够一键核查预标注产出分布、置信度区间与异常覆盖，在「批量预标注」列表页与单次运行详情页同时恢复显性的标注结果分析入口。
+
+Restore explicit Annotation Analytics entries on both the Run-First Pre-labeling list and Run Detail pages so members can inspect class distributions, confidence histograms, and failure coverage in one click.
+
+**列表顶栏、行级操作与详情页三处衔接 / List header, row action, and run detail handoffs**
+
+列表页顶栏在「新建预标注任务」左侧提供「标注统计分析」轻量二级按钮，同时每行操作区提供紧凑的「查看详情」与「统计分析」按钮；单次运行详情页顶栏右侧提供「查看统计分析」按钮。
+
+The Pre-labeling list places an Annotation Analytics button left of New Pre-label Task plus compact Details and Analytics row buttons; Run Detail includes Annotation Analytics in its top-right action bar.
+
+**携带 Job ID 直达与返回导航闭环 / Direct Job ID deep-linking and return loop**
+
+点击任意行的「统计分析」或详情页「查看统计分析」均携带该次运行的 Job ID（layer 参数）直达标注结果分析页并自动定位对应来源，分析页左上角提供「← 返回预标注」形成双向导航闭环。
+
+Clicking row Analytics or detail Annotation Analytics passes that run’s Job ID (layer parameter) to open Annotation Analytics directly on that run, paired with a ← Back to Pre-labeling return link.
+
+**四主题语义令牌与深色对比度保障 / Four-theme semantic tokens and dark-mode contrast**
+
+标注结果分析页及其顶部的运行覆盖摘要卡、筛选栏、表格、统计柱图与失败排障区块全面采用 Tars 语义主题令牌，确保在 Carbon 深色、Titanium 深色、Swiss 画廊浅色与 Nordic 冰川浅色四套主题下文字与背景均达到清晰可读对比度，彻底杜绝白底白字或浅灰失真。
+
+Annotation Analytics—including its top run-evidence card, filter strip, sample table, distribution charts, and failure diagnostics—uses Tars semantic theme tokens exclusively so Carbon dark, Titanium dark, Swiss light, and Nordic light all maintain high-contrast readability without white-on-white artifacts.
+
+**运行统计范围切换与样本明细复核 / Run scope switching and sample detail review**
+
+分析页支持在「本次运行」与「与当前列表交集」间切换统计范围、勾选「仅看失败项」排查异常样本，并将命中的类别或置信度切片一键带回数据浏览逐条核验。
+
+Analytics supports switching scope between This run and Current list intersection, toggling Failed items only, and sending matching class or confidence slices back to Browse for item inspection.
+
+**只读统计不重跑推理与权限边界 / Read-only analytics without re-inference and permissions**
+
+进入标注结果分析仅读取已持久化的运行快照与标注结果层，绝不重新触发模型推理或修改原数据；具备数据集读取权限的成员均可查阅统计并导出统计 JSON 或实例明细 JSONL。
+
+Opening Annotation Analytics reads persisted run snapshots only without triggering inference or mutating data; dataset readers can inspect metrics and export JSON/JSONL reports.
+
+**验收核对要点 / Acceptance checks**
+
+验收时分别从道路集预标注列表与 PRE-ROAD-001 详情页点击进入标注结果分析，在 4 套主题 × 中英文 1440×900 下核对顶部卡片背景与文字对比度清晰、无中英混杂、零横向溢出且零控制台报错。
+
+Verify entering Annotation Analytics from both the Pre-labeling list and PRE-ROAD-001 detail across all 4 themes × ZH/EN at 1440×900 with crisp dark/light contrast, zero language mixing, zero horizontal overflow, and zero console errors.
+
+**关联需求 / Related requirements**
+
+- PRE-RUNLIST-01 · 批量预标注运行记录列表（Run-First） / Batch Pre-labeling Runs List (Run-First) [上游数据 / Data source]：由批量预标注列表页顶栏与行级「统计分析」按钮触发。 / Triggered from the Pre-labeling list header and row Analytics actions.
+- PRE-DETAIL-01 · 单次预标注运行详情页（精简去重） / Single Pre-label Run Detail Inspector (Deduplicated) [上游数据 / Data source]：由单次预标注运行详情页顶栏「查看统计分析」按钮触发。 / Triggered from the Run Detail header Annotation Analytics button.
+- RUN-LAYER-01 · 从结果分析返回预标注记录 / Return to the pre-label ledger [触发目标 / Opens]：分析页左上角提供「← 返回预标注」回到运行列表。 / Returns cleanly to the Pre-labeling list via ← Back to Pre-labeling.
+
+### BRW-MORE-TOOLS-01 · 数据浏览「更多工具」辅助菜单 / Browse Toolbar More Tools Menu
+
+入口动作 / Entry action
+
+**数据浏览「更多工具」辅助菜单定位 / Browse More Tools secondary menu purpose**
+
+按方案 B 重组数据浏览工具栏：移除原先语义模糊的「AI 策展」下拉，将高频的「批量预标注」提为工具栏独立按钮，并新增「更多工具」下拉统一收纳三项低频但实用的数据辅助操作。
+
+Reorganize the Browse toolbar under Plan B: retire the ambiguous AI Curation dropdown, promote Batch Pre-labeling to a standalone toolbar button, and introduce More Tools for three focused utility actions.
+
+**方案 B 工具栏职责边界与去冗收纳 / Plan B toolbar division and clutter removal**
+
+工具栏职责划分清晰互斥：「批量预标注」直达新建预标注抽屉，「质量与去重」专注数据质量扫描与去重两项数据体检，「更多工具」收纳抽样、索引构建与派生字段管理，不再把标注分析错放在质量与去重下。
+
+Toolbar responsibilities stay strictly orthogonal: standalone Pre-label launches batch pre-labeling, Quality & Dedup focuses strictly on Quality Scan & PII Redaction and Duplicate Detection & Dedup, and More Tools holds sampling, indexing, and derived fields.
+
+**随机抽取跨页无偏抽样入口 / Cross-page unbiased Random Sample entry**
+
+「随机抽取」打开跨页无偏抽样弹窗，允许按固定条数或百分比从当前完整筛选命中集中随机选中样本，并支持在底部多选条一键撤销本次抽取。
+
+Random Sample opens the cross-page sampling modal to select an unbiased subset by count or percentage across all filtered matches, with one-click Undo on the selection bar.
+
+**构建向量索引与语义检索前置入口 / Build Vector Index prerequisite entry**
+
+「构建向量索引」跳转至数据集向量与检索索引构建配置页，为多模态以文搜图、以图搜图与语义画布投影准备向量底座。
+
+Build Vector Index navigates to the embedding and vector index builder supporting multimodal text/image search and Semantic Canvas projection.
+
+**派生字段管理与结果层血缘入口 / Derived Fields management and lineage entry**
+
+「派生字段管理」打开数据浏览内置的派生字段台账，集中查看、停用或追溯由预标注、质量扫描与去重任务写回的衍生列版本与血缘。
+
+Derived Fields opens the embedded derived-column ledger to inspect, toggle, and trace columns written by pre-labeling, quality scans, and deduplication jobs.
+
+**与独立「批量预标注」及「质量与去重」分工 / Separation from standalone Pre-label and Quality & Dedup**
+
+展开「更多工具」或点击其中任意入口均不直接改写原始样本数据，也不自动触发模型推理；选中动作后下拉自动复位为空占位标签，避免误解为持久化筛选条件。
+
+Opening More Tools or launching any entry never mutates source rows or triggers automatic inference; selecting an action resets the menu placeholder immediately so it is never mistaken for an active filter.
+
+**单行不折行排版与验收核对要点 / Single-line no-wrap layout and acceptance checks**
+
+验收时在 1440×900 中英文与浅深色下检查数据浏览工具栏：确认不存在「AI 策展」、存在独立「批量预标注」按钮、「质量与去重」仅含 2 项、「更多工具」仅含 3 项，且所有按钮等高不折行、零横向溢出。
+
+Verify at 1440×900 in ZH/EN and light/dark themes that AI Curation is removed, standalone Pre-label is present, Quality & Dedup has strictly 2 items, More Tools has strictly 3 items, and all controls stay single-line with zero overflow.
+
+**关联需求 / Related requirements**
+
+- BRW-AI-01 · 在数据浏览直接发起批量预标注 / Launch Batch Pre-labeling from Browse [口径联动 / Related behavior]：高频的批量预标注已提升为同排独立按钮，不再收纳在更多工具中。 / High-frequency Pre-labeling sits beside it as a standalone toolbar button.
+- BRW-ANALYZE-01 · 在数据浏览发起质量扫描与去重 / Launch Quality Scan & Dedup from Browse [口径联动 / Related behavior]：数据质量扫描与重复检测归属「质量与去重」双项菜单。 / Quality scan and duplicate detection belong to the 2-item Quality & Dedup menu.
 
 ### PRE-TO-EVAL-01 · 用预标注结果一键新建模型评估 / New Evaluation from Pre-label Run Output
 
@@ -22065,7 +22281,7 @@ Verify clicking New Evaluation with This Result from a Support Quality Scoring r
 **关联需求 / Related requirements**
 
 - EVL-CREATE-01 · 新建评估任务独立侧边抽屉 / Standalone New Evaluation Task Drawer [触发目标 / Opens]：自动打开预填本批预标注输出的新建评估抽屉。 / Opens the standalone Evaluation creation drawer pre-filled with this batch output.
-- PRE-DETAIL-01 · 单次预标注运行详情页（Run Detail Inspector） / Single Pre-label Run Detail Inspector [上游数据 / Data source]：由单次预标注运行详情页或提交完成横幅发起。 / Triggered from a Pre-label Run Detail page or completion banner.
+- PRE-DETAIL-01 · 单次预标注运行详情页（精简去重） / Single Pre-label Run Detail Inspector (Deduplicated) [上游数据 / Data source]：由单次预标注运行详情页或提交完成横幅发起。 / Triggered from a Pre-label Run Detail page or completion banner.
 
 ### VWR-IMAGE-STAGE · 图像与标注画布 / Image and annotation canvas
 
