@@ -1,8 +1,8 @@
 # Tars 产品研发需求审阅稿
 
-本稿收录 1322 条逐点手写的需求。编号用于定位同一条中英文规格。未收录的功能不能视为已完成。
+本稿收录 1273 条逐点手写的需求。编号用于定位同一条中英文规格。未收录的功能不能视为已完成。
 
-## 数据集管理（924）
+## 数据集管理（881）
 
 ### SHL-NAV-01 · 打开数据集目录 / Open the dataset catalog
 
@@ -207,9 +207,9 @@ Verify Road, Support, and ASR datasets land on the runs list, create and inspect
 
 **批量预标注一级页签定位 / Pre-labeling top-level tab purpose**
 
-将数据集内所有模型批量推理与打分能力统一收口到「批量预标注」一级页签，聚焦一期 8 类高频主力任务：质量打分 / 裁判评判、目标检测、实例分割、图像分类、图像描述、语音转写 (ASR)、文本 / 记录分类与命名实体识别 (NER)。
+将数据集内所有模型批量推理与打分能力统一收口到「批量预标注」一级页签，支持 8 类核心预标注任务（质量打分 / 裁判评判、目标检测、实例分割、图像分类、图像描述、语音转写 ASR、文本 / 记录分类、命名实体识别 NER）以及随对应行业开放的 3D 点云检测、具身动作阶段检测、医疗 3D 结节分割与文档 OCR 版面解析。
 
-Consolidate all dataset-level model batch inference and scoring under the single Pre-labeling top-level tab, focusing on 8 core Phase-1 tasks: Quality Scoring / LLM Judge, object detection, instance segmentation, image classification, image captioning, speech transcription (ASR), text/record classification, and NER.
+Consolidate all dataset-level model batch inference and scoring under the single Pre-labeling top-level tab, supporting the 8 core pre-labeling tasks (Quality Scoring / LLM Judge, object detection, instance segmentation, image classification, image captioning, speech transcription ASR, text/record classification, and NER) alongside industry tasks (3D point-cloud detection, embodied phase detection, medical 3D nodule segmentation, and document OCR parsing) when enabled.
 
 **数据集四页签信息架构收口 / Converged four-tab dataset navigation**
 
@@ -231,9 +231,9 @@ Inside the drawer, default tasks adapt to dataset modality while Step 02 adapts 
 
 **与全局任务监控的职责分工 / Division of responsibilities with Workspace Jobs**
 
-点击任意运行记录进入单次预标注运行详情页，查看冻结元数据、抽样预览、失败诊断重试，并可通过「用此结果新建模型评估」一键接通模型评估闭环。
+点击任意运行记录进入单次预标注运行详情页，查看冻结元数据、类别映射快照、产出指标 KPI、失败诊断重试，并可通过「用此结果新建模型评估」一键接通模型评估闭环。
 
-Clicking any run opens the Run Detail Inspector with locked metadata, sampled previews, failure retry, and a one-click New Evaluation with This Result handoff into Model Evaluation.
+Clicking any run opens the Run Detail Inspector with locked metadata, class mapping snapshot, output KPIs, failure retry, and a one-click New Evaluation with This Result handoff into Model Evaluation.
 
 **只读成员可见性与执行门禁 / Read-only visibility and execution gates**
 
@@ -445,285 +445,6 @@ The two layout buttons are mutually exclusive. Preserve the query, scope and acc
 
 - CAT-FIND-01 · 搜索目录 / Search the catalog [口径联动 / Related behavior]：改变布局时保留目录关键词，不应重新显示被筛掉的资产。 / Changing layout preserves the query and must not reintroduce filtered assets.
 
-### CUR-QUEUE-OPEN · 只复核本次策展仍存疑的样本 / Review unresolved samples from this curation run
-
-入口动作 / Entry action
-
-
-在执行结果中点“只看待核对样本”，应回到本次运行对应的样本。示例：工单 A 有两道待核题，B 没有待核题，C 未参加；列表只出现 A 一次，即使另一运行把 B 标为待核。
-
-Open pending items from a run receipt to see that run’s unresolved samples. If ticket A has two unresolved questions, B has none and C did not participate, the list contains A once even if another run marked B for review.
-
-
-回到浏览时带入来源运行号、目标子集和该次提交的划分；以那次结果的状态列筛选，移除不相关的旧搜索及勾选。核对完 A 的最后一道题才应离队。对历史运行，未记录精确划分时以该次成员结果限定，不据当前页猜来源。
-
-Browse receives the source run ID, subset and submitted split. Filter against the status column from that run and clear unrelated searches and checkmarks. A leaves only after its last question is resolved. For older receipts without a precise split, constrain results by that run’s recorded members rather than inferring the original split from the current page.
-
-**关联需求 / Related requirements**
-
-- CUR-JUDGE · 逐题核对不确定的策展回答 / Resolve uncertain curation answers [触发目标 / Opens]：查看如何逐题保存人工裁决。 / See how individual judgments are recorded.
-
-### BRW-DECISION-01 · 指定模型要判断的素材 / Choose the material to judge
-
-表单配置 / Form field
-
-
-为本批问题选择一列原始内容。判断依据来自同一条样本的该列，不能把上一条样本的素材带入下一条。
-
-Choose one source column for the whole question set. Each answer must refer to the material in that sample, never to the preceding sample.
-
-
-允许文本、图像、视频、音频；切换后重新筛选能读该类型的模型，废弃旧试跑。单条缺值进入待核对，不当作否。
-
-Allow text, images, video and audio. Recheck model compatibility and invalidate a previous trial on change. Missing material goes to review rather than becoming a negative answer.
-
-
-运行记录保存数据集版本、子集和源字段名称，使复核人员能从答案找到当时送判的素材。
-
-Record the dataset version, subset and source field on the run so a reviewer can trace an answer back to its input.
-
-**关联需求 / Related requirements**
-
-- BRW-DECISION-02 · 选择决策策展模型 / Select the curation model [口径联动 / Related behavior]：能否选择某个决策模型取决于它能否读取这里的素材类型。 / Eligibility of a decision model depends on its ability to read this material.
-
-### BRW-DECISION-02 · 选择决策策展模型 / Select the curation model
-
-表单配置 / Form field
-
-
-确定由哪个模型针对同一批素材回答问题，使试跑能够代表后续全量执行。
-
-Choose which model answers the questions for this material so the trial represents the intended full run.
-
-
-只列已启用且支持该素材类型的决策服务；受限外部服务不能处理未公开且未经脱敏的数据。换模型需重新确认费用。
-
-List only enabled decision services compatible with the material. A restricted external service cannot process private, unsanitized data. Confirm the quote again after changing models.
-
-
-将实际使用的模型标识记在运行上；历史初判、分布和人工复核记录均保留原模型归属。
-
-Record the chosen model identifier on the run. Historical predictions, distributions and reviews remain attributable to the original model.
-
-**关联需求 / Related requirements**
-
-- BRW-DECISION-12 · 试跑策展问题并估算全量用量 / Trial the questionnaire and estimate full-run usage [上游数据 / Data source]：试跑只使用此处确认的模型，便于决定是否继续处理全量。 / The trial uses this model so its answers can inform the decision to run the full scope.
-
-### BRW-DECISION-03 · 挑选行业问题模板 / Choose an industry question template
-
-筛选与视图 / Filter or view
-
-
-在道路、对话或其他行业问题集中选择一个起点，减少从空白列表设计问题的工作。
-
-Choose a starting question set for road scenes, conversations or another domain instead of composing the first draft from scratch.
-
-
-仅改变待载入模板。即使现有问题已修改，切换选项也应保留其文本和列名，直至明确点击载入。
-
-Change only the pending template choice. Preserve edited question text and column names until the user explicitly loads the template.
-
-**关联需求 / Related requirements**
-
-- BRW-DECISION-04 · 载入模板问题 / Load the template questions [触发目标 / Opens]：用户确认载入后，所选模板才替换当前问题。 / The selected template replaces the questions only when explicitly loaded.
-
-### BRW-DECISION-04 · 载入模板问题 / Load the template questions
-
-入口动作 / Entry action
-
-
-把选中模板中的问题、答案类型和建议列名填入本次策展，供继续增删或改写。
-
-Populate this curation draft with the selected template’s questions, answer types and suggested column names for further editing.
-
-
-整组替换现有问题，不追加重复题；重置试跑和报价确认。载入不会改变素材字段、提交推理或改写已有数据。
-
-Replace the question set rather than appending duplicates. Clear trial and quote confirmation, retaining the source field. Loading questions does not submit inference or change existing data.
-
-**关联需求 / Related requirements**
-
-- BRW-DECISION-05 · 编写模型要回答的问题 / Write the question the model must answer [触发目标 / Opens]：载入后的每个问题仍可逐题修改判断标准。 / Each loaded question remains editable so its decision criterion can be refined.
-
-### BRW-DECISION-05 · 编写模型要回答的问题 / Write the question the model must answer
-
-表单配置 / Form field
-
-
-一题只描述一个可由当前素材判断的事项，如通话是否涉及退款。答案和置信度都按题保存。
-
-Ask one question that can be judged from the material, such as whether a call concerns a refund. Store the answer and confidence per question.
-
-
-允许多题；任一题去除首尾空格后为空时禁止试跑。修改题意使旧答案失去可比性，需重新试跑。
-
-Allow multiple questions, but block a trial if any prompt is blank after trimming. Editing a question invalidates earlier trial answers.
-
-
-把问题原文和题序保存在运行的问卷快照上，展示历史回答时使用当次文本。
-
-Save question wording and order in the run’s questionnaire snapshot. Display historical answers against that wording.
-
-**关联需求 / Related requirements**
-
-- BRW-DECISION-06 · 设定问题的答案类型 / Set the question’s answer type [口径联动 / Related behavior]：问题应与给定答案类型相符，才能比较各样本的回答。 / Question wording must fit the answer type for answers to be comparable across samples.
-
-### BRW-DECISION-06 · 设定问题的答案类型 / Set the question’s answer type
-
-表单配置 / Form field
-
-
-区分二选一判断与五档评分，让后续能够按是否满足条件或按质量程度筛样。
-
-Distinguish a binary decision from a five-point score so downstream selection can use a yes/no criterion or an ordinal quality rating.
-
-
-每题独立选是非或一至五分。换类型后原试跑失效；低置信或缺失结果属待核对，不是零分或否。
-
-Choose binary or one-to-five per question. A type change invalidates the trial. A missing or low-confidence answer needs review; it is neither zero nor No.
-
-
-保存答案类型，按该类型限制人工改判的可选值，并用对应的答案档位计算分布。
-
-Store the answer type, restrict manual corrections to that domain and aggregate the distribution into its matching bins.
-
-**关联需求 / Related requirements**
-
-- BRW-DECISION-09 · 设置单题待核对阈值 / Set a question’s confidence cutoff [口径联动 / Related behavior]：置信阈值决定是否待核对，不改变此处定义的答案取值范围。 / The confidence threshold sets review status without changing the answer domain.
-
-### BRW-DECISION-07 · 删除策展问卷中的一题 / Remove one question from the questionnaire
-
-入口动作 / Entry action
-
-
-在提交前移除当前不需要的问题，同时移除本次草稿中对应的派生列配置。
-
-Remove an unwanted question and its proposed output column from the unsubmitted questionnaire.
-
-
-仅删除所点行并保留其余顺序。批量策展至少保留一题，单素材问题试用至少保留两题；不删除已执行任务的列。
-
-Remove only the selected row and preserve the order of the rest. Keep at least one question for batch curation and two for a single-material trial. Never delete columns from a completed run.
-
-**关联需求 / Related requirements**
-
-- BRW-DECISION-10 · 追加独立策展问题 / Append a curation question [口径联动 / Related behavior]：需要替换判断标准时，可删除原题再新增独立问题。 / A criterion can be replaced by removing the original question and adding a new one.
-
-### BRW-DECISION-08 · 为问题指定派生列名 / Name the question’s derived column
-
-表单配置 / Form field
-
-
-让每道题的正式答案拥有可独立筛选和引用的列，避免后续只能解析整段问答文本。
-
-Give each question a separately addressable output column so filters do not need to parse a block of question-and-answer text.
-
-
-一至六十三个字符，英文字母开头，后接字母、数字或下划线。各题互异，不与原字段、非决策派生字段或保留键重名。
-
-Use one to 63 characters, starting with a letter and followed by letters, digits or underscores. Names must differ across questions and cannot collide with source fields, other derived fields or reserved keys.
-
-
-将列名与问题一同保存。正式执行后按子集和数据集版本登记结果版本；重新使用已有决策列名时保留旧运行的来源。
-
-Save the name with its question. Register full-run output by subset and dataset version, preserving the earlier run’s provenance when a decision column name is reused.
-
-**关联需求 / Related requirements**
-
-- BRW-DECISION-05 · 编写模型要回答的问题 / Write the question the model must answer [上游数据 / Data source]：列的业务含义由该次运行保存的问题正文决定。 / The question text saved with the run defines what the column means.
-
-### BRW-DECISION-09 · 设置单题待核对阈值 / Set a question’s confidence cutoff
-
-表单配置 / Form field
-
-
-以模型对答案的把握程度分流人工核对。对于评分题，低评分本身不是低置信。
-
-Route answers for review based on model confidence. A low score on a rating question is not itself low confidence.
-
-
-每题填写零到一之间的有限数值，包含端点；空值不能运行。置信度严格低于阈值才进入待核对，缺失输入始终待核对。
-
-Require a finite value from zero through one per question. Blank is invalid. Confidence strictly below the threshold requires review, and missing input always requires review.
-
-
-按题保存阈值、初判与初判置信度。样本只要有一题待核对且未被人工确认，就在待核对样本集内计一次。
-
-Store the threshold, original answer and confidence per question. Count a sample once in the review queue if any question still needs a human decision.
-
-**关联需求 / Related requirements**
-
-- BRW-DECISION-12 · 试跑策展问题并估算全量用量 / Trial the questionnaire and estimate full-run usage [口径联动 / Related behavior]：正式执行前可用试跑观察这一阈值带来的人工核对量。 / Use trial answers to inspect the review load produced by this cutoff before a full run.
-
-### BRW-DECISION-10 · 追加独立策展问题 / Append a curation question
-
-入口动作 / Entry action
-
-
-在同一次素材读取中再判断一个方面，给新问题独立设置答案类型和列名。
-
-Ask about another aspect of the same material and assign the new question its own type and output name.
-
-
-在末尾新增空白是非题，分配未占用的建议列名，默认置信阈值为 0.72。新增后须补齐题目；单素材试用最多五题。
-
-Append an empty binary question with an unused suggested name and a default cutoff of 0.72. Require question text before running; single-material trials allow up to five questions.
-
-**关联需求 / Related requirements**
-
-- BRW-DECISION-08 · 为问题指定派生列名 / Name the question’s derived column [触发目标 / Opens]：新题建议的列名可在正式执行前调整。 / The suggested output name can be revised before the full run.
-
-### BRW-DECISION-11 · 确认本批试跑报价 / Accept the trial quote
-
-表单配置 / Form field
-
-
-在执行有成本的模型试跑前，要求发起人核对本次范围、计费方式和预计用量。
-
-Ask the submitter to review scope, billing method and estimated usage before starting a model trial that may incur cost.
-
-
-未勾选时不能发起试跑。切换客户密钥计费或修改策展配置后重新确认，不把旧报价当作新配置的同意。
-
-Block trial execution without confirmation. Require fresh consent after changing the credential billing method or curation configuration.
-
-
-确认关联当前参数与试跑样本的报价，勾选动作本身不会执行推理或生成账单。
-
-Bind consent to the current configuration and quoted trial samples. Checking the box does not itself run inference or incur a charge.
-
-**关联需求 / Related requirements**
-
-- BRW-DECISION-12 · 试跑策展问题并估算全量用量 / Trial the questionnaire and estimate full-run usage [权限约束 / Access policy]：报价确认是试跑前须满足的执行条件。 / Quote acceptance is a prerequisite for starting the trial.
-
-### BRW-DECISION-12 · 试跑策展问题并估算全量用量 / Trial the questionnaire and estimate full-run usage
-
-核心业务流 / Workflow
-
-
-在写入列之前检验问题是否可判、答案分布是否可用、以及正式执行预计要耗多少点数。
-
-Validate that the questions can be answered, inspect their answer distributions and estimate the full run before creating result columns.
-
-
-从数据浏览的 AI 策展进入时，以已应用的筛选名单为输入，按子集原顺序试跑其中前二十条。道路 day 全部时试 20/240；从固定名单 Ref19 进入则试 19/19。检查模型可用、问题与列名合法并已确认试跑报价。
-
-AI curate in Browse trials the first twenty applied-filter members in subset order. All of road day yields 20/240; fixed list Ref19 yields 19/19. Check model eligibility, question and column validity, and trial quote acceptance.
-
-
-返回逐样本逐题的答案、置信度和待核对原因。全量估算按该模型计价单位与范围计算，同一素材上的问题数不重复计费。
-
-Return the answer, confidence and review reason per sample and question. Estimate full cost using the model’s billing unit and scope, without multiplying usage by question count.
-
-
-配置 → 试跑 → 查看答案及待核对占比。返回调整后旧试跑失效；只有单独确认全量执行才写入正式派生列。
-
-Configure → trial → inspect answers and review share. Editing invalidates the trial; only a separate full-run action writes the derived columns.
-
-**关联需求 / Related requirements**
-
-- BRW-DECISION-09 · 设置单题待核对阈值 / Set a question’s confidence cutoff [上游数据 / Data source]：按单题阈值标出试跑中需要人工复核的回答。 / Use each question’s cutoff to flag answers that need human review in the trial.
-
 ### PRE-ONTOLOGY-MAP · 本体映射：把模型输出类别对应到项目标注定义 / Ontology mapping: map model classes to project labels
 
 表单配置 / Form field
@@ -746,7 +467,7 @@ The mapping belongs to the run configuration. Example box B01 traces back to its
 **关联需求 / Related requirements**
 
 - PRE-CASE-IMAGE · 行人检测：从原图到检测框 / Worked example: from a street image to a detection box [口径联动 / Related behavior]：对照同一行人框在映射与忽略两种设置下的含义。 / Compare mapping versus ignoring the same source class.
-- PRE-TRIAL-01 · 在固定配置上预览一期 8 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 8 Core Pre-label Tasks [触发目标 / Opens]：映射确认后，以当前配置重新试跑。 / After confirming the mapping, run a trial on this configuration.
+- PRE-TRIAL-01 · 在固定配置上预览核心预标注任务试跑结果 / Preview 3-Item Trial Outputs Across Core Pre-label Tasks [触发目标 / Opens]：映射确认后，以当前配置重新试跑。 / After confirming the mapping, run a trial on this configuration.
 - EVL-LABEL-02 · 映射一个预测类别 / Map one predicted class [口径联动 / Related behavior]：评价别名只用于两层结果的对照。 / Evaluation aliases align two result layers for scoring.
 
 ### PRE-QUOTE-01 · 确认本次预标注试跑的报价 / Acknowledge this pre-label sample quote
@@ -770,9 +491,9 @@ Pin the connection ID, model version, revision and input list. A missing tariff 
 
 **关联需求 / Related requirements**
 
-- PRE-TRIAL-01 · 在固定配置上预览一期 8 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 8 Core Pre-label Tasks [触发目标 / Opens]：确认后才可用本配置检查样本结果。 / After acknowledgment the current setup can produce sample results.
+- PRE-TRIAL-01 · 在固定配置上预览核心预标注任务试跑结果 / Preview 3-Item Trial Outputs Across Core Pre-label Tasks [触发目标 / Opens]：确认后才可用本配置检查样本结果。 / After acknowledgment the current setup can produce sample results.
 
-### PRE-TRIAL-01 · 在固定配置上预览一期 8 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 8 Core Pre-label Tasks
+### PRE-TRIAL-01 · 在固定配置上预览核心预标注任务试跑结果 / Preview 3-Item Trial Outputs Across Core Pre-label Tasks
 
 入口动作 / Entry action
 
@@ -820,7 +541,7 @@ Running trials requires dataset manager permission on a draft version. Verify on
 
 **关联需求 / Related requirements**
 
-- PRE-TASK-01 · 一期 8 类主力预标注任务标准输出数据结构、展示与统计口径 / 8 Core Phase-1 Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics [上游数据 / Data source]：试跑预览结构严格遵循一期 8 类主力任务的 Canonical Envelope 与 payload 契约。 / Trial preview rendering strictly follows the 8-task Phase-1 Canonical Envelope and payload contract.
+- PRE-TASK-01 · 8 类核心预标注任务标准输出数据结构、展示与统计口径 / 8 Core Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics [上游数据 / Data source]：试跑预览结构严格遵循核心预标注任务的 Canonical Envelope 与 payload 契约。 / Trial preview rendering strictly follows the core pre-label task Canonical Envelope and payload contract.
 - PRE-SUBMIT-01 · 把合格名单提交为一次独立预标注运行 / Submit eligible samples as a separate pre-label run [口径联动 / Related behavior]：查看试跑核验通过后仍须显式提交全量名单。 / The full list still requires explicit submission after trial verification.
 - PRE-CASE-IMAGE · 行人检测：从原图到检测框 / Worked example: from a street image to a detection box [口径联动 / Related behavior]：行人检测：从原图到检测框 / Worked example: from a street image to a detection box
 - PRE-CASE-AUDIO · 电话转写：如何定位到两段原话 / Worked example: from one call to two timed transcripts [口径联动 / Related behavior]：电话转写：如何定位到两段原话 / Worked example: from one call to two timed transcripts
@@ -938,8 +659,8 @@ Task or dataset changes refresh model candidates and invalidate prior trials; ru
 **关联需求 / Related requirements**
 
 - INF-ADD-01 · 为本批预标注登记推理服务 / Register an inference service for this batch [口径联动 / Related behavior]：缺少可选服务时可另行登记。 / Register a missing service separately.
-- PRE-TASK-01 · 一期 8 类主力预标注任务标准输出数据结构、展示与统计口径 / 8 Core Phase-1 Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics [口径联动 / Related behavior]：所有模型输出经端点约束与轻量 Adapter 归一化后写入统一 Canonical Envelope。 / All model outputs pass through endpoint constraints and lightweight Adapters into the Canonical Envelope.
-- PRE-TRIAL-01 · 在固定配置上预览一期 8 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 8 Core Pre-label Tasks [触发目标 / Opens]：通过试跑 3 条样本验证模型输出与 Adapter 转换是否可用。 / Use the 3-item trial to verify model output and Adapter conversion before full submission.
+- PRE-TASK-01 · 8 类核心预标注任务标准输出数据结构、展示与统计口径 / 8 Core Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics [口径联动 / Related behavior]：所有模型输出经端点约束与轻量 Adapter 归一化后写入统一 Canonical Envelope。 / All model outputs pass through endpoint constraints and lightweight Adapters into the Canonical Envelope.
+- PRE-TRIAL-01 · 在固定配置上预览核心预标注任务试跑结果 / Preview 3-Item Trial Outputs Across Core Pre-label Tasks [触发目标 / Opens]：通过试跑 3 条样本验证模型输出与 Adapter 转换是否可用。 / Use the 3-item trial to verify model output and Adapter conversion before full submission.
 
 ### PRE-TIER-01 · 用成本档位缩小模型候选 / Narrow available models by cost tier
 
@@ -1157,9 +878,9 @@ Record the reprocessing choice and skipped sample identifiers. Reruns create sep
 指标与展示 / Metric
 
 
-已有勾选时显示已选数；无勾选从 AI 策展进入，显示本次临时使用的筛选命中数，退出不改变批量操作范围。
+已有勾选时显示已选数；无勾选直接从数据浏览「批量预标注」进入时，显示本次临时使用的筛选命中数，退出不改变批量操作范围。
 
-Show the checked count or, when AI curate opens with nothing checked, the temporary match count. Leaving the panel preserves the scope of bulk actions.
+Show the checked count or, when Pre-label opens from Browse with nothing checked, the active filtered match count. Leaving the drawer preserves Browse bulk selections.
 
 
 以条为单位，与跳过和应处理分别列出。跨页全选时不截成表格当前页的行数。
@@ -4283,78 +4004,6 @@ Show saved only after writing and reading back the local result. After refresh o
 
 - CAN-BUILD-01 · 构建或刷新二维语义画布 / Build or refresh a semantic projection [上游数据 / Data source]：历史记录的依据来自实际完成的画布构建。 / History is supplied by completed canvas builds.
 
-### MIN-START-01 · 从任务列表新建难例挖掘 / Start hard-case mining from the task list
-
-入口动作 / Entry action
-
-
-道路样例：从 PRE-ROAD-001 的红车重遮挡筛到 road_000043 后，转到难例任务列表另点新建。向导按 day 的推荐配置重新取范围与预测，并不继承那 1 张图、那 48 张任务输入或统计页的结果来源。若要只检查一张，应先在浏览页勾选它，用“当前选择”发起。
-
-Road example: after narrowing PRE-ROAD-001 to the heavily occluded red vehicle in road_000043, open the mining task list and start a new run. The wizard applies the day subset defaults for population and prediction; it does not inherit the one frame, the 48 run inputs or the statistics source. To inspect just one, select that frame in Browse and launch from Current selection.
-
-
-要重现整子集结果，保持 V1.1 / day / 全部划分的 240 条，选目标检测和 screenshot；在预测来源手选使用已有预测结果 → PRE-ROAD-001；参考选 gt_detections，核对其来源独立后确认。先看配置检查再试 5 条，然后提交正式任务；不要把试跑当作一次入库。
-
-To reproduce the whole-subset result, keep the 240 items in V1.1 / day / all splits, Detection and screenshot. Explicitly choose existing predictions → PRE-ROAD-001, then gt_detections as reference and acknowledge its independent origin after checking. Run preflight, trial five items, then submit the formal run. A trial adds nothing to the library.
-
-
-为当前数据集准备新的挖掘任务，区分已有样本预测与需要交互环境的运行。
-
-Prepare a mining task for the current dataset, distinguishing existing predictions from work that needs an interactive environment.
-
-
-要求运行权限。已有环境绑定或交互运行时先选择任务路径，否则进入样本配置第一步；点击不产生正式运行。
-
-Require run permission. If an environment binding or interaction history exists, offer the applicable path first; otherwise open sample configuration at step one without submitting a run.
-
-**关联需求 / Related requirements**
-
-
-### MIN-POOL-01 · 展开本子集已确认难例 / Inspect confirmed hard cases in this subset
-
-入口动作 / Entry action
-
-
-按 road_000043 的正式任务详情确认真难例并写理由后，回到相同版本、子集、划分，应只出现 1 条。改判排除后，该来源不再贡献此成员；若不同任务仍提供有效确认，按成员去重仍可保留。送修是按修订跨任务暂停；解除只解除限制，不会把送修决定改为已确认。
-
-Confirm road_000043 with a reason in its formal run and reopen the same version, subset and split: expect one row. Excluding it withdraws that run’s confirmation; another valid confirmation can still keep the same unique member in the library. Correction holds suspend the revision across runs. Release clears the hold without changing a correction verdict to confirmed.
-
-
-查看人工已确认而仍适合复用的难例，区分候选、送修与最终保留。
-
-Inspect human-confirmed cases eligible for reuse, distinguishing them from candidates, repairs and exclusions.
-
-
-按当前子集展开或收起，按样本标识去重；送修中的样本暂停用于复用，原任务的复核历史保留。
-
-Expand or collapse the subset list and deduplicate by sample identity. Hold items sent for correction out of reuse while preserving review history in the originating task.
-
-
-同一原 ID 的无参考预测 [.5,.5] 可产生最大二分类熵，但没有真值时仍无法判其预测正确或错误。保留来源运行号和计算结果；只有正式人工复核确认后才作为已确认难例出现。示例、仅查看证据和排除都不创建确认记录。
-
-A .5/.5 prediction can have maximal binary entropy while its correctness is unknown without reference. Retain the source run and computed result. Only an explicit confirmation on a formal run admits the ID to the confirmed library; viewing evidence, excluding an item or inspecting an example does not.
-
-**关联需求 / Related requirements**
-
-- MIN-UNEV-01 · 查看预测分布与不确定性 / Inspect prediction uncertainty evidence [上游数据 / Data source]：无参考分布解释候选由来，不能代替人工决定。 / The distribution explains candidacy; it is not a review decision.
-
-### MIN-FAIL-01 · 继续复核部分完成任务的失败项 / Resume review of a partially completed task
-
-入口动作 / Entry action
-
-
-从任务列表直接查看上次有失败结果的那次挖掘，不把评分失败误作模型难例。
-
-Open the mining run that had processing failures without treating failed scoring as a confirmed model hard case.
-
-
-携带部分完成任务的标识并预选失败结果。打开不自动重试，不改变已成功样本的预测或复核决定。
-
-Carry the partially completed task ID and preselect failed results. Opening does not retry or change successful predictions and human decisions.
-
-**关联需求 / Related requirements**
-
-
 ### OVW-INHERIT-01 · 新草稿的版本名称 / Display name of a new draft
 
 表单配置 / Form field
@@ -6017,7 +5666,6 @@ Persist the billing source and a credential reference on the run, never a raw ke
 
 **关联需求 / Related requirements**
 
-- BRW-DECISION-12 · 试跑策展问题并估算全量用量 / Trial the questionnaire and estimate full-run usage [口径联动 / Related behavior]：策展试跑前必须按实际选定的结算来源重新报价。 / A curation trial requires a quote for its selected billing source.
 
 ### BRW-PREKEEP-01 · 预标注结果如何保存 / How prelabel results are retained
 
@@ -6818,9 +6466,9 @@ Four grasps are shorter than the other twelve. Select the duration bar to identi
 Duration is the end time minus the start. Display seconds and export milliseconds. Use unrounded values for membership. Adjacent bins include the lower bound; only the last includes its upper bound. Select the same bar to clear it. Filtering by split or source field narrows matches without changing run coverage.
 
 
-检测要区分框数与图片数，实例分割看掩码面积，实体抽取看字符范围。分类按问题统计已回答的样本。摘要、翻译和图像描述按文本长度抽查，结构化抽取分别看各字段有值和缺失的记录。这些分布不能说明结果是否正确。
+检测要区分框数与图片数，实例分割看掩码面积，实体抽取看字符范围，3D 点云与具身轨迹分别按距自车距离桶与操作阶段漏斗统计。分类按问题统计已回答的样本，图像描述按文本长度与截断率抽查，复杂文档解析按字段与区块覆盖率统计。这些分布不能替代独立真值评估。
 
-Separate boxes from images, examine mask area and inspect entity spans. Classification shares use answered samples per question. Sample summaries, translations and captions by length. For extraction, inspect present and missing values for each field. None of these measures establishes correctness.
+Separate boxes from images, examine mask area, inspect entity spans, and track ego-distance buckets for 3D or stage funnels for embodied episodes. Classification shares use answered samples per question, captions check length and truncation, and document parsing reports block coverage. None of these measures replaces ground-truth evaluation.
 
 **关联需求 / Related requirements**
 
@@ -7023,9 +6671,9 @@ The coverage block separates source totals (total_samples, ok_samples, valid_emp
 
 **视觉、分类、NER 与结构化抽取导出表 / Export tables for vision, classification, NER, and extraction**
 
-distributions 区块按一期 8 类主力任务对应的原子体结构输出聚合表：box_2d 输出类别/置信度/尺寸与交叉计数，polygon/mask_rle 增加掩码面积占比分桶，classification（图像与文本/记录分类）输出类别频次与空标率，text_span 输出实体类型与样本实体密度；结构化字段抽取统计归入三期复杂文档 OCR 场景统一建设。
+distributions 区块按核心预标注任务对应的原子体结构输出聚合表：box_2d 输出类别/置信度/尺寸与交叉计数，polygon/mask_rle 增加掩码面积占比分桶，classification（图像与文本/记录分类）输出类别频次与空标率，text_span 输出实体类型与样本实体密度；3D 点云与具身轨迹同步输出距自车距离分桶与阶段失败漏斗，文档 OCR 输出版面区块与表格/公式覆盖率。
 
-The distributions block adapts per Phase-1 primitive: box_2d exports class, confidence, size, and cross-tabs; polygon/mask_rle adds mask area ratio buckets; classification (image and merged text/record) exports class frequency and empty rate; text_span exports entity types and density. Structured field extraction analytics ship in Phase 3 with Document OCR.
+The distributions block adapts per task primitive: box_2d exports class, confidence, size, and cross-tabs; polygon/mask_rle adds mask area ratio buckets; classification (image and merged text/record) exports class frequency and empty rate; text_span exports entity types and density; 3D point-cloud, embodied, and document OCR runs add ego-distance buckets, stage funnels, and layout block coverage.
 
 **开放生成、质量裁判与 ASR 导出口径 / Export rules for generation, quality judge, and ASR**
 
@@ -7047,7 +6695,7 @@ Verify under filtered detections that the preview meta carries full provenance k
 
 **关联需求 / Related requirements**
 
-- PRE-TASK-01 · 一期 8 类主力预标注任务标准输出数据结构、展示与统计口径 / 8 Core Phase-1 Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics [上游数据 / Data source]：聚合统计结构与一期 8 类主力预标注任务的 Canonical Envelope 契约严格对齐。 / Aggregate export fields align directly with the 8-task Phase-1 Canonical Envelope contract.
+- PRE-TASK-01 · 8 类核心预标注任务标准输出数据结构、展示与统计口径 / 8 Core Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics [上游数据 / Data source]：聚合统计结构与核心预标注任务的 Canonical Envelope 契约严格对齐。 / Aggregate export fields align directly with the core pre-label Canonical Envelope contract.
 - RUN-HITS-01 · 在数据浏览中复核命中样本 / Review matching samples in Browse [触发目标 / Opens]：用命中成员表核对实例统计的样本分母。 / Check distinct member IDs against the instance counts.
 - RUN-FACTS-01 · 导出命中标注实例明细 / Export matching annotation instances [口径联动 / Related behavior]：需要追溯聚合中的单个目标时应查看实例明细。 / Use the instance-level export to trace individual targets behind an aggregate.
 
@@ -9711,46 +9359,6 @@ It relates to VWR-SEGMENT-01 and BRW-AUDIO-02 because segment cards, speaker lan
 
 - VWR-CLOCK-01 · 同步播放或暂停当前样本 / Play or pause a sample in sync [口径联动 / Related behavior]：多素材样本中的音频窗格可与共享播放同步。 / An audio pane in a multi-material sample can follow the shared clock.
 
-### MIN-ROBOT-01 · 查看具身失败轨迹证据 / Inspect failed robot episode evidence
-
-入口动作 / Entry action
-
-
-从具身夹取失败候选直接进入该条轨迹的前视/腕部视频、夹取阶段与同步关节曲线，核对夹爪异常张开或工件掉落原因，无需切换版本或手动查找。
-
-Jump directly from the embodied grasp-failure shortlist to the episode’s front and wrist cameras, grasp phases and synchronized joint trace to inspect why the drop occurred without switching versions or searching manually.
-
-
-按当前范围内失败结局筛出候选并以稳定样本标识列出（如 episodes_0003）。点击后按该标识打开样本查看器并保留当前版本与子集；关闭返回同一候选列表与同一标识，不修改原视频、标注或遥测数据。
-
-List in-scope failure candidates by stable sample ID (such as episodes_0003). Clicking opens the sample viewer on that exact ID while keeping the active version and subset; closing returns to the same shortlist and ID without editing video, annotations or telemetry.
-
-**关联需求 / Related requirements**
-
-- VWR-IDENTITY-01 · 查看器当前样本标识 / Identity of the sample being inspected [触发目标 / Opens]：打开样本查看器后以此稳定标识核对所查证的仍是同一条轨迹候选。 / In the viewer, this stable identity confirms the evidence belongs to the selected episode candidate.
-- BRW-ROBOT-05 · 轨迹执行结果 / Episode execution outcome [上游数据 / Data source]：具身失败候选按整条轨迹的执行结局字段筛出，复核时仍须核对原始相机与夹爪状态。 / Failure candidates are screened from episode execution outcome; verification still inspects the original cameras and gripper state.
-- VWR-ROBOT-01 · 在同步时序曲线上定位轨迹并核对 ΔAction / Seek episode telemetry and inspect ΔAction [口径联动 / Related behavior]：进入样本详情并开启共享时间轴后，可在关节曲线上定位掉落瞬间。 / Inside the sample viewer with the shared timeline enabled, use the joint trace to locate the drop instant.
-
-### MIN-CT-01 · 查看 CT 漏检结节证据 / Inspect missed CT nodule evidence
-
-入口动作 / Entry action
-
-
-从 CT 结节漏检候选直接进入对应轴位切片、真值与预测叠层及影像报告，逐条复核真值存在结节但预测为空的原因，无需切换版本或手动查找。
-
-Jump directly from the CT missed-nodule shortlist to the axial slice, ground-truth and prediction overlays and imaging report to review why a reference nodule was missed without switching versions or searching manually.
-
-
-按当前范围内预测未检出状态筛出候选并以稳定样本标识列出（如 nodules_0003）。点击后按该标识打开样本查看器并保留当前版本与子集；关闭返回同一候选列表与同一标识，不修改切片、标注或报告原文。
-
-List in-scope missed-detection candidates by stable sample ID (such as nodules_0003). Clicking opens the sample viewer on that exact ID within the active version and subset; closing returns to the same shortlist and ID without editing slices, annotations or report text.
-
-**关联需求 / Related requirements**
-
-- VWR-IDENTITY-01 · 查看器当前样本标识 / Identity of the sample being inspected [触发目标 / Opens]：打开样本查看器后以此稳定标识核对所查证的仍是同一张切片候选。 / In the viewer, this stable identity confirms the evidence belongs to the selected slice candidate.
-- BRW-CT-09 · 切片检测核对状态 / Slice detection review status [上游数据 / Data source]：CT 漏检候选按当前版本的切片核对状态筛出，不把未运行预测混作漏检。 / CT miss candidates come from the version’s slice review status rather than unrun predictions.
-- VWR-CT-01 · 使用医学体序列查看器核对 CT / MRI 切片（医疗 3D 生产契约） / Inspect CT / MRI series in the MedicalVolume viewer (Medical 3D contract) [口径联动 / Related behavior]：在样本查看器中可展开 CT 序列阅片窗调节窗宽窗位并逐片核对。 / In the sample viewer, expand the CT series viewer to adjust window width/level and step through slices.
-
 ### VWR-JOINTS-01 · 按通道开关过滤关节状态与动作曲线 / Filter joint state and action channels
 
 筛选与视图 / Filter or view
@@ -10664,369 +10272,6 @@ Retest by saving the road evaluation and opening its comparison. Unchanged defin
 **关联需求 / Related requirements**
 
 - OVW-TAB-05 · 进入批量预标注 / Open Batch Pre-labeling [触发目标 / Opens]：保存后可在运行记录按标识找回固定范围与当时指标。 / Run history retrieves the saved population and scores by the returned identifier.
-- MIN-ORIGIN-01 · 用来源评估重放所选样本 / Replay selected samples under their source evaluation [触发目标 / Opens]：从该运行重放计分成员，缺少旧快照则停止。 / Replay scored members of this run; stop when its historical snapshot is missing.
-
-### MIN-ORIGIN-01 · 用来源评估重放所选样本 / Replay selected samples under their source evaluation
-
-核心业务流 / Workflow
-
-**定位来源和所选名单 / Identify the origin and selected members**
-
-复核人员从检测矩阵、类别、切片或覆盖名单勾选样本，也可从保存运行的分组进入。同一事件可能涉及多个对象；任务输入是该分组内选中的唯一 ID。记录本次结果标识（LIVE 或 EVAL）、数据集、版本、子集、划分、评估总名单、分组名单和最终选择。换一条运行不能借用前一条的配置。
-
-A reviewer selects unique sample IDs from a detection cell, class, slice, coverage group or a saved run’s group. Object counts are not input counts. Retain the LIVE or EVAL identifier, dataset, version, subset, split, original population, result-group membership and selected IDs. Never borrow settings from another run.
-
-**用来源证据重算 / Replay source evidence**
-
-锁定当时的目标资源、参考与预测来源及逐样本输出、类别映射、阈值和匹配版本。按来源置信度顺序重算；逐样本 TP、FP、FN 必须与保存值相同才允许提交。新任务保留计数和证据，原评估不变；新预测或默认配置不能替代任一侧。示例参考仍标明非独立真值。
-
-Freeze the target asset, reference and prediction sources and outputs, class mapping, cutoffs and matching revision. Replay in source confidence order and compare TP, FP and FN per sample before allowing submission. Store evidence on a new task and leave the evaluation untouched. New predictions and defaults cannot replace either side. A demo reference keeps its non-independent designation.
-
-**两种入口的竞争小例 / Contested boxes at the two entry points**
-
-同类两参考框 x=.25、0，两预测框 x=.11、0，宽均为 .5，高 1，分数 .91、.82。置信度 .72、IoU .55 时，来源评估的高分 P1 选 R2（IoU≈.639），P2 对剩余 R1 的 IoU=1/3，结果为 1/1/1。独立新建同例也得到此数；回查仍须使用来源协议和对象。早期独立任务按全局最大 IoU 得到的 2/0/0 应照原记录显示。
-
-Two same-class references start at x=.25 and 0; two predictions at .11 and 0 score .91 and .82. All boxes have width .5 and height 1. At confidence .72 and IoU .55 the source evaluation gives R2 to P1 (IoU≈.639). P2 overlaps the remaining R1 by 1/3: 1 TP, 1 FP and 1 FN. A new independent task agrees here, but source review still uses its original rule and objects. An older independent result of 2/0/0 under global overlap ordering stays as saved.
-
-**核对完整来源运行 / Reconcile the complete source run**
-
-先核整次运行。结果标识只能指向一条运行；人口、可评和排除分组内不能有重复，分组须不重不漏地覆盖原人口。每个可评 ID 必须有且仅有一份当时的双方对象与计数。按原配置重算全部可评行，再核逐行和与历史 TP/FP/FN。若选 C，但未选 D 的结果已矛盾，同样停止；原详情照常可读，不重写历史。例：记录可评 2 条却仅列 1 条，应同时显示两数，不能用这 1 条代替全量。
-
-First establish the whole run. Resolve exactly one result ID. Require distinct members in the population and each coverage group; together the disjoint groups must account for the population. Each evaluable ID needs one saved pair of object lists and one set of counts. Replay every scored row and reconcile their sums with the historical TP/FP/FN. An inconsistency on D stops the review even if only C was selected. Keep history readable and unchanged. If two evaluable items were recorded but only one is listed, show both counts.
-
-**核对子名单及提交时的来源 / Check the selection and revalidate on submission**
-
-再核所选名单。假设五条中四条可评，整次为 2/3/2；从原分组只选 A 和 C，分别 1/1/1、0/1/0，所选应显示 1/2/1。核对页先列运行名称和标识、原范围/可评数、分组大小及所选 ID；全量和子名单使用各自的分母。正式创建前重新读取相同来源并核对，证据或配置变化须再确认。无快照、规则不识别、临时来源失效、范围错位或选中未计分行，说明原因，不改用当前默认。
-
-Then verify the selected members. With four scored items out of five and full totals of 2/3/2, selecting A (1/1/1) and C (0/1/0) from their group must show 1/2/1 for the selection. Before verification, show the run name and ID, original population and evaluable count, group size and selected IDs. Compare each population with its own totals. Re-read the same source before creating the task; changes require a new verification. Explain missing snapshots, unknown rules, expired live results, scope changes and unscored selections. Never substitute today’s defaults.
-
-**有计数但无原件 / Reproducible scores without the original asset**
-
-算数材料与人工原件分开验。只有框和逐行结果时，仍可显示已重算的计数；只要所选样本缺少目标图像在当时保存的资源引用，点名样本及字段，禁止提交人工复核。可返回原分组，只重选原件齐全的样本。若运行本身计数冲突，则回到原评估记录检查原名单和计数，重选行不会修复来源。不能取当前同名字段补缺。有引用时显示“尚未打开”。只在用户选择打开该样本时请求原图；同源返回 410 时点名字段和原址已移除，保留计数，可联系所有者修复后重试或重选。已发现图像不可读时不能据此提交。跨域若拿不到状态，只说明无法显示，不猜 HTTP 状态。正式任务区分已保存评估链接与 LIVE 临时来源。
-
-Separate score reproducibility from visual evidence. Saved boxes and row counts may still reproduce the numbers. If any selected item lacks the saved reference to its target image, name the item and field and block manual review. Offer to reopen the original group and select items with saved images. For contradictory run totals, link to the historical record to inspect its membership and counts; selecting a different row cannot repair the source. Do not fill the gap from a current field of the same name. A stored reference starts as not opened. Request the image only when the user opens that item. For a same-origin HTTP 410, identify the field and removed image, retain the counts and offer retry or reselection. A failed opening blocks submission. If a cross-origin image cannot display, do not guess its HTTP status. A formal task links to a saved evaluation; a LIVE source is explicitly temporary.
-
-**关联需求 / Related requirements**
-
-- EVL-SAVE-01 · 保存检测评价快照 / Save a detection evaluation snapshot [上游数据 / Data source]：已保存评估按自己的 ID 取证。 / Resolve a saved evaluation by its own ID.
-- MIN-MATCH-01 · 在同类对象间进行一对一匹配 / Match objects of one class one to one [口径联动 / Related behavior]：区分新建时的规则与来源保存的规则。 / Distinguish the new-task rule from the rule saved by the source.
-
-### MIN-FROMIDS-01 · 在当前选择内发起难例回查 / Start hard-case review for selected samples
-
-入口动作 / Entry action
-
-**从事件数到样本名单 / From object events to sample IDs**
-
-从检测矩阵进入数据浏览，先得到事件对应的去重样本，再选择要复核的 ID。道路示例背景→car 的 37 次误检来自 36 条样本，只勾 road_000007 时，难例向导的实际条数必须为 1。
-
-A detection cell opens Browse with distinct contributing samples. Select the IDs to review. The road fixture has 37 background-to-car false positives in 36 samples; choosing only road_000007 must give one actual mining input.
-
-**向导实际收到的范围 / The population sent to the wizard**
-
-有检测评估来源时打开固定配置的回查页，核对结果标识和所选条数；单标签混淆格、多标签、转写与分割等没有兼容检测匹配规则的结果只传样本名单，不显示“从评估回查”。普通浏览选择仍进入独立配置。没有运行权限不可发起。打开页面不会提交任务或确认真难例。
-
-A selection with a detection evaluation origin opens a locked replay. Verify the result ID and selected count. Single-label confusion cells, multilabel, transcription and segmentation results lack this detection rule: pass only the IDs to Browse and do not offer “Review from evaluation.” Ordinary selections still open independent setup. Run permission is required. Opening the page neither submits a task nor confirms a hard case.
-
-**关联需求 / Related requirements**
-
-- EVL-MATRIX-01 · 从混淆矩阵查看对象事件 / Inspect object events from a confusion cell [上游数据 / Data source]：矩阵提供事件涉及的名单，不代替人工选择。 / The matrix supplies contributing IDs, not a review decision.
-- MIN-ORIGIN-01 · 用来源评估重放所选样本 / Replay selected samples under their source evaluation [触发目标 / Opens]：打开来源、竞争规则和所选成员的核对。 / Verify origin, matching rule and selected members.
-
-### MIN-REFCHECK-01 · 核对参考的来源和覆盖范围 / Verify reference provenance and coverage
-
-表单配置 / Form field
-
-**核对谁提供了什么标注 / Verify provenance and coverage**
-
-运行人须核对参考由谁标注、覆盖哪些类别和哪些输入。另一列、另一模型或默认选中的字段都不能证明参考独立。部分标注不算完整；若无法核实，先补材料，不用未标区域计算漏检。
-
-Before running the task, check who supplied the reference and which inputs and classes it covers. A separate column, another model or a suggested field does not establish independence. If coverage is partial, obtain a complete reference before counting misses.
-
-**何时需要重新确认 / When confirmation becomes stale**
-
-确认只属于这份名单、输入、预测来源和参考配置。确认后从预测字段 A 改到 B，再回到本步，勾选应清空；检查配置应要求重新确认，不能提交。打开说明不算确认。生产服务在提交时还应核验来源修订与运行权限；复用历史配置创建新任务，不能继承历史确认。
-
-The acknowledgement belongs to the selected members, target, prediction source and reference settings. Confirm field A, switch to B and return: the box must be clear and preflight must prevent submission until the operator confirms again. Reading help does not count. At submission the service should check source revisions and run permission; a reused task needs its own acknowledgement.
-
-**空标注与缺参考 / Empty annotation versus missing reference**
-
-已核实的空参考 [] 表示确实没有目标，仍可计算额外预测。缺参考、缺帧或缺资源定位不能靠勾选补齐；核对原样本后修正来源，再建任务。原报告按原任务号保留。
-
-A verified empty reference means no target was annotated and can support a false-positive count. Checking the box cannot recover a missing reference, frame or asset identity. Correct the source and create another run; the original report stays under its own ID.
-
-**关联需求 / Related requirements**
-
-- EVL-COVER-03 · 仅参考不可用 / Only the reference is unusable [口径联动 / Related behavior]：缺失参考应进入覆盖排除组，而不是误检分母。 / A missing reference is a coverage exclusion, not a false-positive denominator.
-
-### MIN-KEEP-01 · 先按预测置信度保留对象 / Retain predictions before matching
-
-表单配置 / Form field
-
-**保留哪些预测 / Which predictions survive**
-
-只筛预测，不删参考。下限 0.25 时，0.249 的框不参与任何配对或误检计数，0.25 的框保留。若被删框是唯一可能检测，留下的参考计一个漏检。
-
-Filter predictions only. At 0.25, a box scoring 0.249 cannot match or count as a false positive; exactly 0.25 survives. If the discarded box was the only possible match, its reference becomes one miss.
-
-**无分数与无返回 / Unscored boxes versus missing output**
-
-已有预测没有分数时，用阈值无法判断是否保留，该条不可评价。可显式勾选保留全部预测，绕过置信度下限，不补分；有分对象先按分数降序，无分或 null 对象随后按原顺序处理。无效或越界分数不算缺分。合法空预测仍可计数；缺整个预测结果或参考不能由此选项补齐。无参考筛选不变。
-
-With a cutoff, an existing prediction without a score makes that item unscorable. Explicitly choosing Keep all bypasses the cutoff without inventing scores. Scored objects go first in descending order, then missing or null scores in input order. Invalid or out-of-range values are not missing scores. An empty array is valid; this option cannot supply missing predictions or references. Reference-free filtering is unchanged.
-
-**关联需求 / Related requirements**
-
-- MIN-MATCH-01 · 在同类对象间进行一对一匹配 / Match objects of one class one to one [上游数据 / Data source]：保留的预测才可争用参考对象。 / Only retained predictions can compete for a reference.
-
-### MIN-MATCH-01 · 在同类对象间进行一对一匹配 / Match objects of one class one to one
-
-表单配置 / Form field
-
-**判断一个框是否命中 / Decide whether a box matches**
-
-在同帧、同资源、同类别内比较。矩形框交集面积除以并集面积，达到门槛即合格；一个同类半宽框与单位框的 IoU 为 .5，在 .5 门槛可以配对。图外框单列原值，不拿两个相同的非法位置制造一次命中。
-
-Compare only within the same frame, asset and mapped class. Box IoU is intersection area divided by union area; equality qualifies. A half-width box inside a unit box matches at .5. Keep off-image boxes separately, even if both sides have the same invalid coordinates.
-
-**两个预测争同一参考 / Resolve competing predictions**
-
-每个保留的预测按分数从高到低选择尚未使用、IoU 最大的合格参考。同分保留预测原顺序；同 IoU 取靠前的参考。配对保留两端原下标和 IoU，业务人员按任务号回读；历史没有配对细目时只展示原计数，不用新算法倒推。
-
-Each retained prediction, highest confidence first, takes the unused qualifying reference with greatest IoU. Keep prediction order for tied confidence and reference order for tied overlaps. Save original indices and IoU. A historical report without assignments shows its recorded counts; do not invent pairs with a newer algorithm.
-
-**实例掩码如何比较 / Compare instance masks**
-
-实例分割比较同网格前景，不用包围框替代。二值 [[1]] 对 [[1]] 可以匹配；未声明编码的 [[-1]] 对 [[255]] 不能据此认定前景相同。生产接入须声明非二值前景及忽略值，解释不了则不评价，补齐说明后另跑。当前本地演示按非零判断的旧算例可能给 1，只能作为差异反例。
-
-Instance masks compare foreground on a common grid, not their bounding boxes. Binary [[1]] versus [[1]] can match. Undeclared [[-1]] versus [[255]] cannot establish shared foreground. Production inputs must declare foreground and ignore values for nonbinary masks; leave the score unavailable until the encoding can be interpreted. The local nonzero convention can return 1 in this example; that is a counterexample, not an accepted interpretation.
-
-**关联需求 / Related requirements**
-
-- EVL-IOU-01 · 设置检测框匹配阈值 / Set box overlap for matching [口径联动 / Related behavior]：比较两次运行前核对各自保存的门槛、规则和对象范围。 / Check the saved cutoffs, rule and object scope before comparing runs.
-
-### MIN-PCOORD-01 · 解释预测框的坐标单位 / Interpret prediction box units
-
-表单配置 / Form field
-
-**把预测换算到共同图像 / Normalize predicted boxes**
-
-选择预测原有的 xywh 单位。像素框须由预测对象或其结果容器声明来源图像宽高；两处都缺时，提示补声明，目标资源的 200×100 不能代填。两图均为 200×100 时，[20,10,40,20] 与参考 [.1,.1,.2,.2] 完全重合。尺寸不同时，按所引变换核对来源、目标和参数；同一标识一条记录横移 0、另一条横移 70，就无法唯一还原，两条都不用。
-
-Choose the original xywh units. For pixel boxes, read the source width and height from the prediction object or its container. If neither declares them, request those dimensions; a 200×100 target does not establish the source size. When both images are 200×100, [20,10,40,20] exactly matches [.1,.1,.2,.2]. If sizes differ, verify the referenced transform against both images. Two records with the same ID and horizontal offsets of 0 and 70 give two possible positions; use neither.
-
-**帧号和资源序号 / Frame and asset identity**
-
-多资源按资源序号、视频按帧号配对；缺标识不能据此认定目标相同。越界或不能对齐的预测单列对象编号、原框和原因，不裁剪。若唯一预测越界，该成员不计命中、多报或漏检；只有有效的空预测列表才表示没有预测对象。若另有合法框，照常匹配合法框。运行人可补正来源尺寸或变换记录后另建任务；旧报告仍保留原证据。
-
-Match the asset index for a resource list and the frame for video; missing identifiers do not prove identity. List each off-image or unalignable prediction with its ID, original box and reason. Never clip it. If the only prediction is off-image, record no hit, false positive or miss for that member. An actual empty prediction list means no objects were predicted. If a valid box remains, match it normally. The operator can correct the source dimensions or transform record and start a new run; earlier reports retain their evidence.
-
-**关联需求 / Related requirements**
-
-- MIN-RCOORD-01 · 解释参考框的坐标单位 / Interpret reference box units [口径联动 / Related behavior]：另一侧的标注可独立使用归一化或像素坐标。 / The other side may independently use normalized or pixel coordinates.
-
-### MIN-RCOORD-01 · 解释参考框的坐标单位 / Interpret reference box units
-
-表单配置 / Form field
-
-**按参考自己的单位换算 / Convert using reference units**
-
-参考按自己的坐标单位换算。像素参考在 200×100 图上 x=20、y=10，应还原到 .1、.1；预测已经归一化时不要再除一次。先核对两边确实描述同一资源、同一帧。
-
-Convert the reference using its own units. In a 200×100 image a pixel origin of (20,10) becomes (.1,.1); do not divide an already normalized prediction again. First verify both sides describe the same asset and frame.
-
-**不同分辨率如何处理 / Deal with different resolutions**
-
-在不同裁片或分辨率上标注时，生产系统按引用的变换还原。没有变换依据、没有像素基准尺寸或变换后仍越界，单列原对象；不能把两个碰巧相同的图外框算作命中。只改来源再运行，查看旧任务不重新换算。
-
-For annotations made on another crop or resolution, apply the recorded transform. Without that record or the target pixel dimensions, or if the transformed box is still outside the image, list the original object separately. Two coincident off-image boxes are not a hit. Reopening an earlier run must not transform its boxes again.
-
-**关联需求 / Related requirements**
-
-- MIN-SIZEW-01 · 像素框采用哪一幅图的宽度 / Choose the width for pixel boxes [上游数据 / Data source]：像素框换算必须知道共同基准图的实际宽度。 / Pixel conversion needs the actual width of the common image.
-
-### MIN-SIZEW-01 · 像素框采用哪一幅图的宽度 / Choose the width for pixel boxes
-
-表单配置 / Form field
-
-**横向换算的基准 / Horizontal scale**
-
-横坐标与框宽以目标原图的像素宽度为基准，不读取浏览器显示宽度。多张图分别取各自资源的尺寸；宽 200 时，40 像素的框宽为 .2。
-
-Scale horizontal position and width by the original target raster, not the viewport. Resolve metadata for each asset. A 40-pixel box on a 200-pixel-wide target has normalized width .2.
-
-**宽度缺失或同批异尺寸 / Missing width or mixed image sizes**
-
-源图与目标图宽度不一致时，生产服务要能指出使用的变换。没有合法正整数尺寸或缺变换则留下原框和原因；运行人补充原件元数据，再创建新任务，不手工覆盖历史宽度。
-
-When source and target widths differ, the service needs an identifiable transform. If the pixel width is not a positive integer or the transform is missing, retain the raw box and reason. Supply corrected metadata and run again; do not overwrite historical width.
-
-**关联需求 / Related requirements**
-
-- MIN-SIZEH-01 · 像素框采用哪一幅图的高度 / Choose the height for pixel boxes [口径联动 / Related behavior]：宽高必须取自同一基准栅格。 / Both dimensions must describe the same raster.
-
-### MIN-SIZEH-01 · 像素框采用哪一幅图的高度 / Choose the height for pixel boxes
-
-表单配置 / Form field
-
-**纵坐标和框高 / Vertical position and height**
-
-以同一目标图的原始高度换算 y 和框高。200×100 图中，y=10 应为 .1，不能除以宽度得到 .05。多帧素材还要定位到标注时的帧。
-
-Use the target raster height for y and box height. On a 200×100 image, y=10 is .1, not .05. For video also identify the annotated frame.
-
-**默认高度与实际高度 / Default versus measured height**
-
-不允许用默认值或预览窗高度补缺。缺目标图高时，查看排除的原对象和原因，补充真实正整数尺寸；新任务重新检查，旧结果保持原值。
-
-Never substitute a default or preview height. If target height is missing, inspect the excluded object, supply the actual positive integer height and check a new run. Preserve previously reported scores.
-
-**关联需求 / Related requirements**
-
-- MIN-PCOORD-01 · 解释预测框的坐标单位 / Interpret prediction box units [口径联动 / Related behavior]：纵向换算改变预测与参考的重叠程度。 / Vertical normalization changes overlap with the reference.
-
-### MIN-SCOPECLS-01 · 限定本次评价的类别 / Restrict the classes being judged
-
-筛选与视图 / Filter or view
-
-**筛掉哪些对象 / Which objects are excluded**
-
-填写这次要评价的参考类别，用英文逗号分隔；留空表示所有类别。被范围排除的对象不占匹配、误检或漏检名额。
-
-Enter the reference classes to judge, separated by commas; leave blank for all classes. Out-of-scope objects contribute no matches, extras or misses.
-
-**别名先后顺序的差异 / How alias order changes counts**
-
-设范围 vehicle，预测 car 映射为 vehicle；参考原为 car 时不在范围内，只剩一个额外预测。参考改为 vehicle 后才可匹配。运行人改范围后重新确认参考覆盖，另建运行；历史仍读原词表和计数。
-
-With scope vehicle and prediction alias car=vehicle, a reference car stays outside the scope. The prediction is one extra. Change the reference to vehicle and the pair can match. After changing scope, confirm reference coverage and run again; historical counts and vocabulary remain as saved.
-
-**关联需求 / Related requirements**
-
-- MIN-ALIAS-01 · 将预测标签映射到参考标签 / Map predicted labels to reference labels [上游数据 / Data source]：类别范围的解释取决于预测别名转换在何时生效。 / The meaning of the scope depends on when prediction aliases are resolved.
-
-### MIN-ALIAS-01 · 将预测标签映射到参考标签 / Map predicted labels to reference labels
-
-表单配置 / Form field
-
-**读懂 car=vehicle / Interpret car=vehicle**
-
-每行输入一个预测类别=参考类别，空白按原名。预测 car 在 car=vehicle、vehicle=bus 下只变为 vehicle，不再展开到 bus；参考保留原名。映射只改变本次比较，不写回源标注。
-
-Enter one prediction=reference pair per line. With car=vehicle and vehicle=bus, predicted car resolves once to vehicle, never to bus. Reference names remain intact. Leaving the mapping blank compares original names; no source label is edited.
-
-**重复键与相互冲突的行 / Duplicate keys and conflicting rows**
-
-car=vehicle 与 car=bus 同时出现时，配置检查指出两行，不能提交。删除或修正冲突行，再核对类别范围与参考覆盖；生产服务也须按同一映射校验，不能以最后一行替代。旧任务按保存的类别和计数回放。
-
-If car points to both vehicle and bus, preflight identifies the two lines and stops submission. Correct the mapping and check scope and coverage again. The production service must enforce the same check; line order cannot decide the target. Replay old tasks using their stored classes and counts.
-
-**关联需求 / Related requirements**
-
-- MIN-SCOPECLS-01 · 限定本次评价的类别 / Restrict the classes being judged [口径联动 / Related behavior]：复测须同时检查映射后命中和范围外剔除。 / Retest both post-mapping matches and out-of-scope exclusions.
-
-### MIN-CONFLICT-01 · 把高置信度冲突交给人工复核 / Flag a high-confidence discrepancy for review
-
-表单配置 / Form field
-
-**哪一个冲突触发提示 / Which discrepancy raises the flag**
-
-在独立检测框或实例掩码比较中，已评价样本仍有未匹配预测，且其中分数达到此阈值时，提示疑似错标。0.85 等于默认 0.85 也提示；同一个框若已经匹配则不触发。
-
-For independent box or instance-mask comparison, flag a scored item when a surviving unmatched prediction reaches this confidence. Exactly 0.85 qualifies at the default 0.85. A matched box with the same score does not trigger it.
-
-**从提示到审标 / From signal to human review**
-
-先应用预测保留阈值，再做匹配，再查未匹配预测的置信度。提示既不证明参考错误，也不修改真值或自动入库；纯漏检没有对应的高分预测时不触发此信号。
-
-Filter predictions first, match second, then inspect confidence on the unmatched predictions. This neither proves a bad label nor changes truth or admits a hard case. A miss alone cannot trigger it without an unmatched high-scoring prediction.
-
-**关联需求 / Related requirements**
-
-- MIN-VERDICT-01 · 确认难例、送修或排除 / Confirm, refer for correction or exclude [触发目标 / Opens]：由复核人判定模型问题、送标修正或排除。 / A reviewer decides whether to confirm, correct or exclude.
-
-### MIN-RESULTMET-01 · 从误检、漏检或对象 F1 选复核名单 / Filter review candidates by extra objects, misses or object F1
-
-筛选与视图 / Filter or view
-
-**用误检、漏检或 F1 过滤 / Filter by false positives, misses or F1**
-
-一行是一条样本。切换指标清除已应用阈值；按误检或漏检找问题取 ≥，按对象 F1 取 ≤，等号均纳入。阈值输入后需应用才生效，零允许；不可评价的空分值不参与数值筛选。
-
-Each row is a sample. Switching metric clears the applied cutoff. Use ≥ for false positives or misses, ≤ for object F1; equality counts. Apply the entered cutoff explicitly; zero is valid and null scores cannot pass a numeric filter.
-
-**对象数与样本数的区别 / Distinguish object counts from sample counts**
-
-对象 F1＝2TP/(2TP+FP+FN)。两侧正常空时挖掘逐条 F1 当前定为 1，定量面板切片分母为零显示 —。计数为 2 的一行仍只进入一个样本名单，不是两条难例。
-
-Object F1 equals 2TP/(2TP+FP+FN). Mining currently assigns per-item F1=1 to two valid empty lists; the evaluation slice shows a dash for zero denominator. A row with two false positives remains one candidate, not two hard cases.
-
-**关联需求 / Related requirements**
-
-- MIN-EVIDENCE-01 · 核对难例候选的证据 / Inspect evidence for a hard-case candidate [触发目标 / Opens]：按行打开原始预测与参考，辨别重复检测、漏检还是标注可疑。 / Open row evidence to distinguish duplicates, misses and suspect labels.
-
-### MIN-EVIDENCE-01 · 核对难例候选的证据 / Inspect evidence for a hard-case candidate
-
-入口动作 / Entry action
-
-**核对这一条样本 / Inspect this particular sample**
-
-复核前先确认任务号、成员号和样本修订。读该次保存的预测、参考及匹配对；P1 → R1 表示原预测数组第一项配原参考数组第一项，不是数据集的第一行。一个样本有多个错误对象，仍只占一条待核名单。
-
-Before review, identify the saved task, item and revision. Read its prediction, reference and matches. P1 → R1 points to the first object on each side of this sample, not the first dataset row. Multiple errors on one item still make one review candidate.
-
-**已保存的证据与缺口 / What the run can and cannot reproduce**
-
-出图或不能对齐的对象显示原编号、原框和排除原因；按来源变换还原的对象保留变换标识。原对象没给编号时保留数组位置，不补造编号。修订资料后新建任务，重开旧任务仍读保存的计数。浏览证据不保存复核；有权的复核人另选去向并填写理由。
-
-For excluded geometry, inspect the original object identifier, box and reason. A restored box retains its transform identifier. If no object ID was supplied, use its original array position; never invent an ID. Run corrected material separately. Reading history keeps its recorded counts and does not save a review. Authorized reviewers choose an outcome and enter their reason separately.
-
-**关联需求 / Related requirements**
-
-- MIN-VERDICT-01 · 确认难例、送修或排除 / Confirm, refer for correction or exclude [触发目标 / Opens]：确认或送修应基于该样本的证据。 / Base confirmation or correction on this sample’s evidence.
-
-### MIN-VERDICT-01 · 确认难例、送修或排除 / Confirm, refer for correction or exclude
-
-核心业务流 / Workflow
-
-**无真值时确认什么 / Confirmation without ground truth**
-
-无独立真值时，确认表示值得继续复核或标注。即使 A 给出车辆、B 给出行人，仍不能只凭分歧判错。保存人工决定后再勾选需要精标的道路主图；确认数与已经回流的成员数分别计算。
-
-Without independent truth, confirmation indicates review or labeling value. A car from A and a pedestrian from B do not tell you which is wrong. Save decisions before selecting road images for labeling. Confirmations and returned members are counted separately.
-
-**红车对照：043 与 046 / Red car comparison: 043 and 046**
-
-道路 #43 的已映射红车 P1→R1 不能确认为红车漏检。对 #46，应先核对左侧远处红车 R3 和唯一的行人预测 P1→R4，再写明理由、确认。缺预测或参考的另一张图即使也在“待复核”中，也不能保存为真难例。待复核是工作状态，不是错误类型。
-
-On road #43 the mapped red car prediction P1 matches R1; do not confirm a red-car miss. On #46 verify the distant red car R3 on the left against the sole prediction, pedestrian P1→R4, before giving a reason and confirming. Another pending frame with missing prediction or reference cannot be saved as a confirmed case. Pending is a work status, not a type of error.
-
-**改判与解除送修 / Changing a decision or lifting a hold**
-
-真值存疑或脏数据转送修，非问题转排除。改判提交新决定，原证据、运行和旧决定留痕；当前库以有效确认和该修订的送修状态计算。解除送修需要单独理由，修订可重新复核，并不因此自动确认。
-
-Refer suspect labels or dirty inputs for correction; exclude non-issues. A changed decision creates a new record while preserving the original evidence, run and past decisions. Current library membership reflects valid confirmations and repair holds. Release requires a separate reason and permits another review without auto-confirming.
-
-**选择人工去向 / Choose the review outcome**
-
-误检或漏检只形成待复核记录。核对图片和两侧证据后，复核人选择确认真难例、疑似错标送修，或认定非问题排除，并填写理由。
-
-An extra or missed object creates review evidence only. After inspecting inputs and both outputs, choose confirmed hard case, suspected bad label for correction, or excluded nonissue, and record why.
-
-**何时可以保存 / When a verdict can be saved**
-
-正式任务、有复核权限、选择去向并填写非空理由才能保存。示例只读。未评价、送修中或未达到双源分歧条件的样本不可确认入库；送修与排除不改动原始真值。
-
-Saving requires a formal run, review permission, a selected outcome and a nonblank reason. Examples are read-only. Unscored items, revisions held for repair and pairs below the disagreement criterion cannot be confirmed. Neither correction nor exclusion overwrites truth.
-
-**修订、入库和暂停使用 / Revision, admission and holds**
-
-按运行、样本 ID、样本修订保存决定。库中只取当前匹配修订的已确认记录，同一 ID 只列一次；送修中的修订暂停使用，来源任务历史仍可查看。
-
-Save the decision against run, sample ID and sample revision. The library includes confirmed matching revisions only and lists each ID once. A correction hold suspends that revision while preserving run history.
-
-**关联需求 / Related requirements**
-
-- MIN-POOL-01 · 展开本子集已确认难例 / Inspect confirmed hard cases in this subset [触发目标 / Opens]：回到难例库核对确认的样本 ID、来源任务及理由。 / Verify sample ID, source run and rationale in the hard-case library.
 
 ### EVL-VALIDEMPTY-01 · 正常返回的空结果 / Valid empty outputs
 
@@ -11047,87 +10292,6 @@ An empty reference means no annotated target in scope. All retained predictions 
 **关联需求 / Related requirements**
 
 - EVL-COVER-02 · 可评价样本 / Scorable sample pairs [上游数据 / Data source]：空返回数是可评价样本的属性，不是额外排除组。 / Empty returns describe scorable samples; they are not additional exclusions.
-
-### MIN-CONFIGREAD-01 · 查回本次正式任务的评价依据 / Read the saved criteria for this mining run
-
-入口动作 / Entry action
-
-**识别当时的预测来源 / Identify the original predictions**
-
-打开固定配置，核对输入字段、预测来自哪个字段或任务、参考路径、映射、IoU 和置信度。来源模型没有记录时应显示未知；不能把当前默认模型追认成当时来源。
-
-Open the saved settings to check input field, prediction field or job, reference path, mapping, IoU and confidence. If no source model was recorded, show unknown; never substitute today’s default.
-
-**核对来源快照和独立配置 / Inspect evaluation provenance and independent settings**
-
-从检测评估回查时，配置依据展示来源标识、匹配版本、冻结范围与数量、资源和两侧来源、映射及阈值。不从当前模型目录补来源。独立任务仍有未回显的坐标单位、尺寸、类别范围和参考确认；建议单独补齐这些信息。展开不修改历史。
-
-Evaluation reviews show the origin ID, matching revision, frozen scope and count, asset and both sources, mapping and cutoffs. Never infer provenance from the current model catalog. Independent tasks still omit saved coordinate units, dimensions, class scope and reference acknowledgement from this view; exposing them remains a separate proposal. Opening the panel changes no history.
-
-**关联需求 / Related requirements**
-
-- MIN-MATCH-01 · 在同类对象间进行一对一匹配 / Match objects of one class one to one [口径联动 / Related behavior]：重放之前必须知道两预测竞争同一参考时用的规则。 / Reproduction requires knowing which prediction wins a contested reference.
-
-### MIN-REVIEWNOTE-01 · 记录为什么确认、送修或排除 / Record why the reviewer chose the outcome
-
-表单配置 / Form field
-
-**记录可以复核的事实 / Record an observable reason**
-
-将判断落到可查证的事实，如“同一帧两个预测占同一位置，参考只标一辆车”，或“参考的车框疑似重复，先请标注核对”。不要仅复制分数代替判断。
-
-Record an observable reason, for example two predictions at the same location against one car, or a potentially duplicated reference box that needs annotation review. Copying a score alone does not explain a decision.
-
-**填写与提交的区别 / Distinguish editing from submission**
-
-当前理由上限 150 字符，纯空白不能保存。编辑理由不会提前改变去向；提交后理由与决定、样本修订及运行关联。
-
-The current limit is 150 characters; whitespace alone cannot be saved. Typing a reason does not change the verdict until submission. Store it with the outcome, run and sample revision.
-
-**关联需求 / Related requirements**
-
-- MIN-VERDICT-01 · 确认难例、送修或排除 / Confirm, refer for correction or exclude [上游数据 / Data source]：提交复核时同时需要理由和明确去向。 / Saving requires both a reason and an explicit destination.
-
-### MIN-WRITEVERDICT-01 · 保存人工复核决定 / Save the human review decision
-
-入口动作 / Entry action
-
-**确认提交后的去向 / Where the saved verdict goes**
-
-在正式任务打开样本，选择去向并写明理由。例如，预测熵为 0 仍是有效分数，可以按证据确认；缺完整分布而无法评分时不能确认，但仍可送修或排除。正在送修的同一修订也不能确认。决定控件旁显示对应原因，已选确认失效时不能保存。
-
-In a formal run, choose an outcome and give a reason. Entropy of zero is a valid score: a reviewer may confirm if the evidence warrants it. Missing class probabilities may leave the item unscorable. An unscored item or a revision on correction hold cannot be confirmed, but it may be referred or excluded. The decision control states why; a confirmation that is no longer eligible cannot be saved.
-
-**提交时复查与任务归属 / Recheck on save and identify the source run**
-
-提交时重新核对任务、成员、修订、评分状态及送修限制；若刚被送修，提示拒绝并保留原决定，不报成功。成功只更新该任务该成员的人工去向和理由，不重算分数或改写真值。另一任务可对同一成员作不同决定；难例库按当前可用的确认成员 ID 去重。内置示例与只读账号不能保存。
-
-Saving rechecks the run, member, revision, score eligibility and correction hold. If a hold was just placed, the save is rejected with a reason; the prior decision stays in place. A successful save records the outcome and rationale for this run and member, without recalculating scores or changing ground truth. Another run can record a different decision for the same member. The library counts each eligible confirmed member ID once. Built-in examples and read-only accounts cannot save.
-
-**关联需求 / Related requirements**
-
-- MIN-VERDICT-01 · 确认难例、送修或排除 / Confirm, refer for correction or exclude [上游数据 / Data source]：先核对哪些去向可选及限制原因。 / Check which outcomes are available and why confirmation may be blocked.
-- MIN-POOL-01 · 展开本子集已确认难例 / Inspect confirmed hard cases in this subset [触发目标 / Opens]：按来源任务和成员 ID 回查确认的理由；送修中的修订不计入可用成员。 / Check the rationale by source run and member ID; revisions on hold are not counted as available.
-
-### MIN-ORIGINAL-01 · 按原始 ID 核对难例所指样本 / Open the source sample by its original ID
-
-入口动作 / Entry action
-
-**以原始标识定位 / Locate the original by ID**
-
-从难例库、结果行或抽屉打开原样本时，保留数据集、版本、子集、划分和样本 ID。不要按排序后第几行定位，也不要用相似样本替代原件。
-
-Opening the original from the hard-case library, a result row or its drawer carries dataset, version, subset, split and sample ID. Never locate the source by its current row position or substitute a similar sample.
-
-**比对原件和运行快照 / Compare the source with the run snapshot**
-
-进入数据浏览的该条详情，检查实际资源和标注层。只读回查不新建任务、不保存复核；任务证据是当时快照，若当前样本修订变化，应明确区分。
-
-Open that record’s detail in Browse to inspect the resource and annotation layers. This read creates no run or verdict. The run evidence is a snapshot; distinguish a changed source revision when reviewing it later.
-
-**关联需求 / Related requirements**
-
-- MIN-EVIDENCE-01 · 核对难例候选的证据 / Inspect evidence for a hard-case candidate [口径联动 / Related behavior]：原件和任务固定的预测、参考共同解释模型差异。 / Inspect the original alongside the run’s frozen predictions and references.
 
 ### EVL-RUNCOMPARE-01 · 核对两个检测运行的差值 / Compare two detection operating points
 
@@ -11214,7 +10378,6 @@ Place A over the full image and B over the right half. Draw A then B in the refe
 
 **关联需求 / Related requirements**
 
-- MIN-MATCH-01 · 在同类对象间进行一对一匹配 / Match objects of one class one to one [口径联动 / Related behavior]：难例挖掘的实例掩码 IoU 比较对象对，分母不同。 / Mining instance IoU scores object pairs with a different denominator.
 
 ### EVL-ONEACC-01 · 单标签正确率与可评价样本数 / Single-label accuracy and scorable count
 
@@ -11275,186 +10438,6 @@ A nonzero cell opens Browse filtered to the contributing IDs in the scoped versi
 **关联需求 / Related requirements**
 
 - EVL-ONECLASS-01 · 单标签分类的类别指标 / Single-label class metrics [口径联动 / Related behavior]：分类别召回率的分母等于相应行之和。 / A row sum is the recall denominator for its reference class.
-
-### MIN-UNCUT-01 · 按预测不确定性选择复核样本 / Select review candidates by prediction uncertainty
-
-筛选与视图 / Filter or view
-
-**分数达到什么值才列出 / Which scores pass**
-
-对本次已计算的分数应用下限，比较含等号；输入后点击应用。预测熵越高，模型在类别之间越不确定。两类各 0.5 时归一化熵为 1；设下限 1 仍命中。分布不适用或分值为空的不进数值筛选。
-
-Apply an inclusive lower bound to saved uncertainty scores. Higher entropy indicates probability spread across classes. Two equally probable classes produce normalized entropy 1 and pass a cutoff of 1. Invalid distributions or missing scores are excluded.
-
-**命中不是判错 / A hit is not a verdict**
-
-无需参考标签。命中仅代表值得优先人工复核，不直接判定为误检、漏检或对象 F1；清除阈值可恢复当前状态筛选下的名单，不修改原始预测。
-
-No reference labels are required. Hits prioritize human review rather than establishing FP, FN, or object F1. Clearing the cutoff restores items matching other filters without modifying predictions.
-
-**关联需求 / Related requirements**
-
-- MIN-UNEV-01 · 查看预测分布与不确定性 / Inspect prediction uncertainty evidence [触发目标 / Opens]：查看该条分布怎样得到分数。 / Inspect the distribution behind the score.
-
-### MIN-UNEV-01 · 查看预测分布与不确定性 / Inspect prediction uncertainty evidence
-
-入口动作 / Entry action
-
-**核对分布和分数 / Inspect distribution and score**
-
-在指定样本上核对任务当时的输入、完整类别概率分布、归一化熵值与命中原因。头部类别用于快速理解分歧，不展示不存在的参考真值与误检数。
-
-Inspect the run input, full class probability distribution, normalized entropy, and reason for a sample. Top classes summarize ambiguity without inventing reference truth or detection counts.
-
-**示例和复核的边界 / Example and review limits**
-
-高不确定性不自动等同于模型判错；人工复核决定与修改理由单独留痕，并严格校验角色权限、样本修订及送修锁定状态。
-
-High uncertainty does not automatically prove a model error. Human verdicts and rationale are recorded separately with permission, revision, and correction-hold enforcement.
-
-**关联需求 / Related requirements**
-
-- MIN-UNCFG-01 · 查看无参考不确定性配置 / Read settings for reference-free uncertainty [上游数据 / Data source]：核对分布来源与分值定义。 / Check the distribution source and score definition.
-
-### MIN-UNCFG-01 · 查看无参考不确定性配置 / Read settings for reference-free uncertainty
-
-入口动作 / Entry action
-
-**定位产生分数的预测 / Identify the prediction behind the score**
-
-核对本次任务的输入字段、预测来源、不确定性指标、分值格式与类别分布路径。无参考任务不要求绑定真值字段或 IoU 匹配阈值。
-
-Inspect the input field, prediction source, uncertainty metric, score format, and distribution path. Reference-free runs require neither ground truth nor an IoU threshold.
-
-**读回分数的含义 / Interpret the saved measure**
-
-展开面板只回读已保存配置，不触发重新推理，也不会用新版模型覆盖历史预测结果。
-
-Expanding the panel reads stored configuration only; it never triggers inference or overwrites historical predictions.
-
-**关联需求 / Related requirements**
-
-- MIN-UNCUT-01 · 按预测不确定性选择复核样本 / Select review candidates by prediction uncertainty [口径联动 / Related behavior]：按该指标的方向应用阈值。 / Apply the cutoff in the direction defined for the metric.
-
-### MIN-PIXMAPPING-01 · 映射预测掩码的像素类别 / Map predicted mask classes
-
-表单配置 / Form field
-
-**映射像素的比较例子 / Compare remapped pixels**
-
-每行写预测像素类别=参考类别。对同一网格的预测 [[1]] 和参考 [[2]]，写 1=2 后比较的是类别 2 的交并，不是检测框之间的匹配。
-
-Map predicted pixel classes to reference classes. With prediction [[1]] and reference [[2]], entering 1=2 compares the intersection and union of class 2 on the grid. No detection boxes compete for matches.
-
-**网格与别名的边界 / Grid and alias limits**
-
-同一预测编码不能有两个不同去向，例如 1=2 与 1=3。检查应指出冲突行，修正后再运行；只转换一次，不改原掩码。生产环境固定网格、忽略值和映射，查看历史不重算。
-
-A predicted pixel code cannot map to two targets. Lines 1=2 and 1=3 must be identified as conflicting before submission. Correct them and run again. Map once, leaving original masks unchanged; retain the grid, ignore values and mapping for historical reads.
-
-**关联需求 / Related requirements**
-
-- MIN-ALIAS-01 · 将预测标签映射到参考标签 / Map predicted labels to reference labels [口径联动 / Related behavior]：与检测框共用输入语法，不共用指标。 / Box labels share the syntax, not the scoring metric.
-
-### MIN-LABELMAP-01 · 统一分类结果的标签名称 / Align classification labels
-
-表单配置 / Form field
-
-**按单标签或集合比较 / Compare one label or a set**
-
-把预测标签一次映射到参考名称，再去重比较。两个预测别名落在同一标签时只占一个集合成员；参考一侧不改名。源标签和分数保留供审标。
-
-Map prediction names once into the reference vocabulary before deduplicating the set. Two aliases for one label count as one member. Leave reference names unchanged and retain raw predictions for review.
-
-**输入别名与重复键 / Alias input and duplicate keys**
-
-同一左值对应两个参考时，预检指出两行并停止；改正后重查，不按行序挑一个答案。运行人变更映射需重新确认参考，旧报告的标签和分数照录，不用新映射重写。
-
-If one prediction maps to two references, preflight identifies both lines and stops. Correct the conflict rather than resolving it by row order. Reconfirm the reference after editing the mapping. Do not reinterpret saved labels or scores in earlier runs.
-
-**关联需求 / Related requirements**
-
-- MIN-CLSFLAG-01 · 识别高置信度分类冲突 / Flag confident classification discrepancies [口径联动 / Related behavior]：集合得分与触发审标的标签可能不同。 / The scoring set can differ from the labels that flag a review.
-
-### MIN-CLSFLAG-01 · 识别高置信度分类冲突 / Flag confident classification discrepancies
-
-表单配置 / Form field
-
-**集合分数和审标提示 / Set score versus review signal**
-
-保留门槛决定计分集合；审标门槛独立检查原预测。X=.90、参考 []，保留 .95 得 [] 对 []，完全匹配、遗漏 0、多余 0；单条 F1 分母 0，显示“—”。新任务把保留改为 .90 后，集合为 [X] 对 []，不完全匹配，F1 分母 1，得 0。
-
-Use the label cutoff to form the scoring set, and the review cutoff to inspect raw predictions. With X=.90 against [], a .95 label cutoff gives [] versus []: exact match, no misses or extras, F1 denominator zero and no F1 value. In a new run at .90, [X] versus [] is not exact; the F1 denominator is one and the score is zero.
-
-**如何解释冲突 / Interpret the discrepancy**
-
-两例中 .90 都达到审标 .85，显示 X 和原置信度。单标签只在类别冲突时找高分预测。信号本身不判参考错、不入库；有权复核的人核原件、选择去向并写理由，不能用审标门槛反写分数、真值或旧任务。
-
-Both examples flag raw X because .90 reaches the independent .85 review cutoff. For a single label, look for confidence only on a mismatch. A clue does not establish a bad reference or admit an item to the library. An authorized reviewer inspects the original, selects an outcome and gives a reason. The review cutoff never rewrites scores, truth or earlier tasks.
-
-**关联需求 / Related requirements**
-
-- MIN-VERDICT-01 · 确认难例、送修或排除 / Confirm, refer for correction or exclude [触发目标 / Opens]：由复核人决定去向。 / A reviewer decides the outcome.
-
-### MIN-SCORECUT-01 · 按本任务的评价分值缩小名单 / Filter by this task’s score
-
-筛选与视图 / Filter or view
-
-**按分数方向设阈值 / Apply the score direction**
-
-先核对阈值旁的指标和方向，再输入并应用。漏检数、误检数、双源分歧与转写错误率越高越优先看（取 ≥）；预测置信度、对象 F1、分类一致、语义 mIoU 或 Rubric 低分取 ≤。等号纳入，缺失分值不参与数值过滤。
-
-Verify the metric and direction beside the cutoff before applying. Missed count, false positives, dual-source disagreement, and error rates filter with ≥; confidence, object F1, class match, semantic mIoU, and Rubric scores filter with ≤. Missing scores are excluded.
-
-**名单不是人工结论 / A shortlist is not a verdict**
-
-筛选直接读取已保存的逐条评分与计数，不重复调用模型推理；无真值信号仅产出复核候选，不自动断定哪一侧模型出错。
-
-Filtering queries saved per-item scores without re-running inference. Reference-free signals identify review candidates without assigning fault automatically.
-
-**关联需求 / Related requirements**
-
-- MIN-SCOREEV-01 · 核查该样本实际采用的评价材料 / Inspect the material used to score one sample [触发目标 / Opens]：分值的意义要回到该样本的材料核对。 / Inspect the material behind each score.
-
-### MIN-SCOREEV-01 · 核查该样本实际采用的评价材料 / Inspect the material used to score one sample
-
-入口动作 / Entry action
-
-**按任务所用材料复核 / Check the material this task used**
-
-按任务号与成员号核对本次实际输入。多标签先看保存的预测集合、参考集合、是否完全匹配、遗漏与多余，再看单条 F1 的分母及原预测线索。双空可以完全匹配，分母为零却没有 F1；旧任务没有保存这些分项时不从今天的配置补算。
-
-Open the saved run and item. For multiple labels, inspect both scoring sets, exact match, misses and extras, then the per-item F1 denominator and raw review clues. Two empty sets match exactly without a defined F1. Never reconstruct missing historical breakdowns from today’s settings.
-
-**当前决定和历史的区别 / Current status versus history**
-
-双源对照分别看两边输出，不指定一侧是真值；无参考置信度任务只核预测。只读用户可看证据，正式任务的复核人可选送修或排除并留理由。抽屉显示当前决定；重新打开仍应是同一成员和分值。
-
-For a two-source comparison inspect both outputs without choosing one as truth. Confidence-only tasks use the prediction alone. Read-only users can inspect evidence; an authorized reviewer can send a formal result for correction or exclude it with a reason. Reopening the drawer must retain the item, score and current decision.
-
-**关联需求 / Related requirements**
-
-- MIN-VERDICT-01 · 确认难例、送修或排除 / Confirm, refer for correction or exclude [口径联动 / Related behavior]：分数和人工结论分开记录。 / Record scores and human decisions separately.
-
-### MIN-SCORECFG-01 · 回读任务使用的来源和评价方法 / Read the sources and method used for scoring
-
-入口动作 / Entry action
-
-**任务从哪里取到结果 / Where this task got its outputs**
-
-配置依据读取本任务固化的输入与评价口径：包括目标字段、已有预测字段或预标注任务、双源 A/B 来源、参考字段及匹配阈值（IoU / 置信度 / 规范化选项）。
-
-Saved criteria display the pinned input field, prediction field or pre-label job, dual-source A/B pairs, reference field, and matching cutoffs (IoU, confidence, or text normalization).
-
-**能回读什么 / What the settings establish**
-
-展开配置只读溯源，不启动模型推理；所有结果页与异常回退分支均提供返回难例任务列表入口，避免复核链路中断。
-
-Reading saved criteria never triggers inference, and every results or fallback screen keeps a return action to the hard-case task list.
-
-**关联需求 / Related requirements**
-
-- MIN-SCOREEV-01 · 核查该样本实际采用的评价材料 / Inspect the material used to score one sample [触发目标 / Opens]：核查实际产生分数的样本。 / Inspect a sample that produced a score.
 
 ### DISC-RANK · 从筛选交集进入命中画布 / Plot only ranked matches within filters
 
@@ -12811,9 +11794,9 @@ Normal: displays class/object summary, solid overlays, and participates in evalu
 
 **下一步操作 / Next steps**
 
-① 点击同列标题微图中的类别段，按真值类别快速筛选样本（BRW-HIST-04）；② 在表格或画廊点击样本进入详情，并排或叠加核对 gt_detections（实线）与 pred_yolov8（虚线）（BRW-BOX-02 / VWR-LAYERS-02）；③ 进入「定量评估」将 gt_detections 设为参考层、与 PRE-ROAD-001 或 pred_yolov8 配对计算 mAP / Recall / 混淆矩阵，并从漏检格下钻回浏览页发起难例挖掘（EVL-TRUTH-01 → EVL-MATRIX-01 → MIN-FROMIDS-01）。
+① 点击同列标题微图中的类别段，按真值类别快速筛选样本（BRW-HIST-04）；② 在表格或画廊点击样本进入详情，并排或叠加核对 gt_detections（实线）与 pred_yolov8（虚线）（BRW-BOX-02 / VWR-LAYERS-02）；③ 进入「模型评估」将 gt_detections 设为参考层、与 PRE-ROAD-001 或 pred_yolov8 配对计算 mAP / Recall / 混淆矩阵，并从漏检格一键下钻回浏览页复核或送标（EVL-TRUTH-01 → EVL-MATRIX-01 → BRW-EVAL-REVIEW）。
 
-(1) Click a class bar in the column header to filter samples containing that ground-truth class (BRW-HIST-04); (2) open any sample to inspect solid gt_detections against dashed pred_yolov8 overlays (BRW-BOX-02 / VWR-LAYERS-02); (3) open Evaluation to pair gt_detections as the reference against PRE-ROAD-001 or pred_yolov8, inspect mAP/Recall/Confusion Matrix, and drill down misses into hard-case mining (EVL-TRUTH-01 → EVL-MATRIX-01 → MIN-FROMIDS-01).
+(1) Click a class bar in the column header to filter samples containing that ground-truth class (BRW-HIST-04); (2) open any sample to inspect solid gt_detections against dashed pred_yolov8 overlays (BRW-BOX-02 / VWR-LAYERS-02); (3) open Evaluation to pair gt_detections as the reference against PRE-ROAD-001 or pred_yolov8, inspect mAP/Recall/Confusion Matrix, and drill misses straight back into Browse review or labeling export (EVL-TRUTH-01 → EVL-MATRIX-01 → BRW-EVAL-REVIEW).
 
 **关联需求 / Related requirements**
 
@@ -12866,9 +11849,9 @@ Normal: displays prediction summary and dashed overlays. Valid empty ([]): recor
 
 **下一步操作 / Next steps**
 
-可在画廊调节「最低置信度」滑块（BRW-OVERLAY-03），进入「定量评估」对照 gt_detections 计算工作点指标与混淆矩阵（EVL-PRED-01），或进入「难例挖掘」筛出高分误检与漏检样本（MIN-FROMIDS-01）。
+可在画廊调节「最低置信度」滑块（BRW-OVERLAY-03），进入「模型评估」对照 gt_detections 计算工作点指标与混淆矩阵（EVL-PRED-01），或在数据浏览使用「无真值难例筛选」排查低置信度与多模型分歧样本（BRW-HARDCASE-01）。
 
-Adjust Min confidence in Gallery (BRW-OVERLAY-03), pair against gt_detections in Evaluation (EVL-PRED-01), or send error slices to Hard Cases (MIN-FROMIDS-01).
+Adjust Min confidence in Gallery (BRW-OVERLAY-03), pair against gt_detections in Evaluation (EVL-PRED-01), or use the Unlabeled Hard-Case Filter in Browse to triage low-confidence and multi-model disagreements (BRW-HARDCASE-01).
 
 **关联需求 / Related requirements**
 
@@ -13200,9 +12183,9 @@ Normal: displays solid reference boxes for evaluation. Empty [] means confirmed 
 
 **下一步操作 / Next steps**
 
-对照模型候选框（BRW-CT-04）、在体序列查看器切换窗宽窗位定位病灶层（VWR-CT-01），或从难例候选直达漏检切片（MIN-CT-01）。
+对照模型候选框（BRW-CT-04）、在体序列查看器切换窗宽窗位定位病灶层（VWR-CT-01），或从「医疗 3D 病灶评估」直达漏检切片（EVL-INDUSTRY-01）。
 
-Compare against model predictions (BRW-CT-04), adjust WW/WL and slices in the volume viewer (VWR-CT-01), or jump from missed-nodule candidates (MIN-CT-01).
+Compare against model predictions (BRW-CT-04), adjust WW/WL and slices in the volume viewer (VWR-CT-01), or jump directly to missed slices from Medical 3D Nodule Evaluation (EVL-INDUSTRY-01).
 
 **关联需求 / Related requirements**
 
@@ -13258,7 +12241,7 @@ Compare with reference boxes (BRW-CT-03) or inspect dataset-wide precision, reca
 **关联需求 / Related requirements**
 
 - BRW-CT-03 · 结节参考框 / Reference nodule boxes [口径联动 / Related behavior]：空预测绝不会清空或覆盖同一切片的参考结节框。 / An empty prediction never clears or overwrites reference nodules on the same slice.
-- MIN-CT-01 · 查看 CT 漏检结节证据 / Inspect missed CT nodule evidence [触发目标 / Opens]：漏检切片可直接通过 CT 漏检难例入口定位复查。 / Missed slices can be opened directly from CT hard-case review.
+- EVL-INDUSTRY-01 · 行业专属模型评估与 A/B 对比（3D / 具身 / 医疗 / 文档 RAG） / Industry-Specific Model Evaluation & A/B Compare (3D / Embodied / Medical / Doc RAG) [触发目标 / Opens]：漏检切片可直接通过医疗 3D 病灶评估的直径分层切片定位复查。 / Missed slices can be opened directly from Medical 3D evaluation diameter slices.
 
 ### BRW-CT-05 · 结节测量直径 / Measured nodule diameter
 
@@ -14518,9 +13501,9 @@ Show start and end seconds to two decimals. Selecting a timestamp marks the segm
 
 **数据浏览独立「批量预标注」按钮定位 / Standalone Browse Pre-label button purpose**
 
-在数据浏览工具栏将「批量预标注」提为独立一级按钮（不再藏在「AI 策展」下拉中），让成员基于当前勾选或跨页筛选命中的样本一键发起批量预标注或质量打分。
+在数据浏览工具栏直接提供独立一级「批量预标注」按钮，让成员基于当前勾选或跨页筛选命中的样本一键发起批量预标注或质量打分。
 
-Promote Pre-label to a standalone button directly on the Browse toolbar (no longer tucked inside an AI Curation dropdown) so members can launch batch pre-labeling or quality scoring in one click from checked or filtered rows.
+Provide a standalone top-level Pre-label button directly on the Browse toolbar so members can launch batch pre-labeling or quality scoring in one click from checked or filtered rows.
 
 **一键拉起独立抽屉并按模态智能默认任务 / One-click creation drawer with modality defaults**
 
@@ -14554,14 +13537,14 @@ Launching batch pre-labeling requires dataset manager permission, a draft versio
 
 **验收核对要点 / Acceptance checks**
 
-验收时确认数据浏览工具栏已移除「AI 策展」、直接展示独立「批量预标注」按钮且多选操作条保持单一「发起批量预标注」入口；切换为只读访客或已发布版本 V1.0 时按钮直接置灰并给出原因提示。
+验收时确认数据浏览工具栏直接展示独立「批量预标注」按钮且多选操作条保持单一「发起批量预标注」入口；切换为只读访客或已发布版本 V1.0 时按钮直接置灰并给出原因提示。
 
-Verify Browse has no AI Curation dropdown, displays the standalone Pre-label button alongside a single New Pre-label Run action on the selection bar, and disables both with explicit reasons for Viewer role or published V1.0.
+Verify Browse displays the standalone Pre-label button alongside a single New Pre-label Run action on the selection bar, and disables both with explicit reasons for Viewer role or published V1.0.
 
 **关联需求 / Related requirements**
 
 - PRE-CREATE-01 · 新建预标注任务独立抽屉与按模型范式动态配置 / Standalone Pre-label Drawer & Model-Paradigm Dynamic Config [触发目标 / Opens]：跳转至批量预标注并自动拉起独立「新建预标注任务」右侧抽屉。 / Opens the standalone New Pre-label Task drawer with the sample scope loaded.
-- PRE-TASK-01 · 一期 8 类主力预标注任务标准输出数据结构、展示与统计口径 / 8 Core Phase-1 Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics [触发目标 / Opens]：按数据集模态自动默认选中对应的预标注任务类型。 / Automatically selects the modality-appropriate default pre-label task type.
+- PRE-TASK-01 · 8 类核心预标注任务标准输出数据结构、展示与统计口径 / 8 Core Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics [触发目标 / Opens]：按数据集模态自动默认选中对应的预标注任务类型。 / Automatically selects the modality-appropriate default pre-label task type.
 - BRW-MORE-TOOLS-01 · 数据浏览「更多工具」双项实底动作菜单 / Browse Toolbar More Tools 2-Item Action Menu [口径联动 / Related behavior]：随机抽取与构建向量索引收纳于相邻的「更多工具」双项实底菜单。 / Random Sample and Build Vector Index live in the adjacent 2-item More Tools menu.
 
 ### BRW-ANNOTATED-01 · 按是否已有标注筛选 / Filter by annotation presence
@@ -15311,9 +14294,9 @@ Provides clear pre-upload guidance dynamically scoped to enabled industry capabi
 
 **支持上传的 4 种数据组织方式 / Four supported data organization patterns**
 
-4 种通用组织方式始终可用：① 清单 / 表格 + 媒体文件（推荐，如 metadata.jsonl / manifest.csv / *.parquet 配合 images/、audio/，卡片底部提供「查看清单 Schema 与示例 →」入口打开独立实底侧滑抽屉，查阅列名约定、路径写法与可下载模板）；② 标准标注数据集包（COCO JSON、YOLO、images/+masks/、CVAT XML、Label Studio JSON）；③ 纯媒体文件夹（无清单时支持单文件成条、一级子目录作分类标签或同子目录合并多视角）；④ 纯文本 / 对话结构化文件（messages JSONL、问答 CSV/Parquet、.txt / .md）。
+4 种通用组织方式始终可用：① 清单 / 表格 + 媒体文件（推荐，如 metadata.jsonl / manifest.csv / *.parquet 配合 images/、audio/，卡片底部提供「查看清单 Schema 与示例 →」入口直达抽屉 Tab 1）；② 标准标注数据集包（COCO JSON、YOLO、images/+masks/、CVAT XML、Label Studio JSON，采用业界标准协议，卡片不加多余按钮保持清爽）；③ 纯媒体文件夹（无清单时支持单文件成条、一级子目录作分类标签或同子目录合并多视角，卡片底部提供「查看目录结构与成条示例 →」入口直达抽屉 Tab 2）；④ 纯文本 / 对话结构化文件（messages JSONL、问答 CSV/Parquet、.txt / .md，卡片底部提供「查看文本 / 对话 Schema 与示例 →」入口直达抽屉 Tab 3）。
 
-The 4 core layouts remain always visible: (1) Manifest/Table + Media (recommended: metadata.jsonl, manifest.csv, or *.parquet with images/ or audio/, including a "View Manifest Schema & Examples →" trigger opening an opaque reference drawer with column rules, path conventions, and downloadable templates); (2) Standard Annotation Bundles (COCO JSON, YOLO, images/+masks/, CVAT XML, Label Studio JSON); (3) Plain Media Folders (one file per item, top-level subfolder as class label, or per-subfolder multi-view merge); (4) Text & Dialogue files (messages JSONL, Q&A CSV/Parquet, .txt, .md).
+The 4 core layouts remain always visible: (1) Manifest/Table + Media (recommended: metadata.jsonl, manifest.csv, or *.parquet with images/ or audio/, with "View Manifest Schema & Examples →" opening Tab 1); (2) Standard Annotation Bundles (COCO JSON, YOLO, images/+masks/, CVAT XML, Label Studio JSON—industry standards, keeping the card clean without extra buttons); (3) Plain Media Folders (one file per item, top-level subfolder as class label, or per-subfolder multi-view merge, with "View Folder Structure & Row Examples →" opening Tab 2); (4) Text & Dialogue files (messages JSONL, Q&A CSV/Parquet, .txt, .md, with "View Text / Dialogue Schema & Examples →" opening Tab 3).
 
 **精简后的高频训练数据格式表 / Trimmed high-frequency training format list**
 
@@ -15355,11 +14338,11 @@ Verify expanding Supported formats & upload guide under Core (no industry cards,
 
 入口动作 / Entry action
 
-**入口位置与客户抽屉边界 / Entry points and customer drawer isolation**
+**三入口与抽屉客户隔离边界 / Three entry triggers and customer drawer isolation**
 
-在「本地上传 → 支持的格式与上传建议 → 清单 / 表格 + 媒体文件」卡片底部及「对象存储原位接入 → 使用来源清单」格式说明区提供统一入口「查看清单 Schema 与示例 →」，点击拉起独立实底侧滑抽屉（四主题下不透明、零磨砂透明且顶缘避让顶部控制栏，支持 Esc 与点外关闭），避免把长篇字段规范直接塞在 Step 1 上传卡片内。面向真实用户的抽屉正文仅保留 Tars 自身约定与模板，严禁混入竞品对比文案；主流竞品格式定义与设计权衡仅保存在本研发需求规格中。
+在「本地上传 → 支持的格式与上传建议」的 3 张非标准格式卡片底部提供一致的次级引导按钮：卡片 1「清单 / 表格 + 媒体文件」→「查看清单 Schema 与示例 →」（直达 Tab 1）、卡片 3「纯媒体文件夹（无清单）」→「查看目录结构与成条示例 →」（直达 Tab 2）、卡片 4「纯文本 / 对话结构化文件」→「查看文本 / 对话 Schema 与示例 →」（直达 Tab 3）；卡片 2「标准标注数据集包」遵循业界标准协议不加按钮保持清爽；对象存储「使用来源清单」复用同一抽屉默认落于 Tab 1。抽屉为独立实底侧滑面板（四主题不透明、零磨砂透明、避让顶部控制栏，支持 Esc 与点外关闭），面向客户的正文仅展示 Tars 约定与模板，严禁混入竞品对比文案。
 
-Provides a single "View Manifest Schema & Examples →" trigger at the bottom of the Manifest/Table + Media card in Local Upload and inside Object Storage manifest help, opening an opaque side drawer below top controls (dismissible via Esc or backdrop click) so Step 1 stays concise. The customer-facing drawer shows only Tars conventions and starter templates—competitor format definitions and architectural rationale live strictly in this engineering specification.
+Provides aligned guide triggers on the three non-standard layout cards in Local Upload: Card 1 (Manifest/Table + Media → Tab 1), Card 3 (Plain Media Folder → Tab 2), and Card 4 (Text & Dialogue → Tab 3), while Card 2 (Standard Annotation Bundles) stays button-free; Object Storage source-manifest help reuses the same drawer at Tab 1. The opaque Portal side drawer avoids top-bar occlusion, supports Esc and backdrop dismissal, and keeps customer copy completely free of competitor mentions.
 
 **文件结构、编码与媒体路径解析口径 / File structure, encoding, and media path resolution**
 
@@ -15385,17 +14368,17 @@ Tars 方案（供研发直接实现）：后端解析器不强绑任何单一竞
 
 Tars design (for direct implementation): the backend parser never hard-binds to any single competitor schema; instead it auto-recognizes common media column aliases (file_name, image, audio, video, filepath, objectUrl, row_data, plus multi-view columns such as front_image and right_image) and primary-key aliases (id, sample_id, global_key), along with split (train/val/test), messages ([{"role","content"}]), and segments ([{"start_sec","end_sec","speaker","text"}]). Every detected column flows into Step 2 inline header mapping to bind against strongly typed target subset fields while preserving arbitrary business columns—accepting migrated manifests seamlessly while enforcing a consistent target schema.
 
-**三场景可复制与可下载最小模板 / Three-scenario copyable and downloadable templates**
+**三类模式内容（清单/纯媒体文件夹/纯文本对话）与可下载模板 / Three mode tabs (Manifest, Plain Folder, Text/Dialogue) and templates**
 
-三场景可复制与可下载最小模板：面向客户的抽屉底部提供「图文 / 多视角」「语音 ASR」「多轮对话」三个场景 Tab 与 JSONL / CSV 双格式切换，内置 2–3 行可直接上传解析的双语最小示例，支持一键「复制示例」（即时反馈且不触发阻断式权限弹窗）与「下载模板文件」（直接下载 UTF-8 .jsonl 或 .csv 文件供客户改写）。
+三类模式专属内容与可下载最小模板：① Tab 1「清单 + 媒体」提供 3 条核心约定、4 列字段速查表与图文多视角 / 语音 ASR / 多轮对话 3 组 JSONL & CSV 可复制/可下载 UTF-8 模板；② Tab 2「纯媒体文件夹」说明免清单直传与自动过滤 __MACOSX/.DS_Store 杂项，并用「上传目录树 → 生成样本行」直观对照单文件独立成条（frames/001.jpg → file_name + image）、一级子目录作标签（cat/001.jpg, dog/002.jpg → label + image）与同子目录多文件合并多视角（scene_01/front.jpg + right.jpg → front + right 两列）；③ Tab 3「纯文本 / 对话」提供 UTF-8 约定、4 列字段速查表（id、messages、question/answer/text、label/intent、split）与 3 组场景示例（多轮对话 messages、问答/分类表格支持 JSONL/CSV 复制与下载，纯 .txt/.md 文件夹展示目录树到 file_name + text 生成样本行对照）。
 
-Three-scenario copyable & downloadable templates: the customer drawer provides three scenario tabs (Image-Text / Multi-view, Speech ASR, Multi-turn Dialogue) with JSONL/CSV format toggles, 2–3 line valid bilingual starter samples, instant Copy Example feedback without blocking permission prompts, and Download Template emitting UTF-8 .jsonl or .csv files.
+Three mode-specific tabs with copyable & downloadable starter templates: (1) Tab 1 (Manifest + Media) provides 3 core conventions, a 4-column quick-reference table, and JSONL/CSV templates for Image-Text/Multi-view, Speech ASR, and Multi-turn Dialogue; (2) Tab 2 (Plain Media Folder) explains manifest-free intake with automatic __MACOSX/.DS_Store filtering and visually pairs directory trees with generated sample rows for flat one-file-per-row, top-level subfolder-as-label (cat/dog → label + image), and per-subfolder multi-view merge (front.jpg + right.jpg → front + right columns); (3) Tab 3 (Text / Dialogue) covers UTF-8 rules, a 4-column table (id, messages, question/answer/text, label/intent, split), and 3 scenario examples (copyable/downloadable JSONL/CSV for multi-turn messages and Q&A/classification plus folder-to-row mapping for plain .txt/.md folders).
 
 **验收核对要点 / Acceptance checks**
 
-验收核对要点：① 打开客户侧「查看清单 Schema 与示例 →」抽屉，确认 ZH/EN 与四套主题下实底不透明、零顶栏遮挡、零表格溢出、EN 零中文泄露，且正文零竞品名称污染；② 开启需求讲解（Alt+S）查看 IMP-MANIFEST-SCHEMA，确认 7 段双语标题完整呈现，清晰隔离「官方文档已证实（Hugging Face / Labelbox / Voxel51 / Encord）」「基于公开信息的推论」与「Tars 方案」，中英文切换零混杂、零报错零溢出。
+验收核对要点：① 展开「支持的格式与上传建议」，确认卡片 1/3/4 各带对应引导按钮、卡片 2 无多余按钮且排版对齐；② 点击卡片 1/3/4 分别默认定位至 Tab 1/2/3 并支持顶部自由切换，四主题实底不透明无顶栏遮挡、零表格溢出、零竞品污染、复制反馈与模板下载正常、EN 零中文泄露；③ 打开需求讲解（Alt+S）核查 IMP-MANIFEST-SCHEMA，确认 7 段双语标题、4 家竞品定义（Hugging Face / Labelbox / Voxel51 / Encord）与三层隔离完整无误。
 
-Acceptance checks: (1) Open the customer-facing "View Manifest Schema & Examples →" drawer across ZH/EN and all four themes, verifying opaque rendering, zero top-bar occlusion, zero table overflow, zero Chinese leakage in EN, and zero competitor names in customer copy; (2) Open IMP-MANIFEST-SCHEMA in View Specs (Alt+S), confirming all 7 bilingual section headings render cleanly with clear three-layer separation across Official Docs Confirmed (Hugging Face, Labelbox, Voxel51, Encord), Public-Info Inference, and Tars Design, with zero language mixing, errors, or overflow.
+Acceptance checks: (1) Expand Supported formats & upload guide to verify cards 1/3/4 carry aligned guide buttons while card 2 stays clean; (2) Click cards 1/3/4 to land directly on Tabs 1/2/3 with free top switching, confirming opaque rendering across all four themes, zero top-bar occlusion, zero table overflow, zero competitor mentions in customer copy, working copy/download actions, and zero Chinese leakage in EN; (3) Open IMP-MANIFEST-SCHEMA in View Specs (Alt+S) to verify all 7 bilingual headings, all 4 competitor definitions (Hugging Face, Labelbox, Voxel51, Encord), and three-layer isolation remain intact.
 
 **关联需求 / Related requirements**
 
@@ -17501,7 +16484,6 @@ Submit the reviewed trial against its full matching ID list. Replaying the same 
 
 **关联需求 / Related requirements**
 
-- BRW-DECISION-12 · 试跑策展问题并估算全量用量 / Trial the questionnaire and estimate full-run usage [上游数据 / Data source]：先检查试跑结果。 / Inspect trial results first.
 - CUR-JUDGE · 逐题核对不确定的策展回答 / Resolve uncertain curation answers [触发目标 / Opens]：待核对回答由复核队列逐题确认。 / The review queue resolves pending answers question by question.
 
 ### CUR-JUDGE · 逐题核对不确定的策展回答 / Resolve uncertain curation answers
@@ -18579,7 +17561,7 @@ R01 used setting A: the operator confirmed detector-A@2’s person as traffic@3 
 
 **关联需求 / Related requirements**
 
-- PRE-TRIAL-01 · 在固定配置上预览一期 8 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 8 Core Pre-label Tasks [口径联动 / Related behavior]：核对试跑依据 / Check the trial evidence
+- PRE-TRIAL-01 · 在固定配置上预览核心预标注任务试跑结果 / Preview 3-Item Trial Outputs Across Core Pre-label Tasks [口径联动 / Related behavior]：核对试跑依据 / Check the trial evidence
 - IMP-CASE-YOLO · 数据导入：把图片和标签配成一条样本 / Worked example: import an image and its label as one item [口径联动 / Related behavior]：同一张图的文件来源 / Compare file provenance for the same image
 
 ### PRE-CASE-AUDIO · 电话转写：如何定位到两段原话 / Worked example: from one call to two timed transcripts
@@ -18624,7 +17606,7 @@ If the recording cannot be decoded, keep both transcripts and their timestamps r
 
 **关联需求 / Related requirements**
 
-- PRE-TRIAL-01 · 在固定配置上预览一期 8 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 8 Core Pre-label Tasks [口径联动 / Related behavior]：核对试跑和输出定义 / Inspect the trial and output definition
+- PRE-TRIAL-01 · 在固定配置上预览核心预标注任务试跑结果 / Preview 3-Item Trial Outputs Across Core Pre-label Tasks [口径联动 / Related behavior]：核对试跑和输出定义 / Inspect the trial and output definition
 - PRE-CASE-IMAGE · 行人检测：从原图到检测框 / Worked example: from a street image to a detection box [口径联动 / Related behavior]：比较空间位置与时间位置 / Compare spatial and temporal localization
 
 ### IMP-CASE-YOLO · 数据导入：把图片和标签配成一条样本 / Worked example: import an image and its label as one item
@@ -18822,9 +17804,9 @@ Three cars in an image may yield three boxes, but one scene classification such 
 For detection check class counts and scores, for segmentation area, and for video frame detection the frame number. Select vehicles for attributes such as body color. Color and score must match the same box. More filters includes varying weather or split values. Absent scores are neither offered nor filled with zeros.
 
 
-查转写时可以搜原话、选说话人、听对应片段。查实体时先看类别和实体长度。分类逐题统计选择各答案的样本数；生成文本看长度和关键词；结构化抽取直接列各字段的有值与缺失记录。切分按片段时长筛选，要判断原片是否漏切，再进入时间检查。
+查转写时可以搜原话、选说话人、听对应片段。查实体时先看类别和实体长度。分类逐题统计选择各答案的样本数；图像描述看长度、截断率与关键词；3D 点云与具身轨迹分别按距自车距离分桶与阶段失败漏斗核对；文档版面解析按区块类型与覆盖率检查。切分按片段时长筛选，要判断原片是否漏切，再进入时间检查。
 
-Find a transcript by its words or speaker and play that interval. Review entities by class and length. Classification counts answering samples per question. Search generated text by keyword and check its length. Extraction reports presence and missing values by field. Filter clips by duration and check gaps on the source timeline.
+Find a transcript by its words or speaker and play that interval. Review entities by class and length. Classification counts answering samples per question. Search image captions by keyword, length, and truncation. Check ego-distance buckets for 3D point clouds, stage funnels for embodied episodes, and block coverage for document OCR. Filter clips by duration and check gaps on the source timeline.
 
 **关联需求 / Related requirements**
 
@@ -19236,7 +18218,7 @@ Raise the detection threshold to 0.90 to drop lower scored boxes while retaining
 
 **关联需求 / Related requirements**
 
-- PRE-TRIAL-01 · 在固定配置上预览一期 8 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 8 Core Pre-label Tasks [触发目标 / Opens]：新配置需要新试跑。 / Try the new settings.
+- PRE-TRIAL-01 · 在固定配置上预览核心预标注任务试跑结果 / Preview 3-Item Trial Outputs Across Core Pre-label Tasks [触发目标 / Opens]：新配置需要新试跑。 / Try the new settings.
 
 ### PRE83-RULE · 设置复核线和可选原因 / Set the review cutoff and optional reasons
 
@@ -19485,7 +18467,7 @@ Compare the same support questions, 003 and 004. The answer on 004 changes from 
 
 **关联需求 / Related requirements**
 
-- PRE-TRIAL-01 · 在固定配置上预览一期 8 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 8 Core Pre-label Tasks [口径联动 / Related behavior]：原向导的小样确认。 / Trial confirmation in the existing wizard.
+- PRE-TRIAL-01 · 在固定配置上预览核心预标注任务试跑结果 / Preview 3-Item Trial Outputs Across Core Pre-label Tasks [口径联动 / Related behavior]：原向导的小样确认。 / Trial confirmation in the existing wizard.
 
 ### PG83-RUN · 配置、批次、复核规则、重试分别改变什么？ / What changes when settings, scope, review rules or attempts change?
 
@@ -19809,7 +18791,6 @@ In the separate 043 competition example P2 scores 0.90 with IoU about 0.667; P1 
 
 **关联需求 / Related requirements**
 
-- MIN-MATCH-01 · 在同类对象间进行一对一匹配 / Match objects of one class one to one [上游数据 / Data source]：查新任务一对一匹配规则。 / Inspect one-to-one matching for new tasks.
 
 ### RV80-ALIGN · 类别只查一次，坐标能还原才画 / Map labels once and draw only traceable geometry
 
@@ -19868,7 +18849,6 @@ With all three selected, unchanged revisions and no receipts, excluding 043 and 
 
 **关联需求 / Related requirements**
 
-- MIN-VERDICT-01 · 确认难例、送修或排除 / Confirm, refer for correction or exclude [上游数据 / Data source]：复核确认、送修与排除。 / Review confirmation, correction and exclusion.
 
 ### RV80-SIGNAL · 没有真值时，分数只能决定优先看谁 / Without truth a score can only prioritize review
 
@@ -19886,7 +18866,6 @@ Classification uncertainty requires usable class probabilities. Disagreement bet
 
 **关联需求 / Related requirements**
 
-- MIN-UNEV-01 · 查看预测分布与不确定性 / Inspect prediction uncertainty evidence [上游数据 / Data source]：无真值时只解释线索。 / Read no-truth findings as leads only.
 
 ### RV80-MODES · 根据输出结构选择判断依据 / Choose judgment evidence for the output
 
@@ -20622,9 +19601,9 @@ Displays up to three view pills in schema order, mapping internal fields to user
 
 **数据来源与计算 / 配对规则 / Data source & computation / pairing rules**
 
-真实字段来源：ds_road_202611（day / night 子集）、ds_drive_mm（urban 子集）与 ds_detection_fixture（demo 子集）均在同一条样本记录上声明 screenshot（主图/前视）与 screenshot_right（右侧相机）两个独立 image 字段。配对键：同一条样本的稳定标识 Sample.id（如 road_000001、drive_000001、traffic-dense-01；生产导入时按清单同一行的 sample_id / frame_id / timestamp 绑定到同条样本）。说明：本地演示样例中由 realMedia.js 为同条样本绑定独立道路实拍资源以区分左右镜头。切换后仅改变展示的图像字段及与其 targetField 一致的标注叠层（如 screenshot 显示 gt_detections / pred_yolov8，screenshot_right 仅显示 targetField=screenshot_right 的 gt_right 或右侧预标注），同时清空此前单卡覆盖状态（cardCamOverrides）；样本编号、复选框勾选、场景/天气/划分胶囊、描述文本与底层数据均保持不变。
+真实字段来源：ds_road_202611（day / night 子集）、ds_drive_mm（urban 子集）与 ds_detection_fixture（demo 子集）均在同一条样本记录上声明 screenshot（主图/前视）与 screenshot_right（右侧相机）两个独立 image 字段。配对键：同一条样本的稳定标识 Sample.id（如 road_000001、drive_000001、traffic-dense-01；生产导入时按清单同一行的 sample_id / frame_id / timestamp 绑定到同条样本）。切换后仅改变展示的图像字段及与其 targetField 一致的标注叠层（如 screenshot 显示 gt_detections / pred_yolov8，screenshot_right 仅显示 targetField=screenshot_right 的 gt_right 或右侧预标注），同时清空此前单卡视角覆盖状态；样本编号、复选框勾选、场景/天气/划分胶囊、描述文本与底层数据均保持不变。
 
-Real field source: ds_road_202611 (day/night), ds_drive_mm (urban), and ds_detection_fixture (demo) each declare two separate image fields on every row: screenshot (front) and screenshot_right (right). Pairing key: the stable row identifier Sample.id (e.g., road_000001, drive_000001, traffic-dense-01; in production ingestion paired via sample_id / frame_id / timestamp on the same manifest row). Note: in the bundled local demo, realMedia.js assigns distinct street photo assets per view while strictly isolating coordinates. Switching updates only the rendered media field and targetField-matched overlays (gt_detections/pred_yolov8 on screenshot; only targetField=screenshot_right layers such as gt_right on screenshot_right) and clears prior per-card overrides; sample IDs, checkboxes, metadata chips, captions and stored records stay unchanged.
+Real field source: ds_road_202611 (day/night), ds_drive_mm (urban), and ds_detection_fixture (demo) each declare two separate image fields on every row: screenshot (front) and screenshot_right (right). Pairing key: the stable row identifier Sample.id (e.g., road_000001, drive_000001, traffic-dense-01; in production ingestion paired via sample_id / frame_id / timestamp on the same manifest row). Switching updates only the rendered media field and targetField-matched overlays (gt_detections/pred_yolov8 on screenshot; only targetField=screenshot_right layers such as gt_right on screenshot_right) and clears prior per-card overrides; sample IDs, checkboxes, metadata chips, captions and stored records stay unchanged.
 
 **结果解读方式 / How to interpret results**
 
@@ -21175,9 +20154,9 @@ When defining a new subset schema or adding a source column as a new field, user
 
 **触发入口与前置条件 / Trigger entry & preconditions**
 
-位于导入向导字段映射组件（FieldMapping.jsx）中的「保存字段名」输入框，仅当目标字段为可编辑新字段（editable && rename）时渲染；映射到已有子集的锁定字段时以只读规则展示。
+位于导入向导 Step 2「预览与字段映射」中的「保存字段名」输入框，仅当目标字段为可编辑新字段时渲染；映射到已有子集的锁定字段时以只读规则展示。
 
-Rendered inside FieldMapping.jsx as Output field name only when the target field is editable and renameable (editable && rename); existing locked subset fields display read-only rules.
+Rendered inside Import Step 2 Preview & Field Mapping as Output field name when the target field is editable and renameable; existing locked subset fields display read-only rules.
 
 **页面展示的对象、字段与计数 / Displayed objects, fields & counts**
 
@@ -21226,9 +20205,9 @@ Tars must distinguish primary content (row_data), slice/filter attributes (metad
 
 **触发入口与前置条件 / Trigger entry & preconditions**
 
-位于字段映射组件（FieldMapping.jsx）的「字段用途」下拉框。前置条件：当前字段可编辑（新子集首次定义或向草稿新增列）。
+位于导入向导 Step 2「预览与字段映射」中的「字段用途」下拉框。前置条件：当前字段可编辑（新子集首次定义或向草稿新增列）。
 
-Located in FieldMapping.jsx as Field role. Precondition: the mapped column is editable (defining a new subset or adding a new field to a draft).
+Located in Import Step 2 Preview & Field Mapping as Field role. Precondition: the mapped column is editable (defining a new subset or adding a new field to a draft).
 
 **页面展示的对象、字段与计数 / Displayed objects, fields & counts**
 
@@ -21359,14 +20338,14 @@ Normal: opens Browse filtered to the deduplicated sample IDs. Zero misses/sample
 
 **下一步操作 / Next steps**
 
-在数据浏览中可逐张打开样本详情核对真值框与预测框（BRW-BOX-01 / BRW-BOX-02），或直接勾选并「从评估回查」新建难例挖掘任务（MIN-FROMIDS-01）。
+在数据浏览中可逐张打开样本详情核对真值框与预测框（BRW-BOX-01 / BRW-BOX-02），并通过顶部评估复核横幅一键「加入待复核集合」或「导出送标」（BRW-EVAL-REVIEW）。
 
-Inspect GT vs prediction boxes per image in Browse (BRW-BOX-01 / BRW-BOX-02), or select rows to launch a hard-case mining job (MIN-FROMIDS-01).
+Inspect GT vs prediction boxes per image in Browse (BRW-BOX-01 / BRW-BOX-02), and use the top evaluation review banner to save to a review set or export for labeling (BRW-EVAL-REVIEW).
 
 **关联需求 / Related requirements**
 
 - EVL-SLICE-MODE · 检测评估切片模式切换（按元数据 vs 按目标尺度 S/M/L） / Detection evaluation slice mode (Metadata vs Target Scale S/M/L) [上游数据 / Data source]：尺度的划分与漏检集合由目标尺度切片计算提供。 / Scale buckets and missed sample sets come from the Target Scale slice view.
-- MIN-FROMIDS-01 · 在当前选择内发起难例回查 / Start hard-case review for selected samples [触发目标 / Opens]：下钻到数据浏览后可携评估标记继续发起难例复核。 / After drilling into Browse, launch hard-case review with the evaluation tag preserved.
+- BRW-EVAL-REVIEW · 评估错题下钻复核条 / Evaluation Drill-Down Review Banner [触发目标 / Opens]：下钻到数据浏览后可通过评估复核横幅一键加入待复核集合或导出送标。 / After drilling into Browse, save the missed set to a review collection or export for labeling.
 
 ### EVL-GUIDE-NAV · 评估缺来源时跳转补充参考或查看预标注 / Navigate from evaluation guidance to add references or inspect pre-labels
 
@@ -21431,9 +20410,9 @@ In multilingual intent evaluation, accuracy and Macro F1 alone cannot show which
 
 **触发入口与前置条件 / Trigger entry & preconditions**
 
-位于单标签分类评估页（ClassificationEvaluation.jsx）的「回数据浏览排查全部预测分歧（N 条）」主按钮，以及「按语种切片表现」表格中的非零分歧数按钮。前置条件：存在至少 1 条参考与预测标签不一致的可评价样本（gt !== pr）。
+位于单标签分类冻结评估报告的「回数据浏览排查全部预测分歧（N 条）」主按钮，以及「按语种切片表现」表格中的非零分歧数按钮。前置条件：存在至少 1 条参考与预测标签不一致的可评价样本（gt !== pr）。
 
-Located in ClassificationEvaluation.jsx: the primary “Inspect all N disagreements in Browse” button and nonzero mismatch counts in the Performance by Language Slice table. Precondition: ≥1 scored sample where gt !== pr.
+Located in the Classification frozen evaluation report: the primary “Inspect all N disagreements in Browse” button and nonzero mismatch counts in the Performance by Language Slice table. Precondition: ≥1 scored sample where gt !== pr.
 
 **页面展示的对象、字段与计数 / Displayed objects, fields & counts**
 
@@ -21680,15 +20659,15 @@ Drilling down and saving review sets never mutate ground truth or predictions; e
 
 **批量预标注统一工作台定位 / Unified batch pre-labeling workspace**
 
-在「批量预标注」点击「新建预标注任务」或从数据浏览发起时，弹出独立右侧侧边抽屉提供统一配置台，将目标检测、实例分割、分类、语音转写、结构化抽取与「质量打分 / 裁判评判」收敛在同一套操作流中。
+在「批量预标注」点击「新建预标注任务」或从数据浏览发起时，弹出独立右侧侧边抽屉提供统一配置台，将目标检测、实例分割、分类、语音转写、图像描述、命名实体识别与「质量打分 / 裁判评判」收敛在同一套操作流中。
 
-Clicking New Pre-label Task or launching from Browse opens a standalone slide-over drawer hosting the unified configurator across object detection, instance segmentation, classification, speech transcription, structured extraction, and Quality Scoring / LLM Judge.
+Clicking New Pre-label Task or launching from Browse opens a standalone slide-over drawer hosting the unified configurator across object detection, instance segmentation, classification, speech transcription, image captioning, NER, and Quality Scoring / LLM Judge.
 
-**单一流转取代割裂打分外壳 / Replacing the separate scoring shell**
+**单一流转承接预标注与质量打分 / Unified workflow for pre-labeling and quality scoring**
 
-取消过去拆成两套的独立决策打分模块外壳与独立弹窗；质量打分不再单独维护一套专属页面结构，而是作为标准预标注任务类型共用同一套范围栏、模型选择、试跑预览与运行记录。
+质量打分与模型预标注共用同一套范围栏、模型选择、3 条试跑预览与纯净运行列表，保持统一的操作路径与结果层管理口径。
 
-Retire the separate standalone decision-scoring modal and dual sub-mode shell. Quality Scoring shares the exact same scope controls, model selector, 3-item trial preview, and run history table as every other pre-labeling task.
+Quality Scoring shares the exact same scope controls, model selector, 3-item trial preview, and pure run list as every other pre-labeling task for consistent layer governance.
 
 **四步标准执行流程 / Four-step standard execution flow**
 
@@ -21716,25 +20695,25 @@ Submitting a batch closes the drawer cleanly and prepends the run to the pure Pr
 
 **权限边界与验收核对 / Permissions and acceptance verification**
 
-仅具备数据集执行权限的成员可提交批量运行；只读成员可浏览配置参数与历史批次但提交按钮禁用。验收时确认页面在 1440×900 中英文浅深色下零横向溢出且无残留独立决策外壳。
+仅具备数据集执行权限的成员可提交批量运行；只读成员可浏览配置参数与历史批次但提交按钮禁用。验收时确认页面在 1440×900 中英文浅深色下零横向溢出。
 
-Only members with dataset run permission can submit batch jobs; read-only viewers can inspect settings and history while submission stays disabled. Verify zero horizontal overflow across languages and themes at 1440×900 with no legacy standalone decision shell.
+Only members with dataset run permission can submit batch jobs; read-only viewers can inspect settings and history while submission stays disabled. Verify zero horizontal overflow across languages and themes at 1440×900.
 
 **关联需求 / Related requirements**
 
-- PRE-TASK-01 · 一期 8 类主力预标注任务标准输出数据结构、展示与统计口径 / 8 Core Phase-1 Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics [触发目标 / Opens]：在工作台第一步选择任务类型并按数据集模态自动默认。 / Step 1 selects the task type with modality-aware defaults.
+- PRE-TASK-01 · 8 类核心预标注任务标准输出数据结构、展示与统计口径 / 8 Core Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics [触发目标 / Opens]：在工作台第一步选择任务类型并按数据集模态自动默认。 / Step 1 selects the task type with modality-aware defaults.
 - PRE-RUBRIC-01 · 质量打分 Prompt、评分维度与通过阈值 / Quality Scoring Prompt, Rubric Dimensions & Pass Threshold [触发目标 / Opens]：选择质量打分任务时在第二步配置 Prompt、评分维度与通过阈值。 / Step 2 configures Prompt, rubric dimensions, and pass threshold for Quality Scoring.
 - PRE-SCORE-DRILL-01 · 质量打分结果写回与低分/边界分一键下钻 / Score Write-Back & Low/Borderline Review Drill-Down [触发目标 / Opens]：提交质量打分批次后可直接一键下钻低分与边界分样本。 / Submitting a scoring batch enables one-click low/borderline sample drill-down.
 
-### PRE-TASK-01 · 一期 8 类主力预标注任务标准输出数据结构、展示与统计口径 / 8 Core Phase-1 Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics
+### PRE-TASK-01 · 8 类核心预标注任务标准输出数据结构、展示与统计口径 / 8 Core Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics
 
 表单配置 / Form field
 
-**一期 8 类主力预标注任务与按模态默认规则 / 8 Core Phase-1 Pre-labeling Tasks & Modality Defaults**
+**8 类核心预标注任务与按模态默认规则 / 8 Core Pre-labeling Tasks & Modality Defaults**
 
-「新建预标注任务」聚焦一期三大行业（通用视觉 2D、多模态文本/对话与图文后训练、语音转写 ASR）的 8 类高频主力预标注任务：质量打分 / 裁判评判、图像·目标检测、图像·实例分割、图像·图像分类、图像·图像描述、语音·语音转写 (ASR)、文本 / 记录分类（合并原文本分类与表格/JSON 记录分类，多字段输入同时支持文本列和 JSON 列）、文本·命名实体识别 (NER)。低频的文本摘要与文本翻译已移出，表格/JSON 结构化字段抽取延后至三期随复杂文档 OCR 场景统一建设。进入批量预标注时按数据集模态自动选默认任务，仅展示当前子集具备兼容输入字段的任务，切换任务即时刷新输入列、兼容模型与输出配置并使旧试跑失效。
+「新建预标注任务」覆盖通用视觉 2D、多模态文本/对话与图文后训练、语音转写 ASR 的 8 类核心预标注任务：质量打分 / 裁判评判、图像·目标检测、图像·实例分割、图像·图像分类、图像·图像描述、语音·语音转写 (ASR)、文本 / 记录分类（多字段输入同时支持文本列和 JSON 列）、文本·命名实体识别 (NER)；在开放对应行业数据集时，同步提供 3D 点云检测、具身动作阶段检测、医疗 3D 结节分割与文档 OCR 版面解析任务。进入批量预标注时按数据集模态自动选默认任务，仅展示当前子集具备兼容输入字段的任务，切换任务即时刷新输入列、兼容模型与输出配置并使旧试跑失效。
 
-New Pre-label Task focuses on 8 high-frequency Phase-1 pre-labeling tasks across General Vision 2D, Multimodal Text/Post-Training, and Speech ASR: Quality Scoring / LLM Judge, Image Object Detection, Image Instance Segmentation, Image Classification, Image Captioning, Speech Transcription (ASR), Text / Record Classification (merging text and tabular/JSON record classification with multi-field text and JSON support), and Text Named Entity Recognition (NER). Text Summarization and Translation are retired from Phase 1, and Tabular/JSON Structured Field Extraction is deferred to Phase 3 alongside Document OCR. Entry defaults by modality, filters to compatible inputs, and invalidates prior trials on switch.
+New Pre-label Task covers the 8 core pre-labeling tasks across General Vision 2D, Multimodal Text/Post-Training, and Speech ASR: Quality Scoring / LLM Judge, Image Object Detection, Image Instance Segmentation, Image Classification, Image Captioning, Speech Transcription (ASR), Text / Record Classification (supporting multi-field text and JSON inputs), and Text Named Entity Recognition (NER), plus industry tasks (3D point-cloud detection, embodied phase detection, medical 3D nodule segmentation, and document OCR layout parsing) on matching datasets. Entry defaults by modality, filters to compatible inputs, and invalidates prior trials on switch.
 
 **统一结果外壳（Canonical Envelope）字段契约 / Canonical Envelope Schema Contract**
 
@@ -21768,13 +20747,13 @@ Open LLM/VLM execution follows pragmatic industry engineering: prefer native end
 
 **非破坏性写回、权限门禁与验收核对 / Non-Destructive Writes, Permission Gates & Acceptance**
 
-所有预标注输出均写入独立结果层或派生字段，不覆写原始数据列与人工真值；发起新建、试跑或提交均受数据集管理权限与草稿版本门禁约束（只读角色与已发布版本在入口直接置灰并给出原因提示）。验收时核对下拉仅含一期 8 类主力任务，无「结构化字段抽取」「文本摘要」「文本翻译」「记录分类」独立项，且中英文规格完整清晰。
+所有预标注输出均写入独立结果层或派生字段，不覆写原始数据列与人工真值；发起新建、试跑或提交均受数据集管理权限与草稿版本门禁约束（只读角色与已发布版本在入口直接置灰并给出原因提示）。验收时核对下拉仅列出当前子集兼容的核心与行业预标注任务，且中英文规格完整清晰。
 
-All pre-label outputs write to isolated result layers or derived columns without altering source fields or ground truth; creation, trial, and submission enforce dataset manager permission and draft-version gates. Verify the dropdown lists strictly the 8 Phase-1 core tasks—with no standalone Structured Extraction, Summarization, Translation, or Record Classification options—and reads cleanly in ZH and EN.
+All pre-label outputs write to isolated result layers or derived columns without altering source fields or ground truth; creation, trial, and submission enforce dataset manager permission and draft-version gates. Verify the dropdown lists strictly compatible core and industry tasks for the active subset and reads cleanly in ZH and EN.
 
 **关联需求 / Related requirements**
 
-- PRE-TRIAL-01 · 在固定配置上预览一期 8 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 8 Core Pre-label Tasks [触发目标 / Opens]：在 3 条试跑回执中按对应任务族原样预览输出与异常边界。 / Preview each task primitive and error boundary in the 3-item trial receipt.
+- PRE-TRIAL-01 · 在固定配置上预览核心预标注任务试跑结果 / Preview 3-Item Trial Outputs Across Core Pre-label Tasks [触发目标 / Opens]：在 3 条试跑回执中按对应任务族原样预览输出与异常边界。 / Preview each task primitive and error boundary in the 3-item trial receipt.
 - PRE-STATS-ENTRY-01 · 预标注统计与 8 类主力任务标注结果分析口径 / Pre-labeling Annotation Analytics Entries & 8-Task Aggregation Rules [口径联动 / Related behavior]：标注结果分析页按任务原语类型动态呈现对应的统计维度与图表。 / Annotation Analytics adapts charts and dimensions to each task primitive.
 - RUN-STATS-01 · 查看或导出 8 类主力任务聚合统计 JSON / Inspect or Export 8-Task Aggregate Statistics JSON [口径联动 / Related behavior]：聚合统计导出 JSON 复用同一 Canonical Envelope 与任务原语口径。 / Aggregate statistics export shares the same Canonical Envelope and primitive rules.
 
@@ -21826,7 +20805,7 @@ Verify on the Support dataset that users can edit the Prompt, add/remove dimensi
 
 **关联需求 / Related requirements**
 
-- PRE-TRIAL-01 · 在固定配置上预览一期 8 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 8 Core Pre-label Tasks [触发目标 / Opens]：配置完成后执行 3 条样本试跑，实时核对总分、分项分与理由。 / Run the 3-item trial after setup to inspect live scores, dimensions, and rationales.
+- PRE-TRIAL-01 · 在固定配置上预览核心预标注任务试跑结果 / Preview 3-Item Trial Outputs Across Core Pre-label Tasks [触发目标 / Opens]：配置完成后执行 3 条样本试跑，实时核对总分、分项分与理由。 / Run the 3-item trial after setup to inspect live scores, dimensions, and rationales.
 - EVL-OPENGEN-01 · 开放生成、多轮对话与图文后训练评测 / Open-Gen, dialogue, and multimodal post-training evaluation [口径联动 / Related behavior]：写回的分数列可直接在开放生成 / RAG 模型评估中做切片分析。 / Written score columns feed directly into Open-Gen / RAG evaluation slices.
 
 ### PRE-SCORE-DRILL-01 · 质量打分结果写回与低分/边界分一键下钻 / Score Write-Back & Low/Borderline Review Drill-Down
@@ -22185,8 +21164,8 @@ Verify clicking the Pre-labeling tab directly on Road, Support, and ASR datasets
 **关联需求 / Related requirements**
 
 - PRE-CREATE-01 · 新建预标注任务独立抽屉与按模型范式动态配置 / Standalone Pre-label Drawer & Model-Paradigm Dynamic Config [触发目标 / Opens]：点击「新建预标注任务」打开独立右侧创建抽屉。 / Click New Pre-label Task to open the standalone creation drawer.
-- PRE-DETAIL-01 · 单次预标注运行详情页（精简去重） / Single Pre-label Run Detail Inspector (Deduplicated) [触发目标 / Opens]：点击任意批次行或「查看详情」进入单次运行详情页。 / Click any run row or Details to open the Run Detail Inspector.
-- PRE-STATS-ENTRY-01 · 预标注统计与 8 类主力任务标注结果分析口径 / Pre-labeling Annotation Analytics Entries & 8-Task Aggregation Rules [触发目标 / Opens]：点击顶栏「标注统计分析」或行内「统计分析」直达标注结果分析页。 / Click header Annotation Analytics or row Analytics to inspect annotation distributions.
+- PRE-DETAIL-01 · 单次预标注运行详情页 / Single Pre-label Run Detail Inspector [触发目标 / Opens]：点击任意批次行或「查看详情」进入单次运行详情页。 / Click any run row or Details to open the Run Detail Inspector.
+- PRE-STATS-ENTRY-01 · 预标注统计与 8 类主力任务标注结果分析口径 / Pre-labeling Annotation Analytics Entries & 8-Task Aggregation Rules [触发目标 / Opens]：点击行内「统计分析」或详情页「查看统计分析」直达标注结果分析页。 / Click row Analytics or Run Detail Annotation Analytics to inspect annotation distributions.
 
 ### PRE-CREATE-01 · 新建预标注任务独立抽屉与按模型范式动态配置 / Standalone Pre-label Drawer & Model-Paradigm Dynamic Config
 
@@ -22218,9 +21197,9 @@ Open-vocabulary vision models (SAM 3 / GroundingDINO) show target class prompts 
 
 **开放生成纯文本封装与 3 条前置试跑 / Open-text wrapping and 3-item pre-flight trial**
 
-针对图像描述等开放文本生成任务，直接按纯文本写回标准 text_generation 外壳（自动记录字数、Token 数与语种），不强迫模型硬套无意义的复杂 JSON，仅做非空与 finish_reason=length 截断校验；结构化字段抽取延后至三期随复杂文档 OCR 一起建设，一期抽屉聚焦 8 类高频主力预标注任务。所有模型范式在全量提交前均通过「试跑 3 条样本」提前验证模型输出与 Adapter 转换是否可用；修改模型、输入字段、类别映射、阈值、类别词或 Prompt 后旧试跑回执自动失效。
+针对图像描述等开放文本生成任务，直接按纯文本写回标准 text_generation 外壳（自动记录字数、Token 数与语种），不强迫模型硬套无意义的复杂 JSON，仅做非空与 finish_reason=length 截断校验；在对应行业数据集上同步支持 3D 点云检测、具身动作阶段检测、医疗 3D 结节分割与复杂文档版面解析。所有模型范式在全量提交前均通过「试跑 3 条样本」提前验证模型输出与 Adapter 转换是否可用；修改模型、输入字段、类别映射、阈值、类别词或 Prompt 后旧试跑回执自动失效。
 
-For open text generation such as Image Captioning, write plain text directly into the canonical text_generation envelope (recording length, token count, and language) without forcing artificial JSON wrappers, validating only non-empty content and finish_reason=length truncation; Structured Field Extraction is deferred to Phase 3 alongside Document OCR so the drawer focuses on the 8 core Phase-1 tasks. Every paradigm runs a 3-item trial before full submission to verify real model output and Adapter conversion; editing model, inputs, mappings, thresholds, classes, or Prompt invalidates prior trial receipts automatically.
+For open text generation such as Image Captioning, write plain text directly into the canonical text_generation envelope (recording length, token count, and language) without forcing artificial JSON wrappers, validating only non-empty content and finish_reason=length truncation; industry datasets additionally support 3D point-cloud detection, embodied phase detection, medical 3D nodule segmentation, and document OCR layout parsing. Every paradigm runs a 3-item trial before full submission to verify real model output and Adapter conversion; editing model, inputs, mappings, thresholds, classes, or Prompt invalidates prior trial receipts automatically.
 
 **提交后写入列表与全局任务中心 / Persisting runs to the clean list and Workspace Jobs**
 
@@ -22238,18 +21217,18 @@ Verify the drawer stays opaque across all four themes, with zero Prompt and edit
 
 - PRE-RUNLIST-01 · 批量预标注运行记录列表（Run-First） / Batch Pre-labeling Runs List (Run-First) [上游数据 / Data source]：由批量预标注列表页主按钮或数据浏览独立「批量预标注」按钮触发。 / Opened from the Pre-labeling list CTA or standalone Browse Pre-label button.
 - PRE-CLASSMAP-01 · 闭集视觉类别映射交互配置表 / Interactive Closed-Set Vision Class Mapping Table [触发目标 / Opens]：闭集检测/分割模型在 Step 02 提供可交互类别映射配置表。 / Closed-set vision models provide an interactive class mapping table in Step 02.
-- PRE-TRIAL-01 · 在固定配置上预览一期 8 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 8 Core Pre-label Tasks [触发目标 / Opens]：在抽屉内先试跑 3 条样本核对产出结构。 / Run the 3-item live trial inside the drawer before submitting.
-- PRE-DETAIL-01 · 单次预标注运行详情页（精简去重） / Single Pre-label Run Detail Inspector (Deduplicated) [触发目标 / Opens]：提交后可从回执或列表进入单次运行详情页。 / Inspect the completed run from the receipt or list row.
+- PRE-TRIAL-01 · 在固定配置上预览核心预标注任务试跑结果 / Preview 3-Item Trial Outputs Across Core Pre-label Tasks [触发目标 / Opens]：在抽屉内先试跑 3 条样本核对产出结构。 / Run the 3-item live trial inside the drawer before submitting.
+- PRE-DETAIL-01 · 单次预标注运行详情页 / Single Pre-label Run Detail Inspector [触发目标 / Opens]：提交后可从回执或列表进入单次运行详情页。 / Inspect the completed run from the receipt or list row.
 
-### PRE-DETAIL-01 · 单次预标注运行详情页（精简去重） / Single Pre-label Run Detail Inspector (Deduplicated)
+### PRE-DETAIL-01 · 单次预标注运行详情页 / Single Pre-label Run Detail Inspector
 
 核心业务流 / Workflow
 
 **单次预标注运行详情页定位 / Single pre-label run detail inspector purpose**
 
-点击预标注运行列表任意一条记录后进入该次运行的专属详情页，聚焦运行元数据、类别映射配置快照、产出统计 KPI 与失败成员诊断，顶部提供「返回预标注列表」，全页每个动作严格只出现一次。
+点击预标注运行列表任意一条记录后进入该次运行的专属详情页，聚焦运行元数据、类别映射配置快照、产出统计 KPI 与失败成员诊断，顶部提供「返回预标注列表」，全页每个动作保持唯一清晰入口。
 
-Clicking any Pre-label run opens its Run Detail Inspector focused on locked metadata, persisted class mapping snapshot, output KPIs, and failure diagnostics, with Back to Pre-label Runs and every action appearing strictly once.
+Clicking any Pre-label run opens its Run Detail Inspector focused on locked metadata, persisted class mapping snapshot, output KPIs, and failure diagnostics, with Back to Pre-label Runs and one clear entry per action.
 
 **运行元数据胶囊与类别映射快照 / Run metadata capsules and class mapping snapshot**
 
@@ -22259,21 +21238,21 @@ The metadata strip pins Job ID, task type, model and endpoint, locked version/su
 
 **顶栏去重后的三项主操作 / Deduplicated three primary header actions**
 
-顶栏右侧仅保留三项去重后的主操作：「查看统计分析」直达带入当前 Job ID 的标注结果分析页、「在数据浏览中查看结果」打开该批样本、「用此结果新建模型评估」作为主按钮一键衔接评估抽屉，不再出现重复的中间「下游衔接」卡片。
+顶栏右侧固定提供三项主操作：「查看统计分析」直达带入当前 Job ID 的标注结果分析页、「在数据浏览中查看结果」打开该批样本、「用此结果新建模型评估」作为主按钮一键衔接评估抽屉。
 
-The top bar keeps strictly three deduplicated primary actions: Annotation Analytics (deep-linking by Job ID), View in Browse, and New Evaluation from Run (primary CTA), eliminating the redundant middle Next Steps card.
+The top bar provides three primary actions: Annotation Analytics (deep-linking by Job ID), View in Browse, and New Evaluation from Run (primary CTA).
 
 **单条失败隔离、原始快照与单入口重试 / Per-item failure isolation, raw snapshot, and single retry**
 
-单条解析或结构校验失败时坚持务实工程边界，不引入高延迟、不可控的多轮 Agent 反思：最多执行 1 次轻量重试（或仅针对限流、超时、截断自动重试），仍失败则直接将该条标记为「结构校验失败」（status=failed）并保留原始响应快照进入底部「失败成员诊断」卡片，绝不污染正常结果层、不阻塞整批运行。用户核对原始快照并调整配置后，可在卡片标题栏右侧唯一入口点击「重试失败成员 (N)」（同时保留唯一「下钻空结果 / 异常样本」入口；无管理权限或已发布只读版本下重试按钮置灰并说明原因），顶栏不再重复放置重试按钮。
+单条解析或结构校验失败时坚持务实工程边界，不引入高延迟、不可控的多轮 Agent 反思：最多执行 1 次轻量重试（或仅针对限流、超时、截断自动重试），仍失败则直接将该条标记为「结构校验失败」（status=failed）并保留原始响应快照进入底部「失败成员诊断」卡片，绝不污染正常结果层、不阻塞整批运行。用户核对原始快照并调整配置后，可在卡片标题栏右侧点击「重试失败成员 (N)」（同时保留「下钻空结果 / 异常样本」入口；无管理权限或已发布只读版本下重试按钮置灰并说明原因）。
 
-Single-item parse or validation failures follow pragmatic engineering bounds without multi-round Agent reflection: run at most 1 lightweight retry (or auto-retry only on rate limits, timeouts, or truncation). Persistent failures isolate strictly that item as status=failed (schema validation failed) with its raw response snapshot saved in the bottom Failure Diagnostics card—never polluting normal layers or blocking the batch. After reviewing the snapshot, users click the single Retry Failed (N) button in the card header (disabled with reason for non-managers or published snapshots), with no duplicate retry button in the top bar.
+Single-item parse or validation failures follow pragmatic engineering bounds without multi-round Agent reflection: run at most 1 lightweight retry (or auto-retry only on rate limits, timeouts, or truncation). Persistent failures isolate strictly that item as status=failed (schema validation failed) with its raw response snapshot saved in the bottom Failure Diagnostics card—never polluting normal layers or blocking the batch. After reviewing the snapshot, users click Retry Failed (N) in the card header (disabled with reason for non-managers or published snapshots).
 
 **零失败运行态与精简聚焦布局 / Clean zero-failure state and focused layout**
 
-详情页已移除冗余的「抽样产出预览」区块，当全部样本执行成功（失败数为 0）时，底部呈现简洁的无异常确认条，并在存在待复核低分或有效空结果时提供唯一一次下钻入口。
+当全部样本执行成功（失败数为 0）时，底部呈现简洁的无异常确认条，并在存在待复核低分或有效空结果时提供唯一一次下钻入口。
 
-The redundant Sampled Output Preview section is removed. When zero failures occur, the bottom area displays a concise all-succeeded confirmation with a single drill-down action if low-score or valid-empty samples exist.
+When zero failures occur, the bottom area displays a concise all-succeeded confirmation with a single drill-down action if low-score or valid-empty samples exist.
 
 **下游衔接至标注统计分析与模型评估 / Downstream handoff to Annotation Analytics and Evaluation**
 
@@ -22283,9 +21262,9 @@ Members can continue directly into Annotation Analytics for class and confidence
 
 **验收核对要点 / Acceptance checks**
 
-验收时打开道路集 PRE-ROAD-001 详情页，确认页面无「抽样产出预览」、「用此结果新建模型评估」计数严格等于 1、「重试失败成员」计数严格等于 1，且右上角「查看统计分析」可携带 PRE-ROAD-001 顺利进入标注结果分析页。
+验收时打开道路集 PRE-ROAD-001 详情页，确认「用此结果新建模型评估」与「重试失败成员」各出现一次，且右上角「查看统计分析」可携带 PRE-ROAD-001 顺利进入标注结果分析页。
 
-Verify PRE-ROAD-001 detail view has no Sampled Output Preview, exactly 1 New Evaluation from Run button, exactly 1 Retry Failed button, and a working Annotation Analytics link carrying PRE-ROAD-001.
+Verify PRE-ROAD-001 detail view displays exactly 1 New Evaluation from Run button, 1 Retry Failed button, and a working Annotation Analytics link carrying PRE-ROAD-001.
 
 **关联需求 / Related requirements**
 
@@ -22342,7 +21321,7 @@ Closed-set vision maintains zero Prompt textareas. Verify on Road Detection and 
 **关联需求 / Related requirements**
 
 - PRE-CREATE-01 · 新建预标注任务独立抽屉与按模型范式动态配置 / Standalone Pre-label Drawer & Model-Paradigm Dynamic Config [上游数据 / Data source]：内嵌于闭集视觉预标注创建抽屉的 Step 02。 / Embedded in Step 02 of the closed-set vision pre-labeling drawer.
-- PRE-DETAIL-01 · 单次预标注运行详情页（精简去重） / Single Pre-label Run Detail Inspector (Deduplicated) [触发目标 / Opens]：提交后映射快照可在单次预标注运行详情页中查看。 / Persisted mapping snapshots are inspectable in Run Detail.
+- PRE-DETAIL-01 · 单次预标注运行详情页 / Single Pre-label Run Detail Inspector [触发目标 / Opens]：提交后映射快照可在单次预标注运行详情页中查看。 / Persisted mapping snapshots are inspectable in Run Detail.
 
 ### PRE-STATS-ENTRY-01 · 预标注统计与 8 类主力任务标注结果分析口径 / Pre-labeling Annotation Analytics Entries & 8-Task Aggregation Rules
 
@@ -22368,9 +21347,9 @@ Annotation Analytics places aggregate statistics first above the fold: a compact
 
 **视觉、分类、NER 与结构化抽取统计口径 / Analytics for vision, classification, NER, and extraction**
 
-按 Canonical Envelope 的 payload 原子体动态切换统计图表（前 5 类任务）：① 目标检测（box_2d）聚合类别频次、置信度分桶、目标尺寸分布与覆盖率；② 实例分割（polygon / mask_rle）聚合类别、掩码面积占比（<1% / 1%–10% / >10%）与置信度；③ 图像分类与文本 / 记录分类（classification）聚合类别分布、置信度分桶与空标率；④ 文本 NER（text_span）聚合实体类型分布、每条实体密度与置信度分桶。结构化字段抽取统计归入三期复杂文档 OCR 场景统一提供。
+按 Canonical Envelope 的 payload 原子体动态切换统计图表（前 5 类任务）：① 目标检测（box_2d）聚合类别频次、置信度分桶、目标尺寸分布与覆盖率；② 实例分割（polygon / mask_rle）聚合类别、掩码面积占比（<1% / 1%–10% / >10%）与置信度；③ 图像分类与文本 / 记录分类（classification）聚合类别分布、置信度分桶与空标率；④ 文本 NER（text_span）聚合实体类型分布、每条实体密度与置信度分桶；⑤ 行业扩展层同步提供 3D 距自车距离桶（0–15m / 15–30m / 30–50m / >50m）、具身四阶段失败漏斗与文档版面区块分布。
 
-Analytics charts adapt dynamically by Canonical Envelope payload primitive (first 5 tasks): (1) Object Detection (box_2d) aggregates class frequency, confidence buckets, box size, and coverage; (2) Instance Segmentation (polygon/mask_rle) aggregates class, mask area ratio (<1%, 1%-10%, >10%), and confidence; (3) Image Classification and Text / Record Classification (classification) aggregate class frequency, confidence buckets, and empty-label rate; (4) Text NER (text_span) aggregates entity types, entities per sample, and confidence. Structured field extraction analytics ship in Phase 3 with Document OCR.
+Analytics charts adapt dynamically by Canonical Envelope payload primitive: (1) Object Detection (box_2d) aggregates class frequency, confidence buckets, box size, and coverage; (2) Instance Segmentation (polygon/mask_rle) aggregates class, mask area ratio (<1%, 1%-10%, >10%), and confidence; (3) Image Classification and Text / Record Classification (classification) aggregate class frequency, confidence buckets, and empty-label rate; (4) Text NER (text_span) aggregates entity types, entities per sample, and confidence; (5) industry layers additionally chart 3D ego-distance buckets, embodied 4-stage failure funnels, and document block coverage.
 
 **开放生成、质量打分与语音转写统计口径 / Analytics for generation, quality scoring, and ASR**
 
@@ -22392,7 +21371,7 @@ Verify at 1440×900 from both row actions and PRE-ROAD-001 detail that KPI and c
 
 **关联需求 / Related requirements**
 
-- PRE-TASK-01 · 一期 8 类主力预标注任务标准输出数据结构、展示与统计口径 / 8 Core Phase-1 Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics [上游数据 / Data source]：统计维度与图表口径严格对齐一期 8 类主力预标注任务的标准输出契约。 / Chart dimensions strictly follow the 8-task Phase-1 canonical output schema contract.
+- PRE-TASK-01 · 8 类核心预标注任务标准输出数据结构、展示与统计口径 / 8 Core Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics [上游数据 / Data source]：统计维度与图表口径严格对齐核心预标注任务的标准输出契约。 / Chart dimensions strictly follow the core pre-labeling canonical output schema contract.
 - RUN-STATS-01 · 查看或导出 8 类主力任务聚合统计 JSON / Inspect or Export 8-Task Aggregate Statistics JSON [口径联动 / Related behavior]：导出聚合统计 JSON 与页面分布口径保持完全一致。 / Exported aggregate JSON matches the on-screen distribution rules.
 - RUN-LAYER-01 · 从结果分析返回预标注记录 / Return to the pre-label ledger [触发目标 / Opens]：左上角提供「← 返回预标注」返回运行列表。 / Returns cleanly to the Pre-labeling list via ← Back to Pre-labeling.
 
@@ -22548,7 +21527,160 @@ Verify clicking New Evaluation with This Result from a Support Quality Scoring r
 **关联需求 / Related requirements**
 
 - EVL-CREATE-01 · 新建评估任务独立侧边抽屉 / Standalone New Evaluation Task Drawer [触发目标 / Opens]：自动打开预填本批预标注输出的新建评估抽屉。 / Opens the standalone Evaluation creation drawer pre-filled with this batch output.
-- PRE-DETAIL-01 · 单次预标注运行详情页（精简去重） / Single Pre-label Run Detail Inspector (Deduplicated) [上游数据 / Data source]：由单次预标注运行详情页或提交完成横幅发起。 / Triggered from a Pre-label Run Detail page or completion banner.
+- PRE-DETAIL-01 · 单次预标注运行详情页 / Single Pre-label Run Detail Inspector [上游数据 / Data source]：由单次预标注运行详情页或提交完成横幅发起。 / Triggered from a Pre-label Run Detail page or completion banner.
+
+### IMP-PHI-01 · 医疗影像 PHI 脱敏合规硬门禁（导入 / 查看 / 导出） / Medical Imaging PHI De-identification Hard Gate (Import / Viewer / Export)
+
+核心业务流 / Workflow
+
+**医疗影像 PHI 脱敏合规阻断目标 / Medical PHI de-identification gate purpose**
+
+面向胸部 CT / MRI 等 DICOM（.dcm）与 NIfTI（.nii / .nii.gz）临床影像数据，确保未经患者隐私信息（PHI，如 DICOM 0x0010 组患者姓名、病历号、出生日期）脱敏核验的样本绝不绕过合规检查进入正式数据集或被导出出域。
+
+For clinical DICOM (.dcm) and NIfTI (.nii / .nii.gz) imaging, ensure samples lacking verified PHI de-identification (such as DICOM 0x0010 PatientName, PatientID, and BirthDate) can never bypass compliance into datasets or exports.
+
+**导入 Step 2 硬阻断与布尔校验口径 / Import Step 2 hard block and strict boolean contract**
+
+在数据导入 Step 2 中，医疗体序列格式显式提供「我已确认清除 DICOM 0x0010 等 PHI 患者隐私标签」核验项；系统严格以布尔值 phiDeidentified = Boolean(phiDeid) 写入样本，绝不以 undefined 模糊放行。未勾选确认时顶部弹出红色阻断告警并禁用提交按钮，彻底阻断未脱敏影像入库。
+
+In Import Step 2, medical volume formats present an explicit PHI de-identification confirmation covering DICOM 0x0010 tags. Samples record a strict boolean phiDeidentified = Boolean(phiDeid) rather than undefined; when unchecked, a red compliance alert appears and submission is hard-blocked.
+
+**体序列查看器脱敏状态双态标识 / Volume viewer strict verified vs unverified badges**
+
+在样本详情的 3D 影像体序列查看器中，仅当 sample.phiDeidentified === true 时显示绿色「PHI 已脱敏」标识；当 phiDeidentified === false 或字段缺失时显示红色「PHI 未确认脱敏」告警徽标，杜绝把未校验样本误判为合规。
+
+Inside the 3D medical volume viewer, the green "PHI De-identified" badge renders strictly when sample.phiDeidentified === true; false or missing flags render a red "PHI Unverified" warning badge.
+
+**医疗导出合规阻断与脱敏证书随包交付 / Medical export hard block and deid_certificate.json**
+
+在导出中心选择「De-identified DICOM (.dcm)」或「NIfTI 3D (.nii.gz + Mask)」时，系统扫描全部拟导出样本；只要存在任意 1 例未通过 PHI 脱敏校验的样本即直接阻断导出并指出首例异常样本 ID；全部合规通过时随包自动生成脱敏合规证书 deid_certificate.json。
+
+When exporting De-identified DICOM (.dcm) or NIfTI 3D (.nii.gz + Mask), every sample in scope is checked; any unverified sample hard-blocks export citing its sample ID, while verified exports bundle a signed deid_certificate.json compliance certificate.
+
+**覆盖 DICOM 与 NIfTI 双格式与对象存储入库 / Coverage across DICOM, NIfTI, and object storage**
+
+该合规门禁同时覆盖本地文件上传与对象存储原位接入的 DICOM 与 NIfTI 体序列；NIfTI 解析自动绑定 volume 字段为 medical_volume 类型，与 DICOM 共享一致的体序列质量扫描（层厚、体素间距与像素完整性校验）。
+
+The gate applies uniformly to local uploads and object-storage intake across both DICOM and NIfTI volumes; NIfTI intake maps volume to medical_volume so both formats share volumetric quality checks.
+
+**只读预览与异常留痕边界 / Read-only preview and audit trail boundary**
+
+医疗影像数据默认归属欧盟合规区或私有内网 VPC 存储池，阻断与放行记录同步写入数据集审计日志，不修改原件像素数据，只读角色仅可查阅脱敏标识与切片，不可绕过合规门禁提交或导出。
+
+Medical datasets reside in EU-compliant or On-Prem VPC storage; compliance checks log to the audit trail without modifying voxel pixels, and viewers can inspect badges without bypassing submission or export gates.
+
+**验收核对要点 / Acceptance checks**
+
+验收时在医疗影像导入 Step 2 取消勾选 PHI 脱敏确认，核对页面出现红色阻断告警且确认导入按钮置灰不可点；重新勾选后恢复可用；核对查看器绿色/红色双态徽标与医疗导出 deid_certificate.json 完整生成。
+
+Verify unchecking PHI confirmation in Import Step 2 displays the red blocking alert and disables submit, re-checking restores submit, the viewer distinguishes verified vs unverified badges, and medical export emits deid_certificate.json.
+
+**关联需求 / Related requirements**
+
+- HX-INDUSTRY-01 · 行业原生格式导出（LeRobot / MCAP / nuScenes / OpenLABEL / DICOM / NIfTI / RAG） / Native Industry Format Exports (LeRobot / MCAP / nuScenes / OpenLABEL / DICOM / NIfTI / RAG) [口径联动 / Related behavior]：医疗格式导出在打包前强制复核全范围样本的 phiDeidentified 布尔状态。 / Medical exports re-verify phiDeidentified across all samples before packaging.
+- EVL-INDUSTRY-01 · 行业专属模型评估与 A/B 对比（3D / 具身 / 医疗 / 文档 RAG） / Industry-Specific Model Evaluation & A/B Compare (3D / Embodied / Medical / Doc RAG) [口径联动 / Related behavior]：脱敏核验通过的 3D 影像体序列进入医疗 3D 病灶评估闭环。 / Verified 3D volumes feed into Medical 3D nodule evaluation.
+
+### VWR-DOC-DUAL · 复杂文档原页与 Markdown/表格/切片双栏互动查看器 / Complex Document Interactive Dual-Pane Viewer
+
+入口动作 / Entry action
+
+**复杂文档双栏互动查看器定位 / Complex Document interactive dual-pane viewer purpose**
+
+面向财报年报、临床指南、工程规格书与法务合同等复杂版面文档（PDF / DOCX），提供左原页 OCR 框与右结构化 Markdown 还原并排对照视图，让复核人一眼核对版面切分、表格还原（TEDS）与 RAG 切片归属是否准确。
+
+For complex-layout documents (financial reports, clinical guidelines, engineering specs, legal contracts), provide a side-by-side view pairing original-page OCR/chunk overlays on the left with structured Markdown, tables, and formulas on the right.
+
+**左栏原页预览与四态叠加模式切换 / Left page preview with 4-mode OCR/chunk overlays**
+
+左栏展示当前页模拟版面与归一化坐标叠加框，顶部提供「OCR + 切片 / 仅 OCR 框 / 仅 RAG 切片 / 隐藏框」四态切换按钮，按标题（蓝）、表格（青）、公式（紫）、正文（灰）区分区块类型并标注所属 Chunk ID。
+
+The left pane displays page layout previews with normalized bounding boxes and a 4-mode toggle (OCR + Chunks, OCR only, Chunks only, Off), color-coding Heading, Table, Formula, and Paragraph blocks with Chunk ID tags.
+
+**右栏 Markdown、表格与公式结构化渲染 / Right rendered Markdown, tables, and formulas**
+
+右栏同步渲染解析后的结构化内容：标题按层级排版、表格以完整 HTML 网格呈现行列结构、公式以等宽代码块展示，并在每个内容块右上角标注类型与所属 RAG 切片编号。
+
+The right pane renders parsed headings, structured HTML tables, and monospaced formula blocks, tagging each block with its layout kind and RAG chunk identifier.
+
+**点击任意区块双向高亮联动规则 / Bidirectional block highlight synchronization**
+
+点击左栏任意 OCR/切片框或右栏任意解析内容块时，左右两栏同步高亮对应区块，方便核查跨栏错序、合并单元格漏行或公式识别偏移，点击同一区块可取消锁定。
+
+Clicking any bounding box on the left or rendered block on the right highlights its counterpart simultaneously to verify reading order, table structure, and formula fidelity.
+
+**多页翻页与空/非文档安全兜底 / Multi-page navigation and non-document fallback**
+
+顶部保留多页翻页控件（上一页 / 下一页与页码指示），切换页面时自动清空旧高亮；针对未预解析的原始本地文档支持按需调用文档解析并保留原件下载链接。
+
+Multi-page controls (Prev / Next with page index) clear stale highlights on page change; unparsed local documents invoke parsing on demand while retaining original download access.
+
+**与文档 OCR / RAG 评测及切片导出的衔接 / Linkage to Doc OCR/RAG evaluation and chunk exports**
+
+查看器直接承接来自「文档 OCR 与 RAG 评测」的低 TEDS / 低 Recall@5 文档一键跳转，核对完成后可在导出中心直接产出带页码与引用块溯源的 RAG Chunks 与 RAG Eval Set。
+
+The viewer receives direct drill-downs from low-TEDS or low-Recall@5 documents in Doc OCR & RAG Evaluation, connecting cleanly into RAG Chunks and RAG Eval Set exports.
+
+**验收核对要点 / Acceptance checks**
+
+验收时打开复杂文档数据集任意样本详情，确认左右双栏完整展示原页框、结构化表格与公式，切换四态叠加模式与点击区块双向高亮正常，四套主题与中英文零溢出。
+
+Verify opening any sample in the Complex Documents dataset renders both panes with tables and formulas, working 4-mode overlay toggles, bidirectional highlight, and zero overflow across themes and locales.
+
+**关联需求 / Related requirements**
+
+- EVL-INDUSTRY-01 · 行业专属模型评估与 A/B 对比（3D / 具身 / 医疗 / 文档 RAG） / Industry-Specific Model Evaluation & A/B Compare (3D / Embodied / Medical / Doc RAG) [上游数据 / Data source]：文档 OCR / RAG 评测切片点击「双栏复核原页」直达该查看器。 / Doc OCR & RAG evaluation slices jump straight here via Dual-Pane Review.
+- HX-INDUSTRY-01 · 行业原生格式导出（LeRobot / MCAP / nuScenes / OpenLABEL / DICOM / NIfTI / RAG） / Native Industry Format Exports (LeRobot / MCAP / nuScenes / OpenLABEL / DICOM / NIfTI / RAG) [口径联动 / Related behavior]：核验后的结构化切片与问答基准可直接导出为 RAG Chunks 与 RAG Eval Set。 / Verified chunks and QA pairs export directly as RAG Chunks and RAG Eval Set.
+
+### EVL-INDUSTRY-01 · 行业专属模型评估与 A/B 对比（3D / 具身 / 医疗 / 文档 RAG） / Industry-Specific Model Evaluation & A/B Compare (3D / Embodied / Medical / Doc RAG)
+
+核心业务流 / Workflow
+
+**行业专属模型评估体系定位 / Industry-specific model evaluation modes**
+
+在统一 Run-First 模型评估架构下，为自动驾驶 3D、具身智能、医疗影像 3D 与复杂文档 RAG 四大行业提供原生指标计算、行业切片下钻与双运行交集 A/B 对比，不再强行退化为 2D 检测框评估。
+
+Extend the Run-First Model Evaluation architecture with native metrics, industry slice drill-downs, and intersection-based A/B comparison across Autonomous Driving 3D, Embodied AI, Medical 3D, and Complex Doc RAG instead of degrading to 2D box metrics.
+
+**自动驾驶 3D 检测（3D mAP / NDS / 距离分桶） / Autonomous Driving 3D (3D mAP / NDS / distance slices)**
+
+自动驾驶 3D 检测（detection_3d）：基于真值与预测 3D 边界框计算 3D mAP、NDS、mATE、mASE、mAOE，按距自车距离分桶（0–15m / 15–30m / 30–50m / >50m）切片并支持点击漏检帧一键下钻数据浏览。
+
+Autonomous Driving 3D (detection_3d): computes 3D mAP, NDS, mATE, mASE, and mAOE from 3D boxes, slicing by ego distance (0–15m, 15–30m, 30–50m, >50m) with one-click missed-frame drill-down.
+
+**具身智能策略评估（成功率 / ΔAction RMSE / 阶段漏斗） / Embodied Policy Eval (Success Rate / ΔAction RMSE / stage funnel)**
+
+具身智能策略评估（embodied_eval）：计算任务成功率与 ΔAction RMSE，按四段操作阶段（接近目标 / 夹爪闭合 / 抬升搬运 / 放置归位）统计阶段失败漏斗，一键下钻全部滑脱与失败轨迹。
+
+Embodied Policy Eval (embodied_eval): computes Task Success Rate and ΔAction RMSE with a 4-stage manipulation failure breakdown (Approaching, Grasping, Lifting, Placing) and one-click failed-episode drill-down.
+
+**医疗 3D 病灶评估（灵敏度 / FP per scan / 3D Dice） / Medical 3D Nodule Eval (Sensitivity / FP per scan / 3D Dice)**
+
+医疗 3D 病灶评估（medical_3d）：计算结节检出灵敏度（Sensitivity）、每例假阳性（FP/scan）与 3D Dice，按病灶直径（<6mm / 6–10mm / >10mm）分层切片并支持直达首例漏检切片位置。
+
+Medical 3D Nodule Eval (medical_3d): computes Sensitivity, FP per scan, and 3D Dice stratified by lesion diameter (<6mm, 6–10mm, >10mm) with direct jump to missed slices.
+
+**复杂文档 OCR 与 RAG 评测（OCR / TEDS / Recall@5 / 忠实度） / Complex Doc OCR & RAG Eval (OCR / TEDS / Recall@5 / Faithfulness)**
+
+复杂文档 OCR 与 RAG 评测（doc_ocr_rag）：计算 OCR 字符准确率、表格结构 TEDS、RAG Recall@5 与答案忠实度，按文档类型（财报年报 / 临床指南 / 工程规格书 / 法务合同）切片并支持直达双栏复核原页。
+
+Complex Doc OCR & RAG Eval (doc_ocr_rag): computes OCR Character Accuracy, Table TEDS, RAG Recall@5, and Faithfulness by document category with direct jump to the dual-pane reviewer.
+
+**全行业双运行 A/B 并排对比与一键下钻 / Cross-industry A/B comparison and one-click drill-down**
+
+四大行业数据集均支持勾选两条同类型已完成运行进入「A/B 评估并排对比」，在交集样本上展示各行业专属核心指标 Δ 变化（按优劣方向着色）并一键下钻退化或改善样本。
+
+All four industry datasets support checking two same-mode runs for side-by-side A/B comparison over intersection samples, coloring metric deltas by polarity and drilling into regressed or improved items.
+
+**验收核对要点 / Acceptance checks**
+
+验收时分别在四大行业数据集打开评估列表、冻结报告与 A/B 对比页，确认行业指标真实可算、切片下钻准确命中且中英文四主题零溢出。
+
+Verify across all four industry datasets that Run List, Frozen Report, and A/B Compare render real computed industry metrics, accurate drill-downs, and zero horizontal overflow.
+
+**关联需求 / Related requirements**
+
+- EVL-RUNLIST-01 · 模型评估运行记录列表（Run-First） / Model Evaluation Runs List (Run-First) [上游数据 / Data source]：挂载于统一的 Run-First 模型评估运行记录列表与新建抽屉。 / Hosted within the unified Run-First Evaluation Runs list and creation drawer.
+- EVL-AB-COMPARE-01 · A/B 评估并排对比（交集样本口径） / A/B Evaluation Comparison (Intersection Scope) [触发目标 / Opens]：同行业两条评估运行可直接勾选发起交集 A/B 对比。 / Any two completed runs of the same industry mode support intersection A/B comparison.
 
 ### VWR-IMAGE-STAGE · 图像与标注画布 / Image and annotation canvas
 
@@ -23889,9 +23021,9 @@ Recheck draft editability and references on confirmation. Archive referenced def
 入口动作 / Entry action
 
 
-直接展示当前阶段与筛选条件下的全部模型目录（不再隐藏在「仅看主列表」折叠开关之后），支持单条实测验证与私有推理端点接入。
+直接展示当前开放范围与筛选条件下的全部已登记模型目录，支持单条实测验证与私有推理端点接入。
 
-Displays all registered models for the active phase and filters directly without a Primary only filter toggle, supporting single-sample trials and private endpoint onboarding.
+Displays all registered models for the active scope and filters directly, supporting single-sample trials and private endpoint onboarding.
 
 
 在 On-Prem 严格不出域模式下仅展示已放行的客户内网端点，隐藏公网商业模型多档比价与商业化角标。
@@ -24317,9 +23449,9 @@ Open Specs & Deployment to read the selected model’s registered fields. Commer
 指标与展示 / Metric
 
 
-模型广场默认直接展示当前阶段与筛选条件下的全部已登记模型（不再设置「仅看主列表」隐藏开关），扩展或高级能力型号通过「高级能力」徽标清晰标识。
+模型广场直接展示当前开放范围与筛选条件下的全部已登记模型，扩展或专业能力型号通过「高级能力」徽标清晰标识。
 
-Model Hub displays all registered models matching the active phase and filters directly by default (removing the Primary only toggle), distinguishing extended models with an Advanced badge.
+Model Hub displays all registered models matching the active scope and filters directly, distinguishing extended models with an Advanced badge.
 
 
 标签仅说明能力分级，不改变模型注册、默认路由、执行权限或单条试用契约。
@@ -24462,7 +23594,6 @@ Store the decision default per workspace. An override inside a curation task cha
 
 **关联需求 / Related requirements**
 
-- BRW-DECISION-02 · 选择决策策展模型 / Select the curation model [触发目标 / Opens]：策展表单按当前输入读取可用默认值，发起人仍可改选模型。 / The curation form resolves a compatible default and lets the submitter override it.
 
 ### MDL-TRY-01 · 载入单条模型试用素材 / Load a single trial sample
 
@@ -25397,7 +24528,7 @@ Attach the summary to the checked revision only. A passing minimal probe proves 
 **关联需求 / Related requirements**
 
 - MDL-CAPS-02 · 核对或声明连接支持的任务集合 / Review or declare supported endpoint tasks [上游数据 / Data source]：完整保留声明。 / Keep all declarations.
-- PRE-TRIAL-01 · 在固定配置上预览一期 8 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 8 Core Pre-label Tasks [触发目标 / Opens]：用实际方案验证任务。 / Test the actual scheme.
+- PRE-TRIAL-01 · 在固定配置上预览核心预标注任务试跑结果 / Preview 3-Item Trial Outputs Across Core Pre-label Tasks [触发目标 / Opens]：用实际方案验证任务。 / Test the actual scheme.
 
 ### MDL-DIMENSION-01 · 核对向量长度 / Check vector length
 
@@ -25762,185 +24893,25 @@ Read the supported task set from the historical capability declaration. Translat
 
 - MOD-TRIAL-01 · 打开一条历史模型试用 / Open one historical model trial [口径联动 / Related behavior]：选择样例后进入的试用应与这些任务能力相符。 / The opened trial must be compatible with these declared tasks.
 
-## 存储管理（33）
+## 存储管理（26）
 
 ### SHL-NAV-04 · 进入空间存储管理 / Open workspace storage
 
 入口动作 / Entry action
 
 
-面向空间 Owner 管理存储资源：云版管理平台托管桶（tars-raw-us / tars-media-sg / tars-archive-eu），私有化部署管理内网 S3 兼容主存储池（MinIO / Ceph RGW）。
+面向空间 Owner 管理企业对象存储桶授权与空间托管存储只读用量：云版与私有化均支持 5 类对象存储服务商（含 S3 兼容 MinIO / Ceph RGW 与专有云 VPC 内网端点），配合不出域 Endpoint 校验。
 
-Available to workspace Owners: manages hosted buckets in Cloud and on-prem S3-compatible storage pools (MinIO / Ceph RGW) in On-Prem.
-
-
-内网主存储池配置完成后自动同步至「从对象存储导入」可选连接列表，实现存储管理与数据接入无缝互通。
-
-Configured on-prem pools automatically sync to the Import object-storage connection picker.
-
-**关联需求 / Related requirements**
+Available to workspace Owners to manage enterprise object-storage bucket authorizations and read-only managed storage usage across 5 providers in both Cloud and On-Prem VPC environments with no-egress endpoint validation.
 
 
-### STO-NEW-01 · 新桶名称 / New bucket name
+通过校验的对象存储连接自动同步至「从对象存储导入」与导出中心「对象存储直推」的可选连接列表，实现存储管理与数据接入、交付无缝互通。
 
-表单配置 / Form field
-
-
-为租户的文件根目录指定可辨认的名字，供数据集创建与存储管理选择。
-
-Give the tenant’s file root a recognizable name for dataset configuration and storage management.
-
-
-初始为空，未填写时不能提交。去除首尾空白后须为 1 至 64 个字符，且不能与本租户已有桶重名；冲突时保留表单与其他输入。
-
-Start blank and disable submission without a name. Trim and require 1–64 characters; reject an existing bucket name in this tenant without losing other entered values.
-
-
-StorageBucket.name（非空字符串）在同一租户内唯一。根目录随桶创建，同名的子目录或其他租户的桶不构成本租户重名。
-
-StorageBucket.name is a nonempty string unique per tenant. Create its root together with the bucket; a folder of the same name or a bucket in another tenant does not conflict.
+Verified object-storage connections sync automatically to both Import object-storage intake and Export direct push.
 
 **关联需求 / Related requirements**
 
-- STO-NEW-02 · 桶的数据驻留区域 / Bucket data residency region [口径联动 / Related behavior]：名称与部署区域一同标识新建桶的用途，重名不会因改用其他区域而放行。 / Name uniqueness remains tenant-wide even when the requested region differs.
-
-### STO-NEW-02 · 桶的数据驻留区域 / Bucket data residency region
-
-表单配置 / Form field
-
-
-指定新对象实际落地的标准化云区域或 On-Prem VPC，以满足数据驻留合规要求。
-
-Choose the standardized cloud region or On-Prem VPC where new objects reside to meet data-residency requirements.
-
-
-仅从租户已开通的标准化区域（含 US-East (Virginia)、AP-Southeast (Singapore)、EU-Central (Frankfurt)、On-Prem VPC 等）单选，不能输入任意地名。创建后区域固定；成功返回列表时按刚选的区域过滤，可立即找到新桶。
-
-Select one provisioned standardized region (including US-East (Virginia), AP-Southeast (Singapore), EU-Central (Frankfurt), On-Prem VPC), with no free-text region names. Residency is fixed after creation. On success filter the bucket list to that region so the new bucket is visible.
-
-
-StorageBucket.region（必填区域标识）随创建写入。修改列表过滤器不会迁移对象或改变已存的区域。
-
-StorageBucket.region is the required residency identifier recorded on creation. Changing a list filter neither migrates objects nor changes recorded residency.
-
-**关联需求 / Related requirements**
-
-- STO-NEW-01 · 新桶名称 / New bucket name [口径联动 / Related behavior]：同一租户以桶名称选定资源，再用区域确认其驻留位置。 / Within a tenant the bucket name identifies the resource and the region confirms residency.
-
-### STO-NEW-03 · 独立容量上限 / Dedicated bucket capacity limit
-
-表单配置 / Form field
-
-
-决定新桶独享一个容量上限，还是从租户剩余容量中共享使用。
-
-Choose between a dedicated bucket limit and shared use of the remaining tenant capacity.
-
-
-可留空；填写时单位为 TB，接受有限的正数，零、负数和非数字均在提交时拦截。创建时桶内无文件，用量从零开始。
-
-The optional input uses TB. If supplied, require a finite positive number and reject zero, negative and nonnumeric values at submission. A newly created bucket starts empty with zero usage.
-
-
-StorageBucket.quota_tb（可空小数）为空表示共享，不等于配额为零；非空为独立上限，以 TB 保存。
-
-StorageBucket.quota_tb is a nullable decimal in TB. Null means shared capacity, not zero capacity; a supplied value is the dedicated limit.
-
-**关联需求 / Related requirements**
-
-- STO-BKT-01 · 存储桶已用容量 / Bucket capacity used [口径联动 / Related behavior]：容量指标用这里保存的独立上限或共享标志解释已用空间。 / Capacity reporting interprets used space against this limit or its shared designation.
-
-### STO-NEW-04 · 新桶可见性 / Initial bucket visibility
-
-表单配置 / Form field
-
-
-为同一平台中的其他使用者指定新桶的发现范围。
-
-Set the discoverability of a new storage bucket to other platform users.
-
-
-默认私有，也可选平台内公开。此项描述平台内可见性，不能通过选择公开使对象获得匿名下载地址。取消创建不改变其他桶。
-
-Default to private and offer platform-visible as the alternative. This governs platform discoverability and must not grant anonymous object downloads. Cancelling creation leaves all existing buckets unchanged.
-
-
-StorageBucket.visibility（枚举）取私有或平台内公开，随新桶保存；对象读取权限在下载时单独校验。
-
-StorageBucket.visibility is private or platform-visible. Store it with the new bucket; authorize object reads separately at download time.
-
-**关联需求 / Related requirements**
-
-- STO-NEW-01 · 新桶名称 / New bucket name [口径联动 / Related behavior]：可见性归属于当前命名的单个桶，不是租户级默认策略。 / Visibility belongs to the named bucket rather than a tenant-wide default policy.
-
-### STO-NEW-05 · 桶用途描述 / Bucket purpose description
-
-表单配置 / Form field
-
-
-让管理者注明这个桶用于哪些数据或团队，减少仅凭名称选错存储位置的可能。
-
-Let administrators describe the intended data or team so a short bucket name is not the only selection cue.
-
-
-初始空白，选填，最多 200 字符。说明不参与名称唯一性判断，也不改变容量或访问策略。
-
-Start blank and allow up to 200 characters. The description is optional and has no effect on name uniqueness, capacity or access policy.
-
-
-StorageBucket.desc（可空文本）保存创建者提供的用途说明；空值表示未填写，不能用桶名反向生成说明。
-
-StorageBucket.desc is optional descriptive text supplied at creation. Empty means no description; do not fabricate it from the bucket name.
-
-**关联需求 / Related requirements**
-
-- STO-NEW-01 · 新桶名称 / New bucket name [口径联动 / Related behavior]：两个字段用途不同：名称标识桶，说明补充用途。 / The name identifies the bucket while the description explains its intended use.
-
-### STO-BKT-01 · 存储桶已用容量 / Bucket capacity used
-
-指标与展示 / Metric
-
-
-查看选定桶消耗的存储空间，并区分独立桶配额与共享租户配额。
-
-See how much storage a bucket consumes and whether it has a dedicated or shared quota.
-
-
-详情保留两位小数并显示 TB；列表以已用量与配额并列展示。未设独立配额时明确标注共享租户配额，不能以零容量代替。
-
-In details show TB with two decimal places. In the list show usage alongside the quota. A missing dedicated quota reads Shared Tenant Quota, never zero capacity.
-
-
-StorageBucket.used_tb (decimal) 是该桶最近容量快照的已用量。StorageBucket.quota_tb (decimal|null) 是独立上限，null 表示共享；不要从文件条数推算容量。
-
-StorageBucket.used_tb (decimal) is usage in the latest capacity snapshot. StorageBucket.quota_tb (nullable decimal) is the dedicated limit; null denotes shared quota. Do not estimate bytes from object count.
-
-**关联需求 / Related requirements**
-
-- STO-BKT-02 · 桶内对象数 / Objects in bucket [口径联动 / Related behavior]：对象数和容量描述同一个桶，但上传同样数量的文件可能占用完全不同的容量。 / Both describe the same bucket; equal object counts can consume very different storage.
-
-### STO-BKT-02 · 桶内对象数 / Objects in bucket
-
-指标与展示 / Metric
-
-
-显示当前桶内业务对象与系统对象的总数，避免把当前文件夹行数误认为整桶数量。
-
-Count dataset and system objects across the bucket, rather than rows in the current folder.
-
-
-以非负整数显示。打开子文件夹不改变整桶统计；新建空文件夹不增加文件数，上传或删除文件才改变相应计数。
-
-Show a nonnegative integer. Entering another folder does not affect the bucket total. Empty folders do not count as files; uploading or deleting files changes the count.
-
-
-按 StorageObject.key (string，桶内对象键) 计当前存在的文件对象，排除目录节点。合计包括目录树外已登记的后台对象；没有目录明细时读取桶的库存快照。
-
-Count existing file objects by StorageObject.key (string, unique within its bucket) and exclude directory nodes. Include inventoried background objects outside the displayed tree; fall back to bucket inventory when a tree is unavailable.
-
-**关联需求 / Related requirements**
-
-- STO-BKT-01 · 存储桶已用容量 / Bucket capacity used [口径联动 / Related behavior]：对象数量用于盘点，判断是否逼近配额应读取已用容量。 / Use object count for inventory; consult capacity to assess quota pressure.
+- STG-PAGE-01 · 对象存储桶授权与连通性配置 / Object Storage Bucket Authorization & Connectivity [触发目标 / Opens]：进入对象存储桶授权与托管存储只读用量管理页。 / Opens object-storage bucket authorization and read-only managed storage usage.
 
 ### STR-TAB-01 · 浏览平台存储桶 / Browse managed buckets
 
@@ -25976,7 +24947,6 @@ Display workspace-scoped usage and breakdowns. A previously inspected bucket doe
 
 **关联需求 / Related requirements**
 
-- STO-BKT-01 · 存储桶已用容量 / Bucket capacity used [口径联动 / Related behavior]：空间总量与单桶已用量的统计范围不同，比较时须标识范围。 / Workspace totals and individual bucket usage must be distinguished when comparing capacity.
 
 ### STR-REGION-01 · 按实际存储区域找桶 / Filter buckets by physical region
 
@@ -26030,7 +25000,6 @@ The name and Details action open the same bucket. Mark the default separately; o
 
 **关联需求 / Related requirements**
 
-- STO-BKT-02 · 桶内对象数 / Objects in bucket [口径联动 / Related behavior]：目录中的文件应归属于当前打开的桶，与清单对象数口径对应。 / Objects listed in the directory belong to the same bucket counted in the catalog.
 
 ### STR-BUCKET-02 · 桶的物理云区域 / Bucket storage region
 
@@ -26053,7 +25022,6 @@ Read the immutable region identifier set at bucket creation. A bound dataset inh
 
 **关联需求 / Related requirements**
 
-- STO-NEW-02 · 桶的数据驻留区域 / Bucket data residency region [上游数据 / Data source]：创建时确认的驻留区域直接决定此列。 / The residency choice made at creation supplies this column.
 
 ### STR-BUCKET-03 · 桶可见性策略 / Bucket visibility policy
 
@@ -26076,7 +25044,6 @@ Read bucket visibility separately from dataset sharing. Refresh this column afte
 
 **关联需求 / Related requirements**
 
-- STO-NEW-04 · 新桶可见性 / Initial bucket visibility [上游数据 / Data source]：新桶的初始可见性来自建立时的显式选择。 / New buckets obtain their initial policy from the creation form.
 
 ### STR-BUCKET-04 · 存储桶写入状态 / Bucket availability for writes
 
@@ -26145,7 +25112,6 @@ Read the usage snapshot’s collection time, separate from upload and bucket cre
 
 **关联需求 / Related requirements**
 
-- STO-BKT-01 · 存储桶已用容量 / Bucket capacity used [口径联动 / Related behavior]：已用容量与快照时间应属于同一次采集。 / Reported usage and timestamp should come from one collection cycle.
 
 ### STR-OBJECT-11 · 对象在桶中的位置 / Object location within the bucket
 
@@ -26439,9 +25405,9 @@ Both SaaS and On-Prem support multi-provider object storage: SaaS covers AWS S3,
 
 **收口掉网盘式文件浏览 / No netdisk file browser or bucket creation**
 
-彻底移除网盘式新建桶、文件夹增删、文件树浏览、ZIP 打包上传下载与单文件手工 SHA-256 校验，避免把数据平台做成重复的对象存储客户端。
+聚焦对象存储桶授权、连通性核验与托管存储只读用量展示，保持数据平台与底层对象存储客户端的清晰职责边界。
 
-Remove netdisk-style bucket creation, folder CRUD, file-tree browsing, ZIP uploads/downloads, and manual single-file SHA-256 tools so Tars stays focused on dataset workflows.
+Focus on object-storage bucket authorization, connectivity verification, and read-only managed storage usage, keeping dataset workflows clearly bounded from generic storage browsers.
 
 **与数据导入及集成管理的统一复用 / Unified reuse across Import and Integrations**
 
@@ -26478,9 +25444,9 @@ Verify Storage Management has no netdisk controls, On-Prem allows selecting all 
 
 **新增对象存储连接与服务商开放可选 / Interactive provider selector in SaaS and On-Prem**
 
-彻底解除私有化模式下把「对象存储服务商」锁死为只读文本框的限制，统一提供可交互下拉选择：私有化默认首选项为「S3 兼容存储（MinIO / Ceph / 私有部署）」，并可选 Amazon S3（VPC 内网 / PrivateLink）、阿里云 OSS（专有云 / VPC 内网）、Azure Blob Storage（Private Endpoint）与 Google Cloud Storage（Private Access）；SaaS 模式保留完整公有云与 S3 兼容选项。
+SaaS 与私有化模式均提供可交互的「对象存储服务商」下拉选择：私有化默认首选项为「S3 兼容存储（MinIO / Ceph / 私有部署）」，并可选 Amazon S3（VPC 内网 / PrivateLink）、阿里云 OSS（专有云 / VPC 内网）、Azure Blob Storage（Private Endpoint）与 Google Cloud Storage（Private Access）；SaaS 模式提供公有云与 S3 兼容选项。
 
-Replace the locked read-only provider box in On-Prem with an interactive provider selector defaulting to S3-Compatible (MinIO / Ceph / Self-Hosted), alongside Amazon S3 (VPC / PrivateLink), Alibaba Cloud OSS (VPC / Private Cloud), Azure Blob Storage (Private Endpoint), and Google Cloud Storage (Private Access), while preserving full SaaS provider options.
+Both SaaS and On-Prem provide an interactive Object Storage Provider selector: On-Prem defaults to S3-Compatible (MinIO / Ceph / Self-Hosted), alongside Amazon S3 (VPC / PrivateLink), Alibaba Cloud OSS (VPC / Private Cloud), Azure Blob Storage (Private Endpoint), and Google Cloud Storage (Private Access), while SaaS offers public cloud and S3-compatible options.
 
 **内网 Endpoint、Path-Style 与私有 CA 配置 / Intranet Endpoint, Path-Style, and Private CA TLS**
 
@@ -27847,9 +26813,9 @@ Offer disable or enable according to the stored state. First show the impact; op
 Find the application under Integrations → API access. Its creator registered it; the unattended job exchanges the application’s client credentials for a short-lived access token and runs as the application. Its activity shows action, target, channel, time and outcome. The creator is not the operator of every API call.
 
 
-应用授权不创建空间成员，也不受成员自定义角色开关影响。本期只有内置 Owner 有权创建、查看或修改本空间应用；创建和编辑都要检查本人可授的操作与数据范围。
+应用授权不创建空间成员，也不受成员自定义角色开关影响。仅空间 Owner 有权创建、查看或修改本空间应用；创建和编辑都要检查本人可授的操作与数据范围。
 
-An application is not a workspace member and does not require custom member roles. In this phase only the built-in Owner can create, inspect or change workspace applications. Creation and editing both enforce the owner’s grantable datasets and actions.
+An application is not a workspace member and does not require custom member roles. Only the workspace Owner can create, inspect or change workspace applications. Creation and editing both enforce the owner’s grantable datasets and actions.
 
 **关联需求 / Related requirements**
 
@@ -27909,7 +26875,7 @@ Reauthorize each new download-link request. An already issued storage URL may wo
 
 - ACC-APPS · 夜间作业在用谁的身份？ / Whose identity runs the overnight job? [口径联动 / Related behavior]：查应用活动中的请求和原因。 / Inspect application activity for the request and reason.
 
-## 文件与导出（39）
+## 文件与导出（40）
 
 ### SHL-NAV-06 · 打开交付下载中心 / Open the delivery center
 
@@ -27951,9 +26917,9 @@ Because small offline reviews and 100k-frame multimodal deliveries have very dif
 
 **触发入口与前置条件 / Trigger entry & preconditions**
 
-位于数据导出配置页（ExportPanel.jsx）表单首项的「导出投递目标」单选组。前置条件：已通过概览/浏览页「导出」入口进入导出配置且当前账号具备导出权限、数据集未启用「禁止导出」。
+位于数据导出配置页表单首项的「导出投递目标」单选组。前置条件：已通过概览/浏览页「导出」入口进入导出配置且当前账号具备导出权限、数据集未启用「禁止导出」。
 
-Located at the top of ExportPanel.jsx as the “Delivery target” radio group. Precondition: opened Export with export permissions and dataset not restricted by a no-export policy.
+Located at the top of the Export configuration page as the “Delivery target” radio group. Precondition: opened Export with export permissions and dataset not restricted by a no-export policy.
 
 **页面展示的对象、字段与计数 / Displayed objects, fields & counts**
 
@@ -28366,9 +27332,9 @@ Downstream consumers (training scripts, CVAT/Label Studio, Hugging Face Datasets
 
 **触发入口与前置条件 / Trigger entry & preconditions**
 
-位于导出配置页（ExportPanel.jsx）「格式与资源配置」区的「导出格式」分组下拉框。前置条件：已进入导出配置页。
+位于导出配置页「格式与资源配置」区的「导出格式」分组下拉框。前置条件：已进入导出配置页。
 
-Located in ExportPanel.jsx under Format and resources as “Export format”. Precondition: on Export configuration.
+Located on the Export configuration page under Format and resources as “Export format”. Precondition: on Export configuration.
 
 **页面展示的对象、字段与计数 / Displayed objects, fields & counts**
 
@@ -28744,9 +27710,9 @@ When delivering large vision or multimodal datasets to labeling vendors or train
 
 **触发入口与前置条件 / Trigger entry & preconditions**
 
-位于导出配置页（ExportPanel.jsx），仅当「导出投递目标」选中「直推已连接对象存储（S3 / GCS / MinIO）」时展开。包含「目标对象存储连接」下拉、「目标前缀路径」输入框、「自动生成 presigned_manifest.json（7 天有效）」复选框，以及推送完成回执中的「下载 presigned_manifest.json」按钮。
+位于导出配置页，仅当「导出投递目标」选中「直推已连接对象存储（S3 / GCS / MinIO）」时展开。包含「目标对象存储连接」下拉、「目标前缀路径」输入框、「自动生成 presigned_manifest.json（7 天有效）」复选框，以及推送完成回执中的「下载 presigned_manifest.json」按钮。
 
-Shown in ExportPanel.jsx only when Delivery target is set to Push to Object Storage (S3 / GCS / MinIO). Includes Target storage connection select, Target prefix path input, Generate presigned_manifest.json (7-day expiry) checkbox, and the receipt’s Download presigned_manifest.json button.
+Shown on the Export configuration page only when Delivery target is set to Push to Object Storage (S3 / GCS / MinIO). Includes Target storage connection select, Target prefix path input, Generate presigned_manifest.json (7-day expiry) checkbox, and the receipt’s Download presigned_manifest.json button.
 
 **页面展示的对象、字段与计数 / Displayed objects, fields & counts**
 
@@ -28783,6 +27749,57 @@ Download presigned_manifest.json for downstream teams or inspect delivery status
 - HX-DELIVERY-01 · 导出投递目标与对象存储直推 / Export delivery target & direct object storage push [上游数据 / Data source]：只有在投递目标选择「直推已连接对象存储」时才会展示并生效本组配置。 / These fields appear and apply only when Push to Object Storage is selected.
 - HX-GENERATE · 生成并下载配置好的本地 ZIP / Generate and download the configured local ZIP [触发目标 / Opens]：点击主提交按钮按此处连接、前缀与预签名配置执行直推。 / The primary action executes the push using this connection, prefix and manifest option.
 - EXP-COL-03 · 状态与目标位置 / Status & delivery target [口径联动 / Related behavior]：推送完成后的目标 URI 同步记录在文件与导出交付列表。 / The resulting target URI is recorded in the Exports delivery table.
+
+### HX-INDUSTRY-01 · 行业原生格式导出（LeRobot / MCAP / nuScenes / OpenLABEL / DICOM / NIfTI / RAG） / Native Industry Format Exports (LeRobot / MCAP / nuScenes / OpenLABEL / DICOM / NIfTI / RAG)
+
+表单配置 / Form field
+
+**行业原生格式导出定位 / Native industry format export purpose**
+
+在导出中心「导出格式」下拉中，依据当前数据集字段类型自动开放对应的行业原生导出格式组，使下游机器人训练框架、智驾 3D 管线、医学影像算法与企业 RAG 引擎可直接消费标准结构包。
+
+Automatically expose modality-matched native industry export formats inside the Export format selector so robotics frameworks, 3D driving pipelines, clinical imaging models, and enterprise RAG engines can consume standard packages directly.
+
+**具身智能 LeRobot v3.0 与 MCAP Index 导出结构 / Embodied LeRobot v3.0 & MCAP Index export layout**
+
+具身智能数据集（含 TimeSeries 字段）开放「LeRobot v3.0」（生成 meta/info.json 与 data/chunk-000/episodes.jsonl）与「MCAP Index」（生成 mcap_topic_index.json 保留话题与时长索引）。
+
+Embodied datasets (with TimeSeries fields) unlock LeRobot v3.0 (emitting meta/info.json and data/chunk-000/episodes.jsonl) and MCAP Index (emitting mcap_topic_index.json with topic and duration indexes).
+
+**自动驾驶 nuScenes JSON 与 OpenLABEL JSON 导出结构 / Driving nuScenes JSON & OpenLABEL JSON export layout**
+
+自动驾驶 3D 数据集（含 PointCloud 字段）开放「nuScenes JSON」（生成 v1.0-export/sample.json 与 sample_annotation.json）与「OpenLABEL JSON」（生成 openlabel_v1.json 含 3D 立方体与标定引用）。
+
+Autonomous Driving 3D datasets (with PointCloud fields) unlock nuScenes JSON (v1.0-export/sample.json & sample_annotation.json) and OpenLABEL JSON (openlabel_v1.json with 3D cuboids and calibration references).
+
+**医疗 De-identified DICOM 与 NIfTI 3D 合规导出 / Medical De-identified DICOM & NIfTI 3D compliant export**
+
+医疗影像 3D 数据集（含 MedicalVolume 字段）开放「De-identified DICOM (.dcm)」与「NIfTI 3D (.nii.gz + Mask)」，打包前强制核验全范围样本的 phiDeidentified 布尔态，存在未脱敏样本立即阻断导出，合规通过后随包生成 deid_certificate.json。
+
+Medical 3D datasets (with MedicalVolume fields) unlock De-identified DICOM (.dcm) and NIfTI 3D (.nii.gz + Mask), enforcing strict phiDeidentified checks across every sample in scope and bundling deid_certificate.json when compliant.
+
+**复杂文档 RAG Chunks 与 RAG Eval Set 导出结构 / Document RAG Chunks & RAG Eval Set export layout**
+
+复杂文档数据集（含 document 字段）开放「RAG Chunks (JSONL / Parquet + Citations)」（同时输出 chunks.jsonl 与带页码/区块引用的 chunks.parquet）以及「RAG Eval Set (JSONL)」（输出问答对与黄金引用切片）。
+
+Complex Document datasets (with document fields) unlock RAG Chunks (JSONL / Parquet + Citations) emitting both chunks.jsonl and chunks.parquet with page/block citations, plus RAG Eval Set (JSONL) with QA pairs and gold citations.
+
+**导出任务落库、对象存储直推与审计回执 / Export ledger recording, object-storage push & audit**
+
+所有行业原生格式均附带标准 manifest.json 与 dataset_card.md，支持本地 ZIP 下载与对象存储直推，导出完成同步写入「文件与导出」交付台账、「任务监控」与合规审计日志。
+
+Every industry format bundles manifest.json and dataset_card.md, supports local ZIP download or object-storage push, and records receipts in Exports, Workspace Jobs, and the audit log.
+
+**验收核对要点 / Acceptance checks**
+
+验收时分别在四大行业数据集打开导出配置页，核对各自专属格式组完整展示、打包下载无报错且文件台账同步入账，同时验证未脱敏医疗样本被准确拦截。
+
+Verify across all four industry datasets that their native format groups appear in Export, generate cleanly into Exports history, and unverified medical samples are strictly blocked.
+
+**关联需求 / Related requirements**
+
+- HX-FORMAT · 确定下游可读取的文件格式 / Choose a format the recipient can read [口径联动 / Related behavior]：作为导出格式分组下拉中的「行业专用格式」分组按需注入。 / Injected dynamically as the Industry-Specific Formats optgroup inside Export format.
+- IMP-PHI-01 · 医疗影像 PHI 脱敏合规硬门禁（导入 / 查看 / 导出） / Medical Imaging PHI De-identification Hard Gate (Import / Viewer / Export) [权限约束 / Access policy]：医疗影像导出前强制执行 PHI 脱敏合规硬校验。 / Medical exports enforce the PHI de-identification compliance gate before packaging.
 
 ## 空间设置（130）
 
