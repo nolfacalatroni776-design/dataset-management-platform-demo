@@ -1,8 +1,8 @@
 # Tars 产品研发需求审阅稿
 
-本稿收录 1321 条逐点手写的需求。编号用于定位同一条中英文规格。未收录的功能不能视为已完成。
+本稿收录 1322 条逐点手写的需求。编号用于定位同一条中英文规格。未收录的功能不能视为已完成。
 
-## 数据集管理（923）
+## 数据集管理（924）
 
 ### SHL-NAV-01 · 打开数据集目录 / Open the dataset catalog
 
@@ -15311,9 +15311,9 @@ Provides clear pre-upload guidance dynamically scoped to enabled industry capabi
 
 **支持上传的 4 种数据组织方式 / Four supported data organization patterns**
 
-4 种通用组织方式始终可用：① 清单 / 表格 + 媒体文件（推荐，如 metadata.jsonl / manifest.csv / *.parquet 配合 images/、audio/）；② 标准标注数据集包（COCO JSON、YOLO、images/+masks/、CVAT XML、Label Studio JSON）；③ 纯媒体文件夹（无清单时支持单文件成条、一级子目录作分类标签或同子目录合并多视角）；④ 纯文本 / 对话结构化文件（messages JSONL、问答 CSV/Parquet、.txt / .md）。
+4 种通用组织方式始终可用：① 清单 / 表格 + 媒体文件（推荐，如 metadata.jsonl / manifest.csv / *.parquet 配合 images/、audio/，卡片底部提供「查看清单 Schema 与示例 →」入口打开独立实底侧滑抽屉，查阅列名约定、路径写法与可下载模板）；② 标准标注数据集包（COCO JSON、YOLO、images/+masks/、CVAT XML、Label Studio JSON）；③ 纯媒体文件夹（无清单时支持单文件成条、一级子目录作分类标签或同子目录合并多视角）；④ 纯文本 / 对话结构化文件（messages JSONL、问答 CSV/Parquet、.txt / .md）。
 
-The 4 core layouts remain always visible: (1) Manifest/Table + Media (recommended: metadata.jsonl, manifest.csv, or *.parquet with images/ or audio/); (2) Standard Annotation Bundles (COCO JSON, YOLO, images/+masks/, CVAT XML, Label Studio JSON); (3) Plain Media Folders (one file per item, top-level subfolder as class label, or per-subfolder multi-view merge); (4) Text & Dialogue files (messages JSONL, Q&A CSV/Parquet, .txt, .md).
+The 4 core layouts remain always visible: (1) Manifest/Table + Media (recommended: metadata.jsonl, manifest.csv, or *.parquet with images/ or audio/, including a "View Manifest Schema & Examples →" trigger opening an opaque reference drawer with column rules, path conventions, and downloadable templates); (2) Standard Annotation Bundles (COCO JSON, YOLO, images/+masks/, CVAT XML, Label Studio JSON); (3) Plain Media Folders (one file per item, top-level subfolder as class label, or per-subfolder multi-view merge); (4) Text & Dialogue files (messages JSONL, Q&A CSV/Parquet, .txt, .md).
 
 **精简后的高频训练数据格式表 / Trimmed high-frequency training format list**
 
@@ -15347,8 +15347,61 @@ Verify expanding Supported formats & upload guide under Core (no industry cards,
 
 **关联需求 / Related requirements**
 
+- IMP-MANIFEST-SCHEMA · 平台清单 Schema 约定与竞品格式参考 / Platform manifest Schema conventions & competitor format reference [触发目标 / Opens]：展开独立实底侧滑抽屉查阅平台清单 Schema 约定、字段速查表与三场景可复制/可下载最小示例。 / Opens an opaque side drawer detailing manifest Schema conventions, the field quick reference, and copyable/downloadable templates.
 - IMP-FMT-01 · Stage 0–5 流水线与零二进制自动识别规则 / Stage 0–5 pipeline and zero-binary Auto-detect rules [口径联动 / Related behavior]：Stage 0 拆箱后的文件清单直接进入 Stage 1 零二进制轻量采样。 / Files extracted in Stage 0 flow directly into Stage 1 zero-binary lightweight sampling.
 - IMP-PLUGIN-01 · 行业格式、专用字段与最低可用查看器同步打穿契约 / End-to-end contract across industry formats, dedicated fields & domain viewers [口径联动 / Related behavior]：行业专用格式与专用字段及行业查看器保持统一契约。 / Industry formats align with dedicated field types and domain viewers under one contract.
+
+### IMP-MANIFEST-SCHEMA · 平台清单 Schema 约定与竞品格式参考 / Platform manifest Schema conventions & competitor format reference
+
+入口动作 / Entry action
+
+**入口位置与客户抽屉边界 / Entry points and customer drawer isolation**
+
+在「本地上传 → 支持的格式与上传建议 → 清单 / 表格 + 媒体文件」卡片底部及「对象存储原位接入 → 使用来源清单」格式说明区提供统一入口「查看清单 Schema 与示例 →」，点击拉起独立实底侧滑抽屉（四主题下不透明、零磨砂透明且顶缘避让顶部控制栏，支持 Esc 与点外关闭），避免把长篇字段规范直接塞在 Step 1 上传卡片内。面向真实用户的抽屉正文仅保留 Tars 自身约定与模板，严禁混入竞品对比文案；主流竞品格式定义与设计权衡仅保存在本研发需求规格中。
+
+Provides a single "View Manifest Schema & Examples →" trigger at the bottom of the Manifest/Table + Media card in Local Upload and inside Object Storage manifest help, opening an opaque side drawer below top controls (dismissible via Esc or backdrop click) so Step 1 stays concise. The customer-facing drawer shows only Tars conventions and starter templates—competitor format definitions and architectural rationale live strictly in this engineering specification.
+
+**文件结构、编码与媒体路径解析口径 / File structure, encoding, and media path resolution**
+
+文件结构、编码与路径解析口径：清单文件统一要求 UTF-8 编码；.jsonl 按行解析，每行一个合法 JSON 对象对应 1 条样本；.csv / .tsv 首行为列名表头并遵循 RFC-4180 引号转义；.parquet 直接读取内嵌 Schema 列。本地上传以清单所在目录为基准解析相对路径（如 images/001.jpg、audio/call_01.wav），随同级目录或单层 .zip 上传即可自动关联；对象存储原位接入同时支持相对授权前缀路径与完整云 URI（s3://bucket/path/001.jpg、gs://...、oss://...），并受已授权桶/前缀边界约束。如需随原图导入复杂检测框或分割掩码，引导优先使用标准标注包（COCO JSON、YOLO、images/+masks/）。
+
+File structure, encoding & path resolution: manifests require UTF-8 encoding. .jsonl parses one JSON object per sample line; .csv/.tsv use row-1 headers with RFC-4180 quoting; .parquet reads embedded Schema columns directly. Local Upload resolves relative paths against the manifest directory (e.g. images/001.jpg, audio/call_01.wav) across folders or single-layer .zip archives; zero-copy Object Storage accepts both prefix-relative keys and full cloud URIs (s3://..., gs://..., oss://...) within the authorized grant scope. For complex bounding boxes or segmentation masks, users are directed to standard annotation bundles (COCO JSON, YOLO, images/+masks/).
+
+**主流竞品清单格式定义（官方文档已证实） / Mainstream competitor manifest formats (Official docs confirmed)**
+
+官方文档已证实（4 家代表性清单格式定义）：① Hugging Face datasets（metadata.jsonl / metadata.csv）：以固定列名 file_name（相对路径，如 images/001.jpg）关联媒体，多图列支持 *_file_name 后缀或 Parquet 内嵌列，其余列直接读为特征字段；② Labelbox（JSON / NDJSON Import Payload）：以 row_data 存对象存储或媒体 URL，以 global_key 作为跨系统全局唯一主键（支持去重与后续补充标注匹配），辅以 media_type、metadata_fields 与 attachments；③ Voxel51 / FiftyOne（样本元数据清单）：以 filepath 指向本地或云对象路径，以 tags 承接 train/val/test 划分，配 metadata 与强类型标签字段；④ Encord（云存储 JSON / CSV 注册清单）：以 objectUrl 注册 S3 / GCS / Azure 原位对象 URI，附 title 与 clientMetadata。
+
+Official docs confirmed (4 representative manifest formats): (1) Hugging Face datasets (metadata.jsonl / metadata.csv) links media via fixed column file_name (relative path such as images/001.jpg), supports *_file_name suffixes or embedded Parquet columns for multi-image rows, and reads all remaining columns as features; (2) Labelbox (JSON / NDJSON Import Payload) stores media/storage URLs in row_data, uses global_key as a cross-system unique key for deduplication and later label attachment, alongside media_type, metadata_fields, and attachments; (3) Voxel51 / FiftyOne sample manifests point to local or cloud assets via filepath, carry train/val/test splits in tags, paired with metadata and strongly typed label fields; (4) Encord cloud JSON/CSV manifests register in-place S3/GCS/Azure URIs via objectUrl alongside title and clientMetadata.
+
+**跨平台结构收敛分析（基于公开信息的推论） / Cross-platform structure convergence (Public-info inference)**
+
+基于公开信息的推论：以上四家平台虽在字段命名与嵌套风格上存在差异（媒体列分别命名为 file_name、row_data、filepath、objectUrl，主键分别为 global_key 或隐式行号），但其抽象数据模型高度收敛为「1 行 1 样本 + 可选唯一主键 + 1 至多个媒体相对路径或云 URI 列 + 任意平铺/嵌套业务列」。本条仅基于公开文档结构归纳，不对各平台闭源内部存储或调度实现作推测。
+
+Public-information inference: although the four platforms differ in naming and nesting (file_name, row_data, filepath, objectUrl for media; global_key vs implicit row indices for keys), their underlying manifest abstraction converges cleanly on "one row = one sample + optional unique key + one or more relative media paths or cloud URIs + arbitrary flat or nested business columns." This inference rests strictly on public docs without speculating on closed-source internals.
+
+**Tars 解析与映射方案（供研发直接实现） / Tars parser and mapping design (Implementation spec)**
+
+Tars 方案（供研发直接实现）：后端解析器不强绑任何单一竞品命名，而是对常见媒体列别名（file_name / image / audio / video / filepath / objectUrl / row_data 及多视角并列如 front_image、right_image）与主键别名（id / sample_id / global_key）执行零配置自动识别，同时自动识别 split（train / val / test）、messages（多轮对话数组 [{"role","content"}]）与 segments（ASR 切分转写数组 [{"start_sec","end_sec","speaker","text"}]）；所有识别结果统一进入 Step 2 预览表头，按同名自动匹配或人工调整映射到目标子集强 Schema 字段，其余自定义业务列（如 caption、scene、station、language）全部保留，既兼容客户从任一竞品迁移来的存量清单，又保证入库后结构严格一致。
+
+Tars design (for direct implementation): the backend parser never hard-binds to any single competitor schema; instead it auto-recognizes common media column aliases (file_name, image, audio, video, filepath, objectUrl, row_data, plus multi-view columns such as front_image and right_image) and primary-key aliases (id, sample_id, global_key), along with split (train/val/test), messages ([{"role","content"}]), and segments ([{"start_sec","end_sec","speaker","text"}]). Every detected column flows into Step 2 inline header mapping to bind against strongly typed target subset fields while preserving arbitrary business columns—accepting migrated manifests seamlessly while enforcing a consistent target schema.
+
+**三场景可复制与可下载最小模板 / Three-scenario copyable and downloadable templates**
+
+三场景可复制与可下载最小模板：面向客户的抽屉底部提供「图文 / 多视角」「语音 ASR」「多轮对话」三个场景 Tab 与 JSONL / CSV 双格式切换，内置 2–3 行可直接上传解析的双语最小示例，支持一键「复制示例」（即时反馈且不触发阻断式权限弹窗）与「下载模板文件」（直接下载 UTF-8 .jsonl 或 .csv 文件供客户改写）。
+
+Three-scenario copyable & downloadable templates: the customer drawer provides three scenario tabs (Image-Text / Multi-view, Speech ASR, Multi-turn Dialogue) with JSONL/CSV format toggles, 2–3 line valid bilingual starter samples, instant Copy Example feedback without blocking permission prompts, and Download Template emitting UTF-8 .jsonl or .csv files.
+
+**验收核对要点 / Acceptance checks**
+
+验收核对要点：① 打开客户侧「查看清单 Schema 与示例 →」抽屉，确认 ZH/EN 与四套主题下实底不透明、零顶栏遮挡、零表格溢出、EN 零中文泄露，且正文零竞品名称污染；② 开启需求讲解（Alt+S）查看 IMP-MANIFEST-SCHEMA，确认 7 段双语标题完整呈现，清晰隔离「官方文档已证实（Hugging Face / Labelbox / Voxel51 / Encord）」「基于公开信息的推论」与「Tars 方案」，中英文切换零混杂、零报错零溢出。
+
+Acceptance checks: (1) Open the customer-facing "View Manifest Schema & Examples →" drawer across ZH/EN and all four themes, verifying opaque rendering, zero top-bar occlusion, zero table overflow, zero Chinese leakage in EN, and zero competitor names in customer copy; (2) Open IMP-MANIFEST-SCHEMA in View Specs (Alt+S), confirming all 7 bilingual section headings render cleanly with clear three-layer separation across Official Docs Confirmed (Hugging Face, Labelbox, Voxel51, Encord), Public-Info Inference, and Tars Design, with zero language mixing, errors, or overflow.
+
+**关联需求 / Related requirements**
+
+- IMP-LOCAL-FORMATS · 本地上传数据组织方式、行业专用接入与支持格式 / Local upload organization patterns, industry intake & supported formats [上游数据 / Data source]：从「清单 / 表格 + 媒体文件」引导卡片直接打开本说明抽屉。 / Opened directly from the Manifest/Table + Media guidance card.
+- IMP-SRC-03 · 从对象存储原位接入 / Import from object storage (zero-copy) [口径联动 / Related behavior]：对象存储使用来源清单时共用同一清单 Schema 口径与示例模板。 / Shared by Object Storage source-manifest intake.
+- IMP-COMPETITOR-01 · 行业数据上传对比与未来训练数据适配 / Industry upload comparison and future training-data fit [口径联动 / Related behavior]：查阅更广范围的行业数据上传机制与未来训练数据趋势对照。 / Review the broader upload-channel comparison and future training-data trends.
 
 ### IMP-SRC-02 · 从数据库 SQL 查询导入 / Import via read-only SQL query
 
