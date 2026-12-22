@@ -1,8 +1,8 @@
 # Tars 产品研发需求审阅稿
 
-本稿收录 1305 条逐点手写的需求。编号用于定位同一条中英文规格。未收录的功能不能视为已完成。
+本稿收录 1309 条逐点手写的需求。编号用于定位同一条中英文规格。未收录的功能不能视为已完成。
 
-## 数据集管理（906）
+## 数据集管理（910）
 
 ### SHL-NAV-01 · 打开数据集目录 / Open the dataset catalog
 
@@ -167,22 +167,55 @@ Selecting Evaluation preserves dataset and version context, computing metrics fr
 
 - BRW-EVAL-REVIEW · 评估错题下钻复核条 / Evaluation Drill-Down Review Banner [触发目标 / Opens]：从评估页点击错题、弱势切片或高错录音后在数据浏览打开复核横幅。 / Clicking errors, weak slices, or high-error audio opens the review banner in Browse.
 
-### OVW-TAB-05 · 打开预标注与打分记录 / Open Pre-label & Judge
+### OVW-TAB-05 · 进入批量预标注工作台 / Open Batch Pre-labeling
 
 入口动作 / Entry action
 
+**批量预标注一级页签定位 / Pre-labeling top-level tab purpose**
 
-查看当前数据集的批量预标注与裁判打分批次记录，核对成功、空结果与失败计数，或按标注结果分布下钻样本。
+将数据集内所有模型批量推理与打分能力统一收口到「批量预标注」一级页签，覆盖目标检测、实例分割、图像与文本分类、语音转写、结构化抽取以及质量打分 / 裁判评判。
 
-Inspect batch pre-labeling and LLM Judge runs for this dataset, check succeeded/empty/failed counts, and drill into annotation distributions.
+Consolidate all dataset-level model batch inference and scoring under the single Pre-labeling top-level tab, covering object detection, instance segmentation, image/text classification, speech transcription, structured extraction, and Quality Scoring / LLM Judge.
 
+**数据集四页签信息架构收口 / Converged four-tab dataset navigation**
 
-点击预标注与打分保留当前数据集和版本上下文，展示历史预标注批次与标注统计入口；异步任务监控统一收口在顶栏快捷入口「本数据集任务」。
+数据集一级导航保持「概览」「数据浏览」「批量预标注」「模型评估」四项简洁结构，不再保留独立的决策打分子模式外壳，也不再拆出冗余的「运行记录」一级页签。
 
-Selecting Pre-label & Judge keeps dataset and version context and lists pre-label batches and annotation stats; workspace-wide async job tracking lives under the Dataset Jobs shortcut.
+Keep the dataset header streamlined to four top-level tabs—Overview, Browse, Pre-labeling, and Evaluation—retiring both the separate decision-scoring sub-mode shell and redundant standalone Runs tab.
+
+**同页承接配置试跑与历史批次 / In-page configuration, trials, and run history**
+
+点击页签保留当前数据集、版本、子集与划分上下文，页面上方直接展示统一批量预标注配置台（含多字段选择、模型与口径配置、3 条试跑与提交），下方承接历史预标注批次与结果统计入口。
+
+Selecting the tab retains dataset, version, subset, and split context, placing the unified batch configurator (multi-field inputs, model and rubric/ontology setup, 3-item live trial, and submission) directly above the historical run table.
+
+**按模态自动选中默认任务类型 / Modality-aware default task on entry**
+
+首次进入某数据集时按数据模态自动默认任务类型：道路 2D 视觉默认目标检测，语音 ASR 默认语音转写，多模态文本与对话后训练默认质量打分 / 裁判评判。
+
+On entry, the default task type adapts automatically to dataset modality: Object Detection for 2D road vision, Speech Transcription for ASR audio, and Quality Scoring / LLM Judge for multimodal text and dialogue post-training datasets.
+
+**与全局任务监控的职责分工 / Division of responsibilities with Workspace Jobs**
+
+本页聚焦当前数据集的配置、试跑、结果写回与低分下钻；跨数据集异步作业排队监控、全局失败排查与重试统一收口在顶栏「本数据集任务」快捷按钮与左侧「任务监控」。
+
+This tab focuses on dataset-scoped configuration, trials, result write-back, and review drill-down, while workspace-wide async job queues and global retries live under the header Dataset Jobs shortcut and Workspace Jobs.
+
+**只读成员可见性与执行门禁 / Read-only visibility and execution gates**
+
+具备读取权限的成员可进入本页查看默认配置与历史预标注批次；仅具备数据集执行权限的成员可提交新的批量运行与写回结果层。
+
+Members with read access can view settings and historical pre-label batches; only members with dataset run permission can submit batch runs and write back result layers.
+
+**验收核对要点 / Acceptance checks**
+
+验收时确认数据集一级 Tab 文案为「批量预标注 / Pre-labeling」，在道路、语音与客服三类数据集切换进入均能命中对应默认任务且无控制台报错与横向溢出。
+
+Verify the top tab reads Pre-labeling, switching into Road, ASR, and Customer Support datasets lands on the expected default task, and layout holds zero console errors and zero overflow.
 
 **关联需求 / Related requirements**
 
+- PRE-WORKBENCH-01 · 批量预标注统一工作台 / Unified Batch Pre-labeling Workspace [触发目标 / Opens]：打开当前数据集的批量预标注统一配置台与历史批次列表。 / Opens the unified Batch Pre-labeling configurator and run history.
 - OVW-JOBS-SHORTCUT · 本数据集任务快捷入口 / Dataset Jobs Shortcut [口径联动 / Related behavior]：需排查跨任务执行状态或重试失败作业时可点顶栏本数据集任务快捷入口。 / Use the Dataset Jobs shortcut in the header to inspect async execution status or retry failures.
 
 ### OVW-VER-01 · 切换数据集版本 / Switch dataset version
@@ -10401,7 +10434,7 @@ Retest by saving the road evaluation and opening its comparison. Unchanged defin
 
 **关联需求 / Related requirements**
 
-- OVW-TAB-05 · 打开预标注与打分记录 / Open Pre-label & Judge [触发目标 / Opens]：保存后可在运行记录按标识找回固定范围与当时指标。 / Run history retrieves the saved population and scores by the returned identifier.
+- OVW-TAB-05 · 进入批量预标注工作台 / Open Batch Pre-labeling [触发目标 / Opens]：保存后可在运行记录按标识找回固定范围与当时指标。 / Run history retrieves the saved population and scores by the returned identifier.
 - MIN-ORIGIN-01 · 用来源评估重放所选样本 / Replay selected samples under their source evaluation [触发目标 / Opens]：从该运行重放计分成员，缺少旧快照则停止。 / Replay scored members of this run; stop when its historical snapshot is missing.
 
 ### MIN-ORIGIN-01 · 用来源评估重放所选样本 / Replay selected samples under their source evaluation
@@ -14250,22 +14283,56 @@ Show start and end seconds to two decimals. Selecting a timestamp marks the segm
 
 - BRW-AUDIO-07 · 按说话人轨道定位转写片段 / Seek to a transcript segment on a speaker lane [口径联动 / Related behavior]：同一参考段的文本时间戳和说话人轨道使用相同起点。 / The textual timestamp and speaker lane for a reference segment use the same start.
 
-### BRW-AI-01 · 选择样本处理与策展操作 / Choose an AI processing or curation action
+### BRW-AI-01 · 选择样本 AI 策展与批量预标注操作 / Choose AI Curation or Batch Pre-labeling Action
 
 入口动作 / Entry action
 
+**数据浏览 AI 策展菜单定位 / Browse AI Curation menu purpose**
 
-从当前浏览结果发起预标注、是非或打分策展、向量索引构建或随机抽取。
+在数据浏览工具栏集中提供「AI 策展」动作入口，帮助成员基于当前勾选或筛选出的样本直接发起批量预标注、质量打分 / 裁判评判、向量索引构建或随机抽取。
 
-Start pre-labeling, binary or score-based curation, vector indexing or random sampling from the current results.
+Provide a single AI Curation menu in the Browse toolbar so members can launch batch pre-labeling, Quality Scoring / LLM Judge, vector index builds, or random sampling directly from checked or filtered rows.
 
+**统一收口到批量预标注与质量打分 / Routing pre-labeling and scoring to one workspace**
 
-选择预标注需要管理权限及命中样本；有勾选时只带入勾选项。无勾选时仅在本次配置中使用跨页筛选结果；取消、关闭、返回或提交均不替浏览列表勾选。导入批次需要先勾选。决策策展带入筛选后的标识，索引与抽样各进自己的配置。打开菜单不会执行推理。
+砍掉过去指向独立决策打分弹窗的割裂入口：选择「发起批量预标注」进入本数据集「批量预标注」页签并按模态自动默认任务；选择「质量打分 / 裁判评判（批量预标注）」同样进入「批量预标注」页签并预选质量打分任务类型。
 
-Pre-labeling needs management access and matching rows. Use checked items if present. Otherwise use matches across pages for this configuration only. Cancel, close, back and submit leave the Browse checkboxes unchanged. Import batches require an explicit selection. Decision curation receives filtered IDs, while indexing and sampling open their respective configurations. Merely opening this menu never starts inference.
+Eliminate the split standalone decision modal entry: Start batch pre-labeling opens this dataset’s Pre-labeling tab with its modality-default task, and Quality Scoring / LLM Judge opens the same Pre-labeling tab with Quality Scoring pre-selected.
+
+**已选样本与当前筛选范围承接 / Passing checked items or filtered scope**
+
+当浏览列表存在勾选样本时，仅带入勾选的样本 ID 作为本次预标注范围；当未勾选时，自动带入当前跨页筛选命中结果，且支持在批量预标注页一键切回子集全部。
+
+When Browse checkboxes are selected, pass only those checked IDs as the batch scope; otherwise pass the active cross-page filtered matches, with a one-click toggle inside Pre-labeling to return to the full subset.
+
+**向量索引构建与随机抽取分工 / Vector indexing and random sampling entries**
+
+向量索引构建与随机抽取仍保留在本菜单内，分别跳转至语义索引构建配置页与随机抽样弹窗，与批量预标注分工清晰互不冲突。
+
+Build vector index and Random sample remain in this menu, opening the semantic index builder and random sampling modal respectively with clear separation from batch pre-labeling.
+
+**不修改浏览勾选状态与零自动推理 / Preserving Browse checkboxes without auto-inference**
+
+打开菜单或跳转到批量预标注页均不会自动调用模型或修改原列表勾选状态；真正触发推理须在批量预标注工作台显式点击试跑 3 条或提交批量运行。
+
+Opening this menu or jumping to Pre-labeling never invokes a model or alters Browse checkboxes; inference runs only when the user explicitly clicks 3-item trial or Submit Batch Run.
+
+**权限与空范围禁用说明 / Permissions and empty-scope disabled states**
+
+发起批量预标注与质量打分需要数据集管理/执行权限及非空样本范围；无权限或当前筛选命中为 0 条时对应菜单项置灰并说明原因。
+
+Launching batch pre-labeling or quality scoring requires dataset management/run permission and a non-empty scope; otherwise the action is disabled with an inline reason.
+
+**验收核对要点 / Acceptance checks**
+
+验收时确认数据浏览「AI 策展」菜单与多选操作条均不再弹出旧独立决策打分弹窗，点击质量打分直接落入「批量预标注」页并自动选中「质量打分 / 裁判评判」。
+
+Verify neither Browse AI Curation nor the selection bar opens the retired standalone decision modal, and selecting Quality Scoring lands in Pre-labeling with Quality Scoring / LLM Judge active.
 
 **关联需求 / Related requirements**
 
+- PRE-WORKBENCH-01 · 批量预标注统一工作台 / Unified Batch Pre-labeling Workspace [触发目标 / Opens]：跳转至当前数据集的批量预标注统一配置台并带入样本范围。 / Navigates to the unified Pre-labeling workspace with the sample scope loaded.
+- PRE-TASK-01 · 批量预标注任务类型与按模态智能默认 / Pre-labeling Task Type & Modality-Aware Default [触发目标 / Opens]：选择质量打分项时自动预选「质量打分 / 裁判评判」任务类型。 / Pre-selects Quality Scoring / LLM Judge when that option is chosen.
 - BRW-BULK-01 · 选择跨页的全部命中样本 / Select matching samples across all pages [口径联动 / Related behavior]：若其他批量操作也要用全部命中项，请在浏览列表显式跨页全选。 / Explicitly select all matching pages in Browse to use them for other bulk actions.
 
 ### BRW-ANNOTATED-01 · 按是否已有标注筛选 / Filter by annotation presence
@@ -21119,9 +21186,9 @@ Clicking navigates directly to Workspace Jobs with the dataset filter pre-set to
 
 **取代独立运行记录页签 / Replacing the standalone Runs tab**
 
-原数据集内独立的「运行记录」一级页签已撤出，批量预标注结果仍可在「预标注与打分」页签按批次核对，全量异步运行与失败重试统一收口到全局任务监控。
+原数据集内独立的「运行记录」一级页签已撤出，批量预标注与质量打分统一收口在「批量预标注」页签，全量异步运行与失败重试统一收口到全局任务监控。
 
-The standalone dataset-level Runs tab is retired. Batch pre-label outputs remain accessible under Pre-label & Judge, while asynchronous job monitoring and retries live in Workspace Jobs.
+The standalone dataset-level Runs tab is retired. Batch pre-labeling and quality scoring live under the Pre-labeling tab, while asynchronous job monitoring and retries live in Workspace Jobs.
 
 **多版本与多子集可见性 / Version and subset visibility**
 
@@ -21137,14 +21204,14 @@ Any member with read access to the dataset can inspect job progress; canceling o
 
 **验收核对要点 / Acceptance checks**
 
-验收时确认数据集一级页签仅保留概览、数据浏览、预标注与打分、模型评估 4 项，点击本快捷按钮能自动过滤出当前数据集任务且零横向溢出。
+验收时确认数据集一级页签仅保留概览、数据浏览、批量预标注、模型评估 4 项，点击本快捷按钮能自动过滤出当前数据集任务且零横向溢出。
 
-Verify the dataset tab bar contains only Overview, Browse, Pre-label & Judge, and Evaluation, and clicking this shortcut opens Jobs pre-filtered to the active dataset with zero overflow.
+Verify the dataset tab bar contains only Overview, Browse, Pre-labeling, and Evaluation, and clicking this shortcut opens Jobs pre-filtered to the active dataset with zero overflow.
 
 **关联需求 / Related requirements**
 
 - SHL-NAV-JOBS · 全局任务监控 / Workspace Jobs Monitor [触发目标 / Opens]：点击跳转到带当前数据集预筛选的全局任务监控页。 / Opens Workspace Jobs pre-filtered to this dataset.
-- OVW-TAB-05 · 打开预标注与打分记录 / Open Pre-label & Judge [口径联动 / Related behavior]：预标注结果分析与批次记录位于「预标注与打分」页签。 / Pre-label run summaries remain under Pre-label & Judge.
+- OVW-TAB-05 · 进入批量预标注工作台 / Open Batch Pre-labeling [口径联动 / Related behavior]：批量预标注配置与批次记录位于「批量预标注」页签。 / Batch pre-label configuration and run summaries live under Pre-labeling.
 
 ### BRW-HARDCASE-01 · 无真值难例筛选（低置信度 / 多模型分歧） / Unlabeled Hard-Case Filter (Low Confidence / Model Disagreement)
 
@@ -21298,6 +21365,211 @@ Drilling down and saving review sets never mutate ground truth or predictions; e
 
 - OVW-TAB-04 · 进入模型评估 / Open Model Evaluation [上游数据 / Data source]：评估错题由模型评估面板的混淆矩阵、类别表或切片表触发下钻。 / Triggered by clicking error cells, classes, or slices in Model Evaluation.
 - BRW-HARDCASE-01 · 无真值难例筛选（低置信度 / 多模型分歧） / Unlabeled Hard-Case Filter (Low Confidence / Model Disagreement) [口径联动 / Related behavior]：与无真值难例筛选共用待复核集合与送标导出收口。 / Shares the review-set and labeling-export handoff with unlabeled hard-case filtering.
+
+### PRE-WORKBENCH-01 · 批量预标注统一工作台 / Unified Batch Pre-labeling Workspace
+
+核心业务流 / Workflow
+
+**批量预标注统一工作台定位 / Unified batch pre-labeling workspace**
+
+在数据集「批量预标注」一级页签内直接提供统一配置台，将目标检测、实例分割、图像与文本分类、语音转写、结构化抽取以及「质量打分 / 裁判评判」收敛在同一套操作流中，避免成员在多个弹窗与页面间来回切换。
+
+Provide a unified configuration workspace directly inside the dataset Pre-labeling tab, bringing object detection, instance segmentation, image/text classification, speech transcription, structured extraction, and Quality Scoring / LLM Judge into one consistent workflow.
+
+**单一流转取代割裂打分外壳 / Replacing the separate scoring shell**
+
+取消过去拆成两套的独立决策打分模块外壳与独立弹窗；质量打分不再单独维护一套专属页面结构，而是作为标准预标注任务类型共用同一套范围栏、模型选择、试跑预览与运行记录。
+
+Retire the separate standalone decision-scoring modal and dual sub-mode shell. Quality Scoring shares the exact same scope controls, model selector, 3-item trial preview, and run history table as every other pre-labeling task.
+
+**四步标准执行流程 / Four-step standard execution flow**
+
+所有任务类型均遵循一致的四步流转：选择样本范围与多输入字段、配置模型与输出口径（本体 / 转写格式 / Prompt 与评分维度）、实时试跑 3 条样本检查输出质量、确认后提交批量运行写回标准结果层。
+
+Every task follows the same four-stage flow: pick sample scope and input fields, configure the model and output spec (ontology, transcript format, or scoring prompt and rubric), run a live 3-item trial, and submit the batch run to write back a standard result layer.
+
+**样本范围与跨页选择承接 / Sample scope and Browse selection handoff**
+
+顶部范围栏保留子集与划分切换，并自动承接从数据浏览带入的已选样本或当前筛选结果；成员可随时一键切回当前子集全部样本，重新评估参与条数后再试跑。
+
+The top scope bar keeps subset and split selectors and inherits selected or filtered sample IDs passed from Browse. Members can reset to the full subset scope with one click before running a trial.
+
+**零点卡计费阻塞的 BYOK / 私有直连 / BYOK and private endpoints without credit locks**
+
+工作台直接调用工作空间已配置的 BYOK 商业 API 或私有内网推理端点，不设立虚拟点卡余额拦截或付费确认阻塞，确保研发与质检团队在试跑核验后即可直接提交批量作业。
+
+The workspace connects directly to configured BYOK cloud APIs or private on-prem inference endpoints without virtual credit balance gates or billing blocks, letting teams submit batches immediately after verifying the 3-item trial.
+
+**历史批次核对与统计入口 / Historical batch history and statistics**
+
+配置台下方紧接当前版本与子集的「历史预标注批次」列表，支持按关键词和状态筛选、打开单次运行详情、查看标注分布统计，以及对质量打分批次一键下钻低分样本复核。
+
+Directly below the configurator sits the Pre-label Run History table for the active version and subset, supporting search and status filters, run detail inspection, annotation statistics, and one-click low-score review drill-down.
+
+**权限边界与验收核对 / Permissions and acceptance verification**
+
+仅具备数据集执行权限的成员可提交批量运行；只读成员可浏览配置参数与历史批次但提交按钮禁用。验收时确认页面在 1440×900 中英文浅深色下零横向溢出且无残留独立决策外壳。
+
+Only members with dataset run permission can submit batch jobs; read-only viewers can inspect settings and history while submission stays disabled. Verify zero horizontal overflow across languages and themes at 1440×900 with no legacy standalone decision shell.
+
+**关联需求 / Related requirements**
+
+- PRE-TASK-01 · 批量预标注任务类型与按模态智能默认 / Pre-labeling Task Type & Modality-Aware Default [触发目标 / Opens]：在工作台第一步选择任务类型并按数据集模态自动默认。 / Step 1 selects the task type with modality-aware defaults.
+- PRE-RUBRIC-01 · 质量打分 Prompt、评分维度与通过阈值 / Quality Scoring Prompt, Rubric Dimensions & Pass Threshold [触发目标 / Opens]：选择质量打分任务时在第二步配置 Prompt、评分维度与通过阈值。 / Step 2 configures Prompt, rubric dimensions, and pass threshold for Quality Scoring.
+- PRE-SCORE-DRILL-01 · 质量打分结果写回与低分/边界分一键下钻 / Score Write-Back & Low/Borderline Review Drill-Down [触发目标 / Opens]：提交质量打分批次后可直接一键下钻低分与边界分样本。 / Submitting a scoring batch enables one-click low/borderline sample drill-down.
+
+### PRE-TASK-01 · 批量预标注任务类型与按模态智能默认 / Pre-labeling Task Type & Modality-Aware Default
+
+表单配置 / Form field
+
+**质量打分纳入标准任务类型 / Quality Scoring as a standard task type**
+
+将「质量打分 / 裁判评判（Quality Scoring / LLM Judge）」纳入批量预标注的标准任务类型列表，与目标检测、实例分割、图像分类、文本分类、语音转写和结构化字段抽取并列展示。
+
+Include Quality Scoring / LLM Judge as a first-class task type in Batch Pre-labeling alongside object detection, instance segmentation, image classification, text classification, speech transcription, and structured extraction.
+
+**按数据集模态智能默认任务 / Modality-aware default task selection**
+
+进入数据集的「批量预标注」页签时系统根据数据集模态与字段自动选中最匹配的默认任务：通用视觉 / 道路 2D 数据集默认选中「目标检测」，语音转写 ASR 数据集默认选中「语音转写」，多模态文本 / 对话 / 图文后训练数据集默认选中「质量打分 / 裁判评判」。
+
+Opening the Pre-labeling tab automatically selects the best-fit default task by modality: Object Detection for 2D vision/road datasets, Speech Transcription for ASR audio datasets, and Quality Scoring / LLM Judge for multimodal text, dialogue, and image-text post-training datasets.
+
+**手动切换任务与输入字段联动 / Task switching and input field pairing**
+
+用户可随时在下拉框中切换到当前子集字段支持的其他任务类型；切换后系统同步刷新默认输入字段、兼容模型列表与输出配置区块，并清除旧任务的试跑结果，避免跨任务误提交。
+
+Users can switch to any other task supported by the active subset fields. Switching refreshes default input fields, compatible models, and output settings while clearing stale trial previews to prevent mismatched submissions.
+
+**数据浏览 AI 策展统一预选入口 / Unified pre-selected entry from Browse AI Curation**
+
+从数据浏览工具栏「AI 策展」或勾选样本操作栏点击「质量打分 / 裁判评判」时，页面直接跳转到本数据集的「批量预标注」页签，自动预选「质量打分 / 裁判评判」任务并带入当前筛选或勾选样本范围。
+
+Choosing Quality Scoring / LLM Judge from Browse AI Curation or the selection action bar navigates directly to this dataset’s Pre-labeling tab with Quality Scoring pre-selected and the active checked or filtered sample scope loaded.
+
+**支持多模态与多字段组合送入 / Multimodal and multi-field input composition**
+
+质量打分任务支持在同一条样本中同时勾选多个输入字段（如多轮对话 messages、问题 question、回答 answer、工单上下文 ticket_context 或配对图像与字幕），系统按字段名分段拼装预览供提交前核验。
+
+Quality Scoring supports combining multiple input fields per sample (such as multi-turn messages, question, answer, ticket_context, or paired image and caption fields) with a live assembled preview before running.
+
+**非法字段与缺失值防护 / Invalid field and missing value guards**
+
+任务列表只呈现当前子集至少具备一个有效输入字段的任务类型；当输入字段全为空或类型不兼容时提示调整字段，不向推理端点发送空请求。
+
+Only task types with at least one compatible populated input field appear in the selector. Missing or incompatible inputs surface a clear validation message instead of sending empty payloads to endpoints.
+
+**验收核对要点 / Acceptance checks**
+
+验收时分别打开道路集、语音集与客服多模态集进入「批量预标注」，确认默认任务依次为「目标检测」「语音转写」「质量打分 / 裁判评判」，且切换任务后模型与输入字段联动无报错。
+
+Verify opening the Road, ASR, and Customer Support datasets into Pre-labeling defaults to Object Detection, Speech Transcription, and Quality Scoring / LLM Judge respectively, with clean field and model updates on switch.
+
+**关联需求 / Related requirements**
+
+- PRE-WORKBENCH-01 · 批量预标注统一工作台 / Unified Batch Pre-labeling Workspace [上游数据 / Data source]：任务类型选择位于统一批量预标注工作台第一步。 / Task type selection anchors Step 1 of the unified Pre-labeling workspace.
+- PRE-RUBRIC-01 · 质量打分 Prompt、评分维度与通过阈值 / Quality Scoring Prompt, Rubric Dimensions & Pass Threshold [触发目标 / Opens]：选中质量打分后展开 Prompt、评分维度与阈值配置。 / Selecting Quality Scoring opens Prompt, rubric dimensions, and thresholds.
+
+### PRE-RUBRIC-01 · 质量打分 Prompt、评分维度与通过阈值 / Quality Scoring Prompt, Rubric Dimensions & Pass Threshold
+
+表单配置 / Form field
+
+**Prompt 与评分维度配置目标 / Prompt and rubric dimension setup**
+
+在「质量打分 / 裁判评判」任务下集中配置 System Prompt、1–5 分制评分维度与写回列名，确保每条样本既有可排序的总分，也有可审计的分项维度分与扣分理由。
+
+Configure the System Prompt, 1–5 rubric dimensions, and output column name together under Quality Scoring so every scored item records both a sortable overall score and auditable per-dimension breakdowns with rationales.
+
+**通过阈值与低分告警线口径 / Pass threshold and low-score cutoff rules**
+
+支持设置「通过阈值（默认 4.0）」与「低分告警线（默认 3.0）」：总分大于等于通过阈值标为达标，小于等于低分告警线标为低分待复核，介于两者之间标为边界待复核，低分与边界分统一归入复核下钻名单。
+
+Configure a Pass Threshold (default 4.0) and Low-Score Cutoff (default 3.0): scores at or above pass are marked Pass, scores at or below low are marked Low, and scores in between are marked Borderline; both Low and Borderline enter the review drill-down list.
+
+**输出列名命名与防覆盖规则 / Output column naming and non-destructive writes**
+
+写回列名默认使用 rubric_score，支持自定义合法标识符（字母或下划线开头）；提交时作为标准派生结果层写回当前版本与子集，不覆盖原始问题、回答或历史人工真值列。
+
+The output column defaults to rubric_score and accepts any valid identifier starting with a letter or underscore. Submission writes a standard derived result layer for the active version and subset without mutating source text or ground truth.
+
+**外发云端 API 的 PII 合规提示 / PII compliance guard for external cloud APIs**
+
+当所选裁判模型为外部云端 BYOK API 且抽样输入字段命中手机号、邮箱或证件号等 PII 时，展示合规提醒并提供一键切换脱敏列（*_redacted）开关，私有内网模型不触发外发告警。
+
+When an external cloud BYOK judge model is selected and sampled inputs contain phone numbers, emails, or IDs, display a compliance banner with a one-click switch to redacted columns (*_redacted); private on-prem endpoints trigger no outbound alert.
+
+**修改配置立即失效旧试跑回执 / Invalidating stale trial receipts on edit**
+
+修改 Prompt、增删评分维度、调整阈值或切换模型都会立即使上一次 3 条试跑回执失效，要求重新试跑 3 条核对最新评分与理由后才能提交全量运行。
+
+Editing the Prompt, adding or removing rubric dimensions, changing thresholds, or switching models immediately invalidates the prior 3-item trial receipt so users verify updated scores and rationales before submitting the full batch.
+
+**与开放生成 / RAG 模型评估的数据衔接 / Handoff to Open-Gen / RAG evaluation**
+
+批量提交写回的数值评分列与扣分理由符合开放生成 / RAG 模型评估读取契约，成员在「模型评估」页签可直接按分数桶、语种切片与双列分歧继续深挖难例。
+
+Written score columns and rationales conform to the Open-Gen / RAG evaluation schema so members can immediately inspect score buckets, language slices, and baseline disagreements in Model Evaluation.
+
+**权限约束与验收标准 / Permissions and acceptance criteria**
+
+验收时检查在客服集可编辑 Prompt、增删评分维度并调整通过阈值，点击「试跑 3 条样本」实时展示 3 条样本的总分、分项维度分与具体理由，且非法阈值范围（如超过 5 或低分线高于通过线）会被阻断并提示。
+
+Verify on the Support dataset that users can edit the Prompt, add/remove dimensions, adjust thresholds, and run a 3-item trial showing scores, dimension breakdowns, and rationales, while invalid thresholds (above 5 or low > pass) are blocked with clear feedback.
+
+**关联需求 / Related requirements**
+
+- PRE-TRIAL-01 · 在固定配置上预览预标注样本结果 / Preview pre-label outputs for the current configuration [触发目标 / Opens]：配置完成后执行 3 条样本试跑，实时核对总分、分项分与理由。 / Run the 3-item trial after setup to inspect live scores, dimensions, and rationales.
+- EVL-OPENGEN-01 · 开放生成、多轮对话与图文后训练评测 / Open-Gen, dialogue, and multimodal post-training evaluation [口径联动 / Related behavior]：写回的分数列可直接在开放生成 / RAG 模型评估中做切片分析。 / Written score columns feed directly into Open-Gen / RAG evaluation slices.
+
+### PRE-SCORE-DRILL-01 · 质量打分结果写回与低分/边界分一键下钻 / Score Write-Back & Low/Borderline Review Drill-Down
+
+入口动作 / Entry action
+
+**标准结果层写回结构 / Standard result layer write-back structure**
+
+提交「质量打分 / 裁判评判」批量运行后，结果同时生成标准预标注任务记录与活动派生评分列，并在完成横幅中汇总已评分条数、平均分、达标数以及低分与边界分待复核条数。
+
+Submitting a Quality Scoring batch records both a standard pre-labeling job and an active derived score column, summarizing scored count, mean score, pass count, and low/borderline review count in the completion banner.
+
+**低分与边界分自动分桶口径 / Low and borderline score bucketing rule**
+
+待复核名单严格按提交时锁定的通过阈值与低分告警线生成，汇集所有未达到通过阈值的低分与边界分样本 ID，确保漏答、幻觉与擦边回答不会淹没在高分常规样本中。
+
+The review shortlist strictly follows the submitted pass and low thresholds, collecting all sample IDs scoring below the pass cutoff so misses, hallucinations, and borderline responses stand out from routine high-scoring items.
+
+**一键下钻数据浏览复核行为 / One-click drill-down into Browse review**
+
+点击「下钻低分 / 边界分复核」按钮后，系统将这批样本 ID 写入数据浏览筛选条件并直接跳转数据浏览页，方便质检员逐条展开对话原文、核对评分理由并加入待复核集合或导出送标。
+
+Clicking Review Low / Borderline applies the exact sample ID filter to Browse and navigates straight to the sample list so reviewers can inspect transcripts, verify rationales, add items to a review set, or export for labeling.
+
+**与模型评估切片分析的联动 / Linkage to Evaluation slice breakdown**
+
+完成横幅旁同时提供「打开模型评估切片」与「查看运行详情」快捷按钮，前者进入模型评估按分数区间和元数据切片对比，后者打开本次批量运行的完整配置与逐条明细。
+
+Beside drill-down sit shortcuts to Open Evaluation Slices (for score distribution and metadata breakdowns in Model Evaluation) and Inspect Run (for the full locked configuration and per-item outputs).
+
+**零样本命中与全量达标处理 / Handling zero review hits when all items pass**
+
+若全量样本得分均达到通过阈值、待复核条数为 0，则不展示无效下钻按钮，仅保留查看运行详情与打开模型评估切片入口，避免跳转空列表。
+
+If every sample meets the pass threshold and zero items fall into review, hide the review drill-down button while keeping Inspect Run and Open Evaluation Slices available so users never land on an empty list.
+
+**保留原始样本与历史真值不可变 / Preserving source samples and ground truth**
+
+下钻筛选仅作用于数据浏览的当前视图条件，不删除任何样本、不覆写原始文本或人工真值，退出筛选即可恢复完整子集浏览。
+
+Drill-down applies only a reversible view filter in Browse without deleting samples or mutating source fields or ground truth; clearing filters restores the full subset immediately.
+
+**验收核对要点 / Acceptance checks**
+
+验收时在客服集跑通 3 条试跑并提交批量质量打分，确认结果层写回且历史批次列表新增对应记录，点击下钻按钮能准确带入低分/边界分样本进入数据浏览页且计数一致。
+
+Verify on the Support dataset that after a 3-item trial and batch submission, the score layer is written, the run appears in history, and clicking the drill-down button opens Browse filtered to the exact low/borderline sample count.
+
+**关联需求 / Related requirements**
+
+- BRW-LIST-01 · 当前命中数据量 / Matching sample count [触发目标 / Opens]：下钻后在数据浏览按命中的低分与边界分样本 ID 列表复核。 / Opens Browse filtered to the exact low and borderline sample IDs.
+- EVL-OPENGEN-01 · 开放生成、多轮对话与图文后训练评测 / Open-Gen, dialogue, and multimodal post-training evaluation [触发目标 / Opens]：可继续跳转模型评估查看分数分布桶与多维切片统计。 / Continue into Model Evaluation for score buckets and slice statistics.
 
 ### VWR-IMAGE-STAGE · 图像与标注画布 / Image and annotation canvas
 
