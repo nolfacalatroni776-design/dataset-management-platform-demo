@@ -36224,8 +36224,8 @@
     ],
     "sections": [
       [
-        "展示按任务类型精简的主流模型目录（每任务 2–4 个主流模型），未核验或缺少业务入口的型号移至“更多模型 / 高级能力”，支持单条实测验证与私有推理端点接入。",
-        "Presents a curated Model Hub with 2–4 primary models per task. Unverified models or models without a matching business entry move to More models / Advanced, while single-sample trials and private endpoint onboarding remain available."
+        "直接展示当前阶段与筛选条件下的全部模型目录（不再隐藏在「仅看主列表」折叠开关之后），支持单条实测验证与私有推理端点接入。",
+        "Displays all registered models for the active phase and filters directly without a Primary only filter toggle, supporting single-sample trials and private endpoint onboarding."
       ],
       [
         "在 On-Prem 严格不出域模式下仅展示已放行的客户内网端点，隐藏公网商业模型多档比价与商业化角标。",
@@ -36844,60 +36844,23 @@
     ]
   },
   {
-    "id": "MOD-ADVANCED-01",
-    "archetype": "filter",
-    "title": [
-      "打开更多模型 / 高级能力",
-      "Open More models / Advanced"
-    ],
-    "sections": [
-      [
-        "当主列表没有满足任务的型号，打开“更多模型 / 高级能力”查看已登记但未进入默认主列表的连接。",
-        "When the primary list does not meet the task, open More models / Advanced to inspect registered connections that are not promoted by default."
-      ],
-      [
-        "切换只改变目录展示，不修改模型注册、默认路由、权限、试用输入或历史运行。高级型号卡片必须显示“高级能力”标签；DINO-X 只有在存在明确开放词汇检测/分割业务入口和可核验使用依据后，才可从此入口保留。",
-        "The toggle changes catalog presentation only. It does not change registration, default routes, permissions, trial inputs or historical runs. Advanced cards show an Advanced badge. Keep DINO-X here only after an explicit open-vocabulary detection or segmentation entry and verifiable usage evidence exist."
-      ]
-    ],
-    "links": [
-      [
-        "MOD-ADVANCED-02",
-        "context",
-        [
-          "高级能力卡片标签",
-          "Advanced card badge"
-        ]
-      ]
-    ]
-  },
-  {
     "id": "MOD-ADVANCED-02",
     "archetype": "metric",
     "title": [
-      "高级能力卡片标签",
-      "Advanced card badge"
+      "模型目录全量直出与高级能力标签",
+      "Full Model Catalog & Advanced Capability Badge"
     ],
     "sections": [
       [
-        "高级型号显示高级能力标签，避免与默认主列表混淆。",
-        "Advanced models show an Advanced badge so they are not confused with the primary list."
+        "模型广场默认直接展示当前阶段与筛选条件下的全部已登记模型（不再设置「仅看主列表」隐藏开关），扩展或高级能力型号通过「高级能力」徽标清晰标识。",
+        "Model Hub displays all registered models matching the active phase and filters directly by default (removing the Primary only toggle), distinguishing extended models with an Advanced badge."
       ],
       [
-        "标签只说明目录分层，不表示该型号已通过生产连接校验、具备客户使用量或自动获得执行权限。",
-        "The badge describes catalog placement only. It does not prove production connectivity, customer usage or execution permission."
+        "标签仅说明能力分级，不改变模型注册、默认路由、执行权限或单条试用契约。",
+        "The badge indicates capability tier only and never alters registration, default routes, permissions, or playground contracts."
       ]
     ],
-    "links": [
-      [
-        "MOD-ADVANCED-01",
-        "context",
-        [
-          "高级型号由更多模型 / 高级能力入口展示。",
-          "Advanced models are exposed by More models / Advanced."
-        ]
-      ]
-    ]
+    "links": []
   },
   {
     "id": "MDL-DEFAULT-01",
@@ -37073,8 +37036,8 @@
     ],
     "sections": [
       [
-        "在 yolo26-l 选「道路」，置信度设为 0.50 后运行。预览框显示「车辆」，英文界面显示 Vehicle。展开查看原始 JSON，input 仍是「道路」，label 仍是「车辆」，置信度为 0.84。DINO-X 不属于默认主列表；只有在存在明确开放词汇业务入口并完成独立核验后，才可从高级能力入口试用。",
-        "In yolo26-l, select Road and run at 0.50 confidence. The box reads Vehicle in English and 车辆 in Chinese. The raw JSON keeps input 道路, label 车辆 and confidence 0.84. DINO-X is not in the default primary list; expose it from Advanced only after an explicit open-vocabulary workflow and independent verification."
+        "在 yolo26-l 选「道路」，置信度设为 0.50 后运行。预览框显示「车辆」，英文界面显示 Vehicle。展开查看原始 JSON，input 仍是「道路」，label 仍是「车辆」，置信度为 0.84。开放词汇检测模型随目录直接呈现，并在存在明确业务入口与核验依据时开放试用。",
+        "In yolo26-l, select Road and run at 0.50 confidence. The box reads Vehicle in English and 车辆 in Chinese. The raw JSON keeps input 道路, label 车辆 and confidence 0.84. Open-vocabulary detectors appear directly in the catalog and support trials when paired with a verified workflow entry."
       ],
       [
         "用与当前任务相符的一条素材检查请求和输出；视觉试用可分别检查道路、结节或机械臂场景。",
@@ -39848,32 +39811,32 @@
     ],
     "sections": [
       [
-        "将「存储管理」聚焦为企业对象存储桶授权与连通性配置（S3 / GCS / OSS / MinIO）及空间托管存储只读用量概览，保留为左侧独立导航，不与集成管理合并。",
-        "Focus Storage Management on enterprise object-storage bucket authorization (S3 / GCS / OSS / MinIO) and read-only managed storage usage, keeping it as a dedicated sidebar module separate from Integrations."
+        "将「存储管理」聚焦为企业对象存储桶授权与连通性配置及空间托管存储只读用量概览，保留为左侧独立导航，不与集成管理合并。",
+        "Focus Storage Management on enterprise object-storage bucket authorization and read-only managed storage usage, keeping it as a dedicated sidebar module separate from Integrations."
       ],
       [
-        "明确支持 AWS S3、阿里云 OSS、Google Cloud Storage 及私有化 S3 兼容 MinIO / Ceph 等标准协议，按桶名、Endpoint、授权前缀和读写能力清晰列表。",
-        "Support AWS S3, Alibaba Cloud OSS, Google Cloud Storage, and S3-compatible MinIO / Ceph with clear columns for bucket, endpoint, authorized prefix, and read/write capability."
+        "SaaS 与私有化模式均开放多服务商接入：SaaS 支持 AWS S3、GCS、Azure Blob、阿里云 OSS 与 S3 兼容存储；私有化（On-Prem）支持 S3 兼容存储（MinIO / Ceph / 私有部署，默认首选）以及 Amazon S3 VPC / PrivateLink、阿里云 OSS 专有云内网、Azure Blob Private Endpoint 与 GCS Private Access 五类内网/专有云通道，并在列表中同时展示服务商类型与内网 Endpoint。",
+        "Both SaaS and On-Prem support multi-provider object storage: SaaS covers AWS S3, GCS, Azure Blob, Alibaba Cloud OSS, and S3-compatible storage; On-Prem defaults to S3-Compatible (MinIO / Ceph / Self-Hosted) while supporting Amazon S3 VPC/PrivateLink, Alibaba Cloud OSS VPC, Azure Blob Private Endpoint, and GCS Private Access, displaying both provider type and intranet endpoint in the table."
       ],
       [
         "彻底移除网盘式新建桶、文件夹增删、文件树浏览、ZIP 打包上传下载与单文件手工 SHA-256 校验，避免把数据平台做成重复的对象存储客户端。",
         "Remove netdisk-style bucket creation, folder CRUD, file-tree browsing, ZIP uploads/downloads, and manual single-file SHA-256 tools so Tars stays focused on dataset workflows."
       ],
       [
-        "本页完成存储桶授权与连通验证后，数据集导入向导的「对象存储原位注册」与导出中心的「对象存储直推」直接复用已通过校验的授权桶。",
-        "Buckets authorized and verified here are consumed directly by zero-copy object-storage intake in the Import Wizard and direct bucket push in Export."
+        "本页完成存储桶授权与连通验证后，数据集导入向导的「对象存储原位接入」与导出中心的「对象存储直推」直接复用已通过校验的授权桶；导入流中点击「新增对象存储连接」与本页共用同一配置抽屉与校验规则。",
+        "Buckets authorized and verified here are consumed directly by zero-copy object-storage intake in Import and direct push in Export; adding a connection from Import reuses the exact same drawer and validation rules."
       ],
       [
-        "私有化部署模式下直接复用同一简洁页面管理内网 MinIO / Ceph 主存储池与授权桶，不再维护另一套独立的网关文件浏览器。",
-        "On-Prem deployments use the same streamlined interface for intranet MinIO / Ceph pools and authorized buckets rather than a separate file browser."
+        "私有化部署模式下顶部明确提示不出域安全边界：支持内网自建对象存储（MinIO / Ceph）及专有云 VPC 内网 Endpoint，通过确定性 Endpoint 校验拦截公网域名，而不靠锁死服务商下拉来阉割专有云接入能力。",
+        "On-Prem deployments display a clear no-egress security banner explaining that self-hosted MinIO/Ceph and private VPC endpoints are supported while deterministic endpoint validation blocks public domains instead of locking the provider selector."
       ],
       [
         "仅工作空间负责人或具备基础设施配置权限的成员可新增、编辑、停用或删除存储桶授权；只读与普通成员无法修改底层桶凭据。",
         "Only workspace Owners or infrastructure-authorized administrators can add, edit, toggle, or remove bucket authorizations; standard and read-only members cannot alter bucket credentials."
       ],
       [
-        "验收时确认存储管理页无文件夹树、无新建平台桶、无网盘上传按钮，能直接完成桶授权新增、连通性测试与只读用量核对。",
-        "Verify Storage Management contains no file tree, no bucket-creation form, and no netdisk upload buttons, while bucket authorization, connectivity test, and read-only usage work cleanly."
+        "验收时确认存储管理页无文件夹树、无网盘上传按钮，私有化模式可自由切换 5 类对象存储服务商并完成内网 Endpoint 校验与列表展示，且在 1280px 与 1440px 下表格右侧操作列零截断。",
+        "Verify Storage Management has no netdisk controls, On-Prem allows selecting all 5 providers with intranet endpoint checks and table display, and table actions suffer zero right-edge clipping at 1280px and 1440px."
       ]
     ],
     "links": [
@@ -39881,8 +39844,8 @@
         "STG-ADD-01",
         "opens",
         [
-          "点击新增授权桶打开桶授权与连通性表单。",
-          "Add Authorized Bucket opens the authorization and connectivity form."
+          "点击新增授权桶打开支持 5 类服务商与内网校验的连接抽屉。",
+          "Opens the connection drawer supporting 5 providers and intranet endpoint checks."
         ]
       ],
       [
@@ -39900,20 +39863,20 @@
         "Storage Management scope and boundary"
       ],
       [
-        "支持的外部对象存储协议",
-        "Supported external object storage protocols"
+        "SaaS 与私有化五类对象存储服务商支持",
+        "SaaS and 5-provider On-Prem/VPC storage support"
       ],
       [
         "收口掉网盘式文件浏览",
         "No netdisk file browser or bucket creation"
       ],
       [
-        "与集成管理及导入向导的配合",
-        "Relation to Integrations and Import Wizard"
+        "与数据导入及集成管理的统一复用",
+        "Unified reuse across Import and Integrations"
       ],
       [
-        "私有化内网存储池兼容",
-        "On-Prem intranet pool compatibility"
+        "私有化不出域安全提示与内网白名单原则",
+        "On-Prem no-egress notice and intranet allowlist"
       ],
       [
         "管理员权限与审计要求",
@@ -39929,37 +39892,37 @@
     "id": "STG-ADD-01",
     "archetype": "workflow",
     "title": [
-      "新增与测试对象存储桶授权",
-      "Authorize & Test Object Storage Bucket"
+      "新增对象存储连接与内网 Endpoint 不出域校验",
+      "Add Object Storage Connection & On-Prem No-Egress Validation"
     ],
     "sections": [
       [
-        "允许管理员为工作空间登记新的 S3 / GCS / OSS / MinIO 存储桶授权，限定读写前缀范围并实时验证连通性。",
-        "Let administrators register a new S3, GCS, OSS, or MinIO bucket authorization with prefix scoping and live connectivity verification."
+        "彻底解除私有化模式下把「对象存储服务商」锁死为只读文本框的限制，统一提供可交互下拉选择：私有化默认首选项为「S3 兼容存储（MinIO / Ceph / 私有部署）」，并可选 Amazon S3（VPC 内网 / PrivateLink）、阿里云 OSS（专有云 / VPC 内网）、Azure Blob Storage（Private Endpoint）与 Google Cloud Storage（Private Access）；SaaS 模式保留完整公有云与 S3 兼容选项。",
+        "Replace the locked read-only provider box in On-Prem with an interactive provider selector defaulting to S3-Compatible (MinIO / Ceph / Self-Hosted), alongside Amazon S3 (VPC / PrivateLink), Alibaba Cloud OSS (VPC / Private Cloud), Azure Blob Storage (Private Endpoint), and Google Cloud Storage (Private Access), while preserving full SaaS provider options."
       ],
       [
-        "表单包含显示名称、协议类型（AWS S3 / 阿里云 OSS / GCS / MinIO）、存储桶名称、Endpoint / Region、授权前缀（默认 `/`）及访问模式（只读导入 / 读写导入与导出）。",
-        "Capture display name, protocol (S3, OSS, GCS, MinIO), bucket name, endpoint/region, authorized prefix (default /), and access mode (read-only intake or read/write)."
+        "私有化模式下「内网 Endpoint URL *」对全部 5 类服务商均为必填（S3 兼容模式下 SaaS 与私有化均必填）；选择 S3 兼容存储时额外提供「Path-Style 访问」开关（默认开启，适配 MinIO / Ceph RGW）与「私有 CA 证书 / 内网 TLS」（使用系统信任链 / 使用集群注入的私有 CA）。",
+        "In On-Prem mode, Intranet Endpoint URL is required across all 5 providers (and always required for S3-Compatible); selecting S3-Compatible additionally provides a Path-Style access toggle (enabled by default for MinIO / Ceph RGW) and a Private CA / Intranet TLS trust selector."
       ],
       [
-        "每条授权支持一键「测试连通」，检查桶可达性、授权前缀列举能力与（若开启写入）写入回读状态，结果直接写回连通状态与最近检查时间。",
-        "Each row provides a one-click Test Connectivity check that verifies bucket reachability, prefix listing, and optional write-readback, recording status and timestamp."
+        "鉴权方式随所选服务商动态切换：S3 兼容存储使用 Access Key (AK / SK)；Amazon S3 支持 IAM Role / VPC 节点身份与 AK / SK；阿里云 OSS 支持 RAM 角色 / STS 与 AK / SK；Azure Blob 支持 Managed Identity 与 SAS Token / Shared Key；GCS 使用 Workload Identity / Service Account JSON。点击「填入推荐配置模板」按当前所选服务商自动填入对应的真实内网 Endpoint、凭据占位与授权桶前缀。",
+        "Auth modes adapt per provider: AK/SK for S3-Compatible; IAM Role / VPC Instance Profile or AK/SK for Amazon S3; RAM Role / STS or AK/SK for Alibaba Cloud OSS; Managed Identity or SAS Token / Shared Key for Azure Blob; Workload Identity / Service Account JSON for GCS. Fill Config Template populates provider-matched intranet endpoints, credentials, and bucket prefixes."
       ],
       [
-        "后端应通过密钥管理服务加密存储 Access Key / IAM Role 凭据，前端不回显明文密钥；私有化开启严格数据不出域时阻断未放行的公网桶地址。",
-        "Production backends encrypt credentials via KMS and never echo raw secrets; strict On-Prem residency blocks unapproved public bucket endpoints."
+        "点击「验证并保存」执行确定性不出域 Endpoint 校验：私有化模式下若填入公网域名（如 https://s3.amazonaws.com、https://storage.googleapis.com、未带 -internal 的 oss-cn-shanghai.aliyuncs.com），立即拦截并给出中英文清晰报错；仅放行 .internal / .local / .corp / .vpce. / -internal. / privatelink / private.googleapis.com / restricted.googleapis.com 及 10.x / 172.16–31.x / 192.168.x 私有网段地址。",
+        "Clicking Verify & Save runs deterministic no-egress endpoint validation: On-Prem blocks public domains (such as https://s3.amazonaws.com, https://storage.googleapis.com, or non-internal oss-cn-shanghai.aliyuncs.com) with clear bilingual errors, allowing only intranet suffixes (.internal/.local/.corp), VPC/PrivateLink hosts (.vpce., -internal., privatelink, private/restricted.googleapis.com), and RFC1918 private IPs."
       ],
       [
-        "编辑或移除已有授权前须检查是否仍有数据集将它作为默认存储或活跃导入来源；被引用时提示先解除依赖再移除。",
-        "Editing or removing an authorization checks active dataset references and warns before breaking datasets that depend on the bucket."
+        "后端应通过密钥管理服务加密存储凭据，前端仅掩码展示；编辑已有连接时保留原服务商类型，若授权位置已被数据集或导入任务引用则锁定路径防止误删。",
+        "Production backends encrypt credentials via KMS and mask secrets in the UI; editing an existing connection locks its provider type and protects referenced bucket prefixes from accidental removal."
       ],
       [
-        "输入空桶名、非法路径穿越（如 `..`）或网络超时时保留表单已填项并给出可定位原因的中文/英文错误提示。",
-        "Reject blank bucket names, path traversal (`..`), or connection timeouts without clearing user inputs, returning clear bilingual diagnostics."
+        "校验通过后新连接真实写入存储连接列表并立即在左侧与表格中展示所选服务商类型与内网 Endpoint，同时自动同步至数据导入的对象存储选择器供原位挂载使用。",
+        "Verified connections persist immediately into the storage connection table showing both provider type and intranet endpoint, and sync automatically into the Import Wizard object-storage picker."
       ],
       [
-        "新增、修改、停用、移除及连通测试结果均写入工作空间审计日志（时间、操作人、动作、目标、结果）。",
-        "Creating, updating, toggling, removing, and testing bucket authorizations write entries to the workspace audit log."
+        "抽屉在四套主题与中英文下保持 100% 实底不透明且不被顶部演示栏遮挡。验收时在私有化模式核对 5 类服务商切换、公网 https://s3.amazonaws.com 实时拦截以及填入模板后成功落库。",
+        "The drawer stays 100% opaque across all four themes without top-bar clipping. Verify switching all 5 providers in On-Prem, blocking https://s3.amazonaws.com, and saving cleanly with the recommended template."
       ]
     ],
     "links": [
@@ -39967,47 +39930,47 @@
         "STG-PAGE-01",
         "source",
         [
-          "从存储管理页顶部操作栏发起授权配置。",
-          "Launched from the Storage Management header action."
+          "从存储管理页顶栏及数据导入对象存储源统一发起。",
+          "Launched consistently from Storage Management and Import object-storage intake."
         ]
       ],
       [
         "SET-AUD-01",
         "context",
         [
-          "存储桶授权变更记录在空间审计日志中。",
-          "Bucket authorization changes are recorded in the workspace audit log."
+          "存储连接新增、修改与校验变更记录在空间审计日志中。",
+          "Storage connection changes are recorded in the workspace audit log."
         ]
       ]
     ],
     "sectionHeadings": [
       [
-        "新增桶授权目标",
-        "Purpose of bucket authorization"
+        "新增对象存储连接与服务商开放可选",
+        "Interactive provider selector in SaaS and On-Prem"
       ],
       [
-        "必填连接信息与前缀约束",
-        "Required endpoint fields and prefix scoping"
+        "内网 Endpoint、Path-Style 与私有 CA 配置",
+        "Intranet Endpoint, Path-Style, and Private CA TLS"
       ],
       [
-        "实时连通性与读写验证",
-        "Live connectivity and read/write test"
+        "按服务商动态切换真实鉴权方式与推荐模板",
+        "Provider-specific auth modes and template fill"
       ],
       [
-        "凭据加密与前端脱敏展示",
-        "Credential security and masked display"
+        "私有化不出域公网 Endpoint 确定性拦截",
+        "Deterministic public-endpoint no-egress blocking"
       ],
       [
-        "编辑与移除授权的引用检查",
-        "Reference checks on edit or removal"
+        "凭据加密存储与已引用连接变更保护",
+        "Encrypted credentials and reference guards"
       ],
       [
-        "异常错误码与故障排查",
-        "Error handling and diagnostics"
+        "列表持久化展示服务商与内网 Endpoint",
+        "Persisting provider and endpoint in the list"
       ],
       [
-        "审计留痕与验收标准",
-        "Audit logging and acceptance"
+        "四主题实底呈现与验收核对要点",
+        "Opaque four-theme drawer and acceptance checks"
       ]
     ]
   },
