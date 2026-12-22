@@ -76,5 +76,11 @@ COCO 标注版权属于 COCO Consortium；照片按逐图原 Flickr 授权，署
 | [fsdd-1](https://github.com/Jakobovski/free-spoken-digit-dataset/blob/master/recordings/1_jackson_0.wav) · FSDD | Free Spoken Digit Dataset · Jackson · CC BY-SA 4.0 | `industry/real-datasets/fsdd-1.webp` | 640 × 360 | 19396 |
 | [fsdd-2](https://github.com/Jakobovski/free-spoken-digit-dataset/blob/master/recordings/2_jackson_0.wav) · FSDD | Free Spoken Digit Dataset · Jackson · CC BY-SA 4.0 | `industry/real-datasets/fsdd-2.webp` | 640 × 360 | 20148 |
 | [fsdd-3](https://github.com/Jakobovski/free-spoken-digit-dataset/blob/master/recordings/3_jackson_0.wav) · FSDD | Free Spoken Digit Dataset · Jackson · CC BY-SA 4.0 | `industry/real-datasets/fsdd-3.webp` | 640 × 360 | 19760 |
+| industrial_metal_scratch_01 · Industrial Surface QC | Tars 演示专用高保真工业外观检测示例素材（WebP 960×720） | `industry/real-datasets/industrial_metal_scratch_01.webp` | 960 × 720 | 50848 |
+| industrial_pcb_stain_02 · Industrial Surface QC | Tars 演示专用高保真工业外观检测示例素材（WebP 960×720） | `industry/real-datasets/industrial_pcb_stain_02.webp` | 960 × 720 | 57774 |
+| industrial_clean_ok_03 · Industrial Surface QC | Tars 演示专用高保真工业外观检测示例素材（WebP 960×720） | `industry/real-datasets/industrial_clean_ok_03.webp` | 960 × 720 | 30906 |
+| retail_shelf_beverage_01 · Retail Shelf SKU | Tars 演示专用高保真零售货架商品陈列示例素材（WebP 960×720） | `industry/real-datasets/retail_shelf_beverage_01.webp` | 960 × 720 | 92544 |
+| retail_shelf_snacks_02 · Retail Shelf SKU | Tars 演示专用高保真零售货架商品陈列示例素材（WebP 960×720） | `industry/real-datasets/retail_shelf_snacks_02.webp` | 960 × 720 | 78130 |
+| retail_shelf_full_03 · Retail Shelf SKU | Tars 演示专用高保真零售货架商品陈列示例素材（WebP 960×720） | `industry/real-datasets/retail_shelf_full_03.webp` | 960 × 720 | 65482 |
 
 交通片段：Intel IoT DevKit sample-videos，car-detection.mp4，CC BY 4.0，取自 https://github.com/intel-iot-devkit/sample-videos ，已截短、缩放并重编码。机器人视频逐文件的来源、时间戳、字节和校验值见相邻的 real-assets-manifest.json。兼容原存储对象名的 PNG、MP4 来自同批实拍素材；原 voice.wav 仍为教学用音频。

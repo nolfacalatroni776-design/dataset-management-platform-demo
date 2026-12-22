@@ -207,9 +207,9 @@ Verify Road, Support, and ASR datasets land on the runs list, create and inspect
 
 **批量预标注一级页签定位 / Pre-labeling top-level tab purpose**
 
-将数据集内所有模型批量推理与打分能力统一收口到「批量预标注」一级页签，覆盖目标检测、实例分割、图像与文本分类、语音转写、结构化抽取以及质量打分 / 裁判评判。
+将数据集内所有模型批量推理与打分能力统一收口到「批量预标注」一级页签，聚焦一期 8 类高频主力任务：质量打分 / 裁判评判、目标检测、实例分割、图像分类、图像描述、语音转写 (ASR)、文本 / 记录分类与命名实体识别 (NER)。
 
-Consolidate all dataset-level model batch inference and scoring under the single Pre-labeling top-level tab, covering object detection, instance segmentation, classification, speech transcription, structured extraction, and Quality Scoring / LLM Judge.
+Consolidate all dataset-level model batch inference and scoring under the single Pre-labeling top-level tab, focusing on 8 core Phase-1 tasks: Quality Scoring / LLM Judge, object detection, instance segmentation, image classification, image captioning, speech transcription (ASR), text/record classification, and NER.
 
 **数据集四页签信息架构收口 / Converged four-tab dataset navigation**
 
@@ -746,7 +746,7 @@ The mapping belongs to the run configuration. Example box B01 traces back to its
 **关联需求 / Related requirements**
 
 - PRE-CASE-IMAGE · 行人检测：从原图到检测框 / Worked example: from a street image to a detection box [口径联动 / Related behavior]：对照同一行人框在映射与忽略两种设置下的含义。 / Compare mapping versus ignoring the same source class.
-- PRE-TRIAL-01 · 在固定配置上预览全 12 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 12 Pre-label Tasks [触发目标 / Opens]：映射确认后，以当前配置重新试跑。 / After confirming the mapping, run a trial on this configuration.
+- PRE-TRIAL-01 · 在固定配置上预览一期 8 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 8 Core Pre-label Tasks [触发目标 / Opens]：映射确认后，以当前配置重新试跑。 / After confirming the mapping, run a trial on this configuration.
 - EVL-LABEL-02 · 映射一个预测类别 / Map one predicted class [口径联动 / Related behavior]：评价别名只用于两层结果的对照。 / Evaluation aliases align two result layers for scoring.
 
 ### PRE-QUOTE-01 · 确认本次预标注试跑的报价 / Acknowledge this pre-label sample quote
@@ -770,9 +770,9 @@ Pin the connection ID, model version, revision and input list. A missing tariff 
 
 **关联需求 / Related requirements**
 
-- PRE-TRIAL-01 · 在固定配置上预览全 12 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 12 Pre-label Tasks [触发目标 / Opens]：确认后才可用本配置检查样本结果。 / After acknowledgment the current setup can produce sample results.
+- PRE-TRIAL-01 · 在固定配置上预览一期 8 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 8 Core Pre-label Tasks [触发目标 / Opens]：确认后才可用本配置检查样本结果。 / After acknowledgment the current setup can produce sample results.
 
-### PRE-TRIAL-01 · 在固定配置上预览全 12 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 12 Pre-label Tasks
+### PRE-TRIAL-01 · 在固定配置上预览一期 8 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 8 Core Pre-label Tasks
 
 入口动作 / Entry action
 
@@ -784,25 +784,25 @@ Before submitting a full batch run, execute a live 1–3 item trial on the confi
 
 **2D 目标检测与实例分割高对比叠加渲染 / High-contrast 2D detection and mask overlay rendering**
 
-视觉 2D 检测（box_2d）与实例分割（polygon / mask_rle）在原图上叠加框体或半透明掩码，检测框标签统一采用高对比度半透明深底白字小胶囊（如 rgba(15,23,42,0.84) + 纯白字）渲染类别名与置信度，确保在亮图与暗夜道路图上都清晰可读；同时附带归一化坐标明细表。
+视觉 2D 检测（box_2d）与实例分割（polygon / mask_rle）在原图上叠加框体或半透明掩码，检测框标签统一采用高对比度半透明深底白字小胶囊（如 rgba(15,23,42,0.84) + 纯白字）渲染类别名与置信度，确保在亮图与暗夜图上都清晰可读；同时附带归一化坐标明细表。
 
-For 2D Detection (box_2d) and Instance Segmentation (polygon/mask_rle), overlay boxes or translucent masks on the source image with high-contrast dark-pill white-text label badges (e.g. rgba(15,23,42,0.84) with crisp white text) so labels stay legible over bright and dark night images, paired with normalized coordinate rows.
+For 2D Detection (box_2d) and Instance Segmentation (polygon/mask_rle), overlay boxes or translucent masks on the source image with high-contrast dark-pill white-text label badges (e.g. rgba(15,23,42,0.84) with crisp white text) so labels stay legible over bright and dark frames, paired with normalized coordinate rows.
 
 **分类、命名实体识别与结构化抽取预览 / Classification, NER, and structured extraction previews**
 
-分类族（图像/文本/记录分类 classification）渲染枚举标签胶囊与置信度；文本 NER（text_span）在原文内高亮字符起止跨度并标注实体类型；结构化字段抽取（structured_json）以键值表呈现抽取结果、逐字段置信度与 missing_required 标红提醒。
+分类族（图像分类与合并后的文本 / 记录分类 classification）渲染枚举标签胶囊与置信度；文本 NER（text_span）在原文内高亮字符起止跨度并标注实体类型。
 
-Classification tasks (image/text/record) render enum label pills with scores; Text NER (text_span) highlights character spans inline by entity type; Structured Field Extraction (structured_json) renders a key-value table with per-field confidence and missing required field flags.
+Classification tasks (image and merged text/record classification) render enum label pills with scores; Text NER (text_span) highlights character spans inline by entity type.
 
 **开放生成、质量打分与语音转写预览 / Open generation, quality scoring, and ASR previews**
 
-开放生成族（文本摘要、文本翻译、图像描述 text_generation）以源内容与生成文本对照呈现并标记字数、语种及是否截断；质量打分（rubric_score）展示总分徽标、达标/边界/低分档位与逐维扣分理由；语音转写 ASR（time_segment）展示分段起止时间、说话人标签与对应转写文本。
+图像描述（text_generation）以原图与描述文本对照呈现并标记字数、语种及是否截断；质量打分（rubric_score）展示总分徽标、达标/边界/低分档位与逐维扣分理由；语音转写 ASR（time_segment）展示分段起止时间、说话人标签与对应转写文本。
 
-Open generation tasks (summary, translation, captioning) display source vs generated text with length, language, and truncation indicators; Quality Scoring (rubric_score) renders overall score, tier badge, and per-dimension rationales; Speech Transcription (time_segment) displays timed segments, speaker labels, and text.
+Image Captioning (text_generation) displays source image vs generated caption with length, language, and truncation indicators; Quality Scoring (rubric_score) renders overall score, tier badge, and per-dimension rationales; Speech Transcription (time_segment) displays timed segments, speaker labels, and text.
 
 **正常成功、有效空与异常失败三态隔离 / Separating ok, valid empty, and failed receipts**
 
-试跑回执真实用于在全量提交前验证模型输出与轻量 Adapter 转换是否可用，并严格区分三种 Canonical Envelope 状态：status=ok 正常渲染归一化产物，status=empty 明确标注有效空结果（如无目标检测框或纯静音音频）且不视作异常，status=failed 在最多 1 次轻量重试仍不通过时直接标为「结构校验失败」并保留原始响应快照、阻断全量提交；开放文本生成任务（摘要/翻译/图像描述）直接按纯文本写回 text_generation 外壳，仅做非空与 finish_reason=length 截断校验。
+试跑回执真实用于在全量提交前验证模型输出与轻量 Adapter 转换是否可用，并严格区分三种 Canonical Envelope 状态：status=ok 正常渲染归一化产物，status=empty 明确标注有效空结果（如无目标检测框或纯静音音频）且不视作异常，status=failed 在最多 1 次轻量重试仍不通过时直接标为「结构校验失败」并保留原始响应快照、阻断全量提交；图像描述等开放文本直接按纯文本写回 text_generation 外壳，仅做非空与 finish_reason=length 截断校验。
 
 Trial receipts verify real model output and lightweight Adapter conversion before full submission while separating Canonical Envelope statuses: status=ok renders normalized outputs, status=empty marks valid empty results without erroring, and status=failed marks schema validation failure after at most 1 lightweight retry with the raw response snapshot preserved while blocking full submission; open text tasks write plain text directly into text_generation and validate only non-empty output and finish_reason=length truncation.
 
@@ -814,13 +814,13 @@ Changing input fields, task type, model, ontology or class mappings, System Prom
 
 **权限门禁与验收核对要点 / Permission gates and acceptance checks**
 
-执行试跑需要数据集管理权限及草稿版本；验收时在道路集目标检测点击「试跑 3 条样本」，确认暗夜道路图上的检测框标签胶囊清晰可读、无 Prompt 框，且修改类别映射或阈值后旧试跑立即清空并要求重跑。
+执行试跑需要数据集管理权限及草稿版本；验收时在目标检测点击「试跑 3 条样本」，确认暗夜图上的检测框标签胶囊清晰可读、无 Prompt 框，且修改类别映射或阈值后旧试跑立即清空并要求重跑。
 
-Running trials requires dataset manager permission on a draft version. Verify on Road Detection that clicking the 3-item trial renders crisp dark-pill white-text box labels over dark night frames with zero Prompt box, and editing mappings or thresholds clears the receipt until rerun.
+Running trials requires dataset manager permission on a draft version. Verify on Object Detection that clicking the 3-item trial renders crisp dark-pill white-text box labels over dark frames with zero Prompt box, and editing mappings or thresholds clears the receipt until rerun.
 
 **关联需求 / Related requirements**
 
-- PRE-TASK-01 · 全 12 类预标注任务标准输出数据结构、展示与统计口径 / All 12 Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics [上游数据 / Data source]：试跑预览结构严格遵循全 12 类任务的 Canonical Envelope 与 payload 契约。 / Trial preview rendering strictly follows the 12-task Canonical Envelope and payload contract.
+- PRE-TASK-01 · 一期 8 类主力预标注任务标准输出数据结构、展示与统计口径 / 8 Core Phase-1 Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics [上游数据 / Data source]：试跑预览结构严格遵循一期 8 类主力任务的 Canonical Envelope 与 payload 契约。 / Trial preview rendering strictly follows the 8-task Phase-1 Canonical Envelope and payload contract.
 - PRE-SUBMIT-01 · 把合格名单提交为一次独立预标注运行 / Submit eligible samples as a separate pre-label run [口径联动 / Related behavior]：查看试跑核验通过后仍须显式提交全量名单。 / The full list still requires explicit submission after trial verification.
 - PRE-CASE-IMAGE · 行人检测：从原图到检测框 / Worked example: from a street image to a detection box [口径联动 / Related behavior]：行人检测：从原图到检测框 / Worked example: from a street image to a detection box
 - PRE-CASE-AUDIO · 电话转写：如何定位到两段原话 / Worked example: from one call to two timed transcripts [口径联动 / Related behavior]：电话转写：如何定位到两段原话 / Worked example: from one call to two timed transcripts
@@ -919,15 +919,15 @@ Model-family coordinate normalization: deterministically convert Qwen-VL 0–100
 
 **精确本体对齐与字段契约检查 / Exact ontology alignment and field validation**
 
-精确本体对齐与字段契约检查：按用户配置的类别映射表做精确对齐，未命中的模型输出类别按规则忽略或标记未映射，绝不做不靠谱的模糊语义猜类；同步执行 NER 原文字符偏移检查、结构化抽取必填键检查与质量打分上下界检查。
+精确本体对齐与字段契约检查：按用户配置的类别映射表做精确对齐，未命中的模型输出类别按规则忽略或标记未映射，绝不做不靠谱的模糊语义猜类；同步执行 NER 原文字符偏移检查与质量打分上下界检查。
 
-Exact ontology alignment and field validation: align classes strictly via the user’s configured class mapping table—unmapped outputs are ignored or flagged unmapped by rule rather than fuzzy-guessed—alongside NER offset checks, required structured extraction keys, and Rubric score bounds.
+Exact ontology alignment and field validation: align classes strictly via the user’s configured class mapping table—unmapped outputs are ignored or flagged unmapped by rule rather than fuzzy-guessed—alongside NER offset checks and Rubric score bounds.
 
 **务实失败隔离、单次重试与开放文本封装 / Pragmatic failure isolation, single retry, and open text**
 
-务实失败隔离与开放文本处理：不搞复杂多轮 Agent 反思；单条解析或校验失败最多做 1 次轻量重试（或仅针对限流、超时、截断自动重试），仍失败直接标为「结构校验失败」（status=failed）并保留原始响应快照进失败诊断，绝不污染正常结果层、不阻塞整批运行，由用户在运行详情页调完配置后点击「重试失败成员」。摘要、翻译、图像描述等开放文本任务直接按纯文本写回标准 text_generation 外壳（不强迫硬套无意义的复杂 JSON），只做非空与 finish_reason=length 截断校验。
+务实失败隔离与开放文本处理：不搞复杂多轮 Agent 反思；单条解析或校验失败最多做 1 次轻量重试（或仅针对限流、超时、截断自动重试），仍失败直接标为「结构校验失败」（status=failed）并保留原始响应快照进失败诊断，绝不污染正常结果层、不阻塞整批运行，由用户在运行详情页调完配置后点击「重试失败成员」。图像描述等开放文本任务直接按纯文本写回标准 text_generation 外壳（不强迫硬套无意义的复杂 JSON），只做非空与 finish_reason=length 截断校验。
 
-Pragmatic failure isolation and open-text handling: no multi-round Agent reflection; single-item failures perform at most 1 lightweight retry (or auto-retry only on rate limits, timeouts, or truncation), then land as status=failed (schema validation failed) with raw response snapshots preserved in Failure Diagnostics without blocking the batch. Open text tasks (summary, translation, caption) write plain text directly into text_generation without forcing artificial JSON, checking only non-empty text and finish_reason=length truncation.
+Pragmatic failure isolation and open-text handling: no multi-round Agent reflection; single-item failures perform at most 1 lightweight retry (or auto-retry only on rate limits, timeouts, or truncation), then land as status=failed (schema validation failed) with raw response snapshots preserved in Failure Diagnostics without blocking the batch. Open text tasks such as Image Captioning write plain text directly into text_generation without forcing artificial JSON, checking only non-empty text and finish_reason=length truncation.
 
 **切换校验、持久化与 3 条试跑验证 / Switch guards, persistence, and 3-item trial verification**
 
@@ -938,8 +938,8 @@ Task or dataset changes refresh model candidates and invalidate prior trials; ru
 **关联需求 / Related requirements**
 
 - INF-ADD-01 · 为本批预标注登记推理服务 / Register an inference service for this batch [口径联动 / Related behavior]：缺少可选服务时可另行登记。 / Register a missing service separately.
-- PRE-TASK-01 · 全 12 类预标注任务标准输出数据结构、展示与统计口径 / All 12 Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics [口径联动 / Related behavior]：所有模型输出经端点约束与轻量 Adapter 归一化后写入统一 Canonical Envelope。 / All model outputs pass through endpoint constraints and lightweight Adapters into the Canonical Envelope.
-- PRE-TRIAL-01 · 在固定配置上预览全 12 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 12 Pre-label Tasks [触发目标 / Opens]：通过试跑 3 条样本验证模型输出与 Adapter 转换是否可用。 / Use the 3-item trial to verify model output and Adapter conversion before full submission.
+- PRE-TASK-01 · 一期 8 类主力预标注任务标准输出数据结构、展示与统计口径 / 8 Core Phase-1 Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics [口径联动 / Related behavior]：所有模型输出经端点约束与轻量 Adapter 归一化后写入统一 Canonical Envelope。 / All model outputs pass through endpoint constraints and lightweight Adapters into the Canonical Envelope.
+- PRE-TRIAL-01 · 在固定配置上预览一期 8 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 8 Core Pre-label Tasks [触发目标 / Opens]：通过试跑 3 条样本验证模型输出与 Adapter 转换是否可用。 / Use the 3-item trial to verify model output and Adapter conversion before full submission.
 
 ### PRE-TIER-01 · 用成本档位缩小模型候选 / Narrow available models by cost tier
 
@@ -1358,14 +1358,14 @@ Use the current draft for managers when available; otherwise use the readable re
 入口动作 / Entry action
 
 
-让用户从缩略预览识别数据内容并进入相应资产，封面标注仅用于辨识。
+让用户从多图缩略预览与叠加框直接识别数据集所属业务场景（覆盖通用视觉 2D 的安防交通、工业外观缺陷质检、零售货架陈列，以及多模态对话图文、语音转写 ASR 等），并一键进入相应数据集概览。
 
-Recognize a collection from its thumbnails and open it; overlays on the cover serve identification only.
+Recognize each dataset’s domain directly from its multi-frame cover thumbnails and overlays—spanning General Vision 2D (traffic/security, industrial surface defect QC, retail shelf SKU/out-of-stock), multimodal dialogue/image-text, and speech ASR—and open its overview in one click.
 
 
-点击预览区域进入与标题一致的数据集概览。封面内的框不执行编辑，记录数徽标不改变目的地。
+点击预览区域进入与标题一致的数据集概览。封面内的框仅作辨识提示不执行编辑，记录数与子集数徽标跟随当前可读版本同步更新，不改变跳转目的地。
 
-Clicking the preview opens the same dataset overview as the title. Boxes are not editable on the cover and its size badge does not change the destination.
+Clicking the preview opens the same dataset overview as the title. Cover boxes serve identification only and are not editable; row and subset count badges track the readable version without changing the destination.
 
 **关联需求 / Related requirements**
 
@@ -5925,7 +5925,7 @@ Verify clicking Quality & Dedup opens an opaque menu with strictly 2 items (Qual
 
 - BRW-MORE-TOOLS-01 · 数据浏览「更多工具」双项实底动作菜单 / Browse Toolbar More Tools 2-Item Action Menu [口径联动 / Related behavior]：随机抽取与构建向量索引收纳在相邻的「更多工具」双项实底动作菜单中。 / Random Sample and Build Vector Index live in the adjacent 2-item More Tools popover menu.
 - OVW-DERIVED-01 · 数据集概览 → 字段定义：派生字段管理 / Dataset Overview → Schema: Derived Fields Management [口径联动 / Related behavior]：派生字段管理已归口至数据集「概览 → 字段定义（Schema）」。 / Derived Fields management lives under Dataset Overview → Schema.
-- PRE-STATS-ENTRY-01 · 预标注统计与 12 类任务标注结果分析口径 / Pre-labeling Annotation Analytics Entries & 12-Task Aggregation Rules [口径联动 / Related behavior]：预标注统计与标注结果分析的主入口位于批量预标注列表行操作与单次运行详情页。 / Annotation Analytics is accessed directly from Pre-labeling row actions and Run Detail pages.
+- PRE-STATS-ENTRY-01 · 预标注统计与 8 类主力任务标注结果分析口径 / Pre-labeling Annotation Analytics Entries & 8-Task Aggregation Rules [口径联动 / Related behavior]：预标注统计与标注结果分析的主入口位于批量预标注列表行操作与单次运行详情页。 / Annotation Analytics is accessed directly from Pre-labeling row actions and Run Detail pages.
 
 ### BRW-VIEWINFO-01 · 已保存视图的标识信息 / Saved view identity and attribution
 
@@ -6999,7 +6999,7 @@ Carry layer, version, subset, split, deduplicated sample IDs and the first match
 
 - OVW-TAB-02 · 浏览版本中的样本 / Browse the samples in a version [触发目标 / Opens]：目标是原数据集的浏览视图，并按传入名单限定行。 / Open Browse for the same dataset restricted to the supplied sample list.
 
-### RUN-STATS-01 · 查看或导出全 12 类任务聚合统计 JSON / Inspect or Export 12-Task Aggregate Statistics JSON
+### RUN-STATS-01 · 查看或导出 8 类主力任务聚合统计 JSON / Inspect or Export 8-Task Aggregate Statistics JSON
 
 入口动作 / Entry action
 
@@ -7023,15 +7023,15 @@ The coverage block separates source totals (total_samples, ok_samples, valid_emp
 
 **视觉、分类、NER 与结构化抽取导出表 / Export tables for vision, classification, NER, and extraction**
 
-distributions 区块按 12 类任务对应的原子体结构输出聚合表：box_2d 输出类别/置信度/尺寸与交叉计数，polygon/mask_rle 增加掩码面积占比分桶，classification 输出类别频次与空标率，text_span 输出实体类型与样本实体密度，structured_json 输出字段填充率、schema_valid 通过率与高频缺失必填项。
+distributions 区块按一期 8 类主力任务对应的原子体结构输出聚合表：box_2d 输出类别/置信度/尺寸与交叉计数，polygon/mask_rle 增加掩码面积占比分桶，classification（图像与文本/记录分类）输出类别频次与空标率，text_span 输出实体类型与样本实体密度；结构化字段抽取统计归入三期复杂文档 OCR 场景统一建设。
 
-The distributions block adapts per primitive: box_2d exports class, confidence, size, and cross-tabs; polygon/mask_rle adds mask area ratio buckets; classification exports class frequency and empty rate; text_span exports entity types and density; structured_json exports field fill rate, schema pass rate, and top missing required fields.
+The distributions block adapts per Phase-1 primitive: box_2d exports class, confidence, size, and cross-tabs; polygon/mask_rle adds mask area ratio buckets; classification (image and merged text/record) exports class frequency and empty rate; text_span exports entity types and density. Structured field extraction analytics ship in Phase 3 with Document OCR.
 
 **开放生成、质量裁判与 ASR 导出口径 / Export rules for generation, quality judge, and ASR**
 
-针对非分类任务同样保持口径严谨：text_generation（摘要/翻译/图像描述）导出长度直方图、空输出/截断率与目标语种命中率而不附带分类混淆矩阵；rubric_score 导出分数直方图、达标率与各维度均分；time_segment（ASR）导出时长、语速、说话人数、静音空段率与置信度分桶。
+针对非分类任务同样保持口径严谨：text_generation（图像描述）导出长度直方图、空输出/截断率与目标语种命中率而不附带分类混淆矩阵；rubric_score 导出分数直方图、达标率与各维度均分；time_segment（ASR）导出时长、语速、说话人数、静音空段率与置信度分桶。
 
-Non-classification tasks preserve native metrics: text_generation (summary, translation, caption) exports length histograms, empty/truncation rates, and language hit rates without confusion matrices; rubric_score exports score histograms, pass rates, and dimension averages; time_segment (ASR) exports duration, speech rate, speaker counts, silent-empty rates, and confidence buckets.
+Non-classification tasks preserve native metrics: text_generation (Image Captioning) exports length histograms, empty/truncation rates, and language hit rates without confusion matrices; rubric_score exports score histograms, pass rates, and dimension averages; time_segment (ASR) exports duration, speech rate, speaker counts, silent-empty rates, and confidence buckets.
 
 **导出一致性与只读权限边界 / Export fidelity and read-only access boundary**
 
@@ -7041,13 +7041,13 @@ Copy and download always deliver the exact previewed aggregate without mixing ru
 
 **验收核对要点 / Acceptance checks**
 
-验收时在道路重遮挡红车筛后打开聚合统计预览，核对 meta 含完整溯源键、coverage 区分总覆盖与筛后命中、valid_empty 与 failed 独立计数，且下载文件与屏幕数字完全一致。
+验收时在目标检测重遮挡红车筛后打开聚合统计预览，核对 meta 含完整溯源键、coverage 区分总覆盖与筛后命中、valid_empty 与 failed 独立计数，且下载文件与屏幕数字完全一致。
 
-Verify under filtered Road detections that the preview meta carries full provenance keys, coverage distinguishes total vs filtered hits, valid_empty and failed counts stay separate, and downloaded JSON matches on-screen numbers exactly.
+Verify under filtered detections that the preview meta carries full provenance keys, coverage distinguishes total vs filtered hits, valid_empty and failed counts stay separate, and downloaded JSON matches on-screen numbers exactly.
 
 **关联需求 / Related requirements**
 
-- PRE-TASK-01 · 全 12 类预标注任务标准输出数据结构、展示与统计口径 / All 12 Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics [上游数据 / Data source]：聚合统计结构与全 12 类预标注任务的 Canonical Envelope 契约严格对齐。 / Aggregate export fields align directly with the 12-task Canonical Envelope contract.
+- PRE-TASK-01 · 一期 8 类主力预标注任务标准输出数据结构、展示与统计口径 / 8 Core Phase-1 Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics [上游数据 / Data source]：聚合统计结构与一期 8 类主力预标注任务的 Canonical Envelope 契约严格对齐。 / Aggregate export fields align directly with the 8-task Phase-1 Canonical Envelope contract.
 - RUN-HITS-01 · 在数据浏览中复核命中样本 / Review matching samples in Browse [触发目标 / Opens]：用命中成员表核对实例统计的样本分母。 / Check distinct member IDs against the instance counts.
 - RUN-FACTS-01 · 导出命中标注实例明细 / Export matching annotation instances [口径联动 / Related behavior]：需要追溯聚合中的单个目标时应查看实例明细。 / Use the instance-level export to trace individual targets behind an aggregate.
 
@@ -7067,7 +7067,7 @@ Name the JSONL file for the active source. Each line carries sample, instance an
 
 **关联需求 / Related requirements**
 
-- RUN-STATS-01 · 查看或导出全 12 类任务聚合统计 JSON / Inspect or Export 12-Task Aggregate Statistics JSON [口径联动 / Related behavior]：明细按相同筛选聚合，应能复核统计文件中的命中数。 / Aggregating these facts under the same filters must reconcile with the statistics export.
+- RUN-STATS-01 · 查看或导出 8 类主力任务聚合统计 JSON / Inspect or Export 8-Task Aggregate Statistics JSON [口径联动 / Related behavior]：明细按相同筛选聚合，应能复核统计文件中的命中数。 / Aggregating these facts under the same filters must reconcile with the statistics export.
 
 ### RUN-ANSWER-01 · 按样本分类答案下钻 / Drill down by a sample classification answer
 
@@ -8556,9 +8556,9 @@ Located in the top-right Browse toolbar view switcher as “Table” (with aria-
 
 **页面展示的对象、字段与计数 / Displayed objects, fields & counts**
 
-切换后主内容区展示固定左侧复选框与样本编号列的宽表、各列自然语言表头 + 类型徽标 + 分布微图，以及工具栏对应的「列显示」显隐入口。
+切换后主内容区展示固定左侧复选框与样本编号列的宽表、各列自然语言表头 + 类型徽标 + 分布微图，以及工具栏对应的「列显示」显隐入口。所有标注列按标注原语展示人类可读摘要（检测框展示数量与类别分布、ASR 展示段数/说话人/时长与台词预览、分类与打分展示胶囊或分值徽标），严禁在表格单元格上通过原生 title 悬停塞入原始 JSON；原始 JSON 统一收纳在样本详情抽屉的标注结果区，默认折叠并支持一键展开与复制。
 
-Renders the data table with pinned selection/item-number columns, natural-language headers with type badges and distribution mini-charts, and the table column-visibility popover.
+Renders the data table with pinned selection/item-number columns, natural-language headers with type badges and distribution mini-charts, and the column-visibility popover. Annotation columns show typed human-readable summaries (box counts and classes, ASR segment/speaker/duration + transcript preview, classification pills or score badges) with zero raw JSON native title hover popups; Raw JSON lives collapsed by default inside Sample Detail with one-click expand and copy.
 
 **数据来源与计算 / 配对规则 / Data source & computation / pairing rules**
 
@@ -9912,28 +9912,28 @@ Divide rows containing the leading category by all scoped rows. Missing values r
 
 - BRW-HIST-04 · 按类别分布筛选样本 / Filter by a category distribution [触发目标 / Opens]：选择色带中的类别可以复查构成该占比的样本。 / Selecting the category band opens the population behind its share.
 
-### BRW-OBJECTS-01 · 单条样本的标注项数 / Annotation instances on one sample
+### BRW-OBJECTS-01 · 表格标注列按类型人类可读摘要（严禁原生 JSON 悬停） / Typed Human-Readable Annotation Summaries in Browse Table (Zero Raw JSON Hover)
 
 指标与展示 / Metric
 
 
-区分一条样本有多少个标注对象和这条样本出现过多少种类别。
+数据浏览表格中的每个标注列按标注原语类型展示紧凑可读的业务摘要，让算法与质检人员无需打开原始 JSON 就能快速扫读每条样本的标注概况。
 
-Distinguish the number of annotated instances on one sample from the number of distinct labels.
-
-
-数量后最多列出三个标签及各自次数。同一标签的多个对象计为多项；已给出的空列表显示零项。
-
-Show the total and up to three labels with their frequencies. Separate objects count separately even with the same label; an explicitly empty list has zero instances.
+Each annotation column in the Browse table renders a concise human-readable summary tailored to its annotation primitive so reviewers scan samples without reading raw JSON.
 
 
-解析当前行当前标注字段的对象或分段集合，按集合长度计数。字段未提供时显示缺值，不并入同一行的另一预测层。
+不同标注类型采用对应摘要格式：目标检测与实例分割展示「N 框 · 车辆 ×3 · 行人 ×2」或「N 掩码」；语音切分转写（time_segment）展示「N 段 · K 说话人 · 时长」（预测列附均值置信度）与下方 2 行可读台词预览，严禁把每句台词当类别拼 ×1；单标签分类与质量打分展示彩色标签胶囊+置信度或分值+档位徽标；NER 展示实体数与代表胶囊；图像描述展示前 1–2 行可读文本与字数。
 
-Count the decoded objects or segments for this row and field. An absent field stays missing; other prediction layers never contribute to the total.
+Summaries match each primitive: detections/segmentation show "N boxes · car ×3 · pedestrian ×2" or mask counts; ASR segments (time_segment) show "N segs · K speakers · duration" (plus mean confidence for predictions) and a 2-line readable transcript preview without appending ×1 to utterances; classification and scoring show label+confidence or score+tier badges; NER shows entity count and chips; captioning shows 1–2 lines of text plus character count.
+
+
+严禁把整段原始 JSON 塞入列表单元格的原生 title 悬停属性，避免鼠标悬停时弹出大块代码遮挡表格；需要排查字段原文或原始结构时，统一进入样本详情抽屉的标注结果区块，通过默认折叠的「原始 JSON」开关与「复制 JSON」按钮按需查看与复制。
+
+Never place serialized raw JSON inside native HTML title attributes on table cells where huge hover popups obscure the table; engineers inspect and copy raw annotation structures on demand inside the Sample Detail drawer using its collapsed-by-default Raw JSON toggle and Copy JSON button.
 
 **关联需求 / Related requirements**
 
-- BRW-INFO-02 · 核对样本标注图层 / Inspect the sample’s annotation layers [触发目标 / Opens]：打开标注页签可核对摘要所指图层中的逐项对象。 / Inspect the individual objects behind the count on the annotation tab.
+- BRW-INFO-02 · 核对样本标注图层 / Inspect the sample’s annotation layers [触发目标 / Opens]：打开样本详情标注页签可查看完整标注明细并按需展开或复制原始 JSON。 / Open the Sample Detail annotation section to inspect full details and expand or copy Raw JSON on demand.
 
 ### BRW-PAGE-01 · 选择每页样本数 / Change samples per page
 
@@ -12961,9 +12961,9 @@ Sample.audio is the resource reference for this row’s recording, not a store f
 Inspect reference speakers, intervals and utterances used to evaluate recognition and diarization.
 
 
-按参考分段顺序展示，允许不同说话人时间重叠。没有参考段时不伪造台词；从轨道选择一段定位到录音起点偏移。
+表格单元格顶部显示「N 段 · K 说话人 · 时长」轻摘要、下方展示 2 行可读台词预览（如 [S1] 台词 / [S2] 台词），严禁把每句台词当类别拼 ×1 或在悬停 title 弹出原始 JSON；列头迷你统计条展示段数与说话人分布（如 4–7 段 · 均值 5.2 段 · 2 说话人）及段数柱图；点击进入样本详情可核对波形轨道并按需展开/复制「原始 JSON」。
 
-Preserve reference segment order and allow overlap between speakers. Do not invent text when no reference exists. Choosing a lane block seeks to its offset from recording start.
+Table cells show a compact "N segs · K speakers · duration" header plus a 2-line readable transcript preview (e.g. [S1] text / [S2] text)—never appending ×1 or raw JSON hover titles; the column header charts segment-count and speaker distribution (e.g. 4–7 segs · avg 5.2 · 2 speakers); Sample Detail provides waveform review plus on-demand Raw JSON toggle and copy.
 
 
 Sample.gt_asr_segments（片段数组）：speaker 为可选说话人标识，start_sec 与 end_sec 为秒，text 为原文。每段满足起点小于终点；命中区间左闭右开。
@@ -12984,9 +12984,9 @@ Sample.gt_asr_segments is an array with optional speaker ID, start_sec and end_s
 Compare what the recognizer transcribed and which speaker it assigned against the reference recording.
 
 
-保留模型给出的片段边界和顺序，不强行按参考段数补齐。展示分段摘要，打开工作台后可按字符对照插入、删除与替换。
+保留模型给出的片段边界和顺序，表格单元格以「N 段 · K 说话人 · 时长 · 均值置信度」加 2 行可读台词预览呈现（零 ×1、零原生 JSON 悬停），列头展示段数分布与说话人数；打开样本详情工作台可按字符对照插入、删除与替换，并按需展开或复制「原始 JSON」。
 
-Preserve predicted boundaries and order rather than padding to the reference segment count. Summarize segments and allow character-level insertions, deletions and substitutions to be inspected in the workbench.
+Preserve predicted boundaries and order, rendering table cells as "N segs · K speakers · duration · avg conf" plus a 2-line readable transcript preview (zero ×1, zero raw JSON hover) with segment-count distribution in the header; open Sample Detail for character-level diffing and on-demand Raw JSON toggle/copy.
 
 
 Sample.pred_paraformer_vad（预测片段数组）包含 speaker、起止秒、text 与 confidence（0–1 数值）。各预测段引用本行录音，不能写回参考层。
@@ -14561,7 +14561,7 @@ Verify Browse has no AI Curation dropdown, displays the standalone Pre-label but
 **关联需求 / Related requirements**
 
 - PRE-CREATE-01 · 新建预标注任务独立抽屉与按模型范式动态配置 / Standalone Pre-label Drawer & Model-Paradigm Dynamic Config [触发目标 / Opens]：跳转至批量预标注并自动拉起独立「新建预标注任务」右侧抽屉。 / Opens the standalone New Pre-label Task drawer with the sample scope loaded.
-- PRE-TASK-01 · 全 12 类预标注任务标准输出数据结构、展示与统计口径 / All 12 Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics [触发目标 / Opens]：按数据集模态自动默认选中对应的预标注任务类型。 / Automatically selects the modality-appropriate default pre-label task type.
+- PRE-TASK-01 · 一期 8 类主力预标注任务标准输出数据结构、展示与统计口径 / 8 Core Phase-1 Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics [触发目标 / Opens]：按数据集模态自动默认选中对应的预标注任务类型。 / Automatically selects the modality-appropriate default pre-label task type.
 - BRW-MORE-TOOLS-01 · 数据浏览「更多工具」双项实底动作菜单 / Browse Toolbar More Tools 2-Item Action Menu [口径联动 / Related behavior]：随机抽取与构建向量索引收纳于相邻的「更多工具」双项实底菜单。 / Random Sample and Build Vector Index live in the adjacent 2-item More Tools menu.
 
 ### BRW-ANNOTATED-01 · 按是否已有标注筛选 / Filter by annotation presence
@@ -18526,7 +18526,7 @@ R01 used setting A: the operator confirmed detector-A@2’s person as traffic@3 
 
 **关联需求 / Related requirements**
 
-- PRE-TRIAL-01 · 在固定配置上预览全 12 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 12 Pre-label Tasks [口径联动 / Related behavior]：核对试跑依据 / Check the trial evidence
+- PRE-TRIAL-01 · 在固定配置上预览一期 8 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 8 Core Pre-label Tasks [口径联动 / Related behavior]：核对试跑依据 / Check the trial evidence
 - IMP-CASE-YOLO · 数据导入：把图片和标签配成一条样本 / Worked example: import an image and its label as one item [口径联动 / Related behavior]：同一张图的文件来源 / Compare file provenance for the same image
 
 ### PRE-CASE-AUDIO · 电话转写：如何定位到两段原话 / Worked example: from one call to two timed transcripts
@@ -18571,7 +18571,7 @@ If the recording cannot be decoded, keep both transcripts and their timestamps r
 
 **关联需求 / Related requirements**
 
-- PRE-TRIAL-01 · 在固定配置上预览全 12 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 12 Pre-label Tasks [口径联动 / Related behavior]：核对试跑和输出定义 / Inspect the trial and output definition
+- PRE-TRIAL-01 · 在固定配置上预览一期 8 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 8 Core Pre-label Tasks [口径联动 / Related behavior]：核对试跑和输出定义 / Inspect the trial and output definition
 - PRE-CASE-IMAGE · 行人检测：从原图到检测框 / Worked example: from a street image to a detection box [口径联动 / Related behavior]：比较空间位置与时间位置 / Compare spatial and temporal localization
 
 ### IMP-CASE-YOLO · 数据导入：把图片和标签配成一条样本 / Worked example: import an image and its label as one item
@@ -19183,7 +19183,7 @@ Raise the detection threshold to 0.90 to drop lower scored boxes while retaining
 
 **关联需求 / Related requirements**
 
-- PRE-TRIAL-01 · 在固定配置上预览全 12 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 12 Pre-label Tasks [触发目标 / Opens]：新配置需要新试跑。 / Try the new settings.
+- PRE-TRIAL-01 · 在固定配置上预览一期 8 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 8 Core Pre-label Tasks [触发目标 / Opens]：新配置需要新试跑。 / Try the new settings.
 
 ### PRE83-RULE · 设置复核线和可选原因 / Set the review cutoff and optional reasons
 
@@ -19432,7 +19432,7 @@ Compare the same support questions, 003 and 004. The answer on 004 changes from 
 
 **关联需求 / Related requirements**
 
-- PRE-TRIAL-01 · 在固定配置上预览全 12 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 12 Pre-label Tasks [口径联动 / Related behavior]：原向导的小样确认。 / Trial confirmation in the existing wizard.
+- PRE-TRIAL-01 · 在固定配置上预览一期 8 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 8 Core Pre-label Tasks [口径联动 / Related behavior]：原向导的小样确认。 / Trial confirmation in the existing wizard.
 
 ### PG83-RUN · 配置、批次、复核规则、重试分别改变什么？ / What changes when settings, scope, review rules or attempts change?
 
@@ -21669,61 +21669,61 @@ Only members with dataset run permission can submit batch jobs; read-only viewer
 
 **关联需求 / Related requirements**
 
-- PRE-TASK-01 · 全 12 类预标注任务标准输出数据结构、展示与统计口径 / All 12 Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics [触发目标 / Opens]：在工作台第一步选择任务类型并按数据集模态自动默认。 / Step 1 selects the task type with modality-aware defaults.
+- PRE-TASK-01 · 一期 8 类主力预标注任务标准输出数据结构、展示与统计口径 / 8 Core Phase-1 Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics [触发目标 / Opens]：在工作台第一步选择任务类型并按数据集模态自动默认。 / Step 1 selects the task type with modality-aware defaults.
 - PRE-RUBRIC-01 · 质量打分 Prompt、评分维度与通过阈值 / Quality Scoring Prompt, Rubric Dimensions & Pass Threshold [触发目标 / Opens]：选择质量打分任务时在第二步配置 Prompt、评分维度与通过阈值。 / Step 2 configures Prompt, rubric dimensions, and pass threshold for Quality Scoring.
 - PRE-SCORE-DRILL-01 · 质量打分结果写回与低分/边界分一键下钻 / Score Write-Back & Low/Borderline Review Drill-Down [触发目标 / Opens]：提交质量打分批次后可直接一键下钻低分与边界分样本。 / Submitting a scoring batch enables one-click low/borderline sample drill-down.
 
-### PRE-TASK-01 · 全 12 类预标注任务标准输出数据结构、展示与统计口径 / All 12 Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics
+### PRE-TASK-01 · 一期 8 类主力预标注任务标准输出数据结构、展示与统计口径 / 8 Core Phase-1 Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics
 
 表单配置 / Form field
 
-**全 12 类预标注任务与按模态默认规则 / All 12 pre-labeling tasks and modality defaults**
+**一期 8 类主力预标注任务与按模态默认规则 / 8 Core Phase-1 Pre-labeling Tasks & Modality Defaults**
 
-「新建预标注任务」统一承接平台全部 12 类预标注任务：图像目标检测、图像实例分割、图像分类、图像描述、文本分类、文本命名实体识别（NER）、文本摘要、文本翻译、表格/JSON 记录分类、表格/JSON 结构化字段抽取、质量打分 / 裁判评判、语音转写（ASR）。进入批量预标注时按数据集模态自动选默认任务（2D 视觉默认目标检测、语音默认语音转写、对话/图文后训练默认质量打分），仅展示当前子集具备兼容输入字段的任务，切换任务即时刷新输入列、兼容模型与输出配置并使旧试跑失效。
+「新建预标注任务」聚焦一期三大行业（通用视觉 2D、多模态文本/对话与图文后训练、语音转写 ASR）的 8 类高频主力预标注任务：质量打分 / 裁判评判、图像·目标检测、图像·实例分割、图像·图像分类、图像·图像描述、语音·语音转写 (ASR)、文本 / 记录分类（合并原文本分类与表格/JSON 记录分类，多字段输入同时支持文本列和 JSON 列）、文本·命名实体识别 (NER)。低频的文本摘要与文本翻译已移出，表格/JSON 结构化字段抽取延后至三期随复杂文档 OCR 场景统一建设。进入批量预标注时按数据集模态自动选默认任务，仅展示当前子集具备兼容输入字段的任务，切换任务即时刷新输入列、兼容模型与输出配置并使旧试跑失效。
 
-New Pre-label Task unifies all 12 platform pre-labeling task types: Image Object Detection, Image Instance Segmentation, Image Classification, Image Captioning, Text Classification, Text Named Entity Recognition (NER), Text Summarization, Text Translation, Tabular/JSON Record Classification, Tabular/JSON Structured Field Extraction, Quality Scoring / LLM Judge, and Speech Transcription (ASR). Entry defaults by dataset modality (Object Detection for 2D vision, ASR for audio, Quality Scoring for dialogue/multimodal text), filters to tasks with compatible populated inputs, and invalidates prior trials on task switch.
+New Pre-label Task focuses on 8 high-frequency Phase-1 pre-labeling tasks across General Vision 2D, Multimodal Text/Post-Training, and Speech ASR: Quality Scoring / LLM Judge, Image Object Detection, Image Instance Segmentation, Image Classification, Image Captioning, Speech Transcription (ASR), Text / Record Classification (merging text and tabular/JSON record classification with multi-field text and JSON support), and Text Named Entity Recognition (NER). Text Summarization and Translation are retired from Phase 1, and Tabular/JSON Structured Field Extraction is deferred to Phase 3 alongside Document OCR. Entry defaults by modality, filters to compatible inputs, and invalidates prior trials on switch.
 
-**统一结果外壳（Canonical Envelope）字段契约 / Canonical Envelope schema contract**
+**统一结果外壳（Canonical Envelope）字段契约 / Canonical Envelope Schema Contract**
 
-所有 12 类任务在存储、试跑回执、数据浏览与统计聚合间统一遵循「固定结果外壳（Canonical Envelope）+ 原子标注体（Primitives）」契约。外壳固定包含：item_id、dataset_version_id、subset_id、target_field、layer_id、source_type（固定为 preannotation）、run_id（job_id）、model_id、ontology_version_id（非本体类任务置 null）、status（ok | empty | failed）、error_code（成功置 null）、confidence_summary（如 min/mean/max 或总体置信度）、created_at 与 payload。研发可直接按外壳建统一结果索引表，并按任务族反序列化 payload。
+所有 8 类任务在存储、试跑回执、数据浏览与统计聚合间统一遵循「固定结果外壳（Canonical Envelope）+ 原子标注体（Primitives）」契约。外壳固定包含：item_id、dataset_version_id、subset_id、target_field、layer_id、source_type（固定为 preannotation）、run_id（job_id）、model_id、ontology_version_id（非本体类任务置 null）、status（ok | empty | failed）、error_code（成功置 null）、confidence_summary（如 min/mean/max 或总体置信度）、created_at 与 payload。研发可直接按外壳建统一结果索引表，并按任务族反序列化 payload。
 
-All 12 tasks share one Canonical Envelope plus typed Primitive payload across storage, trial receipts, Browse rendering, and analytics. The envelope fixes: item_id, dataset_version_id, subset_id, target_field, layer_id, source_type ("preannotation"), run_id (job_id), model_id, ontology_version_id (null for non-ontology tasks), status ("ok" | "empty" | "failed"), error_code (null on success), confidence_summary, created_at, and payload. Engineers index runs uniformly on the envelope and parse payload per task primitive.
+All 8 tasks share one Canonical Envelope plus typed Primitive payload across storage, trial receipts, Browse rendering, and analytics. The envelope fixes: item_id, dataset_version_id, subset_id, target_field, layer_id, source_type ("preannotation"), run_id (job_id), model_id, ontology_version_id (null for non-ontology tasks), status ("ok" | "empty" | "failed"), error_code (null on success), confidence_summary, created_at, and payload. Engineers index runs uniformly on the envelope and parse payload per task primitive.
 
-**视觉 2D 检测、实例分割与三类分类任务契约 / Vision 2D detection, segmentation, and classification contracts**
+**视觉 2D 检测、实例分割与分类任务契约 / Vision 2D Detection, Segmentation & Classification Contracts**
 
-视觉 2D 与分类族（5 类任务）契约：① 图像·目标检测（box_2d）：payload 存对象数组，含归一化 xywh（[0,1]）、label、ontology_class_id、score、attributes；前端在原图叠框并使用深底白字高对比标签胶囊（适配亮图与暗夜图）；统计页展示类别频次、置信度分桶、目标相对尺度与样本覆盖率；未检出记 status=ok 且 payload=[]（有效空），越界坐标判 failed。② 图像·实例分割（polygon / mask_rle）：payload 含归一化多边形点集或 RLE 掩码、bbox、area_ratio、label、score；前端叠加半透明掩码与轮廓；统计页展示类别、掩码面积占比（<1% / 1%–10% / >10%）与置信度分布；点数不足 3 或无法解码 RLE 判 failed。③ 图像·图像分类 / 文本·文本分类 / 表格·JSON·记录分类（classification）：payload 含 labels[]、top_label、scores{}、ontology_class_id；前端渲染枚举标签胶囊；统计页按类别频次、置信度分桶与空标率聚合，多选标签占比按已回答样本分母计算，不在本体词表内的输出判 failed。
+视觉 2D 与分类族（4 类任务）契约：① 图像·目标检测（box_2d）：payload 存对象数组，含归一化 xywh（[0,1]）、label、ontology_class_id、score、attributes；前端在原图叠框并使用深底白字高对比标签胶囊，在数据浏览表格以「N 框 · 车辆 ×3 · 行人 ×2」摘要呈现；统计页展示类别频次、置信度分桶、目标相对尺度与样本覆盖率；未检出记 status=ok 且 payload=[]（有效空），越界坐标判 failed。② 图像·实例分割（polygon / mask_rle）：payload 含归一化多边形点集或 RLE 掩码、bbox、area_ratio、label、score；前端叠加半透明掩码与轮廓；统计页展示类别、掩码面积占比（<1% / 1%–10% / >10%）与置信度分布；点数不足 3 或无法解码 RLE 判 failed。③ 图像·图像分类 / 文本 / 记录分类（classification）：payload 含 labels[]、top_label、scores{}、ontology_class_id；前端渲染枚举标签胶囊与置信度；统计页按类别频次、置信度分桶与空标率聚合，不在本体词表内的输出判 failed。
 
-Vision 2D and Classification family (5 tasks): (1) Image Object Detection (box_2d): payload stores normalized xywh ([0,1]), label, ontology_class_id, score, attributes; rendered as boxes with high-contrast dark-pill white-text labels on bright and dark photos; analytics aggregate class counts, confidence buckets, box size, and coverage; zero detections record status=ok with empty [] while out-of-range coords fail. (2) Image Instance Segmentation (polygon / mask_rle): normalized polygon points or RLE mask, bbox, area_ratio, label, score; rendered as translucent masks; analytics cover class, mask area ratio (<1%, 1%-10%, >10%), and confidence; degenerate polygons or unreadable RLE fail. (3) Image / Text / Record Classification (classification): labels[], top_label, scores{}, ontology_class_id; rendered as enum pills; analytics cover class frequency, confidence buckets, and empty-label rate; out-of-ontology classes fail.
+Vision 2D and Classification family (4 tasks): (1) Image Object Detection (box_2d): normalized xywh ([0,1]), label, ontology_class_id, score, attributes; overlays high-contrast dark-pill labels on images and summarizes counts in Browse tables; analytics aggregate class counts, confidence, scale, and coverage; zero detections record status=ok with [] while out-of-range coords fail. (2) Image Instance Segmentation (polygon / mask_rle): normalized polygons or RLE masks, bbox, area_ratio, label, score; analytics cover class, mask area ratio (<1%, 1%-10%, >10%), and confidence. (3) Image Classification and Text / Record Classification (classification): labels[], top_label, scores{}, ontology_class_id; rendered as enum pills with confidence; out-of-ontology classes fail.
 
-**命名实体识别（NER）与结构化字段抽取契约 / NER and structured field extraction contracts**
+**命名实体识别（NER）与图像描述契约 / NER & Image Captioning Contracts**
 
-实体抽取与结构化抽取族（2 类任务）契约：① 文本·命名实体识别 NER（text_span）：payload 存跨度数组，每项含 start_offset、end_offset（Unicode 字符闭开区间）、text、entity_type、score；前端在原文行内按实体类型着色高亮并显示实体徽标；统计页展示实体类型分布、每条样本实体密度与置信度分桶；无实体返回 status=ok 与空数组，索引越界或与原文切片不符判 failed。② 表格/JSON·结构化字段抽取（structured_json）：payload 含按目标 Schema 校验后的 fields{}、逐字段 field_confidence{}、missing_required[] 与 schema_valid 布尔值；前端以结构化键值表展示并标红缺失必填项；统计页展示各字段填充率、Schema 校验通过率与高频缺失字段排行；JSON 无法解析或顶层类型非法判 failed。
+文本实体抽取与开放图像描述族（2 类任务）契约：① 文本·命名实体识别 NER（text_span）：payload 存跨度数组，每项含 start_offset、end_offset（Unicode 字符闭开区间）、text、entity_type、score；前端在原文行内按实体类型着色高亮并显示实体徽标，在表格展示实体数与代表实体胶囊；统计页展示实体类型分布、每条样本实体密度与置信度分桶；无实体返回 status=ok 与空数组，索引越界或与原文切片不符判 failed。② 图像·图像描述（text_generation）：payload 含 text、char_count、token_count、language、finish_reason（stop | length | content_filter）与 truncated 布尔值；前端以原图与描述文本对照呈现，表格展示前 1–2 行可读文本与字数提示；统计页聚焦输出长度分布、空输出率与截断率，严禁硬套分类混淆矩阵。
 
-Entity and Structured Extraction family (2 tasks): (1) Text NER (text_span): payload array of start_offset, end_offset (Unicode half-open offsets), text, entity_type, score; rendered as inline highlighted spans in source text; analytics cover entity type distribution, entities-per-sample density, and confidence buckets; zero entities is status=ok with [] while out-of-bounds or mismatched offsets fail. (2) Tabular/JSON Structured Field Extraction (structured_json): schema-validated fields{}, per-field field_confidence{}, missing_required[], and schema_valid; rendered as a key-value table flagging missing required keys; analytics cover field fill rate, schema pass rate, and top missing required fields; unparseable JSON fails.
+Entity Extraction and Image Captioning family (2 tasks): (1) Text NER (text_span): start_offset, end_offset (Unicode half-open offsets), text, entity_type, score; rendered as inline highlighted spans in detail and entity count + chips in tables; analytics cover entity type distribution, density, and confidence; zero entities is status=ok with [] while invalid offsets fail. (2) Image Captioning (text_generation): text, char_count, token_count, language, finish_reason, and truncated; rendered alongside the source image and as 1–2 line readable text + char count in tables; analytics chart length, empty, and truncation rates without forcing a classification matrix.
 
-**摘要、翻译与图像描述开放文本生成契约 / Summary, translation, and caption generation contracts**
+**质量打分 / 裁判评判与语音转写（ASR）契约 / Quality Scoring & Speech Transcription (ASR) Contracts**
 
-开放文本生成族（3 类任务：文本·文本摘要、文本·文本翻译、图像·图像描述）统一采用 text_generation 原子体：payload 含 text、char_count、token_count、language（检测或目标语种码）、finish_reason（stop | length | content_filter）与 truncated 布尔值。前端以「原内容（原文或原图）与生成文本左右/上下对照」呈现，并在发生截断时显示截断徽标。统计页聚焦输出字符/Token 长度分布、空输出率、截断率与目标语种命中率，严禁对开放生成任务硬套分类混淆矩阵。合法空文本需区分正常空（如原字段本身无可描述主体）与内容拦截/超长截断失败。
+质量裁判与语音转写族（2 类任务）契约：① 质量打分 / 裁判评判（rubric_score）：payload 含 overall_score、pass_flag、tier（pass | borderline | low）、dimensions[{name, score, rationale}] 与 summary_reason；前端展示分值徽标、通过/边界/低分档位与逐维扣分理由，并支持一键下钻低分/边界分样本；统计页提供分数直方图、达标率、各维度均分与低分告警分布；总分超出量程或缺失必填维度判 failed。② 语音·语音转写 ASR（time_segment）：payload 含 segments[{start_ms, end_ms, speaker_id, text, avg_logprob}]、full_text、language 与 duration_ms；表格单元格展示「N 段 · K 说话人 · 时长」与可读台词预览，列头展示段数与说话人分布，详情抽屉提供波形时间轴与按需展开/复制原始 JSON；统计页展示时长、语速、说话人数、静音空段占比与置信度分布。
 
-Open Text Generation family (3 tasks: Text Summarization, Text Translation, Image Captioning) shares the text_generation primitive: text, char_count, token_count, language, finish_reason ("stop" | "length" | "content_filter"), and truncated. UI renders source content (text or image) alongside generated text with a truncation badge when truncated=true. Analytics chart output length distribution, empty/truncation rates, and target-language hit rate—explicitly never forcing a classification confusion matrix. Blank or filtered outputs are separated from normal completions.
+Quality Judge and Speech Transcription family (2 tasks): (1) Quality Scoring / LLM Judge (rubric_score): overall_score, pass_flag, tier ("pass" | "borderline" | "low"), dimensions[{name, score, rationale}], summary_reason; UI shows score badge, tier, rationales, and one-click low/borderline drill-down; analytics chart score histograms, pass rate, and dimension averages. (2) Speech Transcription ASR (time_segment): segments[{start_ms, end_ms, speaker_id, text, avg_logprob}], full_text, language, duration_ms; table cells show "N segs · K speakers · duration" plus readable transcript preview, headers show segment-count distribution, and Sample Detail provides waveform review plus on-demand Raw JSON toggle/copy.
 
-**质量打分 / 裁判评判与语音转写（ASR）契约 / Quality scoring and speech transcription (ASR) contracts**
+**开放大模型端侧约束与轻量 Adapter 归一化 / Open LLM Endpoint Constraints & Lightweight Adapter Normalization**
 
-质量裁判与语音转写族（2 类任务）契约：① 质量打分 / 裁判评判（rubric_score）：payload 含 overall_score、pass_flag、tier（pass | borderline | low）、dimensions[{name, score, rationale}] 与 summary_reason；前端展示分值徽标与逐维扣分理由，并支持一键下钻低分/边界分样本；统计页提供分数直方图、达标率、各维度均分与低分告警分布；总分超出量程或缺失必填维度判 failed。② 语音·语音转写 ASR（time_segment）：payload 含 segments[{start_ms, end_ms, speaker_id, text, avg_logprob}]、full_text、language 与 duration_ms；前端渲染音频波形同步时间轴与说话人分轨字幕；统计页展示时长分布、语速（字或词/分）、说话人数、静音空段占比与置信度分布；纯静音无语音返回 status=ok 且 segments=[]，而 0 ≤ start_ms < end_ms ≤ duration_ms 违背或音频解码错误判 failed。
+开放大模型端侧工程约束遵循一线竞品务实方案：优先调用端点原生 Structured Outputs（response_format: json_schema 或工具调用参数约束），不支持的端点降级为 json_object + Schema 提示；经轻量确定性 Adapter 清洗围栏、按模型族归一化坐标并精确查映射表，单条失败最多 1 次轻量重试，仍失败记 status=failed 并保留原始响应快照进失败诊断；图像描述等开放文本直接按纯文本写回 text_generation 外壳。
 
-Quality Judge and Speech Transcription family (2 tasks): (1) Quality Scoring / LLM Judge (rubric_score): overall_score, pass_flag, tier ("pass" | "borderline" | "low"), dimensions[{name, score, rationale}], summary_reason; UI shows score badge, per-dimension rationales, and one-click drill-down for low/borderline items; analytics chart score histograms, pass rate, dimension averages, and low-score alerts; out-of-range scores or missing dimensions fail. (2) Speech Transcription ASR (time_segment): segments[{start_ms, end_ms, speaker_id, text, avg_logprob}], full_text, language, duration_ms; UI renders a synced waveform timeline with speaker lanes; analytics chart duration, speech rate, speaker count, silent-empty rate, and confidence; silent audio returns status=ok with segments=[] while invalid bounds (violating 0 <= start_ms < end_ms <= duration_ms) or decode errors fail.
+Open LLM/VLM execution follows pragmatic industry engineering: prefer native endpoint Structured Outputs (response_format: json_schema or tool-call schemas) with json_object + Schema fallback, run lightweight deterministic Adapters for fence stripping, coordinate normalization, and exact class-map lookup, allow at most 1 lightweight retry before isolating failures with raw response snapshots, and write plain text directly into text_generation for open text tasks.
 
-**非破坏性写回、权限门禁与验收核对 / Non-destructive writes, permission gates, and acceptance**
+**非破坏性写回、权限门禁与验收核对 / Non-Destructive Writes, Permission Gates & Acceptance**
 
-所有预标注输出均写入独立结果层或派生字段，不覆写原始数据列与人工真值；发起新建、试跑或提交均受数据集管理权限与草稿版本门禁约束（只读角色与已发布版本在入口直接置灰并给出原因提示）。验收时核对 12 类任务的 Canonical Envelope、payload 键名、展示形式、统计口径与异常边界均可在需求说明抽屉中英文完整阅读。
+所有预标注输出均写入独立结果层或派生字段，不覆写原始数据列与人工真值；发起新建、试跑或提交均受数据集管理权限与草稿版本门禁约束（只读角色与已发布版本在入口直接置灰并给出原因提示）。验收时核对下拉仅含一期 8 类主力任务，无「结构化字段抽取」「文本摘要」「文本翻译」「记录分类」独立项，且中英文规格完整清晰。
 
-All pre-label outputs write to isolated result layers or derived columns without altering source fields or ground truth; creation, trial, and submission enforce dataset manager permission and draft-version gates (read-only roles and published snapshots disable entry buttons with explicit reasons). Verify all 12 task contracts—envelope, payload fields, rendering, analytics, and error boundaries—read cleanly in ZH and EN.
+All pre-label outputs write to isolated result layers or derived columns without altering source fields or ground truth; creation, trial, and submission enforce dataset manager permission and draft-version gates. Verify the dropdown lists strictly the 8 Phase-1 core tasks—with no standalone Structured Extraction, Summarization, Translation, or Record Classification options—and reads cleanly in ZH and EN.
 
 **关联需求 / Related requirements**
 
-- PRE-TRIAL-01 · 在固定配置上预览全 12 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 12 Pre-label Tasks [触发目标 / Opens]：在 3 条试跑回执中按对应任务族原样预览输出与异常边界。 / Preview each task primitive and error boundary in the 3-item trial receipt.
-- PRE-STATS-ENTRY-01 · 预标注统计与 12 类任务标注结果分析口径 / Pre-labeling Annotation Analytics Entries & 12-Task Aggregation Rules [口径联动 / Related behavior]：标注结果分析页按任务原语类型动态呈现对应的统计维度与图表。 / Annotation Analytics adapts charts and dimensions to each task primitive.
-- RUN-STATS-01 · 查看或导出全 12 类任务聚合统计 JSON / Inspect or Export 12-Task Aggregate Statistics JSON [口径联动 / Related behavior]：聚合统计导出 JSON 复用同一 Canonical Envelope 与任务原语口径。 / Aggregate statistics export shares the same Canonical Envelope and primitive rules.
+- PRE-TRIAL-01 · 在固定配置上预览一期 8 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 8 Core Pre-label Tasks [触发目标 / Opens]：在 3 条试跑回执中按对应任务族原样预览输出与异常边界。 / Preview each task primitive and error boundary in the 3-item trial receipt.
+- PRE-STATS-ENTRY-01 · 预标注统计与 8 类主力任务标注结果分析口径 / Pre-labeling Annotation Analytics Entries & 8-Task Aggregation Rules [口径联动 / Related behavior]：标注结果分析页按任务原语类型动态呈现对应的统计维度与图表。 / Annotation Analytics adapts charts and dimensions to each task primitive.
+- RUN-STATS-01 · 查看或导出 8 类主力任务聚合统计 JSON / Inspect or Export 8-Task Aggregate Statistics JSON [口径联动 / Related behavior]：聚合统计导出 JSON 复用同一 Canonical Envelope 与任务原语口径。 / Aggregate statistics export shares the same Canonical Envelope and primitive rules.
 
 ### PRE-RUBRIC-01 · 质量打分 Prompt、评分维度与通过阈值 / Quality Scoring Prompt, Rubric Dimensions & Pass Threshold
 
@@ -21773,7 +21773,7 @@ Verify on the Support dataset that users can edit the Prompt, add/remove dimensi
 
 **关联需求 / Related requirements**
 
-- PRE-TRIAL-01 · 在固定配置上预览全 12 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 12 Pre-label Tasks [触发目标 / Opens]：配置完成后执行 3 条样本试跑，实时核对总分、分项分与理由。 / Run the 3-item trial after setup to inspect live scores, dimensions, and rationales.
+- PRE-TRIAL-01 · 在固定配置上预览一期 8 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 8 Core Pre-label Tasks [触发目标 / Opens]：配置完成后执行 3 条样本试跑，实时核对总分、分项分与理由。 / Run the 3-item trial after setup to inspect live scores, dimensions, and rationales.
 - EVL-OPENGEN-01 · 开放生成、多轮对话与图文后训练评测 / Open-Gen, dialogue, and multimodal post-training evaluation [口径联动 / Related behavior]：写回的分数列可直接在开放生成 / RAG 模型评估中做切片分析。 / Written score columns feed directly into Open-Gen / RAG evaluation slices.
 
 ### PRE-SCORE-DRILL-01 · 质量打分结果写回与低分/边界分一键下钻 / Score Write-Back & Low/Borderline Review Drill-Down
@@ -22133,7 +22133,7 @@ Verify clicking the Pre-labeling tab directly on Road, Support, and ASR datasets
 
 - PRE-CREATE-01 · 新建预标注任务独立抽屉与按模型范式动态配置 / Standalone Pre-label Drawer & Model-Paradigm Dynamic Config [触发目标 / Opens]：点击「新建预标注任务」打开独立右侧创建抽屉。 / Click New Pre-label Task to open the standalone creation drawer.
 - PRE-DETAIL-01 · 单次预标注运行详情页（精简去重） / Single Pre-label Run Detail Inspector (Deduplicated) [触发目标 / Opens]：点击任意批次行或「查看详情」进入单次运行详情页。 / Click any run row or Details to open the Run Detail Inspector.
-- PRE-STATS-ENTRY-01 · 预标注统计与 12 类任务标注结果分析口径 / Pre-labeling Annotation Analytics Entries & 12-Task Aggregation Rules [触发目标 / Opens]：点击顶栏「标注统计分析」或行内「统计分析」直达标注结果分析页。 / Click header Annotation Analytics or row Analytics to inspect annotation distributions.
+- PRE-STATS-ENTRY-01 · 预标注统计与 8 类主力任务标注结果分析口径 / Pre-labeling Annotation Analytics Entries & 8-Task Aggregation Rules [触发目标 / Opens]：点击顶栏「标注统计分析」或行内「统计分析」直达标注结果分析页。 / Click header Annotation Analytics or row Analytics to inspect annotation distributions.
 
 ### PRE-CREATE-01 · 新建预标注任务独立抽屉与按模型范式动态配置 / Standalone Pre-label Drawer & Model-Paradigm Dynamic Config
 
@@ -22165,9 +22165,9 @@ Open-vocabulary vision models (SAM 3 / GroundingDINO) show target class prompts 
 
 **开放生成纯文本封装与 3 条前置试跑 / Open-text wrapping and 3-item pre-flight trial**
 
-针对文本摘要、文本翻译、图像描述等开放文本生成任务，直接按纯文本写回标准 text_generation 外壳（自动记录字数、Token 数与语种），不强迫模型硬套无意义的复杂 JSON，仅做非空与 finish_reason=length 截断校验。所有模型范式在全量提交前均通过「试跑 3 条样本」提前验证模型输出与 Adapter 转换是否可用；修改模型、输入字段、类别映射、阈值、类别词或 Prompt 后旧试跑回执自动失效。
+针对图像描述等开放文本生成任务，直接按纯文本写回标准 text_generation 外壳（自动记录字数、Token 数与语种），不强迫模型硬套无意义的复杂 JSON，仅做非空与 finish_reason=length 截断校验；结构化字段抽取延后至三期随复杂文档 OCR 一起建设，一期抽屉聚焦 8 类高频主力预标注任务。所有模型范式在全量提交前均通过「试跑 3 条样本」提前验证模型输出与 Adapter 转换是否可用；修改模型、输入字段、类别映射、阈值、类别词或 Prompt 后旧试跑回执自动失效。
 
-For open text generation (summary, translation, image captioning), write plain text directly into the canonical text_generation envelope (recording length, token count, and language) without forcing artificial JSON wrappers, validating only non-empty content and finish_reason=length truncation. Every paradigm runs a 3-item trial before full submission to verify real model output and Adapter conversion; editing model, inputs, mappings, thresholds, classes, or Prompt invalidates prior trial receipts automatically.
+For open text generation such as Image Captioning, write plain text directly into the canonical text_generation envelope (recording length, token count, and language) without forcing artificial JSON wrappers, validating only non-empty content and finish_reason=length truncation; Structured Field Extraction is deferred to Phase 3 alongside Document OCR so the drawer focuses on the 8 core Phase-1 tasks. Every paradigm runs a 3-item trial before full submission to verify real model output and Adapter conversion; editing model, inputs, mappings, thresholds, classes, or Prompt invalidates prior trial receipts automatically.
 
 **提交后写入列表与全局任务中心 / Persisting runs to the clean list and Workspace Jobs**
 
@@ -22185,7 +22185,7 @@ Verify the drawer stays opaque across all four themes, with zero Prompt and edit
 
 - PRE-RUNLIST-01 · 批量预标注运行记录列表（Run-First） / Batch Pre-labeling Runs List (Run-First) [上游数据 / Data source]：由批量预标注列表页主按钮或数据浏览独立「批量预标注」按钮触发。 / Opened from the Pre-labeling list CTA or standalone Browse Pre-label button.
 - PRE-CLASSMAP-01 · 闭集视觉类别映射交互配置表 / Interactive Closed-Set Vision Class Mapping Table [触发目标 / Opens]：闭集检测/分割模型在 Step 02 提供可交互类别映射配置表。 / Closed-set vision models provide an interactive class mapping table in Step 02.
-- PRE-TRIAL-01 · 在固定配置上预览全 12 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 12 Pre-label Tasks [触发目标 / Opens]：在抽屉内先试跑 3 条样本核对产出结构。 / Run the 3-item live trial inside the drawer before submitting.
+- PRE-TRIAL-01 · 在固定配置上预览一期 8 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 8 Core Pre-label Tasks [触发目标 / Opens]：在抽屉内先试跑 3 条样本核对产出结构。 / Run the 3-item live trial inside the drawer before submitting.
 - PRE-DETAIL-01 · 单次预标注运行详情页（精简去重） / Single Pre-label Run Detail Inspector (Deduplicated) [触发目标 / Opens]：提交后可从回执或列表进入单次运行详情页。 / Inspect the completed run from the receipt or list row.
 
 ### PRE-DETAIL-01 · 单次预标注运行详情页（精简去重） / Single Pre-label Run Detail Inspector (Deduplicated)
@@ -22237,7 +22237,7 @@ Verify PRE-ROAD-001 detail view has no Sampled Output Preview, exactly 1 New Eva
 **关联需求 / Related requirements**
 
 - PRE-RUNLIST-01 · 批量预标注运行记录列表（Run-First） / Batch Pre-labeling Runs List (Run-First) [触发目标 / Opens]：点击左上角「返回预标注列表」回到纯净运行列表。 / Click Back to Pre-label Runs to return to the run list.
-- PRE-STATS-ENTRY-01 · 预标注统计与 12 类任务标注结果分析口径 / Pre-labeling Annotation Analytics Entries & 12-Task Aggregation Rules [触发目标 / Opens]：点击右上角「查看统计分析」携带当前 Job ID 进入标注结果分析页。 / Click Annotation Analytics to inspect distributions for this Job ID.
+- PRE-STATS-ENTRY-01 · 预标注统计与 8 类主力任务标注结果分析口径 / Pre-labeling Annotation Analytics Entries & 8-Task Aggregation Rules [触发目标 / Opens]：点击右上角「查看统计分析」携带当前 Job ID 进入标注结果分析页。 / Click Annotation Analytics to inspect distributions for this Job ID.
 - PRE-TO-EVAL-01 · 用预标注结果一键新建模型评估 / New Evaluation from Pre-label Run Output [触发目标 / Opens]：点击「用此结果新建模型评估」无缝接通预标注到评估闭环。 / Click New Evaluation from Run to bridge into Model Evaluation.
 
 ### PRE-CLASSMAP-01 · 闭集视觉类别映射交互配置表 / Interactive Closed-Set Vision Class Mapping Table
@@ -22291,7 +22291,7 @@ Closed-set vision maintains zero Prompt textareas. Verify on Road Detection and 
 - PRE-CREATE-01 · 新建预标注任务独立抽屉与按模型范式动态配置 / Standalone Pre-label Drawer & Model-Paradigm Dynamic Config [上游数据 / Data source]：内嵌于闭集视觉预标注创建抽屉的 Step 02。 / Embedded in Step 02 of the closed-set vision pre-labeling drawer.
 - PRE-DETAIL-01 · 单次预标注运行详情页（精简去重） / Single Pre-label Run Detail Inspector (Deduplicated) [触发目标 / Opens]：提交后映射快照可在单次预标注运行详情页中查看。 / Persisted mapping snapshots are inspectable in Run Detail.
 
-### PRE-STATS-ENTRY-01 · 预标注统计与 12 类任务标注结果分析口径 / Pre-labeling Annotation Analytics Entries & 12-Task Aggregation Rules
+### PRE-STATS-ENTRY-01 · 预标注统计与 8 类主力任务标注结果分析口径 / Pre-labeling Annotation Analytics Entries & 8-Task Aggregation Rules
 
 入口动作 / Entry action
 
@@ -22315,15 +22315,15 @@ Annotation Analytics places aggregate statistics first above the fold: a compact
 
 **视觉、分类、NER 与结构化抽取统计口径 / Analytics for vision, classification, NER, and extraction**
 
-按 Canonical Envelope 的 payload 原子体动态切换统计图表（前 7 类任务）：① 目标检测（box_2d）聚合类别频次、置信度分桶、目标尺寸分布与覆盖率；② 实例分割（polygon / mask_rle）聚合类别、掩码面积占比（<1% / 1%–10% / >10%）与置信度；③ 图像/文本/记录分类（classification）聚合类别分布、置信度分桶与空标率；④ 文本 NER（text_span）聚合实体类型分布、每条实体密度与置信度分桶；⑤ 结构化字段抽取（structured_json）聚合逐字段填充率、Schema 校验通过率与高频缺失必填字段排行。
+按 Canonical Envelope 的 payload 原子体动态切换统计图表（前 5 类任务）：① 目标检测（box_2d）聚合类别频次、置信度分桶、目标尺寸分布与覆盖率；② 实例分割（polygon / mask_rle）聚合类别、掩码面积占比（<1% / 1%–10% / >10%）与置信度；③ 图像分类与文本 / 记录分类（classification）聚合类别分布、置信度分桶与空标率；④ 文本 NER（text_span）聚合实体类型分布、每条实体密度与置信度分桶。结构化字段抽取统计归入三期复杂文档 OCR 场景统一提供。
 
-Analytics charts adapt dynamically by Canonical Envelope payload primitive (first 7 tasks): (1) Object Detection (box_2d) aggregates class frequency, confidence buckets, box size, and coverage; (2) Instance Segmentation (polygon/mask_rle) aggregates class, mask area ratio (<1%, 1%-10%, >10%), and confidence; (3) Image/Text/Record Classification (classification) aggregates class frequency, confidence buckets, and empty-label rate; (4) Text NER (text_span) aggregates entity types, entities per sample, and confidence; (5) Structured Extraction (structured_json) aggregates field fill rate, schema pass rate, and top missing required fields.
+Analytics charts adapt dynamically by Canonical Envelope payload primitive (first 5 tasks): (1) Object Detection (box_2d) aggregates class frequency, confidence buckets, box size, and coverage; (2) Instance Segmentation (polygon/mask_rle) aggregates class, mask area ratio (<1%, 1%-10%, >10%), and confidence; (3) Image Classification and Text / Record Classification (classification) aggregate class frequency, confidence buckets, and empty-label rate; (4) Text NER (text_span) aggregates entity types, entities per sample, and confidence. Structured field extraction analytics ship in Phase 3 with Document OCR.
 
 **开放生成、质量打分与语音转写统计口径 / Analytics for generation, quality scoring, and ASR**
 
-后 5 类任务采用各自专属分布口径：⑥ 文本摘要 / 文本翻译 / 图像描述（text_generation）统计输出字符或 Token 长度分布、空输出与截断率、目标语种命中率，绝不套用分类混淆矩阵；⑦ 质量打分 / 裁判评判（rubric_score）统计分数直方图、达标率、各评分维度均分与低分/边界分告警分布；⑧ 语音转写 ASR（time_segment）统计音频与片段时长分布、语速、说话人数、静音空段率与置信度分布。所有统计均将 status=empty（有效空）与 status=failed（异常失败）明确分列。
+后 3 类主力任务采用各自专属分布口径：⑤ 图像描述（text_generation）统计输出字符或 Token 长度分布、空输出与截断率、目标语种命中率，绝不套用分类混淆矩阵；⑥ 质量打分 / 裁判评判（rubric_score）统计分数直方图、达标率、各评分维度均分与低分/边界分告警分布；⑦ 语音转写 ASR（time_segment）统计音频与片段时长分布、语速、说话人数、静音空段率与置信度分布。所有统计均将 status=empty（有效空）与 status=failed（异常失败）明确分列。
 
-The remaining 5 tasks use dedicated aggregation rules: (6) Summarization / Translation / Captioning (text_generation) charts output length distribution, empty/truncation rates, and target-language hit rate without forcing a classification matrix; (7) Quality Scoring (rubric_score) charts score histograms, pass rate, dimension averages, and low/borderline alerts; (8) ASR (time_segment) charts duration, speech rate, speaker count, silent-empty rate, and confidence. Valid empty (status=empty) and failed (status=failed) counts are always separated.
+The remaining 3 core tasks use dedicated aggregation rules: (5) Image Captioning (text_generation) charts output length distribution, empty/truncation rates, and language hit rate without forcing a classification matrix; (6) Quality Scoring (rubric_score) charts score histograms, pass rate, dimension averages, and low/borderline alerts; (7) ASR (time_segment) charts duration, speech rate, speaker count, silent-empty rate, and confidence. Valid empty (status=empty) and failed (status=failed) counts are always separated.
 
 **四主题语义对比度与只读权限边界 / Four-theme contrast and read-only permission boundary**
 
@@ -22339,8 +22339,8 @@ Verify at 1440×900 from both row actions and PRE-ROAD-001 detail that KPI and c
 
 **关联需求 / Related requirements**
 
-- PRE-TASK-01 · 全 12 类预标注任务标准输出数据结构、展示与统计口径 / All 12 Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics [上游数据 / Data source]：统计维度与图表口径严格对齐全 12 类预标注任务的标准输出契约。 / Chart dimensions strictly follow the 12-task canonical output schema contract.
-- RUN-STATS-01 · 查看或导出全 12 类任务聚合统计 JSON / Inspect or Export 12-Task Aggregate Statistics JSON [口径联动 / Related behavior]：导出聚合统计 JSON 与页面分布口径保持完全一致。 / Exported aggregate JSON matches the on-screen distribution rules.
+- PRE-TASK-01 · 一期 8 类主力预标注任务标准输出数据结构、展示与统计口径 / 8 Core Phase-1 Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics [上游数据 / Data source]：统计维度与图表口径严格对齐一期 8 类主力预标注任务的标准输出契约。 / Chart dimensions strictly follow the 8-task Phase-1 canonical output schema contract.
+- RUN-STATS-01 · 查看或导出 8 类主力任务聚合统计 JSON / Inspect or Export 8-Task Aggregate Statistics JSON [口径联动 / Related behavior]：导出聚合统计 JSON 与页面分布口径保持完全一致。 / Exported aggregate JSON matches the on-screen distribution rules.
 - RUN-LAYER-01 · 从结果分析返回预标注记录 / Return to the pre-label ledger [触发目标 / Opens]：左上角提供「← 返回预标注」返回运行列表。 / Returns cleanly to the Pre-labeling list via ← Back to Pre-labeling.
 
 ### BRW-MORE-TOOLS-01 · 数据浏览「更多工具」双项实底动作菜单 / Browse Toolbar More Tools 2-Item Action Menu
@@ -25344,7 +25344,7 @@ Attach the summary to the checked revision only. A passing minimal probe proves 
 **关联需求 / Related requirements**
 
 - MDL-CAPS-02 · 核对或声明连接支持的任务集合 / Review or declare supported endpoint tasks [上游数据 / Data source]：完整保留声明。 / Keep all declarations.
-- PRE-TRIAL-01 · 在固定配置上预览全 12 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 12 Pre-label Tasks [触发目标 / Opens]：用实际方案验证任务。 / Test the actual scheme.
+- PRE-TRIAL-01 · 在固定配置上预览一期 8 类预标注试跑结果 / Preview 3-Item Trial Outputs Across All 8 Core Pre-label Tasks [触发目标 / Opens]：用实际方案验证任务。 / Test the actual scheme.
 
 ### MDL-DIMENSION-01 · 核对向量长度 / Check vector length
 
