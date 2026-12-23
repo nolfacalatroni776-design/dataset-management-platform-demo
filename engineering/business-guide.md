@@ -1,6 +1,6 @@
 # Tars 产品研发需求审阅稿
 
-本稿收录 1337 条逐点手写的需求。编号用于定位同一条中英文规格。未收录的功能不能视为已完成。
+本稿收录 1336 条逐点手写的需求。编号用于定位同一条中英文规格。未收录的功能不能视为已完成。
 
 ## 数据集管理（914）
 
@@ -591,7 +591,7 @@ Submission requires an `Idempotency-Key` deduplicated server-side per workspace:
 
 - RUN-PREATTR-01 · 核对运行实际固定的输入名单 / Inspect the run’s locked input list [触发目标 / Opens]：详情可核对实际固定的样本。 / Inspect the actual locked inputs in run details.
 
-### PRE-MODEL-01 · 选择预标注模型、端点原生约束与轻量确定性 Adapter / Choose Pre-label Model, Native Endpoint Constraints & Lightweight Deterministic Adapter
+### PRE-MODEL-01 · 选择预标注模型、能力元数据声明与轻量确定性 Adapter / Choose Pre-label Model, Capability Metadata Declarations & Deterministic Adapter
 
 表单配置 / Form field
 
@@ -599,15 +599,15 @@ Submission requires an `Idempotency-Key` deduplicated server-side per workspace:
 
 **模型选型与连接身份标识 / Model selection and connection identity**
 
-从内置模型、已登记私有推理服务或已授权商业 API 连接中选当前任务兼容的模型。自定义服务按版本与连接标识区分，不能仅凭显示名解析；悬停或聚焦连接详情可核对连接标识、修订与调用地址。
+从内置模型、已登记私有推理服务或已授权商业 API 连接中选当前任务兼容的模型，清单保持精简（每类主力任务 2–4 个主流模型）。选中后在 Step 01 即时呈现结构化能力声明（不含营销描述）：闭集视觉模型声明 `label_set[]` 与 `label_set_source`（如 `COCO 80 类` 或 `自定义权重 · N 类`，可展开完整类别）及适用场景一句话；开放词表模型声明 `open_vocab: true`（「按文字类别检测，不需要训练」）；ASR 模型声明 `languages[]`、`languages_count`、`auto_language_detect`、`code_switching`、`diarization`、`multichannel`、`hotwords_max`；文本/多模态模型声明 `languages[]` 与自动语种适配。
 
-Choose a compatible model from built-in models, registered private inference services, or authorized cloud APIs. Custom services resolve by connection ID and revision rather than display label, inspectable via Connection details.
+Choose a task-compatible model from a curated list (2–4 mainstream models per task) or custom registered endpoints. Step 01 immediately renders factual capability metadata: closed-set vision declares `label_set[]`, `label_set_source` (e.g. `COCO 80 classes` or `Custom weights · N classes`, expandable), and scenario scope; open-vocab vision declares `open_vocab: true` ("Detects by text labels — no training required"); ASR declares `languages[]`, `languages_count`, `auto_language_detect`, `code_switching`, `diarization`, `multichannel`, and `hotwords_max`; text/multimodal models declare `languages[]`.
 
 **源头约束：端点原生 Structured Outputs 与降级提示 / Source constraints: native Structured Outputs & fallback**
 
-源头约束（对标 OpenAI / Gemini / Qwen / vLLM 原生能力）：官方文档已证实，上述引擎原生支持 Structured Outputs（response_format: json_schema / response_schema / Guided Decoding）或工具调用参数约束。公开信息推论：数据平台不应自研推理层采样器，而应直接复用端点原生结构化能力。Tars 方案：按「任务类型 + 目标本体版本」自动生成 JSON Schema（合法类别写入 enum、几何坐标锁死字段与范围、打分锁死 Rubric 维度与分值上下界）；对不支持原生 json_schema 的端点降级为 json_object + 系统附加 Schema 提示。
+源头约束与模型能力选型（三层竞品依据）：① 官方文档已证实：OpenAI / Gemini / Qwen / vLLM 支持原生 Structured Outputs（`response_format: json_schema` / `response_schema` / Guided Decoding）；Labelbox Model Foundry 选定预训练视觉模型后要求将模型原生类别映射到项目本体并配置置信度阈值；Roboflow 采用开放词表基础大模型按文字提示冷启动预标注、再训练闭集小模型；Whisper (`whisper-large-v3-turbo`) 支持约 99 种语种与自动识别，但按片段单主语种解码（快速中英混说弱项）、原生无说话人分离且默认混音单声道；DashScope `paraformer-v2` 支持中/粤/英/日/韩与中英混说、说话人分离及热词表；`Qwen3-ASR` 支持 52 种语种与方言、原生混说与上下文热词（核心模型无原生说话人分离）；Deepgram `nova-3` 支持 45+ 语种、原生 `multichannel`（最多 20 声道）、说话人分离与最多 100 条 `keyterm`。② 公开信息推论：若仅按任务大类罗列模型而不声明类别表与语种/能力差异，或模型广场与预标注模型名不统一，用户会误以为 COCO 权重 YOLO 能检测工业缺陷，或误在不支持的模型上开启无效开关。③ Tars 方案：统一模型注册表与 `capabilityMeta` 元数据，同时驱动模型广场卡片、「已接入模型服务」、Step 01 能力卡、Step 02 动态参数显隐及闭集视觉类别覆盖检查，并按「任务类型 + 目标本体版本」编译端点原生 JSON Schema 约束。
 
-Source-level constraints (benchmarked to OpenAI / Gemini / Qwen / vLLM): confirmed in official docs, these engines natively support Structured Outputs (response_format: json_schema / response_schema / Guided Decoding) or tool-call parameter schemas. Inferred from public info: data platforms reuse endpoint-native constraints rather than building custom inference samplers. Tars design: compile JSON Schema from task type and ontology version (enum classes, coordinate fields, Rubric bounds), downgrading unsupported endpoints to json_object plus a system-appended Schema prompt.
+Source constraints & model capability selection (3-layer benchmark): (1) Confirmed in official docs: OpenAI/Gemini/Qwen/vLLM provide native Structured Outputs; Labelbox Model Foundry maps native model classes to project ontology with confidence thresholds; Roboflow pairs open-vocab auto-labeling with fine-tuned small models; `whisper-large-v3-turbo` covers ~99 languages with auto-detect but predicts one primary language per chunk (weak on rapid code-switching), lacks native diarization, and downmixes to mono; DashScope `paraformer-v2` supports Chinese/Cantonese/English/Japanese/Korean, code-switching, diarization, and hotwords; core `Qwen3-ASR` supports 52 languages/dialects, code-switching, and contextual hotwords without native diarization; Deepgram `nova-3` supports 45+ languages, native `multichannel` (up to 20 channels), diarization, and up to 100 `keyterm` prompts. (2) Public-info inference: listing models without structured capability metadata or unified IDs misleads users into running COCO YOLO on industrial defects or enabling dead switches. (3) Tars design: one unified registry and `capabilityMeta` drives Model Hub cards, Connected Endpoints, Step 01 declarations, Step 02 dynamic controls, and closed-set ontology coverage checks alongside endpoint-native JSON Schema constraints.
 
 **轻量确定性 Adapter：去围栏与标准 JSON 解析 / Lightweight Adapter: fence stripping and JSON parsing**
 
@@ -623,27 +623,28 @@ Model-family coordinate normalization: deterministically convert Qwen-VL 0–100
 
 **精确本体对齐与字段契约检查 / Exact ontology alignment and field validation**
 
-精确本体对齐与字段契约检查：按用户配置的类别映射表做精确对齐，未命中的模型输出类别按规则忽略或标记未映射，绝不做不靠谱的模糊语义猜类；同步执行 NER 原文字符偏移检查与质量打分上下界检查。
+精确本体对齐与字段契约检查：闭集视觉模型先执行 `model.label_set` 与目标本体的覆盖检查（覆盖率为 0 阻断提交），再按用户配置的类别映射表做精确对齐，未命中的模型输出类别按规则忽略，绝不做模糊语义猜类；同步执行 NER 原文字符偏移、ASR 热词上限与质量打分上下界检查。
 
-Exact ontology alignment and field validation: align classes strictly via the user’s configured class mapping table—unmapped outputs are ignored or flagged unmapped by rule rather than fuzzy-guessed—alongside NER offset checks and Rubric score bounds.
+Exact ontology alignment and field validation: closed-set vision runs coverage checks between `model.label_set` and the target ontology (blocking submission at 0% coverage) before exact class mapping—never fuzzy-guessing—alongside NER offset checks, ASR hotword limits, and Rubric score bounds.
 
 **务实失败隔离、单次重试与开放文本封装 / Pragmatic failure isolation, single retry, and open text**
 
-务实失败隔离与开放文本处理：不搞复杂多轮 Agent 反思；单条解析或校验失败最多做 1 次轻量重试（或仅针对限流、超时、截断自动重试），仍失败直接标为「结构校验失败」（status=failed）并保留原始响应快照进失败诊断，绝不污染正常结果层、不阻塞整批运行，由用户在运行详情页调完配置后点击「重试失败成员」。图像描述等开放文本任务直接按纯文本写回标准 text_generation 外壳（不强迫硬套无意义的复杂 JSON），只做非空与 finish_reason=length 截断校验。
+务实失败隔离与开放文本处理：不搞复杂多轮 Agent 反思；单条解析或校验失败最多做 1 次轻量重试（或仅针对限流、超时、截断自动重试），仍失败直接标为「结构校验失败」（status=failed）并保留原始响应快照进失败诊断，绝不污染正常结果层、不阻塞整批运行，由用户在运行详情页调完配置后点击「重试失败成员」。图像描述等开放文本任务直接按纯文本写回标准 text_generation 外壳，只做非空与 finish_reason=length 截断校验。
 
-Pragmatic failure isolation and open-text handling: no multi-round Agent reflection; single-item failures perform at most 1 lightweight retry (or auto-retry only on rate limits, timeouts, or truncation), then land as status=failed (schema validation failed) with raw response snapshots preserved in Failure Diagnostics without blocking the batch. Open text tasks such as Image Captioning write plain text directly into text_generation without forcing artificial JSON, checking only non-empty text and finish_reason=length truncation.
+Pragmatic failure isolation and open-text handling: no multi-round Agent reflection; single-item failures perform at most 1 lightweight retry (or auto-retry only on rate limits, timeouts, or truncation), then land as status=failed with raw response snapshots preserved in Failure Diagnostics without blocking the batch. Open text tasks write plain text directly into text_generation after non-empty and finish_reason=length checks.
 
 **切换校验、持久化与 3 条试跑验证 / Switch guards, persistence, and 3-item trial verification**
 
-任务或数据集改变时重新核对可用模型候选并使旧试跑失效；运行配置持久化模型标识、连接修订与所选 Adapter，全量提交前通过「试跑 3 条样本」真实验证模型输出与 Adapter 转换是否可用。
+任务、数据集或模型切换时即时刷新能力声明、重算闭集覆盖检查与 ASR/文本可用参数，并使旧试跑失效；运行配置持久化模型标识、连接修订、能力声明快照与所选 Adapter，全量提交前通过「试跑 3 条样本」真实验证模型输出与 Adapter 转换是否可用。
 
-Task or dataset changes refresh model candidates and invalidate prior trials; runs persist model identity, connection revision, and Adapter ID, using the 3-item trial to verify real output and Adapter conversion before full submission.
+Task, dataset, or model changes refresh capability declarations, recompute closed-set coverage and dynamic ASR/text options, and invalidate prior trials; runs persist model identity, connection revision, capability snapshot, and Adapter ID, validated via the 3-item trial before batch submission.
 
 **关联需求 / Related requirements**
 
-- INF-ADD-01 · 为本批预标注登记推理服务 / Register an inference service for this batch [口径联动 / Related behavior]：缺少可选服务时可另行登记。 / Register a missing service separately.
-- PRE-TASK-01 · 8 类核心预标注任务标准输出数据结构、展示与统计口径 / 8 Core Pre-labeling Tasks: Canonical Output Schemas, Rendering & Analytics [口径联动 / Related behavior]：所有模型输出经端点约束与轻量 Adapter 归一化后写入统一 Canonical Envelope。 / All model outputs pass through endpoint constraints and lightweight Adapters into the Canonical Envelope.
-- PRE-TRIAL-01 · 在固定配置上预览核心预标注任务试跑结果 / Preview 3-Item Trial Outputs Across Core Pre-label Tasks [触发目标 / Opens]：通过试跑 3 条样本验证模型输出与 Adapter 转换是否可用。 / Use the 3-item trial to verify model output and Adapter conversion before full submission.
+- INF-ADD-01 · 为本批预标注登记推理服务 / Register an inference service for this batch [口径联动 / Related behavior]：缺少可选服务时可另行登记自定义权重或 ASR 端点并声明能力元数据。 / Register custom fine-tuned weights or ASR endpoints with capability metadata.
+- PRE-CLASSMAP-01 · 闭集视觉类别覆盖检查与映射配置表 / Closed-Set Vision Class Coverage Check & Mapping Table [触发目标 / Opens]：闭集视觉模型在 Step 02 执行类别覆盖检查与映射。 / Closed-set vision models run ontology coverage checks and class mapping in Step 02.
+- PRE-ASR-CFG-01 · 语音 ASR 动态参数配置（语种 / 热词 / 说话人分离 / 声道） / Dynamic ASR Transcription Parameters (Language / Hotwords / Diarization / Channels) [触发目标 / Opens]：ASR 模型在 Step 02 按能力元数据动态显示语种、热词与说话人分离。 / ASR models dynamically show language, hotwords, and diarization controls in Step 02.
+- PRE-TRIAL-01 · 在固定配置上预览核心预标注任务试跑结果 / Preview 3-Item Trial Outputs Across Core Pre-label Tasks [触发目标 / Opens]：通过试跑 3 条样本验证模型输出与 Adapter 转换是否可用。 / Use the 3-item trial to verify real output and Adapter conversion before full submission.
 
 ### BRW-RECIPE-01 · 使用已有预标注方案 / Use a saved pre-labeling scheme
 
@@ -18376,7 +18377,7 @@ Inspect each revision in either language. Configuration carries neither run memb
 
 **关联需求 / Related requirements**
 
-- PRE-MODEL-01 · 选择预标注模型、端点原生约束与轻量确定性 Adapter / Choose Pre-label Model, Native Endpoint Constraints & Lightweight Deterministic Adapter [上游数据 / Data source]：核对模型声明的能力。 / Check the capability declared by the model.
+- PRE-MODEL-01 · 选择预标注模型、能力元数据声明与轻量确定性 Adapter / Choose Pre-label Model, Capability Metadata Declarations & Deterministic Adapter [上游数据 / Data source]：核对模型声明的能力。 / Check the capability declared by the model.
 
 ### PG83-TRIAL · 同一小样在两次试跑中发生了什么？ / What changed between two trials on the same inputs?
 
@@ -21156,7 +21157,7 @@ Creation and submission enforce both dataset manager permission and draft-versio
 **关联需求 / Related requirements**
 
 - PRE-RUNLIST-01 · 批量预标注运行记录列表（Run-First） / Batch Pre-labeling Runs List (Run-First) [上游数据 / Data source]：由批量预标注列表页主按钮或数据浏览独立「批量预标注」按钮触发。 / Opened from the Pre-labeling list CTA or standalone Browse Pre-label button.
-- PRE-CLASSMAP-01 · 闭集视觉类别映射交互配置表 / Interactive Closed-Set Vision Class Mapping Table [触发目标 / Opens]：闭集检测/分割模型在 Step 02 提供可交互类别映射配置表。 / Closed-set vision models provide an interactive class mapping table in Step 02.
+- PRE-CLASSMAP-01 · 闭集视觉类别覆盖检查与映射配置表 / Closed-Set Vision Class Coverage Check & Mapping Table [触发目标 / Opens]：闭集检测/分割模型在 Step 02 提供可交互类别映射配置表。 / Closed-set vision models provide an interactive class mapping table in Step 02.
 - PRE-TRIAL-01 · 在固定配置上预览核心预标注任务试跑结果 / Preview 3-Item Trial Outputs Across Core Pre-label Tasks [触发目标 / Opens]：在抽屉内先试跑 3 条样本核对产出结构。 / Run the 3-item live trial inside the drawer before submitting.
 - PRE-DETAIL-01 · 单次预标注运行详情页 / Single Pre-label Run Detail Inspector [触发目标 / Opens]：提交后可从回执或列表进入单次运行详情页。 / Inspect the completed run from the receipt or list row.
 
@@ -21212,51 +21213,51 @@ Retry follows an idempotent state machine: only failed transient items re-enter 
 - PRE-STATS-ENTRY-01 · 预标注统计与 8 类主力任务标注结果分析口径 / Pre-labeling Annotation Analytics Entries & 8-Task Aggregation Rules [触发目标 / Opens]：点击右上角「查看统计分析」携带当前 Job ID 进入标注结果分析页。 / Click Annotation Analytics to inspect distributions for this Job ID.
 - PRE-TO-EVAL-01 · 用预标注结果一键新建模型评估 / New Evaluation from Pre-label Run Output [触发目标 / Opens]：点击「用此结果新建模型评估」直通预标注到评估闭环。 / Click New Evaluation from Run to bridge into Model Evaluation.
 
-### PRE-CLASSMAP-01 · 闭集视觉类别映射交互配置表 / Interactive Closed-Set Vision Class Mapping Table
+### PRE-CLASSMAP-01 · 闭集视觉类别覆盖检查与映射配置表 / Closed-Set Vision Class Coverage Check & Mapping Table
 
 表单配置 / Form field
 
-**闭集视觉类别映射配置表定位 / Closed-set vision class mapping table purpose**
+**闭集视觉类别覆盖检查与映射表定位 / Closed-set vision coverage check and mapping table purpose**
 
-在闭集视觉预标注（YOLO26-L / YOLO26-N 目标检测与 YOLO26-Seg 实例分割）的 Step 02 中，提供可交互的「模型输出 → 目标本体」映射配置表，让成员自主决定每个模型原生输出类别写入哪个目标本体类或显式忽略。
+在闭集视觉预标注（如 COCO 80 类预训练权重 YOLO26-L / YOLO26-N / YOLO26-Seg，或客户自定义微调权重）的 Step 02 中，在类别映射表上方置顶展示「类别覆盖检查」，并在下方提供可交互的「模型输出 → 目标本体」映射配置表，杜绝用户误以为 COCO 权重能检测任意场景目标。
 
-In Step 02 of closed-set vision pre-labeling (YOLO26-L, YOLO26-N, YOLO26-Seg), provide an interactive Model Output → Target Ontology mapping table so members control exactly how each native model class maps or gets skipped.
+In Step 02 of closed-set vision pre-labeling (e.g. COCO 80-class YOLO26-L / YOLO26-N / YOLO26-Seg or custom fine-tuned weights), place a Class Coverage Check directly above the interactive Model Output → Target Ontology mapping table so users never assume COCO weights detect arbitrary domain objects.
+
+**覆盖检查算法、缺失清单与两条出路 / Coverage check algorithm, missing list, and two exit paths**
+
+覆盖检查算法：读取所选模型真实声明的 `label_set[]`（如 COCO 80 类或自定义 `data.yaml`/`classes.txt` 类别表），逐项提取目标本体类别的规范化英文 token 及标准同义词表（如 `person ↔ pedestrian`、`motorcycle ↔ motorbike`、`couch ↔ sofa`）执行精确集合交集计算，输出 `coveredCount / total` 与完整未覆盖列表 `missing[]`。只要存在未覆盖类别，直接列出缺失类别名（例如工业质检集选 COCO 权重 YOLO 时列出 `划痕 scratch`、`凹坑 dent`、`污渍 stain`）并提供两条可执行出路：① 一键「改用开放词表模型（SAM 3）」切至开放词表范式；② 「在模型广场接入微调权重」直达自定义模型接入表单声明微调类别表。
+
+Coverage check algorithm: compare the model’s declared `label_set[]` (COCO 80 or custom `data.yaml`/`classes.txt` list) against every target ontology class using normalized tokens and standard synonyms (`person ↔ pedestrian`, `motorcycle ↔ motorbike`, `couch ↔ sofa`) to compute `coveredCount / total` and `missing[]`. Whenever `missing.length > 0`, list every uncovered class explicitly (e.g. `scratch`, `dent`, `stain` when running COCO YOLO on Industrial QC) with two actionable exits: (1) one-click switch to an open-vocab model (SAM 3), or (2) jump to Model Hub to register fine-tuned weights with a custom `label_set`.
 
 **同名对齐、多对一合并与显式忽略 / Exact match, many-to-one merge, and explicit ignore**
 
-左侧固定列出所选模型原生输出类别（例如检测模型输出 car、truck、bus、person、traffic_light、bicycle，分割模型输出 car、person、bus、bicycle），真实覆盖三类常见场景：同名自动对齐（car → 车辆 car）、多对一合并（truck / bus → 车辆 car）与显式忽略（bicycle → 忽略（不写入））。
+映射表左侧仅列出模型真实类别表中的类别（大词表如 COCO 80 优先展示命中类及邻近相关类，完整 80 类可在 Step 01 展开查阅），真实覆盖三类映射场景：同名自动对齐（`car → 车辆 car`）、多对一合并（`truck / bus → 车辆 car`）与显式忽略（`bicycle → 忽略（不写入）`）；顶部提供实时计数摘要与「一键同名自动匹配」重置按钮。
 
-The left column lists the model’s native output classes (e.g. car, truck, bus, person, traffic_light, bicycle for detection; car, person, bus, bicycle for segmentation), supporting exact auto-alignment, many-to-one merges (truck/bus → car), and explicit ignores (bicycle → Ignore).
+The mapping table lists real classes from `model.label_set` (prioritizing matched and companion classes for large tables like COCO 80 while keeping all 80 expandable in Step 01), supporting exact alignment (`car → car`), many-to-one merge (`truck/bus → car`), and explicit ignore (`bicycle → Ignore`), with a live summary count and Auto-match reset button.
 
-**目标本体下拉与一键同名自动匹配 / Target ontology dropdowns and one-click auto-match**
+**切换目标本体版本或模型时的自动重算 / Automatic recalculation on ontology or model switch**
 
-右侧每行提供目标本体下拉选择器，选项完整包含当前目标本体版本的全部兼容类别及「忽略（不写入）」；顶部实时显示计数摘要（如「已映射 5 / 6 类 · 忽略 1 类」）并提供「一键同名自动匹配」按钮快速重置默认映射。
+切换「目标本体版本」或推理模型（包括切换到新接入的自定义微调权重）时，系统即时重算类别覆盖率与缺失列表，并自动按新组合执行一次默认匹配，同时允许成员手动覆写任意行。
 
-Each row pairs a target ontology dropdown containing every compatible ontology class plus Ignore (Do not write). The header displays a live count summary (e.g., 5 / 6 mapped · 1 ignored) alongside an Auto-match by name reset button.
-
-**切换目标本体版本时的自动重匹配 / Automatic re-matching on ontology version switch**
-
-切换「目标本体版本」或推理模型时，系统自动按新本体重新执行一次同名与语义默认匹配，同时保留成员对任意行手动覆写映射的自由度。
-
-Switching the target ontology version or inference model automatically runs a fresh default auto-match for the new ontology while letting users manually override any row.
+Switching the target ontology version or model (including newly registered custom weights) immediately recomputes coverage and missing classes and runs a fresh default auto-match while preserving manual row overrides.
 
 **配置快照持久化与详情页回看 / Persisted mapping snapshot and detail inspection**
 
-提交批量预标注时，用户确认的类别映射摘要与逐类规则真实写入本次运行的配置快照，未映射的「忽略」类不会写入结果层，且可在运行详情页完整回看映射快照。
+提交批量预标注时，用户确认的类别映射摘要、覆盖率指标与模型 `label_set_source` 真实写入本次运行的配置快照，未映射的「忽略」类不会写入结果层，且可在运行详情页完整回看映射快照。
 
-Submitting the batch persists the confirmed class mapping rules and summary in the run snapshot, excludes ignored model classes from written outputs, and exposes the mapping snapshot in Run Detail.
+Submitting persists the confirmed class mapping rules, coverage summary, and `label_set_source` in the run snapshot, excludes ignored classes from written outputs, and exposes the mapping snapshot in Run Detail.
 
-**零映射阻断与试跑回执联动失效 / Zero-mapping guard and trial receipt invalidation**
+**0% 覆盖阻断与零映射拦截契约 / 0% coverage submission block and zero-mapping guard**
 
-若成员将全部模型输出类别均设为「忽略（不写入）」，校验会阻断试跑与提交并提示至少保留一个映射类别；修改任意行的目标类别或点击一键自动匹配都会使既有 3 条试跑回执失效，确保试跑预览与最终映射严格一致。
+提交拦截条件：① 当 `coveredCount === 0`（覆盖率为 0%，例如工业质检集选用 COCO 80 类 YOLO）时，红框告警并直接禁用「试跑」与「提交批量运行」按钮，后端提交校验同步返回 `422 MODEL_LABEL_COVERAGE_ZERO` 阻断；② 若成员手动将全部模型输出类别均设为「忽略（不写入）」，同样阻断试跑与提交；修改任意映射或切换模型立即使既有 3 条试跑回执失效。
 
-Setting every model class to Ignore blocks trial and submission with a clear validation message; editing any mapping row or running Auto-match immediately invalidates prior 3-item trial receipts.
+Submission block rules: (1) when `coveredCount === 0` (0% coverage, e.g. Industrial QC with COCO 80 YOLO), display a danger alert, disable Trial and Submit buttons, and enforce backend `422 MODEL_LABEL_COVERAGE_ZERO`; (2) setting all mapping rows to Ignore likewise blocks trial and submission; editing any mapping or switching models invalidates prior 3-item trial receipts.
 
-**闭集模型契约与边界校验 / Closed-set contract and edge validation**
+**竞品分层依据与闭集边界校验 / 3-layer competitor benchmark and closed-set edge validation**
 
-闭集视觉模型配置区仅呈现类别映射与置信度阈值，不包含自然语言 Prompt 框；若目标本体版本在配置后发生归档或类目删除，提交校验立即拦截并提示重新匹配目标本体，防止写入悬空 ontology_class_id。
+竞品分层依据与边界校验：① 官方文档已证实：Labelbox Model Foundry 在选择预训练模型后提供模型原生类别到项目本体的映射界面与置信度阈值；Roboflow 推荐先用开放词表基础大模型按文字提示冷启动标注，再微调小模型部署。② 公开信息推论：若系统不在选型阶段做本体覆盖检查，客户在专有工业/货架场景误跑 COCO 权重只会产出 0 框或误检，浪费算力且破坏信任。③ Tars 方案：结合模型能力元数据执行前置覆盖检查与 0% 拦截，并将两条出路（开放词表 / 接入微调权重）直接嵌入 Step 02；若目标本体版本在配置后被归档或删除类目，提交校验同样拦截防止悬空 `ontology_class_id`。
 
-Closed-set vision models expose only class mapping and confidence controls with zero free-text Prompt box; if the target ontology version is archived or a class is removed before submission, pre-commit validation blocks and requires re-matching to prevent dangling ontology_class_id references.
+Competitor benchmark & edge checks: (1) Confirmed in official docs: Labelbox Model Foundry maps native model classes to project ontology with confidence thresholds; Roboflow pairs open-vocab text-prompted auto-labeling with fine-tuned small models. (2) Public-info inference: omitting upfront coverage checks lets users waste compute running COCO weights on custom industrial/retail ontologies with zero useful hits. (3) Tars design: enforce upfront coverage checks with 0% blocking and inline exits (open-vocab switch / custom weights onboarding), and re-verify target ontology validity at commit time to prevent dangling `ontology_class_id` references.
 
 **关联需求 / Related requirements**
 
@@ -21905,24 +21906,24 @@ Validates term count and length against endpoint limits; editing terms or thresh
 - PRE-CREATE-01 · 新建预标注任务独立抽屉与按模型范式动态配置 / Standalone Pre-label Drawer & Model-Paradigm Dynamic Config [口径联动 / Related behavior]：属于 5 范式预标注动态配置 / Part of 5-paradigm pre-labeling form
 - PRE-TRIAL-01 · 在固定配置上预览核心预标注任务试跑结果 / Preview 3-Item Trial Outputs Across Core Pre-label Tasks [口径联动 / Related behavior]：词表变更后须重新试跑验证 / Changes invalidate prior trial
 
-### PRE-ASR-CFG-01 · 语音 ASR 转写参数配置（语种 / 时间戳 / 说话人分离） / ASR Transcription Parameters (Language / Timestamps / Diarization)
+### PRE-ASR-CFG-01 · 语音 ASR 动态参数配置（语种 / 热词 / 说话人分离 / 声道） / Dynamic ASR Transcription Parameters (Language / Hotwords / Diarization / Channels)
 
 表单配置 / Form field
 
 
-当预标注任务类型为语音转写（ASR）时动态展示纯结构化音频推理参数：语种识别（`auto` 或指定语种）、时间戳粒度（句段级 / 词级）与说话人分离（Diarization）开关，绝不展示无关的大语言模型 System Prompt。
+当预标注任务类型为语音转写（ASR）时，Step 01 模型候选直接读取模型广场同一注册表（`paraformer-v2`、`whisper-large-v3-turbo`、`qwen3-asr`、`deepgram-nova-3` 及已接入自定义 ASR 端点），确保「模型目录」「已接入模型服务」与预标注下拉三处模型标识与能力声明完全一致。Step 02 严格依据所选模型的能力元数据动态渲染音频参数，不支持的能力项绝不显示假开关：① 语种下拉列表由 `model.languages[]` 动态生成，仅当 `auto_language_detect = true` 时才包含「自动识别 (Auto)」选项（例如 `whisper-large-v3-turbo` 支持 99 语种含 Auto，`paraformer-v2` 须按 `language_hints` 指定中文/中英混说/英文/粤语/日语/韩语，不含 Auto）；② 说话人分离（Diarization）复选框仅在 `model.diarization = true` 时出现（`paraformer-v2` 与 `deepgram-nova-3` 显示，原生无说话人分离的 `whisper-large-v3-turbo` 与核心 `qwen3-asr` 隐藏）；③ 热词 / 专有名词多行输入框仅在 `hotwords_max > 0` 时出现，实时计数并拦截超出上限的提交；④ 时间戳粒度与声道处理策略保留，标注模型原生多声道（`multichannel = true`）或平台拆轨并行转写。
 
-Dynamically presents structured audio inference settings for ASR runs—language detection, timestamp granularity (segment/word), and diarization toggle—with zero irrelevant LLM prompt inputs.
+For ASR pre-labeling, Step 01 model choices read directly from the unified Model Hub registry (`paraformer-v2`, `whisper-large-v3-turbo`, `qwen3-asr`, `deepgram-nova-3`, plus custom connected ASR endpoints) so Model Catalog, Connected Endpoints, and Pre-labeling share identical model IDs and capability metadata. Step 02 dynamically renders parameters strictly from model capability metadata—never showing fake toggles: (1) Language dropdown populates from `model.languages[]`, prepending Auto Detect only when `auto_language_detect = true` (`whisper-large-v3-turbo` offers Auto + 99 languages; `paraformer-v2` requires `language_hints`); (2) Speaker Diarization checkbox appears only when `model.diarization = true` (shown for `paraformer-v2` and `deepgram-nova-3`; hidden for native `whisper-large-v3-turbo` and core `qwen3-asr`); (3) Hotwords/Keyterms multiline textarea appears only when `hotwords_max > 0` with live count enforcement; (4) Timestamp granularity and channel policy distinguish native `multichannel` models from platform demux.
 
 
-所有参数序列化写入预标注运行快照（`asr_config`），与试跑签名联动；推理结果经确定性 Adapter 统一归一化为标准 `transcript` Canonical Envelope 写入独立修订层。
+竞品对标与分层依据：① 官方文档已证实：OpenAI `whisper-large-v3-turbo` 支持约 99 种语种与自动语种检测，按 30 秒片段预测单一主语种（快速中英混说为公认弱项，设为 `code_switching = false`），原生不提供说话人分离（需搭配 pyannote/WhisperX），默认将多声道混音为单声道，可通过约 224 tokens 的 `initial_prompt` 注入有限专词；阿里云 DashScope `paraformer-v2` 覆盖中文/方言、英文、日语、韩语及中英混说，通过 `language_hints` 指定语种，支持 `diarization_enabled` 说话人分离与 `vocabulary_id` 自定义热词表；`Qwen3-ASR` 核心模型支持 52 种语种与方言、自动语种识别、原生混说与上下文热词，但核心模型不含原生说话人分离；Deepgram `nova-3` 支持 45+ 语种、Multilingual 混说、原生 `multichannel`（最多 20 声道）、`diarize_model` 说话人分离与每请求最多 100 条 `keyterm`。② 公开信息推论：若前端对所有 ASR 模型渲染统一静态开关或维护两套不一致模型名，会导致用户勾选无效开关或无法与模型广场核对同一端点。③ Tars 方案：统一模型注册表与 `capabilityMeta`（`languages[]`、`auto_language_detect`、`code_switching`、`diarization`、`multichannel`、`hotwords_max`），驱动模型广场卡片、Step 01 能力声明与 Step 02 动态表单，并将 `language` 与 `detected_language` 写入 `asr_config` 与标准 `transcript` 输出外壳。
 
-Persists parameters into the run snapshot (`asr_config`) tied to the trial signature; outputs normalize via deterministic Adapter into the canonical `transcript` envelope.
+Competitor benchmark (3-layer evidence): (1) Confirmed in official docs: OpenAI `whisper-large-v3-turbo` covers ~99 languages with auto-detect, predicts one primary language per 30s chunk (rapid ZH/EN code-switching is a known weakness, marked `code_switching = false`), lacks native diarization, downmixes multi-channel audio to mono, and accepts ~224-token `initial_prompt`; Alibaba DashScope `paraformer-v2` covers Mandarin/dialects, English, Japanese, Korean, and ZH/EN code-switching via `language_hints`, with `diarization_enabled` and `vocabulary_id` hotwords; core `Qwen3-ASR` covers 52 languages/dialects, auto language ID, native code-switching, and contextual hotwords without native diarization; Deepgram `nova-3` supports 45+ languages, Multilingual code-switching, native `multichannel` (up to 20 channels), `diarize_model`, and up to 100 `keyterm` prompts per request. (2) Public-info inference: static ASR controls or divergent model lists between Model Hub and Pre-labeling cause silent no-op switches and user confusion. (3) Tars design: unify the registry and `capabilityMeta` across Model Hub, Step 01 declarations, and Step 02 dynamic controls, recording both `language` and `detected_language` in `asr_config` and canonical `transcript` output.
 
 **关联需求 / Related requirements**
 
 - PRE-ASR-CHANNEL-01 · 多声道音频声道处理策略与后端解复用（Demux） / Multi-Channel Audio Handling Policy & Backend Demux [口径联动 / Related behavior]：与多声道处理策略协同生效 / Works alongside multi-channel policy
-- PRE-CREATE-01 · 新建预标注任务独立抽屉与按模型范式动态配置 / Standalone Pre-label Drawer & Model-Paradigm Dynamic Config [口径联动 / Related behavior]：隶属 ASR 范式配置表单 / Part of ASR paradigm setup
+- PRE-MODEL-01 · 选择预标注模型、能力元数据声明与轻量确定性 Adapter / Choose Pre-label Model, Capability Metadata Declarations & Deterministic Adapter [上游数据 / Data source]：由所选 ASR 模型的能力元数据驱动动态显隐 / Driven dynamically by selected ASR model capability metadata
 
 ### PRE-ASR-CHANNEL-01 · 多声道音频声道处理策略与后端解复用（Demux） / Multi-Channel Audio Handling Policy & Backend Demux
 
@@ -21940,7 +21941,7 @@ Mono inputs (`channels=1`) pass through gracefully without error; changing the p
 
 **关联需求 / Related requirements**
 
-- PRE-ASR-CFG-01 · 语音 ASR 转写参数配置（语种 / 时间戳 / 说话人分离） / ASR Transcription Parameters (Language / Timestamps / Diarization) [口径联动 / Related behavior]：隶属 ASR 预标注 Step 02 参数组 / Part of ASR Step 02 settings
+- PRE-ASR-CFG-01 · 语音 ASR 动态参数配置（语种 / 热词 / 说话人分离 / 声道） / Dynamic ASR Transcription Parameters (Language / Hotwords / Diarization / Channels) [口径联动 / Related behavior]：隶属 ASR 预标注 Step 02 参数组 / Part of ASR Step 02 settings
 - VWR-AUDIO-01 · 多声道音频查看器（双轨波形、声道筛选与逐字核对） / Multi-Channel Audio Viewer (Track Strip, Channel Filter & Transcript Diff) [口径联动 / Related behavior]：转写分段声道标签在音频查看器中按轨渲染 / Segment channel tags render per-track in Audio Viewer
 
 ### RUN-ATTR-01 · 标注属性与覆盖率交叉统计 / Annotation Attributes & Coverage Cross-Stats
@@ -23795,7 +23796,7 @@ Under On-Prem strict no-egress, displays approved private LAN endpoints only and
 
 **关联需求 / Related requirements**
 
-- MOD-CARD-01 · 打开模型详情与单条试用 Playground / Open model details and single-sample Playground [触发目标 / Opens]：点击模型卡片进入参数详情与单条试用台。 / Model cards open specifications and the single-sample playground.
+- MOD-CARD-01 · 模型卡片能力声明、模型详情与单条试用 Playground / Model Card Capability Declarations, Details & Single-Sample Playground [触发目标 / Opens]：点击模型卡片进入参数详情与单条试用台。 / Model cards open specifications and the single-sample playground.
 
 ### MOD-FIND-01 · 在模型目录中搜索 / Search the model catalog
 
@@ -23818,7 +23819,7 @@ Within the selected industry and general-purpose models, match a case-insensitiv
 
 **关联需求 / Related requirements**
 
-- MOD-CARD-01 · 打开模型详情与单条试用 Playground / Open model details and single-sample Playground [触发目标 / Opens]：结果中的模型卡按标识进入详情，不以搜索字符串代替模型标识。 / Open a matching card by model ID rather than passing the search string as the model identifier.
+- MOD-CARD-01 · 模型卡片能力声明、模型详情与单条试用 Playground / Model Card Capability Declarations, Details & Single-Sample Playground [触发目标 / Opens]：结果中的模型卡按标识进入详情，不以搜索字符串代替模型标识。 / Open a matching card by model ID rather than passing the search string as the model identifier.
 
 ### MOD-COST-01 · 按模型成本档位筛选 / Filter by model cost tier
 
@@ -23887,30 +23888,31 @@ Model.on is the current boolean enablement flag. Match true or false exactly. Wi
 
 **关联需求 / Related requirements**
 
-- MOD-CARD-01 · 打开模型详情与单条试用 Playground / Open model details and single-sample Playground [口径联动 / Related behavior]：用户可打开停用项查看详情；使用权限与目录可见性仍是两件事。 / A disabled card remains inspectable; catalog visibility is distinct from permission to run it.
+- MOD-CARD-01 · 模型卡片能力声明、模型详情与单条试用 Playground / Model Card Capability Declarations, Details & Single-Sample Playground [口径联动 / Related behavior]：用户可打开停用项查看详情；使用权限与目录可见性仍是两件事。 / A disabled card remains inspectable; catalog visibility is distinct from permission to run it.
 
-### MOD-CARD-01 · 打开模型详情与单条试用 Playground / Open model details and single-sample Playground
+### MOD-CARD-01 · 模型卡片能力声明、模型详情与单条试用 Playground / Model Card Capability Declarations, Details & Single-Sample Playground
 
 入口动作 / Entry action
 
 
-在模型广场统一查看已接入的外部 API（BYOK）与内网私有推理端点，比较支持任务与协议能力，并打开单条试用 Playground 核对输入输出结构。
+在模型广场卡片与详情页直接呈现用户选型所需的客观能力声明：闭集视觉模型标明类别表来源（如 `COCO 80 类` 或 `自定义权重 · N 类`，详情可展开查看完整类别）与适用场景；开放词表模型标明「按文字类别检测，不需要训练」；ASR 模型标明支持语种数量/列表、自动识语种、中英混说、说话人分离、多声道与热词上限；文本/多模态模型标明支持语种。
 
-Inspect connected external BYOK APIs and private intranet endpoints in Model Hub, compare supported tasks, and open the single-sample Playground to verify input/output shapes.
-
-
-整张卡片是一个入口。点击或按 Enter 后按模型标识进入详情，顶部提供「编辑接入配置」与「测试连通」操作，下方保留单条试用 Playground 与能力规格；其中演示内置样例仅帮助研发直观理解交互形态，不作为真实后端托管推理开发项。
-
-Activate the card by click or Enter to open model details with Edit Endpoint and Test Connectivity controls alongside the single-sample Playground and specs. Built-in demo fixtures illustrate the workflow for engineering clarity and are not a managed inference hosting requirement.
+Model Hub cards and details surface objective capability metadata needed for selection: closed-set vision shows label-set source (e.g. `COCO 80 classes` or `Custom weights · N classes`, expandable in details) and suitable scenarios; open-vocab models state "Detects by text labels — no training required"; ASR models show supported languages, auto language detection, code-switching, diarization, multichannel, and hotword limits; text/multimodal models show supported languages.
 
 
-模型广场统一承接工作空间内的外部 API Key（BYOK）与自建私有推理 Endpoint 接入管理，在同一页面完成新增/编辑连接、设为默认模型、连通探测与单条试用，直接复用客户自有算力或商业模型配额。
+整张卡片是一个入口。点击或按 Enter 后按模型标识进入详情，顶部提供「编辑与测试连接」与启停切换，下方展示完整能力声明区、单条试用 Playground 与端点规格；其中演示内置样例仅帮助研发直观理解交互形态，不作为真实后端托管推理开发项。
 
-Model Hub unifies external BYOK API keys and self-hosted private inference endpoints in one view—supporting endpoint configuration, default routing, connectivity probes, and single-sample trials directly against customer compute or provider keys.
+Activate the card by click or Enter to open model details with Edit & Test and enable/disable controls alongside the full capability panel, single-sample Playground, and endpoint specs. Built-in demo fixtures illustrate the workflow for engineering clarity and are not a managed inference hosting requirement.
+
+
+模型广场统一承接工作空间内的外部 API Key（BYOK）与自建私有推理 Endpoint 接入管理，保持每类主力任务 2–4 个精简主流模型清单，通过结构化 `capabilityMeta` 与批量预标注 Step 01/02 联动生效。
+
+Model Hub unifies external BYOK API keys and self-hosted private inference endpoints while keeping each task curated to 2–4 mainstream models, sharing structured `capabilityMeta` with Batch Pre-labeling Steps 01 and 02.
 
 **关联需求 / Related requirements**
 
 - MOD-FIND-01 · 在模型目录中搜索 / Search the model catalog [上游数据 / Data source]：可通过搜索与筛选快速定位已接入的模型卡片。 / Use catalog search and filters to locate connected model cards.
+- MDL-CAPS-01 · 声明模型能力元数据（类别表 / ASR 语种与能力 / 文本语种） / Declare Model Capability Metadata (Label Set / ASR Capabilities / Text Languages) [口径联动 / Related behavior]：自定义模型接入表单填写的能力声明直接同步至卡片与详情。 / Capability metadata entered in Model Connect syncs directly to cards and details.
 
 ### MOD-ZONE-01 · 部署区域筛选 / Deployment region filter
 
@@ -23933,7 +23935,7 @@ ModelEndpoint.region (string) identifies the configured deployment. Group US-Eas
 
 **关联需求 / Related requirements**
 
-- MOD-CARD-01 · 打开模型详情与单条试用 Playground / Open model details and single-sample Playground [口径联动 / Related behavior]：筛选只缩小候选；用户仍要在卡片上确认该具体服务与区域。 / Filtering narrows candidates; each card identifies the actual service and region.
+- MOD-CARD-01 · 模型卡片能力声明、模型详情与单条试用 Playground / Model Card Capability Declarations, Details & Single-Sample Playground [口径联动 / Related behavior]：筛选只缩小候选；用户仍要在卡片上确认该具体服务与区域。 / Filtering narrows candidates; each card identifies the actual service and region.
 
 ### MOD-ADD-01 · 打开模型接入表单 / Start connecting a model
 
@@ -23951,7 +23953,7 @@ Connect Model opens a new connection form offering commercial APIs, private endp
 
 **关联需求 / Related requirements**
 
-- MOD-CARD-01 · 打开模型详情与单条试用 Playground / Open model details and single-sample Playground [口径联动 / Related behavior]：成功登记的模型应能按唯一标识从目录进入详情。 / A successfully registered model should be addressable by its unique ID in the catalog.
+- MOD-CARD-01 · 模型卡片能力声明、模型详情与单条试用 Playground / Model Card Capability Declarations, Details & Single-Sample Playground [口径联动 / Related behavior]：成功登记的模型应能按唯一标识从目录进入详情。 / A successfully registered model should be addressable by its unique ID in the catalog.
 
 ### MOD-INT-01 · 打开模型服务集成管理 / Open model service integrations
 
@@ -24038,7 +24040,7 @@ Model.id is the unique string key of a selectable catalog model. Use it for deta
 
 **关联需求 / Related requirements**
 
-- MOD-CARD-01 · 打开模型详情与单条试用 Playground / Open model details and single-sample Playground [口径联动 / Related behavior]：打开模型详情时携带的就是卡片标题中的标识。 / The card opens details using exactly the identifier shown in its title.
+- MOD-CARD-01 · 模型卡片能力声明、模型详情与单条试用 Playground / Model Card Capability Declarations, Details & Single-Sample Playground [口径联动 / Related behavior]：打开模型详情时携带的就是卡片标题中的标识。 / The card opens details using exactly the identifier shown in its title.
 
 ### MOD-ORIGIN-01 · 模型服务来源 / Model service origin
 
@@ -24169,7 +24171,7 @@ Back clears the selected model and returns to the list. It neither submits a tri
 
 **关联需求 / Related requirements**
 
-- MOD-CARD-01 · 打开模型详情与单条试用 Playground / Open model details and single-sample Playground [口径联动 / Related behavior]：返回后可重新选择另一张卡片比较模型。 / The list allows selecting a different model card for comparison.
+- MOD-CARD-01 · 模型卡片能力声明、模型详情与单条试用 Playground / Model Card Capability Declarations, Details & Single-Sample Playground [口径联动 / Related behavior]：返回后可重新选择另一张卡片比较模型。 / The list allows selecting a different model card for comparison.
 
 ### MOD-DETAIL-01 · 打开单模型在线试用 / Open the model playground
 
@@ -24539,7 +24541,7 @@ Keep the options mutually exclusive. Preserve the query, industry, cost, regiona
 
 **关联需求 / Related requirements**
 
-- MOD-CARD-01 · 打开模型详情与单条试用 Playground / Open model details and single-sample Playground [口径联动 / Related behavior]：两种布局打开同一注册记录，不能因重排而选错端点。 / Both layouts must open the same registry record regardless of order.
+- MOD-CARD-01 · 模型卡片能力声明、模型详情与单条试用 Playground / Model Card Capability Declarations, Details & Single-Sample Playground [口径联动 / Related behavior]：两种布局打开同一注册记录，不能因重排而选错端点。 / Both layouts must open the same registry record regardless of order.
 
 ### MDL-SECTOR-02 · 模型登记的适用行业 / Registered model industry
 
@@ -25270,23 +25272,24 @@ A truncated response, an acknowledgment ID alone or unfinished work is neither a
 
 - MDL-SAMPLE-02 · 核对最小响应 / Check the minimal response [口径联动 / Related behavior]：收到完整回包后再校验。 / Validate the complete response.
 
-### MDL-CAPS-01 · 核对声明能力与高级配置 / Review capabilities and advanced settings
+### MDL-CAPS-01 · 声明模型能力元数据（类别表 / ASR 语种与能力 / 文本语种） / Declare Model Capability Metadata (Label Set / ASR Capabilities / Text Languages)
 
 入口动作 / Entry action
 
 
-先看服务商和模型 ID 对应的能力。目录未收录时，在空间接入表单按服务说明声明；预标注内的登记表只读。
+先按服务商和 Model ID 匹配内置能力目录；接入自定义微调权重或私有端点时，按所选标准任务补充结构化能力元数据：① 勾选「目标检测 / 图像视频分割」时选择「闭集固定类别」或「开放词表」，闭集须粘贴类别列表或上传 `data.yaml` / `classes.txt` 自动解析为 `label_set[]`（至少 1 类）并生成 `label_set_source = "自定义权重 · N 类"`；② 勾选「语音识别 (ASR)」时勾选支持语种 `languages[]`（至少 1 种）以及 `auto_language_detect`、`code_switching`、`diarization`、`multichannel` 能力项并填写 `hotwords_max` 上限；③ 勾选「文本生成 / 多模态理解」时勾选支持语种 `languages[]`。
 
-Review capabilities for the provider and model ID. For an unlisted model, declare capabilities in the workspace form using service documentation. Dataset registration is read-only for capabilities.
+Match built-in catalog metadata by provider and Model ID first; for custom fine-tuned weights or private endpoints, declare structured capability metadata per selected task: (1) Detection/Segmentation chooses Closed-Set or Open-Vocab—Closed-Set requires pasting classes or uploading `data.yaml`/`classes.txt` parsed into `label_set[]` (≥ 1 class) with `label_set_source = "Custom weights · N classes"`; (2) ASR requires ≥ 1 language in `languages[]` plus `auto_language_detect`, `code_switching`, `diarization`, `multichannel`, and `hotwords_max`; (3) Text/Multimodal selects supported `languages[]`.
 
 
-展开或收起不改变已填值和测试状态。修改实际配置后重新测试。
+上述元数据持久化在模型注册记录的 `capabilityMeta` 中，作为模型广场卡片/详情展示、批量预标注 Step 02 闭集类别覆盖检查与 ASR 动态参数显隐的单一事实来源；修改能力声明后旧连接测试自动失效，须重测通过后保存。
 
-Expanding or collapsing keeps values and test status. Retest after a configuration change.
+Persisted in `capabilityMeta` on the model registry record as the single source of truth for Model Hub cards/details, Step 02 closed-set ontology coverage checks, and dynamic ASR parameter rendering. Changing capability declarations invalidates prior connectivity checks and requires retesting before save.
 
 **关联需求 / Related requirements**
 
-- MDL-CAPS-02 · 核对或声明连接支持的任务集合 / Review or declare supported endpoint tasks [触发目标 / Opens]：核对完整集合。 / Check the complete set.
+- MDL-CAPS-02 · 核对或声明连接支持的任务集合 / Review or declare supported endpoint tasks [触发目标 / Opens]：核对完整能力集合。 / Check the complete capability set.
+- PRE-MODEL-01 · 选择预标注模型、能力元数据声明与轻量确定性 Adapter / Choose Pre-label Model, Capability Metadata Declarations & Deterministic Adapter [口径联动 / Related behavior]：预标注选型与 Step 02 参数显隐直接读取此处声明的能力元数据。 / Pre-labeling selection and Step 02 controls consume these capability declarations directly.
 
 ### MDL-CAPS-03 · 检查任务接受的输入 / Check inputs accepted by a task
 
@@ -25304,7 +25307,7 @@ Match strings as text. Detection requires images and boxes; timed transcription 
 
 **关联需求 / Related requirements**
 
-- PRE-MODEL-01 · 选择预标注模型、端点原生约束与轻量确定性 Adapter / Choose Pre-label Model, Native Endpoint Constraints & Lightweight Deterministic Adapter [触发目标 / Opens]：按输入筛选模型。 / Filter models by input.
+- PRE-MODEL-01 · 选择预标注模型、能力元数据声明与轻量确定性 Adapter / Choose Pre-label Model, Capability Metadata Declarations & Deterministic Adapter [触发目标 / Opens]：按输入筛选模型。 / Filter models by input.
 
 ### MDL-SAMPLE-01 · 自动生成最小检查请求 / Generate a minimal check request
 
@@ -25628,805 +25631,26 @@ Reads strictly from the active committed connection revision rather than an unve
 
 - MDL-RECONFIG-01 · 编辑模型端点配置与乐观锁并发控制 / Edit Model Endpoint Configuration with CAS Concurrency [口径联动 / Related behavior]：调整实际推理地址需进入端点编辑并通过探活验证 / Updating the endpoint requires editing and probe validation
 
-## 存储管理（33）
+## 集成管理（111）
 
-### SHL-NAV-04 · 进入空间存储管理 / Open workspace storage
-
-入口动作 / Entry action
-
-
-面向空间 Owner 管理企业对象存储桶授权与空间托管存储只读用量：云版与私有化均支持 5 类对象存储服务商（含 S3 兼容 MinIO / Ceph RGW 与专有云 VPC 内网端点），配合不出域 Endpoint 校验。
-
-Available to workspace Owners to manage enterprise object-storage bucket authorizations and read-only managed storage usage across 5 providers in both Cloud and On-Prem VPC environments with no-egress endpoint validation.
-
-
-通过校验的对象存储连接自动同步至「从对象存储导入」与导出中心「对象存储直推」的可选连接列表，实现存储管理与数据接入、交付无缝互通。
-
-Verified object-storage connections sync automatically to both Import object-storage intake and Export direct push.
-
-**关联需求 / Related requirements**
-
-- STG-PAGE-01 · 对象存储桶授权与连通性配置 / Object Storage Bucket Authorization & Connectivity [触发目标 / Opens]：进入对象存储桶授权与托管存储只读用量管理页。 / Opens object-storage bucket authorization and read-only managed storage usage.
-
-### STR-TAB-01 · 浏览平台存储桶 / Browse managed buckets
+### SHL-NAV-05 · 打开集成管理（统一数据源与对象存储） / Open Integrations (Unified Data Sources & Object Storage)
 
 入口动作 / Entry action
 
 
-检查工作空间可用的物理保存位置，核对区域、容量和状态后再选择文件目录。
+集中管理客户对象存储（AWS S3 / GCS / Azure Blob / 阿里云 OSS / 私有化 MinIO 与 Ceph）、SQL 数仓、Hugging Face 数据集仓库以及 OAuth API 访问凭证，不再单独设立重复的「存储管理」导航项。对象存储连接保留原连接 ID、授权路径前缀、读写能力、引用保护以及新增、测试连通、查看详情、编辑、停用与删除全套能力。
 
-Inspect available storage locations and compare regions, capacity and status before entering an object directory.
+Centralizes customer object storage (AWS S3, GCS, Azure Blob, Aliyun OSS, and On-Prem MinIO/Ceph), SQL warehouses, Hugging Face dataset hubs, and OAuth API credentials—eliminating the duplicate standalone Storage navigation entry while preserving connection IDs, authorized prefixes, read/write capabilities, reference-count guards, and full Add/Test/View/Edit/Delete lifecycle.
 
 
-切换到桶清单，按当前可见范围展示；仅浏览此页不设置数据集默认桶，也不开始上传。
+On-Prem 严格不出域模式下自动置顶内网 S3 兼容存储池（MinIO / Ceph）与内网数据库，并将外部公网连接折叠至下方受控区块；历史书签 `#storage` 与 `#storage?screen=buckets` 自动兼容重定向至此页的「数据源 → 对象存储」视图。
 
-Open the bucket directory within current visibility grants. Browsing does not bind a dataset or initiate an upload.
-
-**关联需求 / Related requirements**
-
-- STR-BUCKET-01 · 打开存储桶目录 / Open a bucket directory [触发目标 / Opens]：选择桶名称才进入该桶内的对象目录。 / Selecting a name opens the object directory for that bucket.
-
-### STR-TAB-02 · 查看工作空间存储用量 / Inspect workspace storage usage
-
-入口动作 / Entry action
-
-
-从单桶管理转到空间汇总，查看文件、结构化内容和临时占用分别消耗了多少容量。
-
-Move from individual buckets to workspace totals for files, structured content and temporary storage.
-
-
-切换后展示空间统计口径和明细，不因刚查看某个桶而只统计该桶，也不改变配额。
-
-Display workspace-scoped usage and breakdowns. A previously inspected bucket does not limit the totals, and viewing usage does not change quota.
-
-**关联需求 / Related requirements**
-
-
-### STR-REGION-01 · 按实际存储区域找桶 / Filter buckets by physical region
-
-筛选与视图 / Filter or view
-
-
-寻找符合数据驻留要求的保存位置，检查指定区域内仍有哪些桶可供使用。
-
-Find locations meeting residency requirements and inspect the buckets in a chosen region.
-
-
-默认全部区域，只列工作空间已开通区域；与状态筛选同时生效。切换筛选不迁移文件，不修改桶的区域。
-
-Default to all available regions and intersect with the state filter. Changing the filter does not migrate objects or reconfigure a bucket’s region.
-
-**关联需求 / Related requirements**
-
-- STR-BUCKET-02 · 桶的物理云区域 / Bucket storage region [上游数据 / Data source]：筛选值必须与桶登记的物理区域一致。 / Filter against each bucket’s registered physical region.
-
-### STR-STATUS-01 · 按存储桶状态筛选 / Filter bucket operating state
-
-筛选与视图 / Filter or view
-
-
-区分可继续写入的位置、已满配额和被管理员停用的桶。
-
-Separate available destinations from buckets at quota and administratively disabled locations.
-
-
-全部状态展示本区域所有可见桶；单选可用、配额已满或已停用后按状态精确匹配，不改变桶或使用中的数据集。
-
-All states includes every visible bucket in the region. Match available, quota-full or disabled states exactly without changing destinations or existing datasets.
-
-**关联需求 / Related requirements**
-
-- STR-BUCKET-04 · 存储桶写入状态 / Bucket availability for writes [上游数据 / Data source]：状态列解释该桶为何出现在筛选结果中。 / The state shown on a bucket explains its inclusion in the filtered list.
-
-### STR-BUCKET-01 · 打开存储桶目录 / Open a bucket directory
-
-入口动作 / Entry action
-
-
-从工作空间桶清单打开指定桶，查看其资源、路径和关联数据集。
-
-Navigate from the workspace bucket list into a specific bucket to inspect objects, paths and dataset associations.
-
-
-点击名称或行内详情均打开同一桶。名称旁标明是否为默认位置；查看详情本身不改变默认值和写入权限。
-
-The name and Details action open the same bucket. Mark the default separately; opening a directory never grants writes or changes the default.
-
-**关联需求 / Related requirements**
-
-
-### STR-BUCKET-02 · 桶的物理云区域 / Bucket storage region
-
-指标与展示 / Metric
-
-
-在选择数据保存位置前核对对象实际驻留的云区域，不以当前用户地理位置代替。
-
-Inspect the physical storage region before choosing a destination, independently of the reader’s location.
-
-
-展示具体区域名称，只读；同一桶从不同页面打开时区域保持一致。
-
-Show the specific region as a read-only value and keep it consistent across catalog and detail views.
-
-
-读取桶创建时固定的区域标识；数据集绑定桶后随该桶确定保存区域，不从账户的默认区域动态推断。
-
-Read the immutable region identifier set at bucket creation. A bound dataset inherits that location rather than dynamically following an account preference.
-
-**关联需求 / Related requirements**
-
-
-### STR-BUCKET-03 · 桶可见性策略 / Bucket visibility policy
-
-指标与展示 / Metric
-
-
-核对谁可以发现和使用此桶，避免把目录可见误认为文件已公开。
-
-See the bucket discovery policy without mistaking directory visibility for public object access.
-
-
-显示当前生效策略；只读列表不直接授予权限。访问具体对象仍需通过对象和数据集授权检查。
-
-Display the effective policy without granting access from the list. Reading an object still requires applicable object and dataset permissions.
-
-
-使用桶级 visibility，而非关联数据集的分享范围；调整桶可见性后刷新此列，不改写数据集分享设置。
-
-Read bucket visibility separately from dataset sharing. Refresh this column after policy changes without rewriting associated dataset grants.
-
-**关联需求 / Related requirements**
-
-
-### STR-BUCKET-04 · 存储桶写入状态 / Bucket availability for writes
-
-指标与展示 / Metric
-
-
-判断该保存位置可否接受新绑定和新对象，区分容量阻断与人工停用。
-
-Determine whether the destination accepts new bindings and objects, distinguishing capacity restrictions from administrative suspension.
-
-
-使用文字区分可用、配额已满和已停用。历史资源仍应按其访问策略查看，不能仅因停写就标记丢失。
-
-Distinguish available, quota-full and disabled by text. Existing resources retain their own read policy; suspension alone is not data loss.
-
-
-读取当前桶状态；创建绑定或上传时重新检查状态与可用配额，不能依靠列表上一次刷新的标记授权写入。
-
-Read the current bucket state. Recheck state and capacity on binding or upload instead of authorizing a write from a cached list badge.
-
-**关联需求 / Related requirements**
-
-- STR-STATUS-01 · 按存储桶状态筛选 / Filter bucket operating state [口径联动 / Related behavior]：单状态筛选以这一生效状态匹配。 / State filters match the effective value displayed here.
-
-### STR-BUCKET-05 · 桶关联的数据集数 / Datasets associated with this bucket
-
-指标与展示 / Metric
-
-
-估计调整桶权限或停用时可能涉及多少数据集，不以文件数替代引用数。
-
-Gauge the number of datasets affected by bucket access changes without substituting object count for references.
-
-
-显示已知数量，零表示没有引用；统计未知时显示横线。打开详情后仍只展示当前用户有权读取的资产。
-
-Show the known count, including zero for no references, and a dash when unavailable. Detail links remain restricted by dataset read permissions.
-
-
-按桶与数据集的有效绑定统计不同数据集标识。同一数据集中的多个版本、子集或对象不重复增加该数。
-
-Count distinct dataset identifiers with active bindings to the bucket. Multiple versions, subsets or objects from one collection do not increase it.
-
-**关联需求 / Related requirements**
-
-- STR-BUCKET-01 · 打开存储桶目录 / Open a bucket directory [触发目标 / Opens]：进入该桶详情后可进一步核对关联资产。 / Opening bucket details allows inspection of associated assets.
-
-### STR-BUCKET-06 · 桶统计快照时间 / Bucket statistics timestamp
-
-指标与展示 / Metric
-
-
-判断容量和文件量有多新，避免误把上一次统计结果当成实时值。
-
-Assess the freshness of capacity and object counts instead of mistaking a prior snapshot for live totals.
-
-
-与同次统计的容量和数量同行显示；未完成统计时不应以当前页面打开时间代替。
-
-Display alongside capacity and count from the same snapshot. Do not substitute the page-open time when no measurement is available.
-
-
-读取桶用量快照的采集时间；与对象上传时间、桶创建时间分别维护。收集新快照后同时刷新统计值与时间。
-
-Read the usage snapshot’s collection time, separate from upload and bucket creation dates. Refresh counts and timestamp together after collection.
-
-**关联需求 / Related requirements**
-
-
-### STR-OBJECT-11 · 对象在桶中的位置 / Object location within the bucket
-
-指标与展示 / Metric
-
-
-帮助使用者确认详情对应的确切文件，区分不同目录下的同名对象。
-
-Identify the exact file under inspection, distinguishing objects with the same name in different folders.
-
-
-显示含桶名、当前目录和文件名的完整位置；位置不是公开下载链接，也不应包含访问密钥。
-
-Show the bucket, current directory and object name. The location is not a public download link and must not include credentials.
-
-
-由所选桶和对象键组成，根目录对象不插入空路径段。
-
-Combine the selected bucket with its object key, omitting an empty directory segment for root objects.
-
-**关联需求 / Related requirements**
-
-
-### STR-OBJECT-12 · 对象保存方式 / How the object is stored
-
-指标与展示 / Metric
-
-
-区分平台直接保存的内容、只读冷归档、临时对象以及保留在客户存储的外部引用。
-
-Distinguish platform-managed content, read-only cold archives, temporary objects and external references retained in customer storage.
-
-
-按对象实际来源展示保存方式；不能根据名称后缀猜测，也不能把临时分片标为客户外部引用。
-
-Display storage mode from the object’s source, never from its extension. A temporary part is not an external customer reference.
-
-
-读取对象登记的存储来源。未识别的来源保留原标签或未知，不承诺内容已复制至平台。
-
-Read the registered source. Preserve an unrecognized label or show unknown without claiming the platform copied the content.
-
-**关联需求 / Related requirements**
-
-- STR-OBJECT-20 · 从详情下载当前对象 / Download the inspected object [口径联动 / Related behavior]：下载时必须能从该保存方式所指内容读取原字节。 / Download requires access to the bytes for this storage mode.
-
-### STR-OBJECT-13 · 对象登记的来源版本 / Registered source revision of an object
-
-指标与展示 / Metric
-
-
-标明这个对象来自哪次写入或哪个外部来源修订，避免把来源更新误判为原文件完好。
-
-Identify the originating write or external revision so changes at the source are not mistaken for unchanged content.
-
-
-保留登记的版本说明或可读状态；无版本记录时明确缺失，不制造默认初版。
-
-Show the recorded revision or availability status. Indicate missing revision information rather than inventing an initial version.
-
-
-读取对象自身的来源记录，区别于关联数据集版本。两者可能来自不同系统，不可互相补值。
-
-Use the object’s own provenance, separately from a linked dataset release. They may originate in different systems and cannot fill in for one another.
-
-**关联需求 / Related requirements**
-
-- STR-OBJECT-15 · 关联这个对象的数据集与版本 / Dataset and release linked to this object [口径联动 / Related behavior]：数据集版本与来源版本各有不同的追溯对象。 / The dataset release and the storage source revision refer to different entities.
-
-### STR-OBJECT-14 · 对象字节数与内容摘要 / Object byte count and content digest
-
-指标与展示 / Metric
-
-
-让接收方核对文件大小和内容身份，即便文件名没变也能识别字节被替换。
-
-Verify size and content identity so a changed file can be detected even if its name has not changed.
-
-
-同时显示人类可读的大小、字节总数和完整的六十四位十六进制 SHA-256。无摘要用缺失态，不用截断串冒充完整值。
-
-Show a readable size, byte count and all 64 hexadecimal SHA-256 digits. Show missing when unavailable rather than treating a truncated string as a full digest.
-
-
-优先显示本对象最新一次成功读取的实测大小与摘要，否则显示登记元数据；合法零字节不能回退为另一份非零值。
-
-Prefer size and digest from a successful read of this object; otherwise use its registered metadata. A valid zero-byte measurement must not fall back to a nonzero size.
-
-**关联需求 / Related requirements**
-
-- STR-OBJECT-19 · 重新读取并校验对象字节 / Reread and verify the object bytes [上游数据 / Data source]：重新检查从实际读取的字节计算摘要，与已登记值比对。 / Readback computes a digest from actual bytes and compares it with the registered value.
-
-### STR-OBJECT-15 · 关联这个对象的数据集与版本 / Dataset and release linked to this object
-
-指标与展示 / Metric
-
-
-从存储对象追溯使用它的数据集，判断替换或删除文件可能影响哪份交付。
-
-Trace an object to its consuming dataset to understand what delivery might be affected by replacement or removal.
-
-
-只展示明确登记的数据集与版本。仅有数据集名时不附加虚构版本，没有关联时显示空态。
-
-Show only recorded dataset and release information. Do not append a made-up release to a dataset name; show no association when none is known.
-
-
-从平台桶导入对象清单时，一份对象对应一条名称、路径和大小记录。只有成功输出的成员及其作业输入都登记同一桶、键、对象编号和内容摘要时，才显示可读版本中的成员入口。仅有同名路径、来源修订或手填归属不能补出成员。未引用的同名上传可覆盖；已有引用则保留原件。普通上传不产生两份可回查的独立修订。
-
-Importing a managed bucket manifest creates a name, path and size record for each object. Link a readable version’s member only when that successful output and its recorded job input identify the same bucket, key, object ID and content digest. A matching path, source revision or manually entered association cannot establish a member link. An unreferenced file can be overwritten; retain a referenced original. Ordinary uploads do not create separate, retrievable revisions.
-
-
-取本对象的关联记录，而不把来源版本、当前打开的数据集或普遍使用的草稿号当作引用证据。
-
-Read the object’s association record. Neither its source revision nor the current dataset or a common draft number proves that association.
-
-**关联需求 / Related requirements**
-
-- STR-OBJECT-13 · 对象登记的来源版本 / Registered source revision of an object [口径联动 / Related behavior]：文件来源修订不足以证明某个数据集版本使用了该文件。 / A source file revision alone does not establish which dataset release used it.
-
-### STR-OBJECT-16 · 对象媒体解析信息 / Media metadata for the object
-
-指标与展示 / Metric
-
-
-在下载前查看已有解析结果，如音频采样率与声道，或图像与视频的格式。
-
-Inspect known metadata before downloading, such as audio sample rate and channels or image and video format.
-
-
-保留已解析和待解析状态；普通清单文件没有媒体信息时显示空态，不以零分辨率或零时长替代。
-
-Distinguish parsed from pending. Show no media metadata for an ordinary manifest rather than zero resolution or duration.
-
-
-读取对象登记的解析元信息，字段是否存在由其媒体类型和解析结果决定，上传时只登记文件类型，不能从 MIME 或扩展名推导解析成功或数值。
-
-Use the recorded extraction metadata. Available fields depend on media type and parsing results; upload registers only the file type. MIME and filename extensions do not prove extraction or numeric measurements.
-
-**关联需求 / Related requirements**
-
-- STR-OBJECT-17 · 对象元信息解析时间 / Media metadata extraction time [口径联动 / Related behavior]：解析内容与解析时间均应来自同一对象的解析记录。 / Media metadata and its timestamp should come from the same object parsing record.
-
-### STR-OBJECT-17 · 对象元信息解析时间 / Media metadata extraction time
-
-指标与展示 / Metric
-
-
-判断当前显示的媒体信息是什么时候取得的，以便发现较旧的解析结果。
-
-Identify when the displayed metadata was obtained so a reviewer can recognize stale extraction results.
-
-
-只在确有记录时显示解析时间，未记录用缺失态。不能因已经解析就显示一个通用时间。
-
-Show a parsing time only when recorded. A parsed status alone does not justify displaying a generic timestamp.
-
-
-取对象解析记录的完成时刻，不用上传时间、页面打开时间或手动校验时间代替。
-
-Read extraction completion time, not upload time, page-open time or manual verification time.
-
-**关联需求 / Related requirements**
-
-- STR-OBJECT-16 · 对象媒体解析信息 / Media metadata for the object [上游数据 / Data source]：时间说明的是媒体信息的解析，而不是文件摘要校验。 / The timestamp belongs to media extraction, not digest verification.
-
-### STR-OBJECT-18 · 本次字节校验回执 / Result of the current readback check
-
-指标与展示 / Metric
-
-
-解释当前对象是否真正重新读取、摘要是否与登记一致，区分未核验与已通过。
-
-Explain whether this object was reread and whether its digest matches registration, distinguishing an unchecked file from a verified one.
-
-
-分开显示尚未检查、计算中、一致、不一致、无登记摘要及读取失败。摘要不一致不能同时显示“通过”。
-
-Distinguish not checked, computing, match, mismatch, no registered digest and read failure. A mismatch must never also be labeled verified.
-
-
-回执关联本次对象、实读字节数、时间和实际摘要；若基线不存在，只说明已计算，不给出一致性结论。
-
-Associate the receipt with the object, bytes read, time and observed digest. With no baseline, report calculation only, not a match.
-
-**关联需求 / Related requirements**
-
-- STR-OBJECT-19 · 重新读取并校验对象字节 / Reread and verify the object bytes [上游数据 / Data source]：只有实际发起重新读取，才会产生本次校验回执。 / The receipt requires an actual readback request for this object.
-
-### STR-OBJECT-19 · 重新读取并校验对象字节 / Reread and verify the object bytes
-
-核心业务流 / Workflow
-
-
-在交付或排查来源变化前验证内容完整性，不依赖目录中原有的绿色状态。
-
-Verify content integrity before delivery or when investigating a changed source, independently of its catalog status.
-
-
-仅对所选具体文件重检；计算时防止重复发起。外部来源不可读时报告失败，不转用其他对象字节。
-
-Verify the selected file alone and prevent concurrent duplicate checks. If an external source is unreadable, report failure instead of substituting another file.
-
-
-读取完整字节并计算 SHA-256，记录实读长度和时间；有登记摘要时比较整串，不把实测值写回去掩盖差异。
-
-Read all bytes, compute SHA-256 and record length and check time. Compare the full registered digest where available; never overwrite it to conceal a difference.
-
-
-未检查 → 读取与计算 → 一致、不一致或无基线；读取异常保留失败原因，可重试，不能写出通过回执。
-
-Unchecked → read and hash → match, mismatch or no baseline. A read failure keeps a retryable reason and cannot produce a passing receipt.
-
-**关联需求 / Related requirements**
-
-- STR-OBJECT-18 · 本次字节校验回执 / Result of the current readback check [触发目标 / Opens]：重新检查完成后以明确结果展示回执。 / Completing a readback produces an explicit outcome in the receipt.
-
-### STR-OBJECT-20 · 从详情下载当前对象 / Download the inspected object
-
-入口动作 / Entry action
-
-
-领取当前所核对文件的原字节，避免误将列表选中的其他文件或文件夹一并下载。
-
-Retrieve the bytes of the inspected file without accidentally downloading other selected files or directories.
-
-
-按所查对象的原件下载。原件不可取时提示失败，不返回替代字节；目录中有原件缺失也不生成部分压缩包。下载不修改对象、关联版本或校验基线。
-
-Read the inspected object by identity. If its bytes are unavailable, report failure without a substitute; a missing original also prevents a partial directory archive. Download does not modify the object, its linked release or its registered digest.
-
-**关联需求 / Related requirements**
-
-- STR-OBJECT-14 · 对象字节数与内容摘要 / Object byte count and content digest [口径联动 / Related behavior]：接收方可用详情里的大小和摘要核对下载所得文件。 / Use the displayed size and digest to verify the downloaded file.
-
-### STO-QUOTA-REQUEST · 对指定桶提出扩容申请 / Request additional capacity for one bucket
-
-入口动作 / Entry action
-
-
-从用量页打开时优先带入已满桶，从桶详情打开应是正在查看的桶。明确申请对象以及增加多少 TB，要求有限正数。
-
-Usage defaults to a full bucket when one exists; a bucket-detail action starts with that bucket. Identify the requested bucket and a finite positive increment in TB.
-
-
-提交只生成等待审批的本地申请，不能把申请量当作已经生效的配额。tars-media-sg 满额后申请增加 1 TB，提交前后仍应是 0.8/0.8 TB，历史文件仍可查看。冻结原型不证明有生产审批、自动扩容或任务自动恢复。
-
-Submission records a local request awaiting approval; it does not increase the quota. Requesting 1 TB for the full tars-media-sg should leave 0.8/0.8 TB unchanged and prior files readable. The prototype does not establish production approval, automatic expansion or automatic task resumption.
-
-
-以申请号核对状态；拒批应保留理由，配额与旧文件不动。当前本地申请不等于真实审批结果。
-
-Look up status by request ID. Rejection should preserve its reason without changing quota or old files; a local request is not a real approval decision.
-
-**关联需求 / Related requirements**
-
-- STR-BUCKET-04 · 存储桶写入状态 / Bucket availability for writes [口径联动 / Related behavior]：满额与已停用是不同状态，应分别解释读写能力。 / Full and disabled are distinct states with different read/write implications.
-
-### STO-CLEANUP-ENTRY · 打开临时目录检查可清理内容 / Inspect temporary objects before cleanup
-
-入口动作 / Entry action
-
-
-用量页的“前往清理”仅定位到满额桶的 tmp-upload；查看目录不删除原件、不改变用量。先核对待处理对象、所属桶及关联，再单独决定是否删除。
-
-Open cleanup from usage to locate tmp-upload in the full bucket. Viewing the directory removes no original and changes no usage. Inspect the selected objects, their bucket and references before making a separate deletion decision.
-
-
-对象标有关联数据集、其路径仍被本地草稿或封存成员引用，或者所选目录有未列明的内容，均应阻止整批删除。提交时重查；不要仅警告后让人继续。无引用的一次性文件，取消后仍在，确认后才从本地目录移除。七天保留是示例策略，物理释放、共享块及外部存储生命周期不能用本机文件数证明。
-
-Block the entire deletion if a selected object is linked to a dataset, a local draft or sealed member still references its path, or the directory has unlisted contents. Recheck at confirmation; a warning alone is insufficient. Cancel keeps an unreferenced disposable file; confirm removes it from the local directory. The seven-day policy is illustrative. Local file counts cannot establish physical reclamation, shared-block accounting or an external lifecycle policy.
-
-**关联需求 / Related requirements**
-
-
-### STG-PAGE-01 · 对象存储桶授权与连通性配置 / Object Storage Bucket Authorization & Connectivity
-
-入口动作 / Entry action
-
-> 关联核心业务流程图：`FLOW-10-STORAGE` · 图 10 · 私有化 5 类对象存储接入 + 四重防 SSRF / 不出域校验门禁 / Fig 10 · On-Prem 5-Provider Storage Intake & 4-Layer Anti-SSRF / In-VPC Gate
-
-**存储管理页职责边界 / Storage Management scope and boundary**
-
-「存储管理」聚焦企业对象存储桶授权、连通性校验与空间托管存储只读用量概览，作为工作空间基础设施配置入口独立维护。
-
-Storage Management focuses on enterprise object-storage bucket authorization, connectivity checks, and read-only managed storage usage as a dedicated infrastructure view.
-
-**SaaS 与私有化五类对象存储服务商支持 / SaaS and 5-provider On-Prem/VPC storage support**
-
-SaaS 与私有化模式均开放多服务商接入：SaaS 支持 AWS S3、GCS、Azure Blob、阿里云 OSS 与 S3 兼容存储；私有化（On-Prem）支持 S3 兼容存储（MinIO / Ceph / 私有部署，默认首选）以及 Amazon S3 VPC / PrivateLink、阿里云 OSS 专有云内网、Azure Blob Private Endpoint 与 GCS Private Access 五类内网/专有云通道，并在列表中同时展示服务商类型与内网 Endpoint。
-
-Both SaaS and On-Prem support multi-provider object storage: SaaS covers AWS S3, GCS, Azure Blob, Alibaba Cloud OSS, and S3-compatible storage; On-Prem defaults to S3-Compatible (MinIO / Ceph / Self-Hosted) while supporting Amazon S3 VPC/PrivateLink, Alibaba Cloud OSS VPC, Azure Blob Private Endpoint, and GCS Private Access, displaying both provider type and intranet endpoint in the table.
-
-**授权治理与数据面解耦原则 / Authorization governance vs data-plane separation**
-
-页面严格限定于桶授权元数据与只读连通性检测，不提供通用网盘式文件上传、目录改名或底层建桶删桶操作，保证外部资产只读零拷贝接入的安全边界。
-
-Scope the page strictly to bucket authorization metadata and connectivity probes—without generic file-manager uploads, renames, or bucket creation/deletion—preserving read-only zero-copy asset boundaries.
-
-**与数据导入及导出中心的统一复用 / Unified reuse across Import and Export**
-
-本页完成存储桶授权与连通验证后，数据集导入向导的「对象存储原位接入」与导出中心的「对象存储直推」直接复用已通过校验的授权桶；导入流中点击「新增对象存储连接」与本页共用同一配置抽屉与校验规则。
-
-Buckets authorized and verified here are consumed directly by zero-copy object-storage intake in Import and direct push in Export; adding a connection from Import reuses the exact same drawer and validation rules.
-
-**私有化不出域安全提示与内网白名单原则 / On-Prem no-egress notice and intranet allowlist**
-
-私有化部署模式下顶部明确提示不出域安全边界：支持内网自建对象存储（MinIO / Ceph）及专有云 VPC 内网 Endpoint，通过后端 DNS 解析与出网白名单拦截公网出流量。
-
-On-Prem deployments display a no-egress security notice explaining that self-hosted MinIO/Ceph and private VPC endpoints are supported while backend DNS resolution and CIDR allowlists block public egress.
-
-**管理员权限与审计要求 / Administrator access and audit trail**
-
-仅工作空间负责人或具备基础设施配置权限的成员可新增、编辑、停用或删除存储桶授权；只读与普通成员无法修改底层桶凭据。
-
-Only workspace Owners or infrastructure-authorized administrators can add, edit, toggle, or remove bucket authorizations; standard and read-only members cannot alter bucket credentials.
-
-**连通巡检与失效保护边界 / Connectivity health checks and failure guards**
-
-当已授权存储桶凭据过期、权限被回收或内网不可达时，列表标记「异常」状态并记录最近探测时间与错误码；依赖该桶的数据集原位预览返回受控签名失效提示，绝不删除已有样本索引记录。
-
-If an authorized bucket’s credentials expire, permissions are revoked, or the intranet route drops, mark the connection unhealthy with the last probe timestamp and error code; dependent dataset previews return a controlled signed-read error without deleting indexed sample rows.
-
-**关联需求 / Related requirements**
-
-- STG-ADD-01 · 新增对象存储连接与后端 SSRF / 不出域校验 / Add Object Storage Connection & Backend SSRF / No-Egress Validation [触发目标 / Opens]：点击新增授权桶打开支持 5 类服务商与内网校验的连接抽屉。 / Opens the connection drawer supporting 5 providers and intranet endpoint checks.
-- STG-USAGE-01 · 空间托管存储只读用量 / Read-Only Managed Storage Usage [口径联动 / Related behavior]：页面顶部同步展示空间托管存储只读用量卡片。 / Displays the read-only managed storage summary above the bucket table.
-
-### STG-ADD-01 · 新增对象存储连接与后端 SSRF / 不出域校验 / Add Object Storage Connection & Backend SSRF / No-Egress Validation
-
-核心业务流 / Workflow
-
-> 关联核心业务流程图：`FLOW-10-STORAGE` · 图 10 · 私有化 5 类对象存储接入 + 四重防 SSRF / 不出域校验门禁 / Fig 10 · On-Prem 5-Provider Storage Intake & 4-Layer Anti-SSRF / In-VPC Gate
-
-**新增对象存储连接与服务商选择 / Interactive provider selector in SaaS and On-Prem**
-
-SaaS 与私有化模式均提供可交互的「对象存储服务商」下拉选择：私有化默认首选项为「S3 兼容存储（MinIO / Ceph / 私有部署）」，并可选 Amazon S3（VPC 内网 / PrivateLink）、阿里云 OSS（专有云 / VPC 内网）、Azure Blob Storage（Private Endpoint）与 Google Cloud Storage（Private Access）；SaaS 模式提供公有云与 S3 兼容选项。
-
-Both SaaS and On-Prem provide an interactive Object Storage Provider selector: On-Prem defaults to S3-Compatible (MinIO / Ceph / Self-Hosted), alongside Amazon S3 (VPC / PrivateLink), Alibaba Cloud OSS (VPC / Private Cloud), Azure Blob Storage (Private Endpoint), and Google Cloud Storage (Private Access), while SaaS offers public cloud and S3-compatible options.
-
-**内网 Endpoint、Path-Style 与私有 CA 配置 / Intranet Endpoint, Path-Style, and Private CA TLS**
-
-私有化模式下「内网 Endpoint URL *」对全部 5 类服务商均为必填（S3 兼容模式下 SaaS 与私有化均必填）；选择 S3 兼容存储时额外提供「Path-Style 访问」开关（默认开启，适配 MinIO / Ceph RGW）与「私有 CA 证书 / 内网 TLS」（使用系统信任链 / 使用集群注入的私有 CA）。
-
-In On-Prem mode, Intranet Endpoint URL is required across all 5 providers (and always required for S3-Compatible); selecting S3-Compatible additionally provides a Path-Style access toggle (enabled by default for MinIO / Ceph RGW) and a Private CA / Intranet TLS trust selector.
-
-**按服务商动态切换鉴权方式与推荐模板 / Provider-specific auth modes and template fill**
-
-鉴权方式随所选服务商动态切换：S3 兼容存储使用 Access Key (AK / SK)；Amazon S3 支持 IAM Role / VPC 节点身份与 AK / SK；阿里云 OSS 支持 RAM 角色 / STS 与 AK / SK；Azure Blob 支持 Managed Identity 与 SAS Token / Shared Key；GCS 使用 Workload Identity / Service Account JSON。点击「填入推荐配置模板」按当前所选服务商自动填入对应的内网 Endpoint、凭据占位与授权桶前缀。
-
-Auth modes adapt per provider: AK/SK for S3-Compatible; IAM Role / VPC Instance Profile or AK/SK for Amazon S3; RAM Role / STS or AK/SK for Alibaba Cloud OSS; Managed Identity or SAS Token / Shared Key for Azure Blob; Workload Identity / Service Account JSON for GCS. Fill Config Template populates provider-matched intranet endpoints, credentials, and bucket prefixes.
-
-**后端 DNS 解析与 SSRF / DNS Rebinding 防护 / Backend DNS resolution & SSRF / DNS Rebinding defense**
-
-服务端执行严格的 SSRF 与 DNS Rebinding 防护（绝不只依赖前端或域名后缀字符串校验）：① 每次连通探测与数据面建连均由后端执行权威 DNS 解析，对返回的全部 A/AAAA 记录逐一校验，强制拒绝回环地址（127.0.0.0/8、::1）、链路本地与云元数据网段（169.254.0.0/16、169.254.169.254、fd00:ec2::254）、未指定地址（0.0.0.0/8）与多播地址；② 私有化不出域模式仅放行管理员在集群配置中声明的 VPC/内网 CIDR 白名单，直接拦截解析到公网 IP 的域名（如公网 s3.amazonaws.com 或未走内网的公网 OSS 域名）；③ HTTP/S3 客户端在拨号阶段（DialContext）直接钉死已校验的目标 IP 并保留原 Host 头与 TLS SNI 校验，同时禁用 3xx 跨主机重定向，彻底阻断 DNS Rebinding 与跳转绕过。
-
-The backend enforces strict SSRF and DNS Rebinding protection (never relying solely on frontend or hostname-suffix checks): (1) resolve all A/AAAA records server-side on every probe and data-plane dial, rejecting loopback (127.0.0.0/8, ::1), link-local/cloud metadata (169.254.0.0/16, 169.254.169.254, fd00:ec2::254), unspecified (0.0.0.0/8), and multicast ranges; (2) in On-Prem no-egress mode, permit only IPs inside the cluster-configured VPC/intranet CIDR allowlist, blocking any host resolving to public IPs; (3) pin the validated IP directly in the outbound DialContext while preserving Host and TLS SNI verification and disabling 3xx cross-host redirects to defeat DNS Rebinding and redirect-based SSRF.
-
-**凭据加密存储与已引用连接变更保护 / Encrypted credentials and reference guards**
-
-后端通过 KMS 加密存储凭据并仅向前端返回掩码摘要（末 4 位）；编辑已有连接时锁定服务商类型，若授权桶前缀已被任意数据集或活跃导出任务引用，禁止直接删除或缩小前缀以免导致存量样本引用断链。
-
-Backends encrypt credentials via KMS and return only masked summaries (last 4 chars) to the UI; editing an existing connection locks its provider type and prevents shrinking or deleting prefixes still referenced by datasets or active export jobs.
-
-**列表持久化展示服务商与内网 Endpoint / Persisting provider and endpoint in the list**
-
-校验通过后新连接持久化至存储连接列表，立即展示服务商类型、内网 Endpoint 与连通状态，并同步至数据导入的对象存储源与导出中心的对象存储推送目标。
-
-Verified connections persist immediately into the storage list showing provider type, intranet endpoint, and health status, and sync automatically to Import zero-copy intake and Export push targets.
-
-**超时重试、幂等保存与审计契约 / Timeout, idempotent save, and audit contract**
-
-连通探测限定单次超时（如 10 秒）且仅执行只读 HeadBucket / ListObjectsV2(MaxKeys=1) 权限校验，不写入测试脏对象；保存请求携带幂等键防止重复创建同名连接，所有新增、编辑与凭据轮换操作均写入空间审计日志。
-
-Connectivity probes enforce a 10-second timeout and run strictly read-only HeadBucket / ListObjectsV2(MaxKeys=1) checks without writing stray objects; save calls use an idempotency key to prevent duplicate connections and record every create, update, and credential rotation in the audit log.
-
-**关联需求 / Related requirements**
-
-- STG-PAGE-01 · 对象存储桶授权与连通性配置 / Object Storage Bucket Authorization & Connectivity [上游数据 / Data source]：从存储管理页顶栏及数据导入对象存储源统一发起。 / Launched consistently from Storage Management and Import object-storage intake.
-- SET-AUD-01 · 审计事件类别与时间范围筛选 / Audit Event Category & Time Range Filter [口径联动 / Related behavior]：存储连接新增、修改与校验变更记录在空间审计日志中。 / Storage connection changes are recorded in the workspace audit log.
-
-### STG-USAGE-01 · 空间托管存储只读用量 / Read-Only Managed Storage Usage
-
-指标与展示 / Metric
-
-**托管存储只读用量定位 / Read-only managed storage usage**
-
-在存储管理顶部以简洁只读卡片展示当前工作空间托管存储的已用容量、总配额、活跃数据集数量以及已通过连通校验的外部授权桶数量。
-
-Show a compact read-only summary at the top of Storage Management covering managed storage used, quota, active datasets, and connected external buckets.
-
-**已用空间与可用配额口径 / Used capacity and quota calculation**
-
-已用容量按当前工作空间下平台托管数据集的实际对象字节汇总并以 TB/GB 展示，与总配额并列给出直观占比，不从样本行数估算字节。
-
-Compute used capacity from actual managed object bytes (displayed in TB/GB) alongside quota without guessing bytes from sample row counts.
-
-**托管占用与外部零拷贝引用区分 / Managed footprint vs external zero-copy references**
-
-通过外部授权桶原位注册（零拷贝）的媒体文件不计入平台托管存储已用量，避免误导管理员扩容托管存储池。
-
-Zero-copy media registered in place from external authorized buckets is excluded from managed storage usage so administrators are not misled.
-
-**纯容量只读口径边界 / Pure capacity read-only boundary**
-
-用量卡片仅反映存储配额与对象占用状态，保持只读视图，不混入计费结算或套餐升级入口。
-
-The usage summary stays strictly read-only for storage capacity and object footprint without billing or tier-upgrade controls.
-
-**空空间与零值展示规范 / Empty-workspace and zero-value display**
-
-空间暂无托管数据集时显示 0.00 TB 及清晰配额读数，不隐藏配额上限或显示 NaN。
-
-When a workspace holds no managed data, display 0.00 TB cleanly without hiding the quota or rendering NaN.
-
-**私有化模式本地存储池读数 / On-Prem primary storage pool readings**
-
-私有化部署模式下以只读方式呈现内网主存储池（MinIO / Ceph）的占用与已授权桶计数。
-
-In On-Prem mode, report intranet primary pool (MinIO / Ceph) consumption and authorized bucket count in the same read-only format.
-
-**异步汇总时效与异常降级 / Async rollup cadence and degradation**
-
-容量汇总由后台定时统计任务异步聚合（标注最近汇总时间戳）；若统计服务暂不可用则展示上次缓存值并提示数据时效，不阻塞授权桶列表加载。
-
-Capacity totals aggregate via a periodic background meter job with a last-updated timestamp; if metering is briefly unavailable, show the last cached reading with a staleness hint without blocking bucket management.
-
-**关联需求 / Related requirements**
-
-- STG-PAGE-01 · 对象存储桶授权与连通性配置 / Object Storage Bucket Authorization & Connectivity [口径联动 / Related behavior]：位于存储管理页顶部，配合下方外部授权桶清单使用。 / Sits above the external authorized bucket list in Storage Management.
-- SHL-NAV-07 · 空间设置 / Workspace Settings [口径联动 / Related behavior]：空间设置的「空间用量与配额」读取同一存储与成员只读口径。 / Workspace Settings Usage & Quotas reads the same storage and seat figures.
-
-### STG-TEST-01 · 存储位置实时连通性与权限探活 / Live Storage Location Connectivity & Permission Probe
-
-入口动作 / Entry action
-
-
-由服务端代理对目标 S3/OSS/GCS/MinIO 桶执行最小权限探活（`HeadBucket` + 临时前缀 `PutObject`/`DeleteObject` 读写自检），验证网络可达、时钟偏差与凭证有效期，绝不从浏览器直连暴露 AK/SK。
-
-Runs server-side minimal-privilege probing (`HeadBucket` plus scratch prefix `PutObject`/`DeleteObject`) to verify reachability, clock skew, and credential validity without exposing keys to the browser.
-
-
-私有化存储探活同步经过 SSRF 防护校验（拒绝回环/元数据网段，固定解析 IP 防 DNS Rebinding），返回明确错误码（`401` 密钥无效 / `403` 缺写权限 / `504` 超时）与耗时。
-
-Private-pool probes pass SSRF guards (blocking loopback/metadata ranges and pinning resolved IPs against DNS rebinding) and return explicit error codes (`401`/`403`/`504`) and latency.
-
-**关联需求 / Related requirements**
-
-- STG-ADD-01 · 新增对象存储连接与后端 SSRF / 不出域校验 / Add Object Storage Connection & Backend SSRF / No-Egress Validation [口径联动 / Related behavior]：复用新增存储位置的安全校验流水线 / Shares add-storage security validation
-
-### STG-POOL-LIST-01 · 存储池列表与容量 / 绑定数据集只读概览 / Storage Pools Directory & Binding Overview
-
-指标与展示 / Metric
-
-
-按工作空间列出全部已登记存储位置（云端默认托管池 + 客户自有 BYOS 桶 / 私有化本地对象池），展示协议类型、区域、连通状态、已用体量及绑定数据集计数。
-
-Lists all registered storage locations in the workspace (managed default, BYOS buckets, or on-prem object pools) with protocol, region, health status, used bytes, and bound dataset counts.
-
-
-列表数据按空间租户隔离分页返回，支持按状态筛选并进入详情执行连通探活或查看引用数据集。
-
-Tenant-isolated paginated directory supporting health filtering, live probing, and bound-dataset inspection.
-
-**关联需求 / Related requirements**
-
-- STG-ADD-01 · 新增对象存储连接与后端 SSRF / 不出域校验 / Add Object Storage Connection & Backend SSRF / No-Egress Validation [触发目标 / Opens]：由此发起新增存储位置 / Entry to add storage locations
-- STG-TEST-01 · 存储位置实时连通性与权限探活 / Live Storage Location Connectivity & Permission Probe [触发目标 / Opens]：对单项存储池执行连通探活 / Triggers per-pool probe
-
-### STG-COL-NAME · 存储连接名称与读写能力标识列 / Storage Connection Name & Read/Write Capability Column
-
-指标与展示 / Metric
-
-
-展示已登记对象存储连接的业务别名及当前授权位置的读写能力标签（只读 / 读写），点击名称打开连接详情抽屉核对连接 ID、生效修订与绑定数据集。
-
-Displays each authorized storage connection name with its effective read/write capability badge; clicking opens the connection details drawer showing ID, revision, and bound datasets.
-
-
-列表按空间租户隔离展示，同名云桶的不同连接通过连接 ID 尾号与服务协议明确区分，避免误用跨环境凭据。
-
-Tenant-isolated rows distinguish connections pointing to identically named buckets via connection ID suffix and protocol metadata.
-
-**关联需求 / Related requirements**
-
-- STG-POOL-LIST-01 · 存储池列表与容量 / 绑定数据集只读概览 / Storage Pools Directory & Binding Overview [口径联动 / Related behavior]：隶属对象存储桶授权列表 / Column of the authorized buckets table
-
-### STG-COL-TYPE · 存储协议 / 服务商与私有化端点列 / Storage Protocol / Provider & Endpoint Column
-
-指标与展示 / Metric
-
-
-标明对象存储协议与服务商（AWS S3、Google Cloud Storage、Azure Blob、阿里云 OSS 或 S3 兼容 MinIO / Ceph），对自建端点同步展示只读 Endpoint 地址以便排查网络边界。
-
-Identifies the storage protocol and provider (AWS S3, GCS, Azure Blob, Aliyun OSS, or S3-compatible MinIO / Ceph) alongside the read-only endpoint URL for network boundary verification.
-
-
-私有化不出域模式下，公网域名连接会被连通性策略标记拦截，确保大体积数据仅经内网 VPC 或自建对象存储流转。
-
-Under On-Prem no-egress mode, public-domain endpoints are flagged and blocked by connectivity policy so assets stay inside private VPC or intranet storage.
-
-**关联需求 / Related requirements**
-
-- STG-POOL-LIST-01 · 存储池列表与容量 / 绑定数据集只读概览 / Storage Pools Directory & Binding Overview [口径联动 / Related behavior]：隶属对象存储桶授权列表 / Column of the authorized buckets table
-
-### STG-COL-SCOPE · 已授权桶与前缀范围列 / Authorized Bucket & Prefix Scope Column
-
-指标与展示 / Metric
-
-
-列出当前连接下全部已授权的桶/容器与前缀路径清单（如 `customer-ref / drive_lake/`），所有零拷贝导入与受控导出均严格受此白名单前缀约束。
-
-Lists all authorized bucket/container and prefix grants (e.g. `customer-ref / drive_lake/`); zero-copy imports and controlled exports cannot access paths outside this allowlist.
-
-
-任意清单或 SDK 请求引用越出本列授权范围的路径时，服务端预检一律返回 `403 ERR_STORAGE_UNTRUSTED` 拦截。
-
-Any manifest or SDK URI escaping the listed bucket/prefix grant fails preflight with `403 ERR_STORAGE_UNTRUSTED`.
-
-**关联需求 / Related requirements**
-
-- STG-POOL-LIST-01 · 存储池列表与容量 / 绑定数据集只读概览 / Storage Pools Directory & Binding Overview [口径联动 / Related behavior]：隶属对象存储桶授权列表 / Column of the authorized buckets table
-- IMP-GRANT-SCOPE · 把来源限定到一个已授权位置 / Limit the source to one granted location [口径联动 / Related behavior]：与导入向导授权位置校验共用同一边界 / Enforced identically during Import grant checks
-
-### STG-COL-STATUS · 存储连接连通性状态与探活回执列 / Storage Connectivity Status & Probe Receipt Column
-
-指标与展示 / Metric
-
-
-实时展示连接的当前可用状态（可用 / 待核对 / 已停用）及最近一次服务端探活的耗时与时间戳，帮助管理员快速定位过期凭据或网络中断。
-
-Shows the live connection status (Active / Pending / Disabled) plus the latest server-side probe latency and timestamp for fast troubleshooting of expired credentials or network issues.
-
-
-状态为待核对或已停用时，导入与导出向导自动拦截该连接的新任务提交，但保留历史已归档任务的只读溯源记录。
-
-Pending or disabled connections cannot start new import/export jobs while retaining read-only provenance for historical runs.
-
-**关联需求 / Related requirements**
-
-- STG-TEST-01 · 存储位置实时连通性与权限探活 / Live Storage Location Connectivity & Permission Probe [上游数据 / Data source]：由连通性探活即时刷新状态与延迟回执 / Updated live by connectivity probes
-
-### STG-COL-OPS · 存储连接行内操作列（测试连通 / 详情 / 编辑） / Storage Connection Row Actions (Test / Details / Edit)
-
-入口动作 / Entry action
-
-
-每行提供「测试连通」「详情」与管理员可见的「编辑」操作：测试连通由服务端代理发起最小权限探活并更新状态列；编辑受空间存储管理员权限门禁保护。
-
-Provides per-row Test (server-side minimal-privilege probe), Details, and admin-only Edit actions gated by workspace storage permissions.
-
-
-普通成员或只读访客仅可查看连接详情与测试结果，禁止修改凭据或授权前缀范围。
-
-Non-admin members and read-only viewers cannot modify credentials or authorized prefix grants.
-
-**关联需求 / Related requirements**
-
-- STG-TEST-01 · 存储位置实时连通性与权限探活 / Live Storage Location Connectivity & Permission Probe [触发目标 / Opens]：点击测试连通触发服务端探活 / Triggers server-side probe
-- STG-POOL-LIST-01 · 存储池列表与容量 / 绑定数据集只读概览 / Storage Pools Directory & Binding Overview [口径联动 / Related behavior]：隶属对象存储桶授权列表 / Column of the authorized buckets table
-
-## 集成管理（80）
-
-### SHL-NAV-05 · 打开集成管理 / Open integrations
-
-入口动作 / Entry action
-
-
-集中管理对象存储、SQL 数仓、数据集仓库、私有模型服务及 OAuth API 应用授权（含来源 IP CIDR 白名单）。
-
-Centralizes object storage, SQL warehouses, dataset hubs, model services, and OAuth API applications with optional IP CIDR allowlists.
-
-
-On-Prem 严格不出域模式下自动置顶 S3 兼容存储（MinIO / Ceph）与内网数据库，并将公网 Hugging Face 与云数仓折叠至「外部连接（受严格数据不出域策略隐藏）」。
-
-Under On-Prem strict no-egress, prioritizes S3-compatible and intranet sources while folding public cloud connectors.
+Under On-Prem strict no-egress, intranet S3-compatible pools (MinIO/Ceph) and internal SQL sources surface first while public cloud connections fold below; legacy `#storage` and `#storage?screen=buckets` bookmarks cleanly redirect here with the Object Storage filter active.
 
 **关联需求 / Related requirements**
 
 - INT-SRC-01 · 数据源类型 / Data source type [触发目标 / Opens]：按数据源类型与状态筛选并管理工作空间连接。 / Filter and manage workspace connections by type and health status.
+- STG-POOL-LIST-01 · 已连接的对象存储列表（集成管理 → 数据源） / Connected Object Storage Table (Integrations → Data Sources) [触发目标 / Opens]：在数据源列表中直接查看、测试连通、编辑或删除客户对象存储连接。 / Inspect, probe, edit, or delete customer object storage connections directly in Data Sources.
 
 ### INT-NAV-01 · 查看数据源连接 / Open data source connections
 
@@ -27671,6 +26895,480 @@ Offer disable or enable according to the stored state. First show the impact; op
 
 - INT-HEALTH-01 · 连接当前可用性 / Current connection availability [口径联动 / Related behavior]：确认后列表应重新读取该连接的可用性。 / The list reloads availability after the change is confirmed.
 
+### STR-TAB-01 · 浏览平台存储桶 / Browse managed buckets
+
+入口动作 / Entry action
+
+
+检查工作空间可用的物理保存位置，核对区域、容量和状态后再选择文件目录。
+
+Inspect available storage locations and compare regions, capacity and status before entering an object directory.
+
+
+切换到桶清单，按当前可见范围展示；仅浏览此页不设置数据集默认桶，也不开始上传。
+
+Open the bucket directory within current visibility grants. Browsing does not bind a dataset or initiate an upload.
+
+**关联需求 / Related requirements**
+
+- STR-BUCKET-01 · 打开存储桶目录 / Open a bucket directory [触发目标 / Opens]：选择桶名称才进入该桶内的对象目录。 / Selecting a name opens the object directory for that bucket.
+
+### STR-TAB-02 · 查看工作空间存储用量 / Inspect workspace storage usage
+
+入口动作 / Entry action
+
+
+从单桶管理转到空间汇总，查看文件、结构化内容和临时占用分别消耗了多少容量。
+
+Move from individual buckets to workspace totals for files, structured content and temporary storage.
+
+
+切换后展示空间统计口径和明细，不因刚查看某个桶而只统计该桶，也不改变配额。
+
+Display workspace-scoped usage and breakdowns. A previously inspected bucket does not limit the totals, and viewing usage does not change quota.
+
+**关联需求 / Related requirements**
+
+
+### STR-REGION-01 · 按实际存储区域找桶 / Filter buckets by physical region
+
+筛选与视图 / Filter or view
+
+
+寻找符合数据驻留要求的保存位置，检查指定区域内仍有哪些桶可供使用。
+
+Find locations meeting residency requirements and inspect the buckets in a chosen region.
+
+
+默认全部区域，只列工作空间已开通区域；与状态筛选同时生效。切换筛选不迁移文件，不修改桶的区域。
+
+Default to all available regions and intersect with the state filter. Changing the filter does not migrate objects or reconfigure a bucket’s region.
+
+**关联需求 / Related requirements**
+
+- STR-BUCKET-02 · 桶的物理云区域 / Bucket storage region [上游数据 / Data source]：筛选值必须与桶登记的物理区域一致。 / Filter against each bucket’s registered physical region.
+
+### STR-STATUS-01 · 按存储桶状态筛选 / Filter bucket operating state
+
+筛选与视图 / Filter or view
+
+
+区分可继续写入的位置、已满配额和被管理员停用的桶。
+
+Separate available destinations from buckets at quota and administratively disabled locations.
+
+
+全部状态展示本区域所有可见桶；单选可用、配额已满或已停用后按状态精确匹配，不改变桶或使用中的数据集。
+
+All states includes every visible bucket in the region. Match available, quota-full or disabled states exactly without changing destinations or existing datasets.
+
+**关联需求 / Related requirements**
+
+- STR-BUCKET-04 · 存储桶写入状态 / Bucket availability for writes [上游数据 / Data source]：状态列解释该桶为何出现在筛选结果中。 / The state shown on a bucket explains its inclusion in the filtered list.
+
+### STR-BUCKET-01 · 打开存储桶目录 / Open a bucket directory
+
+入口动作 / Entry action
+
+
+从工作空间桶清单打开指定桶，查看其资源、路径和关联数据集。
+
+Navigate from the workspace bucket list into a specific bucket to inspect objects, paths and dataset associations.
+
+
+点击名称或行内详情均打开同一桶。名称旁标明是否为默认位置；查看详情本身不改变默认值和写入权限。
+
+The name and Details action open the same bucket. Mark the default separately; opening a directory never grants writes or changes the default.
+
+**关联需求 / Related requirements**
+
+
+### STR-BUCKET-02 · 桶的物理云区域 / Bucket storage region
+
+指标与展示 / Metric
+
+
+在选择数据保存位置前核对对象实际驻留的云区域，不以当前用户地理位置代替。
+
+Inspect the physical storage region before choosing a destination, independently of the reader’s location.
+
+
+展示具体区域名称，只读；同一桶从不同页面打开时区域保持一致。
+
+Show the specific region as a read-only value and keep it consistent across catalog and detail views.
+
+
+读取桶创建时固定的区域标识；数据集绑定桶后随该桶确定保存区域，不从账户的默认区域动态推断。
+
+Read the immutable region identifier set at bucket creation. A bound dataset inherits that location rather than dynamically following an account preference.
+
+**关联需求 / Related requirements**
+
+
+### STR-BUCKET-03 · 桶可见性策略 / Bucket visibility policy
+
+指标与展示 / Metric
+
+
+核对谁可以发现和使用此桶，避免把目录可见误认为文件已公开。
+
+See the bucket discovery policy without mistaking directory visibility for public object access.
+
+
+显示当前生效策略；只读列表不直接授予权限。访问具体对象仍需通过对象和数据集授权检查。
+
+Display the effective policy without granting access from the list. Reading an object still requires applicable object and dataset permissions.
+
+
+使用桶级 visibility，而非关联数据集的分享范围；调整桶可见性后刷新此列，不改写数据集分享设置。
+
+Read bucket visibility separately from dataset sharing. Refresh this column after policy changes without rewriting associated dataset grants.
+
+**关联需求 / Related requirements**
+
+
+### STR-BUCKET-04 · 存储桶写入状态 / Bucket availability for writes
+
+指标与展示 / Metric
+
+
+判断该保存位置可否接受新绑定和新对象，区分容量阻断与人工停用。
+
+Determine whether the destination accepts new bindings and objects, distinguishing capacity restrictions from administrative suspension.
+
+
+使用文字区分可用、配额已满和已停用。历史资源仍应按其访问策略查看，不能仅因停写就标记丢失。
+
+Distinguish available, quota-full and disabled by text. Existing resources retain their own read policy; suspension alone is not data loss.
+
+
+读取当前桶状态；创建绑定或上传时重新检查状态与可用配额，不能依靠列表上一次刷新的标记授权写入。
+
+Read the current bucket state. Recheck state and capacity on binding or upload instead of authorizing a write from a cached list badge.
+
+**关联需求 / Related requirements**
+
+- STR-STATUS-01 · 按存储桶状态筛选 / Filter bucket operating state [口径联动 / Related behavior]：单状态筛选以这一生效状态匹配。 / State filters match the effective value displayed here.
+
+### STR-BUCKET-05 · 桶关联的数据集数 / Datasets associated with this bucket
+
+指标与展示 / Metric
+
+
+估计调整桶权限或停用时可能涉及多少数据集，不以文件数替代引用数。
+
+Gauge the number of datasets affected by bucket access changes without substituting object count for references.
+
+
+显示已知数量，零表示没有引用；统计未知时显示横线。打开详情后仍只展示当前用户有权读取的资产。
+
+Show the known count, including zero for no references, and a dash when unavailable. Detail links remain restricted by dataset read permissions.
+
+
+按桶与数据集的有效绑定统计不同数据集标识。同一数据集中的多个版本、子集或对象不重复增加该数。
+
+Count distinct dataset identifiers with active bindings to the bucket. Multiple versions, subsets or objects from one collection do not increase it.
+
+**关联需求 / Related requirements**
+
+- STR-BUCKET-01 · 打开存储桶目录 / Open a bucket directory [触发目标 / Opens]：进入该桶详情后可进一步核对关联资产。 / Opening bucket details allows inspection of associated assets.
+
+### STR-BUCKET-06 · 桶统计快照时间 / Bucket statistics timestamp
+
+指标与展示 / Metric
+
+
+判断容量和文件量有多新，避免误把上一次统计结果当成实时值。
+
+Assess the freshness of capacity and object counts instead of mistaking a prior snapshot for live totals.
+
+
+与同次统计的容量和数量同行显示；未完成统计时不应以当前页面打开时间代替。
+
+Display alongside capacity and count from the same snapshot. Do not substitute the page-open time when no measurement is available.
+
+
+读取桶用量快照的采集时间；与对象上传时间、桶创建时间分别维护。收集新快照后同时刷新统计值与时间。
+
+Read the usage snapshot’s collection time, separate from upload and bucket creation dates. Refresh counts and timestamp together after collection.
+
+**关联需求 / Related requirements**
+
+
+### STR-OBJECT-11 · 对象在桶中的位置 / Object location within the bucket
+
+指标与展示 / Metric
+
+
+帮助使用者确认详情对应的确切文件，区分不同目录下的同名对象。
+
+Identify the exact file under inspection, distinguishing objects with the same name in different folders.
+
+
+显示含桶名、当前目录和文件名的完整位置；位置不是公开下载链接，也不应包含访问密钥。
+
+Show the bucket, current directory and object name. The location is not a public download link and must not include credentials.
+
+
+由所选桶和对象键组成，根目录对象不插入空路径段。
+
+Combine the selected bucket with its object key, omitting an empty directory segment for root objects.
+
+**关联需求 / Related requirements**
+
+
+### STR-OBJECT-12 · 对象保存方式 / How the object is stored
+
+指标与展示 / Metric
+
+
+区分平台直接保存的内容、只读冷归档、临时对象以及保留在客户存储的外部引用。
+
+Distinguish platform-managed content, read-only cold archives, temporary objects and external references retained in customer storage.
+
+
+按对象实际来源展示保存方式；不能根据名称后缀猜测，也不能把临时分片标为客户外部引用。
+
+Display storage mode from the object’s source, never from its extension. A temporary part is not an external customer reference.
+
+
+读取对象登记的存储来源。未识别的来源保留原标签或未知，不承诺内容已复制至平台。
+
+Read the registered source. Preserve an unrecognized label or show unknown without claiming the platform copied the content.
+
+**关联需求 / Related requirements**
+
+- STR-OBJECT-20 · 从详情下载当前对象 / Download the inspected object [口径联动 / Related behavior]：下载时必须能从该保存方式所指内容读取原字节。 / Download requires access to the bytes for this storage mode.
+
+### STR-OBJECT-13 · 对象登记的来源版本 / Registered source revision of an object
+
+指标与展示 / Metric
+
+
+标明这个对象来自哪次写入或哪个外部来源修订，避免把来源更新误判为原文件完好。
+
+Identify the originating write or external revision so changes at the source are not mistaken for unchanged content.
+
+
+保留登记的版本说明或可读状态；无版本记录时明确缺失，不制造默认初版。
+
+Show the recorded revision or availability status. Indicate missing revision information rather than inventing an initial version.
+
+
+读取对象自身的来源记录，区别于关联数据集版本。两者可能来自不同系统，不可互相补值。
+
+Use the object’s own provenance, separately from a linked dataset release. They may originate in different systems and cannot fill in for one another.
+
+**关联需求 / Related requirements**
+
+- STR-OBJECT-15 · 关联这个对象的数据集与版本 / Dataset and release linked to this object [口径联动 / Related behavior]：数据集版本与来源版本各有不同的追溯对象。 / The dataset release and the storage source revision refer to different entities.
+
+### STR-OBJECT-14 · 对象字节数与内容摘要 / Object byte count and content digest
+
+指标与展示 / Metric
+
+
+让接收方核对文件大小和内容身份，即便文件名没变也能识别字节被替换。
+
+Verify size and content identity so a changed file can be detected even if its name has not changed.
+
+
+同时显示人类可读的大小、字节总数和完整的六十四位十六进制 SHA-256。无摘要用缺失态，不用截断串冒充完整值。
+
+Show a readable size, byte count and all 64 hexadecimal SHA-256 digits. Show missing when unavailable rather than treating a truncated string as a full digest.
+
+
+优先显示本对象最新一次成功读取的实测大小与摘要，否则显示登记元数据；合法零字节不能回退为另一份非零值。
+
+Prefer size and digest from a successful read of this object; otherwise use its registered metadata. A valid zero-byte measurement must not fall back to a nonzero size.
+
+**关联需求 / Related requirements**
+
+- STR-OBJECT-19 · 重新读取并校验对象字节 / Reread and verify the object bytes [上游数据 / Data source]：重新检查从实际读取的字节计算摘要，与已登记值比对。 / Readback computes a digest from actual bytes and compares it with the registered value.
+
+### STR-OBJECT-15 · 关联这个对象的数据集与版本 / Dataset and release linked to this object
+
+指标与展示 / Metric
+
+
+从存储对象追溯使用它的数据集，判断替换或删除文件可能影响哪份交付。
+
+Trace an object to its consuming dataset to understand what delivery might be affected by replacement or removal.
+
+
+只展示明确登记的数据集与版本。仅有数据集名时不附加虚构版本，没有关联时显示空态。
+
+Show only recorded dataset and release information. Do not append a made-up release to a dataset name; show no association when none is known.
+
+
+从平台桶导入对象清单时，一份对象对应一条名称、路径和大小记录。只有成功输出的成员及其作业输入都登记同一桶、键、对象编号和内容摘要时，才显示可读版本中的成员入口。仅有同名路径、来源修订或手填归属不能补出成员。未引用的同名上传可覆盖；已有引用则保留原件。普通上传不产生两份可回查的独立修订。
+
+Importing a managed bucket manifest creates a name, path and size record for each object. Link a readable version’s member only when that successful output and its recorded job input identify the same bucket, key, object ID and content digest. A matching path, source revision or manually entered association cannot establish a member link. An unreferenced file can be overwritten; retain a referenced original. Ordinary uploads do not create separate, retrievable revisions.
+
+
+取本对象的关联记录，而不把来源版本、当前打开的数据集或普遍使用的草稿号当作引用证据。
+
+Read the object’s association record. Neither its source revision nor the current dataset or a common draft number proves that association.
+
+**关联需求 / Related requirements**
+
+- STR-OBJECT-13 · 对象登记的来源版本 / Registered source revision of an object [口径联动 / Related behavior]：文件来源修订不足以证明某个数据集版本使用了该文件。 / A source file revision alone does not establish which dataset release used it.
+
+### STR-OBJECT-16 · 对象媒体解析信息 / Media metadata for the object
+
+指标与展示 / Metric
+
+
+在下载前查看已有解析结果，如音频采样率与声道，或图像与视频的格式。
+
+Inspect known metadata before downloading, such as audio sample rate and channels or image and video format.
+
+
+保留已解析和待解析状态；普通清单文件没有媒体信息时显示空态，不以零分辨率或零时长替代。
+
+Distinguish parsed from pending. Show no media metadata for an ordinary manifest rather than zero resolution or duration.
+
+
+读取对象登记的解析元信息，字段是否存在由其媒体类型和解析结果决定，上传时只登记文件类型，不能从 MIME 或扩展名推导解析成功或数值。
+
+Use the recorded extraction metadata. Available fields depend on media type and parsing results; upload registers only the file type. MIME and filename extensions do not prove extraction or numeric measurements.
+
+**关联需求 / Related requirements**
+
+- STR-OBJECT-17 · 对象元信息解析时间 / Media metadata extraction time [口径联动 / Related behavior]：解析内容与解析时间均应来自同一对象的解析记录。 / Media metadata and its timestamp should come from the same object parsing record.
+
+### STR-OBJECT-17 · 对象元信息解析时间 / Media metadata extraction time
+
+指标与展示 / Metric
+
+
+判断当前显示的媒体信息是什么时候取得的，以便发现较旧的解析结果。
+
+Identify when the displayed metadata was obtained so a reviewer can recognize stale extraction results.
+
+
+只在确有记录时显示解析时间，未记录用缺失态。不能因已经解析就显示一个通用时间。
+
+Show a parsing time only when recorded. A parsed status alone does not justify displaying a generic timestamp.
+
+
+取对象解析记录的完成时刻，不用上传时间、页面打开时间或手动校验时间代替。
+
+Read extraction completion time, not upload time, page-open time or manual verification time.
+
+**关联需求 / Related requirements**
+
+- STR-OBJECT-16 · 对象媒体解析信息 / Media metadata for the object [上游数据 / Data source]：时间说明的是媒体信息的解析，而不是文件摘要校验。 / The timestamp belongs to media extraction, not digest verification.
+
+### STR-OBJECT-18 · 本次字节校验回执 / Result of the current readback check
+
+指标与展示 / Metric
+
+
+解释当前对象是否真正重新读取、摘要是否与登记一致，区分未核验与已通过。
+
+Explain whether this object was reread and whether its digest matches registration, distinguishing an unchecked file from a verified one.
+
+
+分开显示尚未检查、计算中、一致、不一致、无登记摘要及读取失败。摘要不一致不能同时显示“通过”。
+
+Distinguish not checked, computing, match, mismatch, no registered digest and read failure. A mismatch must never also be labeled verified.
+
+
+回执关联本次对象、实读字节数、时间和实际摘要；若基线不存在，只说明已计算，不给出一致性结论。
+
+Associate the receipt with the object, bytes read, time and observed digest. With no baseline, report calculation only, not a match.
+
+**关联需求 / Related requirements**
+
+- STR-OBJECT-19 · 重新读取并校验对象字节 / Reread and verify the object bytes [上游数据 / Data source]：只有实际发起重新读取，才会产生本次校验回执。 / The receipt requires an actual readback request for this object.
+
+### STR-OBJECT-19 · 重新读取并校验对象字节 / Reread and verify the object bytes
+
+核心业务流 / Workflow
+
+
+在交付或排查来源变化前验证内容完整性，不依赖目录中原有的绿色状态。
+
+Verify content integrity before delivery or when investigating a changed source, independently of its catalog status.
+
+
+仅对所选具体文件重检；计算时防止重复发起。外部来源不可读时报告失败，不转用其他对象字节。
+
+Verify the selected file alone and prevent concurrent duplicate checks. If an external source is unreadable, report failure instead of substituting another file.
+
+
+读取完整字节并计算 SHA-256，记录实读长度和时间；有登记摘要时比较整串，不把实测值写回去掩盖差异。
+
+Read all bytes, compute SHA-256 and record length and check time. Compare the full registered digest where available; never overwrite it to conceal a difference.
+
+
+未检查 → 读取与计算 → 一致、不一致或无基线；读取异常保留失败原因，可重试，不能写出通过回执。
+
+Unchecked → read and hash → match, mismatch or no baseline. A read failure keeps a retryable reason and cannot produce a passing receipt.
+
+**关联需求 / Related requirements**
+
+- STR-OBJECT-18 · 本次字节校验回执 / Result of the current readback check [触发目标 / Opens]：重新检查完成后以明确结果展示回执。 / Completing a readback produces an explicit outcome in the receipt.
+
+### STR-OBJECT-20 · 从详情下载当前对象 / Download the inspected object
+
+入口动作 / Entry action
+
+
+领取当前所核对文件的原字节，避免误将列表选中的其他文件或文件夹一并下载。
+
+Retrieve the bytes of the inspected file without accidentally downloading other selected files or directories.
+
+
+按所查对象的原件下载。原件不可取时提示失败，不返回替代字节；目录中有原件缺失也不生成部分压缩包。下载不修改对象、关联版本或校验基线。
+
+Read the inspected object by identity. If its bytes are unavailable, report failure without a substitute; a missing original also prevents a partial directory archive. Download does not modify the object, its linked release or its registered digest.
+
+**关联需求 / Related requirements**
+
+- STR-OBJECT-14 · 对象字节数与内容摘要 / Object byte count and content digest [口径联动 / Related behavior]：接收方可用详情里的大小和摘要核对下载所得文件。 / Use the displayed size and digest to verify the downloaded file.
+
+### STO-QUOTA-REQUEST · 对指定桶提出扩容申请 / Request additional capacity for one bucket
+
+入口动作 / Entry action
+
+
+从用量页打开时优先带入已满桶，从桶详情打开应是正在查看的桶。明确申请对象以及增加多少 TB，要求有限正数。
+
+Usage defaults to a full bucket when one exists; a bucket-detail action starts with that bucket. Identify the requested bucket and a finite positive increment in TB.
+
+
+提交只生成等待审批的本地申请，不能把申请量当作已经生效的配额。tars-media-sg 满额后申请增加 1 TB，提交前后仍应是 0.8/0.8 TB，历史文件仍可查看。冻结原型不证明有生产审批、自动扩容或任务自动恢复。
+
+Submission records a local request awaiting approval; it does not increase the quota. Requesting 1 TB for the full tars-media-sg should leave 0.8/0.8 TB unchanged and prior files readable. The prototype does not establish production approval, automatic expansion or automatic task resumption.
+
+
+以申请号核对状态；拒批应保留理由，配额与旧文件不动。当前本地申请不等于真实审批结果。
+
+Look up status by request ID. Rejection should preserve its reason without changing quota or old files; a local request is not a real approval decision.
+
+**关联需求 / Related requirements**
+
+- STR-BUCKET-04 · 存储桶写入状态 / Bucket availability for writes [口径联动 / Related behavior]：满额与已停用是不同状态，应分别解释读写能力。 / Full and disabled are distinct states with different read/write implications.
+
+### STO-CLEANUP-ENTRY · 打开临时目录检查可清理内容 / Inspect temporary objects before cleanup
+
+入口动作 / Entry action
+
+
+用量页的“前往清理”仅定位到满额桶的 tmp-upload；查看目录不删除原件、不改变用量。先核对待处理对象、所属桶及关联，再单独决定是否删除。
+
+Open cleanup from usage to locate tmp-upload in the full bucket. Viewing the directory removes no original and changes no usage. Inspect the selected objects, their bucket and references before making a separate deletion decision.
+
+
+对象标有关联数据集、其路径仍被本地草稿或封存成员引用，或者所选目录有未列明的内容，均应阻止整批删除。提交时重查；不要仅警告后让人继续。无引用的一次性文件，取消后仍在，确认后才从本地目录移除。七天保留是示例策略，物理释放、共享块及外部存储生命周期不能用本机文件数证明。
+
+Block the entire deletion if a selected object is linked to a dataset, a local draft or sealed member still references its path, or the directory has unlisted contents. Recheck at confirmation; a warning alone is insufficient. Cancel keeps an unreferenced disposable file; confirm removes it from the local directory. The seven-day policy is illustrative. Local file counts cannot establish physical reclamation, shared-block accounting or an external lifecycle policy.
+
+**关联需求 / Related requirements**
+
+
 ### ACC-APPS · 夜间作业在用谁的身份？ / Whose identity runs the overnight job?
 
 入口动作 / Entry action
@@ -28121,6 +27819,241 @@ If active references > 0, rejects deletion with `409 CONNECTION_IN_USE` listing 
 **关联需求 / Related requirements**
 
 - OBJ-SOURCE-01 · 校验并登记对象存储授权 / Validate and register an object-storage grant [口径联动 / Related behavior]：与数据源新建闭环配对 / Pairs with connection registration
+
+### STG-PAGE-01 · 存储能力去重归属与历史 `#storage` 兼容路由 / Deduplicated Storage Architecture & Legacy `#storage` Compatibility
+
+入口动作 / Entry action
+
+> 关联核心业务流程图：`FLOW-10-STORAGE` · 图 10 · 私有化 5 类对象存储接入 + 四重防 SSRF / 不出域校验门禁 / Fig 10 · On-Prem 5-Provider Storage Intake & 4-Layer Anti-SSRF / In-VPC Gate
+
+**存储去重拆分归属与历史链接兼容 / Storage deduplication split & legacy route compatibility**
+
+移除独立「存储管理」一级导航与重复操作页，将原有两类不同归属的存储能力分别归口到唯一入口：①「客户自有对象存储（BYOS，含私有化 MinIO / Ceph）」统一收口至「集成管理 → 数据源」，与 SQL 数据库、Hugging Face 并列，保留原连接 ID、授权路径前缀、读写能力、引用计数保护及新增、测试连通、查看详情、编辑、停用、删除能力；②「平台托管存储用量、配额与存储池明细」合并进「空间设置 → 用量与配额 / 授权与用量」，避免重复统计。旧书签 `#storage` / `#storage?screen=buckets` 自动重定向至 `#integrations?screen=datasources&group=object`，`#storage?screen=usage` 自动重定向至 `#settings?tab=billing`。
+
+Removes the duplicate standalone Storage navigation and page by splitting storage responsibilities to their canonical homes: (1) Customer Object Storage (BYOS, including On-Prem MinIO/Ceph) lives under Integrations → Data Sources alongside SQL warehouses and Hugging Face, preserving connection IDs, authorized prefixes, read/write capabilities, reference-count guards, and full Add/Test/View/Edit/Delete actions; (2) Platform Managed Storage usage, quotas, and regional pool breakdowns merge into Settings → Usage & Quotas (or License & Usage) without double-counting. Legacy `#storage` / `#storage?screen=buckets` redirects to `#integrations?screen=datasources&group=object`, and `#storage?screen=usage` redirects to `#settings?tab=billing`.
+
+**SaaS 与私有化五类对象存储服务商统一收口 / Unified 5-provider object storage in Integrations → Data Sources**
+
+SaaS 与私有化模式均在「集成管理 → 数据源」开放 5 类对象存储服务商接入：SaaS 支持 AWS S3、GCS、Azure Blob、阿里云 OSS 与 S3 兼容存储；私有化（On-Prem）默认首选 S3 兼容存储（MinIO / Ceph RGW）并支持 4 类专有云 VPC / PrivateLink 内网通道，列表中直接展示服务商类型、只读/读写能力标签与内网 Endpoint。
+
+Both SaaS and On-Prem support all 5 object storage providers inside Integrations → Data Sources: AWS S3, GCS, Azure Blob, Aliyun OSS, and S3-compatible (MinIO / Ceph RGW, default in On-Prem alongside 4 VPC/PrivateLink channels), displaying provider type, read/write badges, and endpoints inline.
+
+**授权治理与数据面解耦及界面文案规范 / Authorization governance vs data-plane separation & UI copy rule**
+
+产品边界与界面文案规范：对象存储治理限定于桶前缀授权元数据与服务端连通探活，不提供网盘式文件树浏览、浏览器直接建桶/删桶或底层对象改名（由客户云控制台或 MinIO 控制台完成）。上述边界口径沉淀在本需求规格中，正常中英文界面仅呈现用户操作所需的简洁事实。
+
+Product boundary and UI copy rule: object storage governance handles bucket prefix grants and server-side probes without file-tree browsing, in-browser bucket creation/deletion, or object renaming. Scope exclusions stay in this specification while live ZH/EN UI surfaces only concise operational facts.
+
+**与数据导入及导出中心的单一逻辑复用 / Single canonical editor reuse across Import and Export**
+
+在「集成管理 → 数据源」通过校验的对象存储连接自动同步至导入向导「对象存储」与导出页「直推对象存储」；业务流程中点击「新增对象存储连接」直接复用同一 `SourceEditor` 配置抽屉与 `saveSource` 校验逻辑，保存后自动选中新连接并保留原导入/导出表单上下文。
+
+Verified object storage connections in Integrations → Data Sources sync directly to Import and Export direct push; clicking Add Object Storage Connection inside either flow reuses the single canonical `SourceEditor` and `saveSource` pipeline, automatically selecting the new connection while preserving active flow context.
+
+**私有化不出域安全提示与内网存储池同步 / On-Prem no-egress boundary & intranet pool sync**
+
+私有化严格数据不出域模式下，内网主存储池与只读业务桶置顶展示并附带内网池标识，外部公网连接自动折叠至下方受控区；后端 DNS 解析与出网白名单拦截公网地址。
+
+Under On-Prem strict residency, intranet pools and S3-compatible sources appear first while public cloud connections fold below; backend DNS resolution and CIDR allowlists block public endpoints.
+
+**管理员权限、引用保护与审计要求 / Administrator access, reference protection & audit trail**
+
+仅工作空间 Owner 或具备基础设施配置权限的成员可新增、编辑、停用或删除对象存储连接；删除前强制执行引用计数保护，已被数据集、导入草稿或任务引用的连接禁止删除（仅允许停用），所有变更写入审计日志。
+
+Only workspace Owners or infrastructure-authorized administrators can add, edit, disable, or delete connections; reference-count checks block deletion of in-use connections (allowing disable instead), and every mutation writes to the audit log.
+
+**连通探活与失效保护边界 / Connectivity probing and failure guards**
+
+当已授权存储桶凭据过期或内网不可达时，列表标记「待核对 / 异常」并展示最近探活耗时与时间戳；导出直推若误选只读连接则明确阻断并提示切换可写连接或新建连接，绝不删除已有样本索引。
+
+Expired or unreachable grants display Pending/Issue status with last probe latency and timestamp; Export direct push explicitly blocks read-only connections with guidance to pick or create a writable connection without touching indexed samples.
+
+**关联需求 / Related requirements**
+
+- STG-ADD-01 · 新增对象存储连接与后端 SSRF / 不出域校验 / Add Object Storage Connection & Backend SSRF / No-Egress Validation [触发目标 / Opens]：统一通过单套对象存储配置抽屉新增或编辑 5 类服务商连接。 / Opens the single canonical 5-provider object storage editor.
+- STG-USAGE-01 · 平台托管存储只读用量与存储池明细（空间设置） / Platform Managed Storage Usage & Pool Breakdown (Workspace Settings) [口径联动 / Related behavior]：平台托管存储用量与池明细独立收口在「空间设置 → 用量与配额」。 / Platform managed storage usage and pool breakdown live under Settings → Usage & Quotas.
+
+### STG-ADD-01 · 新增对象存储连接与后端 SSRF / 不出域校验 / Add Object Storage Connection & Backend SSRF / No-Egress Validation
+
+核心业务流 / Workflow
+
+> 关联核心业务流程图：`FLOW-10-STORAGE` · 图 10 · 私有化 5 类对象存储接入 + 四重防 SSRF / 不出域校验门禁 / Fig 10 · On-Prem 5-Provider Storage Intake & 4-Layer Anti-SSRF / In-VPC Gate
+
+**新增对象存储连接与服务商选择 / Interactive provider selector in SaaS and On-Prem**
+
+无论从「集成管理 → 数据源」、导入向导「对象存储」还是导出配置「直推对象存储」发起新增，均复用同一 `SourceEditor` 抽屉并提供可交互的「对象存储服务商」下拉选择：私有化默认首选项为 S3 兼容存储（MinIO / Ceph），并可选 4 类专有云 VPC / PrivateLink 通道；SaaS 模式提供公有云与 S3 兼容选项。
+
+Whether launched from Integrations → Data Sources, Import Object Storage, or Export Direct Push, Add Object Storage Connection reuses the single canonical `SourceEditor` with an interactive 5-provider selector (defaulting to S3-Compatible MinIO/Ceph in On-Prem alongside 4 VPC/PrivateLink channels).
+
+**内网 Endpoint、Path-Style 与私有 CA 配置 / Intranet Endpoint, Path-Style, and Private CA TLS**
+
+私有化模式下「内网 Endpoint URL *」对全部 5 类服务商均为必填（S3 兼容模式下 SaaS 与私有化均必填）；选择 S3 兼容存储时额外提供「Path-Style 访问」开关（默认开启，适配 MinIO / Ceph RGW）与「私有 CA 证书 / 内网 TLS」（使用系统信任链 / 使用集群注入的私有 CA）。
+
+In On-Prem mode, Intranet Endpoint URL is required across all 5 providers (and always required for S3-Compatible); selecting S3-Compatible additionally provides a Path-Style access toggle (enabled by default for MinIO / Ceph RGW) and a Private CA / Intranet TLS trust selector.
+
+**按服务商动态切换鉴权方式与推荐模板 / Provider-specific auth modes and template fill**
+
+鉴权方式随所选服务商动态切换：S3 兼容存储使用 Access Key (AK / SK)；Amazon S3 支持 IAM Role / VPC 节点身份与 AK / SK；阿里云 OSS 支持 RAM 角色 / STS 与 AK / SK；Azure Blob 支持 Managed Identity 与 SAS Token / Shared Key；GCS 使用 Workload Identity / Service Account JSON。点击「填入推荐配置模板」按当前所选服务商自动填入对应的内网 Endpoint、凭据占位与授权桶前缀。
+
+Auth modes adapt per provider: AK/SK for S3-Compatible; IAM Role / VPC Instance Profile or AK/SK for Amazon S3; RAM Role / STS or AK/SK for Alibaba Cloud OSS; Managed Identity or SAS Token / Shared Key for Azure Blob; Workload Identity / Service Account JSON for GCS. Fill Config Template populates provider-matched intranet endpoints, credentials, and bucket prefixes.
+
+**后端 DNS 解析与 SSRF / DNS Rebinding 防护 / Backend DNS resolution & SSRF / DNS Rebinding defense**
+
+服务端执行严格的 SSRF 与 DNS Rebinding 防护（绝不只依赖前端或域名后缀字符串校验）：① 每次连通探测与数据面建连均由后端执行权威 DNS 解析，对返回的全部 A/AAAA 记录逐一校验，强制拒绝回环地址（127.0.0.0/8、::1）、链路本地与云元数据网段（169.254.0.0/16、169.254.169.254、fd00:ec2::254）、未指定地址（0.0.0.0/8）与多播地址；② 私有化不出域模式仅放行管理员在集群配置中声明的 VPC/内网 CIDR 白名单，直接拦截解析到公网 IP 的域名（如公网 s3.amazonaws.com 或未走内网的公网 OSS 域名）；③ HTTP/S3 客户端在拨号阶段（DialContext）直接钉死已校验的目标 IP 并保留原 Host 头与 TLS SNI 校验，同时禁用 3xx 跨主机重定向，彻底阻断 DNS Rebinding 与跳转绕过。
+
+The backend enforces strict SSRF and DNS Rebinding protection (never relying solely on frontend or hostname-suffix checks): (1) resolve all A/AAAA records server-side on every probe and data-plane dial, rejecting loopback (127.0.0.0/8, ::1), link-local/cloud metadata (169.254.0.0/16, 169.254.169.254, fd00:ec2::254), unspecified (0.0.0.0/8), and multicast ranges; (2) in On-Prem no-egress mode, permit only IPs inside the cluster-configured VPC/intranet CIDR allowlist, blocking any host resolving to public IPs; (3) pin the validated IP directly in the outbound DialContext while preserving Host and TLS SNI verification and disabling 3xx cross-host redirects to defeat DNS Rebinding and redirect-based SSRF.
+
+**凭据加密存储与已引用连接变更保护 / Encrypted credentials and reference guards**
+
+后端通过 KMS 加密存储凭据并仅向前端返回掩码摘要（末 4 位）；编辑已有连接时锁定服务商类型，若授权桶前缀已被任意数据集或活跃导出任务引用，禁止直接删除或缩小前缀以免导致存量样本引用断链。
+
+Backends encrypt credentials via KMS and return only masked summaries (last 4 chars) to the UI; editing an existing connection locks its provider type and prevents shrinking or deleting prefixes still referenced by datasets or active export jobs.
+
+**列表持久化展示服务商与内网 Endpoint / Persisting provider and endpoint in the list**
+
+校验通过后新连接持久化至「集成管理 → 数据源」注册表，立即展示服务商类型、内网 Endpoint 与读写权限；若在导入或导出流程内新建，保存后直接停留在原流程并自动选中新连接，不丢失已填格式、前缀与范围配置。
+
+Verified connections persist to Integrations → Data Sources showing provider, endpoint, and read/write badges; when created inline during Import or Export, saving keeps the user in place with the new connection selected and all active form state intact.
+
+**超时重试、幂等保存与审计契约 / Timeout, idempotent save, and audit contract**
+
+连通探测限定单次超时（如 10 秒）且仅执行只读 HeadBucket / ListObjectsV2(MaxKeys=1) 权限校验，不写入测试脏对象；保存请求携带幂等键防止重复创建同名连接，所有新增、编辑与凭据轮换操作均写入空间审计日志。
+
+Connectivity probes enforce a 10-second timeout and run strictly read-only HeadBucket / ListObjectsV2(MaxKeys=1) checks without writing stray objects; save calls use an idempotency key to prevent duplicate connections and record every create, update, and credential rotation in the audit log.
+
+**关联需求 / Related requirements**
+
+- STG-PAGE-01 · 存储能力去重归属与历史 `#storage` 兼容路由 / Deduplicated Storage Architecture & Legacy `#storage` Compatibility [上游数据 / Data source]：从「集成管理 → 数据源」、数据导入与导出直推统一复用同一配置逻辑。 / Launched consistently from Integrations → Data Sources, Import, and Export direct push.
+- SET-AUD-01 · 审计事件类别与时间范围筛选 / Audit Event Category & Time Range Filter [口径联动 / Related behavior]：存储连接新增、修改与校验变更记录在空间审计日志中。 / Storage connection changes are recorded in the workspace audit log.
+
+### STG-TEST-01 · 存储位置实时连通性与权限探活 / Live Storage Location Connectivity & Permission Probe
+
+入口动作 / Entry action
+
+
+由服务端代理对目标 S3/OSS/GCS/MinIO 桶执行最小权限探活（`HeadBucket` + 临时前缀 `PutObject`/`DeleteObject` 读写自检），验证网络可达、时钟偏差与凭证有效期，绝不从浏览器直连暴露 AK/SK。
+
+Runs server-side minimal-privilege probing (`HeadBucket` plus scratch prefix `PutObject`/`DeleteObject`) to verify reachability, clock skew, and credential validity without exposing keys to the browser.
+
+
+私有化存储探活同步经过 SSRF 防护校验（拒绝回环/元数据网段，固定解析 IP 防 DNS Rebinding），返回明确错误码（`401` 密钥无效 / `403` 缺写权限 / `504` 超时）与耗时。
+
+Private-pool probes pass SSRF guards (blocking loopback/metadata ranges and pinning resolved IPs against DNS rebinding) and return explicit error codes (`401`/`403`/`504`) and latency.
+
+**关联需求 / Related requirements**
+
+- STG-ADD-01 · 新增对象存储连接与后端 SSRF / 不出域校验 / Add Object Storage Connection & Backend SSRF / No-Egress Validation [口径联动 / Related behavior]：复用新增存储位置的安全校验流水线 / Shares add-storage security validation
+
+### STG-POOL-LIST-01 · 已连接的对象存储列表（集成管理 → 数据源） / Connected Object Storage Table (Integrations → Data Sources)
+
+指标与展示 / Metric
+
+
+位于「集成管理 → 数据源」，与 SQL 数据库、Hugging Face 数据集仓库并列展示客户授权给 Tars 读写的自有对象存储桶（AWS S3、GCS、阿里云 OSS、Azure Blob、私有化 MinIO / Ceph），展示连接名称与读写权限、存储服务商及端点、已授权桶与前缀范围、连通性状态及测试连通/详情/编辑操作；平台托管存储的只读用量与各区域存储池明细独立归口在「空间设置 → 用量与配额」，两者概念不混淆。
+
+Lives inside Integrations → Data Sources alongside SQL warehouses and Hugging Face hubs, listing customer-owned buckets authorized for Tars read/write (AWS S3, GCS, Aliyun OSS, Azure Blob, On-Prem MinIO/Ceph) with name/permissions, provider/endpoint, authorized bucket prefixes, live status, and Test/Details/Edit actions. Read-only Platform Managed Storage usage and regional pools reside under Settings → Usage & Quotas.
+
+
+列表数据按空间租户隔离分页返回，严格限定于桶前缀授权治理与连通探活，不提供网盘式文件浏览或浏览器建桶操作。
+
+Tenant-isolated paginated directory scoped strictly to bucket-prefix authorization governance and connectivity probing, without file-manager browsing or in-browser bucket creation.
+
+**关联需求 / Related requirements**
+
+- STG-ADD-01 · 新增对象存储连接与后端 SSRF / 不出域校验 / Add Object Storage Connection & Backend SSRF / No-Egress Validation [触发目标 / Opens]：由此发起新增对象存储连接 / Entry to connect a new storage bucket
+- STG-TEST-01 · 存储位置实时连通性与权限探活 / Live Storage Location Connectivity & Permission Probe [触发目标 / Opens]：对单项存储连接执行连通探活 / Triggers per-connection probe
+
+### STG-COL-NAME · 存储连接名称与读写能力标识列 / Storage Connection Name & Read/Write Capability Column
+
+指标与展示 / Metric
+
+
+展示已登记对象存储连接的业务别名及当前授权位置的读写能力标签（只读 / 读写），点击名称打开连接详情抽屉核对连接 ID、生效修订与绑定数据集。
+
+Displays each authorized storage connection name with its effective read/write capability badge; clicking opens the connection details drawer showing ID, revision, and bound datasets.
+
+
+列表按空间租户隔离展示，同名云桶的不同连接通过连接 ID 尾号与服务协议明确区分，避免误用跨环境凭据。
+
+Tenant-isolated rows distinguish connections pointing to identically named buckets via connection ID suffix and protocol metadata.
+
+**关联需求 / Related requirements**
+
+- STG-POOL-LIST-01 · 已连接的对象存储列表（集成管理 → 数据源） / Connected Object Storage Table (Integrations → Data Sources) [口径联动 / Related behavior]：隶属对象存储桶授权列表 / Column of the authorized buckets table
+
+### STG-COL-TYPE · 存储协议 / 服务商与私有化端点列 / Storage Protocol / Provider & Endpoint Column
+
+指标与展示 / Metric
+
+
+标明对象存储协议与服务商（AWS S3、Google Cloud Storage、Azure Blob、阿里云 OSS 或 S3 兼容 MinIO / Ceph），对自建端点同步展示只读 Endpoint 地址以便排查网络边界。
+
+Identifies the storage protocol and provider (AWS S3, GCS, Azure Blob, Aliyun OSS, or S3-compatible MinIO / Ceph) alongside the read-only endpoint URL for network boundary verification.
+
+
+私有化不出域模式下，公网域名连接会被连通性策略标记拦截，确保大体积数据仅经内网 VPC 或自建对象存储流转。
+
+Under On-Prem no-egress mode, public-domain endpoints are flagged and blocked by connectivity policy so assets stay inside private VPC or intranet storage.
+
+**关联需求 / Related requirements**
+
+- STG-POOL-LIST-01 · 已连接的对象存储列表（集成管理 → 数据源） / Connected Object Storage Table (Integrations → Data Sources) [口径联动 / Related behavior]：隶属对象存储桶授权列表 / Column of the authorized buckets table
+
+### STG-COL-SCOPE · 已授权桶与前缀范围列 / Authorized Bucket & Prefix Scope Column
+
+指标与展示 / Metric
+
+
+列出当前连接下全部已授权的桶/容器与前缀路径清单（如 `customer-ref / drive_lake/`），所有零拷贝导入与受控导出均严格受此白名单前缀约束。
+
+Lists all authorized bucket/container and prefix grants (e.g. `customer-ref / drive_lake/`); zero-copy imports and controlled exports cannot access paths outside this allowlist.
+
+
+任意清单或 SDK 请求引用越出本列授权范围的路径时，服务端预检一律返回 `403 ERR_STORAGE_UNTRUSTED` 拦截。
+
+Any manifest or SDK URI escaping the listed bucket/prefix grant fails preflight with `403 ERR_STORAGE_UNTRUSTED`.
+
+**关联需求 / Related requirements**
+
+- STG-POOL-LIST-01 · 已连接的对象存储列表（集成管理 → 数据源） / Connected Object Storage Table (Integrations → Data Sources) [口径联动 / Related behavior]：隶属对象存储桶授权列表 / Column of the authorized buckets table
+- IMP-GRANT-SCOPE · 把来源限定到一个已授权位置 / Limit the source to one granted location [口径联动 / Related behavior]：与导入向导授权位置校验共用同一边界 / Enforced identically during Import grant checks
+
+### STG-COL-STATUS · 存储连接连通性状态与探活回执列 / Storage Connectivity Status & Probe Receipt Column
+
+指标与展示 / Metric
+
+
+实时展示连接的当前可用状态（可用 / 待核对 / 已停用）及最近一次服务端探活的耗时与时间戳，帮助管理员快速定位过期凭据或网络中断。
+
+Shows the live connection status (Active / Pending / Disabled) plus the latest server-side probe latency and timestamp for fast troubleshooting of expired credentials or network issues.
+
+
+状态为待核对或已停用时，导入与导出向导自动拦截该连接的新任务提交，但保留历史已归档任务的只读溯源记录。
+
+Pending or disabled connections cannot start new import/export jobs while retaining read-only provenance for historical runs.
+
+**关联需求 / Related requirements**
+
+- STG-TEST-01 · 存储位置实时连通性与权限探活 / Live Storage Location Connectivity & Permission Probe [上游数据 / Data source]：由连通性探活即时刷新状态与延迟回执 / Updated live by connectivity probes
+
+### STG-COL-OPS · 存储连接行内操作列（测试连通 / 详情 / 编辑） / Storage Connection Row Actions (Test / Details / Edit)
+
+入口动作 / Entry action
+
+
+每行提供「测试连通」「详情」与管理员可见的「编辑」操作：测试连通由服务端代理发起最小权限探活并更新状态列；编辑受空间存储管理员权限门禁保护。
+
+Provides per-row Test (server-side minimal-privilege probe), Details, and admin-only Edit actions gated by workspace storage permissions.
+
+
+普通成员或只读访客仅可查看连接详情与测试结果，禁止修改凭据或授权前缀范围。
+
+Non-admin members and read-only viewers cannot modify credentials or authorized prefix grants.
+
+**关联需求 / Related requirements**
+
+- STG-TEST-01 · 存储位置实时连通性与权限探活 / Live Storage Location Connectivity & Permission Probe [触发目标 / Opens]：点击测试连通触发服务端探活 / Triggers server-side probe
+- STG-POOL-LIST-01 · 已连接的对象存储列表（集成管理 → 数据源） / Connected Object Storage Table (Integrations → Data Sources) [口径联动 / Related behavior]：隶属对象存储桶授权列表 / Column of the authorized buckets table
 
 ## 文件与导出（44）
 
@@ -29141,7 +29074,7 @@ Schedules async GC for managed-pool export archives (never touching source datas
 
 - EXP-LIST-01 · 交付文件状态 / Export file status [口径联动 / Related behavior]：从导出记录列表移除已清理条目 / Removes deleted entry from export history
 
-## 空间设置（131）
+## 空间设置（132）
 
 ### SHL-NAV-08 · 打开工作空间全局任务监控（Jobs） / Open Workspace Global Jobs Monitor
 
@@ -29236,7 +29169,7 @@ On-Prem inference invokes customer-hosted intranet endpoints directly with no vi
 
 **关联需求 / Related requirements**
 
-- STG-PAGE-01 · 对象存储桶授权与连通性配置 / Object Storage Bucket Authorization & Connectivity [口径联动 / Related behavior]：可从存储管理核对内网对象存储桶授权状态。 / Inspect intranet object-storage authorizations in Storage Management.
+- STG-PAGE-01 · 存储能力去重归属与历史 `#storage` 兼容路由 / Deduplicated Storage Architecture & Legacy `#storage` Compatibility [口径联动 / Related behavior]：可从「集成管理 → 数据源」核对内网对象存储桶授权状态，在本页只读查看托管主存储池用量。 / Inspect intranet object-storage authorizations under Integrations → Data Sources and view managed pool usage here.
 
 ### SET-PAGE-01 · 审计命中条数与页码 / Audit result count and page position
 
@@ -30675,7 +30608,7 @@ List model ID and service origin in the model group. Activate a row to dismiss s
 
 **关联需求 / Related requirements**
 
-- MOD-CARD-01 · 打开模型详情与单条试用 Playground / Open model details and single-sample Playground [触发目标 / Opens]：从快速检索与从模型目录卡片应抵达同一模型详情。 / Quick Find and the hub card must resolve to the same model detail.
+- MOD-CARD-01 · 模型卡片能力声明、模型详情与单条试用 Playground / Model Card Capability Declarations, Details & Single-Sample Playground [触发目标 / Opens]：从快速检索与从模型目录卡片应抵达同一模型详情。 / Quick Find and the hub card must resolve to the same model detail.
 
 ### SHL-FIND-05 · 跳转检索到的模块 / Go to a page search result
 
@@ -31901,6 +31834,57 @@ Cross-page navigation re-verifies dataset and version permissions so unauthorize
 **关联需求 / Related requirements**
 
 
+### STG-USAGE-01 · 平台托管存储只读用量与存储池明细（空间设置） / Platform Managed Storage Usage & Pool Breakdown (Workspace Settings)
+
+指标与展示 / Metric
+
+**托管存储只读用量定位 / Read-only managed storage usage**
+
+位于「空间设置 → 空间用量与配额」（私有化部署为「授权与用量」），以只读方式展示平台托管存储的已用容量、配额上限、使用百分比（数字与百分比）以及各区域托管存储池明细表（托管存储池、区域、已用 / 配额、状态）。
+
+Located in Settings → Usage & Quotas (or License & Usage in On-Prem), displaying read-only managed storage usage, quota limit, utilization percentage (numeric figures and percentage), and the regional managed pool table (Managed Pool, Region, Used / Quota, Status).
+
+**已用空间与可用配额口径 / Used capacity and quota calculation**
+
+已用容量按平台托管存储池内实际落盘的对象字节数汇总（以 GB / TB 与占用百分比展示），涵盖网页本地上传、CLI / SDK / API 本地直传以及导入时选择写入平台托管的副本数据；不按样本条数估算容量。
+
+Used capacity aggregates actual stored object bytes inside platform-managed pools (displayed in GB / TB with utilization percentage), covering web uploads, CLI / SDK / API direct uploads, and managed import copies; never estimated from sample counts.
+
+**托管占用与外部零拷贝引用区分 / Managed footprint vs external zero-copy references**
+
+客户自有对象存储（S3 / GCS / OSS / Azure Blob / MinIO / Ceph）通过原位引用接入时，原始文件留在客户存储桶中，不复制进平台且不计入平台托管存储配额；本页仅以独立计数展示已连接的对象存储数量并提供跳转入口。
+
+Customer-owned object storage (S3, GCS, OSS, Azure Blob, MinIO, Ceph) accessed via zero-copy in-place references keeps files in customer buckets without counting toward managed quota; this page displays only the connected count with a shortcut to manage connections.
+
+**纯容量只读口径边界 / Pure capacity read-only boundary**
+
+本区块仅提供托管存储容量的只读观测，不提供网盘文件树、建桶表单或计费升级控件。
+
+Provides strictly read-only capacity visibility without file trees, bucket creation forms, or billing upgrade widgets.
+
+**空空间与零值展示规范 / Empty-workspace and zero-value display**
+
+工作空间暂无托管数据时展示 0.00 GB 与配额上限（0%），不隐藏配额读数，不出现空值或异常占位。
+
+When a workspace has no managed data, displays 0.00 GB against the quota limit (0%) without hiding quota figures or rendering empty/invalid placeholders.
+
+**私有化模式本地存储池读数 / On-Prem primary storage pool readings**
+
+私有化部署下在「授权与用量」以只读数字与百分比呈现内网托管主工作池（如 tars-workpool）的已用字节、配额及明细，客户只读业务桶与自定义 MinIO / Ceph 原位引用不计入配额。
+
+In On-Prem mode, License & Usage displays read-only numeric capacity, percentage, and pool details for the intranet managed workpool (e.g. tars-workpool), excluding customer read-only buckets and custom MinIO/Ceph in-place references.
+
+**异步汇总时效与异常降级 / Async rollup cadence and degradation**
+
+容量读数由后台计量任务定时聚合；若计量服务短暂不可用，保留上次有效汇总值并提示时效，不影响成员管理、审计日志或数据源连接管理。
+
+Capacity readings aggregate periodically via a background metering job; if metering is briefly unavailable, retain the last valid snapshot without blocking Members, Audit Log, or Data Sources.
+
+**关联需求 / Related requirements**
+
+- SHL-NAV-07 · 空间设置 / Workspace Settings [口径联动 / Related behavior]：作为「空间设置 → 用量与配额 / 授权与用量」的核心只读容量区块。 / Core read-only capacity block inside Settings → Usage & Quotas / License & Usage.
+- STG-PAGE-01 · 存储能力去重归属与历史 `#storage` 兼容路由 / Deduplicated Storage Architecture & Legacy `#storage` Compatibility [口径联动 / Related behavior]：与「集成管理 → 数据源」中的客户自有对象存储明确分工，避免重复统计。 / Cleanly separated from customer BYOS object storage in Integrations → Data Sources.
+
 ### SHL-NAV-JOBS · 全局任务监控 / Workspace Jobs Monitor
 
 入口动作 / Entry action
@@ -31966,9 +31950,9 @@ Workspace Settings is organized into 4 focused views: General & Security, Member
 
 **云端 BYOK 空间用量与配额 / Cloud BYOK Usage & Quotas**
 
-云端「空间用量与配额」采用 BYOK（自带密钥）只读统计口径，展示已接入模型端点数、托管存储占用、活跃成员席位与本月作业计数，聚焦资源可见性。
+云端「空间用量与配额」采用只读统计口径，合并展示平台托管存储占用与各区域托管存储池明细（不重复统计客户自有对象存储）、已连接对象存储数与活跃成员席位，聚焦资源可见性。
 
-Cloud Usage & Quotas uses a read-only BYOK model displaying connected model endpoints, managed storage footprint, active seats, and monthly job counts.
+Cloud Usage & Quotas consolidates read-only platform managed storage usage and regional pool breakdowns (excluding customer BYOS buckets to avoid double-counting) alongside connected bucket counts and active seats.
 
 **工作空间内原生认证与成员体系 / Workspace-native identity and membership**
 
@@ -32388,10 +32372,11 @@ Preserves multi-channel metadata (channels + channel_map) with per-segment times
 
 | 字段路径 | 类型 | 必填与单位 | 工程约定 |
 |---|---|---|---|
+| `payload.language / detected_language` | `string (BCP-47) / string|null` | 必填 / 自动识别必填 | 任务请求语种（如 `auto`、`zh-CN`、`en`）及 ASR 模型自动检测出的实际语种（BCP-47，如 `zh-CN`、`en-US`）；指定固定语种且引擎不返回检测值时可与 `language` 一致或为 `null`。 |
 | `payload.channels / channel_map` | `int / object` | 必填 | 声道数（1/2/4/8）与轨道角色映射（如 {"0":"agent","1":"customer"}）。 |
 | `payload.segments[].seg_id` | `string` | 必填 · 段内唯一 | 句段唯一标识（如 seg_01），用于查看器定位与人工改字修订引用。 |
 | `payload.segments[].start_sec / end_sec` | `float (sec)` | 必填 · 递增校验 | 相对原录音起点的秒级时间戳（0 ≤ start < end ≤ duration），跨切块自动加回偏移。 |
-| `payload.segments[].channel / speaker` | `int / string` | 多声道必填 | 声道编号（0..N-1）与说话人 ID；按声道分角色转写时由物理轨道决定角色，避免串轨。 |
+| `payload.segments[].channel / speaker` | `int / string` | 多声道必填 | 声道编号（0..N-1）与说话人 ID；按声道分角色转写时由物理轨道决定角色，避免串轨。不支持说话人分离的模型省略 `speaker`。 |
 | `payload.segments[].text / confidence / overlap` | `str / float / bool` | 必填 | 转写文本、段级平均置信度 [0,1] 及抢话叠话标记（overlap）。 |
 
 ```json
@@ -32406,6 +32391,8 @@ Preserves multi-channel metadata (channels + channel_map) with per-segment times
   "created_at": "2026-12-22T08:28:00Z",
   "payload": {
     "target_field": "audio",
+    "language": "zh-CN",
+    "detected_language": "zh-CN",
     "channels": 2,
     "sample_rate": 16000,
     "channel_map": {
