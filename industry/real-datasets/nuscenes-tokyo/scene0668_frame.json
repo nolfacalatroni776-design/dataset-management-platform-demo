@@ -1,0 +1,781 @@
+{
+  "source": "Japan Open Driving Dataset Sample (Turing Motors, CC BY-NC-SA 4.0)",
+  "scene": "scene-0668",
+  "description": "ad08-2025-03-22-12-50-00",
+  "location": "Tokyo, Japan (Daytime synchronized 6-cam + 128-beam LiDAR)",
+  "sample_token": "9d1938fafb015b5193c51b6b4c4be32a",
+  "lidar_file": "industry/real-datasets/nuscenes-tokyo/lidar_scene0668.bin",
+  "lidar_point_count": 35364,
+  "cameras": {
+    "CAM_FRONT_LEFT": {
+      "width": 1920,
+      "height": 1240,
+      "K": [
+        [
+          834,
+          0,
+          960
+        ],
+        [
+          0,
+          834,
+          620
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "R_lidar_to_cam": [
+        [
+          0.701153,
+          0.71182,
+          0.041203
+        ],
+        [
+          -0.012694,
+          0.070241,
+          -0.997449
+        ],
+        [
+          -0.712898,
+          0.698841,
+          0.058285
+        ]
+      ],
+      "t_lidar_to_cam": [
+        -0.69712,
+        -1.40364,
+        -1.94308
+      ],
+      "file": "industry/real-datasets/nuscenes-tokyo/cam_front_left.jpg"
+    },
+    "CAM_FRONT": {
+      "width": 1920,
+      "height": 1240,
+      "K": [
+        [
+          1699,
+          0,
+          960
+        ],
+        [
+          0,
+          1699,
+          620
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "R_lidar_to_cam": [
+        [
+          0.999201,
+          -0.037704,
+          0.013244
+        ],
+        [
+          0.014992,
+          0.046466,
+          -0.998807
+        ],
+        [
+          0.037044,
+          0.998208,
+          0.046994
+        ]
+      ],
+      "t_lidar_to_cam": [
+        0.04974,
+        -0.4586,
+        -1.18304
+      ],
+      "file": "industry/real-datasets/nuscenes-tokyo/cam_front.jpg"
+    },
+    "CAM_FRONT_RIGHT": {
+      "width": 1920,
+      "height": 1240,
+      "K": [
+        [
+          835,
+          0,
+          960
+        ],
+        [
+          0,
+          835,
+          620
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "R_lidar_to_cam": [
+        [
+          0.652173,
+          -0.757464,
+          -0.030315
+        ],
+        [
+          0.015301,
+          0.053135,
+          -0.99847
+        ],
+        [
+          0.757916,
+          0.650711,
+          0.046243
+        ]
+      ],
+      "t_lidar_to_cam": [
+        0.82783,
+        -1.36058,
+        -1.91653
+      ],
+      "file": "industry/real-datasets/nuscenes-tokyo/cam_front_right.jpg"
+    },
+    "CAM_BACK_LEFT": {
+      "width": 1920,
+      "height": 1240,
+      "K": [
+        [
+          857,
+          0,
+          960
+        ],
+        [
+          0,
+          857,
+          620
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "R_lidar_to_cam": [
+        [
+          -0.604584,
+          0.791753,
+          0.087205
+        ],
+        [
+          -0.041633,
+          0.07792,
+          -0.99609
+        ],
+        [
+          -0.795452,
+          -0.605851,
+          -0.014146
+        ]
+      ],
+      "t_lidar_to_cam": [
+        -1.92276,
+        -1.41602,
+        0.39954
+      ],
+      "file": "industry/real-datasets/nuscenes-tokyo/cam_back_left.jpg"
+    },
+    "CAM_BACK": {
+      "width": 1920,
+      "height": 1240,
+      "K": [
+        [
+          876,
+          0,
+          960
+        ],
+        [
+          0,
+          876,
+          620
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "R_lidar_to_cam": [
+        [
+          -0.999863,
+          0.013734,
+          -0.009274
+        ],
+        [
+          0.010498,
+          0.091931,
+          -0.99571
+        ],
+        [
+          -0.012823,
+          -0.995671,
+          -0.092063
+        ]
+      ],
+      "t_lidar_to_cam": [
+        0.0167,
+        -1.62843,
+        -2.07798
+      ],
+      "file": "industry/real-datasets/nuscenes-tokyo/cam_back.jpg"
+    },
+    "CAM_BACK_RIGHT": {
+      "width": 1920,
+      "height": 1240,
+      "K": [
+        [
+          810,
+          0,
+          960
+        ],
+        [
+          0,
+          810,
+          620
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "R_lidar_to_cam": [
+        [
+          -0.656833,
+          -0.7538,
+          -0.018876
+        ],
+        [
+          -0.002593,
+          0.027291,
+          -0.999624
+        ],
+        [
+          0.754032,
+          -0.656537,
+          -0.019881
+        ]
+      ],
+      "t_lidar_to_cam": [
+        2.00883,
+        -1.27123,
+        0.47917
+      ],
+      "file": "industry/real-datasets/nuscenes-tokyo/cam_back_right.jpg"
+    }
+  },
+  "boxes": [
+    {
+      "id": "trk_car_03",
+      "category": "Car",
+      "raw_category": "Car",
+      "center": [
+        3.284,
+        -1.0,
+        -1.621
+      ],
+      "size": [
+        4.03,
+        1.699,
+        1.554
+      ],
+      "yaw": 1.5317,
+      "distance": 3.43,
+      "num_lidar_pts": 1489
+    },
+    {
+      "id": "trk_cyclist_27",
+      "category": "Cyclist",
+      "raw_category": "Motorcycle",
+      "center": [
+        -0.713,
+        -5.545,
+        -1.51
+      ],
+      "size": [
+        2.123,
+        0.834,
+        1.593
+      ],
+      "yaw": 1.6776,
+      "distance": 5.59,
+      "num_lidar_pts": 608
+    },
+    {
+      "id": "trk_car_04",
+      "category": "Car",
+      "raw_category": "Car",
+      "center": [
+        0.44,
+        7.797,
+        -0.938
+      ],
+      "size": [
+        4.244,
+        1.744,
+        1.698
+      ],
+      "yaw": 1.4862,
+      "distance": 7.81,
+      "num_lidar_pts": 5544
+    },
+    {
+      "id": "trk_car_22",
+      "category": "Car",
+      "raw_category": "Car",
+      "center": [
+        3.729,
+        8.141,
+        -0.801
+      ],
+      "size": [
+        4.801,
+        1.864,
+        2.002
+      ],
+      "yaw": 1.5049,
+      "distance": 8.95,
+      "num_lidar_pts": 9137
+    },
+    {
+      "id": "trk_truck_21",
+      "category": "Truck",
+      "raw_category": "Large Vehicle",
+      "center": [
+        2.799,
+        -9.291,
+        -1.253
+      ],
+      "size": [
+        5.805,
+        2.225,
+        3.027
+      ],
+      "yaw": 1.5608,
+      "distance": 9.7,
+      "num_lidar_pts": 11123
+    },
+    {
+      "id": "trk_car_10",
+      "category": "Car",
+      "raw_category": "Car",
+      "center": [
+        -0.516,
+        -12.807,
+        -2.0
+      ],
+      "size": [
+        4.413,
+        1.781,
+        1.726
+      ],
+      "yaw": 1.5299,
+      "distance": 12.82,
+      "num_lidar_pts": 666
+    },
+    {
+      "id": "trk_car_25",
+      "category": "Car",
+      "raw_category": "Car",
+      "center": [
+        1.048,
+        14.814,
+        -0.474
+      ],
+      "size": [
+        4.32,
+        1.755,
+        1.784
+      ],
+      "yaw": 1.4463,
+      "distance": 14.85,
+      "num_lidar_pts": 1216
+    },
+    {
+      "id": "trk_car_28",
+      "category": "Car",
+      "raw_category": "Car",
+      "center": [
+        -14.703,
+        2.065,
+        -2.101
+      ],
+      "size": [
+        4.296,
+        1.764,
+        1.671
+      ],
+      "yaw": -1.5091,
+      "distance": 14.85,
+      "num_lidar_pts": 424
+    },
+    {
+      "id": "trk_car_02",
+      "category": "Car",
+      "raw_category": "Car",
+      "center": [
+        -2.439,
+        15.334,
+        -0.539
+      ],
+      "size": [
+        4.395,
+        1.81,
+        1.535
+      ],
+      "yaw": 1.4354,
+      "distance": 15.53,
+      "num_lidar_pts": 3564
+    },
+    {
+      "id": "trk_cyclist_33",
+      "category": "Cyclist",
+      "raw_category": "Bicycle",
+      "center": [
+        -11.275,
+        12.017,
+        -0.387
+      ],
+      "size": [
+        1.702,
+        0.594,
+        1.105
+      ],
+      "yaw": 2.851,
+      "distance": 16.48,
+      "num_lidar_pts": 406
+    },
+    {
+      "id": "trk_car_01",
+      "category": "Car",
+      "raw_category": "Car",
+      "center": [
+        3.891,
+        16.19,
+        -0.475
+      ],
+      "size": [
+        4.345,
+        1.783,
+        1.59
+      ],
+      "yaw": 1.4388,
+      "distance": 16.65,
+      "num_lidar_pts": 2350
+    },
+    {
+      "id": "trk_truck_06",
+      "category": "Truck",
+      "raw_category": "Large Vehicle",
+      "center": [
+        14.778,
+        -9.687,
+        -1.727
+      ],
+      "size": [
+        6.209,
+        2.242,
+        2.994
+      ],
+      "yaw": -1.5377,
+      "distance": 17.67,
+      "num_lidar_pts": 6041
+    },
+    {
+      "id": "trk_pedestrian_18",
+      "category": "Pedestrian",
+      "raw_category": "Pedestrian",
+      "center": [
+        18.728,
+        -0.551,
+        -1.755
+      ],
+      "size": [
+        0.697,
+        0.691,
+        1.671
+      ],
+      "yaw": -1.1401,
+      "distance": 18.74,
+      "num_lidar_pts": 230
+    },
+    {
+      "id": "trk_pedestrian_30",
+      "category": "Pedestrian",
+      "raw_category": "Pedestrian",
+      "center": [
+        19.195,
+        -0.16,
+        -1.729
+      ],
+      "size": [
+        0.688,
+        0.689,
+        1.669
+      ],
+      "yaw": -1.5445,
+      "distance": 19.2,
+      "num_lidar_pts": 194
+    },
+    {
+      "id": "trk_car_14",
+      "category": "Car",
+      "raw_category": "Car",
+      "center": [
+        -19.521,
+        1.859,
+        -1.805
+      ],
+      "size": [
+        3.641,
+        1.623,
+        1.878
+      ],
+      "yaw": -1.5229,
+      "distance": 19.61,
+      "num_lidar_pts": 1470
+    },
+    {
+      "id": "trk_pedestrian_50",
+      "category": "Pedestrian",
+      "raw_category": "Pedestrian",
+      "center": [
+        19.846,
+        -0.163,
+        -1.805
+      ],
+      "size": [
+        0.688,
+        0.663,
+        1.596
+      ],
+      "yaw": -1.5119,
+      "distance": 19.85,
+      "num_lidar_pts": 38
+    },
+    {
+      "id": "trk_pedestrian_54",
+      "category": "Pedestrian",
+      "raw_category": "Pedestrian",
+      "center": [
+        19.904,
+        -0.478,
+        -1.767
+      ],
+      "size": [
+        0.687,
+        0.684,
+        1.65
+      ],
+      "yaw": 0.8406,
+      "distance": 19.91,
+      "num_lidar_pts": 43
+    },
+    {
+      "id": "trk_car_07",
+      "category": "Car",
+      "raw_category": "Car",
+      "center": [
+        0.578,
+        -22.42,
+        -2.516
+      ],
+      "size": [
+        4.594,
+        1.827,
+        1.829
+      ],
+      "yaw": 1.6365,
+      "distance": 22.43,
+      "num_lidar_pts": 347
+    },
+    {
+      "id": "trk_car_05",
+      "category": "Car",
+      "raw_category": "Car",
+      "center": [
+        14.83,
+        -17.212,
+        -2.563
+      ],
+      "size": [
+        4.698,
+        1.856,
+        1.927
+      ],
+      "yaw": -1.5327,
+      "distance": 22.72,
+      "num_lidar_pts": 327
+    },
+    {
+      "id": "trk_pedestrian_08",
+      "category": "Pedestrian",
+      "raw_category": "Pedestrian",
+      "center": [
+        18.956,
+        14.827,
+        -0.948
+      ],
+      "size": [
+        0.7,
+        0.695,
+        1.665
+      ],
+      "yaw": 1.4956,
+      "distance": 24.07,
+      "num_lidar_pts": 140
+    },
+    {
+      "id": "trk_pedestrian_40",
+      "category": "Pedestrian",
+      "raw_category": "Pedestrian",
+      "center": [
+        19.543,
+        14.697,
+        -0.96
+      ],
+      "size": [
+        0.691,
+        0.688,
+        1.646
+      ],
+      "yaw": 1.5218,
+      "distance": 24.45,
+      "num_lidar_pts": 60
+    },
+    {
+      "id": "trk_cyclist_47",
+      "category": "Cyclist",
+      "raw_category": "Bicycle",
+      "center": [
+        -6.758,
+        -24.515,
+        -2.557
+      ],
+      "size": [
+        1.794,
+        0.69,
+        1.642
+      ],
+      "yaw": 1.6023,
+      "distance": 25.43,
+      "num_lidar_pts": 177
+    },
+    {
+      "id": "trk_pedestrian_26",
+      "category": "Pedestrian",
+      "raw_category": "Pedestrian",
+      "center": [
+        19.489,
+        17.312,
+        -0.757
+      ],
+      "size": [
+        0.714,
+        0.703,
+        1.69
+      ],
+      "yaw": 1.423,
+      "distance": 26.07,
+      "num_lidar_pts": 321
+    },
+    {
+      "id": "trk_truck_15",
+      "category": "Truck",
+      "raw_category": "Large Vehicle",
+      "center": [
+        -2.862,
+        -28.246,
+        -2.582
+      ],
+      "size": [
+        5.079,
+        1.905,
+        2.236
+      ],
+      "yaw": 1.6618,
+      "distance": 28.39,
+      "num_lidar_pts": 775
+    },
+    {
+      "id": "trk_pedestrian_31",
+      "category": "Pedestrian",
+      "raw_category": "Pedestrian",
+      "center": [
+        -6.675,
+        -29.268,
+        -2.651
+      ],
+      "size": [
+        0.698,
+        0.693,
+        1.674
+      ],
+      "yaw": 1.6539,
+      "distance": 30.02,
+      "num_lidar_pts": 150
+    },
+    {
+      "id": "trk_pedestrian_48",
+      "category": "Pedestrian",
+      "raw_category": "Pedestrian",
+      "center": [
+        -7.356,
+        -29.187,
+        -2.664
+      ],
+      "size": [
+        0.696,
+        0.694,
+        1.677
+      ],
+      "yaw": 1.6094,
+      "distance": 30.1,
+      "num_lidar_pts": 118
+    },
+    {
+      "id": "trk_pedestrian_12",
+      "category": "Pedestrian",
+      "raw_category": "Pedestrian",
+      "center": [
+        21.722,
+        23.531,
+        -0.41
+      ],
+      "size": [
+        0.712,
+        0.704,
+        1.686
+      ],
+      "yaw": -1.6123,
+      "distance": 32.02,
+      "num_lidar_pts": 139
+    },
+    {
+      "id": "trk_pedestrian_56",
+      "category": "Pedestrian",
+      "raw_category": "Pedestrian",
+      "center": [
+        18.57,
+        -27.305,
+        -3.266
+      ],
+      "size": [
+        0.687,
+        0.691,
+        1.662
+      ],
+      "yaw": 1.5271,
+      "distance": 33.02,
+      "num_lidar_pts": 15
+    }
+  ]
+}

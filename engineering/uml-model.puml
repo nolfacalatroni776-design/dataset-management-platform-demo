@@ -13,6 +13,7 @@ DS "1" --> "0..N" VER : 管理版本
 DS "1" --> "0..N" ACL : 记录数据集访问授权
 DS "1" --> "0..N（生命周期）" TRASH : 进入回收清理
 DS "1" --> "1（当前）" STORE : 声明默认存储策略
+DS "1" --> "N" TrainingSpec : 定义目标
 class VER {
   +datasetId___version
   +datasetVersionId
@@ -64,9 +65,13 @@ class RES {
   +resourceVersion
   +uri
   +access
+  +parent_asset_id
+  +seek_map_ref
+  +source_identity_strength
 }
 RES "N" --> "0..1（每引用）" FILE : 定位实际文件版本
 RES "1" --> "0..1" MedicalVolumeAsset : 绑定序列修订
+RES "1" --> "0..N" SPAN : 定位派生片段
 class ACL {
   +aclId
   +scope
@@ -116,9 +121,11 @@ class ANN {
   +external_return_id
   +batch_id
   +resource_revision
+  +span_ref
 }
 ANN "N" --> "1（每层）" RES : 标注指定资源
 ANN "N" --> "1" RES : 核对回件修订
+ANN "N" --> "0..1" SPAN : 锚定片段级标注或预测
 class PRED {
   +predictionId
   +taskId
@@ -155,6 +162,7 @@ class LOC {
   +resource
   +prefix
   +permissions
+  +range_capable
 }
 LOC "1" --> "0..N" RES : 授予读取原件的权限
 LOC "1" --> "0..N" STORE : 限定客户自有存储的写入范围
@@ -172,6 +180,7 @@ class STORE {
   +bucket
   +path
   +mode
+  +index_bucket_role
 }
 STORE "1" --> "0..N（每具体位置）" FILE : 保存写入的文件
 class FILE {
@@ -198,6 +207,7 @@ class IMP {
   +state
   +source_revision
   +draft_revision
+  +probe_plan
 }
 IMP "N" --> "0..1（本地/公开仓库可无登记）" SRC : 锁定来源修订
 IMP "N" --> "0..1" QUERY : 保存提交时的查询配置
@@ -215,10 +225,13 @@ class EXP {
   +export_id
   +field_allowlist
   +destination_revision
+  +export_mode
+  +source_transform
 }
 EXP "N" --> "M" ITEM : 固定导出的样本名单
 EXP "N" --> "M" RES : 打包可读原件
 EXP "1" --> "0..N" ExportFile : 交付产物
+EXP "N" --> "M" SPAN : 清单或实体切片交付
 class JOB {
   +taskId___attempt
   +attempt
@@ -245,10 +258,12 @@ class VIEW {
   +conditions
   +members
   +seedIndexAndSimilarity
+  +span_members_ref
 }
 VIEW "N" --> "1" SUB : 记录视图所属的子集
 VIEW "N" --> "M" DER : 固定视图使用的结果版本
 VIEW "N" --> "M" ITEM : 保存名单中的样本
+VIEW "N" --> "M" SPAN : 固定命中名单
 class IDX {
   +indexId
   +subsetId
@@ -256,9 +271,12 @@ class IDX {
   +modelId
   +resultVersion
   +coverage
+  +generation
+  +coverage_by_kind
 }
 IDX "N" --> "M" FIELD : 绑定索引字段版本
 IDX "N" --> "M" ITEM : 覆盖已有可用向量的样本
+IDX "N" --> "M" SPAN : 覆盖可搜单元
 class EVAL {
   +taskId
   +inputScope
@@ -353,6 +371,7 @@ Space "1" --> "N" Membership : 管理
 Space "1" --> "N" Entitlement : 使用
 Space "1" --> "N" ApiApplication : 登记
 Space "1" --> "N" ONT : 管理本体
+Space "1" --> "N" ComputeTarget : 管理执行位置
 class Membership {
   +membership_id
   +account
@@ -585,4 +604,160 @@ class EvaluationRun {
   +locked_layers
 }
 EvaluationRun "N" --> "M" RunRecord : 引用预测
+class ComputeTarget {
+  +workspace
+  +created_by
+  +created_at
+  +target_id
+  +rev
+  +credential_ref
+  +storage_ref
+  +track
+  +provider
+  +region
+  +queue
+  +gpu_profiles
+  +status
+}
+ComputeTarget "N" --> "0..1" CredentialRef : 委托短期访问
+ComputeTarget "N" --> "0..1" LOC : 挂载授权位置
+class TrainingSpec {
+  +workspace
+  +created_by
+  +created_at
+  +spec_id
+  +rev
+  +dataset_id
+  +version_ref
+  +subset_id
+  +split_refs__
+  +target_ref
+  +source_eval
+  +source_eval_pair__
+  +view_id
+  +parent_model
+  +index_id
+  +field_notes
+  +status
+}
+TrainingSpec "N" --> "1" VER : 锁定发布版本
+TrainingSpec "N" --> "1" SUB : 选用子集
+TrainingSpec "N" --> "M" SPL : 按用途冻结名单
+TrainingSpec "N" --> "0..1" VIEW : 引用错题名单
+TrainingSpec "N" --> "0..1" EvaluationRun : 承接诊断报告
+TrainingSpec "N" --> "0..1" IDX : 固定挖掘索引
+TrainingSpec "N" --> "0..1" ModelRevision : 绑定父代
+TrainingSpec "N" --> "0..1" ComputeTarget : 预检算力
+TrainingSpec "1" --> "N" TrainingRun : 实例化
+class TrainingRun {
+  +workspace
+  +created_by
+  +created_at
+  +training_run_id
+  +spec_ref
+  +target_ref
+  +job_ref
+  +parent_run_id
+  +launch_nonce
+  +fencing_epoch
+  +state
+  +spent_usd_micro
+  +stop_reason
+}
+TrainingRun "N" --> "1" ComputeTarget : 调度
+TrainingRun "1" --> "N" JOB : 追踪尝试
+TrainingRun "N" --> "0..1" TrainingRun : 从旧运行派生
+TrainingRun "1" --> "N" ModelArtifactRevision : 固化
+class ModelArtifactRevision {
+  +workspace
+  +created_by
+  +created_at
+  +artifact_revision_id
+  +training_run_id
+  +derived_from
+  +base_revision
+  +eval_refs__
+  +job_ref
+  +lineage_id
+  +ordinal
+  +kind
+  +digest
+  +verdict
+}
+ModelArtifactRevision "N" --> "0..1" ModelArtifactRevision : 派生变体
+ModelArtifactRevision "N" --> "1" ModelRevision : 继承基座
+ModelArtifactRevision "N" --> "M" EvaluationRun : 引用成绩单
+ModelArtifactRevision "N" --> "1" JOB : 记录生产尝试
+ModelArtifactRevision "1" --> "N" OnPremBundle : 打包
+class ModelDeployment {
+  +workspace
+  +created_by
+  +created_at
+  +deployment_id
+  +target_ref
+  +stable_artifact
+  +candidate_artifact
+  +service_ref
+  +config_ref
+  +job_ref
+  +index_ref
+  +route_generation
+  +weight
+  +state
+}
+ModelDeployment "N" --> "1" ComputeTarget : 托管
+ModelDeployment "N" --> "M" ModelArtifactRevision : 路由稳定版与候选
+ModelDeployment "N" --> "1" MODEL : 登记服务
+ModelDeployment "1" --> "N" ModelRevision : 发布配置
+ModelDeployment "1" --> "N" JOB : 追踪发布与回滚
+ModelDeployment "N" --> "0..1" IDX : 配对检索索引
+ModelDeployment "1" --> "N" TrafficSamplingRule : 应用采样修订
+class OnPremBundle {
+  +workspace
+  +created_by
+  +created_at
+  +bundle_id
+  +artifact_revision_id
+  +job_ref
+  +license_id
+  +file_id
+  +compatibility
+  +manifest_digest
+  +state
+  +site_receipt_ref
+}
+OnPremBundle "1" --> "N" JOB : 制作与校验
+OnPremBundle "N" --> "0..1" FILE : 保留归档
+class TrafficSamplingRule {
+  +workspace
+  +created_by
+  +created_at
+  +rule_id
+  +rev
+  +deployment_id
+  +dataset_id
+  +subset_id
+  +draft_ref
+  +latest_import
+  +mode
+  +threshold
+  +enabled
+}
+TrafficSamplingRule "N" --> "1" VER : 仅写目标草稿
+class SPAN {
+  +workspace
+  +created_by
+  +created_at
+  +span_id
+  +parent_asset_id
+  +unit_kind
+  +start_ms___end_ms
+  +byte_range
+  +session_group_id
+  +object_version
+  +asset_digest
+  +source_identity_strength
+  +segmenter_rev
+  +alignment_rev
+}
 @enduml

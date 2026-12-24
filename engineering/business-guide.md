@@ -1,8 +1,8 @@
 # Tars 产品研发需求审阅稿
 
-本稿收录 1299 条逐点手写的需求。编号用于定位同一条中英文规格。未收录的功能不能视为已完成。
+本稿收录 1418 条逐点手写的需求。编号用于定位同一条中英文规格。未收录的功能不能视为已完成。
 
-## 数据集管理（881）
+## 数据集管理（963）
 
 ### SHL-NAV-01 · 打开数据集目录 / Open the dataset catalog
 
@@ -2396,9 +2396,9 @@ Bound rule execution with RE2 and protect stable mappings with KMS-managed works
 Read the pinned scorer_method and version. text-check/v1 produces format_score only. Read semantic rubric_score and reasons separately.
 
 
-达到通过线即通过。缺分排除，方法不一致时只看各自报告，禁止输出优劣结论。
+只接受 1 至 5 的有限数值，排除文本、布尔值与空值。低分线必须小于通过线。各维度按有该项有效分的记录取均值；示例和外部回执均不代表本次调用了裁判。
 
-Equality passes. Exclude absent scores. Present incompatible reports independently without ranking.
+Accept finite numbers from 1 to 5 only. Exclude strings, booleans and null. The low cutoff must be below the pass threshold. Average each dimension over its valid scores. External and example scores do not imply a live judge call.
 
 **关联需求 / Related requirements**
 
@@ -2472,9 +2472,9 @@ An empty reference permits insertions without adding to the denominator. Show �
 Partition at boundaries from both layers. Using fixed speaker IDs without remapping or collar, divide missed, excess and confused speaker-seconds by reference speaker-seconds.
 
 
-两人重叠一秒计两说话人秒。缺身份或参考时长为零时显示 —。切片下钻沿用同一运行与可评名单。
+语料和切片分别合计错误秒数与参考说话人秒数，再相除。1 秒全错、99 秒全对时为 1%。读取所选回执的分段和置信度。缺轨道无法计算，空参考的插入仍保留。
 
-One second of two speakers counts twice. Show — for missing identities or zero reference duration. Keep the run and eligible list on drill-down.
+Pool error seconds and reference speaker-seconds separately within each corpus or slice. One wrong second plus 99 correct seconds yields 1%. Use the selected receipt. Missing tracks have no rate. Keep insertions on empty references.
 
 **关联需求 / Related requirements**
 
@@ -4347,14 +4347,14 @@ Resolve actions against the view identity and show no fictitious row actions for
 指标与展示 / Metric
 
 
-让使用者从同一次预标注记录分别核对执行详情或分析已写入的预测结果。
+「查看详情」打开运行概览。若存在异常，点旁边的「失败与重试」可直接展开并定位到该运行的诊断区。
 
-From a single prelabel record, inspect execution details or analyze its stored predictions.
+Details opens the overview. When issues exist, Failures & retry opens and focuses the diagnostics for that run.
 
 
-查看运行定位本行任务；结果已产出时可打开统计。尚无结果不应展示空统计为已完成。
+只读角色可查看异常明细。草稿管理者还需具备执行权限与原始输入才能重试。瞬时超时可重试；结构或映射错误须修正配置。
 
-Open run targets this row’s task. Offer statistics for produced results; an empty analysis is not evidence of completion.
+Readers can inspect failures. Retrying requires draft management and execution rights plus the original inputs. Timeouts may be retried; fix mapping or structure errors first.
 
 
 按运行标识关联输入快照、处理状态和对应结果集，不能混入同名的其他运行。
@@ -7514,14 +7514,14 @@ Mark lesion extent only for a valid slice range. Show an unavailable slice expli
 筛选与视图 / Filter or view
 
 
-按当前子集的资源和结果类型列出可用评估任务。任务决定配对规则、参数与指标，分类标签不可按检测框评分。
+评估类型取决于目标资源。普通道路图像不能选择医疗体积评估。单字段文本、记录或表格分类可使用配方一致的文本或 JSON 输入。
 
-Offer evaluation tasks supported by the subset resources and result types. The task determines pairing, parameters and metrics. Do not score class labels as detections.
+The target determines eligible tasks. Road images cannot use volume evaluation. Text, record and table classification accept matching single-field text or JSON inputs.
 
 
-切换类型后重新筛选目标与来源，清除不兼容选项。缺少配对时列出原因，不改写已保存报告。
+命名实体按原文 Unicode 码点左闭右开区间及类别一对一匹配。缺独立真值或修订不同不计分。同界异类、边界交叠、漏报、多报分开核对。
 
-Refilter targets and sources after changing type. Clear incompatible choices and explain missing pairs without editing saved reports.
+Match entities one-to-one by label and half-open Unicode code point offsets. Require independent truth and matching text revisions. Inspect wrong labels, overlapping boundaries, misses and extras separately.
 
 **关联需求 / Related requirements**
 
@@ -7958,14 +7958,14 @@ Accuracy weights samples, not classes. A completed run with no label is not a pr
 指标与展示 / Metric
 
 
-按参考与预测出现类别的并集统计 TP、FP 和 FN。单分类缺标签排除，不能按正常空结果计分。
+类别或选项编号统一转为字符串，再逐类核对精确率、召回率、F1 和参考数。仅有一个有效标签的样本才参与单标签分类。
 
-Count TP, FP and FN across the union of observed reference and predicted classes. Exclude unlabeled classifications.
+Normalize class or option IDs to strings. Report precision, recall, F1 and support per class. Single-label evaluation requires one valid label per side.
 
 
-当前单类表在零分母时显示 0，保留支持数供核对。宏 F1 按出现类别取平均；A/B 无分母不计算变化。
+宏平均给各类相同权重，加权平均按参考数加权。微平均先合计各类计数，在单标签任务中等于准确率。
 
-The class table displays zero for undefined ratios and keeps support visible. Average macro F1 across observed classes. Suppress comparison deltas without denominators.
+Macro F1 weights each class equally. Weighted F1 uses support. Micro F1 pools class counts and equals accuracy for single-label tasks.
 
 **关联需求 / Related requirements**
 
@@ -8475,9 +8475,9 @@ Read correct detections, false alarms and misses together to interpret precision
 Display integers in true-positive, false-positive, false-negative order. These are object events, not mutually exclusive sample groups.
 
 
-仅汇总本次可评价样本，经类别映射、置信度筛选和匹配后分别求三类事件的和；不得把三项相加当作样本数。
+每个错误只记一个主因：漏检、类别混淆、定位不足、重复框或背景误检。错类和定位不足各涉及一个误检与一个漏检，不能将主因数直接等同于错误框数。
 
-Aggregate each event type after class mapping, score filtering and matching on evaluable samples only. The sum of the three is not a sample count.
+Assign a single cause: miss, confusion, localization, duplicate or background. Confusion and localization each account for one FP and one FN. Cause counts differ from box counts.
 
 **关联需求 / Related requirements**
 
@@ -8544,9 +8544,9 @@ Identify classes with early false alarms in confidence order or insufficient cov
 Read each class on a 0–1 scale. Prediction-only class B has undefined AP (—); a supported class C with a valid empty detection has AP 0. Clicking the row opens samples at the selected operating point. The confidence cutoff does not truncate AP. If the reference itself is missing, inspect its coverage group.
 
 
-仅取本类预测，按置信度降序与同样本真值以 0.50 重叠门槛一对一匹配；按 101 个召回点的插值精确率取均值。
+按有效置信度降序匹配，缺分预测不参与排序。逐类输出 AP50、十档平均精度和工作点 F1。无真值类别不参与平均精度。
 
-Rank this class’s predictions only and match references one-to-one within samples at overlap 0.50. Average interpolated precision across 101 recall levels.
+Rank only predictions with valid confidence. Report per-class AP50, ten-threshold AP and operating-point F1. Exclude classes without truth from mean AP.
 
 **关联需求 / Related requirements**
 
@@ -8865,9 +8865,9 @@ The warning lists predictions without same-name references in the paired sample.
 Reconcile naming differences between the two sources for this evaluation.
 
 
-存在预测类别时展示入口。展开后按预测类别分别选择目标；关闭面板保留已选映射，不改动原始标注。
+冻结报告点「查看映射快照」核对类别对应，不能在原报告改写映射。
 
-Offer the panel when predicted labels exist. Each prediction label receives its own target; closing preserves mappings without editing source annotations.
+View mapping snapshot shows the saved class pairs. Frozen reports cannot edit them.
 
 **关联需求 / Related requirements**
 
@@ -9524,7 +9524,7 @@ A valid empty against a positive reference can produce misses. A missing respons
 **关联需求 / Related requirements**
 
 - BRW-CT-03 · 结节参考框 / Reference nodule boxes [口径联动 / Related behavior]：空预测绝不会清空或覆盖同一切片的参考结节框。 / An empty prediction never clears or overwrites reference nodules on the same slice.
-- EVL-INDUSTRY-01 · 行业专属模型评估与 A/B 对比（3D / 具身 / 医疗 / 文档 RAG） / Industry-Specific Model Evaluation & A/B Compare (3D / Embodied / Medical / Doc RAG) [触发目标 / Opens]：漏检切片可直接通过医疗 3D 病灶评估的直径分层切片定位复查。 / Missed slices can be opened directly from Medical 3D evaluation diameter slices.
+- EVL-INDUSTRY-01 · 行业评估的证据与可比范围 / Industry evidence and comparison limits [触发目标 / Opens]：漏检切片可直接通过医疗 3D 病灶评估的直径分层切片定位复查。 / Missed slices can be opened directly from Medical 3D evaluation diameter slices.
 
 ### BRW-CT-05 · 结节测量直径 / Measured nodule diameter
 
@@ -13875,6 +13875,7 @@ Stages govern preview availability and confer no production grants. Recheck the 
 **关联需求 / Related requirements**
 
 - DEMO-PACKAGE · 选择要查看的物理包模板 / Choose a sample package layout [口径联动 / Related behavior]：对照可用的接入模板。 / Compare the available import templates.
+- TRN-LOOP · 从问题到候选模型 / From gap to candidate [触发目标 / Opens]：查看训练与交付全流程说明。 / Open the training and delivery workflow guide.
 
 ### DEMO-PACKAGE · 选择要查看的物理包模板 / Choose a sample package layout
 
@@ -15880,9 +15881,9 @@ Revalidate bindings after a role change. Block missing targets and type mismatch
 Group by metadata such as split or weather for counts, precision and recall. Group by original pixel area at 32² and 96² for size analysis.
 
 
-两种模式复用同一次评估配对。尺度表按对象统计 AP 和召回，A−B 差值仅在共同可评范围计算。
+先在全图做同类匹配。命中与漏检按真值面积分桶，未匹配预测按自身面积计误检。缺原图尺寸归未知。31 像素见方的真值命中 33 像素见方的预测，只记小目标命中。
 
-Reuse the same evaluation pairs. Report object-level AP and recall by size and compute A−B only on the comparable intersection.
+Match each class across the image first. Bucket hits and misses by truth area and extras by predicted area. Missing dimensions are unknown. A 31-pixel square matched to a 33-pixel prediction counts once as a small hit.
 
 **关联需求 / Related requirements**
 
@@ -16243,20 +16244,21 @@ Pin members, eligible intersection, source runs and parameters. Verify persisten
 核心业务流 / Workflow
 
 
-回放读取冻结版本、名单、输入修订、来源运行、算子版本和参数。区分可评价、失败、未覆盖和合法空结果。
+保存时冻结样本、参考切片、预测回执、字段定义与算子版本。重试改变源任务后，旧报告仍按原回执计算。需观察新结果时另建评估。
 
-Replay the frozen version, members, revisions, source runs, scorer and parameters. Separate eligible, failed, uncovered and valid empty results.
+Save the sample, reference, prediction receipt, field definitions and scorer revision. Retrying the source job leaves the report intact. Create another evaluation to measure new results.
 
 
-原层失效保留历史摘要并标明不可复算，不改用当前首列。3D 缺预测不计空框漏检。
+缺少原证据的旧报告只保留摘要，不能自动改用其他来源。类别映射快照只读。
 
-Keep historical summaries if inputs disappear and mark replay unavailable. Never use the first field or count missing 3D replies as empty detections.
+Keep only the summary when legacy evidence is unavailable. Never substitute another source. The mapping snapshot is read-only.
 
 **关联需求 / Related requirements**
 
 - EVL-RUNLIST-01 · 模型评估运行记录列表（Run-First） / Model Evaluation Runs List (Run-First) [触发目标 / Opens]：点击左上角「返回评估列表」回到评估运行记录列表。 / Click Back to Evaluation Runs to return to the run list.
 - EVL-AB-COMPARE-01 · A/B 评估并排对比（交集样本口径） / A/B Evaluation Comparison (Intersection Scope) [触发目标 / Opens]：点击「发起 A/B 对比」与同类型另一条评估并排比对。 / Click Compare A/B to compare side by side against a peer run.
 - BRW-EVAL-REVIEW · 评估错题下钻复核条 / Evaluation Drill-Down Review Banner [触发目标 / Opens]：点击混淆矩阵、弱势切片或高错录音一键下钻数据浏览复核。 / Click error cells, weak slices, or high-error clips to inspect in Browse.
+- TRN-GAP · 针对此短板发起训练 / Train for this gap [触发目标 / Opens]：从当前评估报告错误账本发起闭环训练。 / Launch closed-loop training from this report’s error ledger.
 
 ### EVL-AB-COMPARE-01 · A/B 评估并排对比（交集样本口径） / A/B Evaluation Comparison (Intersection Scope)
 
@@ -16265,24 +16267,25 @@ Keep historical summaries if inputs disappear and mark replay unavailable. Never
 > 关联核心业务流程图：`FLOW-08-EVAL` · 图 8 · 模型评估 Run-First + 7 行业指标引擎路由 + 交集样本 A/B 对比与精标回流 / Fig 8 · Run-First Evaluation, 7-Industry Metric Engines, A/B Intersection & Labeling Return
 
 
-固定双方运行、版本、预测层、参考修订、类别映射及评分方法版本。核对 2D IoU 与置信线、3D 中心距或 ASR 归一化版本。
+评估 A 待验证，评估 B 为基线，差值为 A 减 B。核对版本、子集、任务、目标、参考字段和真值修订。协议或内容不同、编号重复时说明原因，不给差值与名单。
 
-Pin both runs, versions, prediction layers, reference revisions, class mapping and scorer versions. Compare 2D IoU and confidence, 3D center distance or ASR normalization as applicable.
-
-
-仅在可评价交集重算。方法未知、不一致、空交集或无分母时不判优劣，计算层也不产出改善或退化名单。
-
-Recompute on paired members only. Unknown or different methods, empty intersections and undefined denominators suppress both deltas and improvement or regression lists.
+A is the candidate; B is the baseline. Compute A minus B. Verify version, subset, task, target, reference and truth revision. Reject protocol or content changes and duplicate IDs with a reason, no deltas or lists.
 
 
-下钻、送标与返回携带有序 A/B、交集 ID 和筛选。示意分不产生正式难例，失效来源禁止自动替换。
+每项指标只在双方都有证据的交集重算。用原始数值求差，最后才格式化。语音依次判断字符、说话人和词错误率，交换 A、B 时改善与退化也互换。
 
-Carry ordered A/B, shared IDs and filters through drill-down, handoff and return. Illustrative scores never select formal cases. Do not substitute stale sources.
+Recompute each metric on its own shared evidence. Subtract before formatting. Check character, diarization and word errors in that order. Swapping runs reverses improvements and regressions.
+
+
+复核名单只取选定切片内的去重样本。保留两次运行的顺序、版本和来源；空集合不能送复核。
+
+Review only distinct samples from the selected slice. Preserve run order, version and source. Do not submit an empty set.
 
 **关联需求 / Related requirements**
 
 - EVL-RUNLIST-01 · 模型评估运行记录列表（Run-First） / Model Evaluation Runs List (Run-First) [上游数据 / Data source]：从评估运行列表勾选两条同类型已完成运行发起。 / Launched by checking two completed same-type runs in the list.
 - BRW-EVAL-REVIEW · 评估错题下钻复核条 / Evaluation Drill-Down Review Banner [触发目标 / Opens]：点击退化样本或改善样本一键下钻至数据浏览复核。 / Click Regressed or Improved samples to inspect in Browse.
+- TRN-GAP · 针对此短板发起训练 / Train for this gap [触发目标 / Opens]：从 A/B 退化切片携带该切片退化样本发起训练。 / Launch training carrying one A/B slice’s regressed IDs.
 
 ### PRE-RUNLIST-01 · 批量预标注运行记录列表（Run-First） / Batch Pre-labeling Runs List (Run-First)
 
@@ -16302,15 +16305,15 @@ Confirmed in official docs: Labelbox Foundry manages batch pre-labeling via Batc
 
 **列表字段、状态筛选与产出摘要 / Table columns, status filters, and output summaries**
 
-列表列示任务名称与 Job ID、任务类型徽标、冻结数据版本与范围、模型与输出列名、进度与产出摘要（成功/失败或质量打分均分与待复核分布）、状态与创建时间，以及紧凑的「查看详情」「统计分析」（失败批次附「重试」）行操作，并支持关键词、任务类型与状态筛选。
+按任务名、编号、类型或状态查找运行。每行展示版本、范围、模型、输出、进度和创建时间。点「查看详情」核对该次运行。
 
-Rows show task name and Job ID, task type badge, locked scope, model and output layer, progress and output summary (success/fail or scoring mean/review split), status and timestamp, plus compact Details, Analytics (and Retry on partial failures) row actions, paired with search and filters.
+Find a run by name, ID, task type or state. Each row shows its version, scope, model, output, progress and creation time. Open Details for that run.
 
-**运行列表与配置抽屉分离约束 / Separating run list from creation drawer**
+**异常入口与异常样本数 / Failure entry and affected samples**
 
-列表页上方与下方严禁内嵌预标注配置表单；点击任意行的「统计分析」可携带对应 Job ID 直接进入标注结果分析页，提交新任务后抽屉自动关闭并置顶插入新记录。
+只有推理失败或校验失败时才显示「失败与重试 (N)」。N 是异常样本数，不代表可重试数。统计在详情内切换。
 
-No configuration form is embedded above or below the run table. Clicking row Analytics jumps directly into Annotation Analytics for that Job ID; submitting a new run closes the drawer cleanly and prepends the run to the list.
+Failures & retry (N) appears only for inference or validation failures. N counts affected samples, not retryable items. Switch to analytics inside Details.
 
 **跨页面发起预标注的统一承接 / Handling incoming deep links from Browse and Flywheel**
 
@@ -16318,23 +16321,23 @@ No configuration form is embedded above or below the run table. Clicking row Ana
 
 Deep links from the standalone Pre-label button in the Browse toolbar, Browse selection bar, or Flywheel open the Pre-labeling tab and automatically launch the standalone New Pre-label Task drawer with scope and modality defaults loaded.
 
-**失败批次原地重试与全局任务联动 / In-place retry and Workspace Jobs sync**
+**查看诊断与执行重试 / Inspect diagnostics and retry**
 
-含失败成员的历史批次可直接在行内或详情页点击「重试失败」原地恢复瞬时失败项，所有新建与重试状态同步反映到工作空间「任务监控」。
+点异常入口后可直接阅读诊断。检查输入与回执，再由有执行权限的管理者在草稿中重试。打开诊断不会重新排队。
 
-Partial-failure runs can recover transient failures via row or detail Retry actions, staying synchronized with Workspace Jobs.
+Open diagnostics to check inputs and receipts. A manager with execution rights can then retry on the draft. Viewing diagnostics never requeues work.
 
-**权限约束与分页性能边界 / Permissions and pagination bounds**
+**只读角色与已发布版本 / Readers and published versions**
 
-只读成员可浏览历史预标注运行列表、运行详情与标注结果分析，但「新建预标注任务」与「重试」按权限与草稿版本状态置灰并给出明确提示；大批次列表按创建时间倒序分页加载，筛选切换不重置已展开详情上下文。
+只读成员仍能核对运行、统计和异常原因。已发布版本不能重写预测；重试控件会解释限制。
 
-Read-only viewers can inspect run history, details, and analytics while New Pre-label Task and Retry disable with explicit reasons based on role and draft-version gates; large run histories load with reverse-chronological pagination.
+Readers can inspect runs, statistics and failure reasons. Published predictions are immutable; retry controls explain restrictions.
 
 **关联需求 / Related requirements**
 
 - PRE-CREATE-01 · 新建预标注任务独立抽屉与按模型范式动态配置 / Standalone Pre-label Drawer & Model-Paradigm Dynamic Config [触发目标 / Opens]：点击「新建预标注任务」打开独立右侧创建抽屉。 / Click New Pre-label Task to open the standalone creation drawer.
 - PRE-DETAIL-01 · 单次预标注运行详情页 / Single Pre-label Run Detail Inspector [触发目标 / Opens]：点击任意批次行或「查看详情」进入单次运行详情页。 / Click any run row or Details to open the Run Detail Inspector.
-- PRE-STATS-ENTRY-01 · 按运行核对样本与标注分布 / Inspect sample coverage and distributions by run [触发目标 / Opens]：点击行内「统计分析」或详情页「查看统计分析」直达标注结果分析页。 / Click row Analytics or Run Detail Annotation Analytics to inspect annotation distributions.
+- PRE-STATS-ENTRY-01 · 按运行核对样本与标注分布 / Inspect sample coverage and distributions by run [触发目标 / Opens]：从「查看详情」切换至多维统计。 / Switch to analytics from Details.
 
 ### PRE-CREATE-01 · 新建预标注任务独立抽屉与按模型范式动态配置 / Standalone Pre-label Drawer & Model-Paradigm Dynamic Config
 
@@ -16380,11 +16383,11 @@ Open results with the run ID, version, subset, members and prediction field. Pre
 
 The metadata strip pins Job ID, task type, model and endpoint, locked version/subset/split/count, output column/layer, input fields, and creation time; closed-set vision runs also display the persisted class mapping snapshot (mapped and ignored classes) for auditability.
 
-**顶栏三项主操作契约 / Three primary header actions**
+**概览和统计切换 / Overview and analytics tabs**
 
-顶栏右侧固定提供三项主操作：「查看统计分析」直达带入当前 Job ID 的标注结果分析页、「在数据浏览中查看结果」打开该批样本、「用此结果新建模型评估」作为主按钮一键衔接评估抽屉。
+在「运行概览与诊断」和「多维统计与阈值试算」之间切换时保留运行编号与范围。刷新后恢复当前页签。浏览和建评沿用该批结果。
 
-The top bar provides three primary actions: Annotation Analytics (deep-linking by Job ID), View in Browse, and New Evaluation from Run (primary CTA).
+Switch between Overview and diagnostics and Analytics and thresholds without losing the run or scope. Refresh restores the tab. Browse and evaluation reuse the run output.
 
 **单条失败隔离、原始快照与单入口重试 / Per-item failure isolation, raw snapshot, and single retry**
 
@@ -16398,11 +16401,11 @@ Inspect cause and inputs. Missing diagnostics do not imply timeouts. Review retr
 
 When zero failures occur, the bottom area displays a concise all-succeeded confirmation with a single drill-down action if low-score or valid-empty samples exist.
 
-**下游衔接至标注统计分析与模型评估 / Downstream handoff to Annotation Analytics and Evaluation**
+**道路示例：三条异常，两条可重试 / Road example: three issues, two retries**
 
-成员可通过右上角「查看统计分析」继续深入核对类别分布、置信度直方图与样本明细，或在「用此结果新建模型评估」中复用本批产出层开展定量评估，全程零重复推理。
+例如道路批次有三条异常，两条超时、一条结构错误。查看三条原因后，只重试两条超时。多输入任务只处理失败字段。
 
-Members can continue directly into Annotation Analytics for class and confidence distributions or launch Model Evaluation from the persisted output layer with zero duplicate inference.
+For three issues on a road run, inspect both timeouts and the schema error. Retry only the two timeouts. Multi-input jobs retry failed fields only.
 
 **失败重试幂等与权限门禁 / Retry idempotency and permission gates**
 
@@ -16419,7 +16422,7 @@ Starting from PRE-ROAD-001 inherits the fixed list. Show batch size 48, successe
 **关联需求 / Related requirements**
 
 - PRE-RUNLIST-01 · 批量预标注运行记录列表（Run-First） / Batch Pre-labeling Runs List (Run-First) [触发目标 / Opens]：点击左上角「返回预标注列表」回到纯净运行列表。 / Click Back to Pre-label Runs to return to the run list.
-- PRE-STATS-ENTRY-01 · 按运行核对样本与标注分布 / Inspect sample coverage and distributions by run [触发目标 / Opens]：点击右上角「查看统计分析」携带当前 Job ID 进入标注结果分析页。 / Click Annotation Analytics to inspect distributions for this Job ID.
+- PRE-STATS-ENTRY-01 · 按运行核对样本与标注分布 / Inspect sample coverage and distributions by run [触发目标 / Opens]：打开多维统计，沿用当前运行编号。 / Open analytics for this run ID.
 - PRE-TO-EVAL-01 · 用预标注结果一键新建模型评估 / New Evaluation from Pre-label Run Output [触发目标 / Opens]：点击「用此结果新建模型评估」直通预标注到评估闭环。 / Click New Evaluation from Run to bridge into Model Evaluation.
 
 ### PRE-CLASSMAP-01 · 闭集视觉类别覆盖检查与映射配置表 / Closed-Set Vision Class Coverage Check & Mapping Table
@@ -16453,9 +16456,9 @@ Resolve missing or ambiguous mappings explicitly. Revalidate on model or ontolog
 Intersect pinned inputs with readable samples. Success includes nonempty and valid empty results. Add execution failures, invalid outputs and pending items to obtain the total. Keep usable field counts on partial failures.
 
 
-检测看类别和面积，分类看答案，实体看跨度，转写看分段。无分任务不试算阈值。图表按实例计，点击后按样本去重。
+详情内打开统计，旧结果层链接仍可用。检测看框、分类看答案、实体看跨度。转写按话轮统计前十二个热词、连续重复、中英混排、填充词与极短句。词频按出现次数，信号占比按话轮，名单按样本去重。超过 120 个有效字符提示检查切分。
 
-Inspect detection classes and sizes, classification answers, entity spans and transcript segments. Skip threshold previews without scores. Count instances in charts and distinct samples in drill-downs.
+Open analytics inside Details or use a saved layer link. Inspect boxes, answers or spans. Transcript statistics use turns for repeated text, mixed scripts, fillers and short turns. Top 12 terms count occurrences. Drill lists deduplicate samples. Check turns longer than 120 letters or digits.
 
 
 文档按切片编号去重，保留页码、字符数和已返回的 Token 数。仅有版面块时按块显示。每份文档的 OCR 置信度与 TEDS 各计一次。置信度不是准确率，TEDS 与 Recall 的口径见模型评估。
@@ -16545,7 +16548,7 @@ Confirmation records actor and revision. Remain unverified without an independen
 **关联需求 / Related requirements**
 
 - HX-INDUSTRY-01 · 行业导出范围、必需字段与影像声明 / Industry export scope, required fields and imaging declarations [口径联动 / Related behavior]：导出前复查每个序列的声明。 / Recheck each series declaration before export.
-- EVL-INDUSTRY-01 · 行业专属模型评估与 A/B 对比（3D / 具身 / 医疗 / 文档 RAG） / Industry-Specific Model Evaluation & A/B Compare (3D / Embodied / Medical / Doc RAG) [口径联动 / Related behavior]：脱敏核验通过的 3D 影像体序列进入医疗 3D 病灶评估闭环。 / Verified 3D volumes feed into Medical 3D nodule evaluation.
+- EVL-INDUSTRY-01 · 行业评估的证据与可比范围 / Industry evidence and comparison limits [口径联动 / Related behavior]：脱敏核验通过的 3D 影像体序列进入医疗 3D 病灶评估闭环。 / Verified 3D volumes feed into Medical 3D nodule evaluation.
 - PHI-EVIDENCE · 医疗数据的四级证据 / Four levels of PHI evidence [权限约束 / Access policy]：核对四级证据。 / Check all four evidence levels.
 
 ### VWR-DOC-DUAL · 复杂文档原页与 Markdown/表格/切片双栏互动查看器 / Complex Document Interactive Dual-Pane Viewer
@@ -16564,10 +16567,10 @@ Use parsed pages and coordinates as evidence. Fall back to text when needed. Exa
 
 **关联需求 / Related requirements**
 
-- EVL-INDUSTRY-01 · 行业专属模型评估与 A/B 对比（3D / 具身 / 医疗 / 文档 RAG） / Industry-Specific Model Evaluation & A/B Compare (3D / Embodied / Medical / Doc RAG) [上游数据 / Data source]：文档 OCR / RAG 评测切片点击「双栏复核原页」直达该查看器。 / Doc OCR & RAG evaluation slices jump straight here via Dual-Pane Review.
+- EVL-INDUSTRY-01 · 行业评估的证据与可比范围 / Industry evidence and comparison limits [上游数据 / Data source]：文档 OCR / RAG 评测切片点击「双栏复核原页」直达该查看器。 / Doc OCR & RAG evaluation slices jump straight here via Dual-Pane Review.
 - HX-INDUSTRY-01 · 行业导出范围、必需字段与影像声明 / Industry export scope, required fields and imaging declarations [口径联动 / Related behavior]：核验后的结构化切片与问答基准可直接导出为 RAG Chunks 与 RAG Eval Set。 / Verified chunks and QA pairs export directly as RAG Chunks and RAG Eval Set.
 
-### EVL-INDUSTRY-01 · 行业专属模型评估与 A/B 对比（3D / 具身 / 医疗 / 文档 RAG） / Industry-Specific Model Evaluation & A/B Compare (3D / Embodied / Medical / Doc RAG)
+### EVL-INDUSTRY-01 · 行业评估的证据与可比范围 / Industry evidence and comparison limits
 
 核心业务流 / Workflow
 
@@ -16575,58 +16578,58 @@ Use parsed pages and coordinates as evidence. Fall back to text when needed. Exa
 
 **行业专属模型评估体系定位 / Industry-specific model evaluation modes**
 
-在统一 Run-First 模型评估架构下，为自动驾驶 3D、具身智能、医疗影像 3D 与复杂文档 RAG 四大行业提供原生指标计算、行业切片下钻与双运行交集 A/B 对比，确保各行业评估直接对应真实业务误差口径。
+查看报告先核对冻结名单、目标、参考和预测来源。历史名称不证明存在独立推理回执。
 
-Extend the Run-First Model Evaluation architecture with native metrics, industry slice drill-downs, and intersection-based A/B comparison across Autonomous Driving 3D, Embodied AI, Medical 3D, and Complex Doc RAG so every domain uses its native error taxonomy.
+Validate frozen membership, target, reference and prediction before opening a report. A historical name cannot prove independent inference.
 
-**自动驾驶 3D 检测（3D mAP / NDS / 距离分桶） / Autonomous Driving 3D (3D mAP / NDS / distance slices)**
+**点云中心距、匹配误差和距离分桶 / Point cloud distance bins and matched errors**
 
-自动驾驶 3D 检测（detection_3d）：基于真值与预测 3D 边界框计算 3D mAP、NDS、mATE、mASE、mAOE，按距自车距离分桶（0–15m / 15–30m / 30–50m / >50m）切片并支持点击漏检帧一键下钻数据浏览。
+点云按同类中心距匹配，展示精确率、召回率、F1 和配对误差。
 
-Autonomous Driving 3D (detection_3d): computes 3D mAP, NDS, mATE, mASE, and mAOE from 3D boxes, slicing by ego distance (0–15m, 15–30m, 30–50m, >50m) with one-click missed-frame drill-down.
+Point clouds use same-class center distance. Inspect precision, recall, F1 and matched errors.
 
-**具身智能策略评估（成功率 / ΔAction RMSE / 阶段漏斗） / Embodied Policy Eval (Success Rate / ΔAction RMSE / stage funnel)**
+**具身示教轨迹与阶段分母 / Demonstration outcomes and stage denominators**
 
-具身智能策略评估（embodied_eval）：计算任务成功率与 ΔAction RMSE，按四段操作阶段（接近目标 / 夹爪闭合 / 抬升搬运 / 放置归位）统计阶段失败漏斗，一键下钻全部滑脱与失败轨迹。
+示教轨迹分列成功、失败、未知，按实际到达的阶段检查失败。
 
-Embodied Policy Eval (embodied_eval): computes Task Success Rate and ΔAction RMSE with a 4-stage manipulation failure breakdown (Approaching, Grasping, Lifting, Placing) and one-click failed-episode drill-down.
+Separate successful, failed and unknown demonstrations. Inspect failures by stage reached.
 
-**医疗 3D 病灶评估（灵敏度 / FP per scan / 3D Dice） / Medical 3D Nodule Eval (Sensitivity / FP per scan / 3D Dice)**
+**医疗二维候选灵敏度与每例误报 / 2D candidate sensitivity and false positives per scan**
 
-医疗 3D 病灶评估（medical_3d）：计算结节检出灵敏度（Sensitivity）、每例假阳性（FP/scan）与 3D Dice，按病灶直径（<6mm / 6–10mm / >10mm）分层切片并支持直达首例漏检切片位置。
+医疗按灶核对二维候选灵敏度，按扫描核对误报，缺体素掩码不算 Dice。
 
-Medical 3D Nodule Eval (medical_3d): computes Sensitivity, FP per scan, and 3D Dice stratified by lesion diameter (<6mm, 6–10mm, >10mm) with direct jump to missed slices.
+Review 2D sensitivity by lesion and false positives by scan. Dice requires voxel masks.
 
 **复杂文档 OCR 与 RAG 评测（OCR / TEDS / Recall@5 / 忠实度） / Complex Doc OCR & RAG Eval (OCR / TEDS / Recall@5 / Faithfulness)**
 
-复杂文档 OCR 与 RAG 评测（doc_ocr_rag）：计算 OCR 字符准确率、表格结构 TEDS、RAG Recall@5 与答案忠实度，按文档类型（财报年报 / 临床指南 / 工程规格书 / 法务合同）切片并支持直达双栏复核原页。
+文档读取外部预填的 OCR 置信度、表格结构、检索和答案指标，每项单列覆盖。
 
-Complex Doc OCR & RAG Eval (doc_ocr_rag): computes OCR Character Accuracy, Table TEDS, RAG Recall@5, and Faithfulness by document category with direct jump to the dual-pane reviewer.
+Documents use pre-filled OCR confidence, table, retrieval and answer metrics with separate coverage.
 
-**全行业双运行 A/B 并排对比与一键下钻 / Cross-industry A/B comparison and one-click drill-down**
+**两次运行需要独立证据 / Independent evidence for comparison**
 
-四大行业数据集均支持勾选两条同类型已完成运行进入「A/B 评估并排对比」，在交集样本上展示各行业专属核心指标 Δ 变化（按优劣方向着色）并一键下钻退化或改善样本。
+比较必须有独立证据。共享同一份示教记录或文件摘要的模型别名不能据此排名。
 
-All four industry datasets support checking two same-mode runs for side-by-side A/B comparison over intersection samples, coloring metric deltas by polarity and drilling into regressed or improved items.
+Comparison requires independent evidence. Do not rank aliases backed by the same demonstration or document summary.
 
-**分桶空值降级与大样本异步评估边界 / Empty-slice handling and async compute bounds**
+**空桶与病例去重 / Empty buckets and deduplicated scans**
 
-各行业评估分桶样本数为 0 时该桶指标明确显示「—」而非误算为 0.0%；万级以上点云帧、长时序轨迹或大文档语料评估通过异步任务队列执行，完成后冻结汇总与每样本明细快照供报告与 A/B 对比复用。
+空桶没有比率和可下钻样本。多次漏检同一病例时，名单只显示一次。
 
-Empty slices render "—" instead of misleading 0.0% scores; large point-cloud, trajectory, or document evaluations run asynchronously via the job queue and freeze both aggregate and per-sample snapshots for reports and A/B comparison.
+Empty buckets have no rate or drill targets. Multiple misses in a scan yield one review ID.
 
-**行业示意分的边界 / Limits of illustrative scores**
+**复核范围与历史回执 / Review scope and historical receipts**
 
-示意指标需标明估算依据。具身结果读取记录中的成败，文档读取已有指标；不从列名或行号推测质量。
+复核时沿用原范围与来源，不修改历史回执。
 
-Identify the basis of estimates. Use recorded episode outcomes and document metrics. Column names and row positions never determine quality.
+Review the original scope and sources without changing historical receipts.
 
 **关联需求 / Related requirements**
 
 - EVL-RUNLIST-01 · 模型评估运行记录列表（Run-First） / Model Evaluation Runs List (Run-First) [上游数据 / Data source]：挂载于统一的 Run-First 模型评估运行记录列表与新建抽屉。 / Hosted within the unified Run-First Evaluation Runs list and creation drawer.
 - EVL-AB-COMPARE-01 · A/B 评估并排对比（交集样本口径） / A/B Evaluation Comparison (Intersection Scope) [触发目标 / Opens]：同行业两条评估运行可直接勾选发起交集 A/B 对比。 / Any two completed runs of the same industry mode support intersection A/B comparison.
 
-### EVL-3D-01 · 自动驾驶 3D 检测与追踪评估引擎 / Driving 3D Detection & Tracking Evaluation Engine
+### EVL-3D-01 · 点云本地中心距匹配 / Local point-cloud center matching
 
 指标与展示 / Metric
 
@@ -16636,66 +16639,66 @@ Identify the basis of estimates. Use recorded episode outcomes and document metr
 Match same-class objects one to one by planar center distance, below 2 m by default. Missing or unrun predictions are uncovered. A valid empty prediction can count unmatched references as misses.
 
 
-分桶按 15、30、50 米分界。示意 mAP 为精确率与召回率按 45:55 加权后乘 0.96，示意 NDS 再结合平移、尺度和航向误差。
+按 15、30、50 米分桶，超过 50 米单列。mATE 为平面中心距均值，mASE 用同中心同朝向尺寸交并比计算，mAOE 取最短航向角差。缺尺寸或角度的配对不参与对应均值。
 
-Distance bands split at 15, 30 and 50 m. Estimated mAP weights precision and recall 45:55 and scales by 0.96. Estimated NDS incorporates translation, scale and heading errors.
+Split ranges at 15, 30 and 50 meters with an overflow bin. Average planar distance, one minus aligned volume IoU and shortest yaw error. Missing size or yaw excludes only that metric.
 
 
-对比只取两侧可评价交集，按错误计数复核退化，不用示意分选题。
+本地协议报告精确率、召回率和 F1，不能作为官方 nuScenes NDS。下钻只返回该桶漏检帧。
 
-Compare the intersection of evaluable frames. Review regressions by error counts, never by estimated scores.
+The local protocol reports precision, recall and F1, not official nuScenes NDS. Drill into missed frames in the selected range.
 
 **关联需求 / Related requirements**
 
-- EVL-INDUSTRY-01 · 行业专属模型评估与 A/B 对比（3D / 具身 / 医疗 / 文档 RAG） / Industry-Specific Model Evaluation & A/B Compare (3D / Embodied / Medical / Doc RAG) [口径联动 / Related behavior]：隶属行业评估引擎路由 / Part of industry evaluation router
+- EVL-INDUSTRY-01 · 行业评估的证据与可比范围 / Industry evidence and comparison limits [口径联动 / Related behavior]：隶属行业评估引擎路由 / Part of industry evaluation router
 - VWR-BEV-SWEEP · 自动驾驶 3D 连续扫帧播放、轨迹尾迹与时间轴控制 / Driving 3D Continuous Sweep Playback, Trajectory Trails & Timeline [触发目标 / Opens]：下钻至 3D 连续扫帧查看器 / Drills into 3D sweep viewer
 
-### EVL-EMB-01 · 具身智能轨迹成功率与阶段失败漏斗评估 / Embodied Trajectory Success & Phase Failure Funnel Evaluation
+### EVL-EMB-01 · 示教轨迹状态与阶段失败 / Demonstration outcomes and stage failures
 
 指标与展示 / Metric
 
 
-按 Episode 粒度聚合任务成功率（Success Rate）、动作预测 RMSE（关节位置 / 末端 6DoF 位姿逐维计算）及平均执行步数；结合任务阶段枚举（`approach` / `grasp` / `transport` / `place` / `recover`）统计各阶段首次失败归因分布。
+按记录的执行结果区分成功、失败和未知。没有独立策略运行证据时，只看示教分布。
 
-Aggregates episode-level Success Rate, per-axis action RMSE (joint positions / 6DoF end-effector pose), and mean step count; groups first-failure attribution across canonical phases (`approach`, `grasp`, `transport`, `place`, `recover`).
-
-
-对比模式支持按本体机型（`robot_type`）、相机视角及任务指令分组交叉统计；当 `action_chunk` 维度与真值状态向量长度不一致时在预检阶段返回 `400 SCHEMA_DIM_MISMATCH` 并给出首条失配 Episode ID。
-
-Comparison mode slices by `robot_type`, camera view, and instruction; if `action_chunk` dimension mismatches ground-truth state vector length, preflight returns `400 SCHEMA_DIM_MISMATCH` with the first offending episode ID.
+Use recorded outcomes to separate success, failure and unknown. Without policy rollouts, inspect demonstration counts only.
 
 
-点击任意失败阶段漏斗条下钻至对应失败 Episode 列表，并在查看器自动定位到失败发生帧（`failure_step_idx`）。
+按明确失败阶段或异常时刻定位。夹取失败不进入抬升与放置分母；失败阶段未知时不推测。
 
-Clicking any phase funnel bar drills into failing episodes and seeks the timeline viewer directly to `failure_step_idx`.
+Use the recorded failure stage or event time. Failed grasps do not reach lifting or placing. Never infer an unknown failure stage.
+
+
+阶段下钻只列该阶段失败样本。无人进入的阶段不显示通过率。
+
+Drill only into failures at the selected stage. No arrivals means no pass rate.
 
 **关联需求 / Related requirements**
 
-- EVL-INDUSTRY-01 · 行业专属模型评估与 A/B 对比（3D / 具身 / 医疗 / 文档 RAG） / Industry-Specific Model Evaluation & A/B Compare (3D / Embodied / Medical / Doc RAG) [口径联动 / Related behavior]：隶属行业评估引擎路由 / Part of industry evaluation router
+- EVL-INDUSTRY-01 · 行业评估的证据与可比范围 / Industry evidence and comparison limits [口径联动 / Related behavior]：隶属行业评估引擎路由 / Part of industry evaluation router
 - VWR-EMB-STEP · 具身智能多视角同步播放、异常循环与锁步帧步进 / Embodied Multi-Cam Sync Playback, Anomaly Loop & Lock-Step Framing [触发目标 / Opens]：下钻至具身轨迹时间轴 / Drills into embodied timeline viewer
 
-### EVL-MED3D-01 · 医疗影像 3D 病灶分割与检出灵敏度评估 / Medical 3D Lesion Segmentation & Sensitivity Evaluation
+### EVL-MED3D-01 · 医疗扫描的二维结节候选复核 / Review 2D nodule candidates by scan
 
 指标与展示 / Metric
 
 
-按序列修订、体素方向和间距对齐掩码，再按冻结算法计算重叠率。缺掩码与确认空掩码分列；示意值不能决定正式病例名单。
+二维框按归一化中心距小于 0.12 一对一匹配。灵敏度按灶计；直径小于 6、6 至 10、大于 10 毫米和未知分别统计。
 
-Align masks by series revision, orientation and spacing before computing overlap. Separate missing and confirmed empty masks. Illustrative values cannot select clinical cases.
-
-
-后端强制校验预测掩码与真值体数据的体素矩阵维度（`dims`）及方向矩阵（RAS/LPS affine），任一不一致时拒绝静默重采样并返回 `422 AFFINE_MISMATCH`；大尺寸 CT/MRI 体数据在服务端以流式分块计算，避免浏览器加载全量 3D 掩码数组。
-
-Backend enforces exact volume dimensions (`dims`) and RAS/LPS affine match, rejecting silent resampling with `422 AFFINE_MISMATCH`. Large CT/MRI volumes compute server-side in streamed blocks without shipping raw 3D mask arrays to the browser.
+Match 2D boxes one-to-one below 0.12 normalized center distance. Measure sensitivity by lesion. Split diameters below 6, from 6 to 10 and above 10 mm, plus unknown.
 
 
-评估列表与下钻视图仅展示脱敏后 `study_uid` 与解剖指标，绝不输出原始患者姓名或住院号。
+每例误报数用误报总数除以有效扫描数。确认阴性且有合法回执的扫描也计入。缺失或失败回执不作空预测。
 
-Evaluation summaries and drill-downs display only de-identified `study_uid` and anatomical metrics, never raw patient identifiers.
+Divide false positives by eligible scans, including confirmed negatives with valid receipts. Missing and failed receipts are not empty predictions.
+
+
+缺少体素掩码时体积 Dice 不可用。漏检按灶计，复核病例按编号去重。
+
+Volumetric Dice is unavailable without voxel masks. Count missed lesions and deduplicate review IDs.
 
 **关联需求 / Related requirements**
 
-- EVL-INDUSTRY-01 · 行业专属模型评估与 A/B 对比（3D / 具身 / 医疗 / 文档 RAG） / Industry-Specific Model Evaluation & A/B Compare (3D / Embodied / Medical / Doc RAG) [口径联动 / Related behavior]：隶属行业评估引擎路由 / Part of industry evaluation router
+- EVL-INDUSTRY-01 · 行业评估的证据与可比范围 / Industry evidence and comparison limits [口径联动 / Related behavior]：隶属行业评估引擎路由 / Part of industry evaluation router
 - VWR-CT-LESION · 病灶 ROI 卡尺开关、一键定位中心层与报告双向联动 / Toggle lesion ROI calipers, center-slice jump, and report linkage [触发目标 / Opens]：下钻至 3D 影像病灶查看器 / Drills into 3D lesion viewer
 
 ### EVL-DOCRAG-01 · 文档解析 TEDS 表格与 RAG 召回评估 / Document Parsing TEDS & RAG Retrieval Evaluation
@@ -16703,18 +16706,18 @@ Evaluation summaries and drill-downs display only de-identified `study_uid` and 
 指标与展示 / Metric
 
 
-固定文档、页、块和切片修订，按问题 ID 配对答案与引用。引用定位和答案正确性分开计分；缺参考项单报，不用格式分代替。
+OCR 置信度表示识别器自报把握，不代表正确率。TEDS、Recall@5、答案忠实度来自外部预填摘要。未声明 K 为 5 的通用召回分不可替用。
 
-Pin document, page, block and chunk revisions. Pair answers and citations by question ID. Score grounding separately from correctness. Report missing references without substituting format scores.
+OCR confidence reflects reported certainty, not accuracy. TEDS, Recall@5 and faithfulness are pre-filled summaries. Generic recall requires explicit K of five.
 
 
-公式与跨页合并表格按逻辑元素 ID 聚合计算，避免仅按单页坐标截断造成误判；点击低 TEDS 表格或未召回 Query 可直接定位原 PDF 页码及高亮对应解析块。
+每项按自身有效文档求均值并列覆盖数。缺表格分仍保留 OCR 置信度。点文档可核对 PDF 页、块与切片。
 
-Formulas and multi-page merged tables are evaluated by logical element ID rather than truncated page crops; clicking low-TEDS tables or missed queries jumps straight to the source PDF page and highlights the parsed block.
+Each mean uses its own covered documents. Missing table scores do not discard OCR confidence. Inspect PDF pages, blocks and chunks together.
 
 **关联需求 / Related requirements**
 
-- EVL-INDUSTRY-01 · 行业专属模型评估与 A/B 对比（3D / 具身 / 医疗 / 文档 RAG） / Industry-Specific Model Evaluation & A/B Compare (3D / Embodied / Medical / Doc RAG) [口径联动 / Related behavior]：隶属行业评估引擎路由 / Part of industry evaluation router
+- EVL-INDUSTRY-01 · 行业评估的证据与可比范围 / Industry evidence and comparison limits [口径联动 / Related behavior]：隶属行业评估引擎路由 / Part of industry evaluation router
 - VWR-DOC-SYNC · PDF 版面框与结构化切片双向联动 / Bidirectional Sync Between PDF Layout Boxes & Structured Chunks [触发目标 / Opens]：下钻至文档块同步查看器 / Drills into document block viewer
 
 ### BRW-MOVE-01 · 跨子集移动样本与并发事务契约 / Cross-Subset Sample Move & Transaction Contract
@@ -17140,9 +17143,9 @@ Refresh both panes and clear stale highlights. Report missing pages rather than 
 入口动作 / Entry action
 
 
-展开原件区，按当前文档绑定的 PDF 资源查看原文。收起后返回原页对照。
+示例库的十二条记录共用四份双页 PDF。打开原件时定位到当前页，右侧可对照解析块和检索切片。导出中的原件路径指向同一份文件。
 
-Expand the source area to inspect the PDF bound to this document. Collapse to return to comparison.
+Twelve records share four two-page PDF originals. Open the current page alongside parsed blocks and retrieval chunks. Exported paths point to the same files.
 
 
 只有可读原件才可加载；失权、过期或损坏须明确提示。OCR 文本不能替代原件。
@@ -17260,7 +17263,7 @@ Show static geometry for one frame. Break trails at time gaps without extrapolat
 
 **关联需求 / Related requirements**
 
-- EVL-3D-01 · 自动驾驶 3D 检测与追踪评估引擎 / Driving 3D Detection & Tracking Evaluation Engine [口径联动 / Related behavior]：承接 3D 评估难例下钻核验 / Serves 3D evaluation hard-case inspection
+- EVL-3D-01 · 点云本地中心距匹配 / Local point-cloud center matching [口径联动 / Related behavior]：承接 3D 评估难例下钻核验 / Serves 3D evaluation hard-case inspection
 
 ### VWR-BEV-LAYERS · 3D 点云视角（BEV/3D 透视）、着色模式与图层过滤 / 3D Point Cloud View (BEV/3D Orbit), Color Modes & Layer Filters
 
@@ -17583,6 +17586,7 @@ Pin version, subset, input revision, service, ontology and parser. Match replies
 
 **关联需求 / Related requirements**
 
+- ART-PRE · 用于下次预标注 / Use for the next pre-labeling run [口径联动 / Related behavior]：已验收训练产物按固定修订接入预标注信封。 / Accepted trained revisions feed into canonical pre-labeling envelopes.
 
 ### ASR-TIME · 语音切点与跨轨统计 / Speech timing across channels
 
@@ -17605,6 +17609,7 @@ Union overlapping speech intervals. Missing and failed tracks are unknown, never
 
 **关联需求 / Related requirements**
 
+- ASRT-SPLIT · 检查长录音切点 / Review long recordings [口径联动 / Related behavior]：长录音训练切点沿用同一秒/毫秒单次换算约定。 / Long-audio training splits share the same single-conversion time contract.
 
 ### ACC-MATRIX · 工作空间、资产与版本权限表 / Workspace, asset and version policy
 
@@ -17982,6 +17987,1732 @@ Retries create new attempts. Pass rates summarize decided cases and never replac
 
 **关联需求 / Related requirements**
 
+
+### TRN-TAB · 模型训练 / Model training
+
+入口动作 / Entry action
+
+
+从当前数据集进入，先查看本版本和子集的训练记录。切换数据集时保留训练列表并清空旧运行、旧配方与证据预填。
+
+Open runs for the selected dataset version and subset. Switching datasets keeps the training list while clearing stale run, spec, and evidence state.
+
+
+来源：当前数据集版本与子集参数；计算/判定：草稿可查历史并预览体检，开训须绑定已发布版本；异常/回退：换版本不踢走已打开的历史运行（条款 1.2 / A01）。
+
+Source: active dataset version and subset params. Rule: drafts allow history and preflight, while launch requires a published release. Fallback: switching versions leaves an open run intact (Sec 1.2 / A01).
+
+**关联需求 / Related requirements**
+
+- TRN-SCOPE · 固定数据范围 / Pin the data scope [上游数据 / Data source]：读取当前数据集的版本与子集范围。 / Reads the dataset version and subset scope.
+- TRN-LIST · 查找训练记录 / Find a run [触发目标 / Opens]：进入当前数据集的训练记录列表。 / Opens the dataset training run list.
+- TRN-LOOP · 从问题到候选模型 / From gap to candidate [口径联动 / Related behavior]：属于从问题到候选模型的完整训练闭环。 / Part of the gap-to-candidate training loop.
+
+### TRN-LIST · 查找训练记录 / Find a run
+
+筛选与视图 / Filter or view
+
+
+按任务名称、编号、模态、状态或创建人缩小范围，按创建时间倒序与编号破同序每页显示 25 条。
+
+Search by name, ID, modality, status or creator. Rows sort by creation time descending with ID tie-break at 25 per page.
+
+
+来源：执行器最新事件流；计算/判定：服务端先按空间与可读权限过滤再分页；异常/回退：加载失败保留当前筛选条件，重试绝不重发训练（条款 1.2 / B03）。
+
+Source: latest runner events. Rule: enforce workspace and read permissions before pagination. Fallback: failed loads preserve filters and retry never relaunches training (Sec 1.2 / B03).
+
+**关联需求 / Related requirements**
+
+- TRN-JOB · 回到来源任务 / Open the source job [上游数据 / Data source]：同步任务监控中的真实尝试状态与阶段。 / Mirrors live attempt status and stage from Jobs.
+- TRN-NEW · 新建训练任务 / Start a training draft [触发目标 / Opens]：清空筛选无记录时可新建训练草稿。 / Start a new draft when no matching run exists.
+- TRN-LOOP · 从问题到候选模型 / From gap to candidate [口径联动 / Related behavior]：在主流程中承接历史回查与配置复用。 / Supports history lookup and config reuse in the loop.
+
+### TRN-NEW · 新建训练任务 / Start a training draft
+
+入口动作 / Entry action
+
+
+先选获准的发布版本和要改善的问题，再挑选基座模型；也可从历史运行复制起点配置。
+
+Choose an authorized release and problem before picking a base model, or clone settings from a past run.
+
+
+来源：当前数据集可读发布版；计算/判定：复制只建草稿不继承旧权重或费用，客户端暂存未定范围，落盘须有发布版与子集；异常/回退：无运行权限禁点并提示（条款 1.2 / 2.1）。
+
+Source: readable releases. Rule: cloning creates a draft without weights or charges; server drafts require a release and subset. Fallback: disabled without run rights (Sec 1.2 / 2.1).
+
+**关联需求 / Related requirements**
+
+- TRN-TAB · 模型训练 / Model training [上游数据 / Data source]：承接当前数据集上下文。 / Inherits the active dataset context.
+- TRN-GOAL · 描述业务目标 / Describe the goal [触发目标 / Opens]：进入目标描述与四段配方编辑。 / Opens goal capture and four-section recipe editing.
+- TRN-LOOP · 从问题到候选模型 / From gap to candidate [口径联动 / Related behavior]：作为训练向导的主入口。 / Primary entry point into the training workflow.
+
+### TRN-GAP · 针对此短板发起训练 / Train for this gap
+
+入口动作 / Entry action
+
+
+从单报告错误账本或 A/B 退化切片带入该切片的退化样本、有序报告对及父代修订。测试错例仅作诊断证据，绝不进入训练名单。
+
+Carry this slice’s regressed IDs, ordered A/B pair and parent revision from an evaluation report. Test errors remain diagnostic only and never enter training.
+
+
+来源：评估面板锁定切片与有序 A/B 对比；计算/判定：仅传递本切片退化成员并按样本去重；异常/回退：无单条错误、不可比或仅有聚合权时仅开放新建目标（条款 1.2 / B04）。
+
+Source: locked evaluation slice and ordered A/B pair. Rule: pass only deduplicated slice regressions. Fallback: incomparable or aggregate-only access opens a blank goal (Sec 1.2 / B04).
+
+**关联需求 / Related requirements**
+
+- EVL-REPORT-01 · 冻结评估报告详情页 / Immutable Evaluation Report Detail [上游数据 / Data source]：承接冻结评估报告的错误账本与协议。 / Reads the frozen report error ledger and protocol.
+- EVL-AB-COMPARE-01 · A/B 评估并排对比（交集样本口径） / A/B Evaluation Comparison (Intersection Scope) [上游数据 / Data source]：读取有序 A/B 对比中当前切片的退化样本。 / Reads per-slice regressions from ordered A/B compare.
+- TRN-BOOK · 把评估短板带回数据集 / Bring a regression back to data [触发目标 / Opens]：按受权返回路径把短板带回数据集训练向导。 / Opens the gap-to-training handoff workflow.
+- TRN-LOOP · 从问题到候选模型 / From gap to candidate [口径联动 / Related behavior]：将诊断短板接入闭环训练。 / Connects measured regressions into the training loop.
+
+### TRN-GOAL · 描述业务目标 / Describe the goal
+
+表单配置 / Form field
+
+> 关联核心业务流程图：`FLOW-13-TRAIN-LOOP` · 图 13 · 从短板到训练验收 / Fig 13 · Train against a measured gap
+
+
+用 1 至 1000 字写清场景、失败类型、期望改善与设备延迟要求。报告带入的数字标明来源，不与可训练数量混淆。
+
+Describe the failing scenario, target gain and device latency in 1 to 1000 characters. Report counts cite their source separately from trainable volume.
+
+
+来源：用户输入与诊断摘要；计算/判定：“精度”等歧义词标记待澄清，须人工选定 Precision 或 mAP；异常/回退：仅支持视觉、语音、多模态与检索，拒绝纯文本对话训练（条款 2.1）。
+
+Source: user text and diagnostic summary. Rule: ambiguous accuracy requires selecting Precision or mAP. Fallback: rejects generic text LLM training (Sec 2.1).
+
+**关联需求 / Related requirements**
+
+- TRN-GAP · 针对此短板发起训练 / Train for this gap [上游数据 / Data source]：接收评估切片预填的退化场景。 / Receives prefilled slice regressions from evaluation.
+- TRN-METRIC · 主指标与保护条件 / Target and guardrails [触发目标 / Opens]：继续锁定主指标与保护切片。 / Proceeds to primary metric and guardrails.
+- TRN-LOOP · 从问题到候选模型 / From gap to candidate [口径联动 / Related behavior]：作为四段配方的业务起点。 / Starts the four-section training recipe.
+
+### TRN-METRIC · 主指标与保护条件 / Target and guardrails
+
+表单配置 / Form field
+
+
+选定唯一主指标和不能退化的保护切片。目标值填绝对成绩，保护条件填相对父代的允许百分点变化，错误率指标方向相反。
+
+Choose one primary metric and slices to protect. Enter the absolute target separately from allowed percentage-point delta against the parent; lower-is-better flips direction.
+
+
+来源：评估协议方向表；计算/判定：主指标与全部保护条件同时满足才可通过；异常/回退：方向未知时阻断并要求补齐协议（条款 2.1 / A02）。
+
+Source: scoring protocol direction table. Rule: both target and every guardrail must pass. Fallback: unknown direction blocks until protocol is set (Sec 2.1 / A02).
+
+**关联需求 / Related requirements**
+
+- TRN-GOAL · 描述业务目标 / Describe the goal [上游数据 / Data source]：承接已澄清的目标指标含义。 / Uses the clarified metric from the goal.
+- TRN-GATE · 判断是否达标 / Read acceptance results [触发目标 / Opens]：定义验收门槛的主目标与护栏条件。 / Defines the acceptance gate criteria.
+- TRN-LOOP · 从问题到候选模型 / From gap to candidate [口径联动 / Related behavior]：将业务指标固化到配方第一段。 / Seals business metrics into the objective section.
+
+### TRN-SLO · 限定推理负载 / Specify serving load
+
+表单配置 / Form field
+
+
+选定线上部署卡型、单批大小、并发数与 P95 延迟上限，用于交付同负载压测门槛；训练卡与部署卡可分别选择。
+
+Specify the serving GPU, batch size, concurrency and P95 latency cap for delivery benchmarks. Training hardware may differ from serving hardware.
+
+
+来源：目标设备能力清单；计算/判定：仅当目标卡实测完整且满足 P95 上限才放行；异常/回退：缺目标卡实测时显示待测，绝不拿训练卡或 CPU 耗时顶替（条款 3.1 / A12）。
+
+Source: target hardware profile. Rule: certify only on completed target-GPU runs. Fallback: missing measurements stay pending rather than substituting training timings (Sec 3.1 / A12).
+
+**关联需求 / Related requirements**
+
+- BYOC-ROUTE · 选择运行位置 / Choose where to run [上游数据 / Data source]：对照可选卡型与区域约束。 / Checks available GPU types and regions.
+- DEP-BENCH · 在目标机压测 / Benchmark on target [触发目标 / Opens]：将此处批量与并发带入同负载压测。 / Supplies batch and concurrency to target benchmarking.
+- DEP-DELIVER · 选择线上或离线交付 / Choose a delivery path [口径联动 / Related behavior]：约束交付变体的最终延迟门槛。 / Sets the serving latency gate for delivery.
+
+### TRN-COMPILE · AI 生成训练配方 / Generate an AI recipe
+
+入口动作 / Entry action
+
+
+基于目标、获准聚合统计与白名单能力生成目标、数据、训练与评估四段建议；点数值旁依据可查来源，生成不占训练卡。
+
+Propose objective, data, train and eval sections from the goal, permitted aggregates and allowlisted capabilities. Inspect each rationale without reserving a GPU.
+
+
+来源：目标文本与聚合统计（禁发原始素材）；计算/判定：服务端按白名单与 JSON Schema 逐段核验；异常/回退：未知字段拒收，断线保留已核验段并允许手填（条款 2.1 / B01）。
+
+Source: goal and aggregates (never raw media). Rule: validate allowlisted fields per section. Fallback: reject unknown paths and keep verified sections on disconnect (Sec 2.1).
+
+**关联需求 / Related requirements**
+
+- TRN-GOAL · 描述业务目标 / Describe the goal [上游数据 / Data source]：读取业务目标与已澄清指标。 / Reads the goal and clarified metric.
+- TRN-ADOPT · 采纳建议 / Apply suggestions [触发目标 / Opens]：将核验通过的建议段交由用户比对采纳。 / Sends verified proposals for diff and adoption.
+- TRN-LOOP · 从问题到候选模型 / From gap to candidate [口径联动 / Related behavior]：把业务诉求编译为可复算的四段配方。 / Compiles business intent into a reproducible spec.
+
+### TRN-ADOPT · 采纳建议 / Apply suggestions
+
+入口动作 / Entry action
+
+
+仅将新建议写入未锁定字段，完整保留人工已锁定的修改；未锁但已手改的字段先展示新旧差异，确认后才替换。
+
+Apply proposals only to unlocked fields while preserving manual locks. Show old-vs-new diffs before replacing unlocked manual edits.
+
+
+来源：编译器提议与当前草稿；计算/判定：逐字段比对 JSON Pointer 并保留原理由；异常/回退：权限、物理上限与测试隔离不可借锁绕过（条款 2.1）。
+
+Source: compiler proposal and draft spec. Rule: diff each JSON Pointer and retain rationale. Fallback: locks never override permissions, physical limits or holdout isolation (Sec 2.1).
+
+**关联需求 / Related requirements**
+
+- TRN-COMPILE · AI 生成训练配方 / Generate an AI recipe [上游数据 / Data source]：消费最新编译生成的建议值。 / Consumes the latest compiled suggestions.
+- TRN-EDIT · 手动调整参数 / Override a setting [触发目标 / Opens]：进入逐字段微调与锁定状态管理。 / Opens field-level override and lock controls.
+- TRN-LOOP · 从问题到候选模型 / From gap to candidate [口径联动 / Related behavior]：确保建议迭代不覆盖人工决策。 / Protects manual edits across recipe iterations.
+
+### TRN-EDIT · 手动调整参数 / Override a setting
+
+表单配置 / Form field
+
+
+手动修改字段后记录原建议、修改人与原因，并可加锁防止重新生成覆盖；支持撤销或重置回建议值。
+
+Record the prior proposal, actor and reason on manual edits, with optional locking against regeneration and one-step undo.
+
+
+来源：白名单字段补丁；计算/判定：修改数据或超参自动使体检、显存与报价失效并提示重检；异常/回退：旧修订并发修改返回 412 差异，已提交配方只可派生（条款 2.1 / 2.5）。
+
+Source: allowlisted JSON Patch. Rule: data or hyperparameter edits invalidate checks, VRAM and quotes. Fallback: stale revision returns 412; sealed specs require forking (Sec 2.1 / 2.5).
+
+**关联需求 / Related requirements**
+
+- TRN-ADOPT · 采纳建议 / Apply suggestions [上游数据 / Data source]：承接采纳后的初始字段值与依据。 / Starts from adopted values and rationales.
+- TRN-CHECK · 查看数据体检 / Review data checks [触发目标 / Opens]：改动数据范围后须重新运行体检。 / Requires re-running data checks after scope edits.
+- TRN-LOOP · 从问题到候选模型 / From gap to candidate [口径联动 / Related behavior]：保留每项人工决定的可审计记录。 / Preserves an audit trail of manual overrides.
+
+### TRN-SCOPE · 固定数据范围 / Pin the data scope
+
+表单配置 / Form field
+
+
+按划分真实用途分别指定训练、验证与独立测试清单，绝不按名称叫 val 推断用途。
+
+Pin released splits by explicit purpose for training, validation and independent testing; never guess purpose from a split name like val.
+
+
+来源：splitPurpose 用途映射与发布版快照；计算/判定：缺 train、validation 或 test 任一必需用途即阻断；异常/回退：未指定用途须回草稿设置并重新发布（条款 2.2 / A02）。
+
+Source: explicit splitPurpose mapping on releases. Rule: missing train, validation or test blocks launch. Fallback: assign missing purposes in a draft and republish (Sec 2.2 / A02).
+
+**关联需求 / Related requirements**
+
+- TRN-TAB · 模型训练 / Model training [上游数据 / Data source]：读取当前数据集的可读版本列表。 / Reads accessible versions for the dataset.
+- TRN-CHECK · 查看数据体检 / Review data checks [触发目标 / Opens]：把固定后的三份名单送入体检。 / Feeds the three pinned manifests into preflight checks.
+- TRN-LOOP · 从问题到候选模型 / From gap to candidate [口径联动 / Related behavior]：保障训练、早停与验收三集隔离。 / Enforces train, validation and holdout separation.
+
+### TRN-TRUTH · 选择监督答案 / Select supervision
+
+表单配置 / Form field
+
+
+核对输入列、真值修订与本体版本。仅视觉任务在人工确认无目标时允许作负图（默认上限 25%）。
+
+Verify input columns, reference truth revision and ontology. Only vision tasks allow human-confirmed empty frames as negatives (default 25% cap).
+
+
+来源：人工审核层或获准参考列；计算/判定：预测层、解析失败或未确认空值禁止自动作真值；异常/回退：全负图训练集直接阻断（条款 2.2 / AD-A03）。
+
+Source: human review or approved truth columns. Rule: predictions, parse failures and unconfirmed blanks never become truth. Fallback: all-negative sets block launch (Sec 2.2 / AD-A03).
+
+**关联需求 / Related requirements**
+
+- PRE-ENVELOPE-01 · 结果信封与尝试键 / CanonicalEnvelope and attempts [上游数据 / Data source]：严格区分预测输出层与人工复核真值层。 / Separates prediction envelopes from reviewed truth.
+- TRN-CHECK · 查看数据体检 / Review data checks [触发目标 / Opens]：按所选真值修订校验样本完整性。 / Validates sample completeness against this truth revision.
+- TRN-LOOP · 从问题到候选模型 / From gap to candidate [口径联动 / Related behavior]：防止低质或未审预测污染训练监督。 / Prevents unreviewed predictions from polluting training.
+
+### TRN-CHECK · 查看数据体检 / Review data checks
+
+指标与展示 / Metric
+
+> 关联核心业务流程图：`FLOW-13-TRAIN-LOOP` · 图 13 · 从短板到训练验收 / Fig 13 · Train against a measured gap
+
+
+逐项核对扫描总数、隔离数量、阻断项与长尾支持数。点击计数可回看有权查看的样例。
+
+Review scanned totals, quarantined items, blockers and rare-class support. Open counts to inspect permitted examples.
+
+
+来源：冻结成员清单与完整性规则；计算/判定：同成员多错按并集仅扣一次，未知态绝不放行；异常/回退：存在 block 项或扫描未完禁提交（条款 2.2 / A02）。
+
+Source: frozen manifest and integrity rules. Rule: deduplicate multi-fault members by union; unknown never passes. Fallback: blockers or incomplete scans disable launch (Sec 2.2 / A02).
+
+**关联需求 / Related requirements**
+
+- TRN-SCOPE · 固定数据范围 / Pin the data scope [上游数据 / Data source]：基于已固定的三份划分名单执行体检。 / Scans the three pinned split manifests.
+- TRN-LEAK · 排查测试泄漏 / Inspect split leakage [触发目标 / Opens]：展开跨集原件家族与近重复泄漏证据。 / Opens cross-split family and near-duplicate evidence.
+- TRN-REPAIR · 去补充训练样本 / Find more training examples [触发目标 / Opens]：前往补数并在发布后对比增减差值。 / Opens replenishment and before/after diff review.
+- TRN-LOOP · 从问题到候选模型 / From gap to candidate [口径联动 / Related behavior]：在排队 GPU 前拦截脏数据与泄漏。 / Catches data defects before reserving GPUs.
+
+### TRN-LEAK · 排查测试泄漏 / Inspect split leakage
+
+指标与展示 / Metric
+
+
+按文件摘要、原件家族、图像 pHash64≤6、文本 5-gram Jaccard≥0.9 与同录音重叠排查跨集泄漏。
+
+Detect cross-split leakage by digest, source family, image pHash64<=6, text 5-gram Jaccard>=0.9 and audio overlap.
+
+
+来源：训练/验证与独立测试的家族摘要；计算/判定：精确同源或未决近重复直接阻断；异常/回退：测试集保持只读，仅剔除训练侧整组或重划重发（条款 2.2 / A02）。
+
+Source: family and content digests across splits. Rule: exact matches or unresolved near-duplicates block launch. Fallback: test stays read-only; repair training side only (Sec 2.2 / A02).
+
+**关联需求 / Related requirements**
+
+- TRN-CHECK · 查看数据体检 / Review data checks [上游数据 / Data source]：由数据体检聚合跨集碰撞清单。 / Surfaced from preflight leakage checks.
+- TRN-REPAIR · 去补充训练样本 / Find more training examples [触发目标 / Opens]：在训练侧移除冲突家族并补足样本。 / Guides training-side repair and replenishment.
+- TRN-LOOP · 从问题到候选模型 / From gap to candidate [口径联动 / Related behavior]：确保独立验收成绩不受泄漏污染。 / Protects independent holdout validity.
+
+### TRN-REPAIR · 去补充训练样本 / Find more training examples
+
+入口动作 / Entry action
+
+
+带授权训练种子前往语义画布找相似，或到浏览页筛选缺标样本；复核发布新版后返回查看可用数前后差值。
+
+Jump with authorized training seeds to Semantic Canvas or unlabeled filters in Browse. Publish reviewed labels and compare usable count deltas on return.
+
+
+来源：体检缺口与当前向量索引修订；计算/判定：展示原可用、新增、同源隔离与净增结果；异常/回退：无索引覆盖先建索引，绝不以测试原文作检索种子（条款 2.2 / B08）。
+
+Source: check deficits and pinned index revision. Rule: show before, added, quarantined and net usable counts. Fallback: build missing index first; never seed from test (Sec 2.2 / B08).
+
+**关联需求 / Related requirements**
+
+- TRN-LEAK · 排查测试泄漏 / Inspect split leakage [上游数据 / Data source]：承接被隔离或缺失的目标场景条件。 / Carries exclusion and deficit conditions.
+- TRN-SCOPE · 固定数据范围 / Pin the data scope [触发目标 / Opens]：采用新发布版后重新核对范围与体检。 / Switches to the new release and rechecks scope.
+- TRN-BOOK · 把评估短板带回数据集 / Bring a regression back to data [口径联动 / Related behavior]：完成补标、发布与重检的数据闭环。 / Completes the replenish, publish and recheck loop.
+
+### TRN-PARENT · 绑定父代和测试集 / Pin the parent and holdout
+
+表单配置 / Form field
+
+
+固定父代服务修订与未暴露的独立测试名单，锁定 A 为候选、B 为父代，双方使用同一真值与评分协议。
+
+Pin the parent revision and an unseen holdout with A locked to candidate and B to parent under identical truth and scoring rules.
+
+
+来源：评估报告父代或未训练基座；计算/判定：用于诊断决策的测试错例标记 exposed 须换新验收名单；异常/回退：缺父代预测自动同协议补跑，绝不改写发布版（条款 2.1 / AD-A01）。
+
+Source: report parent or untrained base. Rule: exposed diagnostic sets require a fresh holdout. Fallback: compute missing parent predictions read-only without mutating releases (Sec 2.1 / AD-A01).
+
+**关联需求 / Related requirements**
+
+- TRN-BOOK · 把评估短板带回数据集 / Bring a regression back to data [上游数据 / Data source]：读取评估报告中的父代与协议版本。 / Reads the parent and protocol from the report.
+- TRN-EVAL · 查看冻结对比 / Open the frozen comparison [触发目标 / Opens]：在验收阶段按固定方向执行 A/B 对比。 / Drives the locked-direction A/B evaluation.
+- TRN-LOOP · 从问题到候选模型 / From gap to candidate [口径联动 / Related behavior]：确保每次训练都有可复算的基线参照。 / Guarantees a reproducible baseline for every run.
+
+### TRN-BASE · 选择基座 / Choose a base
+
+表单配置 / Form field
+
+
+按任务、输入模态与可微调许可筛选基座修订。点击可核对架构能力与导出格式。
+
+Filter trainable base revisions by task, modality and license. Inspect supported capabilities and export targets.
+
+
+来源：Runner 能力注册表；计算/判定：仅列出具备可用权重且许可明确的基座；异常/回退：仅能调用的第三方在线地址绝不充当可微调或可导出权重（条款 2.3）。
+
+Source: runner capability registry. Rule: show only licensed trainable weights. Fallback: API-only endpoints never appear as tunable or exportable bases (Sec 2.3).
+
+**关联需求 / Related requirements**
+
+- TRN-SCOPE · 固定数据范围 / Pin the data scope [上游数据 / Data source]：按所选输入模态过滤兼容基座。 / Filters compatible bases by input modality.
+- CVT-FREEZE · 冻结主干 / Freeze the backbone [触发目标 / Opens]：切换基座后须重新核对冻结层清单。 / Resets backbone freeze layers on base change.
+- TRN-LOOP · 从问题到候选模型 / From gap to candidate [口径联动 / Related behavior]：确定训练架构、处理器与许可边界。 / Sets architecture, processor and license bounds.
+
+### CVT-GEOM · 核对标注转换 / Check geometry
+
+入口动作 / Entry action
+
+
+对照原图检查 EXIF 旋转校正后的框、多边形与语义像素掩码，确认类别映射表与背景/忽略编号。
+
+Inspect EXIF-corrected boxes, polygons and semantic pixel masks on originals, along with class maps and ignore index 255.
+
+
+来源：原始标注与本体修订；计算/判定：越界裁剪须保留≥95% 面积、逆变换误差≤1 px，自交多边形隔离；异常/回退：EXIF 未知阻断，无效框整图隔离绝不转负图（条款 2.3A / AD-A03）。
+
+Source: labels and ontology revision. Rule: require >=95% clipped area, <=1 px inverse error and non-crossing polygons. Fallback: unknown EXIF blocks; invalid geometry never becomes negative (Sec 2.3A / AD-A03).
+
+**关联需求 / Related requirements**
+
+- TRN-TRUTH · 选择监督答案 / Select supervision [上游数据 / Data source]：读取监督真值与本体类别修订。 / Reads reference truth and ontology revision.
+- CVT-SIZE · 训练图像尺寸 / Training resolution [触发目标 / Opens]：在正向画布上继续评估缩放后的目标尺寸。 / Proceeds to resized target inspection.
+- CVT-FLOW · 2D 视觉闭环训练 / 2D vision closed-loop training [口径联动 / Related behavior]：2D 视觉闭环的首要几何防漂移检查。 / First geometry sanity check in the 2D vision flow.
+
+### CVT-SIZE · 训练图像尺寸 / Training resolution
+
+表单配置 / Form field
+
+
+预览缩放后小目标短边像素数，在 320 至 1536 按 stride=32 对齐选择尺寸，4K 大图可启用分片标注契约。
+
+Preview resized object short-edge pixels, choose stride-32 sizes from 320 to 1536, or enable 4K tiling contracts.
+
+
+来源：正向画布尺寸与目标框统计；计算/判定：短边 P25 低于 8 px 建议放大至 960/1280 并锁定训练/推理共享预处理版本；异常/回退：更改尺寸触发显存重算（条款 2.3A / AD-A03）。
+
+Source: canvas and box statistics. Rule: suggest 960/1280 when short-edge P25 < 8 px and pin shared preprocessing. Fallback: resizing invalidates VRAM estimates (Sec 2.3A / AD-A03).
+
+**关联需求 / Related requirements**
+
+- CVT-GEOM · 核对标注转换 / Check geometry [上游数据 / Data source]：依赖已验证的正向画布坐标。 / Uses verified upright canvas coordinates.
+- TRN-VRAM · 预计显存峰值 / Estimated peak memory [触发目标 / Opens]：尺寸变化后实时刷新显存峰值估算。 / Updates peak VRAM estimates after resizing.
+- CVT-FLOW · 2D 视觉闭环训练 / 2D vision closed-loop training [口径联动 / Related behavior]：平衡小目标召回与推理延迟。 / Balances small-object recall against serving latency.
+
+### CVT-TAIL · 长尾过采样 / Oversample rare classes
+
+表单配置 / Form field
+
+
+按训练集中含该类的独立图片数计算抽样权重（同图多框只计一次），上限 tail_cap 默认 3、范围 1 至 5。
+
+Compute class weights from distinct training images per class (multiple boxes on one image count once), capped by tail_cap (default 3, range 1–5).
+
+
+来源：训练集独立样本分布；计算/判定：单图取所含类别最大权重，负图权重恒为 1，展示原量与有效抽样量；异常/回退：目标类为 0 阻断且不改变测试分布（条款 2.3A）。
+
+Source: distinct training image counts. Rule: assign max class weight per image and 1 for negatives. Fallback: zero target examples block; test split stays untouched (Sec 2.3A).
+
+**关联需求 / Related requirements**
+
+- TRN-CHECK · 查看数据体检 / Review data checks [上游数据 / Data source]：读取每类独立训练样本统计。 / Reads per-class distinct training image counts.
+- CVT-AUG · 拼图与目标粘贴 / Mosaic and copy-paste [触发目标 / Opens]：配合数据增强预览稀有类抽样效果。 / Pairs with augmentation preview for rare classes.
+- CVT-FLOW · 2D 视觉闭环训练 / 2D vision closed-loop training [口径联动 / Related behavior]：缓解 2D 视觉长尾类别失衡。 / Mitigates rare-class imbalance in 2D vision.
+
+### CVT-AUG · 拼图与目标粘贴 / Mosaic and copy-paste
+
+表单配置 / Form field
+
+
+分别控制 Mosaic 拼图概率与末轮关闭轮数，以及实例分割专属 Copy-Paste 粘贴概率，支持同 seed 前后预览。
+
+Configure Mosaic probability and final-epoch disablement separately from instance-mask Copy-Paste, with same-seed before/after previews.
+
+
+来源：训练图与实例掩码；计算/判定：粘贴后重算可见掩码与框，方向敏感缺陷默认禁翻转；异常/回退：分类任务隐藏框增强，无可靠实例掩码时禁用 Copy-Paste（条款 2.3A / A04）。
+
+Source: training images and instance masks. Rule: recompute visible boxes/masks after paste. Fallback: classification excludes both; missing masks disable paste (Sec 2.3A / A04).
+
+**关联需求 / Related requirements**
+
+- CVT-GEOM · 核对标注转换 / Check geometry [上游数据 / Data source]：依赖有效框与实例轮廓。 / Requires validated boxes and instance masks.
+- CVT-FREEZE · 冻结主干 / Freeze the backbone [触发目标 / Opens]：继续核对主干冻结与类别头重建。 / Proceeds to backbone freezing and head reset.
+- CVT-FLOW · 2D 视觉闭环训练 / 2D vision closed-loop training [口径联动 / Related behavior]：控制 2D 视觉增强边界避免引入脏样本。 / Controls 2D augmentations without corrupting labels.
+
+### CVT-FREEZE · 冻结主干 / Freeze the backbone
+
+表单配置 / Form field
+
+
+从当前基座实际层清单勾选冻结范围，并核对剩余可训练参数与类别头重建状态。
+
+Select frozen layers from the chosen base’s layer list and inspect remaining trainable parameters and head-reset status.
+
+
+来源：基座拓扑与目标本体类表；计算/判定：基座与目标类别或语义不一致时强制重建分类头 nc（同维异义亦重建）；异常/回退：可训练层为 0 阻断提交（条款 2.3A / AD-A03）。
+
+Source: base topology and target class map. Rule: rebuild classification head whenever class count or semantics differ. Fallback: zero trainable layers block launch (Sec 2.3A / AD-A03).
+
+**关联需求 / Related requirements**
+
+- TRN-BASE · 选择基座 / Choose a base [上游数据 / Data source]：按所选基座枚举真实层名。 / Enumerates real layer names for the selected base.
+- TRN-OPT · 调整学习方式 / Tune optimization [触发目标 / Opens]：更新优化器参数规模与学习率建议。 / Updates trainable parameter count for optimization.
+- CVT-FLOW · 2D 视觉闭环训练 / 2D vision closed-loop training [口径联动 / Related behavior]：防止类别语义错配导致的静默误复用。 / Prevents silent class-index reuse across ontologies.
+
+### CVT-PROMPT · 分割提示来源 / Segmentation prompts
+
+表单配置 / Form field
+
+
+为 SAM 等提示式分割明确上线时由人工、上游检测器还是固定模板提供点或框提示。
+
+Specify whether points or boxes come from humans, an upstream detector or a template for prompted segmentation.
+
+
+来源：训练标注抖动提示与线上提示配置；计算/判定：报告分别列真实提示成绩与真值提示上界；异常/回退：缺线上提示来源阻断，绝不用真值框冒充自动分割（条款 2.3A / A04）。
+
+Source: jittered training prompts and serving prompt config. Rule: separate real prompt scores from gold upper bounds. Fallback: missing serving prompt source blocks (Sec 2.3A / A04).
+
+**关联需求 / Related requirements**
+
+- CVT-GEOM · 核对标注转换 / Check geometry [上游数据 / Data source]：验证像素点与前景标记坐标空间。 / Validates pixel point and box coordinate spaces.
+- TRN-EVAL · 查看冻结对比 / Open the frozen comparison [触发目标 / Opens]：按真实线上提示源执行验收评估。 / Evaluates using the declared serving prompt source.
+- CVT-FLOW · 2D 视觉闭环训练 / 2D vision closed-loop training [口径联动 / Related behavior]：确保提示式分割能力口径诚实可交付。 / Keeps prompted segmentation claims honest.
+
+### ASRT-PATH · 热词还是微调 / Decode or fine-tune
+
+表单配置 / Form field
+
+
+专名听错先试免微调热词解码；口音或噪声普遍失准再选 Whisper LoRA 或 Paraformer 微调。两条路线均须过双集验收。
+
+Try decode-only hotwords first for missed names, or choose Whisper LoRA / Paraformer fine-tuning for accent errors. Both require dual-suite acceptance.
+
+
+来源：ASR 基座能力矩阵；计算/判定：免微调仅保存基座与词表配置，不产新权重也不占训练卡；异常/回退：普通 Paraformer 隐藏热词，仅 SeACo-Paraformer 开放（条款 2.3B / AD-A04）。
+
+Source: ASR capability matrix. Rule: decode-only saves config/lexicon with no new weights or GPU training. Fallback: plain Paraformer hides hotwords (Sec 2.3B / AD-A04).
+
+**关联需求 / Related requirements**
+
+- TRN-BASE · 选择基座 / Choose a base [上游数据 / Data source]：读取基座解码与热词支持能力。 / Reads decoder and hotword capability flags.
+- ASRT-TERMS · 从转写中选热词 / Pick terms from transcripts [触发目标 / Opens]：进入全量训练转写热词挑选。 / Opens full training-transcript hotword selection.
+- ASRT-FLOW · 比较两种语音适配 / Compare speech adaptations [口径联动 / Related behavior]：决定语音适配走配置路径还是权重路径。 / Routes speech adaptation to decode-only or tuning.
+
+### ASRT-TERMS · 从转写中选热词 / Pick terms from transcripts
+
+入口动作 / Entry action
+
+
+在全量授权训练转写上重新统计专名覆盖录音数，人工剔除口头禅与隐私词，并实时预览提示截断结果。
+
+Recompute term coverage over full authorized training transcripts, remove filler or private terms, and preview prompt truncation.
+
+
+来源：全量训练划分转写（非 12 项截断，禁读测试集）；计算/判定：Whisper 历史提示按 448//2-1=223 词元截断并分列保留与丢弃词；异常/回退：试听误触发过高时撤词（条款 2.3B / AD-A04）。
+
+Source: full training transcripts (never test). Rule: preview Whisper 223-token retention vs truncation. Fallback: remove terms causing false triggers (Sec 2.3B / AD-A04).
+
+**关联需求 / Related requirements**
+
+- TRN-TRUTH · 选择监督答案 / Select supervision [上游数据 / Data source]：只读已核准训练转写文本。 / Reads approved training transcripts only.
+- ASRT-LM · 语言模型影响 / Language model weight [触发目标 / Opens]：继续核对解码偏置或重排选项。 / Proceeds to decoding bias or rescoring controls.
+- ASRT-FLOW · 比较两种语音适配 / Compare speech adaptations [口径联动 / Related behavior]：为语音免微调与微调提供干净词表。 / Builds verified vocabularies for speech adaptation.
+
+### ASRT-LM · 语言模型影响 / Language model weight
+
+表单配置 / Form field
+
+
+仅当解码器具备逐步候选分数与匹配词表时开放浅融合权重 λ 与长度奖励 β，并在验证集调参。
+
+Enable shallow-fusion weight and length bonus only when incremental candidate scores and a matching lexicon exist, tuned on validation.
+
+
+来源：解码器扩展能力声明；计算/判定：明确区分逐步浅融合与 N-best 整句重排；异常/回退：faster-whisper/CT2 未接具名解码扩展时禁用外部 KenLM 浅融合并说明原因（条款 2.3B / AD-A04）。
+
+Source: decoder extension capabilities. Rule: separate shallow fusion from N-best rescoring. Fallback: disable external KenLM shallow fusion on plain CT2 with explicit notice (Sec 2.3B / AD-A04).
+
+**关联需求 / Related requirements**
+
+- ASRT-PATH · 热词还是微调 / Decode or fine-tune [上游数据 / Data source]：依据所选语音基座能力动态启停。 / Gated by the selected ASR base capabilities.
+- ASRT-DUAL · 口音与通用表现 / Accent and general speech [触发目标 / Opens]：在口音与通用双集核对误触发与错误率。 / Checks false triggers and error rates on both suites.
+- ASRT-FLOW · 比较两种语音适配 / Compare speech adaptations [口径联动 / Related behavior]：避免将不支持的浅融合包装为现成开关。 / Prevents misrepresenting unsupported shallow fusion.
+
+### ASRT-CHANNEL · 选择声道 / Choose audio channels
+
+表单配置 / Form field
+
+
+先试听左右轨区分双向通话与同源立体声，再转为 16 kHz 单声道并保留原声道号与绝对偏移。
+
+Audition channels to distinguish two-party calls from stereo capture before resampling to 16 kHz mono while preserving offsets.
+
+
+来源：原始录音轨与采样率元数据；计算/判定：同源立体声平均前检查反相相消与削波＞1% 告警；异常/回退：仅读取获准轨道，不改写原始音频（条款 2.3B）。
+
+Source: source audio tracks and sample rate. Rule: check phase cancellation and >1% clipping before downmix. Fallback: keep original audio untouched (Sec 2.3B).
+
+**关联需求 / Related requirements**
+
+- TRN-SCOPE · 固定数据范围 / Pin the data scope [上游数据 / Data source]：读取录音原件轨道元数据。 / Reads source audio track metadata.
+- ASRT-SPLIT · 检查长录音切点 / Review long recordings [触发目标 / Opens]：将合规单声道输入送入长音频切点核对。 / Feeds validated mono audio into long-clip splitting.
+- ASRT-FLOW · 比较两种语音适配 / Compare speech adaptations [口径联动 / Related behavior]：保障语音训练前的声学输入一致。 / Standardizes acoustic inputs prior to ASR tuning.
+
+### ASRT-SPLIT · 检查长录音切点 / Review long recordings
+
+入口动作 / Entry action
+
+
+超过 30 秒的录音须启用单一 VAD 与关闭前文依赖（condition_on_previous_text=false）切分，并在波形核对每段文字。
+
+Split audio over 30s with a single VAD and condition_on_previous_text=false, verifying each clip’s text on the waveform.
+
+
+来源：原音波形与词级对齐结果；计算/判定：片段以秒保存 [start_sec,end_sec)，入统计仅单次乘千换算毫秒；异常/回退：超 30s 仅有全文未对齐时阻断，严禁双 VAD 或复制全文（条款 2.3B / A05）。
+
+Source: waveform and word alignment. Rule: store seconds and convert to milliseconds once for stats. Fallback: >30s unaligned audio blocks; double VAD is forbidden (Sec 2.3B / A05).
+
+**关联需求 / Related requirements**
+
+- ASRT-CHANNEL · 选择声道 / Choose audio channels [上游数据 / Data source]：承接单声道重采样后的音频与原偏移。 / Uses resampled mono audio with source offsets.
+- ASR-TIME · 语音切点与跨轨统计 / Speech timing across channels [口径联动 / Related behavior]：沿用全站统一的秒与毫秒单次换算口径。 / Follows platform single-conversion timestamp contract.
+- ASRT-FLOW · 比较两种语音适配 / Compare speech adaptations [口径联动 / Related behavior]：杜绝长音频切段错位或重复监督。 / Prevents misaligned long-recording segments.
+
+### ASRT-TEXT · 数字与标点口径 / Numbers and punctuation
+
+表单配置 / Form field
+
+
+并排对照原文、口语训练文本（TN）与展示文本（ITN）；编号如 007 逐位读，金额按币种规则处理。
+
+Compare raw, spoken TN and display ITN text side by side. Read IDs like 007 digit-by-digit and currency by locale rules.
+
+
+来源：核准转写与 normalizer 版本；计算/判定：评估时对预测与参考施加同一版归一规则并保留原文差异；异常/回退：歧义项保留原文待选，不覆写原转写（条款 2.3B）。
+
+Source: approved transcript and normalizer revision. Rule: apply identical normalization to predictions and references. Fallback: preserve ambiguous text without overwriting originals (Sec 2.3B).
+
+**关联需求 / Related requirements**
+
+- TRN-TRUTH · 选择监督答案 / Select supervision [上游数据 / Data source]：读取核准原始转写与语种标记。 / Reads approved raw transcripts and locale.
+- ASRT-DUAL · 口音与通用表现 / Accent and general speech [触发目标 / Opens]：将统一归一口径送入双集错误率计分。 / Supplies normalized text to dual-suite scoring.
+- ASRT-FLOW · 比较两种语音适配 / Compare speech adaptations [口径联动 / Related behavior]：消除标点与数字写法引起的伪差异。 / Eliminates formatting noise in ASR scoring.
+
+### ASRT-DUAL · 口音与通用表现 / Accent and general speech
+
+指标与展示 / Metric
+
+
+分别查看目标口音集与通用集的 CER/WER 或中英混读 MER（中文按字、英文按词，比率存储、界面乘百一次）。
+
+Inspect accent and general error rates including mixed ZH/EN MER (Chinese chars + English words, stored as ratio and scaled once).
+
+
+来源：独立口音集与通用验收集；计算/判定：示例门槛口音降≥2 pp 且通用增≤0.3 pp，空参考独列静音误报；异常/回退：任一集缺失或通用退化超限立即拒绝（条款 2.3B / A05）。
+
+Source: independent accent and general suites. Rule: accent must gain >=2 pp with general loss <=0.3 pp. Fallback: missing suite or excess general regression rejects (Sec 2.3B / A05).
+
+**关联需求 / Related requirements**
+
+- ASRT-TEXT · 数字与标点口径 / Numbers and punctuation [上游数据 / Data source]：消费同版归一后的参考与预测文本。 / Consumes identically normalized text pairs.
+- TRN-GATE · 判断是否达标 / Read acceptance results [触发目标 / Opens]：把双集结论汇总至发布验收门槛。 / Feeds dual-suite results into the acceptance gate.
+- ASRT-FLOW · 比较两种语音适配 / Compare speech adaptations [口径联动 / Related behavior]：防止口音专精导致通用识别能力崩塌。 / Guards general speech quality during accent tuning.
+
+### VLM-EVIDENCE · 选择图文证据 / Select visual evidence
+
+表单配置 / Form field
+
+
+按页码与阅读顺序排好图片、文档页或表格裁片，核对问题与人工核准答案；不开放纯文本训练。
+
+Order images, document pages or table crops with the question and reviewed answer. Text-only training is disallowed.
+
+
+来源：图文对、PDF 渲染页（150 dpi）与人工修订；计算/判定：测试输入剥离 gold 裁片，区分客户送页与固定检索选页；异常/回退：缺引用页或仅自动答案时隔离（条款 2.3C / AD-A05）。
+
+Source: image-text pairs, 150 dpi pages and human edits. Rule: strip gold crops on test and separate supplied vs retrieved pages. Fallback: quarantine missing pages or unreviewed answers (Sec 2.3C / AD-A05).
+
+**关联需求 / Related requirements**
+
+- TRN-TRUTH · 选择监督答案 / Select supervision [上游数据 / Data source]：核对人工复核后的问题与答案。 / Verifies human-approved questions and answers.
+- VLM-TILE · 查看实际切图 / Preview visual tiles [触发目标 / Opens]：预览当前处理器展开后的图像与页裁片。 / Previews expanded images and tiles for the processor.
+- VLM-FLOW · 用页面证据微调 / Tune with page evidence [口径联动 / Related behavior]：确保每条多模态样本都有可追溯视觉证据。 / Ensures traceable visual evidence per VLM sample.
+
+### VLM-TILE · 查看实际切图 / Preview visual tiles
+
+表单配置 / Form field
+
+
+预览模型实际读取的缩放图或动态切格：Qwen2.5-VL 按 28 倍数动态缩放（H′W′/784），InternVL2.5 按 AnyRes 1–6 格每格 256 词元。
+
+Preview actual processor inputs: Qwen2.5-VL dynamic 28-aligned scaling (H′W′/784) or InternVL2.5 AnyRes 1–6 tiles at 256 tokens/tile.
+
+
+来源：锁定视觉处理器修订；计算/判定：两种切图方式严格互斥，绝不对 Qwen 叠加 AnyRes；异常/回退：降分辨率时须保留所有引用页（条款 2.3C / A06）。
+
+Source: pinned vision processor revision. Rule: dynamic scaling and AnyRes are mutually exclusive. Fallback: always retain cited pages when scaling down (Sec 2.3C / A06).
+
+**关联需求 / Related requirements**
+
+- VLM-EVIDENCE · 选择图文证据 / Select visual evidence [上游数据 / Data source]：承接有序视觉证据页与原页宽高。 / Consumes ordered visual pages and dimensions.
+- VLM-TOKENS · 核对多图长度 / Check multimodal length [触发目标 / Opens]：将实际展开网格送入总词元预算校验。 / Feeds expanded grid counts into token budget checks.
+- VLM-FLOW · 用页面证据微调 / Tune with page evidence [口径联动 / Related behavior]：直观暴露处理器展开开销与证据保真度。 / Exposes visual expansion cost and evidence fidelity.
+
+### VLM-TOKENS · 核对多图长度 / Check multimodal length
+
+指标与展示 / Metric
+
+
+逐样本核算模板、问题、各页视觉词元及完整答案与结束符的总长（如 2048+740=2788 超限 2500 显示超 288）。
+
+Sum template, question, visual tokens per page, full answer and EOS (e.g. 2048+740=2788 exceeds 2500 by 288).
+
+
+来源：真实处理器展开长度；计算/判定：图像与问题 labels=-100 仅监督答案与结束符；异常/回退：超限先删无引用页、再缩非关键图或拆题，严禁截断答案（条款 2.3C / A06）。
+
+Source: real processor expansion length. Rule: mask image/question labels (-100) and supervise answer + EOS only. Fallback: drop uncited pages or split; never truncate answers (Sec 2.3C / A06).
+
+**关联需求 / Related requirements**
+
+- VLM-TILE · 查看实际切图 / Preview visual tiles [上游数据 / Data source]：读取每页展开后的视觉词元数。 / Reads expanded visual token counts per page.
+- TRN-VRAM · 预计显存峰值 / Estimated peak memory [触发目标 / Opens]：把补齐后的最大总长输入显存估算。 / Feeds padded max sequence length into VRAM estimation.
+- VLM-FLOW · 用页面证据微调 / Tune with page evidence [口径联动 / Related behavior]：拦截超长上下文与答案截断风险。 / Blocks oversized contexts and answer truncation.
+
+### TRN-LORA · 调整低秩适配 / Configure LoRA
+
+表单配置 / Form field
+
+
+查看真正命中的注意力层（如 Qwen q/k/v/o 或 Whisper q/v）、秩 r、缩放 α 与丢弃率；单卡 24 GiB 可选 NF4 4-bit QLoRA + paged AdamW。
+
+Inspect matched attention layers, rank r, alpha and dropout; 24 GiB single-GPU supports NF4 4-bit QLoRA with paged AdamW.
+
+
+来源：基座线性层清单；计算/判定：按实际命中层重算 P_lora 与显存，QLoRA 合并须回到同摘要高精度基座验收；异常/回退：命中 0 层阻断提交（条款 2.3C / AD-A08）。
+
+Source: base linear layer manifest. Rule: count P_lora on matched layers; QLoRA merges onto matching high-precision base for eval. Fallback: zero matches block launch (Sec 2.3C / AD-A08).
+
+**关联需求 / Related requirements**
+
+- TRN-BASE · 选择基座 / Choose a base [上游数据 / Data source]：枚举当前基座可适配的注意力模块。 / Lists tunable attention modules on the base.
+- TRN-VRAM · 预计显存峰值 / Estimated peak memory [触发目标 / Opens]：按命中参数量与量化状态刷新显存水位。 / Refreshes VRAM usage for LoRA or NF4 QLoRA.
+- VLM-FLOW · 用页面证据微调 / Tune with page evidence [口径联动 / Related behavior]：支撑多模态单卡 24 GiB 诚实微调路线。 / Enables honest 24 GiB single-GPU VLM tuning.
+- ASRT-FLOW · 比较两种语音适配 / Compare speech adaptations [口径联动 / Related behavior]：同样用于 Whisper 语音低秩适配。 / Also configures Whisper LoRA speech tuning.
+
+### RAG-GOLD · 绑定金标引用 / Bind reference citations
+
+表单配置 / Form field
+
+
+逐题核对 gold_qa 引用能否解析到锁定文档修订、分块器版本、页码与权限范围；历史召回分不能还原引用。
+
+Verify every gold_qa citation resolves to the pinned document revision, chunker, page and access scope; recall scores cannot replace citations.
+
+
+来源：人工核准 gold_qa 与冻结块桥；计算/判定：按文档原件摘要与归一问题去重防跨集泄漏；异常/回退：失效块编号须先重映射并复核（条款 2.3D / B08）。
+
+Source: approved gold_qa and frozen chunk bridge. Rule: deduplicate by file digest and normalized query. Fallback: remap and review stale chunk IDs first (Sec 2.3D / B08).
+
+**关联需求 / Related requirements**
+
+- TRN-TRUTH · 选择监督答案 / Select supervision [上游数据 / Data source]：读取人工确认的问答与金标引用。 / Reads approved QA pairs and gold citations.
+- RAG-MINE · 挖掘难负例 / Mine hard negatives [触发目标 / Opens]：将有效金标问题送入训练侧难负例挖掘。 / Sends valid gold queries to hard-negative mining.
+- RAG-FLOW · 从漏召回到检索更新 / From missed evidence to retrieval release [口径联动 / Related behavior]：奠定可重放的检索与重排监督依据。 / Establishes replayable citations for RAG training.
+
+### RAG-MINE · 挖掘难负例 / Mine hard negatives
+
+入口动作 / Entry action
+
+
+仅在同空间授权且属于训练划分的索引上，用向量 Top-100 与 BM25 Top-100 按 RRF(60) 融合筛选相似但未引用的候选段落。
+
+Fuse vector Top-100 and BM25 Top-100 with RRF(60) strictly over the authorized training index to surface close uncited candidates.
+
+
+来源：训练划分索引与语料权限范围；计算/判定：自动排除金标、同引用页与重叠窗口；异常/回退：候选不足先扩召回至 300，未引用不等于错误须送人工复核（条款 2.3D）。
+
+Source: authorized training index. Rule: exclude gold chunks, cited pages and overlapping windows. Fallback: expand to 300 if short; uncited candidates still need review (Sec 2.3D).
+
+**关联需求 / Related requirements**
+
+- RAG-GOLD · 绑定金标引用 / Bind reference citations [上游数据 / Data source]：读取锁定文档与金标引用集合。 / Reads pinned documents and gold citation sets.
+- RAG-JUDGE · 复核干扰块 / Review distractors [触发目标 / Opens]：把候选干扰块送入三态人工复核。 / Routes candidate distractors to tri-state review.
+- RAG-FLOW · 从漏召回到检索更新 / From missed evidence to retrieval release [口径联动 / Related behavior]：找出高混淆段落提升检索区分度。 / Surfaces high-confusion distractors for RAG tuning.
+
+### RAG-JUDGE · 复核干扰块 / Review distractors
+
+入口动作 / Entry action
+
+
+并排对照引用页与候选原文，逐条标为 positive、negative 或 unknown，并登记同义答案等价组。
+
+Compare cited text against each candidate, marking positive, negative or unknown and tagging equivalent-answer groups.
+
+
+来源：挖掘候选与人工复核员判定；计算/判定：仅 confirmed negative 可作负例，批内与跨卡统一屏蔽等价组与 unknown；异常/回退：无有效负例跳过该题并计入缺口（条款 2.3D / AD-A06）。
+
+Source: mined candidates and reviewer verdicts. Rule: only confirmed negatives train; mask equivalents and unknown across GPUs. Fallback: skip and count empty pools (Sec 2.3D / AD-A06).
+
+**关联需求 / Related requirements**
+
+- RAG-MINE · 挖掘难负例 / Mine hard negatives [上游数据 / Data source]：读取融合排名与候选原文。 / Reads fused candidate ranks and text.
+- RAG-LOSS · 训练召回或重排 / Train retrieval or ranking [触发目标 / Opens]：将核准正负例交付对比或重排训练。 / Supplies reviewed positives and negatives to training.
+- RAG-FLOW · 从漏召回到检索更新 / From missed evidence to retrieval release [口径联动 / Related behavior]：杜绝把同义正确答案误当负例的假负例污染。 / Eliminates false negatives from equivalent answers.
+
+### RAG-LOSS · 训练召回或重排 / Train retrieval or ranking
+
+表单配置 / Form field
+
+
+分别配置双塔召回对比损失（温度 τ 默认 0.02）或交叉编码重排损失，并锁定双侧 encoding_profile 指令前缀。
+
+Configure bi-encoder contrastive loss (tau=0.02) or cross-encoder ranking loss while pinning dual-side encoding_profile prefixes.
+
+
+来源：核准正负例与模型编码配置；计算/判定：固化前缀责任方防止重复或漏加前缀（如 bge-large-zh 仅 query 加前缀）；异常/回退：候选无正例应先修召回，商用包禁用非商用重排权重（条款 2.3D / AD-A06）。
+
+Source: reviewed pairs and encoding profile. Rule: apply query/passage prefixes once by contract. Fallback: fix retrieval when recall misses gold; block non-commercial rerankers (Sec 2.3D / AD-A06).
+
+**关联需求 / Related requirements**
+
+- RAG-JUDGE · 复核干扰块 / Review distractors [上游数据 / Data source]：消费经人工核准的三态样本对。 / Consumes reviewer-approved tri-state pairs.
+- RAG-MEASURE · 看召回与首个命中 / Inspect recall and first hit [触发目标 / Opens]：按冻结问题集核对 Recall@5 与 MRR。 / Evaluates Recall@5 and MRR on frozen queries.
+- RAG-FLOW · 从漏召回到检索更新 / From missed evidence to retrieval release [口径联动 / Related behavior]：隔离召回与重排两类独立训练与验收。 / Keeps retriever and reranker runs independent.
+
+### RAG-MEASURE · 看召回与首个命中 / Inspect recall and first hit
+
+指标与展示 / Metric
+
+
+在冻结语料与权限过滤下复算 Recall@5 与 MRR@K（去重按分降序、块 ID 破同序；两金标排 2 与 8 则 Recall@5=0.5、RR=0.5）。
+
+Recompute Recall@5 and MRR@K on frozen corpus and access filters (deduped by score desc, chunk ID tie-break; ranks 2 & 8 give 0.5 and 0.5).
+
+
+来源：逐题金标集合与候选排名；计算/判定：多正例命中任一另记 Hit@5，区分单题 RR 与跨题 MRR；异常/回退：空金标排除报数，调用失败计覆盖缺失（条款 2.3D / A07）。
+
+Source: per-query gold sets and rankings. Rule: separate Hit@5, per-query RR and mean MRR. Fallback: report empty gold and call failures as coverage gaps (Sec 2.3D / A07).
+
+**关联需求 / Related requirements**
+
+- RAG-GOLD · 绑定金标引用 / Bind reference citations [上游数据 / Data source]：读取逐题冻结金标集合。 / Reads frozen per-query gold sets.
+- RAG-SWITCH · 更新检索服务 / Switch retrieval versions [触发目标 / Opens]：验收通过后准备影子索引与原子切换。 / Proceeds to shadow indexing and atomic switch.
+- RAG-FLOW · 从漏召回到检索更新 / From missed evidence to retrieval release [口径联动 / Related behavior]：提供可精确复算的检索质量证明。 / Provides exact reproducible retrieval proof.
+
+### RAG-SWITCH · 更新检索服务 / Switch retrieval versions
+
+入口动作 / Entry action
+
+
+新向量模型先建影子索引，完成 W0 快照、增量变更与墓碑/撤权追平至 W1，并通过维度与权限过滤探针后再原子切换三元组。
+
+Build a shadow index, catch up W0 snapshot plus tombstones and ACL revocations to W1, pass dimension and access probes, then swap atomically.
+
+
+来源：已验收新编码器/重排器与影子索引；计算/判定：须 infra 显式批准并按代次 CAS 切换，旧库双写落后则禁回切防数据复活；异常/回退：缺权限过滤或探针失败保留旧组合（条款 2.3D / AD-A07）。
+
+Source: accepted encoder/reranker and shadow index. Rule: require infra approval and CAS swap; block stale rollback to prevent resurrection. Fallback: failed probe keeps old triple (Sec 2.3D / AD-A07).
+
+**关联需求 / Related requirements**
+
+- RAG-MEASURE · 看召回与首个命中 / Inspect recall and first hit [上游数据 / Data source]：确认召回与排序指标达到切换门槛。 / Verifies retrieval metrics meet switch gates.
+- DEP-LIVE · 发布和恢复线上服务 / Release and restore service [触发目标 / Opens]：将新检索组合接入受控在线服务路由。 / Integrates the switched triple into live serving.
+- RAG-FLOW · 从漏召回到检索更新 / From missed evidence to retrieval release [口径联动 / Related behavior]：保证编码器与向量空间永远成对生效。 / Keeps encoder and vector space strictly paired.
+
+### TRN-OPT · 调整学习方式 / Tune optimization
+
+表单配置 / Form field
+
+
+分别核对与调整优化器、学习率（1e-7 至 0.1）、轮数（1 至 300）与计算精度（仅列软硬件交集）。
+
+Inspect and edit optimizer, learning rate (1e-7 to 0.1), epochs (1 to 300) and precision (hardware/runner intersection only).
+
+
+来源：任务模板与硬件能力交集；计算/判定：免微调路径隐藏优化器与梯度字段，修改精度或轮数刷新显存与费用；异常/回退：越界值返回 422 并指向字段（条款 2.1 / 2.3）。
+
+Source: task template and hardware capabilities. Rule: decode-only hides optimizer fields; edits refresh VRAM/cost. Fallback: out-of-range values return 422 (Sec 2.1 / 2.3).
+
+**关联需求 / Related requirements**
+
+- CVT-FREEZE · 冻结主干 / Freeze the backbone [上游数据 / Data source]：结合可训练参数量核对学习率起点。 / Pairs learning rate with trainable parameter count.
+- TRN-BATCH · 每卡批量与累积 / Batch and accumulation [触发目标 / Opens]：继续核对每卡微批与梯度累积。 / Proceeds to micro-batch and accumulation tuning.
+- TRN-LOOP · 从问题到候选模型 / From gap to candidate [口径联动 / Related behavior]：控制模型优化收敛行为与成本。 / Controls convergence dynamics and training cost.
+
+### TRN-BATCH · 每卡批量与累积 / Batch and accumulation
+
+表单配置 / Form field
+
+
+配置每卡微批（1 至 256）与梯度累积步数（1 至 128），实时显示有效批量 micro_batch × accum × replicas。
+
+Set per-GPU micro-batch (1–256) and accumulation steps (1–128), showing live effective batch = micro_batch × accum × replicas.
+
+
+来源：单卡显存容量与副本数；计算/判定：累积步数不倍增激活显存，减半微批并翻倍累积可保持有效批量；异常/回退：不可整除时先明确展示新有效批量再确认（条款 2.4 / A08）。
+
+Source: GPU memory and replica count. Rule: accumulation does not multiply activations; halving batch and doubling accum preserves effective batch. Fallback: show delta if non-divisible (Sec 2.4 / A08).
+
+**关联需求 / Related requirements**
+
+- TRN-OPT · 调整学习方式 / Tune optimization [上游数据 / Data source]：承接优化器与精度设置。 / Follows optimizer and dtype settings.
+- TRN-VRAM · 预计显存峰值 / Estimated peak memory [触发目标 / Opens]：即时联动重算单卡显存水位。 / Immediately recalculates per-GPU VRAM usage.
+- BYOC-FLOW · 连接三轨算力并执行 / Run across three compute tracks [口径联动 / Related behavior]：在显存与吞吐间保持有效批量稳定。 / Keeps effective batch steady under VRAM limits.
+
+### TRN-VRAM · 预计显存峰值 / Estimated peak memory
+
+指标与展示 / Metric
+
+> 关联核心业务流程图：`FLOW-13-TRAIN-LOOP` · 图 13 · 从短板到训练验收 / Fig 13 · Train against a measured gap
+
+
+逐阶段分项估算权重、梯度、优化器、已校准激活与运行开销并加安全余量：<80% 绿色，80–<100% 琥珀须试跑，≥100% 红色禁提交。
+
+Estimate weights, grads, optimizer, calibrated activations and overhead per stage with safety margin: <80% green, 80–<100% amber (probe), >=100% red (blocked).
+
+
+来源：与 Runner 共用的带版本硬件校准 profile；计算/判定：按单卡逐阶段取峰值（含 Qwen2.5-VL 15.445 GiB 实重），不把多卡显存相加；异常/回退：缺校准或余量未知显示灰色待试跑（条款 2.4 / AD-A08 / A08）。
+
+Source: versioned runner profile. Rule: per-GPU stage peak without summing GPUs. Fallback: missing profile or free VRAM shows unknown pending probe (Sec 2.4 / AD-A08 / A08).
+
+**关联需求 / Related requirements**
+
+- BYOC-ROUTE · 选择运行位置 / Choose where to run [上游数据 / Data source]：读取所选目标卡的可用显存与校准记录。 / Reads free VRAM and profile for the selected GPU.
+- TRN-FIX · 降低显存占用 / Reduce memory demand [触发目标 / Opens]：在临界或红线时展开一键降配差值试算。 / Opens one-click downgrade delta options on amber/red.
+- BYOC-FLOW · 连接三轨算力并执行 / Run across three compute tracks [口径联动 / Related behavior]：提前拦截 OOM 并记录估算与探针差异。 / Prevents OOM before queuing and logs probe deltas.
+
+### TRN-FIX · 降低显存占用 / Reduce memory demand
+
+入口动作 / Entry action
+
+
+按序提供降配差值试算：先开启激活重算（或单卡 24 GiB 切 NF4 QLoRA + paged AdamW），再微批减半与累积翻倍保有效批量。
+
+Preview downgrade deltas in order: enable activation recomputation (or 24 GiB NF4 QLoRA + paged AdamW), then halve micro-batch while doubling accum.
+
+
+来源：显存预检器与目标 profile；计算/判定：严格区分激活重算（train_recipe.checkpointing）与持久断点（save_policy）；异常/回退：须用户确认后生效并支持撤销，不改已提交运行（条款 2.4 / 2.5 / AD-A08）。
+
+Source: VRAM estimator and profiles. Rule: separate activation recomputation from persistent save_policy checkpoints. Fallback: confirm before applying; supports undo without mutating submitted runs (Sec 2.4 / 2.5).
+
+**关联需求 / Related requirements**
+
+- TRN-VRAM · 预计显存峰值 / Estimated peak memory [上游数据 / Data source]：承接超限或临界显存分解结果。 / Triggered by amber or red VRAM estimates.
+- TRN-BATCH · 每卡批量与累积 / Batch and accumulation [触发目标 / Opens]：确认后写回调整后的微批、累积或重算开关。 / Applies confirmed batch, accum or recompute updates.
+- BYOC-FLOW · 连接三轨算力并执行 / Run across three compute tracks [口径联动 / Related behavior]：提供可逆、可量化代价的显存减负方案。 / Provides reversible, quantified VRAM relief.
+
+### TRN-SUBMIT · 确认并开始训练 / Confirm and launch
+
+入口动作 / Entry action
+
+
+最后核对已发布版本、可用条数、目标显卡、费用上限与父代独立性；提交固化不可变配方并创建唯一运行。
+
+Review the release, usable count, target GPU, budget cap and parent isolation before sealing the spec and launching.
+
+
+来源：体检摘要、显存探针与预算报价；计算/判定：以 (spec_revision, launch_nonce) 与 Idempotency-Key 保证双击只建一次；异常/回退：403/422 不重试，超时先按原幂等键查询（条款 2.5 / A09）。
+
+Source: check digest, probe and quote. Rule: (spec_revision, launch_nonce) and Idempotency-Key guarantee one run on double-click. Fallback: never retry 403/422; query by key on timeout (Sec 2.5 / A09).
+
+**关联需求 / Related requirements**
+
+- BYOC-BUDGET · 设置费用上限 / Set a spending cap [上游数据 / Data source]：核对硬预算上限与最长运行时间。 / Confirms the hard budget and duration limits.
+- TRN-LIVE · 查看训练曲线 / Read live curves [触发目标 / Opens]：提交成功后转入训练运行工作台。 / Transitions into the live training workbench.
+- TRN-LOOP · 从问题到候选模型 / From gap to candidate [口径联动 / Related behavior]：冻结配置并启动受控训练执行。 / Seals configuration and launches execution.
+
+### TRN-LIVE · 查看训练曲线 / Read live curves
+
+指标与展示 / Metric
+
+> 关联核心业务流程图：`FLOW-13-TRAIN-LOOP` · 图 13 · 从短板到训练验收 / Fig 13 · Train against a measured gap
+
+
+左实线展示训练 Loss，右点线展示验证指标并标明方向与单位；悬停与键盘可查每步精确值与尝试号。
+
+Plot training loss on the left axis and validation metric on the right with units and direction; inspect exact step and attempt by pointer or keyboard.
+
+
+来源：按序递增的运行 SSE 事件流；计算/判定：只连接真实验证点，断线留空不插值，绝不展示独立测试集作调参依据；异常/回退：按已提交步去重，迟到旧代包仅审计不重绘（条款 2.5 / 4.2 / A09）。
+
+Source: ordered SSE run events. Rule: connect real validation points only and never plot holdout test for tuning. Fallback: deduplicate by step and ignore stale epochs (Sec 2.5 / 4.2 / A09).
+
+**关联需求 / Related requirements**
+
+- TRN-SUBMIT · 确认并开始训练 / Confirm and launch [上游数据 / Data source]：承接已启动运行的实时事件流。 / Receives live events from the launched run.
+- TRN-STOP · 提前停止条件 / Early stopping [触发目标 / Opens]：在曲线上标出最佳验证步与早停触发点。 / Highlights the best validation step and plateau stop.
+- TRN-LOOP · 从问题到候选模型 / From gap to candidate [口径联动 / Related behavior]：实时观测收敛、过拟合与抢占恢复轨迹。 / Tracks convergence, overfitting and recovery live.
+
+### TRN-TELEMETRY · 查看算力占用 / Inspect resource use
+
+指标与展示 / Metric
+
+
+读取 GPU 利用率、峰值显存、数据供给等待与累计费用，上方进度条采用精确模式严格按真实步数推进。
+
+Read GPU utilization, peak VRAM, data stall time and cumulative spend alongside an exact-mode progress bar driven by real steps.
+
+
+来源：执行器遥测心跳与计量账本；计算/判定：心跳过期冻结数值并标注最后更新时间，未知总步数呈现不定态；异常/回退：可跳任务监控核查节点失联（条款 2.4 / 4.2 / AD-B07）。
+
+Source: runner telemetry and metering ledger. Rule: freeze on stale heartbeats and show indeterminate state when total is unknown. Fallback: open Jobs to inspect lost nodes (Sec 2.4 / AD-B07).
+
+**关联需求 / Related requirements**
+
+- TRN-LIVE · 查看训练曲线 / Read live curves [上游数据 / Data source]：同步同一运行与当前尝试号的遥测事件。 / Shares live event stream with training curves.
+- TRN-JOB · 回到来源任务 / Open the source job [触发目标 / Opens]：跳转全局任务监控查看对应尝试详情。 / Jumps to Global Jobs for attempt diagnostics.
+- BYOC-FLOW · 连接三轨算力并执行 / Run across three compute tracks [口径联动 / Related behavior]：把执行器资源与计费账本分列呈现。 / Separates runner metrics from the billing ledger.
+
+### TRN-STOP · 提前停止条件 / Early stopping
+
+表单配置 / Form field
+
+
+按验证指标方向设置最小改善阈值（0.001）与等待次数（至少 3 次验证后连续 5 次无改善触发早停并取最佳步）。
+
+Configure minimum improvement (0.001) and patience (5 non-improving checks after >=3 validations) to stop early and restore the best step.
+
+
+来源：验证集方向归一得分与持久检查点；计算/判定：早停记 stop_reason=plateau 且校验最佳权重通过才算成功；异常/回退：无有效验证点或连续非有限失败不可选最佳步（条款 2.4 / A11）。
+
+Source: validation scores and persistent checkpoints. Rule: plateau requires a verified best checkpoint. Fallback: missing validation or failed_numeric cannot select best step (Sec 2.4 / A11).
+
+**关联需求 / Related requirements**
+
+- TRN-LIVE · 查看训练曲线 / Read live curves [上游数据 / Data source]：读取验证序列判定收敛与疑似过拟合。 / Reads validation series to detect plateau or overfit.
+- ART-PASSPORT · 查看模型血缘 / Trace an artifact [触发目标 / Opens]：将已校验的最佳步固化为原生候选产物。 / Seals the verified best step as the native artifact.
+- TRN-RECOVER · 从中断恢复 / Recover interrupted work [口径联动 / Related behavior]：区分正常早停与异常中断的终态处理。 / Distinguishes clean early stopping from failures.
+
+### TRN-PAUSE · 暂停并保存 / Pause and save
+
+入口动作 / Entry action
+
+
+请求在当前优化步边界原子写入完整检查点、采样游标与 RNG 状态，落盘释放资源后进入 paused。
+
+Save weights, optimizer, sampler cursor and RNG atomically at an optimizer step boundary before releasing resources into paused state.
+
+
+来源：当前活跃租约与持久保存策略；计算/判定：先进入 pausing，收到检查点回执才标已暂停；异常/回退：保存失败保留运行态并提示检查余量，绝不伪报已释放（条款 2.5）。
+
+Source: active lease and save_policy. Rule: transition through pausing until checkpoint receipt arrives. Fallback: save failure keeps run active rather than faking release (Sec 2.5).
+
+**关联需求 / Related requirements**
+
+- TRN-LIVE · 查看训练曲线 / Read live curves [上游数据 / Data source]：作用于正在执行的可恢复训练器。 / Applies to active resumable trainers.
+- TRN-RESUME · 从检查点继续 / Resume a checkpoint [触发目标 / Opens]：暂停后可从该完整检查点续训。 / Allows resuming later from the saved checkpoint.
+- TRN-RECOVER · 从中断恢复 / Recover interrupted work [口径联动 / Related behavior]：支撑主动暂停与预算续费后的无损续跑。 / Supports lossless pause and resume workflows.
+
+### TRN-RESUME · 从检查点继续 / Resume a checkpoint
+
+入口动作 / Entry action
+
+
+核对最后完整检查点的步数、数据摘要、并行拓扑与代码版本，保留 run_id 并递增 attempt 与 fencing_epoch 续跑。
+
+Verify the last complete checkpoint’s step, data digest, world size and code before resuming the same run_id with attempt+1 and fencing_epoch+1.
+
+
+来源：最新完整检查点与单一恢复所有者；计算/判定：忽略写到一半的检查点，拦截旧代迟到回包且不重置累计费用；异常/回退：换配方或仅载权重须另建新运行（条款 2.4 / AD-A09 / A09）。
+
+Source: last complete checkpoint and single recovery owner. Rule: ignore partial checkpoints, fence stale packets and preserve cumulative spend. Fallback: recipe edits require a new run (Sec 2.4 / A09).
+
+**关联需求 / Related requirements**
+
+- TRN-PAUSE · 暂停并保存 / Pause and save [上游数据 / Data source]：承接暂停或抢占后的完整检查点。 / Resumes from paused or preempted checkpoints.
+- TRN-LIVE · 查看训练曲线 / Read live curves [触发目标 / Opens]：回到同一运行的曲线并标注新尝试号。 / Returns to the same run curves with new attempt ID.
+- TRN-RECOVER · 从中断恢复 / Recover interrupted work [口径联动 / Related behavior]：实现抢占与暂停后的单所有者幂等恢复。 / Implements single-owner idempotent recovery.
+
+### TRN-CANCEL · 取消运行 / Cancel a run
+
+入口动作 / Entry action
+
+
+确认终止任务与已发生费用；先进入 cancelling 等待执行器真实释放回执后才变为 cancelled，取消态严禁播放完成扫光。
+
+Confirm cancellation and incurred spend; stay in cancelling until runner release confirms cancelled, with no completion sweep animation.
+
+
+来源：当前运行尝试与权限矩阵；计算/判定：本人可停自己任务，停他人须 infra+run；异常/回退：取消为终态不可按暂停恢复，记录保留只读（条款 1.3 / 2.5 / AD-B07）。
+
+Source: active run and RBAC matrix. Rule: owners cancel own runs; others need infra+run. Fallback: cancelled is terminal and non-resumable (Sec 1.3 / 2.5 / AD-B07).
+
+**关联需求 / Related requirements**
+
+- TRN-LIVE · 查看训练曲线 / Read live curves [上游数据 / Data source]：作用于排队或执行中的训练任务。 / Cancels queued or running training jobs.
+- TRN-JOB · 回到来源任务 / Open the source job [触发目标 / Opens]：在任务监控核对资源释放回执。 / Verifies resource release receipt in Jobs.
+- TRN-RECOVER · 从中断恢复 / Recover interrupted work [口径联动 / Related behavior]：明确取消与暂停的终态边界。 / Separates terminal cancellation from resumable pause.
+
+### TRN-DIAG · 查看失败原因 / Diagnose a failure
+
+入口动作 / Entry action
+
+
+展示失败尝试的脱敏错误行、最近事件、显存记录与可核查建议，区分连续两步非有限（failed_numeric）与早停。
+
+Show the redacted error line, recent events, memory profile and checks for the failed attempt, distinguishing failed_numeric from early stop.
+
+
+来源：脱敏 Traceback 与运行事件日志；计算/判定：仅根据脱敏证据输出检查项，绝不自动改参重跑；异常/回退：AI 诊断不可用时完整保留原错误码与日志行定位（条款 2.4 / A11）。
+
+Source: redacted traceback and event log. Rule: suggest checks from redacted evidence without auto-relaunch. Fallback: keep raw error code and log line when AI is down (Sec 2.4 / A11).
+
+**关联需求 / Related requirements**
+
+- TRN-LIVE · 查看训练曲线 / Read live curves [上游数据 / Data source]：从失败事件或告警标记进入排障。 / Opened from failure markers on the run view.
+- TRN-NEW · 新建训练任务 / Start a training draft [触发目标 / Opens]：修改超参或数据后须另建新运行验证。 / Requires starting a new run after fixing settings.
+- TRN-RECOVER · 从中断恢复 / Recover interrupted work [口径联动 / Related behavior]：提供无 AI 依赖底线的可审计排障入口。 / Provides auditable failure triage with offline fallback.
+
+### TRN-JOB · 回到来源任务 / Open the source job
+
+入口动作 / Entry action
+
+
+从全局任务监控按 (workspace, source, taskId, attempt) 精准回到对应训练、转换、压测、部署、制包或重建索引详情。
+
+Navigate from Global Jobs by (workspace, source, taskId, attempt) straight to the exact train, convert, benchmark, deploy, bundle or reindex record.
+
+
+来源：全局任务监控投影表；计算/判定：仅投影执行器事实，转换失败重试仅增加转换尝试绝不触发重训；异常/回退：无来源记录时不补造结果（条款 1.2 / AD-B06 / A12）。
+
+Source: Global Jobs executor projection. Rule: retry only the failed conversion from its source job without retraining. Fallback: never fabricate missing results (Sec 1.2 / AD-B06 / A12).
+
+**关联需求 / Related requirements**
+
+- TRN-TELEMETRY · 查看算力占用 / Inspect resource use [上游数据 / Data source]：承接运行页跳转或监控列表定位。 / Linked from run telemetry or workspace Jobs list.
+- TRN-RECOVER · 从中断恢复 / Recover interrupted work [口径联动 / Related behavior]：串联跨页监控与断点恢复定位。 / Connects global monitoring to attempt recovery.
+- BYOC-FLOW · 连接三轨算力并执行 / Run across three compute tracks [口径联动 / Related behavior]：核对算力调度与执行器心跳失联。 / Inspects compute scheduling and lost heartbeats.
+
+### TRN-EVAL · 查看冻结对比 / Open the frozen comparison
+
+入口动作 / Entry action
+
+> 关联核心业务流程图：`FLOW-13-TRAIN-LOOP` · 图 13 · 从短板到训练验收 / Fig 13 · Train against a measured gap
+
+
+在独立只读 Holdout 上锁定 A=候选、B=父代重算同协议对比，逐指标列出共同可评数、缺失数、覆盖率与分组 95% 置信区间。
+
+Recompute frozen holdout comparison with A=candidate and B=parent under one protocol, reporting shared valid counts, omissions, per-metric coverage and grouped 95% CI.
+
+
+来源：独立评估快照（绝不篡改发布版）；计算/判定：覆盖率按 |共同有效∩预定应评|/|预定应评| 逐指标单算，60/100 必判 inconclusive；异常/回退：真值或协议不同直接拒绝（条款 3.1 / AD-A01 / AD-A02 / A03）。
+
+Source: evaluation-scoped snapshot (never mutates releases). Rule: compute per-metric coverage over planned items; 60/100 yields inconclusive. Fallback: reject truth/protocol mismatch (Sec 3.1 / AD-A02 / A03).
+
+**关联需求 / Related requirements**
+
+- TRN-PARENT · 绑定父代和测试集 / Pin the parent and holdout [上游数据 / Data source]：承接锁定的父代修订与独立测试名单。 / Uses pinned parent revision and unseen holdout.
+- TRN-GATE · 判断是否达标 / Read acceptance results [触发目标 / Opens]：将逐指标覆盖与差值送入验收裁决。 / Feeds per-metric coverage and deltas into the gate.
+- TRN-LOOP · 从问题到候选模型 / From gap to candidate [口径联动 / Related behavior]：验证新权重是否真实改善目标短板。 / Verifies whether the new candidate closed the gap.
+
+### TRN-GATE · 判断是否达标 / Read acceptance results
+
+指标与展示 / Metric
+
+
+并列核验主目标、全部保护条件、支持数与每指标覆盖率，明确区分未通过（fail）与证据不足（inconclusive）。
+
+Check primary target, every guardrail, support count and per-metric coverage together, clearly separating fail from inconclusive.
+
+
+来源：冻结 A/B 验收报告；计算/判定：全部门槛与覆盖率达标后生成不可变 A1 修订；异常/回退：证据不足绝不视为通过，人工审批不能越过硬门槛（条款 3.1 / AD-A02）。
+
+Source: frozen A/B evaluation report. Rule: passing all gates emits immutable revision A1. Fallback: inconclusive never passes and approvals cannot bypass hard gates (Sec 3.1 / AD-A02).
+
+**关联需求 / Related requirements**
+
+- TRN-EVAL · 查看冻结对比 / Open the frozen comparison [上游数据 / Data source]：读取冻结 A/B 指标与覆盖统计。 / Reads frozen A/B metrics and coverage stats.
+- DEP-ACCEPT · 确认交付资格 / Approve a release candidate [触发目标 / Opens]：达标候选进入交付资格复核。 / Advances passing candidates to release review.
+- TRN-LOOP · 从问题到候选模型 / From gap to candidate [口径联动 / Related behavior]：作为训练闭环向交付移交的硬门禁。 / Hard quality gate between training and delivery.
+
+### TRN-LOOP · 从问题到候选模型 / From gap to candidate
+
+核心业务流 / Workflow
+
+> 关联核心业务流程图：`FLOW-13-TRAIN-LOOP` · 图 13 · 从短板到训练验收 / Fig 13 · Train against a measured gap
+
+
+在数据集描述业务目标或从评估短板带入退化切片，编译并核对四段配方；先通过数据体检与显存预检，再在获准算力上训练并以验证集选出最佳步。
+
+Start from a goal or evaluation regression, compile four sections, pass data and VRAM checks, train on authorized compute and select the best step on validation.
+
+
+训练结束后固化不可变原生候选 A0，并在未暴露的独立测试集上锁定 A=候选、B=父代同协议验收，达标后移交模型广场交付。
+
+Seal immutable native candidate A0 and run locked-direction A/B acceptance on an unseen holdout before handing passing builds to Model Hub delivery.
+
+
+边界：测试错例只作诊断不入训练；草稿不可直接开训；显存红线与数据阻断不可跳过（条款 2.1–3.1 / 图 13）。
+
+Boundaries: test errors never train; drafts cannot launch directly; data blockers and VRAM redlines cannot be bypassed (Sec 2.1–3.1 / Fig 13).
+
+**关联需求 / Related requirements**
+
+- TRN-TAB · 模型训练 / Model training [触发目标 / Opens]：进入数据集模型训练页。 / Opens the dataset training tab.
+- TRN-GOAL · 描述业务目标 / Describe the goal [触发目标 / Opens]：描述业务目标并澄清指标。 / Captures the business goal and metric.
+- TRN-COMPILE · AI 生成训练配方 / Generate an AI recipe [触发目标 / Opens]：编译并审阅四段训练配方。 / Compiles the four-section training spec.
+- TRN-CHECK · 查看数据体检 / Review data checks [触发目标 / Opens]：先于 GPU 排队核验数据与泄漏。 / Runs data and leakage checks before queuing GPUs.
+- TRN-VRAM · 预计显存峰值 / Estimated peak memory [触发目标 / Opens]：预检单卡显存峰值与降配方案。 / Prechecks per-GPU VRAM and downgrade deltas.
+- TRN-EVAL · 查看冻结对比 / Open the frozen comparison [触发目标 / Opens]：在冻结独立测试集对比候选与父代。 / Evaluates candidate vs parent on frozen holdout.
+- DEP-DELIVER · 选择线上或离线交付 / Choose a delivery path [触发目标 / Opens]：验收达标后进入线上或离线交付路径。 / Hands passing candidates to delivery paths.
+
+### TRN-BOOK · 把评估短板带回数据集 / Bring a regression back to data
+
+核心业务流 / Workflow
+
+
+从单报告错误账本或 A/B 退化切片带入该切片的退化样本、有序报告对、父代与受权返回上下文，测试错例仅作诊断证据并标记 exposed。
+
+Bring one slice’s regressed IDs, ordered A/B pair, parent and authorized return anchor into training while marking diagnostic test evidence exposed.
+
+
+利用获准训练种子去画布或无标池补数、人工复核并发布新版，返回核对前后可用数差值，同时另行绑定未暴露的独立验收集。
+
+Replenish separate training examples, review and publish a new release, compare usable counts on return and bind a fresh unseen holdout.
+
+**关联需求 / Related requirements**
+
+- EVL-REPORT-01 · 冻结评估报告详情页 / Immutable Evaluation Report Detail [上游数据 / Data source]：承接单评估报告的错例账本。 / Starts from a single evaluation report error ledger.
+- EVL-AB-COMPARE-01 · A/B 评估并排对比（交集样本口径） / A/B Evaluation Comparison (Intersection Scope) [上游数据 / Data source]：承接 A/B 交集对比的退化切片行。 / Starts from an A/B slice regression row.
+- TRN-GAP · 针对此短板发起训练 / Train for this gap [触发目标 / Opens]：通过短板入口把切片证据带入草稿。 / Carries slice regressions into a training draft.
+- TRN-REPAIR · 去补充训练样本 / Find more training examples [触发目标 / Opens]：执行补数、发布与可用数前后对照。 / Executes replenishment, publication and diff review.
+- TRN-PARENT · 绑定父代和测试集 / Pin the parent and holdout [触发目标 / Opens]：锁定父代与未暴露的独立测试名单。 / Pins parent and a fresh unseen holdout.
+- TRN-LOOP · 从问题到候选模型 / From gap to candidate [触发目标 / Opens]：汇入完整的训练与验收主线。 / Joins the main training and acceptance workflow.
+
+### CVT-FLOW · 2D 视觉闭环训练 / 2D vision closed-loop training
+
+核心业务流 / Workflow
+
+
+覆盖检测、实例分割、语义分割与分类：先核对 EXIF、坐标转换、双向类别表与头重建，再按子任务配置尺寸、长尾过采样与增强（分类无框增强，语义分割用像素类别图且 ignore=255）。
+
+Covers detection, instance/semantic segmentation and classification: verify EXIF, coordinates, class maps and head reset, then set resolution, tail weighting and subtask-safe augmentations.
+
+
+锁定训练、评估、预标注与端点共享的预处理契约修订；提示式分割须明确线上提示源，验收后按同协议核对召回与误检再进入量化对比。
+
+Pin one shared preprocessing revision across train, eval and serving; require real serving prompt sources for prompted segmentation before quantization comparison.
+
+**关联需求 / Related requirements**
+
+- CVT-GEOM · 核对标注转换 / Check geometry [触发目标 / Opens]：核对正向画布坐标与掩码契约。 / Checks upright geometry and mask contracts.
+- CVT-SIZE · 训练图像尺寸 / Training resolution [触发目标 / Opens]：检查目标短边像素与 4K 分片契约。 / Checks object pixels and 4K tiling contracts.
+- CVT-TAIL · 长尾过采样 / Oversample rare classes [触发目标 / Opens]：按独立图片数配置稀有类权重上限。 / Sets rare-class weights by distinct images.
+- CVT-AUG · 拼图与目标粘贴 / Mosaic and copy-paste [触发目标 / Opens]：按子任务控制拼图与实例掩码粘贴。 / Controls mosaic and mask copy-paste by subtask.
+- CVT-FREEZE · 冻结主干 / Freeze the backbone [触发目标 / Opens]：检查主干冻结与分类头重建层。 / Inspects frozen layers and head reset.
+- CVT-PROMPT · 分割提示来源 / Segmentation prompts [触发目标 / Opens]：确认提示式分割的线上提示来源。 / Confirms serving prompts for prompted segmentation.
+- BYOC-FLOW · 连接三轨算力并执行 / Run across three compute tracks [触发目标 / Opens]：进入算力调度与显存护栏执行。 / Proceeds to compute routing and VRAM guardrails.
+
+### ASRT-FLOW · 比较两种语音适配 / Compare speech adaptations
+
+核心业务流 / Workflow
+
+
+先在全量训练转写上重算热词并预览 Whisper 223 词元截断，走免微调解码配置版（不产新权重）；口音普遍失准时再核对声道、长录音对齐与单 VAD 切分，走 Whisper LoRA 或 Paraformer 微调。
+
+Recompute hotwords on full training transcripts with Whisper 223-token preview for decode-only first, or align long clips with single VAD for Whisper LoRA / Paraformer fine-tuning.
+
+
+在口音集与通用集双集验收（含中英混读 MER），明确标注 CT2 无原生外部 KenLM 浅融合，任一集缺失或通用退化超 0.3 pp 立即阻断。
+
+Evaluate both paths on accent and general suites (including mixed MER), keeping CT2 KenLM limits explicit and blocking whenever general regression exceeds 0.3 pp.
+
+**关联需求 / Related requirements**
+
+- ASRT-PATH · 热词还是微调 / Decode or fine-tune [触发目标 / Opens]：选择免微调热词解码或权重微调路径。 / Selects decode-only or weight fine-tuning path.
+- ASRT-TERMS · 从转写中选热词 / Pick terms from transcripts [触发目标 / Opens]：全量训练转写选词与截断预览。 / Picks hotwords and previews 223-token truncation.
+- ASRT-LM · 语言模型影响 / Language model weight [触发目标 / Opens]：按真实解码能力配置偏置或 N-best 重排。 / Configures supported bias or N-best rescoring.
+- ASRT-CHANNEL · 选择声道 / Choose audio channels [触发目标 / Opens]：听辨声道并规范 16 kHz 单声道输入。 / Auditions channels and normalizes 16 kHz mono.
+- ASRT-SPLIT · 检查长录音切点 / Review long recordings [触发目标 / Opens]：核对超 30 秒长录音强制对齐与切点。 / Reviews forced alignment for >30s recordings.
+- ASRT-DUAL · 口音与通用表现 / Accent and general speech [触发目标 / Opens]：核对口音与通用双集错误率门槛。 / Verifies accent and general dual-suite gates.
+- BYOC-FLOW · 连接三轨算力并执行 / Run across three compute tracks [触发目标 / Opens]：微调路线进入算力预检与执行。 / Routes weight fine-tuning to compute execution.
+
+### VLM-FLOW · 用页面证据微调 / Tune with page evidence
+
+核心业务流 / Workflow
+
+
+核对图文与文档页序及人工核准答案，在 Qwen2.5-VL 动态缩放与 InternVL2.5 AnyRes 间二选一并校验含答案与结束符的总词元预算（严禁截断答案）。
+
+Verify visual pages and approved answers, pick either Qwen2.5-VL dynamic scaling or InternVL2.5 AnyRes, and check total token budgets without truncating answers.
+
+
+单卡 24 GiB 提供 NF4 4-bit QLoRA + paged AdamW 降载路线；测试输入剥离金标裁片，独立验收 JSON Schema、关键金额容差与证据页命中。
+
+Support 24 GiB single-GPU via NF4 QLoRA + paged AdamW; strip gold crops on test and score JSON Schema, numeric key-field tolerance and evidence page hits.
+
+**关联需求 / Related requirements**
+
+- VLM-EVIDENCE · 选择图文证据 / Select visual evidence [触发目标 / Opens]：核对有序视觉页、问题与人工答案。 / Checks ordered visual pages and approved answers.
+- VLM-TILE · 查看实际切图 / Preview visual tiles [触发目标 / Opens]：预览互斥视觉处理器的展开切图。 / Previews exclusive processor tiling.
+- VLM-TOKENS · 核对多图长度 / Check multimodal length [触发目标 / Opens]：核算多图与答案总长并处理超限。 / Checks multimodal token length and overflow fixes.
+- TRN-LORA · 调整低秩适配 / Configure LoRA [触发目标 / Opens]：配置命中注意力层或 NF4 QLoRA 路线。 / Configures matched LoRA or NF4 QLoRA layers.
+- BYOC-FLOW · 连接三轨算力并执行 / Run across three compute tracks [触发目标 / Opens]：进入显存预检与算力执行。 / Proceeds to VRAM check and compute scheduling.
+
+### RAG-FLOW · 从漏召回到检索更新 / From missed evidence to retrieval release
+
+核心业务流 / Workflow
+
+
+先确认问题出在候选漏召回还是重排顺序，按文档原件家族重划防跨集泄漏；在训练索引上融合挖掘干扰块并经人工三态复核（屏蔽等价答案与 unknown）。
+
+Separate recall misses from ranking errors, re-split by PDF family to stop leakage, mine training distractors and run tri-state review masking equivalents and unknowns.
+
+
+锁定双侧 encoding_profile 训练召回或重排，复算冻结 Recall@5 与 MRR@K；验收通过后建影子索引追平 W0/W1 并经权限探针与 infra 批准原子切换。
+
+Pin dual-side encoding profiles, recompute frozen Recall@5 and MRR@K, then build a shadow index caught up to W1 with access probes and infra-approved atomic swap.
+
+**关联需求 / Related requirements**
+
+- RAG-GOLD · 绑定金标引用 / Bind reference citations [触发目标 / Opens]：核对金标引用与文档分块修订。 / Binds gold citations to pinned document chunks.
+- RAG-MINE · 挖掘难负例 / Mine hard negatives [触发目标 / Opens]：在训练侧索引融合挖掘难负例。 / Mines hard negatives on the training index.
+- RAG-JUDGE · 复核干扰块 / Review distractors [触发目标 / Opens]：人工三态复核干扰块并标记等价组。 / Runs tri-state distractor and equivalence review.
+- RAG-LOSS · 训练召回或重排 / Train retrieval or ranking [触发目标 / Opens]：锁定双侧前缀训练召回或重排模型。 / Trains retriever or reranker with pinned prefixes.
+- RAG-MEASURE · 看召回与首个命中 / Inspect recall and first hit [触发目标 / Opens]：精确复算 Recall@5、Hit@5 与 MRR。 / Recomputes exact Recall@5, Hit@5 and MRR.
+- RAG-SWITCH · 更新检索服务 / Switch retrieval versions [触发目标 / Opens]：通过 W0/W1 与权限探针原子切换检索组合。 / Atomically swaps encoder, index and reranker.
+- DEP-DELIVER · 选择线上或离线交付 / Choose a delivery path [触发目标 / Opens]：把通过验收的检索模型纳入交付管理。 / Hands passing retrieval models to delivery.
+
+### TRN-RECOVER · 从中断恢复 / Recover interrupted work
+
+核心业务流 / Workflow
+
+> 关联核心业务流程图：`FLOW-13-TRAIN-LOOP` · 图 13 · 从短板到训练验收 / Fig 13 · Train against a measured gap
+
+
+抢占、暂停或预算续费后，单一恢复所有者核对最后完整检查点、数据与环境摘要，递增 attempt 与 fencing_epoch 续跑并拦截旧代迟到回包。
+
+After preemption, pause or budget top-up, the single recovery owner verifies the last complete checkpoint and resumes with attempt+1 and fencing_epoch+1 while fencing stale packets.
+
+
+区分正常早停（可选最佳步）与连续非有限数值失败（failed_numeric 不可选最佳步）；换配方或仅载权重须另建运行，取消须等真实释放回执。
+
+Distinguish clean early stopping (restores best step) from failed_numeric; changed recipes require a new run and cancellation waits for release confirmation.
+
+**关联需求 / Related requirements**
+
+- TRN-PAUSE · 暂停并保存 / Pause and save [触发目标 / Opens]：优化步边界保存完整断点并释放算力。 / Saves a complete checkpoint and pauses safely.
+- TRN-RESUME · 从检查点继续 / Resume a checkpoint [触发目标 / Opens]：核对完整断点并递增尝试号续训。 / Resumes from the verified complete checkpoint.
+- TRN-CANCEL · 取消运行 / Cancel a run [触发目标 / Opens]：终止运行并等待资源释放回执。 / Cancels a run pending release confirmation.
+- TRN-DIAG · 查看失败原因 / Diagnose a failure [触发目标 / Opens]：基于脱敏错误行与日志排查失败原因。 / Diagnoses failures from redacted logs.
+- TRN-JOB · 回到来源任务 / Open the source job [触发目标 / Opens]：从全局任务监控定位具体尝试与重试。 / Locates attempts and conversion retries from Jobs.
+- TRN-LIVE · 查看训练曲线 / Read live curves [触发目标 / Opens]：恢复后回到同一运行继续观测曲线。 / Returns to the same run curves after recovery.
+
+### MC-SRC · 原件留在对象桶与版本锁定 / Source objects & revision pinning
+
+表单配置 / Form field
+
+> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+
+
+原始 4K 视频、MCAP 录包与多轨音频均保留在平台或客户自有对象存储，不整片复制进数据库。导入时同步持久化对象版本与内容摘要，同路径被覆盖后旧命中须重验，绝不拿新字节冒充旧片。
+
+Keep raw 4K video, MCAP bags and multi-track audio in managed or BYO object storage without copying whole files into a database. Pin both object version and content digest at ingest so overwritten paths revalidate before playback.
+
+
+来源：RES 绑定存储位置与外部桶版本头；计算/判定：按对象版本与内容摘要标记可信等级，只读外桶严禁试写；异常/回退：上游版本变更记为 source_changed 并拦截回放，易变地址禁止跨版本盲复用。
+
+Source: RES storage binding and bucket version headers. Rule: record identity strength from version plus digest and never attempt writes to read-only external buckets. Fallback: version drift returns source_changed and blocks blind reuse.
+
+**关联需求 / Related requirements**
+
+- IMP-PAIR-01 · 顶栏单行配置与统一表/清单/协议引擎 / Single-row top bar & unified table/manifest/protocol engine [上游数据 / Data source]：承接两步导入登记的原件位置与授权修订。 / Inherits source locations and grant revisions from two-step import.
+- MC-SEEK · 导入旁路探针与字节定位 / Stage 1P probe & byte-range seek [触发目标 / Opens]：在锁定原件版本后执行头尾字节定位探针。 / Runs bounded Range probing after source revision is pinned.
+- MC-QRY · 统一多模态混合查询与双粒度入口 / Unified multimodal query & dual granularity [口径联动 / Related behavior]：为全链路多模态检索与回放提供不可变原件身份。 / Provides immutable source identity across retrieval and playback.
+
+### MC-SEEK · 导入旁路探针与字节定位 / Stage 1P probe & byte-range seek
+
+入口动作 / Entry action
+
+> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+
+
+两步导入保持零二进制自动识别，仅对获准时间媒体旁路执行小预算头尾探针，核验 HTTP 206 与 Content-Range 并解析 MP4 关键帧、MCAP 分块或音频定位表，逻辑时间窗与物理解码字节段严格分离。
+
+Two-step import keeps zero-binary auto-detection and runs bounded header/footer probes only for permitted temporal media. It verifies HTTP 206 with Content-Range to map MP4 GOPs, MCAP chunks or audio anchors separately from logical time ranges.
+
+
+来源：Stage 1P 旁路探针与容器头部元信息；计算/判定：收到忽略 Range 的 200 响应立即中止大对象拉取，压缩归档内文件标为待解包；异常/回退：探针超预算转异步作业，单条坏媒体隔离不阻断整批导入。
+
+Source: Stage 1P sidecar probe and container headers. Rule: abort large downloads immediately on HTTP 200 ignoring Range and flag compressed archives as needs_staging. Fallback: over-budget probes move to async jobs and isolate corrupt files.
+
+**关联需求 / Related requirements**
+
+- MC-SRC · 原件留在对象桶与版本锁定 / Source objects & revision pinning [上游数据 / Data source]：依赖已登记的原件版本与只读范围权限。 / Requires pinned source revisions and read-range grants.
+- MC-FALLBACK · 无定位表降级与代理估算 / No-seek fallback & proxy estimate [触发目标 / Opens]：当源端不支持 Range 或缺定位表时转入降级路径。 / Routes assets without valid seek maps to the fallback path.
+- MC-VIDEO · 视频切镜抽帧与裁片动作窗 / Video keyframes, crops & action clips [触发目标 / Opens]：向视频、点云与音频切分提供已校验的定位侧表。 / Supplies verified seek tables to video, scene and audio extractors.
+
+### MC-FALLBACK · 无定位表降级与代理估算 / No-seek fallback & proxy estimate
+
+入口动作 / Entry action
+
+> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+
+
+缺少有效定位表或源桶拒绝分段读取时，样本仍可正常完成入库登记。系统明确区分 Range 与 Seek 状态，仅在获得授权并展示代理空间估算后按需生成轻量代理或保留时间码视图。
+
+Assets without a seek map still complete ingest registration. The UI separates Range support from seek readiness, offering an authorized lightweight proxy with a storage estimate or a timecode-only fallback.
+
+
+来源：Stage 1P 探针失败回执与空间存储配额；计算/判定：无定位索引时不提供伪造的精确帧跳转，代理写入平台可写仓而非只读外桶；异常/回退：未获代理授权或配额不足时保留原件引用并禁止宣称可精确定位。
+
+Source: Stage 1P probe failure receipt and workspace storage quota. Rule: disable exact frame seek when unverified and store proxies only in writable platform storage. Fallback: keep metadata references without faking seek accuracy.
+
+**关联需求 / Related requirements**
+
+- MC-SEEK · 导入旁路探针与字节定位 / Stage 1P probe & byte-range seek [上游数据 / Data source]：承接 Range 失败、长 GOP 或缺 Summary 的媒体项。 / Handles assets failing Range checks or missing container indexes.
+- MC-CACHE · 稀疏代表预览与可回收热缓存 / Sparse previews & rebuildable cache [口径联动 / Related behavior]：代理与预览均计入可回收缓存账目并注明重建成本。 / Tracks proxies and previews under reclaimable cache with rebuild cost.
+- JOB-DETAIL-01 · 任务详情抽屉 / Job details drawer [触发目标 / Opens]：在任务详情追踪单条媒体定位修复与代理生成日志。 / Tracks per-asset probe repair and proxy jobs in job details.
+
+### MC-VIDEO · 视频切镜抽帧与裁片动作窗 / Video keyframes, crops & action clips
+
+表单配置 / Form field
+
+> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+
+
+结合切镜检测、运动能量自适应抽帧与 1fps 保底提取候选帧，同时建立整帧向量、局部小目标裁片与 4 至 8 秒动作窗三层索引。点击 12:34.200 时从前一闭合关键帧解码到目标展示时刻，变帧率绝不按均速推算。
+
+Extract video candidates via scene cuts, motion energy and a 1fps floor, indexing full frames, small-object crops and 4 to 8 second action windows. Clicking 12:34.200 decodes from the prior access point to target PTS without VFR estimation.
+
+
+来源：原片视频流、容器时基与关键帧偏移表；计算/判定：急刹等外源信号可触发满帧补采，小目标裁片独立召回防全局向量淹没；异常/回退：仅稀疏采样时标注采样间隔，无解码权或流损坏时退回获准预览。
+
+Source: video stream, container timebase and GOP map. Rule: external triggers can request full-FPS bursts while object crops retrieve independently. Fallback: disclose sparse sampling intervals and fall back to permitted previews on decode errors.
+
+**关联需求 / Related requirements**
+
+- MC-SEEK · 导入旁路探针与字节定位 / Stage 1P probe & byte-range seek [上游数据 / Data source]：读取容器时基与前序随机访问点字节偏移。 / Reads container timebases and prior random-access byte offsets.
+- MC-STORE · 三层混合湖仓与规模路由 / Three-tier lakehouse & scale routing [触发目标 / Opens]：将视频帧、裁片与动作窗写入片段湖仓。 / Persists video frames, crops and action clips into the MediaSpan lake.
+- MC-HIT · 三模态命中证据卡与精准直达 / Multimodal hit cards & exact jump [口径联动 / Related behavior]：为卡片热区密度条与悬停扫帧提供精确时间锚。 / Feeds heat-strip markers and hover scrubbing on video hit cards.
+
+### MC-SCENE · 3D 点云三信号联合场景对齐 / 3D point-cloud three-signal alignment
+
+表单配置 / Form field
+
+> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+
+
+以主激光雷达时刻为共同时间锚，联合同步环视相机与 BEV 视觉语义、自车急刹速度持续窗以及同一 3D 目标的距离和遮挡。相机滞后 18ms 会明确标出，超出 50ms 硬容差绝不强拼为同时发生。
+
+Anchor multi-sensor scenes to LiDAR time, joining surrounding-camera/BEV vision, ego sustained braking dynamics and same-object 3D distance/occlusion. Display an 18ms camera lag and reject joint evidence beyond the 50ms sync tolerance.
+
+
+来源：MCAP 分块索引、自车时序、3D 目标表与标定修订；计算/判定：同目标谓词要求同一实例同时满足类别、距离、遮挡与有效投影，禁止跨分钟拼接不同对象；异常/回退：缺标定仅分屏展示并禁用伪同步导出。
+
+Source: MCAP chunk index, ego ticks, object ticks and calibration revision. Rule: same-instance predicates require one object to satisfy class, distance, occlusion and valid projection. Fallback: uncalibrated frames open split-view only.
+
+**关联需求 / Related requirements**
+
+- MC-SEEK · 导入旁路探针与字节定位 / Stage 1P probe & byte-range seek [上游数据 / Data source]：基于 MCAP 分块与标定修订读取同步帧字节段。 / Reads synced frame byte ranges from MCAP chunk maps and calibration.
+- MC-STORE · 三层混合湖仓与规模路由 / Three-tier lakehouse & scale routing [触发目标 / Opens]：把同步场景窗与三路特征写入多模态片段表。 / Writes aligned scenario windows and three-signal features to Tier 1.
+- MC-QRY · 统一多模态混合查询与双粒度入口 / Unified multimodal query & dual granularity [口径联动 / Related behavior]：补齐点云检索方向并执行时钟同步与同目标过滤。 / Enables point-cloud retrieval with sync tolerance and same-object filters.
+
+### MC-AUDIO · 音频言语与声学双轨提取 / Dual-track speech & acoustic extraction
+
+表单配置 / Form field
+
+> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+
+
+多声道分轨保留真实声道映射，在语音活动检测之前分叉出独立声学支路，避免静音中突发警笛或强噪被截断。内容轨支持专名精确短语与语义检索，声学轨保留信噪比、削波与重叠说话指标。
+
+Preserve original channels and fork the acoustic branch before VAD so sirens or bursts in silence are never dropped. The speech track serves exact phrase and semantic search while acoustics index SNR, clipping and speaker overlap.
+
+
+来源：分轨音频采样点、转写词句时间戳与声学特征模型；计算/判定：有词级对齐时高亮精确词窗，仅具整句时间戳时标明整句精度绝不伪造词边界；异常/回退：未知说话人不强行推定角色，失权只展示获准文本。
+
+Source: per-channel audio samples, ASR timestamps and acoustic models. Rule: highlight word spans only when aligned and label sentence-level timing honestly. Fallback: keep unknown speakers unassigned and hide revoked audio.
+
+**关联需求 / Related requirements**
+
+- MC-SEEK · 导入旁路探针与字节定位 / Stage 1P probe & byte-range seek [上游数据 / Data source]：读取 WAV 块对齐、FLAC 锚点或 Opus 预滚定位表。 / Uses WAV block alignment, FLAC seek tables or Opus preroll anchors.
+- MC-STORE · 三层混合湖仓与规模路由 / Three-tier lakehouse & scale routing [触发目标 / Opens]：分别存储言语转写与声学双轨片段特征。 / Stores dual-track speech and acoustic span features in Tier 1.
+- MC-HIT · 三模态命中证据卡与精准直达 / Multimodal hit cards & exact jump [口径联动 / Related behavior]：驱动双轨波形高亮与 5 秒自动停止试听。 / Powers dual-track waveform highlights and 5-second auto-stop playback.
+
+### MC-STORE · 三层混合湖仓与规模路由 / Three-tier lakehouse & scale routing
+
+表单配置 / Form field
+
+> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+
+
+原始大媒体留在对象层，全量片段定位、多轨特征与版本清单落 Lance v2 作为单一真值源。低于 5000 万活跃片段默认用嵌入式 LanceDB，零外置库且支持单机断网；超大并发再按实测升档可重建加速层。
+
+Keep raw media in Tier 0 and store all MediaSpan locators, embeddings and manifests in Tier 1 Lance v2 as the single write source. Under 50M active spans, embedded LanceDB runs with zero external DB and air-gap support before adding Tier 2.
+
+
+来源：控制面事务目录与 Lance v2 不可变清单；计算/判定：按工作空间与父源哈希分区，S/M 走嵌入式，L 级经压测选 2A 分布式或 2B 列库加向量库；异常/回退：在线副本重建绝不改动已发布版本与训练清单。
+
+Source: control catalog and immutable Lance v2 manifests. Rule: partition by workspace and parent hash; run embedded for S/M and promote 2A or 2B by benchmark at L scale. Fallback: rebuilding Tier 2 never mutates published releases.
+
+**关联需求 / Related requirements**
+
+- VEC-PLAN · 核对哪些向量可复用、哪些要新建 / Inspect vector reuse and new work [口径联动 / Related behavior]：扩展既有向量规划为片段级多轨湖仓布局。 / Extends vector build planning to span-level multimodal lakehouse storage.
+- MC-CACHE · 稀疏代表预览与可回收热缓存 / Sparse previews & rebuildable cache [触发目标 / Opens]：将稀疏代表预览与定位表关联至片段目录。 / Links sparse representative previews and seek catalogs to spans.
+- MC-SERVE · 原子代次路由与副本漂移拦截 / Atomic generation routing & drift guard [触发目标 / Opens]：通过变更流将已校验快照投影至可选在线加速层。 / Projects committed snapshots to optional online serving replicas.
+
+### MC-CACHE · 稀疏代表预览与可回收热缓存 / Sparse previews & rebuildable cache
+
+指标与展示 / Metric
+
+> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+
+
+默认全量保存片段定位与特征，仅对事件峰帧等约 10% 代表单元持久化轻量预览，冷门任意帧经 Range 代理按需解码入可回收热缓存。某条缩略图或波形缺失时先展示精确时间码，绝不把缺缓存当成无命中。
+
+Store all locators and vectors while persisting lightweight previews for roughly 10% representative frames; decode cold frames on demand via Range Proxy into reclaimable cache. Missing previews show exact timecodes rather than hiding hits.
+
+
+来源：代表帧策略表与可回收预览缓存池；计算/判定：空间设置单独列出预览缓存占用与重生成成本，允许随时清理而不影响检索命中；异常/回退：缓存逐出或冷源拉取慢时先回传时间锚并异步补图。
+
+Source: representative preview policy and reclaimable cache pool. Rule: account for preview cache separately in workspace usage with rebuild cost so clearing it never drops hits. Fallback: return time anchors immediately while decoding lazily.
+
+**关联需求 / Related requirements**
+
+- MC-STORE · 三层混合湖仓与规模路由 / Three-tier lakehouse & scale routing [上游数据 / Data source]：从片段目录读取代表帧句柄与定位偏移。 / Reads representative preview handles and seek offsets from Tier 1.
+- MC-COVER · 增量索引覆盖度与缺口透明披露 / Incremental coverage & gap disclosure [触发目标 / Opens]：向可搜水位面板区分索引覆盖与缓存命中状态。 / Separates index readiness from preview cache hits in coverage status.
+- SET-USAGE-KPI-01 · 云端版资源用量只读指标卡（BYOK 零点卡） / Cloud SaaS Read-Only Usage KPI Cards (Zero-Credit BYOK) [口径联动 / Related behavior]：在空间用量明细中单列可回收预览缓存与重建成本。 / Reports reclaimable preview cache and rebuild cost in workspace usage.
+
+### MC-COVER · 增量索引覆盖度与缺口透明披露 / Incremental coverage & gap disclosure
+
+指标与展示 / Metric
+
+> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+
+
+按内容摘要与提取器修订增量复用存量特征，千万级存量新增八万只编码八万。浏览页顶部仅在有缺口时克制展示覆盖度，如已覆盖 78% 且已完成部分立即可搜，点击可查排队、失败与过期明细并仅补缺口。
+
+Reuse existing embeddings strictly by content digest and extractor revision so 80k additions over 10M spans encode only 80k. Browse shows a compact coverage bar only when incomplete, letting users search ready portions and inspect gaps.
+
+
+来源：索引任务水位与各轨计划采样分母；计算/判定：区分已处理采样点与原始总帧数，联合硬条件展示可对齐交集，分母未知不报百分比；异常/回退：补建完成后提示刷新，绝不篡改已冻结的固定名单。
+
+Source: indexing watermarks and per-track planned denominators. Rule: distinguish processed samples from raw frames and report aligned intersections for joint filters. Fallback: prompt refresh on completion without mutating frozen views.
+
+**关联需求 / Related requirements**
+
+- MC-STORE · 三层混合湖仓与规模路由 / Three-tier lakehouse & scale routing [上游数据 / Data source]：读取最新已提交代次的各轨覆盖分母。 / Reads per-track coverage denominators from committed generations.
+- MC-QRY · 统一多模态混合查询与双粒度入口 / Unified multimodal query & dual granularity [触发目标 / Opens]：把当前可搜覆盖与采样精度透传到混合检索诊断。 / Exposes ready coverage and sampling precision to hybrid search diagnostics.
+- JOB-DETAIL-01 · 任务详情抽屉 / Job details drawer [触发目标 / Opens]：点击查看缺口可跳转对应索引作业与单条失败项。 / Links coverage gaps directly to indexing jobs and failed items.
+
+### MC-SERVE · 原子代次路由与副本漂移拦截 / Atomic generation routing & drift guard
+
+表单配置 / Form field
+
+> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+
+
+在线加速副本（2A 分布式或 2B 列库加向量库）全部在影子代次完成构建与对账后，由查询网关按完整代次键 G 一次原子切流。若列库在 G42 而向量库仍在 G41，网关立即拦截漂移，回退同版本已校验代次或报构建中。
+
+Online serving replicas (2A distributed or 2B column plus vector stores) build and reconcile in shadow generations before atomic gateway switching on key G. If column hits G42 while vectors stay at G41, the gateway blocks drift and falls back within the same version.
+
+
+来源：网关路由表、代次键 G 与各分片对账水位；计算/判定：同一次请求锁定单一 G 与权限水位，严禁偷偷回退到上个数据版本；异常/回退：撤权即时拒绝旧游标与缓存，对账失配隔离分片并重放变更流。
+
+Source: gateway routing table, key G and shard reconciliation watermarks. Rule: pin one G and ACL epoch per request and never silently query an older dataset version. Fallback: revoke cursors immediately on ACL loss and replay drifting shards.
+
+**关联需求 / Related requirements**
+
+- MC-STORE · 三层混合湖仓与规模路由 / Three-tier lakehouse & scale routing [上游数据 / Data source]：从 Tier 1 单点提交变更流消费阴影构建增量。 / Consumes single-source Tier 1 outbox changefeeds for shadow builds.
+- MC-RANK · 多路召回精排与 RRF 可解释依据 / Multi-track rerank & explainable RRF [触发目标 / Opens]：在代次校验通过后为多路召回提供过滤与向量引擎。 / Serves verified filtered vector and facet replicas to multi-track recall.
+- JOB-DETAIL-01 · 任务详情抽屉 / Job details drawer [口径联动 / Related behavior]：在全局任务监控展示在线副本同步进度与漂移告警。 / Surfaces index_sync progress and drift alerts in Global Jobs.
+
+### MC-QRY · 统一多模态混合查询与双粒度入口 / Unified multimodal query & dual granularity
+
+核心业务流 / Workflow
+
+> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+
+
+提供清爽单行多模态搜索栏，支持文字、拖入图片或裁片、短音频及结构化动力学条件，渐进展开组合面板配置必须满足、更像多路加权与排除负例。样本与命中双粒度独立于表格画廊，先求权限与范围交集再召回。
+
+One clean multimodal query bar combines text, image/ROI crops, audio clips and structured dynamics, with a progressive Blend drawer for must/like/exclude rules. Records vs Moments switches independently of Table/Gallery after strict ACL scoping.
+
+
+来源：当前工作空间版本子集权限、组合查询条件与能力表；计算/判定：先执行 ACL 与同目标硬过滤，全零权重拒绝，缺失字段记未知不经 NOT 放行；异常/回退：必需轨不可用阻断并给建索引入口，旧请求不覆盖新结果。
+
+Source: active workspace scope, ACLs, blend AST and capabilities. Rule: enforce ACL and same-object hard filters first; reject all-zero weights and keep missing fields unknown under NOT. Fallback: block missing required tracks without overwriting newer queries.
+
+**关联需求 / Related requirements**
+
+- MC-COVER · 增量索引覆盖度与缺口透明披露 / Incremental coverage & gap disclosure [上游数据 / Data source]：查询前读取各轨索引就绪率与采样精度提示。 / Checks per-track index coverage and sampling precision before execution.
+- MC-RANK · 多路召回精排与 RRF 可解释依据 / Multi-track rerank & explainable RRF [触发目标 / Opens]：将受权范围与组合条件送入多路召回与精排。 / Dispatches scoped predicates and blend weights to multi-track retrieval.
+- MC-SLICE · 非破坏切片入集与软引用派生 / Non-destructive slice to subset [口径联动 / Related behavior]：命中结果可直接进入非破坏固定名单与切片入集。 / Feeds curated hits directly into fixed views and slice-to-subset flows.
+
+### MC-RANK · 多路召回精排与 RRF 可解释依据 / Multi-track rerank & explainable RRF
+
+指标与展示 / Metric
+
+> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+
+
+成本估算器按选择率在先筛精扫与过滤感知近邻间自动切换，粗排过取后批量取回全精度向量精排。多路融合采用倒数名次公式计算贡献占比，展开依据可见每路名次、原始分、模型修订与耗时，绝不伪造置信百分比。
+
+A cost estimator switches between pre-filter exact scan and filtered ANN by selectivity, reranking candidates with full-precision vectors. Fusion uses RRF so the Why-this-match popover exposes per-track rank, raw metric, model revision and latency without fake confidence scores.
+
+
+来源：各分片粗精排候选、每路原始分与模型修订；计算/判定：仅启用有输入且获准的通道，严禁把 BM25 与余弦分直接相加，硬条件单列通过依据；异常/回退：超预算返回部分结果标记与继续选项，绝不冒充全局精确 Top K。
+
+Source: per-shard recall candidates, raw scores and model revisions. Rule: fuse only active permitted tracks via RRF, never adding BM25 to cosine directly, and list passed hard conditions separately. Fallback: disclose partial results on timeout instead of claiming exact Top K.
+
+**关联需求 / Related requirements**
+
+- MC-QRY · 统一多模态混合查询与双粒度入口 / Unified multimodal query & dual granularity [上游数据 / Data source]：接收已鉴权的硬条件、正负参考与通道权重。 / Receives authorized hard filters, positive/negative refs and track weights.
+- MC-SERVE · 原子代次路由与副本漂移拦截 / Atomic generation routing & drift guard [上游数据 / Data source]：按固定代次路由至嵌入式或分布式在线检索层。 / Routes queries to embedded or distributed serving engines at pinned G.
+- MC-MERGE · 时间轴邻帧合并与重叠抑制 / Temporal merge & overlap NMS [触发目标 / Opens]：将原子命中分数与证据交付时间轴邻帧合并。 / Passes scored atomic hits and evidence into temporal merging.
+
+### MC-MERGE · 时间轴邻帧合并与重叠抑制 / Temporal merge & overlap NMS
+
+筛选与视图 / Filter or view
+
+> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+
+
+将同一父源、同轨、同说话人的连续命中按设定间隔聚合为可读事件，例如 47 个连续 10Hz 命中帧自动合成 1 个事件并标峰帧 #143。绝不跨硬切镜或不同说话人合并，事件间空隙不计入实际证据时长。
+
+Merge adjacent hits from the same parent, track and speaker within a configurable gap—turning 47 consecutive 10Hz frames into 1 event peaking at #143. Never merge across hard cuts or different speakers, and exclude gaps from matched duration.
+
+
+来源：排序后的原子命中列表与合并间隔配置；计算/判定：事件保留全部证据子区间、峰帧及贡献 ID，同实体重叠窗按 tIoU≥0.6 抑制，两名并行说话人同时保留；异常/回退：调整间隔仅重算分组不改原子命中，跨页边界不拆重。
+
+Source: ranked atomic hits and merge-gap setting. Rule: keep all contributing span IDs and evidence intervals, run tIoU>=0.6 NMS per entity without suppressing distinct speakers. Fallback: changing gap regroups atomics without altering pagination consistency.
+
+**关联需求 / Related requirements**
+
+- MC-RANK · 多路召回精排与 RRF 可解释依据 / Multi-track rerank & explainable RRF [上游数据 / Data source]：承接多路融合排序后的原子片段命中。 / Consumes RRF-ranked atomic span hits.
+- MC-HIT · 三模态命中证据卡与精准直达 / Multimodal hit cards & exact jump [触发目标 / Opens]：将去重聚合后的可读事件交给三模态证据卡片展示。 / Delivers merged readable events to multimodal hit cards.
+- MC-PICK · 大规模去重离群复核与多样性抽样 / Near-dedup, outliers & k-Center sampling [口径联动 / Related behavior]：合并后的事件直接作为语义画布去重与抽样单元。 / Supplies merged events as the unit for canvas dedup and sampling.
+
+### MC-HIT · 三模态命中证据卡与精准直达 / Multimodal hit cards & exact jump
+
+入口动作 / Entry action
+
+> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+
+
+视频卡底栏展示全片命中热区密度条并支持悬停扫帧，点击直达起点；3D 点云卡同屏展示主摄、微型 BEV 与急刹距离徽章直达 360° 精确帧；音频卡展示转写与声学双轨波形并提供仅听 5 秒，播放上下文不篡改已选边界。
+
+Video cards show heat-strip density with hover scrubbing to exact start time; 3D cards pair main camera, mini BEV and braking/distance badges into the 360 viewer; audio cards highlight speech and acoustic tracks with 5-second playback that never mutates selection.
+
+
+来源：合并事件锚点、预览句柄与实时权限复核；计算/判定：点卡片定位不自动勾选，音频单卡发声到界自动停，3D 超同步容差禁止叠加；异常/回退：缺失预览显示时间码与采样精度，绝不用默认示例帧顶替缺失客户帧。
+
+Source: merged event anchors, preview handles and live ACL checks. Rule: clicking inspects without checking, only one audio card plays at a time, and out-of-sync 3D refuses overlay. Fallback: show timecodes on missing previews and never substitute sample frames.
+
+**关联需求 / Related requirements**
+
+- MC-MERGE · 时间轴邻帧合并与重叠抑制 / Temporal merge & overlap NMS [上游数据 / Data source]：渲染聚合事件及其峰帧、子区间与 RRF 依据。 / Renders merged events with peak frames, sub-intervals and RRF reasons.
+- MC-PICK · 大规模去重离群复核与多样性抽样 / Near-dedup, outliers & k-Center sampling [触发目标 / Opens]：在复核证据后进入画布去重、离群核查与多样性抽样。 / Advances inspected hits into dedup, outlier review and diverse sampling.
+- MC-VIDEO · 视频切镜抽帧与裁片动作窗 / Video keyframes, crops & action clips [口径联动 / Related behavior]：点击视频热区按 GOP 精准解码至目标帧。 / Jumps from video heat strips to exact GOP-decoded target frames.
+
+### MC-PICK · 大规模去重离群复核与多样性抽样 / Near-dedup, outliers & k-Center sampling
+
+筛选与视图 / Filter or view
+
+> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+
+
+在语义画布按片段粒度投影，支持余弦滑块实时折叠近重复（代表与成员双向验证防连锁误删）、在原始向量空间标出前 1% 离群供人工复核绝不自动删，并按 k-Center 贪心算法在保簇覆盖与锁定项下完成配额抽样。
+
+Project MediaSpans in Semantic Canvas with a live cosine near-duplicate slider using bidirectional representative checks to prevent chaining, flag top 1% original-space outliers for review without auto-deletion, and run k-Center sampling preserving locks and cluster coverage.
+
+
+来源：当前查询快照的全精度原始向量与簇分配；计算/判定：锁项超预算立即阻断，预算不足以覆盖全部簇时显式列出未覆盖簇，固定随机种子可重算复现；异常/回退：不同向量空间严禁混投，冻结名单在索引更新后成员不变。
+
+Source: original-space embeddings and cluster assignments for the query snapshot. Rule: block if locked items exceed budget, list uncovered clusters explicitly and keep deterministic seeds. Fallback: never mix incompatible vector spaces and freeze picks across reindexing.
+
+**关联需求 / Related requirements**
+
+- MC-HIT · 三模态命中证据卡与精准直达 / Multimodal hit cards & exact jump [上游数据 / Data source]：承接用户在列表或画廊核查后的候选事件集。 / Receives curated event candidates after evidence inspection.
+- MC-SLICE · 非破坏切片入集与软引用派生 / Non-destructive slice to subset [触发目标 / Opens]：将固定好的代表片段送入切片入集草稿或预标注。 / Sends frozen representative slices to draft subset or pre-labeling.
+- MC-REF · 模式 A 零拷贝引用清单导出 / Mode A zero-copy manifest export [触发目标 / Opens]：将同一冻结名单直接交付为零拷贝引用清单。 / Exports the same frozen selection directly as a zero-copy manifest.
+
+### MC-SLICE · 非破坏切片入集与软引用派生 / Non-destructive slice to subset
+
+入口动作 / Entry action
+
+> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+
+
+选中片段后展开切片入集抽屉，核对片段数与父项数并可选代表帧快照或前后扩边保留片段，以软引用写入目标草稿子集。父样本原地保留绝不移动或删除，强制继承父源会话分组并实时提示跨划分泄漏风险。
+
+Open the Slice-to-subset drawer on selected hits to verify slice vs parent counts, choose representative frame or padded clip mode, and write soft references to a writable draft. Parents stay untouched while inheriting anti-leakage source groups.
+
+
+来源：稳定片段选区、目标草稿修订与并查集父源分组；计算/判定：音频禁用代表帧模式，3D 默认带同步传感器依赖，片首尾截边提前预告；异常/回退：目标为已发布只读版时要求指定新草稿，原件失权立即拒绝读取。
+
+Source: stable span selection, target draft revision and Union-Find source groups. Rule: disable frame snapshot for audio, include synced sensors for 3D and preview boundary clips. Fallback: published versions require a writable draft and revoked originals block reads.
+
+**关联需求 / Related requirements**
+
+- MC-PICK · 大规模去重离群复核与多样性抽样 / Near-dedup, outliers & k-Center sampling [上游数据 / Data source]：消费固定名单或多样性抽样产出的代表片段。 / Consumes frozen lists or k-Center sampled representative slices.
+- MC-TRAIN · 同源防泄漏门禁与训练补数闭环 / Anti-leakage gate & training replenishment [触发目标 / Opens]：将入集切片推进预标注、防泄漏核验与版本发布。 / Advances sliced drafts into pre-labeling, anti-leakage checks and release.
+- MC-EXPORT · 模式 B 物理实体切片与音频归零 / Mode B physical slice export & 0.0s rebase [口径联动 / Related behavior]：抽屉提供一键改为实体文件导出的旁路入口。 / Offers an explicit side switch to export physical files instead.
+
+### MC-REF · 模式 A 零拷贝引用清单导出 / Mode A zero-copy manifest export
+
+入口动作 / Entry action
+
+> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+
+
+当下游具备原桶读取权时，默认以模式 A 导出 Parquet、JSONL 或 Lance v2（.lance 目录）引用清单，包含原件地址、对象版本、片段区间、字节偏移、标注与父组血缘，零原片拷贝且支持 DataLoader 直接流读。
+
+When consumers can read source buckets, export Mode A reference manifests in Parquet, JSONL or Lance v2 (.lance directory) carrying parent URI, object version, span range, byte offsets, labels and lineage with zero media copying.
+
+
+来源：冻结片段名单、白名单字段与当前代次键 G；计算/判定：清单本身不授予原件访问权，严禁嵌入密钥或临时签名 URL，受数据集禁导开关全局约束；异常/回退：检测到签名凭据或禁导开启立即阻断，超大表转异步队列。
+
+Source: frozen slice list, field allowlist and key G. Rule: manifests never grant source access, strictly forbid embedded tokens or presigned URLs and obey forbidExport globally. Fallback: block on credential leaks or forbidExport; queue huge exports asynchronously.
+
+**关联需求 / Related requirements**
+
+- MC-PICK · 大规模去重离群复核与多样性抽样 / Near-dedup, outliers & k-Center sampling [上游数据 / Data source]：直接读取已固定的片段名单而不改动子集成员。 / Reads the frozen slice list without mutating subset membership.
+- MC-RECEIPT · 策展作业监控与失败分片单独重试 / Curation jobs & failed-slice retry [触发目标 / Opens]：生成可校验成员回执并在文件中心按权限领取。 / Produces verifiable export receipts in the Files center.
+- HX-GENERATE · 生成数据包并核验交付 / Build and verify the package [口径联动 / Related behavior]：复用平台统一导出门禁、字段白名单与审计链路。 / Reuses platform export gates, allowlists and audit trails.
+
+### MC-EXPORT · 模式 B 物理实体切片与音频归零 / Mode B physical slice export & 0.0s rebase
+
+入口动作 / Entry action
+
+> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+
+
+面向无原桶权限或需独立媒体文件的下游，提交模式 B 异步裁剪作业：支持前后扩边生成关键帧图、GOP 或帧精确 MP4、0.0s 归零并附 source_start_ms 映射的音频以及含 6 相机与标定的点云场景包。
+
+For recipients without bucket access, submit async Mode B slice rendering with custom padding: keyframes, GOP or frame-accurate MP4, 0.0s-rebased WAV/FLAC with source_start_ms mapping, or synced LiDAR + 6-cam + calibration bundles.
+
+
+来源：固定片段边界、裁剪策略、标定状态与转码配额；计算/判定：音频平移词时间戳而不擅改原转写真值，截断词标待复核，事前校验空间与转码额度；异常/回退：缺标定点云禁出伪同步包，配额不足阻断提交。
+
+Source: frozen slice ranges, cut policy, calibration status and transcode quota. Rule: rebase word times cleanly without altering transcript truth, flag clipped words and enforce quotas upfront. Fallback: reject uncalibrated 3D bundles and over-quota runs.
+
+**关联需求 / Related requirements**
+
+- MC-PICK · 大规模去重离群复核与多样性抽样 / Near-dedup, outliers & k-Center sampling [上游数据 / Data source]：承接确认需独立物理交付的片段选区。 / Takes curated selections requiring standalone media files.
+- MC-RECEIPT · 策展作业监控与失败分片单独重试 / Curation jobs & failed-slice retry [触发目标 / Opens]：进入全局任务队列生成逐片映射表与失败重试回执。 / Submits slice_export jobs with mapping.jsonl and partial-retry receipts.
+- HX-GENERATE · 生成数据包并核验交付 / Build and verify the package [口径联动 / Related behavior]：与平台导出禁令与文件中心生命周期策略保持一致。 / Follows global forbidExport and export file retention policies.
+
+### MC-RECEIPT · 策展作业监控与失败分片单独重试 / Curation jobs & failed-slice retry
+
+指标与展示 / Metric
+
+> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+
+
+在全局任务监控注册媒体探针、片段提取、特征索引、副本同步与实体切片五类策展作业。部分失败时可先下载已校验的成功产物与映射表，并仅对失败片段发起关联重试，保留原任务编号与审计追踪。
+
+Register five curation job types in Global Jobs: media_probe, span_extract, feature_index, index_sync and slice_export. On partial failure, verified outputs remain downloadable while retries reprocess only failed slices under a linked job ID.
+
+
+来源：全局任务尝试流与导出映射回执；计算/判定：按资产与轨道展示计划、完成、复用与失败数及单条错误码，取消操作释放预留配额并保留已校验分片；异常/回退：损坏源需换源重验，授权过期须恢复权限后再试。
+
+Source: global job attempts and export mapping receipts. Rule: track planned, done, reused and failed counts per asset/track; cancel releases reservations while keeping verified shards. Fallback: corrupt media needs source replacement and expired grants need re-auth.
+
+**关联需求 / Related requirements**
+
+- MC-REF · 模式 A 零拷贝引用清单导出 / Mode A zero-copy manifest export [上游数据 / Data source]：追踪异步零拷贝清单任务的执行与下载回执。 / Tracks async zero-copy manifest generation and download receipts.
+- MC-EXPORT · 模式 B 物理实体切片与音频归零 / Mode B physical slice export & 0.0s rebase [上游数据 / Data source]：承接物理切片作业的逐片成功状态与失败清单。 / Tracks per-slice completion and failure lists for Mode B exports.
+- JOB-DETAIL-01 · 任务详情抽屉 / Job details drawer [触发目标 / Opens]：复用全局任务详情抽屉查看单条失败原因与重试入口。 / Reuses the Global Jobs detail drawer for per-item diagnostics and retry.
+
+### MC-TRAIN · 同源防泄漏门禁与训练补数闭环 / Anti-leakage gate & training replenishment
+
+核心业务流 / Workflow
+
+> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+
+
+划分与训练前用并查集按父资产、会话分组、内容摘要与跨传感器派生将同源片段强绑入同一连通分量，硬阻断同源帧落入训练与测试两侧。测试错例仅作检索参考，另找异源难例补数发布后复测对比。
+
+Before splitting or training, Union-Find binds spans sharing parent assets, namespaced sessions, digests or cross-sensor derivations into one component, blocking cross-split leakage. Test errors serve only as search references to mine disjoint training examples.
+
+
+来源：全量片段血缘图、锁定测试分组与训练体检门禁；计算/判定：空会话键不错误归并，跨 train/test 冲突输出精确因果链并保持测试集只读；异常/回退：缺少父链标为未验证并阻断严格训练，待在草稿整组迁移后重验。
+
+Source: span provenance graph, locked test groups and training preflight gates. Rule: ignore empty session keys, print exact conflict chains and keep test splits read-only. Fallback: unverified origins block strict training until resolved in a new draft.
+
+**关联需求 / Related requirements**
+
+- MC-SLICE · 非破坏切片入集与软引用派生 / Non-destructive slice to subset [上游数据 / Data source]：承接写入草稿的策展切片与父源血缘分组。 / Receives drafted curation slices with inherited source groups.
+- TRN-REPAIR · 去补充训练样本 / Find more training examples [触发目标 / Opens]：衔接训练补数发布与前后可用样本对照流程。 / Connects directly into training replenishment and before/after diffs.
+- MC-QRY · 统一多模态混合查询与双粒度入口 / Unified multimodal query & dual granularity [触发目标 / Opens]：复测暴露的新错例回到混合检索作为参考输入。 / Feeds post-release evaluation errors back as new hybrid search references.
 
 ## 本体管理（48）
 
@@ -18928,7 +20659,7 @@ Remove unused definitions only. Toggle archive status for referenced ones, prese
 **关联需求 / Related requirements**
 
 
-## 模型广场（83）
+## 模型广场（113）
 
 ### SHL-NAV-03 · 进入精简模型广场 / Open the curated Model Hub
 
@@ -20475,6 +22206,7 @@ Validate media, field schema and parser version per task. If a capability is mis
 
 **关联需求 / Related requirements**
 
+- ART-PRE · 用于下次预标注 / Use for the next pre-labeling run [口径联动 / Related behavior]：已训练模型复用同一推理输出契约进入预标注。 / Trained models reuse the same inference output contract for pre-labeling.
 
 ### MDL-FAMILY-01 · 模型分类 / Model family
 
@@ -20595,7 +22327,640 @@ Store the list on the visual task revision. Revalidate mappings after changes an
 **关联需求 / Related requirements**
 
 
-## 集成管理（111）
+### ART-LIST · 已训练模型 / My Models
+
+筛选与视图 / Filter or view
+
+
+在模型广场按训练运行聚合本空间获准查看的模型产物，展开对照 A0 原生、A1 验收与 A2 转换修订及状态。
+
+View authorized trained artifacts grouped by run in Model Hub, expanding A0 native, A1 evaluated and A2 converted revisions.
+
+
+来源：不可变 ModelArtifactRevision 清单；计算/判定：URL 持久化 group=my-models 与 artifact 定位，入库不等于获准上线；异常/回退：无读权产物不展示（条款 1.2 / 3.1 / B05）。
+
+Source: immutable ModelArtifactRevision registry. Rule: persist group=my-models and artifact in URL; stored does not mean approved. Fallback: hide unauthorized items (Sec 1.2 / 3.1 / B05).
+
+**关联需求 / Related requirements**
+
+- TRN-GATE · 判断是否达标 / Read acceptance results [上游数据 / Data source]：承接固化入库的训练产物修订。 / Receives sealed artifacts from completed runs.
+- ART-PASSPORT · 查看模型血缘 / Trace an artifact [触发目标 / Opens]：打开指定修订的可复现血缘护照。 / Opens the reproducibility passport for a revision.
+- ART-REUSE · 把候选用于下一轮标注 / Use a candidate for labeling [口径联动 / Related behavior]：作为产物复用与交付的统一目录。 / Unified catalog for reuse and delivery.
+
+### ART-PASSPORT · 查看模型血缘 / Trace an artifact
+
+入口动作 / Entry action
+
+
+从任一产物修订回查可复现五元组：数据/划分摘要、基座与处理器、展开配方与种子、代码容器摘要、硬件拓扑与最佳步。
+
+Trace any artifact revision to its reproducibility quintuple: data/split digest, base/processor, expanded spec/seed, code/container digest, hardware and best step.
+
+
+来源：不可变 manifest 与血缘记录；计算/判定：免微调解码版明确标注基座+词表修订而非新权重，派生修订只引用不改写旧 manifest；异常/回退：缺任一报告位显示 null 与原因（条款 2.4 / 3.1）。
+
+Source: immutable manifest and lineage ledger. Rule: decode-only cites base + lexicon instead of new weights; derived revisions never overwrite old manifests. Fallback: missing reports show null + reason (Sec 2.4 / 3.1).
+
+**关联需求 / Related requirements**
+
+- ART-LIST · 已训练模型 / My Models [上游数据 / Data source]：从产物目录选择具体 A0/A1/A2 修订。 / Selected from the artifact revision list.
+- DEP-ACCEPT · 确认交付资格 / Approve a release candidate [触发目标 / Opens]：核对血缘与许可后进入交付审批。 / Supports lineage and license checks before approval.
+- ART-REUSE · 把候选用于下一轮标注 / Use a candidate for labeling [口径联动 / Related behavior]：确保所有线上与离线交付均可逆向溯源。 / Guarantees end-to-end lineage for every release.
+
+### ART-TRY · 单条试用 / Try one example
+
+入口动作 / Entry action
+
+
+在隔离沙箱输入单条受支持样本，按锁定契约核对输出原子、坐标/分值与耗时，不选数据集也不写回标注。
+
+Submit one supported example in an isolated sandbox to inspect canonical atoms and timing without selecting a dataset or writing labels.
+
+
+来源：当前修订锁定契约与预处理版本；计算/判定：未验收修订仅作内部诊断；异常/回退：不支持的输入类型或本地无权重修订显式说明原因（条款 1.2 / 3.1）。
+
+Source: pinned revision contract and preprocessing. Rule: unaccepted revisions are diagnostic only. Fallback: explain unsupported inputs or unsynced local weights (Sec 1.2 / 3.1).
+
+**关联需求 / Related requirements**
+
+- ART-LIST · 已训练模型 / My Models [上游数据 / Data source]：作用于选中的产物修订。 / Runs against the selected artifact revision.
+- ART-PRE · 用于下次预标注 / Use for the next pre-labeling run [触发目标 / Opens]：验证输出契约无误后可送入预标注。 / Validates output before pre-labeling handoff.
+- ART-REUSE · 把候选用于下一轮标注 / Use a candidate for labeling [口径联动 / Related behavior]：上线或批跑前做单样本肉眼抽验。 / Single-sample sanity check before batch or release.
+
+### ART-PRE · 用于下次预标注 / Use for the next pre-labeling run
+
+入口动作 / Entry action
+
+
+选择目标可写草稿数据集后，一次性预填固定的 serviceId、serviceRevision、artifactDigest、taskType 与 targetField 至预标注向导。
+
+After choosing a writable draft dataset, prefill a one-shot pinned serviceId, serviceRevision, artifactDigest, taskType and targetField into Pre-labeling.
+
+
+来源：已通过验收且可调用的固定服务修订；计算/判定：提交前重验修订、字段与本体，绝不静默跟随最新别名，刷新不二次弹开；异常/回退：向量/重排模型引导至索引配置（条款 1.2 / AD-A01 / AD-B05）。
+
+Source: approved callable service revision. Rule: re-verify revision, field and ontology on submit; never follow mutable aliases or reopen on refresh. Fallback: route embed/rerank to indexing (Sec 1.2 / AD-B05).
+
+**关联需求 / Related requirements**
+
+- MDL-CONTRACT-01 · 输入与输出 / Inputs and outputs [上游数据 / Data source]：沿用模型广场统一的输出契约校验。 / Uses Model Hub output contract validation.
+- PRE-ENVELOPE-01 · 结果信封与尝试键 / CanonicalEnvelope and attempts [触发目标 / Opens]：在目标草稿按固定修订写入独立预测层。 / Writes predictions to an isolated draft layer.
+- ART-REUSE · 把候选用于下一轮标注 / Use a candidate for labeling [口径联动 / Related behavior]：形成训练产物反哺下一轮数据标注的闭环。 / Feeds trained models back into the next labeling round.
+
+### DEP-LIST · 部署端点 / Deployments
+
+筛选与视图 / Filter or view
+
+
+在模型广场部署端点分组查看每个端点的稳定版、候选版、期望与网关实效流量权重及副本健康状态。
+
+Inspect each deployment’s stable and candidate revisions, desired vs gateway-active traffic weights and replica health in Model Hub.
+
+
+来源：控制面路由代次与网关回执；计算/判定：URL 持久化 group=deployments 与 deployment 定位，0% 流量就绪端点未接生产请求；异常/回退：迟到旧代回执不覆盖新代（条款 1.2 / 3.2 / B05）。
+
+Source: control-plane generation and gateway receipts. Rule: persist URL state; 0% ready endpoints take no live traffic. Fallback: stale generation receipts never overwrite newer state (Sec 1.2 / 3.2).
+
+**关联需求 / Related requirements**
+
+- DEP-CREATE · 创建托管服务 / Create a hosted service [上游数据 / Data source]：展示已创建的托管推理端点。 / Lists created managed inference endpoints.
+- DEP-CANARY · 逐步放量 / Ramp traffic [触发目标 / Opens]：进入指定端点的灰度放量与观测面板。 / Opens canary rollout and monitoring controls.
+- DEP-LIVE · 发布和恢复线上服务 / Release and restore service [口径联动 / Related behavior]：统一观测与管控所有在线推理端点。 / Central view for live serving governance.
+
+### DEP-ACCEPT · 确认交付资格 / Approve a release candidate
+
+入口动作 / Entry action
+
+> 关联核心业务流程图：`FLOW-14-MODEL-DEPLOY` · 图 14 · 模型交付与回流 / Fig 14 · Release and feedback
+
+
+核对冻结成绩单、再分发许可与目标硬件结果；原生版通过才可发起交付，转换变体须另过精度与压测门槛。
+
+Review frozen scores, license rights and target results. Native approval unlocks delivery; converted variants must also pass parity and load gates.
+
+
+来源：冻结验收报告与审计记录 AUD；计算/判定：审批仅绑定当前摘要，review 审质量、infra 批上线，批准不改变线上流量；异常/回退：证据变化自动失效（条款 1.3 / 3.1 / 3.2）。
+
+Source: frozen report and AUD ledger. Rule: approval binds one digest and never alters traffic. Fallback: changed evidence invalidates approval (Sec 1.3 / 3.1).
+
+**关联需求 / Related requirements**
+
+- TRN-GATE · 判断是否达标 / Read acceptance results [上游数据 / Data source]：承接全部硬门槛通过的候选成绩单。 / Receives passing acceptance verdicts.
+- DEP-CONVERT · 选择推理格式 / Choose a runtime format [触发目标 / Opens]：批准原生版后可进入推理格式转换与压测。 / Unlocks runtime conversion and benchmarking.
+- DEP-DELIVER · 选择线上或离线交付 / Choose a delivery path [口径联动 / Related behavior]：把质量放行与流量切换拆为两次独立授权。 / Separates quality sign-off from traffic rollout.
+
+### DEP-CONVERT · 选择推理格式 / Choose a runtime format
+
+表单配置 / Form field
+
+> 关联核心业务流程图：`FLOW-14-MODEL-DEPLOY` · 图 14 · 模型交付与回流 / Fig 14 · Release and feedback
+
+
+按模型架构与目标卡选择 ONNX、TensorRT FP16/INT8、CT2、FunASR、vLLM 或 TEI，并在转换后先做金样对拍。
+
+Pick compatible ONNX, TensorRT FP16/INT8, CT2, FunASR, vLLM or TEI targets and run golden parity checks.
+
+
+来源：已批准原生修订与目标机能力矩阵；计算/判定：INT8 校准仅从训练侧分层抽样且独立于测试，记录端到端 head 防二次 NMS；异常/回退：转换失败仅重试转换不重训（条款 3.1 / A12）。
+
+Source: approved native revision and capability matrix. Rule: draw INT8 calibration from train only and prevent double NMS. Fallback: conversion retry never retrains (Sec 3.1 / A12).
+
+**关联需求 / Related requirements**
+
+- DEP-ACCEPT · 确认交付资格 / Approve a release candidate [上游数据 / Data source]：仅基于已通过验收的原生修订派生变体。 / Derives variants only from accepted native builds.
+- DEP-BENCH · 在目标机压测 / Benchmark on target [触发目标 / Opens]：对拍通过后进入目标机同负载压测。 / Proceeds to same-load target benchmarking after parity.
+- DEP-DELIVER · 选择线上或离线交付 / Choose a delivery path [口径联动 / Related behavior]：将训练权重安全转换为高效推理引擎。 / Converts trained weights into verified engines.
+
+### DEP-BENCH · 在目标机压测 / Benchmark on target
+
+入口动作 / Entry action
+
+> 关联核心业务流程图：`FLOW-14-MODEL-DEPLOY` · 图 14 · 模型交付与回流 / Fig 14 · Release and feedback
+
+
+在锁定 GPU、驱动、预热 30 次与相同批量/并发清单下连续压测（≥60s 且 ≥500 次，重复 3 轮），单列冷启动。
+
+Benchmark on the target GPU with fixed drivers, 30 warmups and identical batch/concurrency (>=60s and >=500 calls x 3), reporting cold start separately.
+
+
+来源：目标机压测作业与负载清单；计算/判定：输出 P50/P95/P99、成功 QPS/FPS、显存峰值与错误率；异常/回退：预算耗尽或中断标不完整，不可作为发布凭证（条款 3.1 / 4.2）。
+
+Source: target load test and manifest. Rule: report P50/P95/P99, QPS/FPS, peak VRAM and errors. Fallback: interrupted runs stay incomplete and cannot certify release (Sec 3.1).
+
+**关联需求 / Related requirements**
+
+- TRN-SLO · 限定推理负载 / Specify serving load [上游数据 / Data source]：沿用配方锁定的线上负载与 P95 上限。 / Uses serving load and P95 cap from the spec.
+- DEP-DIFF · 比较速度和掉点 / Compare speed and quality [触发目标 / Opens]：将同负载结果送入原生与变体对比台。 / Feeds same-load measurements into variant comparison.
+- DEP-DELIVER · 选择线上或离线交付 / Choose a delivery path [口径联动 / Related behavior]：用实测性能而非估算指导变体选择。 / Grounds delivery choices in measured target performance.
+
+### DEP-DIFF · 比较速度和掉点 / Compare speed and quality
+
+指标与展示 / Metric
+
+
+以同负载原生版为参照并排比较加速比（原生P95/变体P95）、显存节省与统一方向的质量掉点 pp（如 0.812→0.805 掉 0.7 pp）。
+
+Compare speedup, VRAM savings and direction-aligned quality drop in pp against the native build under equal load (e.g. 0.812 to 0.805 = 0.7 pp loss).
+
+
+来源：原生与各转换变体的同负载压测与评估；计算/判定：高越好方向 +1、错误率方向 -1，先在验证集锁定唯一候选再揭盲 test；异常/回退：掉点超限即使更快也禁发布（条款 3.1 / AD-A02 / A12）。
+
+Source: same-load native and variant results. Rule: flip sign for lower-is-better metrics; lock candidate on validation before test. Fallback: quality breach blocks even faster builds (Sec 3.1 / A12).
+
+**关联需求 / Related requirements**
+
+- DEP-BENCH · 在目标机压测 / Benchmark on target [上游数据 / Data source]：消费同负载压测与质量评估数值。 / Consumes equal-load benchmark and quality scores.
+- DEP-CREATE · 创建托管服务 / Create a hosted service [触发目标 / Opens]：选定合格变体创建托管在线服务。 / Deploys a passing variant to managed hosting.
+- DEP-PACK · 制作离线包 / Build an offline bundle [触发目标 / Opens]：选定合格变体制作私有化离线交付包。 / Packages a passing variant into an offline bundle.
+- DEP-DELIVER · 选择线上或离线交付 / Choose a delivery path [口径联动 / Related behavior]：作为托管与离线两条交付路径的共同决策台。 / Shared decision gate for hosted and offline paths.
+
+### DEP-CREATE · 创建托管服务 / Create a hosted service
+
+入口动作 / Entry action
+
+
+在获准云端或自有集群部署已批准修订，通过 /livez 与 /readyz 最小样例探针后以 0% 生产流量就绪。
+
+Deploy an approved revision to an authorized cluster, pass /livez and /readyz probes, and start at 0% production traffic.
+
+
+来源：已批准产物修订与服务算力目标；计算/判定：首次发布无旧版时用测试应用白名单验证后再开放，本地无权重运行禁用托管；异常/回退：探针失败不接入流量（条款 3.2 / A10）。
+
+Source: approved artifact and serving target. Rule: first releases verify via test whitelist before opening; local metrics-only runs cannot host. Fallback: failed probe takes zero traffic (Sec 3.2 / A10).
+
+**关联需求 / Related requirements**
+
+- DEP-DIFF · 比较速度和掉点 / Compare speed and quality [上游数据 / Data source]：承接通过质量与性能门槛的变体修订。 / Deploys a variant that passed quality and speed gates.
+- DEP-CANARY · 逐步放量 / Ramp traffic [触发目标 / Opens]：探针就绪后进入分档灰度切流。 / Advances a ready endpoint into canary ramp.
+- DEP-LIVE · 发布和恢复线上服务 / Release and restore service [口径联动 / Related behavior]：坚持零流量预热验证的上线安全原则。 / Enforces zero-traffic warm-up before live exposure.
+
+### DEP-BATCH · 合并推理请求 / Batch inference requests
+
+表单配置 / Form field
+
+
+设置动态批最大批量（默认 8）、最长等待微秒（2000 μs）与队列上限（128），并配置逐请求解码内存准入防 OOM。
+
+Configure dynamic max batch (default 8), queue delay (2000 us), queue limit (128) and per-request decoded memory admission caps.
+
+
+来源：后端批处理与网关资源准入配置；计算/判定：vLLM 用连续批不叠外层等待，不同工作空间隔离域与有状态会话不混批；异常/回退：超单请求内存或 120s 音频返 413 导 202 批作业（条款 3.2 / AD-A10）。
+
+Source: backend batcher and admission limits. Rule: never double-batch vLLM or mix stateful/cross-workspace sessions. Fallback: oversized payloads return 413 pointing to 202 batch (Sec 3.2 / AD-A10).
+
+**关联需求 / Related requirements**
+
+- DEP-CREATE · 创建托管服务 / Create a hosted service [上游数据 / Data source]：在创建或更新端点时配置批处理策略。 / Configured when creating or updating a deployment.
+- DEP-SCALE · 空闲缩容 / Scale idle replicas [触发目标 / Opens]：结合吞吐目标设置副本扩缩容边界。 / Pairs batching with replica scaling bounds.
+- DEP-LIVE · 发布和恢复线上服务 / Release and restore service [口径联动 / Related behavior]：在吞吐、尾延迟与防 OOM 之间守住红线。 / Balances throughput, tail latency and OOM defense.
+
+### DEP-SCALE · 空闲缩容 / Scale idle replicas
+
+表单配置 / Form field
+
+
+配置最少与最多副本（默认 1 至 4）及 K8s preStop 排空宽限期，控制弹性伸缩与平滑下线。
+
+Set min/max replicas (default 1–4) and K8s preStop draining grace period for smooth scaling and shutdown.
+
+
+来源：端点扩缩容与生命周期配置；计算/判定：仅连续 10 分钟空闲且允许冷启动时可缩至 0，preStop 先撤 readiness 再排空在途请求；异常/回退：实时 SLA 或保温回滚窗口禁缩零（条款 3.2 / AD-A12）。
+
+Source: scaling and lifecycle config. Rule: scale-to-zero requires 10m idle and cold-start opt-in; preStop drains before exit. Fallback: warm rollback windows forbid zero replicas (Sec 3.2 / AD-A12).
+
+**关联需求 / Related requirements**
+
+- DEP-BATCH · 合并推理请求 / Batch inference requests [上游数据 / Data source]：结合批队列与并发阈值触发扩容。 / Scales based on batch queue and concurrency.
+- DEP-ROLLBACK · 回滚稳定版 / Roll back to stable [触发目标 / Opens]：在回滚窗口内保持热备副本以便秒级恢复。 / Keeps warm stable replicas during rollback windows.
+- DEP-LIVE · 发布和恢复线上服务 / Release and restore service [口径联动 / Related behavior]：保障无损排空与弹性成本平衡。 / Protects zero-drop draining and scaling efficiency.
+
+### DEP-KEY · 管理调用密钥 / Manage API keys
+
+入口动作 / Entry action
+
+
+为指定应用与端点签发带到期日的密钥（明文仅创建时展示一次），支持零停机双 Key 并存轮换与独立撤销旧 Key。
+
+Issue expiring per-app endpoint keys (plaintext shown once), supporting zero-downtime dual-key rotation and independent old-key revocation.
+
+
+来源：ApiApplication 与 CredentialVersion；计算/判定：日志仅留版本与尾号，401 鉴权错与 429 限流严格分离；异常/回退：轮换先验新 Key 生效再撤旧 Key，严禁把真实密钥写入示例（条款 3.2 / AD-A13 / A13）。
+
+Source: ApiApplication and CredentialVersion. Rule: log only version and tail; separate 401 auth from 429 throttle. Fallback: verify new key before revoking old; never embed secrets (Sec 3.2 / AD-A13).
+
+**关联需求 / Related requirements**
+
+- DEP-CREATE · 创建托管服务 / Create a hosted service [上游数据 / Data source]：绑定到具体托管端点的 infer 权限。 / Scoped to infer permission on one deployment.
+- DEP-LIMIT · 限制请求速率 / Limit request rates [触发目标 / Opens]：为每个应用密钥配置独立速率与并发上限。 / Sets per-key rate and concurrency limits.
+- DEP-COPY · 复制调用示例 / Copy an example [触发目标 / Opens]：调用示例始终以环境变量占位引用密钥。 / Examples reference keys via environment variables only.
+- DEP-LIVE · 发布和恢复线上服务 / Release and restore service [口径联动 / Related behavior]：实现零停机凭据轮换与最小权限隔离。 / Enables zero-downtime rotation and least privilege.
+
+### DEP-LIMIT · 限制请求速率 / Limit request rates
+
+表单配置 / Form field
+
+
+同时配置应用级与端点级令牌桶（默认 10 req/s、burst 20、并发 8），按更严上限执行并暴露 Prometheus /metrics。
+
+Enforce dual app and endpoint token buckets (default 10 req/s, burst 20, concurrency 8) using the stricter limit, exporting Prometheus /metrics.
+
+
+来源：网关限流策略与指标契约；计算/判定：同键幂等以 (workspace, app, deployment, idempotency_key, request_digest) 锁修订与版本；异常/回退：超限返 429 并附 Retry-After（条款 3.2 / AD-A11 / A13）。
+
+Source: gateway limiter and metrics contract. Rule: lock route revision via composite idempotency key. Fallback: return 429 with Retry-After on throttle (Sec 3.2 / AD-A11 / A13).
+
+**关联需求 / Related requirements**
+
+- DEP-KEY · 管理调用密钥 / Manage API keys [上游数据 / Data source]：作用于已签发的调用应用凭据。 / Applies to issued application credentials.
+- DEP-CANARY · 逐步放量 / Ramp traffic [触发目标 / Opens]：在限流保护下观测灰度延迟与错误率。 / Protects endpoints during canary traffic ramp.
+- DEP-LIVE · 发布和恢复线上服务 / Release and restore service [口径联动 / Related behavior]：防止突发流量击穿在线推理集群。 / Shields serving clusters from burst overload.
+
+### DEP-CANARY · 逐步放量 / Ramp traffic
+
+入口动作 / Entry action
+
+> 关联核心业务流程图：`FLOW-14-MODEL-DEPLOY` · 图 14 · 模型交付与回流 / Fig 14 · Release and feedback
+
+
+按 0% → 10% → 50% → 100% 稳定分桶灰度放量；每档至少观察 15 分钟且收到 1000 个候选请求，缺任一条件则保持当前比例。
+
+Ramp traffic 0% -> 10% -> 50% -> 100% with sticky bucketing. Each stage requires >=15 minutes AND >=1000 candidate requests; missing either holds the current share.
+
+
+来源：网关实效流量与 1 分钟观测窗；计算/判定：达标后须由 infra 人工提升，连续两个 ≥100 请求窗口超红线触发事前授权自动回滚；异常/回退：无真值时不展示线上准确率（条款 3.2 / AD-A12 / A14）。
+
+Source: gateway active traffic and 1-min windows. Rule: infra promotes manually; two >=100-req breaching windows trigger pre-authorized rollback. Fallback: never fabricate live accuracy without labels (Sec 3.2 / A14).
+
+**关联需求 / Related requirements**
+
+- DEP-CREATE · 创建托管服务 / Create a hosted service [上游数据 / Data source]：从零流量探针就绪状态启动灰度。 / Starts from a zero-traffic probed deployment.
+- DEP-ROLLBACK · 回滚稳定版 / Roll back to stable [触发目标 / Opens]：超限或异常时切回热备稳定版并核验代次。 / Rolls back to warm stable revision on breach.
+- DEP-SAMPLE · 筛选线上难例 / Sample production cases [触发目标 / Opens]：达标放量后可按授权启用难例回流采样。 / Enables authorized feedback sampling after rollout.
+- DEP-LIVE · 发布和恢复线上服务 / Release and restore service [口径联动 / Related behavior]：防止低流量误放量与无门禁全量切换。 / Prevents premature promotion under low volume.
+
+### DEP-ROLLBACK · 回滚稳定版 / Roll back to stable
+
+入口动作 / Entry action
+
+
+按发布前由 infra 事前签署的回滚授权范围，通过 CAS 递增路由代次切回热备稳定版与配套索引，在途请求按原版排空。
+
+Restore the warm stable revision and paired index under pre-signed infra rollback authorization via CAS generation bump while draining in-flight calls.
+
+
+来源：事前签署的 rollback_authorization 与网关读回；计算/判定：须核验网关实效代次与探针通过才标恢复成功；异常/回退：确认失败显“回滚未完成”及当前分配并给暂停入口（条款 3.2 / AD-A12 / A14）。
+
+Source: pre-signed rollback_authorization and gateway readback. Rule: confirm active generation and probe pass. Fallback: show rollback incomplete with current split and suspend option (Sec 3.2 / AD-A12).
+
+**关联需求 / Related requirements**
+
+- DEP-CANARY · 逐步放量 / Ramp traffic [上游数据 / Data source]：承接自动熔断或人工紧急回滚触发。 / Triggered by auto-rollback breach or manual click.
+- DEP-SUSPEND · 暂停接入 / Suspend traffic [触发目标 / Opens]：回滚未完成时可立即暂停新流量接入。 / Suspends traffic if rollback cannot complete.
+- DEP-LIVE · 发布和恢复线上服务 / Release and restore service [口径联动 / Related behavior]：确保每次上线都具备经验证的撤回路径。 / Guarantees a verified undo path for every release.
+
+### DEP-SUSPEND · 暂停接入 / Suspend traffic
+
+入口动作 / Entry action
+
+
+先停止接收新请求并经 preStop 排空在途请求，同步暂停关联线上采样规则；恢复前须先过健康探针再回 0% 流量。
+
+Stop new requests, drain in-flight calls via preStop and pause linked sampling rules. Resuming probes health first and returns to 0% traffic.
+
+
+来源：端点控制面代次与采样规则状态；计算/判定：恢复不得跳过探针直接放量，采样恢复另须重验目标草稿与权限；异常/回退：非 infra 角色禁用（条款 3.2）。
+
+Source: deployment generation and sampling state. Rule: resume never skips probing to live traffic; sampling rechecks draft/grants. Fallback: requires infra permission (Sec 3.2).
+
+**关联需求 / Related requirements**
+
+- DEP-ROLLBACK · 回滚稳定版 / Roll back to stable [上游数据 / Data source]：作为回滚失败或紧急止血的保护开关。 / Safety switch when rollback fails or incidents occur.
+- DEP-LIST · 部署端点 / Deployments [触发目标 / Opens]：在端点目录反映已暂停与排空状态。 / Reflects suspended and drained state in the catalog.
+- DEP-LIVE · 发布和恢复线上服务 / Release and restore service [口径联动 / Related behavior]：提供独立于回滚的线上止血能力。 / Provides emergency traffic isolation separate from rollback.
+
+### DEP-SAMPLE · 筛选线上难例 / Sample production cases
+
+表单配置 / Form field
+
+> 关联核心业务流程图：`FLOW-14-MODEL-DEPLOY` · 图 14 · 模型交付与回流 / Fig 14 · Release and feedback
+
+
+默认关闭；开启后可按随机比例（hash64 稳定抽样）、低置信度（严格小于阈值，如 0.649 触发而 0.65 不触发）或两者并集去重采样。
+
+Disabled by default. Select random hash64 share, low calibrated score (strictly < threshold: 0.649 triggers, 0.65 does not) or their deduplicated union.
+
+
+来源：成功推理响应与校准分数；计算/判定：未校准分数或空框禁开低分条件，CER/排序分不作置信度，每日上限默认 1000 条；异常/回退：队列满丢采样不阻塞在线响应（条款 3.2 / A15）。
+
+Source: ok inference outputs and calibrated scores. Rule: disable low-score on uncalibrated/empty predictions; cap 1000/day. Fallback: drop sampling when full without blocking inference (Sec 3.2 / A15).
+
+**关联需求 / Related requirements**
+
+- DEP-CANARY · 逐步放量 / Ramp traffic [上游数据 / Data source]：从获准在线端点的推理流中筛选难例。 / Samples hard cases from live authorized traffic.
+- DEP-DEST · 选择回流草稿 / Choose a feedback draft [触发目标 / Opens]：指定脱敏策略与锁定的目标草稿版本。 / Configures redaction and destination draft lock.
+- DEP-FEEDBACK · 把线上难例送回草稿 / Return difficult cases to a draft [口径联动 / Related behavior]：把线上真实长尾错误安全送回数据治理。 / Feeds real production edge cases back safely.
+
+### DEP-DEST · 选择回流草稿 / Choose a feedback draft
+
+表单配置 / Form field
+
+
+锁定目标数据集、子集、可写草稿修订与脱敏策略；域内脱敏通过才按 (deployment, request, input, destination) 去重写入待复核队列。
+
+Pin target dataset, subset, writable draft revision and redaction policy; write deduplicated redacted samples to human review only.
+
+
+来源：目标草稿 CAS 修订与合规授权；计算/判定：草稿另行发布、修订漂移或撤权立即自动暂停规则，不自动换草稿；异常/回退：脱敏失败丢弃不落库，预测绝不直接转真值（条款 3.2 / A15）。
+
+Source: draft CAS revision and consent grants. Rule: draft publish or drift auto-pauses the rule without switching drafts. Fallback: failed redaction drops; predictions never become truth (Sec 3.2 / A15).
+
+**关联需求 / Related requirements**
+
+- DEP-SAMPLE · 筛选线上难例 / Sample production cases [上游数据 / Data source]：承接命中采样条件的候选请求。 / Receives sampled production requests.
+- DEP-FEEDBACK · 把线上难例送回草稿 / Return difficult cases to a draft [口径联动 / Related behavior]：守住草稿隔离、脱敏与人工复核三条红线。 / Enforces draft lock, redaction and human review.
+
+### DEP-PACK · 制作离线包 / Build an offline bundle
+
+入口动作 / Entry action
+
+> 关联核心业务流程图：`FLOW-14-MODEL-DEPLOY` · 图 14 · 模型交付与回流 / Fig 14 · Release and feedback
+
+
+按目标机 CPU 架构、GPU 型号与编排方式（Compose/Helm）制作最小运行时离线包，拆分为 Base Runtime + Model Delta 并支持 2 GiB 分卷校验。
+
+Build a minimal air-gapped bundle for target CPU/GPU and Compose/Helm, split into Base Runtime + Model Delta with 2 GiB resumable chunks.
+
+
+来源：已批准变体与硬件兼容矩阵；计算/判定：区分 prebuilt、rebuild_offline（跨 SM 带 ONNX + 签名 trtexec builder）与 verified_fallback，普通 initContainer 不配 startupProbe；异常/回退：无再分发许可阻断出包（条款 3.3 / AD-A13）。
+
+Source: approved variant and hardware matrix. Rule: classify prebuilt, rebuild_offline (ONNX + signed trtexec) or verified_fallback; no startupProbe on standard initContainers. Fallback: block non-redistributable weights (Sec 3.3 / AD-A13).
+
+**关联需求 / Related requirements**
+
+- DEP-DIFF · 比较速度和掉点 / Compare speed and quality [上游数据 / Data source]：选取达标的产物修订发起离线打包。 / Packages a passing variant for offline delivery.
+- DEP-VERIFY · 核验交付环境 / Verify the installation [触发目标 / Opens]：核对生成的清单摘要、许可与跨 SM 重建材料。 / Proceeds to manifest, license and hardware checks.
+- DEP-AIRGAP · 交付到断网环境 / Deliver to an isolated site [口径联动 / Related behavior]：实现周更增量交付与跨架构断网重建。 / Enables delta updates and cross-SM air-gap builds.
+
+### DEP-VERIFY · 核验交付环境 / Verify the installation
+
+入口动作 / Entry action
+
+
+解压前由可信安装器按序核验归档签名与 SHA256SUMS（退出码 10）、本地授权与到期（11）、SM 架构与显存（12）及镜像 ID（13）。
+
+Verify archive signature and SHA256SUMS (exit 10), local license (11), GPU SM/VRAM (12) and image IDs (13) before starting services.
+
+
+来源：包内清单、签名授权与目标机硬件探针；计算/判定：拒绝路径穿越、软链与多余缺失文件；异常/回退：任一核验非零即中止，旧服务完全不动（条款 3.3 / A16）。
+
+Source: signed manifest, entitlement and host probes. Rule: reject path traversal, symlinks or missing files. Fallback: any non-zero exit leaves prior service untouched (Sec 3.3 / A16).
+
+**关联需求 / Related requirements**
+
+- DEP-PACK · 制作离线包 / Build an offline bundle [上游数据 / Data source]：读取离线包清单、校验表与硬件要求。 / Reads bundle manifest, checksums and hardware profile.
+- DEP-DOWNLOAD · 下载交付包 / Download the bundle [触发目标 / Opens]：核验就绪后凭有效导出与基础设施权限下载。 / Unlocks authorized download once ready.
+- DEP-AIRGAP · 交付到断网环境 / Deliver to an isolated site [口径联动 / Related behavior]：把离线包故障拦截在启动替换之前。 / Catches air-gap defects before replacing live services.
+
+### DEP-DOWNLOAD · 下载交付包 / Download the bundle
+
+入口动作 / Entry action
+
+
+下载前核对目标硬件、分卷大小与整包 SHA-256 摘要，并支持 2 GiB 分卷断点续传；仅签发单次短时地址。
+
+Confirm target profile, split sizes and archive SHA-256 before downloading via 2 GiB resumable chunks and single-use short links.
+
+
+来源：已校验就绪的 OnPremBundle 归档；计算/判定：每次下载重新校验 infra+export 权限与授权有效期；异常/回退：仅 Viewer export 权阻断，过期链接不可复用且不能取他版（条款 1.3 / 3.3）。
+
+Source: verified OnPremBundle archive. Rule: recheck infra+export rights and license on every download. Fallback: block Viewer-only export; expired links cannot fetch another revision (Sec 1.3 / 3.3).
+
+**关联需求 / Related requirements**
+
+- DEP-VERIFY · 核验交付环境 / Verify the installation [上游数据 / Data source]：确认归档摘要与校验状态就绪。 / Requires verified ready archive digests.
+- DEP-INSTALL · 断网启动 / Start without internet [触发目标 / Opens]：在断网目标机按安装步骤导入并启动。 / Hands off to air-gapped installation steps.
+- DEP-AIRGAP · 交付到断网环境 / Deliver to an isolated site [口径联动 / Related behavior]：确保离线资产受控分发且可续传核对。 / Ensures controlled, resumable offline transfer.
+
+### DEP-INSTALL · 断网启动 / Start without internet
+
+入口动作 / Entry action
+
+> 关联核心业务流程图：`FLOW-14-MODEL-DEPLOY` · 图 14 · 模型交付与回流 / Fig 14 · Release and feedback
+
+
+在无公网机器执行 ./install.sh --offline --compose 或 --helm 导入镜像（pull_policy: never、禁外连遥测），跨 SM 先构建引擎再启服务。
+
+Run ./install.sh --offline --compose or --helm with pull_policy: never and zero egress; rebuild cross-SM engines before starting services.
+
+
+来源：离线包脚本、镜像归档与本地 Helm Chart；计算/判定：仅网关暴露 TLS 并生成本地首密钥，服务探针失败返退出码 14；异常/回退：预装依赖须含已验镜像，失败自动回退旧栈（条款 3.3 / AD-A13 / A16）。
+
+Source: bundled scripts, image tars and offline Helm charts. Rule: gateway TLS only; health failure exits 14. Fallback: rollback to previous signed stack on failure (Sec 3.3 / A16).
+
+**关联需求 / Related requirements**
+
+- DEP-DOWNLOAD · 下载交付包 / Download the bundle [上游数据 / Data source]：承接经摘要校验的离线归档。 / Consumes the digest-verified offline archive.
+- DEP-SITE · 核对现场回执 / Review site evidence [触发目标 / Opens]：启动后执行本地健康检查与压测生成回执。 / Proceeds to site health and benchmark receipt.
+- DEP-AIRGAP · 交付到断网环境 / Deliver to an isolated site [口径联动 / Related behavior]：保证全程零公网拉取与安全回退。 / Guarantees zero internet fetches and safe rollback.
+
+### DEP-SITE · 核对现场回执 / Review site evidence
+
+指标与展示 / Metric
+
+
+导入客户断网机运行 ./health.sh 与 ./bench.sh 产出的签名现场回执，核对实际版本、P95 延迟、QPS 与无外连记录。
+
+Import the signed site receipt from ./health.sh and ./bench.sh to verify deployed version, P95 latency, QPS and zero-egress proof.
+
+
+来源：客户机签名 JSON 回执；计算/判定：严格核对回执签名与本包 manifest_digest 一致才标已现场核验；异常/回退：已下载未回执保持等待核验，错包回执拒收且压测失败返 15（条款 3.3 / AD-A13 / A16）。
+
+Source: signed customer site JSON receipt. Rule: require valid signature matching manifest_digest. Fallback: downloaded bundles stay pending; wrong-digest receipts reject and bench failure exits 15 (Sec 3.3 / A16).
+
+**关联需求 / Related requirements**
+
+- DEP-INSTALL · 断网启动 / Start without internet [上游数据 / Data source]：承接断网启动后的本地健康与压测产出。 / Collects evidence from offline startup and bench.
+- ART-PASSPORT · 查看模型血缘 / Trace an artifact [触发目标 / Opens]：把现场回执关联回产物血缘档案。 / Links verified site receipts back to artifact lineage.
+- DEP-AIRGAP · 交付到断网环境 / Deliver to an isolated site [口径联动 / Related behavior]：杜绝把包已下载误报为客户机已上线。 / Prevents equating bundle download with live operation.
+
+### DEP-COPY · 复制调用示例 / Copy an example
+
+入口动作 / Entry action
+
+
+在 curl、Python SDK 与 Docker Compose 三页签复制当前端点或离线包的验证示例，密钥一律以环境变量占位表示。
+
+Copy verified curl, Python SDK or Docker Compose snippets for this endpoint or bundle, with secrets represented strictly as environment variables.
+
+
+来源：当前端点契约地址或离线包文件名；计算/判定：图标变对勾仅确认文本复制而非调用成功，未验证的 SDK 模板禁止解锁复制；异常/回退：剪贴板受限时自动选中文本供手动复制（条款 4.2 / A17）。
+
+Source: active endpoint contract or bundle filenames. Rule: checkmark confirms copy only; unverified SDK snippets stay locked. Fallback: auto-select text if clipboard fails (Sec 4.2 / A17).
+
+**关联需求 / Related requirements**
+
+- DEP-KEY · 管理调用密钥 / Manage API keys [上游数据 / Data source]：用环境变量占位引用调用密钥，绝不内联明文。 / Uses env var placeholders instead of inline secrets.
+- DEP-LIVE · 发布和恢复线上服务 / Release and restore service [口径联动 / Related behavior]：服务于在线端点调用接入。 / Supports managed API client integration.
+- DEP-AIRGAP · 交付到断网环境 / Deliver to an isolated site [口径联动 / Related behavior]：同样提供私有离线包的安装启动命令。 / Also supplies air-gapped install commands.
+
+### ART-REUSE · 把候选用于下一轮标注 / Use a candidate for labeling
+
+核心业务流 / Workflow
+
+
+在已训练模型目录核对产物血缘护照、冻结成绩单并做单条沙箱试用；选择已批准且可调用的固定服务修订带入可写草稿数据集发起预标注。
+
+Inspect artifact lineage and frozen scores in My Models, run a single-sample trial, and carry an approved fixed service revision to a writable draft for pre-labeling.
+
+
+预标注结果写入独立预测层绝不改写原标注或空间默认模型，须人工复核并发布新版后才可作为下一轮训练真值；向量与重排模型转入检索配置。
+
+Predictions land in an isolated layer without altering workspace defaults and need human review before retraining; embed/rerank models route to retrieval config.
+
+**关联需求 / Related requirements**
+
+- ART-LIST · 已训练模型 / My Models [触发目标 / Opens]：浏览本空间可见的训练产物修订。 / Browses visible trained artifact revisions.
+- ART-PASSPORT · 查看模型血缘 / Trace an artifact [触发目标 / Opens]：核对五元组血缘与评估摘要。 / Inspects quintuple lineage and report digests.
+- ART-TRY · 单条试用 / Try one example [触发目标 / Opens]：在隔离沙箱单条试用验证契约。 / Tests one example in an isolated sandbox.
+- ART-PRE · 用于下次预标注 / Use for the next pre-labeling run [触发目标 / Opens]：按固定修订一次性预填至批量预标注。 / Prefills one-shot pinned revision into Pre-labeling.
+- PRE-ENVELOPE-01 · 结果信封与尝试键 / CanonicalEnvelope and attempts [触发目标 / Opens]：查看写入独立预测层的统一信封契约。 / Links to the canonical prediction envelope contract.
+
+### DEP-DELIVER · 选择线上或离线交付 / Choose a delivery path
+
+核心业务流 / Workflow
+
+> 关联核心业务流程图：`FLOW-14-MODEL-DEPLOY` · 图 14 · 模型交付与回流 / Fig 14 · Release and feedback
+
+
+从验收通过的原生模型出发，经转换对拍与目标机同负载压测比较加速比、显存节省与质量掉点 pp，淘汰掉点超限变体。
+
+Start from an approved native build, run conversion parity and equal-load target benchmarks, compare speedup, VRAM and quality drop, and reject breaching builds.
+
+
+达标变体可分别进入托管 API（零流量探针→灰度放量）或私有离线包（签包→断网核验→现场回执），两条交付路径各自保留独立回执。
+
+Passing variants can proceed to Managed API (zero-traffic probe -> canary) or Air-Gapped Bundle (signed pack -> site verify -> receipt) with independent receipts.
+
+
+边界：原生与转换版分开审批；制包完成不等于上线；未达质量门槛即使更快也禁发布（条款 3.1–3.3 / 图 14）。
+
+Boundaries: approve native and converted builds separately; bundle build does not mean live; quality breaches block even faster builds (Sec 3.1–3.3 / Fig 14).
+
+**关联需求 / Related requirements**
+
+- DEP-ACCEPT · 确认交付资格 / Approve a release candidate [触发目标 / Opens]：核对冻结成绩与许可确认交付资格。 / Approves release eligibility for a digest.
+- DEP-CONVERT · 选择推理格式 / Choose a runtime format [触发目标 / Opens]：选择兼容推理引擎并执行对拍。 / Converts and runs parity against native outputs.
+- DEP-BENCH · 在目标机压测 / Benchmark on target [触发目标 / Opens]：在目标设备按锁定负载清单压测。 / Benchmarks on target hardware under fixed load.
+- DEP-DIFF · 比较速度和掉点 / Compare speed and quality [触发目标 / Opens]：并排对照加速比、显存与质量掉点。 / Compares speedup, memory and quality loss.
+- DEP-LIVE · 发布和恢复线上服务 / Release and restore service [触发目标 / Opens]：进入托管在线服务与灰度发布流程。 / Proceeds to managed API rollout workflow.
+- DEP-AIRGAP · 交付到断网环境 / Deliver to an isolated site [触发目标 / Opens]：进入私有化断网离线包交付流程。 / Proceeds to air-gapped offline bundle workflow.
+
+### DEP-LIVE · 发布和恢复线上服务 / Release and restore service
+
+核心业务流 / Workflow
+
+
+托管服务先以 0% 流量通过契约与健康探针，配好动态批、防 OOM 准入、双 Key 轮换与限流；再按 ≥15 分钟且 ≥1000 请求双门槛由 infra 逐步推进 10%→50%→100%。
+
+Probe hosted endpoints at 0% traffic with batching, OOM admission, dual-key rotation and rate limits, then advance 10%->50%->100% under >=15m and >=1000 req gates.
+
+
+连续两窗口超限或契约错按事前签署授权自动回滚热备稳定版并核验网关代次，回滚未完成可立即暂停接入并排空在途请求。
+
+Two breaching windows or contract errors trigger pre-authorized rollback to warm stable replicas verified via gateway generation; suspend drains traffic if needed.
+
+**关联需求 / Related requirements**
+
+- DEP-LIST · 部署端点 / Deployments [触发目标 / Opens]：总览各端点的稳定版、候选与实效权重。 / Monitors live endpoints and active weights.
+- DEP-CREATE · 创建托管服务 / Create a hosted service [触发目标 / Opens]：零流量预热并验证端点健康探针。 / Creates and probes a zero-traffic endpoint.
+- DEP-CANARY · 逐步放量 / Ramp traffic [触发目标 / Opens]：按双门槛推进分档灰度放量。 / Ramps canary weights under dual gates.
+- DEP-ROLLBACK · 回滚稳定版 / Roll back to stable [触发目标 / Opens]：按事前授权回滚稳定版并核验代次。 / Restores stable revision and checks gateway generation.
+- DEP-SUSPEND · 暂停接入 / Suspend traffic [触发目标 / Opens]：紧急暂停新流量并平滑排空在途请求。 / Suspends traffic and drains in-flight requests.
+- DEP-FEEDBACK · 把线上难例送回草稿 / Return difficult cases to a draft [触发目标 / Opens]：上线稳定后按授权接入难例回流采样。 / Enables authorized production feedback sampling.
+
+### DEP-FEEDBACK · 把线上难例送回草稿 / Return difficult cases to a draft
+
+核心业务流 / Workflow
+
+
+管理员显式开启回流规则，按随机、校准低分（严格小于阈值如 0.649<0.65）或并集去重采样，经域内脱敏后写入锁定的目标草稿待人工复核。
+
+Admins opt in to random, low calibrated score (strictly < threshold, e.g. 0.649<0.65) or union sampling, writing redacted deduplicated items to a locked draft for review.
+
+
+脱敏失败直接丢弃不落库，目标草稿另行发布或权限变更立即自动暂停规则；线上预测须人工修正并发布新版后才可参与下一轮训练。
+
+Failed redaction drops safely and draft publication auto-pauses the rule; live outputs require human review and a new release before retraining.
+
+**关联需求 / Related requirements**
+
+- DEP-SAMPLE · 筛选线上难例 / Sample production cases [触发目标 / Opens]：配置采样模式、校准低分阈值与日上限。 / Configures mode, calibrated cutoff and daily cap.
+- DEP-DEST · 选择回流草稿 / Choose a feedback draft [触发目标 / Opens]：锁定目标草稿修订与域内脱敏策略。 / Pins destination draft revision and redaction policy.
+- TRN-BOOK · 把评估短板带回数据集 / Bring a regression back to data [触发目标 / Opens]：人工复核发布后开启下一轮闭环改进。 / Starts the next improvement cycle after review.
+
+### DEP-AIRGAP · 交付到断网环境 / Deliver to an isolated site
+
+核心业务流 / Workflow
+
+
+按客户架构、GPU 算力代次与 Compose/Helm 制作 Base Runtime + Model Delta 离线包与 2 GiB 分卷，跨 SM 附带 ONNX 与签名 trtexec 重建材料。
+
+Build Base Runtime + Model Delta air-gapped bundles with 2 GiB chunks and cross-SM ONNX + signed trtexec rebuild materials for Compose or Helm.
+
+
+客户机先验签名、摘要（10）、许可（11）与硬件（12），再断网导入镜像（13）、无外连启动（14）并跑本地压测（15）；仅导入匹配的签名现场回执才确认现场运行。
+
+Customer sites verify checksums (10), license (11) and GPU (12), load images (13), start offline (14) and benchmark (15); only a matching signed site receipt confirms operation.
+
+**关联需求 / Related requirements**
+
+- DEP-PACK · 制作离线包 / Build an offline bundle [触发目标 / Opens]：制作含增量分层与跨 SM 材料的离线包。 / Builds delta-layered and cross-SM offline bundles.
+- DEP-VERIFY · 核验交付环境 / Verify the installation [触发目标 / Opens]：按退出码 10–13 在启动前完成离线核验。 / Runs pre-start verification checks (exits 10–13).
+- DEP-DOWNLOAD · 下载交付包 / Download the bundle [触发目标 / Opens]：按权限校验下载分卷归档与摘要。 / Downloads verified chunks with rechecked rights.
+- DEP-INSTALL · 断网启动 / Start without internet [触发目标 / Opens]：零公网拉取启动 Compose 或 Helm 服务。 / Starts Compose or Helm without internet access.
+- DEP-SITE · 核对现场回执 / Review site evidence [触发目标 / Opens]：导入签名现场压测回执确认运行状态。 / Imports signed site receipt to confirm live operation.
+
+## 集成管理（118）
 
 ### SHL-NAV-05 · 打开集成管理（统一数据源与对象存储） / Open Integrations (Unified Data Sources & Object Storage)
 
@@ -22967,6 +25332,152 @@ Non-admin members and read-only viewers cannot modify credentials or authorized 
 **关联需求 / Related requirements**
 
 - STG-TEST-01 · 核对已登记的对象存储范围 / Review registered storage grants [触发目标 / Opens]：查看登记范围。 / Review registered grants.
+
+### BYOC-ADD · 登记训练集群 / Register a cluster
+
+入口动作 / Entry action
+
+
+基础设施管理员填写调度器（K8s/Slurm/SkyPilot/PAI）、区域、队列与授权存储位置，签发一次登记票据；Agent 主动出站 mTLS 443 领任务。
+
+An infra admin configures scheduler, region, queue and storage scope to issue a one-time registration token; the cluster runner pulls over outbound mTLS 443.
+
+
+来源：集成管理算力登记表单；计算/判定：配置修改递增 rev，集群无需开放入站端口；异常/回退：非 infra 角色禁点，登记票据过期须重发（条款 2.4 / B06）。
+
+Source: compute target registration form. Rule: config changes bump rev with zero inbound ports. Fallback: blocked without infra rights; reissue expired tokens (Sec 2.4 / B06).
+
+**关联需求 / Related requirements**
+
+- BYOC-PROBE · 测试执行能力 / Test compute access [触发目标 / Opens]：登记后立即执行调度、驱动与存储探针。 / Runs scheduling, driver and storage probes after setup.
+- BYOC-FLOW · 连接三轨算力并执行 / Run across three compute tracks [口径联动 / Related behavior]：接入客户自有算力集群的第一步。 / First step to onboard a customer cluster.
+
+### BYOC-PROBE · 测试执行能力 / Test compute access
+
+指标与展示 / Metric
+
+
+依次验证调度器响应、GPU 驱动与可用显存、读一片数据及写回并删除测试文件；心跳 15s、45s 未达标失联。
+
+Verify scheduler health, GPU driver and free VRAM, shard read, and write-then-delete storage checks; 15s heartbeat, 45s stale threshold.
+
+
+来源：执行器探针回执；计算/判定：四项全过且心跳新鲜才标记就绪；异常/回退：仅连通但无法调度或写检查点时不可被训练选中（条款 2.4 / B06）。
+
+Source: runner probe receipts. Rule: all four checks and fresh heartbeats must pass. Fallback: unreachable or non-writable targets cannot be selected (Sec 2.4 / B06).
+
+**关联需求 / Related requirements**
+
+- BYOC-ADD · 登记训练集群 / Register a cluster [上游数据 / Data source]：承接新登记或变更后的集群配置。 / Probes newly registered or edited cluster configs.
+- BYOC-ROUTE · 选择运行位置 / Choose where to run [触发目标 / Opens]：通过探针的集群进入可选运行位置清单。 / Makes ready clusters selectable in routing.
+- BYOC-FLOW · 连接三轨算力并执行 / Run across three compute tracks [口径联动 / Related behavior]：防止任务排队到故障或无存储权限的节点。 / Prevents queuing runs on broken or unwritable nodes.
+
+### BYOC-ROUTE · 选择运行位置 / Choose where to run
+
+表单配置 / Form field
+
+> 关联核心业务流程图：`FLOW-13-TRAIN-LOOP` · 图 13 · 从短板到训练验收 / Fig 13 · Train against a measured gap
+
+
+在自有集群、本机 CLI 与按需云卡三轨间对照数据驻留区域、可用显存与成本后选定目标。
+
+Compare residency, available VRAM and cost across BYOC clusters, local CLI devices and cloud GPUs.
+
+
+来源：已就绪算力清单与数据不出域策略；计算/判定：严格不出域模式自动过滤出域云卡，切换目标立即重算显存与报价；异常/回退：无可用目标时引导联系管理员登记（条款 2.4 / A10）。
+
+Source: ready targets and residency policy. Rule: strict residency filters out-of-domain cloud GPUs and refreshes VRAM/quotes. Fallback: guides to admin when empty (Sec 2.4 / A10).
+
+**关联需求 / Related requirements**
+
+- BYOC-PROBE · 测试执行能力 / Test compute access [上游数据 / Data source]：只呈现通过执行探针的目标。 / Lists only probe-verified targets.
+- BYOC-PRICE · 核对按时费用 / Review hourly cost [触发目标 / Opens]：展示所选轨道的费率或卡时口径。 / Shows hourly rate or GPU-hour readout for the target.
+- TRN-VRAM · 预计显存峰值 / Estimated peak memory [触发目标 / Opens]：按所选目标卡型重算显存水位。 / Recalculates VRAM water level for the selected GPU.
+- BYOC-FLOW · 连接三轨算力并执行 / Run across three compute tracks [口径联动 / Related behavior]：统一调度三轨算力的核心路由选择。 / Core routing control across the three compute tracks.
+
+### BYOC-LOCAL · 同步本机任务 / Sync a local run
+
+入口动作 / Entry action
+
+
+通过受权设备会话执行 pull / run / sync，按摘要拉片并按序流式回传曲线；断网本地缓冲重连去重补传。
+
+Use an authorized device session for pull, run and sync with digest verification and ordered metric replay after offline buffering.
+
+
+来源：本机 CLI 设备会话与签名清单；计算/判定：默认同步获准权重，可切换仅传指标模式；异常/回退：仅传指标时明确标“权重仅在本机”并禁用托管部署按钮（条款 2.4 / A10）。
+
+Source: local CLI session and signed manifest. Rule: sync approved weights or metrics-only. Fallback: metrics-only marks weights local-only and disables hosting (Sec 2.4 / A10).
+
+**关联需求 / Related requirements**
+
+- BYOC-ROUTE · 选择运行位置 / Choose where to run [上游数据 / Data source]：选中本机 CLI 轨道时展示同步命令。 / Shown when the local CLI track is chosen.
+- TRN-LIVE · 查看训练曲线 / Read live curves [触发目标 / Opens]：在运行工作台按序号展示同步曲线。 / Streams synced metrics to live training curves.
+- BYOC-FLOW · 连接三轨算力并执行 / Run across three compute tracks [口径联动 / Related behavior]：覆盖客户自有工作站与离线训练场景。 / Covers local workstation training with safe sync.
+
+### BYOC-PRICE · 核对按时费用 / Review hourly cost
+
+指标与展示 / Metric
+
+
+展示单卡时价、整机时价、计费粒度与报价有效期；按实际资源分配至释放墙钟结算，金额以整数微美元计账。
+
+Display per-GPU rate, whole-machine rate, billing quantum and quote expiry, settled on allocation wall-clock in integer micro-USD.
+
+
+来源：供应商实时报价与计量回执；计算/判定：整机价不重复乘卡数，心跳不逐次向上取整；异常/回退：无单价的自有集群只显示 GPU·h 绝不显示免费，过期报价须重取（条款 2.4 / AD-A09）。
+
+Source: provider quotes and metering receipts. Rule: whole-machine rates never multiply by GPU count and heartbeats never round up repeatedly. Fallback: unpriced BYOC shows GPU-hours only (Sec 2.4 / AD-A09).
+
+**关联需求 / Related requirements**
+
+- BYOC-ROUTE · 选择运行位置 / Choose where to run [上游数据 / Data source]：按选定算力轨道读取对应费率。 / Reads rates for the selected compute track.
+- BYOC-BUDGET · 设置费用上限 / Set a spending cap [触发目标 / Opens]：结合报价设定硬预算上限与最长时长。 / Informs the hard budget and duration cap.
+- BYOC-FLOW · 连接三轨算力并执行 / Run across three compute tracks [口径联动 / Related behavior]：保障训练成本透明且可对账。 / Ensures transparent, reconcilable training costs.
+
+### BYOC-BUDGET · 设置费用上限 / Set a spending cap
+
+表单配置 / Form field
+
+
+设置本次运行的总费用上限与最长运行秒数；重试与恢复共用同一累计预算，达到 80% 提醒。
+
+Set the total spending cap and maximum runtime seconds. Retries share the same cumulative budget, with an 80% alert.
+
+
+来源：空间与运行双预算账本；计算/判定：续租前预留下一计费周期、保存检查点与停机最坏成本；异常/回退：余额不足进入预算暂停，不支持封顶的供应商禁开硬预算（条款 2.4 / AD-A09 / A10）。
+
+Source: workspace and run budget ledgers. Rule: reserve next quantum plus checkpoint/shutdown before renewal. Fallback: pauses on exhaustion; disabled when provider cannot cap (Sec 2.4 / AD-A09).
+
+**关联需求 / Related requirements**
+
+- BYOC-PRICE · 核对按时费用 / Review hourly cost [上游数据 / Data source]：按报价与计费粒度估算预留成本。 / Calculates reserves from quote and billing quantum.
+- TRN-SUBMIT · 确认并开始训练 / Confirm and launch [触发目标 / Opens]：在提交确认页强制核对预算上限。 / Requires budget confirmation on launch.
+- BYOC-FLOW · 连接三轨算力并执行 / Run across three compute tracks [口径联动 / Related behavior]：作为七项护栏中的硬预算防超支机制。 / Enforces the hard-budget guardrail.
+
+### BYOC-FLOW · 连接三轨算力并执行 / Run across three compute tracks
+
+核心业务流 / Workflow
+
+
+按数据驻留与成本在自有集群（BYOC）、本机 CLI 与按需云卡间选择已过探针的目标，完成单卡显存预检与硬预算确认后再排队执行。
+
+Choose a probe-verified target across BYOC clusters, local CLI or cloud GPUs respecting residency, then confirm per-GPU VRAM and hard budget before queuing.
+
+
+实行单一恢复所有者与 fencing_epoch 栅栏防止重复自愈，整数微美元对账（整机不乘卡数），并可随时从任务监控定位同一运行尝试。
+
+Enforce single recovery owner with fencing_epoch, micro-USD billing (whole-machine never multiplied by GPUs) and exact attempt traceability from Jobs.
+
+**关联需求 / Related requirements**
+
+- BYOC-ADD · 登记训练集群 / Register a cluster [触发目标 / Opens]：登记客户自有 K8s/Slurm/SkyPilot/PAI 集群。 / Registers customer BYOC compute clusters.
+- BYOC-PROBE · 测试执行能力 / Test compute access [触发目标 / Opens]：核验调度、驱动、显存与存储读写探针。 / Verifies scheduling, driver and storage probes.
+- BYOC-ROUTE · 选择运行位置 / Choose where to run [触发目标 / Opens]：按驻留与显存在三轨算力中选择位置。 / Routes runs across BYOC, Local and Cloud tracks.
+- BYOC-LOCAL · 同步本机任务 / Sync a local run [触发目标 / Opens]：同步本机 CLI 训练曲线与权重。 / Syncs local CLI metrics and weights.
+- BYOC-PRICE · 核对按时费用 / Review hourly cost [触发目标 / Opens]：核对费率、计费粒度或卡时口径。 / Reviews rates, quanta or GPU-hours.
+- BYOC-BUDGET · 设置费用上限 / Set a spending cap [触发目标 / Opens]：配置硬预算上限与最长运行时间。 / Sets hard spend and runtime caps.
+- TRN-RECOVER · 从中断恢复 / Recover interrupted work [触发目标 / Opens]：异常中断或抢占后进入断点恢复流程。 / Transitions to checkpoint recovery on interruption.
 
 ## 文件与导出（43）
 
