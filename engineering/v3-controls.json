@@ -922,8 +922,8 @@
         "Both fresh and saved configurations require a current 3-item trial receipt, dataset:run permission, draft-version writability, and an active model endpoint; changing connection revision, ontology version, class mappings, or parameters immediately invalidates prior trials."
       ],
       [
-        "本地试算不请求商业模型或私有端点。持有执行权的草稿操作者提交最新试跑配置；写入成功才返回运行编号、逐条状态与输出。存储不足时缩小名单重试。评分按运行留存，同列新值生效，旧报告仍用原值。生产需另接端点、限流和请求回执。",
-        "The draft operator needs run access and a current trial. Local simulation calls no provider. Return the run ID, item states and outputs after saving. Retry fewer rows on storage failure. The latest column becomes active; older reports retain their scores. Endpoint calls, quotas and request receipts require production integration."
+        "「离线运行」不请求商业模型或私有端点。持有执行权的草稿操作者提交最新试跑配置；写入成功才返回运行编号、逐条状态与输出。存储不足时缩小名单重试。评分按运行留存，同列新值生效，旧报告仍用原值。",
+        "Offline run makes no provider or private endpoint request. The draft operator needs run access and a current trial. Return the run ID, item states and outputs after saving. Retry fewer rows on storage failure. The latest column becomes active; older reports retain their scores."
       ],
       [
         "提交接口强制携带 `Idempotency-Key`（由客户端提交会话生成并在服务端按 workspace + key 去重）：重复点击或网络超时重试返回同一 job_id，绝不创建重复作业；提交成功后关闭抽屉并将新批次置顶写入「批量预标注」运行列表与全局「任务监控」。",
@@ -11027,29 +11027,29 @@
     "id": "BRW-QUERY-01",
     "archetype": "filter",
     "title": [
-      "切换检索方式（关键词 / 文本语义 / 媒体搜索）",
-      "Choose Search Mode (Keyword / Text Semantic / Media)"
+      "切换检索方式",
+      "Choose a search mode"
     ],
     "sections": [
       [
-        "在数据浏览呼出的顶层搜索浮层顶部，通过分段胶囊切换「关键词」「文本语义」与「媒体搜索」三种检索范式，兼顾精确匹配与多模态向量检索。",
-        "Switch between Keyword, Text Semantic, and Media Search via the segmented pill bar inside the elevated Browse search overlay, supporting both exact filtering and multimodal vector retrieval."
+        "在数据浏览中打开搜索框，顶部可选「关键词」「文本相似 / 以文搜图」「媒体引用」。三项共用同一排控件，切换后只显示当前方式可用的输入。",
+        "Open search in Browse. The top row contains Keyword, Text / Image search and Media reference. Show only the inputs needed for the selected mode."
       ],
       [
-        "关键词无需索引。文本相似按选定方向处理；以文搜图需要同模型的图像和文字向量，不能自动套用标签、描述或其他字段。媒体引用仅供教学。",
-        "Keywords need no index. Text similarity follows the chosen direction. Text-to-image requires paired image and text vectors, never labels, captions or other fields as substitutes. Media references are instructional."
+        "关键词无需索引。以文搜图需要同一模型生成的图像向量和查询文本向量，不能用标签或描述代替。「媒体引用」只比较引用文字，不访问外部地址，也不判断画面或声音是否相似。",
+        "Keyword needs no index. Text-to-image search requires image and query vectors from the same model, not labels or captions. Media reference compares reference text only. It does not fetch remote files or compare visual or audio content."
       ],
       [
-        "切换检索模式本身不会提交新查询，也不会覆盖尚未执行的历史筛选结果；从关键词切向文本语义时平滑承接已输入的查询词，便于直接升级为长句语义检索。",
-        "Switching modes never auto-submits or discards active results; transitioning from Keyword to Text Semantic carries over draft text cleanly so users can refine it into a longer semantic prompt."
+        "切换方式不自动提交，保留已生效的筛选。从「关键词」切到「文本相似 / 以文搜图」时沿用输入框中的草稿。",
+        "Switching modes keeps active filters and does not submit the query. Carry draft text from Keyword into Text / Image search."
       ],
       [
-        "未建图文索引时提供本机构建脚本和载入入口；缺覆盖、缺查询词或图像摘要不匹配不可执行。颜色教学仅识别颜色词。",
-        "Offer a local builder and import for missing image/text indexes. Block absent coverage, unavailable prompts and digest mismatches. The color exercise only understands color words."
+        "未建图文索引时提供构建脚本和载入入口；没有覆盖、缺少查询词或图像摘要不匹配时阻止搜索。「构建像素颜色索引」只按颜色词和像素分布检索，不能代替图文索引。",
+        "Offer a builder and import action when the image and text index is missing. Block queries with no coverage, missing terms or mismatched image digests. Build pixel color index uses color words and pixel distributions only; it cannot replace an image and text index."
       ],
       [
-        "工具栏收起态同步显示当前检索模式微标（关键词 / 文本语义 / 媒体搜索），让成员一眼识别当前生效的是字面筛选还是向量相似排序。",
-        "The compact toolbar trigger displays the active mode badge (Keyword / Text / Media) so readers always know whether literal filtering or vector ranking is active."
+        "收起浮层后，工具栏展示已提交的检索方式。按「媒体引用」提交时，筛选条件保留同名标记和引用值，可单独清除。",
+        "Once search closes, the toolbar shows the submitted mode. A Media reference filter retains this label and the reference value. Users can clear it independently."
       ],
       [
         "三类模式均只读取当前版本、子集与划分范围内的可见样本，不修改原始数据，也不触发任何写入操作。",
@@ -11096,8 +11096,8 @@
         "Keyboard controls follow high-speed ergonomics: Enter executes search and closes the overlay, Shift+Enter inserts a newline, and Esc or clicking the backdrop dismisses it cleanly while restoring focus to the toolbar trigger."
       ],
       [
-        "浮层底部展示当前子集可检索字段清单与快捷检索/语义示例胶囊（点击即填入输入区便于立即搜索）；在媒体搜索模式下支持直接粘贴参考图片、输入 HTTPS/S3 媒体地址或一键选取当前子集样本找相似。",
-        "The footer lists searchable fields for the active subset plus clickable quick-query examples; in Media Search mode it supports pasting reference images, entering HTTPS/S3 URLs, or picking current-subset samples for similarity lookup."
+        "「媒体引用」可粘贴参考图片、输入 HTTPS 或 S3 地址，也可从「样本引用」选择当前子集中的记录。输入区展示引用内容，提交前允许修改。",
+        "In Media reference, paste an image, enter an HTTPS or S3 address or choose a record from Sample references in the current subset. The reference remains editable until submission."
       ],
       [
         "提交搜索后浮层收起，工具栏紧凑搜索框展示当前生效检索词并附一键清除按钮；再次点击搜索框可立刻打开浮层并完整带回已输入文本继续编辑。",
@@ -15521,8 +15521,8 @@
         "Text-to-image ranking requires paired image and prompt vectors. Example scores are not model confidence. Index or remove missing references. Zero hits never fall back to all rows. Plot results only caps the canvas at current result IDs intersected with available members. The standalone canvas uses subset and split."
       ],
       [
-        "以文搜文只比较目标列：字符二元组计入 48 桶，取余弦。媒体教学仅比较引用字符串。以文搜图不读取标签、描述或编号计分。颜色教学将 32×32 像素归入七色，求直方图与单色单位向量的余弦。导入索引按原图 SHA-256 对齐，查询词须存在于同模型的向量文件。",
-        "Text comparison uses 48 character-bigram bins on the chosen column and cosine. Media exercises compare references only. Image ranking ignores labels, captions and IDs. Color teaching uses a 32×32 seven-bin histogram and cosine against a one-hot color vector. Imported pairs match original image SHA-256 and require a prompt from the same encoder."
+        "以文搜文只比较目标列：字符二元组计入 48 桶，取余弦。「媒体引用」仅比较引用字符串。以文搜图不读取标签、描述或编号计分。像素颜色索引将 32×32 像素归入七色，求直方图与单色单位向量的余弦。导入索引按原图 SHA-256 对齐，查询词须存在于同模型的向量文件。",
+        "Text comparison uses 48 character-bigram bins on the chosen column and cosine. Media reference compares reference strings only. Image ranking ignores labels, captions and IDs. The pixel color index uses a 32×32 seven-bin histogram and cosine against a one-hot color vector. Imported pairs match original image SHA-256 and require a prompt from the same encoder."
       ],
       [
         "生产按版本、修订、子集、机位、模型及预处理版本登记覆盖；构建需执行权和原图读取权，只重试未编码项。查询按可见名单过滤后用配套文本编码器检索，回传 item_id、score、模型和索引修订、覆盖与缺失数；无索引、无覆盖和执行失败都不能报零命中。",
@@ -26627,8 +26627,8 @@
         "In the scene picker, Material Job Details uses MAT-DEMO-17 to check source text and duplicate hits. Local Files reads file metadata. Pair ferry.txt in Preview. Hugging Face Repository provides a pinned manifest and the SDK example without running it."
       ],
       [
-        "检查与问题处理可修复或排除 A02，提交确认只预演名单，任务执行中逐条推进，导入结果可下载失败行、修复和复检。各场景退出重置；真正导入仍为选择来源和预览确认两步。模型广场 Playground 保留独立教学。",
-        "Correct or exclude A02 in Checks, rehearse the list in Confirm, advance a row in Job in Progress, or download failures and recheck in Results. Each resets on exit. Real imports still select a source then preview and confirm. Model Hub Playground remains a teaching surface."
+        "检查与问题处理可修复或排除 A02，提交确认只预演名单，任务执行中逐条推进，导入结果可下载失败行、修复和复检。各场景退出重置；正式导入仍为选择来源和预览确认两步。模型广场的「单条试用」独立于导入流程。",
+        "Correct or exclude A02 in Checks, review the list in Confirm, advance a row in Job in Progress, or download failures and recheck in Results. Each resets on exit. Imports still select a source then preview and confirm. Model Hub Playground is independent of import."
       ]
     ],
     "links": [
@@ -32267,8 +32267,8 @@
         "The top bar provides three primary actions: Annotation Analytics (deep-linking by Job ID), View in Browse, and New Evaluation from Run (primary CTA)."
       ],
       [
-        "先查错误原因和原输入。缺少明细时不能猜测超时。失败入口只打开源任务检查重试条件；失效输入需回浏览页重选。标有本地试算的模型名仅标识选定配置，不代表服务回执。",
-        "Inspect cause and inputs. Missing diagnostics do not imply timeouts. Review retries on the source job; reselect expired inputs in Browse. Model names on local simulations identify settings only, not provider receipts."
+        "先查错误原因和原输入。缺少明细时不能猜测超时。失败入口只打开源任务检查重试条件；失效输入需回浏览页重选。「离线运行」后的模型名只标识选定配置，不能当作服务回执。",
+        "Inspect cause and inputs. Missing diagnostics do not imply timeouts. Review retries on the source job; reselect expired inputs in Browse. The model name following Offline run identifies the selected configuration, not a provider receipt."
       ],
       [
         "当全部样本执行成功（失败数为 0）时，底部呈现简洁的无异常确认条，并在存在待复核低分或有效空结果时提供唯一一次下钻入口。",
@@ -32799,12 +32799,12 @@
         "Medical imports require an operator declaration. Request a new confirmation after changing files or medical format. Confirmation never overrides a missing source file."
       ],
       [
-        "DICOM 核对患者标签和关联报告；NIfTI 核对文件头和外挂报告。样例标记、操作者确认与解析器检测是三种不同证据。未经解析不得宣称检测到特定敏感标签。",
-        "Check patient tags and linked reports for DICOM, and headers and sidecar reports for NIfTI. Example flags, operator declarations and parser findings are distinct evidence. Do not claim a specific finding without parsing."
+        "DICOM 核对患者标签和关联报告，NIfTI 核对文件头和外挂报告。「来源已标记」表示来源中已有脱敏声明，不能代替操作者确认或解析器检查。未经解析不得声称检出特定敏感标签。",
+        "Check patient tags and linked reports for DICOM, and headers and sidecar reports for NIfTI. Marked by source identifies an existing declaration. It cannot replace operator confirmation or a parser check. Report a sensitive tag only after detecting it."
       ],
       [
-        "引用包记录标记来源及可用的验证记录编号。缺少独立检测时状态为 unverified_demo，不签发零泄漏证明。",
-        "The reference package records the source of the flag and an optional verification identifier. Without independent testing the status is unverified_demo and no zero-leak certificate is issued."
+        "引用包记录标记来源及可用的验证记录编号。缺少独立检测时，verification_status 写为 unverified，不签发零泄漏证明。",
+        "Record the source of the flag and any verification ID. Set verification_status to unverified without an independent check. Do not certify the absence of residual identifiers."
       ]
     ],
     "links": [
@@ -33464,8 +33464,12 @@
     ],
     "sections": [
       [
-        "COCO 类别不含工业划痕时，保留本体并手选 yoloe-11l-seg.pt。将划痕改为 surface scratch，留空跳过凹坑。至少保留一个非重复类别词；编辑后重新试跑。",
-        "If COCO misses defects, keep the ontology and select yoloe-11l-seg.pt. Use surface scratch for scratches and clear the dent prompt to skip it. Keep at least one unique term. Run another trial after edits."
+        "为每个本体类别填写要查找的目标描述。例如在“划痕”下输入 metal surface scratch，匹配的目标仍归入“划痕”，不会按英文短语新建类别。清空“凹坑”则本次跳过该类，输入框中的示例不参与请求。至少保留一个提示词，不同类别的提示词不能重复，修改后须重新试跑。",
+        "Describe the target under its ontology class. Entering “metal surface scratch” under Scratch maps matches back to Scratch without creating a new class. Clear Dent to skip it. Placeholder text is never submitted. Keep at least one prompt, use distinct prompts across classes and run a new trial after changes."
+      ],
+      [
+        "切换目标本体版本后重新检查可选对象。仅当至少一个对象有未归档属性时，在提示词列表下说明检测或分割结果只提供位置与类别，不自动填写对象属性。没有对象属性时隐藏这行说明。",
+        "Check the available objects again when the ontology version changes. Show the note below the prompts only if an object has an active attribute. Detection and segmentation provide locations and classes; they do not populate object attributes. Hide the note otherwise."
       ],
       [
         "YOLOE 在本地按提示顺序设置类别。核对 names 后用 boxes.cls 索引到冻结的本体特征，分割还需 masks.xy。fal 托管 SAM 3 每个提示词单独请求；这里只取中心框，缺框的非空响应不得当作空检测。",
@@ -34243,8 +34247,8 @@
     ],
     "sections": [
       [
-        "“资源实际来源”依赖逐项驻留记录，没有依据则标为未核验。“当前空间存储目标”显示绑定的桶和区域。切换为私有化部署时，沿用默认配置的医疗样本集改用内网主工作池，保留用户指定的目标。切换写入目标不能证明外部原件已经迁移。",
-        "Asset origin requires per-item residency evidence. Mark it unverified when unavailable. Workspace destination shows the bound bucket and region. Switching to on-premises deployment moves the example medical dataset’s default write target to the primary internal pool. Preserve custom destinations. A change of destination does not prove that the original files have moved."
+        "“资源实际来源”依赖逐项驻留记录。无记录时显示「未核验来源」及原始地址。“当前空间存储目标”显示绑定的桶和区域。切换为私有化部署时，沿用默认配置的医疗样本集改用内网主工作池，保留用户指定的目标。切换写入目标不能证明外部原件已经迁移。",
+        "Asset origin requires per-item residency evidence. If missing, show Unverified source alongside the original address. Workspace destination shows the bound bucket and region. On-premises deployment uses the primary internal pool for default medical dataset writes. Preserve custom destinations. A change of destination does not prove that the original files have moved."
       ],
       [
         "脱敏标记描述来源声明，不能替代像素、报告或文件头检查。保留可选验证记录编号和报告配对键。",
@@ -36268,8 +36272,8 @@
         "Cards and rows show the model version, applicable tasks and one distinction. Identify fixed class lists. For sam-3.1: Detect and segment objects by class name. Detection returns boxes and segmentation returns masks. For ASR show language count and one differentiator. Inspect full lists and settings in detail or after selection. Accuracy varies by target."
       ],
       [
-        "点击或按 Enter 查看能力与教学 Playground。管理员可编辑并校验本地配置。单条教学不会登记真实推理回执。",
-        "Click or press Enter for capabilities and the teaching Playground. Administrators can edit and validate local configuration. Teaching examples produce no provider receipt."
+        "点击或按 Enter 查看能力与「单条试用」。管理员可编辑并校验配置。离线预览不登记推理服务回执。",
+        "Click or press Enter to inspect capabilities and open Playground. Administrators may edit and validate the configuration. Offline previews do not create provider receipts."
       ],
       [
         "模型广场统一承接工作空间内的外部 API Key（BYOK）与自建私有推理 Endpoint 接入管理，保持每类主力任务 2–4 个精简主流模型清单，通过结构化 `capabilityMeta` 与批量预标注 Step 01/02 联动生效。",
@@ -36687,13 +36691,13 @@
     "id": "MOD-DETAIL-01",
     "archetype": "entry",
     "title": [
-      "打开单模型教学试用",
-      "Open a model Playground example"
+      "打开单条试用",
+      "Open Playground"
     ],
     "sections": [
       [
-        "保留教学入口和独立的型号参数页。试用在本地展示输入与输出形状，不写入数据集、不调用或计费，不返回供应商耗时。",
-        "Keep the teaching surface and separate parameter view. Show input and output shapes locally without dataset writes, charges, model requests or provider latency."
+        "在「单条试用」核对当前模型的输入和输出格式。离线预览不写入数据集，不发起推理请求，不计费，也不显示供应商时延。型号参数在独立页面查看。",
+        "Use Playground to inspect input and output formats for the current model. Offline preview does not modify the dataset, call a model, incur charges or show provider latency. Model parameters have a separate view."
       ],
       [
         "进入型号详情默认显示试用；从规格切回时仍使用同一型号。打开试用不等于执行，必须由用户选定输入并明确运行。",
@@ -37075,8 +37079,8 @@
         "Recheck workspace run rights and service status at submission. If Zhou becomes a Viewer after choosing an input, he can only inspect specifications. Never carry results across inputs or invent transcripts without ASR. Batch jobs separately check draft management, fields and cost."
       ],
       [
-        "execution=teaching_fixture，provider_called=false。预置视觉框随阈值筛选，ASR 仅内置样本有示例转写；文本关键词、字符频次或颜色直方图演示不衡量模型质量。生产试用须单独校验凭据、预算与出域授权，按请求号查询真实结果、时延与计费。",
-        "execution=teaching_fixture, provider_called=false. Thresholds filter fixture boxes. Only built-in ASR examples include transcripts. Keywords, character counts and color histograms do not measure model quality. Production trials require credential, budget and residency checks and a request ID for real output, latency and charges."
+        "「离线预览」记录 execution=offline_preview、provider_called=false。视觉框按阈值筛选，只有内置录音带有已有转写。关键词匹配不使用温度参数。要核对服务端效果，须先校验凭据、预算与出域授权，再按请求号查看结果、时延和费用。",
+        "Offline preview records execution=offline_preview and provider_called=false. The threshold filters existing boxes. Only bundled recordings have transcripts. Temperature does not affect keyword matching. Check credentials, budget and outbound permissions before looking up service results, latency and charges by request ID."
       ]
     ],
     "links": [
@@ -43146,8 +43150,8 @@
         "Derived example GET /items/{item_id}/derived checks the permitted result version and source run."
       ],
       [
-        "草稿取当前激活列，发布版以封存目录的版本、子集和运行号回查样本分值。浏览和下载均按 item_id 取值；关闭附带后检查包内不再有评分列。execution 区分 text-check/v1、teaching_fixture 与历史 local_simulation。",
-        "Read active draft columns or sealed release values by version, subset and run. Browse and export both resolve by item_id. Disabling derived data excludes the score column. execution distinguishes text-check/v1, teaching_fixture and legacy local_simulation."
+        "草稿取当前激活列，发布版按封存的版本、子集和运行号回查样本分值。浏览和下载均按 item_id 取值；关闭附带后检查包内不再有评分列。execution 区分文本格式检查 text-check/v1、离线预览 offline_preview 与预置结果 offline_fixture。",
+        "Read active draft columns or sealed release values by version, subset and run. Browse and export resolve by item_id. Disabling derived data excludes the score column. The execution field distinguishes text-check/v1 formatting, offline_preview and offline_fixture for saved preset output."
       ]
     ],
     "links": [
@@ -43303,8 +43307,8 @@
         "HX-RETURN",
         "access",
         [
-          "演示回流还必须具备所选草稿的写入权。",
-          "A demo return additionally requires write access to the selected draft."
+          "写回精标结果还必须具备所选草稿的写入权。",
+          "Writing back an annotation also requires write access to the selected draft."
         ]
       ]
     ]
@@ -43425,17 +43429,17 @@
     "id": "HX-RETURN",
     "archetype": "entry",
     "title": [
-      "向当前草稿写一条演示真值",
-      "Write one demo ground-truth receipt to the draft"
+      "写回一条精标结果",
+      "Write back one annotation"
     ],
     "sections": [
       [
-        "在当前范围取第一条尚无外部回流值的合格样本。若有源真值字段，复制其值；否则写入演示标签。写到独立的 ground_truth_external_review，并保留原标注。",
-        "Take the first eligible sample in scope without a returned value. Copy the source ground truth if available; otherwise write the demo label. Store it separately in ground_truth_external_review and retain the original annotations."
+        "在当前范围选取第一条还没有外部回流值的合格样本。有源真值列时只选该列有值的样本，复制其标注；没有源真值列时写入「待复核」分类标签，不表示已经人工确认。结果保存在独立的 ground_truth_external_review 列，原标注不变。",
+        "Select the first eligible sample in scope without a returned value. If a ground-truth field exists, select only samples with a value and copy that annotation. Otherwise use the “Needs review” class label, which does not indicate human approval. Save the result in ground_truth_external_review and keep the original annotation."
       ],
       [
-        "可写草稿没有同名列时新建；已有列只在类型与本次结果一致、标注来源为 ground_truth、来源渠道为 external_demo 时沿用。即使能存检测框，预测列也不能接收真值。任一项不符时在按钮旁说明原因，写入前复核；不改列、成员值或修订，不增回执。可用时点击一次写一条；已发布版或没有合格样本时不可写。本演示不接收第三方上传、质检或签名。",
-        "Create the field if it is absent from the editable draft. Reuse an existing field only if its type matches the result, its annotation source is ground_truth and its source channel is external_demo. A prediction field cannot receive ground truth even if it can store detection boxes. Show any mismatch beside the button and check again before writing. A mismatch leaves the field, member values and revision unchanged and adds no receipt. One eligible click writes one result. Published versions and scopes without eligible samples cannot receive a write. The demo receives no external upload, QA decision or signature."
+        "「写回一条精标结果」只向可写草稿中的独立真值列写入一条记录。没有同名列时新建，已有列必须与结果类型一致、来源为 ground_truth、渠道为 external_review，兼容旧回流记录。预测列不能接收真值。写入前再次检查，冲突时在按钮旁说明原因，不改列、成员值或修订，不增回执。发布版或没有合格样本时不可写。",
+        "Write back one annotation writes a single record to a separate ground-truth field in an editable draft. Create a missing field, or check the existing type, ground_truth source and external_review channel. Accept earlier return receipts. Never overwrite predictions. Recheck before writing. Show conflicts beside the button without changing data, revision or receipts. Block published versions and scopes without eligible samples."
       ]
     ],
     "links": [
@@ -43672,8 +43676,8 @@
         "nuScenes includes samples, annotations and calibration tables, without sample_data.json, camera images or point clouds. OpenLABEL exports frame and object references. A summary is not a full capture directory."
       ],
       [
-        "DICOM 和 NIfTI 只提供影像引用与脱敏状态表。清单标注 unverified_demo，逐条保留标记来源；不附原始影像、掩码或临床认证。",
-        "DICOM and NIfTI include references and de-identification status only. Mark unverified_demo and preserve the source of each declaration. No original volumes, masks or certification are included."
+        "DICOM 和 NIfTI 只提供影像引用与脱敏状态表。逐条影像清单、脱敏状态表和交付摘要中的 verification_status 均为 unverified，保留每条声明的来源；不附原始影像、掩码或临床认证。",
+        "DICOM and NIfTI packages contain references and de-identification status only. Set verification_status to unverified on each image entry, the status file and the delivery summary. Preserve the source of each declaration. No original volumes, masks or certification are included."
       ],
       [
         "RAG Chunks 的 JSONL 与 Parquet 均保留块编号。citations_manifest.json 记录文档、页码、切片和块编号。RAG Eval Set 按 gold_qa 写入问题编号、文档编号、原问题、答案和引用。缺项或引用无法解析时报告具体问题，回执统计可用问答。",
