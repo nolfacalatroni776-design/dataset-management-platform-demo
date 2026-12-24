@@ -7,6 +7,7 @@ classDiagram
     +license
     +version
     +forbidExport
+    +workspaceId
   }
   DS "1" --> "0..N" VER : 管理版本
   DS "1" --> "0..N" ACL : 记录数据集访问授权
@@ -35,6 +36,7 @@ classDiagram
     +schema
     +splits
     +fieldRules
+    +data_use
   }
   SUB "1" --> "1..N" SPL : 包含划分
   SUB "1" --> "0..N（含修订）" FIELD : 定义字段和展示布局
@@ -54,6 +56,7 @@ classDiagram
     +fieldValues
     +source
     +deleted
+    +file_slots
   }
   ITEM "1" --> "0..N" RES : 引用字段对应的资源
   ITEM "1" --> "0..N" ANN : 保存样本的标注层
@@ -67,6 +70,8 @@ classDiagram
     +parent_asset_id
     +seek_map_ref
     +source_identity_strength
+    +field_id___element_id___ordinal
+    +file_snapshot
   }
   RES "N" --> "0..1（每引用）" FILE : 定位实际文件版本
   RES "1" --> "0..1" MedicalVolumeAsset : 绑定序列修订
@@ -162,8 +167,9 @@ classDiagram
     +prefix
     +permissions
     +range_capable
+    +source_revision___access_epoch
   }
-  LOC "1" --> "0..N" RES : 授予读取原件的权限
+  LOC "1" --> "0..N" RES : 仅授权外部原件读取
   LOC "1" --> "0..N" STORE : 限定客户自有存储的写入范围
   class QUERY {
     +queryId
@@ -180,6 +186,7 @@ classDiagram
     +path
     +mode
     +index_bucket_role
+    +write_owner
   }
   STORE "1" --> "0..N（每具体位置）" FILE : 保存写入的文件
   class FILE {
@@ -207,12 +214,13 @@ classDiagram
     +source_revision
     +draft_revision
     +probe_plan
+    +routes___bindings
   }
-  IMP "N" --> "0..1（本地/公开仓库可无登记）" SRC : 锁定来源修订
+  IMP "N" --> "0..M" SRC : 锁定来源修订
   IMP "N" --> "0..1" QUERY : 保存提交时的查询配置
   IMP "N" --> "1" VER : 固定导入所用的草稿版本
   IMP "1" --> "0..N" ITEM : 新增样本或样本修订
-  IMP "N" --> "0..1（导入来源）" LOC : 记录来源的读取位置
+  IMP "N" --> "0..M" LOC : 记录来源的读取位置
   IMP "1" --> "0..N" AUD : 在操作记录中关联导入任务
   IMP "N" --> "0..1（新任务固定 1）" STORE : 固定副本和产物的保存目标
   class EXP {
@@ -226,6 +234,7 @@ classDiagram
     +destination_revision
     +export_mode
     +source_transform
+    +delivery_digest
   }
   EXP "N" --> "M" ITEM : 固定导出的样本名单
   EXP "N" --> "M" RES : 打包可读原件
@@ -682,6 +691,7 @@ classDiagram
     +kind
     +digest
     +verdict
+    +approved
   }
   ModelArtifactRevision "N" --> "0..1" ModelArtifactRevision : 派生变体
   ModelArtifactRevision "N" --> "1" ModelRevision : 继承基座

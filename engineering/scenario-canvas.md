@@ -4,274 +4,274 @@
 
 ## SC-01 数据集资产与版本治理
 ### DS 数据集 · 10 项操作
-- `RF-DS-CATALOG` 作为「租户成员（管理员 / 运营 / 只读）」，在「运营要找到之前建的道路图像集。从「数据集管理」搜名称或按可见范围筛选，再打开命中的数据集。」场景下，执行「数据集目录查找、筛选与打开」，以达成「准确过滤并进入有权查看的数据集概览页，同时确保回收站与无权数据集不泄露。」 ｜角色：租户成员（管理员 / 运营 / 只读）
-- `RF-DS-METADATA` 作为「数据集负责人、具管理权限成员」，在「负责人想把「道路图」改成「道路场景图像集」，补上来源和许可证，方便同事找对数据。」场景下，执行「编辑数据集卡与元信息」，以达成「更新当前数据集展示卡元信息，同时保持历史已发布版本数据卡快照不被回写，许可证支持随时修订且不回写历史版本快照。」 ｜角色：数据集负责人、具管理权限成员
-- `RF-DS-CREATE` 作为「管理员或具备建集权限的数据集负责人。」，在「运营先建一个雨夜图像集，文件还没到也能先建空草稿；文件已到则可直接进入首批导入。」场景下，执行「新建数据集并选择空建或衔接首批导入」，以达成「通过两步向导完成基本信息、存储目标与权限配置，并在第二步确认空建或共用统一导入向导写入首批数据。」 ｜角色：管理员或具备建集权限的数据集负责人。
-- `RF-DS-VERSION` 作为「数据集负责人或具备管理权限的成员。」，在「算法同事在 V1.1 补夜间记录时，训练同事仍能读取已发布的 V1.0。」场景下，执行「创建版本草稿、编辑版本信息并发布固定版本」，以达成「严格维持「至多一个可写草稿」约束，发布后冻结成员、子集结构、字段定义与数据卡，确保后续草稿改动不影响历史版本。」 ｜角色：数据集负责人或具备管理权限的成员。
-- `RF-DS-DELETE` 作为「数据集负责人、具管理权限成员」，在「运营发现刚建的数据集是重复的，想撤下目录且保留误删恢复机会。」场景下，执行「删除数据集并移入回收站」，以达成「在无活动写入任务前提下，将数据集及全部版本移入回收站、停止访问与新使用，并记录删除原因。」 ｜角色：数据集负责人、具管理权限成员
-- `RF-DS-RECYCLE-RESTORE` 作为「数据集负责人、具管理权限成员」，在「团队误删了待复核的数据集，希望在保留期内恢复目录和数据。」场景下，执行「从回收站恢复数据集」，以达成「在 7 天内把原数据集恢复到目录。」 ｜角色：数据集负责人、具管理权限成员
-- `RF-DS-RECYCLE-CLEANUP` 作为「数据集负责人、具管理权限成员」，在「重复集已无需保留，管理员要清理它独占的文件，不能连另一个数据集共享的图片删掉。」场景下，执行「彻底清理回收站数据集及专属文件」，以达成「结束恢复期并检查清理任务实际结果。」 ｜角色：数据集负责人、具管理权限成员
-- `RF-SCENE-GUIDE` 作为「管理员、授权研发或只读成员」，在「客户无法判断演示工作空间里的哪一组数据与其业务有关。」场景下，执行「按行业切换销售与研发导览」，以达成「选择行业后默认聚焦代表集；导览可折叠、切换视角，或沿样本、统计、难例、模型路径跳转。」 ｜角色：管理员、授权研发或只读成员
-- `RF-SPEC-READ` 作为「管理员、授权研发或只读成员」，在「研发面对相似按钮时容易误解权限、统计分母或空态含义。」场景下，执行「就地查看结构化研发需求」，以达成「开关显示数字锚点；未开启也可从本页需求或 Tooltip 打开。抽屉支持键盘翻页与回到原操作。」 ｜角色：管理员、授权研发或只读成员
-- `RF-DOMAIN-7` 作为「数据团队成员」，按 7 大行业场景筛选并打开对应多模态数据集与可视化视图。 ｜角色：租户成员（管理员 / 运营 / 只读）
+- `RF-DS-CATALOG` 运营要找上次交付的道路图像。按名称和可见范围缩小目录，核对版本后打开原数据集。 / Operations finds the road images from the last delivery by name and access scope, checks the version and opens the original dataset. ｜角色：租户成员（管理员 / 运营 / 只读）
+- `RF-DS-METADATA` 队友常把两个图集弄混。负责人补全名称、来源和许可，方便大家认准数据，旧版数据卡仍可查。 / The owner clarifies a confusing dataset name, source and license. Earlier release cards remain intact. ｜角色：数据集负责人、具管理权限成员
+- `RF-DS-CREATE` 首批录音还在路上，项目负责人可以先建空集；手头已有文件时，建好后接着导入。 / The lead can create an empty dataset while recordings are in transit or go straight to import if files are ready. ｜角色：管理员或具备建集权限的数据集负责人。
+- `RF-DS-VERSION` 训练组要复跑旧实验，采集组还在补图。负责人把本轮说明和名单随版本发布，后续改动留在草稿。 / The owner releases a documented sample set for repeat training and keeps incoming images in a draft. ｜角色：数据集负责人或具备管理权限的成员。
+- `RF-DS-DELETE` 试采结束，管理员把整套试验数据移出目录，误删时可在保留期内申请恢复。 / After a pilot, the administrator moves its dataset to Trash, where recovery remains possible during retention. ｜角色：数据集负责人、具管理权限成员
+- `RF-DS-RECYCLE-RESTORE` 旧项目重新启动，管理员从回收站按原编号恢复数据集，团队能接着查当年的版本。 / The administrator restores a reopened project under its original dataset ID so the team can find past releases. ｜角色：数据集负责人、具管理权限成员
+- `RF-DS-RECYCLE-CLEANUP` 保留期内确认无需找回的资料，管理员先查清文件归属，再清理回收项和专属文件，避免误删共用原件。 / Before permanent cleanup, the administrator distinguishes exclusive files from shared originals and removes only eligible assets. ｜角色：数据集负责人、具管理权限成员
+- `RF-SCENE-GUIDE` 给语音团队演示时，讲解人选到对应行业，能直接从相关样本讲到转写复核。 / A presenter selects the speech scenario to walk reviewers from a relevant recording to transcript review. ｜角色：管理员、授权研发或只读成员
+- `RF-SPEC-READ` 评审时有人问起按钮为何禁用。研发在原页面打开对应讲解，找到权限和状态限制。 / During review, a developer opens the disabled control’s requirements in place and checks the relevant access and state rules. ｜角色：管理员、授权研发或只读成员
+- `RF-DOMAIN-7` 数据团队从七类行业中选出自动驾驶，打开对应数据集查看一帧的多路素材。 / The team selects driving from seven domains and opens a dataset to inspect multiple views of one frame. ｜角色：租户成员（管理员 / 运营 / 只读）
 ### VER 数据集版本 · 6 项操作
-- `RF-DS-METADATA` 作为「数据集负责人、具管理权限成员」，在「负责人想把「道路图」改成「道路场景图像集」，补上来源和许可证，方便同事找对数据。」场景下，执行「编辑数据集卡与元信息」，以达成「更新当前数据集展示卡元信息，同时保持历史已发布版本数据卡快照不被回写，许可证支持随时修订且不回写历史版本快照。」 ｜角色：数据集负责人、具管理权限成员
-- `RF-DS-CREATE` 作为「管理员或具备建集权限的数据集负责人。」，在「运营先建一个雨夜图像集，文件还没到也能先建空草稿；文件已到则可直接进入首批导入。」场景下，执行「新建数据集并选择空建或衔接首批导入」，以达成「通过两步向导完成基本信息、存储目标与权限配置，并在第二步确认空建或共用统一导入向导写入首批数据。」 ｜角色：管理员或具备建集权限的数据集负责人。
-- `RF-DS-VERSION` 作为「数据集负责人或具备管理权限的成员。」，在「算法同事在 V1.1 补夜间记录时，训练同事仍能读取已发布的 V1.0。」场景下，执行「创建版本草稿、编辑版本信息并发布固定版本」，以达成「严格维持「至多一个可写草稿」约束，发布后冻结成员、子集结构、字段定义与数据卡，确保后续草稿改动不影响历史版本。」 ｜角色：数据集负责人或具备管理权限的成员。
-- `RF-DS-DIFF` 作为「具备数据集读取权限的所有角色（管理员、运营、只读）。」，在「发布前，负责人要确认 V1.1 有哪些新增样本、字段或标签，避免把草稿变化误当成历史数据。」场景下，执行「对比两个版本的成员、字段与分布差异」，以达成「选择基准版本与对比版本，准确展示成员、结构、数据卡与标注分布差异，并可按子集跳转对应数据名单。」 ｜角色：具备数据集读取权限的所有角色（管理员、运营、只读）。
-- `RF-ITEM-MOVE` 作为「数据集负责人、具管理权限成员」，在「运营发现若干夜雨样本误入白天集合，需要移动到兼容子集和目标划分。」场景下，执行「移动样本到目标子集或划分」，以达成「仅在字段规则兼容前提下迁移样本归属，保留原样本 ID 且不改写历史发布快照。」 ｜角色：数据集负责人、具管理权限成员
-- `RF-ITEM-DELETE` 作为「数据集负责人、具管理权限成员」，在「导入了两条完全无效的图像记录，运营要从当前草稿删掉这两条。」场景下，执行「从草稿删除所选样本」，以达成「安全从当前草稿移出所选样本并清空临时选择，确保不误删已发布快照和原文件。」 ｜角色：数据集负责人、具管理权限成员
+- `RF-DS-METADATA` 队友常把两个图集弄混。负责人补全名称、来源和许可，方便大家认准数据，旧版数据卡仍可查。 / The owner clarifies a confusing dataset name, source and license. Earlier release cards remain intact. ｜角色：数据集负责人、具管理权限成员
+- `RF-DS-CREATE` 首批录音还在路上，项目负责人可以先建空集；手头已有文件时，建好后接着导入。 / The lead can create an empty dataset while recordings are in transit or go straight to import if files are ready. ｜角色：管理员或具备建集权限的数据集负责人。
+- `RF-DS-VERSION` 训练组要复跑旧实验，采集组还在补图。负责人把本轮说明和名单随版本发布，后续改动留在草稿。 / The owner releases a documented sample set for repeat training and keeps incoming images in a draft. ｜角色：数据集负责人或具备管理权限的成员。
+- `RF-DS-DIFF` 新版测试数变少，分析员对照两版成员、字段和分布，查清少了样本还是改了划分。 / An analyst compares membership, fields and distributions to explain a smaller test set after release. ｜角色：具备数据集读取权限的所有角色（管理员、运营、只读）。
+- `RF-ITEM-MOVE` 复核发现几条记录分错组，管理员核对目标子集和划分后迁移这些样本。 / A manager corrects misplaced samples by checking their destination subset and split before moving them. ｜角色：数据集负责人、具管理权限成员
+- `RF-ITEM-DELETE` 清理试拍图时，运营核对勾选名单，只从草稿移出这些记录，旧版仍留着原成员。 / Operations checks the selection and removes test shots from the draft while preserving earlier releases. ｜角色：数据集负责人、具管理权限成员
 ### SUB 数据集子集 · 8 项操作
-- `RF-DS-CREATE` 作为「管理员或具备建集权限的数据集负责人。」，在「运营先建一个雨夜图像集，文件还没到也能先建空草稿；文件已到则可直接进入首批导入。」场景下，执行「新建数据集并选择空建或衔接首批导入」，以达成「通过两步向导完成基本信息、存储目标与权限配置，并在第二步确认空建或共用统一导入向导写入首批数据。」 ｜角色：管理员或具备建集权限的数据集负责人。
-- `RF-DS-VERSION` 作为「数据集负责人或具备管理权限的成员。」，在「算法同事在 V1.1 补夜间记录时，训练同事仍能读取已发布的 V1.0。」场景下，执行「创建版本草稿、编辑版本信息并发布固定版本」，以达成「严格维持「至多一个可写草稿」约束，发布后冻结成员、子集结构、字段定义与数据卡，确保后续草稿改动不影响历史版本。」 ｜角色：数据集负责人或具备管理权限的成员。
-- `RF-DS-DIFF` 作为「具备数据集读取权限的所有角色（管理员、运营、只读）。」，在「发布前，负责人要确认 V1.1 有哪些新增样本、字段或标签，避免把草稿变化误当成历史数据。」场景下，执行「对比两个版本的成员、字段与分布差异」，以达成「选择基准版本与对比版本，准确展示成员、结构、数据卡与标注分布差异，并可按子集跳转对应数据名单。」 ｜角色：具备数据集读取权限的所有角色（管理员、运营、只读）。
-- `RF-SUB-CREATE-COPY` 作为「数据集负责人、具管理权限成员」，在「道路团队需要新建一个夜间子集，或把已有子集的字段和样本组织复制为起点。」场景下，执行「新建与复制子集」，以达成「在草稿中扩展子集组织，同时严格区分「仅复用字段初值（无复制任务）」与「连同数据复制（生成独立数据 ID 及复制任务）」。」 ｜角色：数据集负责人、具管理权限成员
-- `RF-SUB-MERGE-REMOVE` 作为「数据集负责人、具管理权限成员」，在「两个来源分开导入后想合并，同时移除试验用的空子集。」场景下，执行「合并子集与草稿移出子集」，以达成「在不静默合并同名划分、不破坏原始数据身份与历史发布快照的前提下重组或移除草稿子集。」 ｜角色：数据集负责人、具管理权限成员
-- `RF-SUB-SCHEMA` 作为「查看：所有可读角色；首次确认定义：数据集管理员（草稿）。」，在「一个子集既有前视图又有检测框，导入前要约定字段类型，并指明每组框对应哪张图。」场景下，执行「定义并首次确认子集字段规则」，以达成「首次确认并固定子集字段规则，严格区分资源类型与字段角色，确保标注字段显式绑定合法目标资源与来源。」 ｜角色：查看：所有可读角色；首次确认定义：数据集管理员（草稿）。
-- `RF-SPL-MANAGE` 作为「数据集负责人或具备管理权限的成员。」，在「训练和评审希望共用一个夜间子集，但分别读取 train 与 test，避免两组混读。」场景下，执行「维护划分结构并按比例或条件分配样本」，以达成「维护子集下每个划分的名称与互斥归属，支持可复现随机种子按比例分配及按筛选/选择定向分配。」 ｜角色：数据集负责人或具备管理权限的成员。
-- `RF-ITEM-MOVE` 作为「数据集负责人、具管理权限成员」，在「运营发现若干夜雨样本误入白天集合，需要移动到兼容子集和目标划分。」场景下，执行「移动样本到目标子集或划分」，以达成「仅在字段规则兼容前提下迁移样本归属，保留原样本 ID 且不改写历史发布快照。」 ｜角色：数据集负责人、具管理权限成员
+- `RF-DS-CREATE` 首批录音还在路上，项目负责人可以先建空集；手头已有文件时，建好后接着导入。 / The lead can create an empty dataset while recordings are in transit or go straight to import if files are ready. ｜角色：管理员或具备建集权限的数据集负责人。
+- `RF-DS-VERSION` 训练组要复跑旧实验，采集组还在补图。负责人把本轮说明和名单随版本发布，后续改动留在草稿。 / The owner releases a documented sample set for repeat training and keeps incoming images in a draft. ｜角色：数据集负责人或具备管理权限的成员。
+- `RF-DS-DIFF` 新版测试数变少，分析员对照两版成员、字段和分布，查清少了样本还是改了划分。 / An analyst compares membership, fields and distributions to explain a smaller test set after release. ｜角色：具备数据集读取权限的所有角色（管理员、运营、只读）。
+- `RF-SUB-CREATE-COPY` 夜间采集沿用白天的字段，管理员可以复制子集配置。需要另一套结构时再新建。 / A manager copies daytime settings for night captures or starts a new subset when its schema differs. ｜角色：数据集负责人、具管理权限成员
+- `RF-SUB-MERGE-REMOVE` 分批接收的照片要统一交付，负责人合并字段一致的子集，确认哪些旧子集能从草稿移出。 / The owner combines compatible photo batches for delivery and checks which old subsets can leave the draft. ｜角色：数据集负责人、具管理权限成员
+- `RF-SUB-SCHEMA` 首次导入双机位图片，工程师确认每列类型和框对应的相机，让后续批次沿用这份字段规则。 / On first import, the engineer confirms types and camera bindings for boxes so later batches can reuse the schema. ｜角色：查看：所有可读角色；首次确认定义：数据集管理员（草稿）。
+- `RF-SPL-MANAGE` 测试集要留给独立验收。数据管理员按比例或条件分配成员，核对每组名单再保存。 / A manager reserves a test set for independent acceptance and checks split membership before saving a ratio or rule assignment. ｜角色：数据集负责人或具备管理权限的成员。
+- `RF-ITEM-MOVE` 复核发现几条记录分错组，管理员核对目标子集和划分后迁移这些样本。 / A manager corrects misplaced samples by checking their destination subset and split before moving them. ｜角色：数据集负责人、具管理权限成员
 ### SPL 数据划分 · 5 项操作
-- `RF-DS-CREATE` 作为「管理员或具备建集权限的数据集负责人。」，在「运营先建一个雨夜图像集，文件还没到也能先建空草稿；文件已到则可直接进入首批导入。」场景下，执行「新建数据集并选择空建或衔接首批导入」，以达成「通过两步向导完成基本信息、存储目标与权限配置，并在第二步确认空建或共用统一导入向导写入首批数据。」 ｜角色：管理员或具备建集权限的数据集负责人。
-- `RF-SUB-CREATE-COPY` 作为「数据集负责人、具管理权限成员」，在「道路团队需要新建一个夜间子集，或把已有子集的字段和样本组织复制为起点。」场景下，执行「新建与复制子集」，以达成「在草稿中扩展子集组织，同时严格区分「仅复用字段初值（无复制任务）」与「连同数据复制（生成独立数据 ID 及复制任务）」。」 ｜角色：数据集负责人、具管理权限成员
-- `RF-SUB-MERGE-REMOVE` 作为「数据集负责人、具管理权限成员」，在「两个来源分开导入后想合并，同时移除试验用的空子集。」场景下，执行「合并子集与草稿移出子集」，以达成「在不静默合并同名划分、不破坏原始数据身份与历史发布快照的前提下重组或移除草稿子集。」 ｜角色：数据集负责人、具管理权限成员
-- `RF-SPL-MANAGE` 作为「数据集负责人或具备管理权限的成员。」，在「训练和评审希望共用一个夜间子集，但分别读取 train 与 test，避免两组混读。」场景下，执行「维护划分结构并按比例或条件分配样本」，以达成「维护子集下每个划分的名称与互斥归属，支持可复现随机种子按比例分配及按筛选/选择定向分配。」 ｜角色：数据集负责人或具备管理权限的成员。
-- `RF-ITEM-MOVE` 作为「数据集负责人、具管理权限成员」，在「运营发现若干夜雨样本误入白天集合，需要移动到兼容子集和目标划分。」场景下，执行「移动样本到目标子集或划分」，以达成「仅在字段规则兼容前提下迁移样本归属，保留原样本 ID 且不改写历史发布快照。」 ｜角色：数据集负责人、具管理权限成员
+- `RF-DS-CREATE` 首批录音还在路上，项目负责人可以先建空集；手头已有文件时，建好后接着导入。 / The lead can create an empty dataset while recordings are in transit or go straight to import if files are ready. ｜角色：管理员或具备建集权限的数据集负责人。
+- `RF-SUB-CREATE-COPY` 夜间采集沿用白天的字段，管理员可以复制子集配置。需要另一套结构时再新建。 / A manager copies daytime settings for night captures or starts a new subset when its schema differs. ｜角色：数据集负责人、具管理权限成员
+- `RF-SUB-MERGE-REMOVE` 分批接收的照片要统一交付，负责人合并字段一致的子集，确认哪些旧子集能从草稿移出。 / The owner combines compatible photo batches for delivery and checks which old subsets can leave the draft. ｜角色：数据集负责人、具管理权限成员
+- `RF-SPL-MANAGE` 测试集要留给独立验收。数据管理员按比例或条件分配成员，核对每组名单再保存。 / A manager reserves a test set for independent acceptance and checks split membership before saving a ratio or rule assignment. ｜角色：数据集负责人或具备管理权限的成员。
+- `RF-ITEM-MOVE` 复核发现几条记录分错组，管理员核对目标子集和划分后迁移这些样本。 / A manager corrects misplaced samples by checking their destination subset and split before moving them. ｜角色：数据集负责人、具管理权限成员
 ### FIELD 字段规则与布局 · 5 项操作
-- `RF-DS-VERSION` 作为「数据集负责人或具备管理权限的成员。」，在「算法同事在 V1.1 补夜间记录时，训练同事仍能读取已发布的 V1.0。」场景下，执行「创建版本草稿、编辑版本信息并发布固定版本」，以达成「严格维持「至多一个可写草稿」约束，发布后冻结成员、子集结构、字段定义与数据卡，确保后续草稿改动不影响历史版本。」 ｜角色：数据集负责人或具备管理权限的成员。
-- `RF-DS-DIFF` 作为「具备数据集读取权限的所有角色（管理员、运营、只读）。」，在「发布前，负责人要确认 V1.1 有哪些新增样本、字段或标签，避免把草稿变化误当成历史数据。」场景下，执行「对比两个版本的成员、字段与分布差异」，以达成「选择基准版本与对比版本，准确展示成员、结构、数据卡与标注分布差异，并可按子集跳转对应数据名单。」 ｜角色：具备数据集读取权限的所有角色（管理员、运营、只读）。
-- `RF-SUB-CREATE-COPY` 作为「数据集负责人、具管理权限成员」，在「道路团队需要新建一个夜间子集，或把已有子集的字段和样本组织复制为起点。」场景下，执行「新建与复制子集」，以达成「在草稿中扩展子集组织，同时严格区分「仅复用字段初值（无复制任务）」与「连同数据复制（生成独立数据 ID 及复制任务）」。」 ｜角色：数据集负责人、具管理权限成员
-- `RF-SUB-MERGE-REMOVE` 作为「数据集负责人、具管理权限成员」，在「两个来源分开导入后想合并，同时移除试验用的空子集。」场景下，执行「合并子集与草稿移出子集」，以达成「在不静默合并同名划分、不破坏原始数据身份与历史发布快照的前提下重组或移除草稿子集。」 ｜角色：数据集负责人、具管理权限成员
-- `RF-SUB-SCHEMA` 作为「查看：所有可读角色；首次确认定义：数据集管理员（草稿）。」，在「一个子集既有前视图又有检测框，导入前要约定字段类型，并指明每组框对应哪张图。」场景下，执行「定义并首次确认子集字段规则」，以达成「首次确认并固定子集字段规则，严格区分资源类型与字段角色，确保标注字段显式绑定合法目标资源与来源。」 ｜角色：查看：所有可读角色；首次确认定义：数据集管理员（草稿）。
+- `RF-DS-VERSION` 训练组要复跑旧实验，采集组还在补图。负责人把本轮说明和名单随版本发布，后续改动留在草稿。 / The owner releases a documented sample set for repeat training and keeps incoming images in a draft. ｜角色：数据集负责人或具备管理权限的成员。
+- `RF-DS-DIFF` 新版测试数变少，分析员对照两版成员、字段和分布，查清少了样本还是改了划分。 / An analyst compares membership, fields and distributions to explain a smaller test set after release. ｜角色：具备数据集读取权限的所有角色（管理员、运营、只读）。
+- `RF-SUB-CREATE-COPY` 夜间采集沿用白天的字段，管理员可以复制子集配置。需要另一套结构时再新建。 / A manager copies daytime settings for night captures or starts a new subset when its schema differs. ｜角色：数据集负责人、具管理权限成员
+- `RF-SUB-MERGE-REMOVE` 分批接收的照片要统一交付，负责人合并字段一致的子集，确认哪些旧子集能从草稿移出。 / The owner combines compatible photo batches for delivery and checks which old subsets can leave the draft. ｜角色：数据集负责人、具管理权限成员
+- `RF-SUB-SCHEMA` 首次导入双机位图片，工程师确认每列类型和框对应的相机，让后续批次沿用这份字段规则。 / On first import, the engineer confirms types and camera bindings for boxes so later batches can reuse the schema. ｜角色：查看：所有可读角色；首次确认定义：数据集管理员（草稿）。
 ### TRASH 回收与清理记录 · 3 项操作
-- `RF-DS-DELETE` 作为「数据集负责人、具管理权限成员」，在「运营发现刚建的数据集是重复的，想撤下目录且保留误删恢复机会。」场景下，执行「删除数据集并移入回收站」，以达成「在无活动写入任务前提下，将数据集及全部版本移入回收站、停止访问与新使用，并记录删除原因。」 ｜角色：数据集负责人、具管理权限成员
-- `RF-DS-RECYCLE-RESTORE` 作为「数据集负责人、具管理权限成员」，在「团队误删了待复核的数据集，希望在保留期内恢复目录和数据。」场景下，执行「从回收站恢复数据集」，以达成「在 7 天内把原数据集恢复到目录。」 ｜角色：数据集负责人、具管理权限成员
-- `RF-DS-RECYCLE-CLEANUP` 作为「数据集负责人、具管理权限成员」，在「重复集已无需保留，管理员要清理它独占的文件，不能连另一个数据集共享的图片删掉。」场景下，执行「彻底清理回收站数据集及专属文件」，以达成「结束恢复期并检查清理任务实际结果。」 ｜角色：数据集负责人、具管理权限成员
+- `RF-DS-DELETE` 试采结束，管理员把整套试验数据移出目录，误删时可在保留期内申请恢复。 / After a pilot, the administrator moves its dataset to Trash, where recovery remains possible during retention. ｜角色：数据集负责人、具管理权限成员
+- `RF-DS-RECYCLE-RESTORE` 旧项目重新启动，管理员从回收站按原编号恢复数据集，团队能接着查当年的版本。 / The administrator restores a reopened project under its original dataset ID so the team can find past releases. ｜角色：数据集负责人、具管理权限成员
+- `RF-DS-RECYCLE-CLEANUP` 保留期内确认无需找回的资料，管理员先查清文件归属，再清理回收项和专属文件，避免误删共用原件。 / Before permanent cleanup, the administrator distinguishes exclusive files from shared originals and removes only eligible assets. ｜角色：数据集负责人、具管理权限成员
 ### ITEM 样本与修订 · 7 项操作
-- `RF-DS-VERSION` 作为「数据集负责人或具备管理权限的成员。」，在「算法同事在 V1.1 补夜间记录时，训练同事仍能读取已发布的 V1.0。」场景下，执行「创建版本草稿、编辑版本信息并发布固定版本」，以达成「严格维持「至多一个可写草稿」约束，发布后冻结成员、子集结构、字段定义与数据卡，确保后续草稿改动不影响历史版本。」 ｜角色：数据集负责人或具备管理权限的成员。
-- `RF-DS-DIFF` 作为「具备数据集读取权限的所有角色（管理员、运营、只读）。」，在「发布前，负责人要确认 V1.1 有哪些新增样本、字段或标签，避免把草稿变化误当成历史数据。」场景下，执行「对比两个版本的成员、字段与分布差异」，以达成「选择基准版本与对比版本，准确展示成员、结构、数据卡与标注分布差异，并可按子集跳转对应数据名单。」 ｜角色：具备数据集读取权限的所有角色（管理员、运营、只读）。
-- `RF-SUB-CREATE-COPY` 作为「数据集负责人、具管理权限成员」，在「道路团队需要新建一个夜间子集，或把已有子集的字段和样本组织复制为起点。」场景下，执行「新建与复制子集」，以达成「在草稿中扩展子集组织，同时严格区分「仅复用字段初值（无复制任务）」与「连同数据复制（生成独立数据 ID 及复制任务）」。」 ｜角色：数据集负责人、具管理权限成员
-- `RF-SUB-MERGE-REMOVE` 作为「数据集负责人、具管理权限成员」，在「两个来源分开导入后想合并，同时移除试验用的空子集。」场景下，执行「合并子集与草稿移出子集」，以达成「在不静默合并同名划分、不破坏原始数据身份与历史发布快照的前提下重组或移除草稿子集。」 ｜角色：数据集负责人、具管理权限成员
-- `RF-SPL-MANAGE` 作为「数据集负责人或具备管理权限的成员。」，在「训练和评审希望共用一个夜间子集，但分别读取 train 与 test，避免两组混读。」场景下，执行「维护划分结构并按比例或条件分配样本」，以达成「维护子集下每个划分的名称与互斥归属，支持可复现随机种子按比例分配及按筛选/选择定向分配。」 ｜角色：数据集负责人或具备管理权限的成员。
-- `RF-ITEM-MOVE` 作为「数据集负责人、具管理权限成员」，在「运营发现若干夜雨样本误入白天集合，需要移动到兼容子集和目标划分。」场景下，执行「移动样本到目标子集或划分」，以达成「仅在字段规则兼容前提下迁移样本归属，保留原样本 ID 且不改写历史发布快照。」 ｜角色：数据集负责人、具管理权限成员
-- `RF-ITEM-DELETE` 作为「数据集负责人、具管理权限成员」，在「导入了两条完全无效的图像记录，运营要从当前草稿删掉这两条。」场景下，执行「从草稿删除所选样本」，以达成「安全从当前草稿移出所选样本并清空临时选择，确保不误删已发布快照和原文件。」 ｜角色：数据集负责人、具管理权限成员
+- `RF-DS-VERSION` 训练组要复跑旧实验，采集组还在补图。负责人把本轮说明和名单随版本发布，后续改动留在草稿。 / The owner releases a documented sample set for repeat training and keeps incoming images in a draft. ｜角色：数据集负责人或具备管理权限的成员。
+- `RF-DS-DIFF` 新版测试数变少，分析员对照两版成员、字段和分布，查清少了样本还是改了划分。 / An analyst compares membership, fields and distributions to explain a smaller test set after release. ｜角色：具备数据集读取权限的所有角色（管理员、运营、只读）。
+- `RF-SUB-CREATE-COPY` 夜间采集沿用白天的字段，管理员可以复制子集配置。需要另一套结构时再新建。 / A manager copies daytime settings for night captures or starts a new subset when its schema differs. ｜角色：数据集负责人、具管理权限成员
+- `RF-SUB-MERGE-REMOVE` 分批接收的照片要统一交付，负责人合并字段一致的子集，确认哪些旧子集能从草稿移出。 / The owner combines compatible photo batches for delivery and checks which old subsets can leave the draft. ｜角色：数据集负责人、具管理权限成员
+- `RF-SPL-MANAGE` 测试集要留给独立验收。数据管理员按比例或条件分配成员，核对每组名单再保存。 / A manager reserves a test set for independent acceptance and checks split membership before saving a ratio or rule assignment. ｜角色：数据集负责人或具备管理权限的成员。
+- `RF-ITEM-MOVE` 复核发现几条记录分错组，管理员核对目标子集和划分后迁移这些样本。 / A manager corrects misplaced samples by checking their destination subset and split before moving them. ｜角色：数据集负责人、具管理权限成员
+- `RF-ITEM-DELETE` 清理试拍图时，运营核对勾选名单，只从草稿移出这些记录，旧版仍留着原成员。 / Operations checks the selection and removes test shots from the draft while preserving earlier releases. ｜角色：数据集负责人、具管理权限成员
 ### FILE 平台文件与对象位置索引 · 2 项操作
-- `RF-DS-RECYCLE-RESTORE` 作为「数据集负责人、具管理权限成员」，在「团队误删了待复核的数据集，希望在保留期内恢复目录和数据。」场景下，执行「从回收站恢复数据集」，以达成「在 7 天内把原数据集恢复到目录。」 ｜角色：数据集负责人、具管理权限成员
-- `RF-DS-RECYCLE-CLEANUP` 作为「数据集负责人、具管理权限成员」，在「重复集已无需保留，管理员要清理它独占的文件，不能连另一个数据集共享的图片删掉。」场景下，执行「彻底清理回收站数据集及专属文件」，以达成「结束恢复期并检查清理任务实际结果。」 ｜角色：数据集负责人、具管理权限成员
+- `RF-DS-RECYCLE-RESTORE` 旧项目重新启动，管理员从回收站按原编号恢复数据集，团队能接着查当年的版本。 / The administrator restores a reopened project under its original dataset ID so the team can find past releases. ｜角色：数据集负责人、具管理权限成员
+- `RF-DS-RECYCLE-CLEANUP` 保留期内确认无需找回的资料，管理员先查清文件归属，再清理回收项和专属文件，避免误删共用原件。 / Before permanent cleanup, the administrator distinguishes exclusive files from shared originals and removes only eligible assets. ｜角色：数据集负责人、具管理权限成员
 ### AUD 操作与访问记录 · 5 项操作
-- `RF-DS-METADATA` 作为「数据集负责人、具管理权限成员」，在「负责人想把「道路图」改成「道路场景图像集」，补上来源和许可证，方便同事找对数据。」场景下，执行「编辑数据集卡与元信息」，以达成「更新当前数据集展示卡元信息，同时保持历史已发布版本数据卡快照不被回写，许可证支持随时修订且不回写历史版本快照。」 ｜角色：数据集负责人、具管理权限成员
-- `RF-DS-DELETE` 作为「数据集负责人、具管理权限成员」，在「运营发现刚建的数据集是重复的，想撤下目录且保留误删恢复机会。」场景下，执行「删除数据集并移入回收站」，以达成「在无活动写入任务前提下，将数据集及全部版本移入回收站、停止访问与新使用，并记录删除原因。」 ｜角色：数据集负责人、具管理权限成员
-- `RF-DS-RECYCLE-RESTORE` 作为「数据集负责人、具管理权限成员」，在「团队误删了待复核的数据集，希望在保留期内恢复目录和数据。」场景下，执行「从回收站恢复数据集」，以达成「在 7 天内把原数据集恢复到目录。」 ｜角色：数据集负责人、具管理权限成员
-- `RF-DS-RECYCLE-CLEANUP` 作为「数据集负责人、具管理权限成员」，在「重复集已无需保留，管理员要清理它独占的文件，不能连另一个数据集共享的图片删掉。」场景下，执行「彻底清理回收站数据集及专属文件」，以达成「结束恢复期并检查清理任务实际结果。」 ｜角色：数据集负责人、具管理权限成员
-- `RF-ITEM-DELETE` 作为「数据集负责人、具管理权限成员」，在「导入了两条完全无效的图像记录，运营要从当前草稿删掉这两条。」场景下，执行「从草稿删除所选样本」，以达成「安全从当前草稿移出所选样本并清空临时选择，确保不误删已发布快照和原文件。」 ｜角色：数据集负责人、具管理权限成员
+- `RF-DS-METADATA` 队友常把两个图集弄混。负责人补全名称、来源和许可，方便大家认准数据，旧版数据卡仍可查。 / The owner clarifies a confusing dataset name, source and license. Earlier release cards remain intact. ｜角色：数据集负责人、具管理权限成员
+- `RF-DS-DELETE` 试采结束，管理员把整套试验数据移出目录，误删时可在保留期内申请恢复。 / After a pilot, the administrator moves its dataset to Trash, where recovery remains possible during retention. ｜角色：数据集负责人、具管理权限成员
+- `RF-DS-RECYCLE-RESTORE` 旧项目重新启动，管理员从回收站按原编号恢复数据集，团队能接着查当年的版本。 / The administrator restores a reopened project under its original dataset ID so the team can find past releases. ｜角色：数据集负责人、具管理权限成员
+- `RF-DS-RECYCLE-CLEANUP` 保留期内确认无需找回的资料，管理员先查清文件归属，再清理回收项和专属文件，避免误删共用原件。 / Before permanent cleanup, the administrator distinguishes exclusive files from shared originals and removes only eligible assets. ｜角色：数据集负责人、具管理权限成员
+- `RF-ITEM-DELETE` 清理试拍图时，运营核对勾选名单，只从草稿移出这些记录，旧版仍留着原成员。 / Operations checks the selection and removes test shots from the draft while preserving earlier releases. ｜角色：数据集负责人、具管理权限成员
 
 ## SC-02 外部数据源、模型与存储接入治理
 ### SRC 数据源及修订 · 2 项操作
-- `RF-INT-DATASOURCE` 作为「管理员登记、编辑验证与启停连接；已获数据集使用权的运营仅查看并使用已授权给当前数据集的连接；只读与访客不投影连接详情。」，在「运营常用同一个客户仓库或数据表，不想每次导入重新填连接。」场景下，执行「登记、验证、停用与复用外部数据源连接」，以达成「按类型与状态统一管理外部数据源连接，保存前强制通过验证，编辑生成新修订且历史任务继续保留提交时的旧修订。」 ｜角色：管理员登记、编辑验证与启停连接；已获数据集使用权的运营仅查看并使用已授权给当前数据集的连接；只读与访客不投影连接详情。
-- `RF-INT-S3-LOC` 作为「管理员登记、编辑、核对旧授权、增删授权位置与启停数据源；授权运营可查看详情并从具读权位置发起导入。」，在「客户只允许读取已知退款附件，不允许列出整个桶，也不能用这个位置写副本。」场景下，执行「管理客户对象存储连接、多位置授权与引用保护」，以达成「按每个桶与前缀独立探测三项能力、事务级保护最后一项或已被引用的位置不被移除、支持旧授权核对迁移与按完整对象键精准读权校验。」 ｜角色：管理员登记、编辑、核对旧授权、增删授权位置与启停数据源；授权运营可查看详情并从具读权位置发起导入。
+- `RF-INT-DATASOURCE` 每周从同一数仓取数，管理员验证一次连接供获准项目复用，凭据失效时可停用。 / An administrator verifies a warehouse connection for recurring imports by authorized projects and can disable it when credentials expire. ｜角色：管理员登记、编辑验证与启停连接；已获数据集使用权的运营仅查看并使用已授权给当前数据集的连接；只读与访客不投影连接详情。
+- `RF-INT-S3-LOC` 客户只开放桶里的几个目录。管理员逐个登记授权位置，撤销前查清哪些数据还在引用。 / A customer grants access to selected prefixes. The administrator registers each one and checks references before revocation. ｜角色：管理员登记、编辑、核对旧授权、增删授权位置与启停数据源；授权运营可查看详情并从具读权位置发起导入。
 ### LOC 授权对象存储位置 · 2 项操作
-- `RF-INT-S3-LOC` 作为「管理员登记、编辑、核对旧授权、增删授权位置与启停数据源；授权运营可查看详情并从具读权位置发起导入。」，在「客户只允许读取已知退款附件，不允许列出整个桶，也不能用这个位置写副本。」场景下，执行「管理客户对象存储连接、多位置授权与引用保护」，以达成「按每个桶与前缀独立探测三项能力、事务级保护最后一项或已被引用的位置不被移除、支持旧授权核对迁移与按完整对象键精准读权校验。」 ｜角色：管理员登记、编辑、核对旧授权、增删授权位置与启停数据源；授权运营可查看详情并从具读权位置发起导入。
-- `RF-STO-BUCKET` 作为「租户存储管理员维护平台存储桶；数据集负责人与可读角色查看数据集固定存储策略。」，在「管理员要创建一个团队托管桶，并确定新任务默认把副本放在哪。」场景下，执行「管理平台存储桶、默认桶与查看数据集存储策略」，以达成「清晰区分平台托管存储桶与客户数据源（BYOS 位置），新建桶立即参与新建数据集可选范围，停用或满配额桶阻止新绑定与新写入。」 ｜角色：租户存储管理员维护平台存储桶；数据集负责人与可读角色查看数据集固定存储策略。
+- `RF-INT-S3-LOC` 客户只开放桶里的几个目录。管理员逐个登记授权位置，撤销前查清哪些数据还在引用。 / A customer grants access to selected prefixes. The administrator registers each one and checks references before revocation. ｜角色：管理员登记、编辑、核对旧授权、增删授权位置与启停数据源；授权运营可查看详情并从具读权位置发起导入。
+- `RF-STO-BUCKET` 新项目要求原件留在指定区域，管理员查看数据集存储策略，选好平台默认写入桶。 / To meet residency requirements, the administrator checks dataset policy and chooses the default managed write bucket. ｜角色：租户存储管理员维护平台存储桶；数据集负责人与可读角色查看数据集固定存储策略。
 ### QUERY 查询模板与输入快照 · 0 项操作
 ### STORE 存储策略与平台桶 · 4 项操作
-- `RF-INT-S3-LOC` 作为「管理员登记、编辑、核对旧授权、增删授权位置与启停数据源；授权运营可查看详情并从具读权位置发起导入。」，在「客户只允许读取已知退款附件，不允许列出整个桶，也不能用这个位置写副本。」场景下，执行「管理客户对象存储连接、多位置授权与引用保护」，以达成「按每个桶与前缀独立探测三项能力、事务级保护最后一项或已被引用的位置不被移除、支持旧授权核对迁移与按完整对象键精准读权校验。」 ｜角色：管理员登记、编辑、核对旧授权、增删授权位置与启停数据源；授权运营可查看详情并从具读权位置发起导入。
-- `RF-STO-BUCKET` 作为「租户存储管理员维护平台存储桶；数据集负责人与可读角色查看数据集固定存储策略。」，在「管理员要创建一个团队托管桶，并确定新任务默认把副本放在哪。」场景下，执行「管理平台存储桶、默认桶与查看数据集存储策略」，以达成「清晰区分平台托管存储桶与客户数据源（BYOS 位置），新建桶立即参与新建数据集可选范围，停用或满配额桶阻止新绑定与新写入。」 ｜角色：租户存储管理员维护平台存储桶；数据集负责人与可读角色查看数据集固定存储策略。
-- `RF-STO-FILES` 作为「租户存储管理员或数据集负责人。」，在「某条导入回执记录了平台桶内路径，运营想查文件是否仍在。」场景下，执行「查看平台桶目录与文件详情」，以达成「从桶目录找到单个文件并核对位置、来源版本和媒体信息。」 ｜角色：租户存储管理员或数据集负责人。
-- `RF-STO-USAGE` 作为「租户存储管理员与空间用量负责人。」，在「为了核算账单，运营想知道多少是实际托管文件，多少只是外部引用。」场景下，执行「查看分类存储用量」，以达成「按三类读取容量、计量边界与异常来源。」 ｜角色：租户存储管理员与空间用量负责人。
+- `RF-INT-S3-LOC` 客户只开放桶里的几个目录。管理员逐个登记授权位置，撤销前查清哪些数据还在引用。 / A customer grants access to selected prefixes. The administrator registers each one and checks references before revocation. ｜角色：管理员登记、编辑、核对旧授权、增删授权位置与启停数据源；授权运营可查看详情并从具读权位置发起导入。
+- `RF-STO-BUCKET` 新项目要求原件留在指定区域，管理员查看数据集存储策略，选好平台默认写入桶。 / To meet residency requirements, the administrator checks dataset policy and chooses the default managed write bucket. ｜角色：租户存储管理员维护平台存储桶；数据集负责人与可读角色查看数据集固定存储策略。
+- `RF-STO-FILES` 同名视频放在不同目录。维护人打开桶内文件详情，核对实际路径和大小，找到要查的原件。 / A maintainer distinguishes videos with the same name by checking paths and sizes in the bucket directory. ｜角色：租户存储管理员或数据集负责人。
+- `RF-STO-USAGE` 空间用量突然上涨，管理员按类别核对占用，判断该清临时包还是申请扩容。 / A storage spike prompts the administrator to compare categories before cleaning temporary bundles or requesting capacity. ｜角色：租户存储管理员与空间用量负责人。
 ### FILE 平台文件与对象位置索引 · 2 项操作
-- `RF-STO-FILES` 作为「租户存储管理员或数据集负责人。」，在「某条导入回执记录了平台桶内路径，运营想查文件是否仍在。」场景下，执行「查看平台桶目录与文件详情」，以达成「从桶目录找到单个文件并核对位置、来源版本和媒体信息。」 ｜角色：租户存储管理员或数据集负责人。
-- `RF-STO-USAGE` 作为「租户存储管理员与空间用量负责人。」，在「为了核算账单，运营想知道多少是实际托管文件，多少只是外部引用。」场景下，执行「查看分类存储用量」，以达成「按三类读取容量、计量边界与异常来源。」 ｜角色：租户存储管理员与空间用量负责人。
+- `RF-STO-FILES` 同名视频放在不同目录。维护人打开桶内文件详情，核对实际路径和大小，找到要查的原件。 / A maintainer distinguishes videos with the same name by checking paths and sizes in the bucket directory. ｜角色：租户存储管理员或数据集负责人。
+- `RF-STO-USAGE` 空间用量突然上涨，管理员按类别核对占用，判断该清临时包还是申请扩容。 / A storage spike prompts the administrator to compare categories before cleaning temporary bundles or requesting capacity. ｜角色：租户存储管理员与空间用量负责人。
 ### MODEL 模型服务与修订 · 7 项操作
-- `RF-INT-MODEL` 作为「管理员登记、编辑、停用与清除会话凭证；授权运营可查看并选用服务直达预标注。」，在「两个推理服务的显示名都叫 YOLOv8，团队要知道某次运行到底用了哪个。」场景下，执行「登记、验证与选用模型推理服务」，以达成「按稳定服务 ID 与配置修订管理推理部署，HF 会话凭证绝不落盘，停用或配置变更即阻止误用。」 ｜角色：管理员登记、编辑、停用与清除会话凭证；授权运营可查看并选用服务直达预标注。
-- `RF-MOD-CATALOG` 作为「管理员、授权研发或只读成员」，在「选择推理资源时，供应商 API 与私有部署混在一起容易将敏感素材发错地方。」场景下，执行「按来源、行业和模态检索模型」，以达成「搜索别名、用途或引擎，在四组分面中交叉缩小范围；卡片与列表共用条件。」 ｜角色：管理员、授权研发或只读成员
-- `RF-MOD-DETAIL` 作为「管理员、授权研发或只读成员」，在「算法接入人员需要确认谁托管模型，停用后是否影响过去的结果。」场景下，执行「查阅模型规格与启停状态」，以达成「展示别名、部署框架或供应商、端点、许可与外调边界；停用立即从新任务候选中移除。」 ｜角色：管理员、授权研发或只读成员
-- `RF-MOD-TRY` 作为「管理员、授权研发或只读成员」，在「采购或研发需要快速核对输入和返回格式，试用不应改动任何业务数据集。」场景下，执行「单条上传与模型试用」，以达成「按任务接收一张图、一段音频、单条文本或一对相似度输入；更换素材或参数即清空旧输出。」 ｜角色：管理员、授权研发或只读成员
-- `RF-MOD-CONNECT` 作为「管理员、授权研发或只读成员」，在「管理员需要将服务登记一次，避免集成管理与数据集任务维护两份不同配置。」场景下，执行「登记部署端点或商业 API」，以达成「先选择接入形态；部署填写区域、引擎与算力，商业 API 填厂商、密钥引用并确认外调边界。」 ｜角色：管理员、授权研发或只读成员
-- `RF-MOD-DEFAULT` 作为「管理员、授权研发或只读成员」，在「项目成员每次新建任务都手选模型，容易用错模态或已停服务。」场景下，执行「设置工作空间默认模型」，以达成「管理员按图像、视觉向量、多模态、文本与语音设置；新任务只取兼容且启用的服务。」 ｜角色：管理员、授权研发或只读成员
-- `RF-DEC-PLAY` 作为「数据研发人员」，在「接入模型前需要用一个真实文件验证结构化输出。」场景下，执行「单条多问题决策模型试用」，以达成「在决策分面内选择商业 API 或托管部署，上传一条文件或载入样例，编辑 2–5 题并运行。」 ｜角色：数据研发人员
+- `RF-INT-MODEL` 语音组有现成的推理服务。管理员核实连接并登记后，项目成员可在授权范围内选用。 / An administrator verifies and registers the speech service so authorized teams can select it. ｜角色：管理员登记、编辑、停用与清除会话凭证；授权运营可查看并选用服务直达预标注。
+- `RF-MOD-CATALOG` 要给道路图像画框，工程师按来源和行业筛选支持图片输入的候选模型。 / An engineer filters by provider, industry and image support to shortlist models for road detection. ｜角色：管理员、授权研发或只读成员
+- `RF-MOD-DETAIL` 工程师选中了一个模型却无法使用，查看规格和启停状态，判断是输入不符还是服务停用。 / The engineer checks model specifications and status to distinguish incompatible inputs from a disabled service. ｜角色：管理员、授权研发或只读成员
+- `RF-MOD-TRY` 正式跑批前，标注员上传一张代表图试用，检查返回的框能否对上原图。 / A labeler tries one representative image and checks returned boxes against the original before a batch. ｜角色：管理员、授权研发或只读成员
+- `RF-MOD-CONNECT` 团队要用自己的接口，负责人按实际部署登记内网端点或商业 API，验证连接结果。 / A team using its own service registers a private endpoint or commercial API and checks the connection result. ｜角色：管理员、授权研发或只读成员
+- `RF-MOD-DEFAULT` 多个项目约定使用同一模型，空间负责人核对任务适用范围后设为默认，减少重复选择。 / A workspace owner checks task compatibility before setting a shared default for recurring work. ｜角色：管理员、授权研发或只读成员
+- `RF-DEC-PLAY` 质检员拿一张图连问几个问题，对照每项回答，找出需要改写的问题。 / A reviewer asks several questions about one image and spots ambiguous prompts from the answers. ｜角色：数据研发人员
 ### RES 资源引用 · 2 项操作
-- `RF-STO-FILES` 作为「租户存储管理员或数据集负责人。」，在「某条导入回执记录了平台桶内路径，运营想查文件是否仍在。」场景下，执行「查看平台桶目录与文件详情」，以达成「从桶目录找到单个文件并核对位置、来源版本和媒体信息。」 ｜角色：租户存储管理员或数据集负责人。
-- `RF-STO-USAGE` 作为「租户存储管理员与空间用量负责人。」，在「为了核算账单，运营想知道多少是实际托管文件，多少只是外部引用。」场景下，执行「查看分类存储用量」，以达成「按三类读取容量、计量边界与异常来源。」 ｜角色：租户存储管理员与空间用量负责人。
+- `RF-STO-FILES` 同名视频放在不同目录。维护人打开桶内文件详情，核对实际路径和大小，找到要查的原件。 / A maintainer distinguishes videos with the same name by checking paths and sizes in the bucket directory. ｜角色：租户存储管理员或数据集负责人。
+- `RF-STO-USAGE` 空间用量突然上涨，管理员按类别核对占用，判断该清临时包还是申请扩容。 / A storage spike prompts the administrator to compare categories before cleaning temporary bundles or requesting capacity. ｜角色：租户存储管理员与空间用量负责人。
 
 ## SC-03 多模态数据入库与任务回执管理
 ### IMP 导入任务与回执 · 10 项操作
-- `RF-IMP-SOURCE-LOCAL` 作为「具备数据集管理与使用权限的数据集负责人或授权运营。」，在「运营收到散装图片和 JSONL，也可能收到列式表或媒体分片包，要先知道平台会读出多少条。」场景下，执行「选择并读取本地文件、Parquet 表与 WebDataset 分片包」，以达成「在统一导入向导第 1 步一键读取本地文件并解析准确记录数与字段列表，拦截非法混选（如 `.tar` 与普通 `.txt` 同批上传）。」 ｜角色：具备数据集管理与使用权限的数据集负责人或授权运营。
-- `RF-IMP-SQL-PREP` 作为「具备目标数据集使用权限的管理员或授权运营。」，在「道路团队用数仓找出雨天行，只想导前 100 条，图片仍留在客户桶。」场景下，执行「预览数据表并确认本次导入范围」，以达成「按模板参数预览表记录并确认本次导入范围，为后续步骤固定候选名单、字段提示与可选的媒体读取位置，同时允许无媒体授权时仅导入表元数据。」 ｜角色：具备目标数据集使用权限的管理员或授权运营。
-- `RF-IMP-REPO-OBJ` 作为「具备数据集使用权限的管理员或授权运营。」，在「客户交付的是对象存储路径，开源团队给的是仓库地址，两种都要明确读取范围。」场景下，执行「读取数据集仓库或客户对象存储远端文件」，以达成「在导入第 1 步校验授权范围并读取外部固定候选清单，避免越权仓库或越界对象键混入导入。」 ｜角色：具备数据集使用权限的管理员或授权运营。
-- `RF-IMP-PAIR-MAP` 作为「具备数据集使用与草稿管理权限的管理员或授权运营。」，在「四段视频只有两份字幕，导入员要决定各成一条、按主干配对，还是按样本 ID 补进已有空字段。」场景下，执行「配置多模态配对、字段映射、标注校验与问题修复」，以达成「准确组织多模态成条记录、确认字段类型/角色/标注目标与显式追加新字段，逐条检出类型与标注错误并支持在线修正、排除或下载错误报告。」 ｜角色：具备数据集使用与草稿管理权限的管理员或授权运营。
-- `RF-IMP-SUBMIT` 作为「具备数据集使用与草稿写权限的管理员或授权运营。」，在「确认了夜间样本、标注绑定和保存目标后，运营需要一份能与实际写入记录对账的回执。」场景下，执行「提交导入任务、授权重查与生成回执」，以达成「在提交与执行前重查来源授权与（当待写入条数 > 0 时的）BYOS 保存目标写读权限，完成写入或全跳过回执并支持单次提交零重复。」 ｜角色：具备数据集使用与草稿写权限的管理员或授权运营。
-- `RF-IMP-HISTORY` 作为「数据集负责人、运营人员」，在「同事需要知道昨天一批字幕导进哪个子集，以及为什么有些行没写入。」场景下，执行「查询导入历史与回执」，以达成「按原任务查进度、来源、目标、计数与执行明细。」 ｜角色：数据集负责人、运营人员
-- `RF-IMP-REQUERY` 作为「数据集负责人、运营人员」，在「同一批 SQL 行想重新查询，先恢复昨天的配置，再看有没有新增记录。」场景下，执行「按历史 SQL 导入参数再次查询」，以达成「从旧快照恢复查询配置，重新预览并确认新的导入范围。」 ｜角色：数据集负责人、运营人员
-- `RF-IMP-HISTORY-RETRY` 作为「数据集负责人、运营人员」，在「某批导入仅三条失败，运营不希望重跑后再产生已成功样本。」场景下，执行「仅重试导入失败数据」，以达成「沿用失败集合重试，避免重复写入已成功项。」 ｜角色：数据集负责人、运营人员
-- `RF-IMP-PROGRAM` 作为「计划自动化集成导入流程的研发与数据工程师。」，在「研发希望让定时脚本导入，而不是让运营每天点向导。」场景下，执行「查看 SDK、CLI 与 API 程序化导入说明」，以达成「在独立帮助视图中提供带当前 `datasetId` 的示例代码与流程说明，同时避免将帮助文档混入来源选择下拉。」 ｜角色：计划自动化集成导入流程的研发与数据工程师。
-- `RF-SEQ-MULTICH-IMPORT` 作为「数据工程师」，导入连续图像序列、自动驾驶多帧扫帧点云与双声道客服录音并自动校验字段契约。 ｜角色：数据集负责人、具管理权限成员
+- `RF-IMP-SOURCE-LOCAL` 交件既有散图也有 Parquet 表和 WebDataset 分片，导入人先看各自读出的记录再决定怎么成条。 / The importer previews loose images, Parquet rows and WebDataset shards to decide how to group samples. ｜角色：具备数据集管理与使用权限的数据集负责人或授权运营。
+- `RF-IMP-SQL-PREP` 运营只要本期已结工单，预览查询列和行数后确认导入范围，排除仍在处理的记录。 / Operations checks columns and counts before importing only closed tickets for the period. ｜角色：具备目标数据集使用权限的管理员或授权运营。
+- `RF-IMP-REPO-OBJ` 原件已经在远端，导入人按仓库修订或授权桶路径找到这次交付，免去手工中转。 / The importer locates a delivery by repository revision or authorized bucket path without a manual transfer. ｜角色：具备数据集使用权限的管理员或授权运营。
+- `RF-IMP-PAIR-MAP` 双机位图片的框贴错了相机。导入人逐行查配对键和字段映射，修正后再验坐标。 / Boxes appear on the wrong camera. The importer corrects pairing keys and field mappings before checking coordinates again. ｜角色：具备数据集使用与草稿管理权限的管理员或授权运营。
+- `RF-IMP-SUBMIT` 预览后可能有人改了授权。提交时重查访问权，导入人拿回回执就能核对哪些记录写进了目标。 / Grants can change after preview. Submission rechecks access and gives the importer a receipt for the rows written. ｜角色：具备数据集使用与草稿写权限的管理员或授权运营。
+- `RF-IMP-HISTORY` 供应商说已经补齐漏件，负责人从导入历史找到对应回执，核对补交批次的结果。 / After a supplier resends missing files, the owner checks the matching receipt in import history. ｜角色：数据集负责人、运营人员
+- `RF-IMP-REQUERY` 下一期工单仍按上次口径取数，分析员调出原 SQL 参数重新查询，提交前查看这次的命中范围。 / An analyst reuses past SQL parameters for the next ticket batch and reviews the new matches before submission. ｜角色：数据集负责人、运营人员
+- `RF-IMP-HISTORY-RETRY` 桶权限恢复后，导入人只重试原批次里读取失败的文件，避免已入库样本再写一遍。 / Once bucket access returns, the importer retries failed reads without duplicating successful writes. ｜角色：数据集负责人、运营人员
+- `RF-IMP-PROGRAM` 采集设备每天交件，开发者按当前目标核对 SDK、CLI 或 API 示例，把定期导入接到现有程序。 / A developer checks SDK, CLI or API examples for the target dataset to connect a daily collection job. ｜角色：计划自动化集成导入流程的研发与数据工程师。
+- `RF-SEQ-MULTICH-IMPORT` 数据工程师检查连续图像和点云扫帧的顺序，导入客服录音时核对声道，及早发现缺帧或错轨。 / The engineer checks image and scan order and verifies channel assignments on incoming support calls to catch gaps or swapped tracks. ｜角色：数据集负责人、具管理权限成员
 ### ITEM 样本与修订 · 4 项操作
-- `RF-IMP-SUBMIT` 作为「具备数据集使用与草稿写权限的管理员或授权运营。」，在「确认了夜间样本、标注绑定和保存目标后，运营需要一份能与实际写入记录对账的回执。」场景下，执行「提交导入任务、授权重查与生成回执」，以达成「在提交与执行前重查来源授权与（当待写入条数 > 0 时的）BYOS 保存目标写读权限，完成写入或全跳过回执并支持单次提交零重复。」 ｜角色：具备数据集使用与草稿写权限的管理员或授权运营。
-- `RF-IMP-HISTORY` 作为「数据集负责人、运营人员」，在「同事需要知道昨天一批字幕导进哪个子集，以及为什么有些行没写入。」场景下，执行「查询导入历史与回执」，以达成「按原任务查进度、来源、目标、计数与执行明细。」 ｜角色：数据集负责人、运营人员
-- `RF-IMP-REQUERY` 作为「数据集负责人、运营人员」，在「同一批 SQL 行想重新查询，先恢复昨天的配置，再看有没有新增记录。」场景下，执行「按历史 SQL 导入参数再次查询」，以达成「从旧快照恢复查询配置，重新预览并确认新的导入范围。」 ｜角色：数据集负责人、运营人员
-- `RF-IMP-HISTORY-RETRY` 作为「数据集负责人、运营人员」，在「某批导入仅三条失败，运营不希望重跑后再产生已成功样本。」场景下，执行「仅重试导入失败数据」，以达成「沿用失败集合重试，避免重复写入已成功项。」 ｜角色：数据集负责人、运营人员
+- `RF-IMP-SUBMIT` 预览后可能有人改了授权。提交时重查访问权，导入人拿回回执就能核对哪些记录写进了目标。 / Grants can change after preview. Submission rechecks access and gives the importer a receipt for the rows written. ｜角色：具备数据集使用与草稿写权限的管理员或授权运营。
+- `RF-IMP-HISTORY` 供应商说已经补齐漏件，负责人从导入历史找到对应回执，核对补交批次的结果。 / After a supplier resends missing files, the owner checks the matching receipt in import history. ｜角色：数据集负责人、运营人员
+- `RF-IMP-REQUERY` 下一期工单仍按上次口径取数，分析员调出原 SQL 参数重新查询，提交前查看这次的命中范围。 / An analyst reuses past SQL parameters for the next ticket batch and reviews the new matches before submission. ｜角色：数据集负责人、运营人员
+- `RF-IMP-HISTORY-RETRY` 桶权限恢复后，导入人只重试原批次里读取失败的文件，避免已入库样本再写一遍。 / Once bucket access returns, the importer retries failed reads without duplicating successful writes. ｜角色：数据集负责人、运营人员
 ### RES 资源引用 · 0 项操作
 ### JOB 处理任务及尝试 · 1 项操作
-- `RF-JOB-TRACK` 作为「查看状态与回执：具数据集读权限的角色；取消或重试未完成步骤：发起人或管理员。」，在「解析或导入部分失败时，运营要看哪个步骤没跑完，决定是否继续。」场景下，执行「查看处理任务状态、执行尝试与重试未完成步骤」，以达成「提供统一的任务状态与尝试追踪视图，确保同一任务的多次重试作为不同 `attempt` 记录且复用已成功的阶段产物。」 ｜角色：查看状态与回执：具数据集读权限的角色；取消或重试未完成步骤：发起人或管理员。
+- `RF-JOB-TRACK` 夜间作业只完成了一半，值班人按尝试记录查清停在哪一步，再核对哪些未完成步骤能重试。 / An operator traces a partial overnight job through its attempts to identify unfinished steps eligible for retry. ｜角色：查看状态与回执：具数据集读权限的角色；取消或重试未完成步骤：发起人或管理员。
 ### QUERY 查询模板与输入快照 · 4 项操作
-- `RF-IMP-SQL-PREP` 作为「具备目标数据集使用权限的管理员或授权运营。」，在「道路团队用数仓找出雨天行，只想导前 100 条，图片仍留在客户桶。」场景下，执行「预览数据表并确认本次导入范围」，以达成「按模板参数预览表记录并确认本次导入范围，为后续步骤固定候选名单、字段提示与可选的媒体读取位置，同时允许无媒体授权时仅导入表元数据。」 ｜角色：具备目标数据集使用权限的管理员或授权运营。
-- `RF-IMP-HISTORY` 作为「数据集负责人、运营人员」，在「同事需要知道昨天一批字幕导进哪个子集，以及为什么有些行没写入。」场景下，执行「查询导入历史与回执」，以达成「按原任务查进度、来源、目标、计数与执行明细。」 ｜角色：数据集负责人、运营人员
-- `RF-IMP-REQUERY` 作为「数据集负责人、运营人员」，在「同一批 SQL 行想重新查询，先恢复昨天的配置，再看有没有新增记录。」场景下，执行「按历史 SQL 导入参数再次查询」，以达成「从旧快照恢复查询配置，重新预览并确认新的导入范围。」 ｜角色：数据集负责人、运营人员
-- `RF-IMP-HISTORY-RETRY` 作为「数据集负责人、运营人员」，在「某批导入仅三条失败，运营不希望重跑后再产生已成功样本。」场景下，执行「仅重试导入失败数据」，以达成「沿用失败集合重试，避免重复写入已成功项。」 ｜角色：数据集负责人、运营人员
+- `RF-IMP-SQL-PREP` 运营只要本期已结工单，预览查询列和行数后确认导入范围，排除仍在处理的记录。 / Operations checks columns and counts before importing only closed tickets for the period. ｜角色：具备目标数据集使用权限的管理员或授权运营。
+- `RF-IMP-HISTORY` 供应商说已经补齐漏件，负责人从导入历史找到对应回执，核对补交批次的结果。 / After a supplier resends missing files, the owner checks the matching receipt in import history. ｜角色：数据集负责人、运营人员
+- `RF-IMP-REQUERY` 下一期工单仍按上次口径取数，分析员调出原 SQL 参数重新查询，提交前查看这次的命中范围。 / An analyst reuses past SQL parameters for the next ticket batch and reviews the new matches before submission. ｜角色：数据集负责人、运营人员
+- `RF-IMP-HISTORY-RETRY` 桶权限恢复后，导入人只重试原批次里读取失败的文件，避免已入库样本再写一遍。 / Once bucket access returns, the importer retries failed reads without duplicating successful writes. ｜角色：数据集负责人、运营人员
 ### LOC 授权对象存储位置 · 6 项操作
-- `RF-IMP-SQL-PREP` 作为「具备目标数据集使用权限的管理员或授权运营。」，在「道路团队用数仓找出雨天行，只想导前 100 条，图片仍留在客户桶。」场景下，执行「预览数据表并确认本次导入范围」，以达成「按模板参数预览表记录并确认本次导入范围，为后续步骤固定候选名单、字段提示与可选的媒体读取位置，同时允许无媒体授权时仅导入表元数据。」 ｜角色：具备目标数据集使用权限的管理员或授权运营。
-- `RF-IMP-REPO-OBJ` 作为「具备数据集使用权限的管理员或授权运营。」，在「客户交付的是对象存储路径，开源团队给的是仓库地址，两种都要明确读取范围。」场景下，执行「读取数据集仓库或客户对象存储远端文件」，以达成「在导入第 1 步校验授权范围并读取外部固定候选清单，避免越权仓库或越界对象键混入导入。」 ｜角色：具备数据集使用权限的管理员或授权运营。
-- `RF-IMP-SUBMIT` 作为「具备数据集使用与草稿写权限的管理员或授权运营。」，在「确认了夜间样本、标注绑定和保存目标后，运营需要一份能与实际写入记录对账的回执。」场景下，执行「提交导入任务、授权重查与生成回执」，以达成「在提交与执行前重查来源授权与（当待写入条数 > 0 时的）BYOS 保存目标写读权限，完成写入或全跳过回执并支持单次提交零重复。」 ｜角色：具备数据集使用与草稿写权限的管理员或授权运营。
-- `RF-IMP-HISTORY` 作为「数据集负责人、运营人员」，在「同事需要知道昨天一批字幕导进哪个子集，以及为什么有些行没写入。」场景下，执行「查询导入历史与回执」，以达成「按原任务查进度、来源、目标、计数与执行明细。」 ｜角色：数据集负责人、运营人员
-- `RF-IMP-REQUERY` 作为「数据集负责人、运营人员」，在「同一批 SQL 行想重新查询，先恢复昨天的配置，再看有没有新增记录。」场景下，执行「按历史 SQL 导入参数再次查询」，以达成「从旧快照恢复查询配置，重新预览并确认新的导入范围。」 ｜角色：数据集负责人、运营人员
-- `RF-IMP-HISTORY-RETRY` 作为「数据集负责人、运营人员」，在「某批导入仅三条失败，运营不希望重跑后再产生已成功样本。」场景下，执行「仅重试导入失败数据」，以达成「沿用失败集合重试，避免重复写入已成功项。」 ｜角色：数据集负责人、运营人员
+- `RF-IMP-SQL-PREP` 运营只要本期已结工单，预览查询列和行数后确认导入范围，排除仍在处理的记录。 / Operations checks columns and counts before importing only closed tickets for the period. ｜角色：具备目标数据集使用权限的管理员或授权运营。
+- `RF-IMP-REPO-OBJ` 原件已经在远端，导入人按仓库修订或授权桶路径找到这次交付，免去手工中转。 / The importer locates a delivery by repository revision or authorized bucket path without a manual transfer. ｜角色：具备数据集使用权限的管理员或授权运营。
+- `RF-IMP-SUBMIT` 预览后可能有人改了授权。提交时重查访问权，导入人拿回回执就能核对哪些记录写进了目标。 / Grants can change after preview. Submission rechecks access and gives the importer a receipt for the rows written. ｜角色：具备数据集使用与草稿写权限的管理员或授权运营。
+- `RF-IMP-HISTORY` 供应商说已经补齐漏件，负责人从导入历史找到对应回执，核对补交批次的结果。 / After a supplier resends missing files, the owner checks the matching receipt in import history. ｜角色：数据集负责人、运营人员
+- `RF-IMP-REQUERY` 下一期工单仍按上次口径取数，分析员调出原 SQL 参数重新查询，提交前查看这次的命中范围。 / An analyst reuses past SQL parameters for the next ticket batch and reviews the new matches before submission. ｜角色：数据集负责人、运营人员
+- `RF-IMP-HISTORY-RETRY` 桶权限恢复后，导入人只重试原批次里读取失败的文件，避免已入库样本再写一遍。 / Once bucket access returns, the importer retries failed reads without duplicating successful writes. ｜角色：数据集负责人、运营人员
 
 ## SC-04 标注本体、模型预标注与标注层治理
 ### ONT 标注本体及版本 · 4 项操作
-- `RF-ONT-MANAGE` 作为「标注负责人或具有本体管理权限的成员（只读成员可查阅已发布本体）。」，在「道路团队需要统一「车辆」「行人」和关系定义，保证旧标注还能按原词典读懂。」场景下，执行「创建、编辑与发布标注本体版本」，以达成「创建按数据类型固定的本体，在草稿中增删/排序/复制/归档定义并通过发布检查生成不可变发布版本。」 ｜角色：标注负责人或具有本体管理权限的成员（只读成员可查阅已发布本体）。
-- `RF-ONT-BIND` 作为「数据集负责人或具备管理权限的成员。」，在「夜间图的框应该默认使用道路词典，客服截图不应误用同一套标签。」场景下，执行「配置子集默认预标注本体绑定」，以达成「按「子集 × 字段 × 任务类型」保存一套默认本体的一个发布版本，新任务自动预选且允许在单次任务中按需覆盖。」 ｜角色：数据集负责人或具备管理权限的成员。
-- `RF-PRE-SCHEME` 作为「具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。」，在「每周为新来的客服文本生成摘要，运营希望复用已经调好的方案。」场景下，执行「保存和复用预标注方案」，以达成「按命名方案与版本保存可复用配置，供新选择的数据使用。」 ｜角色：具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。
-- `RF-PRE-CONFIG-RUN` 作为「具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。」，在「人工标注前想让模型试画几个框，确认目标图片字段和模型类别映射后再跑全批。」场景下，执行「试跑并提交预标注执行」，以达成「用明确的输入名单、模型修订、参数和输出定义提交一次预标注。」 ｜角色：具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。
+- `RF-ONT-MANAGE` 要给车辆补上车型属性，标注负责人改好本体草稿再发布，新旧批次各有定义可查。 / The lead publishes a draft with vehicle types so reviewers can trace which definition each batch used. ｜角色：标注负责人或具有本体管理权限的成员（只读成员可查阅已发布本体）。
+- `RF-ONT-BIND` 同一子集反复做检测，负责人固定默认本体版本，后续任务沿用约定的类别。 / The lead pins a default ontology version for recurring detection tasks on the subset. ｜角色：数据集负责人或具备管理权限的成员。
+- `RF-PRE-SCHEME` 下一批图片继续按相同口径标注，负责人调出上次保存的方案，核对输入后复用。 / For a new image batch, the lead checks inputs against the saved labeling setup before reusing it. ｜角色：具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。
+- `RF-PRE-CONFIG-RUN` 怕整批图片都标错位置，标注员先用少量样本核对坐标，通过后才提交预标注。 / A labeler checks coordinates on a small trial before submitting a batch that might otherwise be misaligned. ｜角色：具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。
 ### PRED 预标注方案及结果 · 5 项操作
-- `RF-PRE-SCHEME` 作为「具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。」，在「每周为新来的客服文本生成摘要，运营希望复用已经调好的方案。」场景下，执行「保存和复用预标注方案」，以达成「按命名方案与版本保存可复用配置，供新选择的数据使用。」 ｜角色：具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。
-- `RF-PRE-CONFIG-RUN` 作为「具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。」，在「人工标注前想让模型试画几个框，确认目标图片字段和模型类别映射后再跑全批。」场景下，执行「试跑并提交预标注执行」，以达成「用明确的输入名单、模型修订、参数和输出定义提交一次预标注。」 ｜角色：具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。
-- `RF-PRE-RESULTS` 作为「查看结果与统计：有数据集读权限的所有角色；执行/取消/重试失败项：具备运行权限的操作者。」，在「模型跑完后，复核人想区分有框、明确空结果和没有跑成功的记录。」场景下，执行「查看、筛选与消费预标注任务结果」，以达成「提供独立的预测结果消费入口，保障有效空结果与失败结果严格分离，且不自动向子集写入或覆盖原标注字段。」 ｜角色：查看结果与统计：有数据集读权限的所有角色；执行/取消/重试失败项：具备运行权限的操作者。
-- `RF-PRE-STATS` 作为「管理员、授权研发或只读成员」，在「运营只看总目标数无法定位哪些样本需要复核，多目标样本还可能被重复计算。」场景下，执行「标注结果按属性下钻、回看与导出」，以达成「组合类别、对象属性、上下文与置信度；回浏览按样本去重，JSONL 每行一条命中实例。」 ｜角色：管理员、授权研发或只读成员
-- `RF-PRELABEL-RUNFIRST` 作为「算法工程师」，发起批量预标注运行（含 ASR 分声道策略），试跑确认后按标准 Schema 落库并进入标注结果统计分析。 ｜角色：算法工程师、数据集负责人
+- `RF-PRE-SCHEME` 下一批图片继续按相同口径标注，负责人调出上次保存的方案，核对输入后复用。 / For a new image batch, the lead checks inputs against the saved labeling setup before reusing it. ｜角色：具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。
+- `RF-PRE-CONFIG-RUN` 怕整批图片都标错位置，标注员先用少量样本核对坐标，通过后才提交预标注。 / A labeler checks coordinates on a small trial before submitting a batch that might otherwise be misaligned. ｜角色：具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。
+- `RF-PRE-RESULTS` 本轮没出框的图需要复查，质检员按任务筛出记录，区分正常空结果和失败。 / A reviewer filters the run to distinguish valid empty predictions from failures on images without boxes. ｜角色：查看结果与统计：有数据集读权限的所有角色；执行/取消/重试失败项：具备运行权限的操作者。
+- `RF-PRE-STATS` 路口行人的标注数偏少，质检员沿属性分布找到原图，导出可复查的明细。 / A reviewer traces a low pedestrian count at intersections through attributes to original images and exports details. ｜角色：管理员、授权研发或只读成员
+- `RF-PRELABEL-RUNFIRST` 语音工程师先试跑分声道转写，确认双方发言没有串轨，再提交整批并按标准结果查看统计。 / A speech engineer checks speakers in a channel trial before submitting the batch and reviewing standardized results. ｜角色：算法工程师、数据集负责人
 ### ANN 样本标注层 · 2 项操作
-- `RF-PRE-RESULTS` 作为「查看结果与统计：有数据集读权限的所有角色；执行/取消/重试失败项：具备运行权限的操作者。」，在「模型跑完后，复核人想区分有框、明确空结果和没有跑成功的记录。」场景下，执行「查看、筛选与消费预标注任务结果」，以达成「提供独立的预测结果消费入口，保障有效空结果与失败结果严格分离，且不自动向子集写入或覆盖原标注字段。」 ｜角色：查看结果与统计：有数据集读权限的所有角色；执行/取消/重试失败项：具备运行权限的操作者。
-- `RF-PRE-STATS` 作为「管理员、授权研发或只读成员」，在「运营只看总目标数无法定位哪些样本需要复核，多目标样本还可能被重复计算。」场景下，执行「标注结果按属性下钻、回看与导出」，以达成「组合类别、对象属性、上下文与置信度；回浏览按样本去重，JSONL 每行一条命中实例。」 ｜角色：管理员、授权研发或只读成员
+- `RF-PRE-RESULTS` 本轮没出框的图需要复查，质检员按任务筛出记录，区分正常空结果和失败。 / A reviewer filters the run to distinguish valid empty predictions from failures on images without boxes. ｜角色：查看结果与统计：有数据集读权限的所有角色；执行/取消/重试失败项：具备运行权限的操作者。
+- `RF-PRE-STATS` 路口行人的标注数偏少，质检员沿属性分布找到原图，导出可复查的明细。 / A reviewer traces a low pedestrian count at intersections through attributes to original images and exports details. ｜角色：管理员、授权研发或只读成员
 ### ITEM 样本与修订 · 4 项操作
-- `RF-PRE-SCHEME` 作为「具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。」，在「每周为新来的客服文本生成摘要，运营希望复用已经调好的方案。」场景下，执行「保存和复用预标注方案」，以达成「按命名方案与版本保存可复用配置，供新选择的数据使用。」 ｜角色：具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。
-- `RF-PRE-CONFIG-RUN` 作为「具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。」，在「人工标注前想让模型试画几个框，确认目标图片字段和模型类别映射后再跑全批。」场景下，执行「试跑并提交预标注执行」，以达成「用明确的输入名单、模型修订、参数和输出定义提交一次预标注。」 ｜角色：具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。
-- `RF-PRE-RESULTS` 作为「查看结果与统计：有数据集读权限的所有角色；执行/取消/重试失败项：具备运行权限的操作者。」，在「模型跑完后，复核人想区分有框、明确空结果和没有跑成功的记录。」场景下，执行「查看、筛选与消费预标注任务结果」，以达成「提供独立的预测结果消费入口，保障有效空结果与失败结果严格分离，且不自动向子集写入或覆盖原标注字段。」 ｜角色：查看结果与统计：有数据集读权限的所有角色；执行/取消/重试失败项：具备运行权限的操作者。
-- `RF-PRE-STATS` 作为「管理员、授权研发或只读成员」，在「运营只看总目标数无法定位哪些样本需要复核，多目标样本还可能被重复计算。」场景下，执行「标注结果按属性下钻、回看与导出」，以达成「组合类别、对象属性、上下文与置信度；回浏览按样本去重，JSONL 每行一条命中实例。」 ｜角色：管理员、授权研发或只读成员
+- `RF-PRE-SCHEME` 下一批图片继续按相同口径标注，负责人调出上次保存的方案，核对输入后复用。 / For a new image batch, the lead checks inputs against the saved labeling setup before reusing it. ｜角色：具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。
+- `RF-PRE-CONFIG-RUN` 怕整批图片都标错位置，标注员先用少量样本核对坐标，通过后才提交预标注。 / A labeler checks coordinates on a small trial before submitting a batch that might otherwise be misaligned. ｜角色：具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。
+- `RF-PRE-RESULTS` 本轮没出框的图需要复查，质检员按任务筛出记录，区分正常空结果和失败。 / A reviewer filters the run to distinguish valid empty predictions from failures on images without boxes. ｜角色：查看结果与统计：有数据集读权限的所有角色；执行/取消/重试失败项：具备运行权限的操作者。
+- `RF-PRE-STATS` 路口行人的标注数偏少，质检员沿属性分布找到原图，导出可复查的明细。 / A reviewer traces a low pedestrian count at intersections through attributes to original images and exports details. ｜角色：管理员、授权研发或只读成员
 ### RES 资源引用 · 0 项操作
 ### MODEL 模型服务与修订 · 2 项操作
-- `RF-PRE-SCHEME` 作为「具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。」，在「每周为新来的客服文本生成摘要，运营希望复用已经调好的方案。」场景下，执行「保存和复用预标注方案」，以达成「按命名方案与版本保存可复用配置，供新选择的数据使用。」 ｜角色：具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。
-- `RF-PRE-CONFIG-RUN` 作为「具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。」，在「人工标注前想让模型试画几个框，确认目标图片字段和模型类别映射后再跑全批。」场景下，执行「试跑并提交预标注执行」，以达成「用明确的输入名单、模型修订、参数和输出定义提交一次预标注。」 ｜角色：具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。
+- `RF-PRE-SCHEME` 下一批图片继续按相同口径标注，负责人调出上次保存的方案，核对输入后复用。 / For a new image batch, the lead checks inputs against the saved labeling setup before reusing it. ｜角色：具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。
+- `RF-PRE-CONFIG-RUN` 怕整批图片都标错位置，标注员先用少量样本核对坐标，通过后才提交预标注。 / A labeler checks coordinates on a small trial before submitting a batch that might otherwise be misaligned. ｜角色：具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。
 ### JOB 处理任务及尝试 · 2 项操作
-- `RF-PRE-SCHEME` 作为「具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。」，在「每周为新来的客服文本生成摘要，运营希望复用已经调好的方案。」场景下，执行「保存和复用预标注方案」，以达成「按命名方案与版本保存可复用配置，供新选择的数据使用。」 ｜角色：具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。
-- `RF-PRE-CONFIG-RUN` 作为「具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。」，在「人工标注前想让模型试画几个框，确认目标图片字段和模型类别映射后再跑全批。」场景下，执行「试跑并提交预标注执行」，以达成「用明确的输入名单、模型修订、参数和输出定义提交一次预标注。」 ｜角色：具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。
+- `RF-PRE-SCHEME` 下一批图片继续按相同口径标注，负责人调出上次保存的方案，核对输入后复用。 / For a new image batch, the lead checks inputs against the saved labeling setup before reusing it. ｜角色：具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。
+- `RF-PRE-CONFIG-RUN` 怕整批图片都标错位置，标注员先用少量样本核对坐标，通过后才提交预标注。 / A labeler checks coordinates on a small trial before submitting a batch that might otherwise be misaligned. ｜角色：具备数据集运营或管理权限的成员（`canManage && allowed('run', datasetId)`）。
 
 ## SC-05 数据浏览、质检探索与语义索引管理
 ### VIEW 保存视图与样本名单 · 6 项操作
-- `RF-BRW-SELECT` 作为「具备数据集读权限的角色可勾选与抽样；基于选择发起的下游操作（移动/删除/预标注/难例挖掘/导出）各自再校验对应权限。」，在「复核要从当前雨天筛选中选出 30 条，可跨页挑选或随机抽取。」场景下，执行「跨页勾选、全选查询结果与随机抽取样本」，以达成「生成去重、稳定基于样本 ID 的临时选择集，抽样前先预览拟选名单，确认前不覆盖现有选择。」 ｜角色：具备数据集读权限的角色可勾选与抽样；基于选择发起的下游操作（移动/删除/预标注/难例挖掘/导出）各自再校验对应权限。
-- `RF-BRW-VIEW` 作为「具备数据集读权限的角色可打开视图；创建/更新/删除视图作用于当前子集视图集合。」，在「团队每周用同一雨天条件复查；希望重开时仍用上周选定的质量分版本。」场景下，执行「保存、切换与管理筛选视图及固定结果版本」，以达成「保存可复用的查询视图并锁定当时的派生结果版本，同时区分「动态条件视图」与「固定成员名单」。」 ｜角色：具备数据集读权限的角色可打开视图；创建/更新/删除视图作用于当前子集视图集合。
-- `RF-EXP-CONSISTENCY` 作为「数据策展人员、算法工程师」，在「图片中是雨天路口，描述却写成室内会议；团队想批量找到这种错配。」场景下，执行「跨模态一致性检查与派生字段管理」，以达成「发现跨模态错配并控制哪些派生字段版本显示在浏览列与筛选器中，同时保持旧保存视图绑定的历史版本不受影响。」 ｜角色：数据策展人员、算法工程师
-- `RF-EXP-CANVAS` 作为「查看与框选：有数据集读权限的所有角色；保存配置与生成新投影：具备数据集操作权限。」，在「道路团队想看样本集中在哪些场景，并框出欠覆盖区域附近的记录。」场景下，执行「配置、生成与交互探索二维语义画布并框选样本」，以达成「分离「保存画布配置」与「显式生成投影」，在投影中断时保护已有向量仅重试二维坐标，并提供框选预览与确认加入选择。」 ｜角色：查看与框选：有数据集读权限的所有角色；保存配置与生成新投影：具备数据集操作权限。
-- `RF-EXP-HISTORY` 作为「具备数据集读权限的所有角色。」，在「更换质量规则后发现同一条件命中不同，研发要查清上次用的是哪份结果。」场景下，执行「查阅探索运行记录并切换历史分析结果版本」，以达成「集中展示当前数据集的历史分析/评测运行与外部访问记录，支持切换消费历史结果版本且不互相覆盖。」 ｜角色：具备数据集读权限的所有角色。
-- `RF-DEC-REVIEW` 作为「数据研发人员」，在「人工只想看模型拿不准的样本，并让确认值可直接查询。」场景下，执行「写入派生字段并连续复核待核对样本」，以达成「全量执行生成派生列；可筛选、排序、保存视图和导出。逐题对照原始证据改判并自动推进。」 ｜角色：数据研发人员
+- `RF-BRW-SELECT` 抽检要覆盖整批，复核人跨页勾选或从全部命中随机抽取，核对最终样本数。 / To cover the full batch, a reviewer selects across pages or samples randomly from all hits and checks the final count. ｜角色：具备数据集读权限的角色可勾选与抽样；基于选择发起的下游操作（移动/删除/预标注/难例挖掘/导出）各自再校验对应权限。
+- `RF-BRW-VIEW` 每日巡检要重跑筛选，交接却要保留当天结果。负责人分别保存查询条件和固定结果版本。 / A lead saves a reusable query for daily checks and a fixed result version for handover. ｜角色：具备数据集读权限的角色可打开视图；创建/更新/删除视图作用于当前子集视图集合。
+- `RF-EXP-CONSISTENCY` 配文疑似错行，质检员比较图文内容，在派生列里核对可疑配对。 / A reviewer compares images with captions and examines suspect pairs in a derived column. ｜角色：数据策展人员、算法工程师
+- `RF-EXP-CANVAS` 策展人在二维画布上圈出一小片离群点，打开原样本核实是否值得送审。 / A curator selects outliers on the map and inspects the originals before sending them for review. ｜角色：查看与框选：有数据集读权限的所有角色；保存配置与生成新投影：具备数据集操作权限。
+- `RF-EXP-HISTORY` 换模型后分布变了，分析员从探索记录切回旧结果，对照两轮使用的输入。 / After a model change, an analyst retrieves an earlier exploration result to compare inputs behind the changed distribution. ｜角色：具备数据集读权限的所有角色。
+- `RF-DEC-REVIEW` 模型对部分问题拿不准，审核员逐题检查派生列内的答案，确认后接着看下一条。 / A reviewer checks uncertain answers in the derived field one by one and continues to the next item. ｜角色：数据研发人员
 ### IDX 向量索引与二维画布 · 4 项操作
-- `RF-BRW-SEARCH` 作为「具备数据集读权限的所有角色（若触发外部向量后端连接则按连接使用权限校验）。」，在「无法用天气字段表达“像这张路口图”，运营改用参考图或文字检索。」场景下，执行「用文本、媒体或参考样本执行语义与跨模态检索」，以达成「在当前子集与筛选范围内，针对所选兼容目标字段与有效索引返回按相似度排序的 按「最多返回条数」截断的命中列表。」 ｜角色：具备数据集读权限的所有角色（若触发外部向量后端连接则按连接使用权限校验）。
-- `RF-EXP-INDEX` 作为「具备数据集操作权限的数据运营或算法工程师。」，在「团队希望对前视图执行相似搜索，多次查询不必反复构建特征。」场景下，执行「构建可复用的向量索引与文本哈希指纹素材」，以达成「按字段组合与兼容模型独立构建向量索引或文本哈希指纹，向量索引构建完成后即可直接用于检索，无需生成二维投影。」 ｜角色：具备数据集操作权限的数据运营或算法工程师。
-- `RF-EXP-CANVAS` 作为「查看与框选：有数据集读权限的所有角色；保存配置与生成新投影：具备数据集操作权限。」，在「道路团队想看样本集中在哪些场景，并框出欠覆盖区域附近的记录。」场景下，执行「配置、生成与交互探索二维语义画布并框选样本」，以达成「分离「保存画布配置」与「显式生成投影」，在投影中断时保护已有向量仅重试二维坐标，并提供框选预览与确认加入选择。」 ｜角色：查看与框选：有数据集读权限的所有角色；保存配置与生成新投影：具备数据集操作权限。
-- `RF-EXP-SIMILAR` 作为「管理员、授权研发或只读成员」，在「复核一条疑似失败数据后，逐行人工寻找相近样本成本过高。」场景下，执行「按种子样本查找相似数据」，以达成「选择种子样本与兼容输入字段；返回相近成员，用固定选择范围交给后续任务。」 ｜角色：管理员、授权研发或只读成员
+- `RF-BRW-SEARCH` 样本没标天气，策展人用一句描述或雨天参考图检索，找出值得细看的画面。 / With no weather tags, a curator uses text or a rainy reference image to retrieve likely scenes. ｜角色：具备数据集读权限的所有角色（若触发外部向量后端连接则按连接使用权限校验）。
+- `RF-EXP-INDEX` 团队反复查找相似工单，工程师为指定字段准备向量索引或文本指纹，后续查询可复用。 / For recurring ticket searches, an engineer prepares reusable embeddings or text fingerprints for the chosen field. ｜角色：具备数据集操作权限的数据运营或算法工程师。
+- `RF-EXP-CANVAS` 策展人在二维画布上圈出一小片离群点，打开原样本核实是否值得送审。 / A curator selects outliers on the map and inspects the originals before sending them for review. ｜角色：查看与框选：有数据集读权限的所有角色；保存配置与生成新投影：具备数据集操作权限。
+- `RF-EXP-SIMILAR` 刚找到一张漏检图，复核人拿它作参考查找相似画面，判断问题是否反复出现。 / A reviewer uses a missed detection as a reference to check whether similar scenes show the same failure. ｜角色：管理员、授权研发或只读成员
 ### DER 派生结果版本 · 9 项操作
-- `RF-BRW-FILTER` 作为「具备数据集读取权限的所有角色（管理员、运营、只读）。」，在「质检同事要看夜间测试集里的雨天图，而不是同时扫白天和所有训练记录。」场景下，执行「浏览单子集数据、按条件筛选排序与查看字段统计」，以达成「在单子集（可切全部划分或指定划分）下准确组合关键词、结构化条件、排序与显示列，且所有状态与 URL 保持同步可复开。」 ｜角色：具备数据集读取权限的所有角色（管理员、运营、只读）。
-- `RF-BRW-VIEW` 作为「具备数据集读权限的角色可打开视图；创建/更新/删除视图作用于当前子集视图集合。」，在「团队每周用同一雨天条件复查；希望重开时仍用上周选定的质量分版本。」场景下，执行「保存、切换与管理筛选视图及固定结果版本」，以达成「保存可复用的查询视图并锁定当时的派生结果版本，同时区分「动态条件视图」与「固定成员名单」。」 ｜角色：具备数据集读权限的角色可打开视图；创建/更新/删除视图作用于当前子集视图集合。
-- `RF-EXP-QUALITY` 作为「具备数据集操作权限的数据运营或算法工程师（只读可看已有质量结果）。」，在「运营想在道路图和客服截图中按同样的规则找模糊、过暗或尺寸异常的图片。」场景下，执行「按内容字段类型检测质量并通过分布筛查」，以达成「按同类型统一检测项目，运行后以阈值检视样本并回到浏览复核。」 ｜角色：具备数据集操作权限的数据运营或算法工程师（只读可看已有质量结果）。
-- `RF-EXP-DUPLICATE` 作为「数据策展人员、算法工程师」，在「运营要找重复上传的图像，并把近似内容留到人工确认，避免误删。」场景下，执行「精确 / 近似重复检测与哈希指纹构建」，以达成「按选定字段与阈值产出可追溯的重复组结果，与语义画布聚类（`RF-EXP-CANVAS`）职责清晰分离。」 ｜角色：数据策展人员、算法工程师
-- `RF-EXP-CONSISTENCY` 作为「数据策展人员、算法工程师」，在「图片中是雨天路口，描述却写成室内会议；团队想批量找到这种错配。」场景下，执行「跨模态一致性检查与派生字段管理」，以达成「发现跨模态错配并控制哪些派生字段版本显示在浏览列与筛选器中，同时保持旧保存视图绑定的历史版本不受影响。」 ｜角色：数据策展人员、算法工程师
-- `RF-EXP-HISTORY` 作为「具备数据集读权限的所有角色。」，在「更换质量规则后发现同一条件命中不同，研发要查清上次用的是哪份结果。」场景下，执行「查阅探索运行记录并切换历史分析结果版本」，以达成「集中展示当前数据集的历史分析/评测运行与外部访问记录，支持切换消费历史结果版本且不互相覆盖。」 ｜角色：具备数据集读权限的所有角色。
-- `RF-DEC-CONFIG` 作为「数据研发人员」，在「批量逐个审阅原始媒体成本高，需要固定同一套问题。」场景下，执行「配置多问题决策策展」，以达成「选择当前子集字段、启用的决策模型，按行业载入并编辑问题、类型、列名与阈值。」 ｜角色：数据研发人员
-- `RF-DEC-TRIAL` 作为「数据研发人员」，在「全量开始前不知道问题是否清楚，也不知道成本。」场景下，执行「试跑并估算决策成本」，以达成「试跑前 min(20,子集条数) 条，展示逐题分布、样本去重的不确定率与成本。」 ｜角色：数据研发人员
-- `RF-DEC-REVIEW` 作为「数据研发人员」，在「人工只想看模型拿不准的样本，并让确认值可直接查询。」场景下，执行「写入派生字段并连续复核待核对样本」，以达成「全量执行生成派生列；可筛选、排序、保存视图和导出。逐题对照原始证据改判并自动推进。」 ｜角色：数据研发人员
+- `RF-BRW-FILTER` 分析员在一个子集里筛出夜间样本，按分数排序，对照字段统计检查低分集中在哪一段。 / An analyst filters one subset to night scenes and compares sorted scores with field statistics. ｜角色：具备数据集读取权限的所有角色（管理员、运营、只读）。
+- `RF-BRW-VIEW` 每日巡检要重跑筛选，交接却要保留当天结果。负责人分别保存查询条件和固定结果版本。 / A lead saves a reusable query for daily checks and a fixed result version for handover. ｜角色：具备数据集读权限的角色可打开视图；创建/更新/删除视图作用于当前子集视图集合。
+- `RF-EXP-QUALITY` 一批录音夹着长静音，质检员选对应音频检查，从分布尾部找回原录音试听。 / A reviewer checks the audio field for long silences and listens to recordings at the tail of the distribution. ｜角色：具备数据集操作权限的数据运营或算法工程师（只读可看已有质量结果）。
+- `RF-EXP-DUPLICATE` 重复图片可能换过文件名或尺寸。策展人用哈希找相同文件，再人工确认近似组。 / A curator checks hashes for renamed copies and reviews near matches for resized images. ｜角色：数据策展人员、算法工程师
+- `RF-EXP-CONSISTENCY` 配文疑似错行，质检员比较图文内容，在派生列里核对可疑配对。 / A reviewer compares images with captions and examines suspect pairs in a derived column. ｜角色：数据策展人员、算法工程师
+- `RF-EXP-HISTORY` 换模型后分布变了，分析员从探索记录切回旧结果，对照两轮使用的输入。 / After a model change, an analyst retrieves an earlier exploration result to compare inputs behind the changed distribution. ｜角色：具备数据集读权限的所有角色。
+- `RF-DEC-CONFIG` 团队既关心画质也关心内容是否合题，策展人把两项写成独立问题，分别查看回答。 / A curator sets separate questions for visual quality and relevance so the team can inspect each answer. ｜角色：数据研发人员
+- `RF-DEC-TRIAL` 预算有限，任务负责人先看小批回答和估算费用，再决定是否扩大范围。 / With a limited budget, the lead checks trial answers and estimated cost before expanding the run. ｜角色：数据研发人员
+- `RF-DEC-REVIEW` 模型对部分问题拿不准，审核员逐题检查派生列内的答案，确认后接着看下一条。 / A reviewer checks uncertain answers in the derived field one by one and continues to the next item. ｜角色：数据研发人员
 ### ITEM 样本与修订 · 16 项操作
-- `RF-BRW-FILTER` 作为「具备数据集读取权限的所有角色（管理员、运营、只读）。」，在「质检同事要看夜间测试集里的雨天图，而不是同时扫白天和所有训练记录。」场景下，执行「浏览单子集数据、按条件筛选排序与查看字段统计」，以达成「在单子集（可切全部划分或指定划分）下准确组合关键词、结构化条件、排序与显示列，且所有状态与 URL 保持同步可复开。」 ｜角色：具备数据集读取权限的所有角色（管理员、运营、只读）。
-- `RF-BRW-SELECT` 作为「具备数据集读权限的角色可勾选与抽样；基于选择发起的下游操作（移动/删除/预标注/难例挖掘/导出）各自再校验对应权限。」，在「复核要从当前雨天筛选中选出 30 条，可跨页挑选或随机抽取。」场景下，执行「跨页勾选、全选查询结果与随机抽取样本」，以达成「生成去重、稳定基于样本 ID 的临时选择集，抽样前先预览拟选名单，确认前不覆盖现有选择。」 ｜角色：具备数据集读权限的角色可勾选与抽样；基于选择发起的下游操作（移动/删除/预标注/难例挖掘/导出）各自再校验对应权限。
-- `RF-BRW-SEARCH` 作为「具备数据集读权限的所有角色（若触发外部向量后端连接则按连接使用权限校验）。」，在「无法用天气字段表达“像这张路口图”，运营改用参考图或文字检索。」场景下，执行「用文本、媒体或参考样本执行语义与跨模态检索」，以达成「在当前子集与筛选范围内，针对所选兼容目标字段与有效索引返回按相似度排序的 按「最多返回条数」截断的命中列表。」 ｜角色：具备数据集读权限的所有角色（若触发外部向量后端连接则按连接使用权限校验）。
-- `RF-BRW-VIEW` 作为「具备数据集读权限的角色可打开视图；创建/更新/删除视图作用于当前子集视图集合。」，在「团队每周用同一雨天条件复查；希望重开时仍用上周选定的质量分版本。」场景下，执行「保存、切换与管理筛选视图及固定结果版本」，以达成「保存可复用的查询视图并锁定当时的派生结果版本，同时区分「动态条件视图」与「固定成员名单」。」 ｜角色：具备数据集读权限的角色可打开视图；创建/更新/删除视图作用于当前子集视图集合。
-- `RF-BRW-VIEWER` 作为「具备数据集读权限的所有角色。」，在「复核人打开一条驾驶样本，把前视和侧视图放一起，或联动播放驾驶录像和字幕。」场景下，执行「在多模态查看器中多窗格联动查看资源与分层标注」，以达成「支持灵活多窗格布局、键盘上下条切换与分层叠加，严格区分不同相机显示字段/窗格、不同标注来源，且区分「未提供」与「明确空标注（0 项）」。」 ｜角色：具备数据集读权限的所有角色。
-- `RF-EXP-QUALITY` 作为「具备数据集操作权限的数据运营或算法工程师（只读可看已有质量结果）。」，在「运营想在道路图和客服截图中按同样的规则找模糊、过暗或尺寸异常的图片。」场景下，执行「按内容字段类型检测质量并通过分布筛查」，以达成「按同类型统一检测项目，运行后以阈值检视样本并回到浏览复核。」 ｜角色：具备数据集操作权限的数据运营或算法工程师（只读可看已有质量结果）。
-- `RF-EXP-DUPLICATE` 作为「数据策展人员、算法工程师」，在「运营要找重复上传的图像，并把近似内容留到人工确认，避免误删。」场景下，执行「精确 / 近似重复检测与哈希指纹构建」，以达成「按选定字段与阈值产出可追溯的重复组结果，与语义画布聚类（`RF-EXP-CANVAS`）职责清晰分离。」 ｜角色：数据策展人员、算法工程师
-- `RF-EXP-CONSISTENCY` 作为「数据策展人员、算法工程师」，在「图片中是雨天路口，描述却写成室内会议；团队想批量找到这种错配。」场景下，执行「跨模态一致性检查与派生字段管理」，以达成「发现跨模态错配并控制哪些派生字段版本显示在浏览列与筛选器中，同时保持旧保存视图绑定的历史版本不受影响。」 ｜角色：数据策展人员、算法工程师
-- `RF-EXP-INDEX` 作为「具备数据集操作权限的数据运营或算法工程师。」，在「团队希望对前视图执行相似搜索，多次查询不必反复构建特征。」场景下，执行「构建可复用的向量索引与文本哈希指纹素材」，以达成「按字段组合与兼容模型独立构建向量索引或文本哈希指纹，向量索引构建完成后即可直接用于检索，无需生成二维投影。」 ｜角色：具备数据集操作权限的数据运营或算法工程师。
-- `RF-EXP-CANVAS` 作为「查看与框选：有数据集读权限的所有角色；保存配置与生成新投影：具备数据集操作权限。」，在「道路团队想看样本集中在哪些场景，并框出欠覆盖区域附近的记录。」场景下，执行「配置、生成与交互探索二维语义画布并框选样本」，以达成「分离「保存画布配置」与「显式生成投影」，在投影中断时保护已有向量仅重试二维坐标，并提供框选预览与确认加入选择。」 ｜角色：查看与框选：有数据集读权限的所有角色；保存配置与生成新投影：具备数据集操作权限。
-- `RF-SCENE-ROBOT` 作为「管理员、授权研发或只读成员」，在「机器人数据工程师需要定位夹爪何时张开；仅凭任务结果无法找到掉落时刻。」场景下，执行「双臂 Episode 回放与状态核对」，以达成「并排播放前视与腕部，拖动同一时间轴查看帧号与左右关节；按结果筛出掉落轨迹。」 ｜角色：管理员、授权研发或只读成员
-- `RF-SCENE-CT` 作为「管理员、授权研发或只读成员」，在「影像质检人员需要将缺失的预测框与真值、属性和报告逐一核对。」场景下，执行「复核脱敏 CT 局部切片与报告」，以达成「打开切片叠加真值与预测，按病灶属性下钻；报告和框均明确为教学示例。」 ｜角色：管理员、授权研发或只读成员
-- `RF-EXP-SIMILAR` 作为「管理员、授权研发或只读成员」，在「复核一条疑似失败数据后，逐行人工寻找相近样本成本过高。」场景下，执行「按种子样本查找相似数据」，以达成「选择种子样本与兼容输入字段；返回相近成员，用固定选择范围交给后续任务。」 ｜角色：管理员、授权研发或只读成员
-- `RF-DEC-CONFIG` 作为「数据研发人员」，在「批量逐个审阅原始媒体成本高，需要固定同一套问题。」场景下，执行「配置多问题决策策展」，以达成「选择当前子集字段、启用的决策模型，按行业载入并编辑问题、类型、列名与阈值。」 ｜角色：数据研发人员
-- `RF-DEC-TRIAL` 作为「数据研发人员」，在「全量开始前不知道问题是否清楚，也不知道成本。」场景下，执行「试跑并估算决策成本」，以达成「试跑前 min(20,子集条数) 条，展示逐题分布、样本去重的不确定率与成本。」 ｜角色：数据研发人员
-- `RF-DEC-REVIEW` 作为「数据研发人员」，在「人工只想看模型拿不准的样本，并让确认值可直接查询。」场景下，执行「写入派生字段并连续复核待核对样本」，以达成「全量执行生成派生列；可筛选、排序、保存视图和导出。逐题对照原始证据改判并自动推进。」 ｜角色：数据研发人员
+- `RF-BRW-FILTER` 分析员在一个子集里筛出夜间样本，按分数排序，对照字段统计检查低分集中在哪一段。 / An analyst filters one subset to night scenes and compares sorted scores with field statistics. ｜角色：具备数据集读取权限的所有角色（管理员、运营、只读）。
+- `RF-BRW-SELECT` 抽检要覆盖整批，复核人跨页勾选或从全部命中随机抽取，核对最终样本数。 / To cover the full batch, a reviewer selects across pages or samples randomly from all hits and checks the final count. ｜角色：具备数据集读权限的角色可勾选与抽样；基于选择发起的下游操作（移动/删除/预标注/难例挖掘/导出）各自再校验对应权限。
+- `RF-BRW-SEARCH` 样本没标天气，策展人用一句描述或雨天参考图检索，找出值得细看的画面。 / With no weather tags, a curator uses text or a rainy reference image to retrieve likely scenes. ｜角色：具备数据集读权限的所有角色（若触发外部向量后端连接则按连接使用权限校验）。
+- `RF-BRW-VIEW` 每日巡检要重跑筛选，交接却要保留当天结果。负责人分别保存查询条件和固定结果版本。 / A lead saves a reusable query for daily checks and a fixed result version for handover. ｜角色：具备数据集读权限的角色可打开视图；创建/更新/删除视图作用于当前子集视图集合。
+- `RF-BRW-VIEWER` 同一时刻有几路画面，复核人同步查看不同机位，再切换图层确认是人工框还是预测框。 / A reviewer synchronizes camera views and switches layers to tell human boxes from predictions. ｜角色：具备数据集读权限的所有角色。
+- `RF-EXP-QUALITY` 一批录音夹着长静音，质检员选对应音频检查，从分布尾部找回原录音试听。 / A reviewer checks the audio field for long silences and listens to recordings at the tail of the distribution. ｜角色：具备数据集操作权限的数据运营或算法工程师（只读可看已有质量结果）。
+- `RF-EXP-DUPLICATE` 重复图片可能换过文件名或尺寸。策展人用哈希找相同文件，再人工确认近似组。 / A curator checks hashes for renamed copies and reviews near matches for resized images. ｜角色：数据策展人员、算法工程师
+- `RF-EXP-CONSISTENCY` 配文疑似错行，质检员比较图文内容，在派生列里核对可疑配对。 / A reviewer compares images with captions and examines suspect pairs in a derived column. ｜角色：数据策展人员、算法工程师
+- `RF-EXP-INDEX` 团队反复查找相似工单，工程师为指定字段准备向量索引或文本指纹，后续查询可复用。 / For recurring ticket searches, an engineer prepares reusable embeddings or text fingerprints for the chosen field. ｜角色：具备数据集操作权限的数据运营或算法工程师。
+- `RF-EXP-CANVAS` 策展人在二维画布上圈出一小片离群点，打开原样本核实是否值得送审。 / A curator selects outliers on the map and inspects the originals before sending them for review. ｜角色：查看与框选：有数据集读权限的所有角色；保存配置与生成新投影：具备数据集操作权限。
+- `RF-SCENE-ROBOT` 机器人抓取失败，工程师回放双臂示教，对照关节曲线和画面定位松爪时刻。 / After a failed grasp, the engineer replays both arms and checks joint traces against video to locate the release. ｜角色：管理员、授权研发或只读成员
+- `RF-SCENE-CT` 影像复核人从报告提到的位置回到脱敏 CT，逐层核对切片和标注是否对应。 / An imaging reviewer traces a report reference to the de-identified CT and checks annotations across slices. ｜角色：管理员、授权研发或只读成员
+- `RF-EXP-SIMILAR` 刚找到一张漏检图，复核人拿它作参考查找相似画面，判断问题是否反复出现。 / A reviewer uses a missed detection as a reference to check whether similar scenes show the same failure. ｜角色：管理员、授权研发或只读成员
+- `RF-DEC-CONFIG` 团队既关心画质也关心内容是否合题，策展人把两项写成独立问题，分别查看回答。 / A curator sets separate questions for visual quality and relevance so the team can inspect each answer. ｜角色：数据研发人员
+- `RF-DEC-TRIAL` 预算有限，任务负责人先看小批回答和估算费用，再决定是否扩大范围。 / With a limited budget, the lead checks trial answers and estimated cost before expanding the run. ｜角色：数据研发人员
+- `RF-DEC-REVIEW` 模型对部分问题拿不准，审核员逐题检查派生列内的答案，确认后接着看下一条。 / A reviewer checks uncertain answers in the derived field one by one and continues to the next item. ｜角色：数据研发人员
 ### RES 资源引用 · 4 项操作
-- `RF-BRW-VIEWER` 作为「具备数据集读权限的所有角色。」，在「复核人打开一条驾驶样本，把前视和侧视图放一起，或联动播放驾驶录像和字幕。」场景下，执行「在多模态查看器中多窗格联动查看资源与分层标注」，以达成「支持灵活多窗格布局、键盘上下条切换与分层叠加，严格区分不同相机显示字段/窗格、不同标注来源，且区分「未提供」与「明确空标注（0 项）」。」 ｜角色：具备数据集读权限的所有角色。
-- `RF-BRW-RESOURCE` 作为「具备数据集读权限的用户与排查无法预览问题的运营/管理员。」，在「右侧图没有显示时，运营需要分清是授权过期、文件缺失还是预览失败。」场景下，执行「查看样本资源来源、位置与实时读取权限状态」，以达成「为每条带外部媒体引用的样本实时投影可读状态与来源路径，做到有权限时准确预览、无权限时只留路径零媒体请求。」 ｜角色：具备数据集读权限的用户与排查无法预览问题的运营/管理员。
-- `RF-SCENE-ROBOT` 作为「管理员、授权研发或只读成员」，在「机器人数据工程师需要定位夹爪何时张开；仅凭任务结果无法找到掉落时刻。」场景下，执行「双臂 Episode 回放与状态核对」，以达成「并排播放前视与腕部，拖动同一时间轴查看帧号与左右关节；按结果筛出掉落轨迹。」 ｜角色：管理员、授权研发或只读成员
-- `RF-SCENE-CT` 作为「管理员、授权研发或只读成员」，在「影像质检人员需要将缺失的预测框与真值、属性和报告逐一核对。」场景下，执行「复核脱敏 CT 局部切片与报告」，以达成「打开切片叠加真值与预测，按病灶属性下钻；报告和框均明确为教学示例。」 ｜角色：管理员、授权研发或只读成员
+- `RF-BRW-VIEWER` 同一时刻有几路画面，复核人同步查看不同机位，再切换图层确认是人工框还是预测框。 / A reviewer synchronizes camera views and switches layers to tell human boxes from predictions. ｜角色：具备数据集读权限的所有角色。
+- `RF-BRW-RESOURCE` 点云打不开但相机正常，复核人查点云文件的来源和当前授权，确定该找谁恢复读取。 / With cameras visible but the scan missing, a reviewer checks the scan source and access to identify who can restore it. ｜角色：具备数据集读权限的用户与排查无法预览问题的运营/管理员。
+- `RF-SCENE-ROBOT` 机器人抓取失败，工程师回放双臂示教，对照关节曲线和画面定位松爪时刻。 / After a failed grasp, the engineer replays both arms and checks joint traces against video to locate the release. ｜角色：管理员、授权研发或只读成员
+- `RF-SCENE-CT` 影像复核人从报告提到的位置回到脱敏 CT，逐层核对切片和标注是否对应。 / An imaging reviewer traces a report reference to the de-identified CT and checks annotations across slices. ｜角色：管理员、授权研发或只读成员
 
 ## SC-06 样本评估与难例挖掘闭环管理
 ### EVAL 评估与难例挖掘任务 · 4 项操作
-- `RF-EVAL-METRIC` 作为「所有可读角色可查阅；有数据集管理权限的角色可保存检测结果。」，在「道路团队要确认漏检是否集中在雨天：先选前视图，再将人工框与模型框配对。」场景下，执行「对比真值与预测标注层并下钻评估指标与错误明细」，以达成「对同一目标资源上参考和预测均有效的样本评分，分开显示数据覆盖问题和模型误差。」 ｜角色：所有可读角色可查阅；有数据集管理权限的角色可保存检测结果。
-- `RF-MINE-CONFIG` 作为「算法工程师、数据运营（具运行权限）」，在「团队只有时间复核几十张图，需要先用漏检、分歧或置信度规则挑出候选。」场景下，执行「配置样本难例挖掘任务（7 类，只评已有结果）」，以达成「产出于指定模型版本与发现规则下可追溯的候选难例数据清单（不以模型总分或排行榜为交付物）；低置信度、标签存疑或无轨迹不自动判为模型失败，缺过程证据不抹掉已证实样本命中，未评价严格保留 null 不折算 0。」 ｜角色：算法工程师、数据运营（具运行权限）
-- `RF-MINE-REVIEW` 作为「具有数据集查看权限的运营或研究人员。」，在「检查一条漏检候选时，可能发现模型真漏检，也可能是人工框标错。」场景下，执行「查看样本难例证据并交接当前选择」，以达成「按来源和修订复核并保存可交接的固定名单；遮断未解除的跨任务送修，不抹掉历史。」 ｜角色：具有数据集查看权限的运营或研究人员。
-- `RF-EVAL-RUNFIRST` 作为「算法工程师」，基于预标注运行结果发起模型评估与跨版本对比，并一键导出低分/漏检难例。 ｜角色：算法工程师、质检负责人
+- `RF-EVAL-METRIC` 召回率下滑，算法工程师从漏检明细打开原样本，比对真值和预测图层。 / To investigate lower recall, an engineer opens missed examples and compares reference and prediction layers. ｜角色：所有可读角色可查阅；有数据集管理权限的角色可保存检测结果。
+- `RF-MINE-CONFIG` 已有预测还没用完，算法组在七类难例任务里选择合适的判断规则，用现有结果挑出候选。 / Engineers choose among seven mining tasks to shortlist difficult cases from existing outputs. ｜角色：算法工程师、数据运营（具运行权限）
+- `RF-MINE-REVIEW` 标注名额有限，审核人逐条看证据，排除参考错误，只交接选中的难例。 / With limited labeling slots, a reviewer excludes reference errors and hands off only selected difficult cases. ｜角色：具有数据集查看权限的运营或研究人员。
+- `RF-EVAL-RUNFIRST` 算法工程师拿预标注运行发起评估，在可比范围内对照版本，导出低分或漏检样本供复核。 / An engineer evaluates a pre-labeling run, compares compatible versions and exports low scores or misses for review. ｜角色：算法工程师、质检负责人
 ### HARD 难例候选清单与复核名单 · 1 项操作
-- `RF-MINE-REVIEW` 作为「具有数据集查看权限的运营或研究人员。」，在「检查一条漏检候选时，可能发现模型真漏检，也可能是人工框标错。」场景下，执行「查看样本难例证据并交接当前选择」，以达成「按来源和修订复核并保存可交接的固定名单；遮断未解除的跨任务送修，不抹掉历史。」 ｜角色：具有数据集查看权限的运营或研究人员。
+- `RF-MINE-REVIEW` 标注名额有限，审核人逐条看证据，排除参考错误，只交接选中的难例。 / With limited labeling slots, a reviewer excludes reference errors and hands off only selected difficult cases. ｜角色：具有数据集查看权限的运营或研究人员。
 ### VIEW 保存视图与样本名单 · 1 项操作
-- `RF-MINE-REVIEW` 作为「具有数据集查看权限的运营或研究人员。」，在「检查一条漏检候选时，可能发现模型真漏检，也可能是人工框标错。」场景下，执行「查看样本难例证据并交接当前选择」，以达成「按来源和修订复核并保存可交接的固定名单；遮断未解除的跨任务送修，不抹掉历史。」 ｜角色：具有数据集查看权限的运营或研究人员。
+- `RF-MINE-REVIEW` 标注名额有限，审核人逐条看证据，排除参考错误，只交接选中的难例。 / With limited labeling slots, a reviewer excludes reference errors and hands off only selected difficult cases. ｜角色：具有数据集查看权限的运营或研究人员。
 ### DER 派生结果版本 · 1 项操作
-- `RF-MINE-CONFIG` 作为「算法工程师、数据运营（具运行权限）」，在「团队只有时间复核几十张图，需要先用漏检、分歧或置信度规则挑出候选。」场景下，执行「配置样本难例挖掘任务（7 类，只评已有结果）」，以达成「产出于指定模型版本与发现规则下可追溯的候选难例数据清单（不以模型总分或排行榜为交付物）；低置信度、标签存疑或无轨迹不自动判为模型失败，缺过程证据不抹掉已证实样本命中，未评价严格保留 null 不折算 0。」 ｜角色：算法工程师、数据运营（具运行权限）
+- `RF-MINE-CONFIG` 已有预测还没用完，算法组在七类难例任务里选择合适的判断规则，用现有结果挑出候选。 / Engineers choose among seven mining tasks to shortlist difficult cases from existing outputs. ｜角色：算法工程师、数据运营（具运行权限）
 ### ITEM 样本与修订 · 3 项操作
-- `RF-EVAL-METRIC` 作为「所有可读角色可查阅；有数据集管理权限的角色可保存检测结果。」，在「道路团队要确认漏检是否集中在雨天：先选前视图，再将人工框与模型框配对。」场景下，执行「对比真值与预测标注层并下钻评估指标与错误明细」，以达成「对同一目标资源上参考和预测均有效的样本评分，分开显示数据覆盖问题和模型误差。」 ｜角色：所有可读角色可查阅；有数据集管理权限的角色可保存检测结果。
-- `RF-MINE-CONFIG` 作为「算法工程师、数据运营（具运行权限）」，在「团队只有时间复核几十张图，需要先用漏检、分歧或置信度规则挑出候选。」场景下，执行「配置样本难例挖掘任务（7 类，只评已有结果）」，以达成「产出于指定模型版本与发现规则下可追溯的候选难例数据清单（不以模型总分或排行榜为交付物）；低置信度、标签存疑或无轨迹不自动判为模型失败，缺过程证据不抹掉已证实样本命中，未评价严格保留 null 不折算 0。」 ｜角色：算法工程师、数据运营（具运行权限）
-- `RF-MINE-REVIEW` 作为「具有数据集查看权限的运营或研究人员。」，在「检查一条漏检候选时，可能发现模型真漏检，也可能是人工框标错。」场景下，执行「查看样本难例证据并交接当前选择」，以达成「按来源和修订复核并保存可交接的固定名单；遮断未解除的跨任务送修，不抹掉历史。」 ｜角色：具有数据集查看权限的运营或研究人员。
+- `RF-EVAL-METRIC` 召回率下滑，算法工程师从漏检明细打开原样本，比对真值和预测图层。 / To investigate lower recall, an engineer opens missed examples and compares reference and prediction layers. ｜角色：所有可读角色可查阅；有数据集管理权限的角色可保存检测结果。
+- `RF-MINE-CONFIG` 已有预测还没用完，算法组在七类难例任务里选择合适的判断规则，用现有结果挑出候选。 / Engineers choose among seven mining tasks to shortlist difficult cases from existing outputs. ｜角色：算法工程师、数据运营（具运行权限）
+- `RF-MINE-REVIEW` 标注名额有限，审核人逐条看证据，排除参考错误，只交接选中的难例。 / With limited labeling slots, a reviewer excludes reference errors and hands off only selected difficult cases. ｜角色：具有数据集查看权限的运营或研究人员。
 ### ANN 样本标注层 · 2 项操作
-- `RF-EVAL-METRIC` 作为「所有可读角色可查阅；有数据集管理权限的角色可保存检测结果。」，在「道路团队要确认漏检是否集中在雨天：先选前视图，再将人工框与模型框配对。」场景下，执行「对比真值与预测标注层并下钻评估指标与错误明细」，以达成「对同一目标资源上参考和预测均有效的样本评分，分开显示数据覆盖问题和模型误差。」 ｜角色：所有可读角色可查阅；有数据集管理权限的角色可保存检测结果。
-- `RF-MINE-CONFIG` 作为「算法工程师、数据运营（具运行权限）」，在「团队只有时间复核几十张图，需要先用漏检、分歧或置信度规则挑出候选。」场景下，执行「配置样本难例挖掘任务（7 类，只评已有结果）」，以达成「产出于指定模型版本与发现规则下可追溯的候选难例数据清单（不以模型总分或排行榜为交付物）；低置信度、标签存疑或无轨迹不自动判为模型失败，缺过程证据不抹掉已证实样本命中，未评价严格保留 null 不折算 0。」 ｜角色：算法工程师、数据运营（具运行权限）
+- `RF-EVAL-METRIC` 召回率下滑，算法工程师从漏检明细打开原样本，比对真值和预测图层。 / To investigate lower recall, an engineer opens missed examples and compares reference and prediction layers. ｜角色：所有可读角色可查阅；有数据集管理权限的角色可保存检测结果。
+- `RF-MINE-CONFIG` 已有预测还没用完，算法组在七类难例任务里选择合适的判断规则，用现有结果挑出候选。 / Engineers choose among seven mining tasks to shortlist difficult cases from existing outputs. ｜角色：算法工程师、数据运营（具运行权限）
 ### PRED 预标注方案及结果 · 1 项操作
-- `RF-MINE-CONFIG` 作为「算法工程师、数据运营（具运行权限）」，在「团队只有时间复核几十张图，需要先用漏检、分歧或置信度规则挑出候选。」场景下，执行「配置样本难例挖掘任务（7 类，只评已有结果）」，以达成「产出于指定模型版本与发现规则下可追溯的候选难例数据清单（不以模型总分或排行榜为交付物）；低置信度、标签存疑或无轨迹不自动判为模型失败，缺过程证据不抹掉已证实样本命中，未评价严格保留 null 不折算 0。」 ｜角色：算法工程师、数据运营（具运行权限）
+- `RF-MINE-CONFIG` 已有预测还没用完，算法组在七类难例任务里选择合适的判断规则，用现有结果挑出候选。 / Engineers choose among seven mining tasks to shortlist difficult cases from existing outputs. ｜角色：算法工程师、数据运营（具运行权限）
 ### IDX 向量索引与二维画布 · 1 项操作
-- `RF-MINE-REVIEW` 作为「具有数据集查看权限的运营或研究人员。」，在「检查一条漏检候选时，可能发现模型真漏检，也可能是人工框标错。」场景下，执行「查看样本难例证据并交接当前选择」，以达成「按来源和修订复核并保存可交接的固定名单；遮断未解除的跨任务送修，不抹掉历史。」 ｜角色：具有数据集查看权限的运营或研究人员。
+- `RF-MINE-REVIEW` 标注名额有限，审核人逐条看证据，排除参考错误，只交接选中的难例。 / With limited labeling slots, a reviewer excludes reference errors and hands off only selected difficult cases. ｜角色：具有数据集查看权限的运营或研究人员。
 ### EXP 导出任务与导出文件 · 1 项操作
-- `RF-MINE-REVIEW` 作为「具有数据集查看权限的运营或研究人员。」，在「检查一条漏检候选时，可能发现模型真漏检，也可能是人工框标错。」场景下，执行「查看样本难例证据并交接当前选择」，以达成「按来源和修订复核并保存可交接的固定名单；遮断未解除的跨任务送修，不抹掉历史。」 ｜角色：具有数据集查看权限的运营或研究人员。
+- `RF-MINE-REVIEW` 标注名额有限，审核人逐条看证据，排除参考错误，只交接选中的难例。 / With limited labeling slots, a reviewer excludes reference errors and hands off only selected difficult cases. ｜角色：具有数据集查看权限的运营或研究人员。
 
 ## SC-07 Agent 环境评测与轨迹复核管理
 ### ENV 环境版本 · 2 项操作
-- `RF-AGT-ASSETS` 作为「管理员维护与启停资产、执行配对检查与远程登记；授权运营可查看状态并复用已验证配对回执。」，在「退款助手新版本准备试跑，管理员要确认它能与固定退款环境配对。」场景下，执行「核对评测环境与 Agent 固定版本、执行配对检查并管理远程登记」，以达成「通过单端检查与两端配对试跑产出可持久化复用的配对回执，停用资产即阻断新运行且不影响历史运行证据，同时严格将远程待验证草稿与可执行资产隔离。」 ｜角色：管理员维护与启停资产、执行配对检查与远程登记；授权运营可查看状态并复用已验证配对回执。
-- `RF-AGT-RUN` 作为「评测管理员、具运行权限运营人员」，在「退款助手的回复对了但多读了旧单，团队需要同时核对回复、环境账本和工具步骤。」场景下，执行「配置与运行交互难例挖掘（结果/过程信号组合、只评结果与缺过程轨迹核对）」，以达成「列出模型/Agent 处理不好的候选场景清单、合并命中原因与运行/步骤证据（模型版本与规则仅用于追溯，不以模型总分或排行榜为交付物）；超时与无轨迹不自动判模型失败，一条规则缺证据不抹掉其他已证实命中。」 ｜角色：评测管理员、具运行权限运营人员
+- `RF-AGT-ASSETS` 同一个代理换了环境就跑不通。评测人核对远端登记的固定版本，验证这对环境和代理能否一起运行。 / After an environment change, the evaluator checks registered revisions and tests the agent and environment together. ｜角色：管理员维护与启停资产、执行配对检查与远程登记；授权运营可查看状态并复用已验证配对回执。
+- `RF-AGT-RUN` 任务最终成功，过程却可能违规。评测人分别查终态和执行轨迹，缺轨迹的记录只能按已有结果判断。 / An evaluator checks the outcome and trace for violations even on successful runs. Missing traces limit judgment to available results. ｜角色：评测管理员、具运行权限运营人员
 ### AGT Agent 版本 · 2 项操作
-- `RF-AGT-ASSETS` 作为「管理员维护与启停资产、执行配对检查与远程登记；授权运营可查看状态并复用已验证配对回执。」，在「退款助手新版本准备试跑，管理员要确认它能与固定退款环境配对。」场景下，执行「核对评测环境与 Agent 固定版本、执行配对检查并管理远程登记」，以达成「通过单端检查与两端配对试跑产出可持久化复用的配对回执，停用资产即阻断新运行且不影响历史运行证据，同时严格将远程待验证草稿与可执行资产隔离。」 ｜角色：管理员维护与启停资产、执行配对检查与远程登记；授权运营可查看状态并复用已验证配对回执。
-- `RF-AGT-RUN` 作为「评测管理员、具运行权限运营人员」，在「退款助手的回复对了但多读了旧单，团队需要同时核对回复、环境账本和工具步骤。」场景下，执行「配置与运行交互难例挖掘（结果/过程信号组合、只评结果与缺过程轨迹核对）」，以达成「列出模型/Agent 处理不好的候选场景清单、合并命中原因与运行/步骤证据（模型版本与规则仅用于追溯，不以模型总分或排行榜为交付物）；超时与无轨迹不自动判模型失败，一条规则缺证据不抹掉其他已证实命中。」 ｜角色：评测管理员、具运行权限运营人员
+- `RF-AGT-ASSETS` 同一个代理换了环境就跑不通。评测人核对远端登记的固定版本，验证这对环境和代理能否一起运行。 / After an environment change, the evaluator checks registered revisions and tests the agent and environment together. ｜角色：管理员维护与启停资产、执行配对检查与远程登记；授权运营可查看状态并复用已验证配对回执。
+- `RF-AGT-RUN` 任务最终成功，过程却可能违规。评测人分别查终态和执行轨迹，缺轨迹的记录只能按已有结果判断。 / An evaluator checks the outcome and trace for violations even on successful runs. Missing traces limit judgment to available results. ｜角色：评测管理员、具运行权限运营人员
 ### RUN Agent 评测运行 · 2 项操作
-- `RF-AGT-RUN` 作为「评测管理员、具运行权限运营人员」，在「退款助手的回复对了但多读了旧单，团队需要同时核对回复、环境账本和工具步骤。」场景下，执行「配置与运行交互难例挖掘（结果/过程信号组合、只评结果与缺过程轨迹核对）」，以达成「列出模型/Agent 处理不好的候选场景清单、合并命中原因与运行/步骤证据（模型版本与规则仅用于追溯，不以模型总分或排行榜为交付物）；超时与无轨迹不自动判模型失败，一条规则缺证据不抹掉其他已证实命中。」 ｜角色：评测管理员、具运行权限运营人员
-- `RF-AGT-TRACE` 作为「具备数据集读权限的算法、测试与运营人员。」，在「复核人想知道读错退款单是第几步发生的，并把脱敏证据交给研发。」场景下，执行「查看回合逐步轨迹与导出脱敏轨迹文件」，以达成「按事件序号（`seq`）无篡改呈现真实步骤，严格区分技术失败（如超时/评分器错误）与业务失败，支持一键导出带同 ID 的脱敏轨迹。」 ｜角色：具备数据集读权限的算法、测试与运营人员。
+- `RF-AGT-RUN` 任务最终成功，过程却可能违规。评测人分别查终态和执行轨迹，缺轨迹的记录只能按已有结果判断。 / An evaluator checks the outcome and trace for violations even on successful runs. Missing traces limit judgment to available results. ｜角色：评测管理员、具运行权限运营人员
+- `RF-AGT-TRACE` 代理在某一步选错工具，复核人逐步核对调用与回执，导出脱敏轨迹交给开发者复现。 / A reviewer traces a wrong tool choice through calls and receipts and exports a redacted trace for developers. ｜角色：具备数据集读权限的算法、测试与运营人员。
 ### EP 评测回合、执行尝试与轨迹 · 3 项操作
-- `RF-AGT-TRACE` 作为「具备数据集读权限的算法、测试与运营人员。」，在「复核人想知道读错退款单是第几步发生的，并把脱敏证据交给研发。」场景下，执行「查看回合逐步轨迹与导出脱敏轨迹文件」，以达成「按事件序号（`seq`）无篡改呈现真实步骤，严格区分技术失败（如超时/评分器错误）与业务失败，支持一键导出带同 ID 的脱敏轨迹。」 ｜角色：具备数据集读权限的算法、测试与运营人员。
-- `RF-AGT-RESCORE` 作为「评测管理员、具复核权限运营人员」，在「团队新增「回复前必须读明细」规则，想用已有轨迹单独重评。」场景下，执行「交互评测独立重评与规则补评」，以达成「将技术性评分故障与 Agent 业务/过程失败彻底解耦，并按每项启用规则产出绑定证据的新评分版本。」 ｜角色：评测管理员、具复核权限运营人员
-- `RF-AGT-REVIEW` 作为「评测管理员、具复核权限运营人员」，在「同一次退款运行可能同时读错单和违反调用顺序，复核人只处理一条候选。」场景下，执行「交互评测人工复核确认、排除与难例库去重入池」，以达成「区分真难例入库、疑似错标或脏数据送修、排除；仅有真实命中证据的正式回合可确认入库。」 ｜角色：评测管理员、具复核权限运营人员
+- `RF-AGT-TRACE` 代理在某一步选错工具，复核人逐步核对调用与回执，导出脱敏轨迹交给开发者复现。 / A reviewer traces a wrong tool choice through calls and receipts and exports a redacted trace for developers. ｜角色：具备数据集读权限的算法、测试与运营人员。
+- `RF-AGT-RESCORE` 新增评分维度后，评测人用原轨迹单独补评，保留旧分数供对照。 / An evaluator applies a new criterion to the stored trace and keeps the old score for comparison. ｜角色：评测管理员、具复核权限运营人员
+- `RF-AGT-REVIEW` 同一失败回合命中多条规则，审核人核实后只收录一次，排除误报。 / A reviewer rejects false alarms and records one confirmed case even when several rules flag the same episode. ｜角色：评测管理员、具复核权限运营人员
 ### DEC 评分与复核决定 · 2 项操作
-- `RF-AGT-RESCORE` 作为「评测管理员、具复核权限运营人员」，在「团队新增「回复前必须读明细」规则，想用已有轨迹单独重评。」场景下，执行「交互评测独立重评与规则补评」，以达成「将技术性评分故障与 Agent 业务/过程失败彻底解耦，并按每项启用规则产出绑定证据的新评分版本。」 ｜角色：评测管理员、具复核权限运营人员
-- `RF-AGT-REVIEW` 作为「评测管理员、具复核权限运营人员」，在「同一次退款运行可能同时读错单和违反调用顺序，复核人只处理一条候选。」场景下，执行「交互评测人工复核确认、排除与难例库去重入池」，以达成「区分真难例入库、疑似错标或脏数据送修、排除；仅有真实命中证据的正式回合可确认入库。」 ｜角色：评测管理员、具复核权限运营人员
+- `RF-AGT-RESCORE` 新增评分维度后，评测人用原轨迹单独补评，保留旧分数供对照。 / An evaluator applies a new criterion to the stored trace and keeps the old score for comparison. ｜角色：评测管理员、具复核权限运营人员
+- `RF-AGT-REVIEW` 同一失败回合命中多条规则，审核人核实后只收录一次，排除误报。 / A reviewer rejects false alarms and records one confirmed case even when several rules flag the same episode. ｜角色：评测管理员、具复核权限运营人员
 ### HARD 难例候选清单与复核名单 · 1 项操作
-- `RF-AGT-REVIEW` 作为「评测管理员、具复核权限运营人员」，在「同一次退款运行可能同时读错单和违反调用顺序，复核人只处理一条候选。」场景下，执行「交互评测人工复核确认、排除与难例库去重入池」，以达成「区分真难例入库、疑似错标或脏数据送修、排除；仅有真实命中证据的正式回合可确认入库。」 ｜角色：评测管理员、具复核权限运营人员
+- `RF-AGT-REVIEW` 同一失败回合命中多条规则，审核人核实后只收录一次，排除误报。 / A reviewer rejects false alarms and records one confirmed case even when several rules flag the same episode. ｜角色：评测管理员、具复核权限运营人员
 ### ITEM 样本与修订 · 1 项操作
-- `RF-AGT-RUN` 作为「评测管理员、具运行权限运营人员」，在「退款助手的回复对了但多读了旧单，团队需要同时核对回复、环境账本和工具步骤。」场景下，执行「配置与运行交互难例挖掘（结果/过程信号组合、只评结果与缺过程轨迹核对）」，以达成「列出模型/Agent 处理不好的候选场景清单、合并命中原因与运行/步骤证据（模型版本与规则仅用于追溯，不以模型总分或排行榜为交付物）；超时与无轨迹不自动判模型失败，一条规则缺证据不抹掉其他已证实命中。」 ｜角色：评测管理员、具运行权限运营人员
+- `RF-AGT-RUN` 任务最终成功，过程却可能违规。评测人分别查终态和执行轨迹，缺轨迹的记录只能按已有结果判断。 / An evaluator checks the outcome and trace for violations even on successful runs. Missing traces limit judgment to available results. ｜角色：评测管理员、具运行权限运营人员
 ### VIEW 保存视图与样本名单 · 0 项操作
 ### IDX 向量索引与二维画布 · 0 项操作
 ### EXP 导出任务与导出文件 · 0 项操作
 
 ## SC-08 权限共享、对外导出与审计合规治理
 ### ACL 访问授权 · 4 项操作
-- `RF-DS-SHARE` 作为「数据集负责人、具管理权限成员」，在「负责人要把已发布版给同事看，同时防止对方编辑草稿。」场景下，执行「分享链接与访问/管理范围设置」，以达成「安全配置数据集访问边界并在公开前强制核验许可证与来源授权，防止草稿与未授权内容外泄。」 ｜角色：数据集负责人、具管理权限成员
-- `RF-DS-OWNER` 作为「当前数据集负责人、租户管理员」，在「项目交接时，把道路集负责人交给同事，成员的访问范围应继续按授权执行。」场景下，执行「转移数据集负责人」，以达成「安全移交数据集负责人归属并留存转移原因与审计记录。」 ｜角色：当前数据集负责人、租户管理员
-- `RF-EXP-API` 作为「计划用代码拉取数据集的算法与数据工程师。」，在「下游服务想按固定版本分页读取，需要先确认参数和匿名或成员身份下能读什么。」场景下，执行「查看 SDK / HTTP 读取示例并模拟一次 API 分页读取」，以达成「提供与当前范围同步的只读代码示例（复制代码不产生调用记录），并提供零外联的样例读取体验，同时明确真实线上 API 合同尚未联调。」 ｜角色：计划用代码拉取数据集的算法与数据工程师。
-- `RF-EXP-PUBLIC` 作为「管理者从匿名视角核对即将公开的内容；生产环境面向允许匿名访问的外部消费者。」，在「发布人要检查外部同事打开数据集时是否会看到草稿或内部任务。」场景下，执行「预览公开数据集匿名页面与公开导出」，以达成「严格隔离草稿与内部资产，仅展示最新发布版本的数据卡、子集摘要与允许的公开导出入口。」 ｜角色：管理者从匿名视角核对即将公开的内容；生产环境面向允许匿名访问的外部消费者。
+- `RF-DS-SHARE` 同事只需看发布结果，负责人核对访问和管理名单，再把对应版本的链接发给他。 / The owner checks reader and manager grants before sharing a release link with a colleague who only needs to view it. ｜角色：数据集负责人、具管理权限成员
+- `RF-DS-OWNER` 负责人调岗，交接双方核对数据集和接管人，转交后能查到新的责任人。 / During a role change, both parties check the dataset and successor and verify the new owner after transfer. ｜角色：当前数据集负责人、租户管理员
+- `RF-EXP-API` 开发者对照 SDK 和 HTTP 示例，模拟读取第一页，再用游标接着取下一页。 / A developer checks the SDK and HTTP examples and simulates fetching a second page with the first page’s cursor. ｜角色：计划用代码拉取数据集的算法与数据工程师。
+- `RF-EXP-PUBLIC` 发布前，负责人按匿名访客视角查看公开页，核对外部读者能看什么、能否导出。 / Before release the owner previews the public page as a guest and checks visibility and export rights. ｜角色：管理者从匿名视角核对即将公开的内容；生产环境面向允许匿名访问的外部消费者。
 ### EXP 导出任务与导出文件 · 1 项操作
-- `RF-EXP-EXPORT` 作为「具备数据集版本与下载权限的所有角色（公开导出面向可访问已发布公开集的读者）。」，在「训练同事要收到确定范围内的 COCO 文件和必要原图，能核对漏打包的资源。」场景下，执行「配置范围与格式并生成下载受控导出包」，以达成「按固定范围与所选格式真实生成可被独立客户端读取的 ZIP 导出包，自动记录导出任务并在缺少原件时如实输出 `assets/missing.json` 而非伪装全包成功。」 ｜角色：具备数据集版本与下载权限的所有角色（公开导出面向可访问已发布公开集的读者）。
+- `RF-EXP-EXPORT` 训练组需要 COCO 标注和原图，交付人按授权范围打包，核对缺件清单再交付。 / The sender packages authorized COCO labels and images for training and checks the missing-file list before handoff. ｜角色：具备数据集版本与下载权限的所有角色（公开导出面向可访问已发布公开集的读者）。
 ### AUD 操作与访问记录 · 4 项操作
-- `RF-DS-SHARE` 作为「数据集负责人、具管理权限成员」，在「负责人要把已发布版给同事看，同时防止对方编辑草稿。」场景下，执行「分享链接与访问/管理范围设置」，以达成「安全配置数据集访问边界并在公开前强制核验许可证与来源授权，防止草稿与未授权内容外泄。」 ｜角色：数据集负责人、具管理权限成员
-- `RF-DS-OWNER` 作为「当前数据集负责人、租户管理员」，在「项目交接时，把道路集负责人交给同事，成员的访问范围应继续按授权执行。」场景下，执行「转移数据集负责人」，以达成「安全移交数据集负责人归属并留存转移原因与审计记录。」 ｜角色：当前数据集负责人、租户管理员
-- `RF-EXP-API` 作为「计划用代码拉取数据集的算法与数据工程师。」，在「下游服务想按固定版本分页读取，需要先确认参数和匿名或成员身份下能读什么。」场景下，执行「查看 SDK / HTTP 读取示例并模拟一次 API 分页读取」，以达成「提供与当前范围同步的只读代码示例（复制代码不产生调用记录），并提供零外联的样例读取体验，同时明确真实线上 API 合同尚未联调。」 ｜角色：计划用代码拉取数据集的算法与数据工程师。
-- `RF-AUD-LOG` 作为「具备当前数据集读权限的管理员、负责人与审核人员。」，在「发生误分享后，管理员希望知道谁在什么时候导出了哪个版本。」场景下，执行「筛选与查阅数据集操作记录及外部访问记录」，以达成「提供按时间倒序、多维可筛选、支持展开前后变更明细与关联任务 ID 的操作记录抽屉，同时将本地业务操作记录与外部 API/来源访问记录分开呈现。」 ｜角色：具备当前数据集读权限的管理员、负责人与审核人员。
+- `RF-DS-SHARE` 同事只需看发布结果，负责人核对访问和管理名单，再把对应版本的链接发给他。 / The owner checks reader and manager grants before sharing a release link with a colleague who only needs to view it. ｜角色：数据集负责人、具管理权限成员
+- `RF-DS-OWNER` 负责人调岗，交接双方核对数据集和接管人，转交后能查到新的责任人。 / During a role change, both parties check the dataset and successor and verify the new owner after transfer. ｜角色：当前数据集负责人、租户管理员
+- `RF-EXP-API` 开发者对照 SDK 和 HTTP 示例，模拟读取第一页，再用游标接着取下一页。 / A developer checks the SDK and HTTP examples and simulates fetching a second page with the first page’s cursor. ｜角色：计划用代码拉取数据集的算法与数据工程师。
+- `RF-AUD-LOG` 合作方报告下载被拒，管理员按时间对照数据集操作和外部访问记录，查明授权是否变过。 / After a partner reports a denied download, an administrator compares dataset changes with external access events to check for grant changes. ｜角色：具备当前数据集读权限的管理员、负责人与审核人员。
 ### DS 数据集 · 4 项操作
-- `RF-DS-SHARE` 作为「数据集负责人、具管理权限成员」，在「负责人要把已发布版给同事看，同时防止对方编辑草稿。」场景下，执行「分享链接与访问/管理范围设置」，以达成「安全配置数据集访问边界并在公开前强制核验许可证与来源授权，防止草稿与未授权内容外泄。」 ｜角色：数据集负责人、具管理权限成员
-- `RF-DS-OWNER` 作为「当前数据集负责人、租户管理员」，在「项目交接时，把道路集负责人交给同事，成员的访问范围应继续按授权执行。」场景下，执行「转移数据集负责人」，以达成「安全移交数据集负责人归属并留存转移原因与审计记录。」 ｜角色：当前数据集负责人、租户管理员
-- `RF-EXP-PUBLIC` 作为「管理者从匿名视角核对即将公开的内容；生产环境面向允许匿名访问的外部消费者。」，在「发布人要检查外部同事打开数据集时是否会看到草稿或内部任务。」场景下，执行「预览公开数据集匿名页面与公开导出」，以达成「严格隔离草稿与内部资产，仅展示最新发布版本的数据卡、子集摘要与允许的公开导出入口。」 ｜角色：管理者从匿名视角核对即将公开的内容；生产环境面向允许匿名访问的外部消费者。
-- `RF-AUD-LOG` 作为「具备当前数据集读权限的管理员、负责人与审核人员。」，在「发生误分享后，管理员希望知道谁在什么时候导出了哪个版本。」场景下，执行「筛选与查阅数据集操作记录及外部访问记录」，以达成「提供按时间倒序、多维可筛选、支持展开前后变更明细与关联任务 ID 的操作记录抽屉，同时将本地业务操作记录与外部 API/来源访问记录分开呈现。」 ｜角色：具备当前数据集读权限的管理员、负责人与审核人员。
+- `RF-DS-SHARE` 同事只需看发布结果，负责人核对访问和管理名单，再把对应版本的链接发给他。 / The owner checks reader and manager grants before sharing a release link with a colleague who only needs to view it. ｜角色：数据集负责人、具管理权限成员
+- `RF-DS-OWNER` 负责人调岗，交接双方核对数据集和接管人，转交后能查到新的责任人。 / During a role change, both parties check the dataset and successor and verify the new owner after transfer. ｜角色：当前数据集负责人、租户管理员
+- `RF-EXP-PUBLIC` 发布前，负责人按匿名访客视角查看公开页，核对外部读者能看什么、能否导出。 / Before release the owner previews the public page as a guest and checks visibility and export rights. ｜角色：管理者从匿名视角核对即将公开的内容；生产环境面向允许匿名访问的外部消费者。
+- `RF-AUD-LOG` 合作方报告下载被拒，管理员按时间对照数据集操作和外部访问记录，查明授权是否变过。 / After a partner reports a denied download, an administrator compares dataset changes with external access events to check for grant changes. ｜角色：具备当前数据集读权限的管理员、负责人与审核人员。
 ### VER 数据集版本 · 2 项操作
-- `RF-EXP-API` 作为「计划用代码拉取数据集的算法与数据工程师。」，在「下游服务想按固定版本分页读取，需要先确认参数和匿名或成员身份下能读什么。」场景下，执行「查看 SDK / HTTP 读取示例并模拟一次 API 分页读取」，以达成「提供与当前范围同步的只读代码示例（复制代码不产生调用记录），并提供零外联的样例读取体验，同时明确真实线上 API 合同尚未联调。」 ｜角色：计划用代码拉取数据集的算法与数据工程师。
-- `RF-EXP-PUBLIC` 作为「管理者从匿名视角核对即将公开的内容；生产环境面向允许匿名访问的外部消费者。」，在「发布人要检查外部同事打开数据集时是否会看到草稿或内部任务。」场景下，执行「预览公开数据集匿名页面与公开导出」，以达成「严格隔离草稿与内部资产，仅展示最新发布版本的数据卡、子集摘要与允许的公开导出入口。」 ｜角色：管理者从匿名视角核对即将公开的内容；生产环境面向允许匿名访问的外部消费者。
+- `RF-EXP-API` 开发者对照 SDK 和 HTTP 示例，模拟读取第一页，再用游标接着取下一页。 / A developer checks the SDK and HTTP examples and simulates fetching a second page with the first page’s cursor. ｜角色：计划用代码拉取数据集的算法与数据工程师。
+- `RF-EXP-PUBLIC` 发布前，负责人按匿名访客视角查看公开页，核对外部读者能看什么、能否导出。 / Before release the owner previews the public page as a guest and checks visibility and export rights. ｜角色：管理者从匿名视角核对即将公开的内容；生产环境面向允许匿名访问的外部消费者。
 ### ITEM 样本与修订 · 1 项操作
-- `RF-EXP-EXPORT` 作为「具备数据集版本与下载权限的所有角色（公开导出面向可访问已发布公开集的读者）。」，在「训练同事要收到确定范围内的 COCO 文件和必要原图，能核对漏打包的资源。」场景下，执行「配置范围与格式并生成下载受控导出包」，以达成「按固定范围与所选格式真实生成可被独立客户端读取的 ZIP 导出包，自动记录导出任务并在缺少原件时如实输出 `assets/missing.json` 而非伪装全包成功。」 ｜角色：具备数据集版本与下载权限的所有角色（公开导出面向可访问已发布公开集的读者）。
+- `RF-EXP-EXPORT` 训练组需要 COCO 标注和原图，交付人按授权范围打包，核对缺件清单再交付。 / The sender packages authorized COCO labels and images for training and checks the missing-file list before handoff. ｜角色：具备数据集版本与下载权限的所有角色（公开导出面向可访问已发布公开集的读者）。
 ### RES 资源引用 · 1 项操作
-- `RF-EXP-EXPORT` 作为「具备数据集版本与下载权限的所有角色（公开导出面向可访问已发布公开集的读者）。」，在「训练同事要收到确定范围内的 COCO 文件和必要原图，能核对漏打包的资源。」场景下，执行「配置范围与格式并生成下载受控导出包」，以达成「按固定范围与所选格式真实生成可被独立客户端读取的 ZIP 导出包，自动记录导出任务并在缺少原件时如实输出 `assets/missing.json` 而非伪装全包成功。」 ｜角色：具备数据集版本与下载权限的所有角色（公开导出面向可访问已发布公开集的读者）。
+- `RF-EXP-EXPORT` 训练组需要 COCO 标注和原图，交付人按授权范围打包，核对缺件清单再交付。 / The sender packages authorized COCO labels and images for training and checks the missing-file list before handoff. ｜角色：具备数据集版本与下载权限的所有角色（公开导出面向可访问已发布公开集的读者）。

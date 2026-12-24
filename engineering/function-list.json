@@ -3,6 +3,8 @@
   "items": [
     {
       "id": "F01",
+      "story": "上传大文件时断了网，采集员只需补传失败的部分。",
+      "storyEn": "After a network interruption, the collector resends only failed parts.",
       "name": "浏览器分片直传",
       "route": "importFlow",
       "phase": 1,
@@ -15,6 +17,8 @@
     },
     {
       "id": "F02",
+      "story": "每天夜里交件，开发者用回执找出次日要补传的文件。",
+      "storyEn": "A developer checks overnight receipts for files to resend.",
       "name": "Tars CLI / SDK / OpenAPI 批量上传",
       "route": "importFlow?screen=program",
       "phase": 1,
@@ -27,6 +31,8 @@
     },
     {
       "id": "F03",
+      "story": "数据已经在客户侧，导入人按来源找回这一版原件。",
+      "storyEn": "The importer locates the right revision in customer storage.",
       "name": "对象存储原位接入与 Hugging Face 导入",
       "route": "importFlow?screen=storage",
       "phase": 1,
@@ -39,6 +45,8 @@
     },
     {
       "id": "F04",
+      "story": "客服录音和转写分开交付，导入人要把同一通电话配在一起。",
+      "storyEn": "An importer reunites each call with its separately delivered transcript.",
       "name": "视觉与客服语音多文件配对",
       "route": "importFlow",
       "phase": 1,
@@ -51,6 +59,8 @@
     },
     {
       "id": "F06",
+      "story": "运营只取当月工单，先核对命中量再入库。",
+      "storyEn": "Operations checks the monthly ticket count before import.",
       "name": "SQL 数据库与数仓只读查询导入",
       "route": "importFlow?screen=datalake",
       "phase": 2,
@@ -63,6 +73,8 @@
     },
     {
       "id": "F07",
+      "story": "复核人需要两路画面时间一致，也要拦下带身份信息的影像。",
+      "storyEn": "Reviewers need synchronized views and must exclude identifiable scans.",
       "name": "LeRobot 同步组与脱敏 CT 序列接入",
       "route": "importFlow?dataset=ds_embodied_episodes",
       "phase": 1,
@@ -75,6 +87,8 @@
     },
     {
       "id": "F08",
+      "story": "设备重复发来通知，采集组仍只收一份连续帧。",
+      "storyEn": "Repeat notifications should yield one frame sequence for the collection team.",
       "name": "MCAP / ROS2 流式解包与桶 Webhook 增量入库",
       "route": "importFlow",
       "phase": 3,
@@ -87,6 +101,8 @@
     },
     {
       "id": "F09",
+      "story": "同名图集很多，项目成员凭场景和来源认准上次使用的那版。",
+      "storyEn": "A teammate distinguishes similar datasets by scene, source and release.",
       "name": "数据集目录、行业导览与数据集卡",
       "route": "catalog",
       "phase": 1,
@@ -99,6 +115,8 @@
     },
     {
       "id": "F10",
+      "story": "图像和录音共用项目，管理员给它们各配合适的字段和预览方式。",
+      "storyEn": "An owner chooses separate fields and previews for images and audio in one project.",
       "name": "子集独立 Schema 与展示布局",
       "route": "overview?panel=editSubset",
       "phase": 1,
@@ -111,6 +129,8 @@
     },
     {
       "id": "F11",
+      "story": "再加一批样本时，训练负责人想留住原来的独立测试集。",
+      "storyEn": "A training lead keeps the holdout intact as new samples arrive.",
       "name": "自动划分训练集、验证集和测试集",
       "route": "allocation?dataset=ds_road_202611&version=V1.1&subset=day&split=all",
       "phase": 1,
@@ -123,6 +143,8 @@
     },
     {
       "id": "F12",
+      "story": "下游要复跑实验，发布人先说明两版差在哪。",
+      "storyEn": "A publisher identifies version changes before another team reruns an experiment.",
       "name": "不可变发布版本与版本 Diff",
       "route": "overview?panel=versionDiff",
       "phase": 1,
@@ -135,6 +157,8 @@
     },
     {
       "id": "F13",
+      "story": "合作结束，管理员核对还有谁能读这些资料，再决定是否回收。",
+      "storyEn": "At project close the administrator checks remaining readers before retiring data.",
       "name": "权限、分享、公开页与回收站",
       "route": "overview?panel=share",
       "phase": 1,
@@ -147,6 +171,8 @@
     },
     {
       "id": "F14",
+      "story": "交件人要一次给文件，定时任务却要分批读同一版。",
+      "storyEn": "A sender needs a package while a scheduled job reads that release in pages.",
       "name": "受控数据包导出与分页 API",
       "route": "export",
       "phase": 1,
@@ -159,6 +185,8 @@
     },
     {
       "id": "F15",
+      "story": "外部读取失败，审计员按时间查调用和权限改动。",
+      "storyEn": "An auditor traces a failed external read to access events and grant changes.",
       "name": "全链路操作审计与外部访问日志",
       "route": "settings?tab=audit",
       "phase": 1,
@@ -171,6 +199,8 @@
     },
     {
       "id": "F16",
+      "story": "抽检员要看原始文字，可以收起计算结果，再展开截断的单元格。",
+      "storyEn": "A reviewer hides computed values to inspect truncated source text.",
       "name": "零认知表格、画廊与派生列",
       "route": "browse",
       "phase": 1,
@@ -183,6 +213,8 @@
     },
     {
       "id": "F17",
+      "story": "质检员只抽夜间低分样本，抽样也要覆盖后面的页。",
+      "storyEn": "A reviewer samples low-scoring night scenes across all pages.",
       "name": "组合筛选、排序、随机抽样与 Slice",
       "route": "browse?panel=filter",
       "phase": 1,
@@ -195,6 +227,8 @@
     },
     {
       "id": "F18",
+      "story": "怀疑标错机位，复核人并排看原图和标注。",
+      "storyEn": "A reviewer checks an apparent camera mismatch against the original image.",
       "name": "多模态联动样本查看器",
       "route": "browse?dataset=ds_road_202611&subset=day&panel=detail&sample=road_000001",
       "phase": 1,
@@ -207,6 +241,8 @@
     },
     {
       "id": "F19",
+      "story": "录音组只想查静音问题，检查后要能找到每条异常。",
+      "storyEn": "The audio team checks silence and traces each finding to a recording.",
       "name": "自选规则数据质量检测",
       "route": "e_analysis?section=quality",
       "phase": 1,
@@ -219,6 +255,8 @@
     },
     {
       "id": "F20",
+      "story": "工程师回看机器人松爪时刻，影像复核人则要看清指定切片。",
+      "storyEn": "Engineers locate a gripper release while imaging reviewers inspect a specific slice.",
       "name": "双臂 Episode 同步查看与 CT 阅片",
       "route": "browse?dataset=ds_embodied_episodes&subset=episodes&panel=detail&sample=episodes_0001",
       "phase": 2,
@@ -231,6 +269,8 @@
     },
     {
       "id": "F21",
+      "story": "同一张图被缩小后又交了一遍，策展人复查相似组再决定保留哪张。",
+      "storyEn": "A curator checks resized duplicates before choosing a copy to retain.",
       "name": "精确哈希与近似内容去重",
       "route": "e_analysis?section=duplicate",
       "phase": 1,
@@ -243,6 +283,8 @@
     },
     {
       "id": "F22",
+      "story": "多轮检索都用同一批图，工程师建一次索引供后续复用。",
+      "storyEn": "An engineer indexes an image batch once for repeated searches.",
       "name": "Embedding 向量索引与二维投影",
       "route": "e_canvas",
       "phase": 1,
@@ -255,6 +297,8 @@
     },
     {
       "id": "F23",
+      "story": "图片没有天气标签，复核人拿雨天照片找同类场景。",
+      "storyEn": "A reviewer retrieves rainy scenes by example when weather tags are missing.",
       "name": "跨模态语义检索与找相似",
       "route": "browse",
       "phase": 1,
@@ -267,6 +311,8 @@
     },
     {
       "id": "F24",
+      "story": "发现一簇离群点，策展人圈出后回原图核实。",
+      "storyEn": "A curator inspects the originals behind a cluster of outliers.",
       "name": "二维语义画布与框选复核",
       "route": "e_canvas",
       "phase": 1,
@@ -279,6 +325,8 @@
     },
     {
       "id": "F25",
+      "story": "质检员怀疑字幕错位，要找到对应的声音片段。",
+      "storyEn": "A reviewer checks the audio behind a suspect subtitle.",
       "name": "跨模态图文 / 音文一致性检查",
       "route": "e_analysis?section=consistency",
       "phase": 2,
@@ -291,6 +339,8 @@
     },
     {
       "id": "F26",
+      "story": "类别改名后，标注负责人仍要解释历史任务用的旧定义。",
+      "storyEn": "A labeling lead traces earlier definitions after a class rename.",
       "name": "本体版本与子集默认绑定",
       "route": "ontology",
       "phase": 1,
@@ -303,6 +353,8 @@
     },
     {
       "id": "F27",
+      "story": "选型时工程师把同一条素材交给候选服务，看看实际能返回什么。",
+      "storyEn": "An engineer compares responses to one input across candidate services.",
       "name": "模型目录与单条试用台",
       "route": "studio",
       "phase": 1,
@@ -315,6 +367,8 @@
     },
     {
       "id": "F28",
+      "story": "团队已有推理服务，负责人接入后要让标注员按不同任务试跑。",
+      "storyEn": "A lead connects an existing service so labelers can try it on different tasks.",
       "name": "商业 API 与客户已有推理端点",
       "route": "studio",
       "phase": 1,
@@ -328,6 +382,8 @@
     },
     {
       "id": "F29",
+      "story": "标注员要对照新预测和人工真值，不能把两份结果写到一起。",
+      "storyEn": "A labeler needs separate predictions and human references for comparison.",
       "name": "预标注三层 Schema 与独立修订层",
       "route": "studio",
       "phase": 1,
@@ -340,6 +396,8 @@
     },
     {
       "id": "F30",
+      "story": "客服组要从工单中抽取指定信息，先用一条记录检查缺项。",
+      "storyEn": "The support team tests extraction on one ticket to catch missing fields.",
       "name": "可视化自定义 JSON Schema 抽取",
       "route": "studio",
       "phase": 2,
@@ -352,6 +410,8 @@
     },
     {
       "id": "F31",
+      "story": "推理请求增加，部署人核对用哪版权重、需要几个副本。",
+      "storyEn": "An operator checks weights and replica needs as traffic grows.",
       "name": "平台托管 GPU 部署与副本配置",
       "route": "studio",
       "phase": 3,
@@ -364,6 +424,8 @@
     },
     {
       "id": "F32",
+      "story": "下周还要标同类图片，负责人想复用已经试过的方案。",
+      "storyEn": "The lead reuses a tested setup for the next batch of images.",
       "name": "批量预标注试跑与方案复用",
       "route": "browse?panel=preannotate",
       "phase": 1,
@@ -376,6 +438,8 @@
     },
     {
       "id": "F33",
+      "story": "全量检查前，策展人要知道回答能否用、预算够不够。",
+      "storyEn": "A curator checks answer quality and budget before a full run.",
       "name": "决策模型批量策展与试跑算账",
       "route": "browse",
       "phase": 1,
@@ -388,6 +452,8 @@
     },
     {
       "id": "F34",
+      "story": "一张图可能有多个框，负责人既要知道框数也要知道覆盖多少图片。",
+      "storyEn": "The lead checks both box count and image coverage.",
       "name": "标注统计与属性下钻",
       "route": "preannotations?dataset=ds_road_202611",
       "phase": 1,
@@ -400,6 +466,8 @@
     },
     {
       "id": "F35",
+      "story": "审核员接着看上次未定的回答，已经确认的无需再处理。",
+      "storyEn": "A reviewer resumes unresolved answers and leaves confirmed ones intact.",
       "name": "拿不准样本连续人工复核",
       "route": "e_saved",
       "phase": 1,
@@ -412,6 +480,8 @@
     },
     {
       "id": "F36",
+      "story": "派生列数值有变，分析员要追到写入它的那次运行。",
+      "storyEn": "An analyst identifies the run that wrote a changed derived value.",
       "name": "全局处理与探索运行记录",
       "route": "e_saved",
       "phase": 1,
@@ -424,6 +494,8 @@
     },
     {
       "id": "F41",
+      "story": "评测人从分数回到原图或录音，找出错框或错字。",
+      "storyEn": "An evaluator traces a score back to a misplaced box or transcription error.",
       "name": "预测与真值定量评估",
       "route": "e_eval?dataset=ds_road_202611",
       "phase": 1,
@@ -436,6 +508,8 @@
     },
     {
       "id": "F42",
+      "story": "没有真值时，审核人用模型分歧排出优先复核的样本。",
+      "storyEn": "Without references, a reviewer uses model disagreement to prioritize checks.",
       "name": "多模型比较与无真值难例挖掘",
       "route": "e_tasks",
       "phase": 1,
@@ -448,6 +522,8 @@
     },
     {
       "id": "F43",
+      "story": "精标回件到了，验收人要把框对回送出的原图。",
+      "storyEn": "A reviewer matches returned boxes to the images originally sent out.",
       "name": "精标平台与训练集群交接回流",
       "route": "browse?dataset=ds_road_202611",
       "phase": 1,
@@ -460,6 +536,8 @@
     },
     {
       "id": "F44",
+      "story": "代理虽然完成任务，评测人还要查过程有没有越过限制。",
+      "storyEn": "An evaluator checks the steps of a successful agent run for violations.",
       "name": "Agent 沙箱评测与多步轨迹挖掘",
       "route": "e_tasks?dataset=ds_cs_202610",
       "phase": 3,
@@ -472,6 +550,8 @@
     },
     {
       "id": "F45",
+      "story": "换数据后得分下降，发布人要知道是否达到了准入要求。",
+      "storyEn": "A publisher checks whether a score drop after a data change blocks release.",
       "name": "Dataset CI Webhook 回归门禁",
       "route": "e_tasks",
       "phase": 3,
@@ -484,6 +564,8 @@
     },
     {
       "id": "F46",
+      "story": "内网管理员在部门自己的目录试写，读回确认权限和内容都正确。",
+      "storyEn": "An administrator verifies departmental access and bytes with a test write and readback.",
       "name": "客户自有内网存储网关",
       "route": "storage",
       "phase": 1,
@@ -496,6 +578,8 @@
     },
     {
       "id": "F47",
+      "story": "现场不能连公网，交付人核对离线镜像来源后才安装。",
+      "storyEn": "At a disconnected site, the installer verifies the offline image before use.",
       "name": "数据不出域熔断与离线镜像交付",
       "route": "settings?screen=delivery",
       "phase": 2,
@@ -508,6 +592,8 @@
     },
     {
       "id": "F48",
+      "story": "新人用企业账号报到，管理员还得核对在哪个空间担任什么角色。",
+      "storyEn": "After corporate sign-in, the administrator checks the new member’s workspace and role.",
       "name": "企业单点登录与工作空间访问",
       "route": "settings?tab=security",
       "phase": 1,

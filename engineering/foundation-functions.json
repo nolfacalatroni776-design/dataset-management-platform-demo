@@ -1,6 +1,8 @@
 [
   {
     "id": "BASE-CAP",
+    "story": "工程师要找能画框的服务，按任务核对专用模型和通用模型的匹配依据。",
+    "storyEn": "An engineer checks why a specialized or general model qualifies for detection.",
     "name": "行业标准模型分类与自动匹配",
     "route": "studio",
     "objects": [
@@ -15,6 +17,8 @@
   },
   {
     "id": "BASE-DRIVER",
+    "story": "接口能连通却返回错格式，标注负责人要在试跑时发现问题。",
+    "storyEn": "A labeling lead checks response format even after a connection passes.",
     "name": "模型自动适配与连接检查",
     "route": "integrations?screen=models",
     "objects": [
@@ -30,6 +34,8 @@
   },
   {
     "id": "BASE-ENGINE",
+    "story": "限流打断了推理，值班人从回执查出还要重试哪些输入。",
+    "storyEn": "After rate limiting, an operator identifies inputs that need retry from the receipts.",
     "name": "六步推理与幂等结算",
     "route": "studio",
     "objects": [
@@ -46,6 +52,8 @@
   },
   {
     "id": "BASE-REGION",
+    "story": "客户只准在指定区域推理。管理员对照实际提供方和服务区域，排除不合适的端点。",
+    "storyEn": "A customer restricts inference to one region. The administrator checks the actual provider and service location to rule out unsuitable endpoints.",
     "name": "服务提供来源与部署区域",
     "route": "studio",
     "objects": [
@@ -60,6 +68,8 @@
   },
   {
     "id": "BASE-TIER",
+    "story": "同一任务有多个可选模型，负责人对照试跑质量和费用，判断哪一个符合本批预算。",
+    "storyEn": "The lead compares trial quality and cost across models for one task to find an option within budget.",
     "name": "模型档位与单价",
     "route": "studio",
     "objects": [
@@ -74,6 +84,8 @@
   },
   {
     "id": "BASE-QUOTE",
+    "story": "名单扩大后，提交人按实际样本量重新核对估价，确认费用由谁承担。",
+    "storyEn": "After expanding the selection, the submitter rechecks the estimate against the actual sample count and verifies who pays.",
     "name": "试跑确认与记账",
     "route": "preannotations",
     "objects": [
@@ -88,6 +100,8 @@
   },
   {
     "id": "BASE-AUTH",
+    "story": "新同事用受邀账号登录，要确认自己进的是获准加入的项目空间。",
+    "storyEn": "A new teammate signs in with the invited account and checks that the intended workspace is available.",
     "name": "登录与注册",
     "route": "auth",
     "objects": [
@@ -102,6 +116,8 @@
   },
   {
     "id": "BASE-ENROLL",
+    "story": "新同事注册后要加入项目，老同事忘了密码则找回原账号。",
+    "storyEn": "A new hire joins a workspace after registration while a returning member recovers the original account.",
     "name": "注册与凭据恢复",
     "route": "auth",
     "objects": [
@@ -116,6 +132,8 @@
   },
   {
     "id": "BASE-ACCOUNT",
+    "story": "项目成员在两个部门任职，切换身份后要看清各自有权读取的资料。",
+    "storyEn": "A member working across departments checks which data each identity can read.",
     "name": "切换身份",
     "route": "profile",
     "objects": [
@@ -130,6 +148,8 @@
   },
   {
     "id": "BASE-FILE",
+    "story": "客户收到两份同名包，交付人按下载记录查回各自的版本和运行。",
+    "storyEn": "A sender traces two identically named downloads to their versions and runs.",
     "name": "导出中心与审计",
     "route": "exports",
     "objects": [
@@ -145,6 +165,8 @@
   },
   {
     "id": "BASE-MEM",
+    "story": "负责人离职前，管理员检查剩余席位，确认仍有人能管理空间。",
+    "storyEn": "Before an owner leaves, the administrator checks seat availability and management coverage.",
     "name": "成员与席位",
     "route": "settings",
     "objects": [
@@ -159,6 +181,8 @@
   },
   {
     "id": "BASE-INV",
+    "story": "受邀人有两个邮箱，要认准收到邀请的账号并在过期前处理。",
+    "storyEn": "Someone with two email addresses checks which account was invited before the invitation expires.",
     "name": "邀请处理",
     "route": "settings",
     "objects": [
@@ -173,6 +197,8 @@
   },
   {
     "id": "BASE-ROLE",
+    "story": "外部人员只看结果，管理员按可授范围选角色。",
+    "storyEn": "An administrator selects a permitted role for a reviewer who only needs results.",
     "name": "空间角色权限",
     "route": "settings?tab=members",
     "objects": [
@@ -187,6 +213,8 @@
   },
   {
     "id": "BASE-BILL",
+    "story": "扩充项目组之前，负责人检查本期容量和预算，内网部署还要核对授权。",
+    "storyEn": "Before expanding the team, the lead checks current capacity, budget or local license limits.",
     "name": "用量与授权",
     "route": "settings",
     "objects": [
@@ -201,6 +229,8 @@
   },
   {
     "id": "BASE-ORG",
+    "story": "同事调到另一部门，管理员按组织身份追查授权变更记录。",
+    "storyEn": "After a transfer, the administrator checks access changes against the member’s organization identity.",
     "name": "组织治理",
     "route": "settings",
     "objects": [
@@ -215,6 +245,8 @@
   },
   {
     "id": "BASE-PROFILE",
+    "story": "工作邮箱变更后，成员自行更新联系方式，核对登录凭据。",
+    "storyEn": "After an email change, the member updates contact details and checks credentials.",
     "name": "个人资料",
     "route": "profile",
     "objects": [
@@ -229,6 +261,8 @@
   },
   {
     "id": "BASE-DEVICE",
+    "story": "电脑丢失，成员在对应空间撤掉这台设备的授权，保留其他设备。",
+    "storyEn": "A member revokes a lost laptop in the affected workspace while keeping other devices connected.",
     "name": "已授权设备",
     "route": "profile?area=devices",
     "objects": [
@@ -243,6 +277,8 @@
   },
   {
     "id": "BASE-API-ACCESS",
+    "story": "夜间任务要持续运行，Owner 在可授范围内给它独立的应用身份，避免依赖个人登录。",
+    "storyEn": "An Owner grants an overnight job a scoped application identity independent of personal sign-in.",
     "name": "应用 API 访问",
     "route": "integrations?screen=access",
     "objects": [
@@ -259,6 +295,8 @@
   },
   {
     "id": "BASE-NOTICE",
+    "story": "成员清理未读消息时，需要认出仍待接受的邀请。",
+    "storyEn": "A member clearing unread notices can identify invitations still awaiting a decision.",
     "name": "站内消息",
     "route": "notifications",
     "objects": [
@@ -273,6 +311,8 @@
   },
   {
     "id": "BASE-CANON",
+    "story": "两个服务的框格式不同，评测人需要按同一结构比对同一个目标。",
+    "storyEn": "Reviewers need a common representation to compare the same object across providers.",
     "name": "标准外壳与原子体",
     "route": "studio",
     "objects": [
@@ -287,6 +327,8 @@
   },
   {
     "id": "BASE-DEFENSE",
+    "story": "少数响应的 JSON 损坏，质检员要分开查看异常和仍能使用的回答。",
+    "storyEn": "A reviewer separates malformed JSON from usable answers in the same batch.",
     "name": "受限输出与降级",
     "route": "studio",
     "objects": [
@@ -301,6 +343,8 @@
   },
   {
     "id": "BASE-AUDIT",
+    "story": "回查一条预测，标注员能辨认哪些内容被接受、哪些经修复、哪些只能参考。",
+    "storyEn": "A labeler checks which results were accepted, repaired or retained for reference only.",
     "name": "解析审计",
     "route": "preannotations",
     "objects": [
