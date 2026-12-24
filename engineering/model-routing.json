@@ -1,1154 +1,561 @@
 {
-  "plans": [
-    [
-      "Free 免费体验",
-      "$0/月",
-      "2 席位",
-      "10 GB",
-      "1,000 点 · 一次赠送",
-      "1 个 BYOS 桶"
-    ],
-    [
-      "Team 团队版",
-      "$299/月",
-      "10 席位 · 额外席位按合同",
-      "500 GB",
-      "100,000 点/月",
-      "无限 BYOS · BYOK"
-    ],
-    [
-      "Growth 成长版",
-      "$999/月",
-      "30 席位",
-      "2 TB",
-      "400,000 点/月",
-      "增购 85 折 · 对公与授信账期"
-    ],
-    [
-      "Enterprise 私有化专版",
-      "年度 License 定制",
-      "按授权席位",
-      "客户自有存储池",
-      "年度授权，不计点数",
-      "行业模块包"
-    ]
-  ],
+  "plans": [],
   "drivers": [
-    "openai-chat-v1",
-    "native-multimodal-v1",
-    "embedding-batch-v1",
-    "async-job-poll-v1",
-    "vision-serverless-v1",
-    "custom-http-adapter-v1"
+    "ultralytics-python-8.4.0",
+    "openai-responses-strict",
+    "deepgram-listen-v1",
+    "fal-sam3-image",
+    "paraformer-file-v2",
+    "gemini-embed-content-v1beta",
+    "siglip2-forward",
+    "jina-rerank-v1"
   ],
   "models": [
     {
-      "id": "dino-x-pro",
-      "provider": "AWS",
-      "deployZone": "亚太 (APAC)",
-      "serviceOrigin": "AWS · AP-Southeast (Singapore)",
-      "phase": 1,
-      "tier": "🏆 旗舰精度",
-      "unit": "张",
-      "rate": 15,
-      "driver": "vision-serverless-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "目标检测"
+      "id": "yolo26s.pt",
+      "modelId": "yolo26s.pt",
+      "provider": "Ultralytics",
+      "protocol": "Python · ultralytics==8.4.0",
+      "driver": "ultralytics-python-8.4.0",
+      "serviceOrigin": "Ultralytics · On-Prem VPC",
+      "deployZone": "客户内网",
+      "taskCapabilities": [
+        {
+          "task": "目标检测",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "box_2d"
+          ],
+          "tasks": [
+            "image-detection"
+          ]
+        }
       ],
-      "input_modalities": [
-        "image"
-      ],
-      "output_primitives": [
-        "box_2d"
-      ],
-      "traits": [
-        "开放词表"
+      "capabilityMeta": {
+        "label_set": [
+          "person",
+          "bicycle",
+          "car",
+          "motorcycle",
+          "airplane",
+          "bus",
+          "train",
+          "truck",
+          "boat",
+          "traffic_light",
+          "fire_hydrant",
+          "stop_sign",
+          "parking_meter",
+          "bench",
+          "bird",
+          "cat",
+          "dog",
+          "horse",
+          "sheep",
+          "cow",
+          "elephant",
+          "bear",
+          "zebra",
+          "giraffe",
+          "backpack",
+          "umbrella",
+          "handbag",
+          "tie",
+          "suitcase",
+          "frisbee",
+          "skis",
+          "snowboard",
+          "sports_ball",
+          "kite",
+          "baseball_bat",
+          "baseball_glove",
+          "skateboard",
+          "surfboard",
+          "tennis_racket",
+          "bottle",
+          "wine_glass",
+          "cup",
+          "fork",
+          "knife",
+          "spoon",
+          "bowl",
+          "banana",
+          "apple",
+          "sandwich",
+          "orange",
+          "broccoli",
+          "carrot",
+          "hot_dog",
+          "pizza",
+          "donut",
+          "cake",
+          "chair",
+          "couch",
+          "potted_plant",
+          "bed",
+          "dining_table",
+          "toilet",
+          "tv",
+          "laptop",
+          "mouse",
+          "remote",
+          "keyboard",
+          "cell_phone",
+          "microwave",
+          "oven",
+          "toaster",
+          "sink",
+          "refrigerator",
+          "book",
+          "clock",
+          "vase",
+          "scissors",
+          "teddy_bear",
+          "hair_drier",
+          "toothbrush"
+        ],
+        "label_set_source": {
+          "zh": "COCO 80 类",
+          "en": "COCO 80"
+        },
+        "suitable_for": {
+          "zh": "只识别固定类别，需自行部署权重。",
+          "en": "Fixed labels. Deploy weights locally."
+        }
+      },
+      "tasks": [
+        "image-detection"
       ]
     },
     {
-      "id": "sam-3.1",
-      "provider": "AWS",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "AWS · US-East (Virginia)",
-      "phase": 1,
-      "tier": "🏆 旗舰精度",
-      "unit": "张",
-      "rate": 20,
-      "driver": "async-job-poll-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "图像/视频分割",
-        "目标检测"
+      "id": "yolo26s-seg.pt",
+      "modelId": "yolo26s-seg.pt",
+      "provider": "Ultralytics",
+      "protocol": "Python · ultralytics==8.4.0",
+      "driver": "ultralytics-python-8.4.0",
+      "serviceOrigin": "Ultralytics · On-Prem VPC",
+      "deployZone": "客户内网",
+      "taskCapabilities": [
+        {
+          "task": "图像/视频分割",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "polygon_mask"
+          ],
+          "tasks": [
+            "image-segmentation"
+          ]
+        }
       ],
-      "input_modalities": [
-        "image",
-        "video"
-      ],
-      "output_primitives": [
-        "polygon_mask",
-        "box_2d"
-      ],
-      "traits": [
-        "开放词表",
-        "异步轮询"
-      ]
-    },
-    {
-      "id": "yolo26-l",
-      "provider": "AWS",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "AWS · US-East (Virginia)",
-      "phase": 1,
-      "tier": "⚖️ 均衡主力",
-      "unit": "张",
-      "rate": 10,
-      "driver": "vision-serverless-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "目标检测"
-      ],
-      "input_modalities": [
-        "image"
-      ],
-      "output_primitives": [
-        "box_2d"
-      ],
-      "traits": []
-    },
-    {
-      "id": "gemini-embedding-2",
-      "provider": "Google Cloud",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "Google Cloud · US-Central (Iowa)",
-      "phase": 1,
-      "tier": "🏆 旗舰精度",
-      "unit": "张图或 5K 字",
-      "rate": 1,
-      "driver": "embedding-batch-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "向量表征 (Embedding)"
-      ],
-      "input_modalities": [
-        "text"
-      ],
-      "output_primitives": [
-        "vector"
-      ],
-      "traits": [
-        "文本向量"
-      ]
-    },
-    {
-      "id": "qwen3-embedding-8b",
-      "provider": "AWS",
-      "deployZone": "亚太 (APAC)",
-      "serviceOrigin": "AWS · AP-Southeast (Singapore)",
-      "phase": 1,
-      "tier": "🏆 旗舰精度",
-      "unit": "张图或 5K 字",
-      "rate": 1,
-      "driver": "embedding-batch-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "向量表征 (Embedding)"
-      ],
-      "input_modalities": [
-        "text"
-      ],
-      "output_primitives": [
-        "vector"
-      ],
-      "traits": [
-        "文本向量"
-      ]
-    },
-    {
-      "id": "jina-embeddings-v4",
-      "provider": "Google Cloud",
-      "deployZone": "欧洲 (EU)",
-      "serviceOrigin": "Google Cloud · EU-Central (Frankfurt)",
-      "phase": 1,
-      "tier": "⚖️ 均衡主力",
-      "unit": "张图或 5K 字",
-      "rate": 1,
-      "driver": "embedding-batch-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "向量表征 (Embedding)"
-      ],
-      "input_modalities": [
-        "text"
-      ],
-      "output_primitives": [
-        "vector"
-      ],
-      "traits": [
-        "文本向量"
-      ]
-    },
-    {
-      "id": "siglip-2-so400m",
-      "provider": "Google Cloud",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "Google Cloud · US-East (Virginia)",
-      "phase": 1,
-      "tier": "⚖️ 均衡主力",
-      "unit": "张图或 5K 字",
-      "rate": 1,
-      "driver": "embedding-batch-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "向量表征 (Embedding)"
-      ],
-      "input_modalities": [
-        "image",
-        "text"
-      ],
-      "output_primitives": [
-        "vector"
-      ],
-      "traits": [
-        "多模态向量",
-        "Apache 2.0"
-      ]
-    },
-    {
-      "id": "qwen3-asr",
-      "provider": "AWS",
-      "deployZone": "亚太 (APAC)",
-      "serviceOrigin": "AWS · AP-Southeast (Singapore)",
-      "phase": 1,
-      "tier": "🏆 旗舰精度",
-      "unit": "分钟",
-      "rate": 2,
-      "driver": "async-job-poll-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "语音识别 (ASR)"
-      ],
-      "input_modalities": [
-        "audio"
-      ],
-      "output_primitives": [
-        "time_segment",
-        "open_text"
-      ],
-      "traits": [
-        "说话人分离",
-        "时间戳",
-        "异步轮询"
-      ]
-    },
-    {
-      "id": "deepgram-nova-3",
-      "provider": "Google Cloud",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "Google Cloud · US-West (Oregon)",
-      "phase": 1,
-      "tier": "🏆 旗舰精度",
-      "unit": "分钟",
-      "rate": 2,
-      "driver": "async-job-poll-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "语音识别 (ASR)"
-      ],
-      "input_modalities": [
-        "audio"
-      ],
-      "output_primitives": [
-        "time_segment",
-        "open_text"
-      ],
-      "traits": [
-        "说话人分离",
-        "时间戳",
-        "异步轮询"
-      ]
-    },
-    {
-      "id": "qwen3.7-plus",
-      "provider": "AWS",
-      "deployZone": "亚太 (APAC)",
-      "serviceOrigin": "AWS · AP-Southeast (Singapore)",
-      "phase": 1,
-      "tier": "⚖️ 均衡主力",
-      "unit": "条",
-      "rate": 3,
-      "driver": "openai-chat-v1",
-      "family": "通用基础大模型",
-      "supported_tasks": [
-        "多模态理解",
-        "文本生成"
-      ],
-      "input_modalities": [
-        "image",
-        "video",
-        "text"
-      ],
-      "output_primitives": [
-        "kv_score",
-        "open_text",
-        "classification"
-      ],
-      "traits": [
-        "结构化输出 (JSON Schema)",
-        "图/视/音多模态输入",
-        "长上下文"
-      ]
-    },
-    {
-      "id": "gemini-4-neon",
-      "provider": "Google Cloud",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "Google Cloud · US-Central (Iowa)",
-      "phase": 1,
-      "tier": "⚖️ 均衡主力",
-      "unit": "条",
-      "rate": 3,
-      "driver": "native-multimodal-v1",
-      "family": "通用基础大模型",
-      "supported_tasks": [
-        "多模态理解",
-        "文本生成"
-      ],
-      "input_modalities": [
-        "image",
-        "video",
-        "audio",
-        "text"
-      ],
-      "output_primitives": [
-        "kv_score",
-        "open_text",
-        "classification"
-      ],
-      "traits": [
-        "结构化输出 (JSON Schema)",
-        "图/视/音多模态输入",
-        "长上下文"
-      ]
-    },
-    {
-      "id": "gpt-6.2-sol",
-      "provider": "AWS",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "AWS · US-East (Virginia)",
-      "phase": 1,
-      "tier": "⚖️ 均衡主力",
-      "unit": "条",
-      "rate": 3,
-      "driver": "openai-chat-v1",
-      "family": "通用基础大模型",
-      "supported_tasks": [
-        "多模态理解",
-        "文本生成"
-      ],
-      "input_modalities": [
-        "image",
-        "video",
-        "text"
-      ],
-      "output_primitives": [
-        "kv_score",
-        "open_text",
-        "classification"
-      ],
-      "traits": [
-        "结构化输出 (JSON Schema)",
-        "图/视/音多模态输入"
-      ]
-    },
-    {
-      "id": "gpt-6.1-sol",
-      "provider": "AWS",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "AWS · US-East (Virginia)",
-      "phase": 1,
-      "tier": "⚖️ 均衡主力",
-      "unit": "条",
-      "rate": 3,
-      "driver": "openai-chat-v1",
-      "family": "通用基础大模型",
-      "supported_tasks": [
-        "多模态理解",
-        "文本生成"
-      ],
-      "input_modalities": [
-        "image",
-        "video",
-        "text"
-      ],
-      "output_primitives": [
-        "kv_score",
-        "open_text",
-        "classification"
-      ],
-      "traits": [
-        "结构化输出 (JSON Schema)",
-        "图/视/音多模态输入",
-        "长上下文"
-      ]
-    },
-    {
-      "id": "claude-opus-5-5",
-      "provider": "AWS",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "AWS · US-East (Virginia)",
-      "phase": 1,
-      "tier": "🏆 旗舰精度",
-      "unit": "条",
-      "rate": 3,
-      "driver": "native-multimodal-v1",
-      "family": "通用基础大模型",
-      "supported_tasks": [
-        "多模态理解",
-        "文本生成"
-      ],
-      "input_modalities": [
-        "image",
-        "video",
-        "text"
-      ],
-      "output_primitives": [
-        "kv_score",
-        "open_text",
-        "classification"
-      ],
-      "traits": [
-        "结构化输出 (JSON Schema)",
-        "图/视/音多模态输入",
-        "长上下文"
-      ]
-    },
-    {
-      "id": "claude-sonnet-5-5",
-      "provider": "AWS",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "AWS · US-East (Virginia)",
-      "phase": 1,
-      "tier": "⚖️ 均衡主力",
-      "unit": "条",
-      "rate": 3,
-      "driver": "native-multimodal-v1",
-      "family": "通用基础大模型",
-      "supported_tasks": [
-        "多模态理解",
-        "文本生成"
-      ],
-      "input_modalities": [
-        "image",
-        "video",
-        "text"
-      ],
-      "output_primitives": [
-        "kv_score",
-        "open_text",
-        "classification"
-      ],
-      "traits": [
-        "结构化输出 (JSON Schema)",
-        "图/视/音多模态输入",
-        "长上下文"
-      ]
-    },
-    {
-      "id": "claude-haiku-5-5",
-      "provider": "AWS",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "AWS · US-East (Virginia)",
-      "phase": 1,
-      "tier": "⚡ 极速经济",
-      "unit": "条",
-      "rate": 3,
-      "driver": "native-multimodal-v1",
-      "family": "通用基础大模型",
-      "supported_tasks": [
-        "多模态理解",
-        "文本生成"
-      ],
-      "input_modalities": [
-        "image",
-        "video",
-        "text"
-      ],
-      "output_primitives": [
-        "kv_score",
-        "open_text",
-        "classification"
-      ],
-      "traits": [
-        "结构化输出 (JSON Schema)",
-        "图/视/音多模态输入",
-        "长上下文"
-      ]
-    },
-    {
-      "id": "gemini-4-carbon",
-      "provider": "Google Cloud",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "Google Cloud · US-Central (Iowa)",
-      "phase": 1,
-      "tier": "🏆 旗舰精度",
-      "unit": "条",
-      "rate": 3,
-      "driver": "native-multimodal-v1",
-      "family": "通用基础大模型",
-      "supported_tasks": [
-        "多模态理解",
-        "文本生成"
-      ],
-      "input_modalities": [
-        "image",
-        "video",
-        "audio",
-        "text"
-      ],
-      "output_primitives": [
-        "kv_score",
-        "open_text",
-        "classification"
-      ],
-      "traits": [
-        "结构化输出 (JSON Schema)",
-        "深度推理",
-        "图/视/音多模态输入",
-        "长上下文"
-      ]
-    },
-    {
-      "id": "gemini-4-argon",
-      "provider": "Google Cloud",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "Google Cloud · US-Central (Iowa)",
-      "phase": 1,
-      "tier": "⚡ 极速经济",
-      "unit": "条",
-      "rate": 3,
-      "driver": "native-multimodal-v1",
-      "family": "通用基础大模型",
-      "supported_tasks": [
-        "多模态理解",
-        "文本生成"
-      ],
-      "input_modalities": [
-        "image",
-        "video",
-        "audio",
-        "text"
-      ],
-      "output_primitives": [
-        "kv_score",
-        "open_text",
-        "classification"
-      ],
-      "traits": [
-        "结构化输出 (JSON Schema)",
-        "图/视/音多模态输入",
-        "长上下文"
+      "capabilityMeta": {
+        "label_set": [
+          "person",
+          "bicycle",
+          "car",
+          "motorcycle",
+          "airplane",
+          "bus",
+          "train",
+          "truck",
+          "boat",
+          "traffic_light",
+          "fire_hydrant",
+          "stop_sign",
+          "parking_meter",
+          "bench",
+          "bird",
+          "cat",
+          "dog",
+          "horse",
+          "sheep",
+          "cow",
+          "elephant",
+          "bear",
+          "zebra",
+          "giraffe",
+          "backpack",
+          "umbrella",
+          "handbag",
+          "tie",
+          "suitcase",
+          "frisbee",
+          "skis",
+          "snowboard",
+          "sports_ball",
+          "kite",
+          "baseball_bat",
+          "baseball_glove",
+          "skateboard",
+          "surfboard",
+          "tennis_racket",
+          "bottle",
+          "wine_glass",
+          "cup",
+          "fork",
+          "knife",
+          "spoon",
+          "bowl",
+          "banana",
+          "apple",
+          "sandwich",
+          "orange",
+          "broccoli",
+          "carrot",
+          "hot_dog",
+          "pizza",
+          "donut",
+          "cake",
+          "chair",
+          "couch",
+          "potted_plant",
+          "bed",
+          "dining_table",
+          "toilet",
+          "tv",
+          "laptop",
+          "mouse",
+          "remote",
+          "keyboard",
+          "cell_phone",
+          "microwave",
+          "oven",
+          "toaster",
+          "sink",
+          "refrigerator",
+          "book",
+          "clock",
+          "vase",
+          "scissors",
+          "teddy_bear",
+          "hair_drier",
+          "toothbrush"
+        ],
+        "label_set_source": {
+          "zh": "COCO 80 类",
+          "en": "COCO 80"
+        },
+        "suitable_for": {
+          "zh": "只识别固定类别，需自行部署权重。",
+          "en": "Fixed labels. Deploy weights locally."
+        }
+      },
+      "tasks": [
+        "image-segmentation"
       ]
     },
     {
       "id": "gpt-6-luna",
-      "provider": "AWS",
+      "modelId": "gpt-6-luna",
+      "provider": "OpenAI",
+      "protocol": "Responses",
+      "driver": "openai-responses-strict",
+      "serviceOrigin": "OpenAI · Global",
+      "deployZone": "Global",
+      "taskCapabilities": [
+        {
+          "task": "文本生成",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "classification",
+            "text_span",
+            "kv_score"
+          ],
+          "tasks": [
+            "text-classification",
+            "entity-extraction",
+            "quality-scoring"
+          ]
+        },
+        {
+          "task": "多模态理解",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "classification",
+            "open_text"
+          ],
+          "tasks": [
+            "image-classification",
+            "image-caption"
+          ]
+        }
+      ],
+      "tasks": [
+        "text-classification",
+        "entity-extraction",
+        "quality-scoring",
+        "image-classification",
+        "image-caption"
+      ]
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "modelId": "gpt-6.3-astra",
+      "provider": "OpenAI",
+      "protocol": "Responses",
+      "driver": "openai-responses-strict",
+      "serviceOrigin": "OpenAI · Global",
+      "deployZone": "Global",
+      "taskCapabilities": [
+        {
+          "task": "文本生成",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "kv_score"
+          ],
+          "tasks": [
+            "quality-scoring"
+          ]
+        }
+      ],
+      "tasks": [
+        "quality-scoring"
+      ]
+    },
+    {
+      "id": "nova-3",
+      "modelId": "nova-3",
+      "provider": "Deepgram",
+      "protocol": "Listen v1",
+      "driver": "deepgram-listen-v1",
+      "serviceOrigin": "Deepgram · US",
       "deployZone": "北美 (US)",
-      "serviceOrigin": "AWS · US-East (Virginia)",
-      "phase": 1,
-      "tier": "⚡ 极速经济",
-      "unit": "条",
-      "rate": 1,
-      "driver": "openai-chat-v1",
-      "family": "通用基础大模型",
-      "supported_tasks": [
-        "多模态理解",
-        "文本生成"
+      "taskCapabilities": [
+        {
+          "task": "语音识别 (ASR)",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "time_segment",
+            "open_text"
+          ],
+          "tasks": [
+            "audio-transcription"
+          ]
+        }
       ],
-      "input_modalities": [
-        "image",
-        "video",
-        "text"
-      ],
-      "output_primitives": [
-        "kv_score",
-        "open_text",
-        "classification"
-      ],
-      "traits": [
-        "结构化输出 (JSON Schema)",
-        "图/视/音多模态输入"
+      "capabilityMeta": {
+        "category": "asr",
+        "languages": [
+          "zh-CN",
+          "en",
+          "ja",
+          "es",
+          "fr",
+          "de"
+        ],
+        "diarization": true,
+        "multichannel": true,
+        "hotwords_max": 0
+      },
+      "tasks": [
+        "audio-transcription"
       ]
     },
     {
-      "id": "qwen3.8-omni-flash",
-      "provider": "AWS",
-      "deployZone": "亚太 (APAC)",
-      "serviceOrigin": "AWS · AP-Southeast (Singapore)",
-      "phase": 1,
-      "tier": "⚖️ 均衡主力",
-      "unit": "条",
-      "rate": 3,
-      "driver": "openai-chat-v1",
-      "family": "通用基础大模型",
-      "supported_tasks": [
-        "多模态理解",
-        "文本生成"
+      "id": "yoloe-11l-seg.pt",
+      "modelId": "yoloe-11l-seg.pt",
+      "provider": "Ultralytics",
+      "protocol": "Python · ultralytics==8.4.0",
+      "driver": "ultralytics-python-8.4.0",
+      "serviceOrigin": "Ultralytics · On-Prem VPC",
+      "deployZone": "客户内网",
+      "taskCapabilities": [
+        {
+          "task": "目标检测",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "box_2d"
+          ],
+          "tasks": [
+            "image-detection"
+          ]
+        },
+        {
+          "task": "图像/视频分割",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "polygon_mask"
+          ],
+          "tasks": [
+            "image-segmentation"
+          ]
+        }
       ],
-      "input_modalities": [
-        "image",
-        "video",
-        "text"
-      ],
-      "output_primitives": [
-        "kv_score",
-        "open_text",
-        "classification"
-      ],
-      "traits": [
-        "结构化输出 (JSON Schema)",
-        "图/视/音多模态输入",
-        "长上下文"
+      "capabilityMeta": {
+        "open_vocab": true
+      },
+      "tasks": [
+        "image-detection",
+        "image-segmentation"
       ]
     },
     {
-      "id": "rf-detr-large",
-      "provider": "AWS",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "AWS · US-East (Virginia)",
-      "phase": 1,
-      "tier": "🏆 旗舰精度",
-      "unit": "张",
-      "rate": 15,
-      "driver": "vision-serverless-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "目标检测"
+      "id": "sam-3-image",
+      "modelId": "fal-ai/sam-3/image",
+      "provider": "fal",
+      "protocol": "fal.run",
+      "driver": "fal-sam3-image",
+      "serviceOrigin": "fal · Global",
+      "deployZone": "Global",
+      "taskCapabilities": [
+        {
+          "task": "目标检测",
+          "inputs": [
+            "image"
+          ],
+          "outputs": [
+            "box_2d"
+          ],
+          "tasks": [
+            "image-detection"
+          ]
+        }
       ],
-      "input_modalities": [
-        "image"
-      ],
-      "output_primitives": [
-        "box_2d"
-      ],
-      "traits": [
-        "Apache 2.0"
+      "capabilityMeta": {
+        "open_vocab": true
+      },
+      "tasks": [
+        "image-detection"
       ]
     },
     {
-      "id": "qwen4-max",
-      "provider": "AWS",
-      "deployZone": "亚太 (APAC)",
-      "serviceOrigin": "AWS · AP-Southeast (Singapore)",
-      "phase": 1,
-      "tier": "🏆 旗舰精度",
-      "unit": "千 Token",
-      "rate": 1,
-      "driver": "openai-chat-v1",
-      "family": "通用基础大模型",
-      "supported_tasks": [
-        "文本生成"
-      ],
-      "input_modalities": [
-        "text"
-      ],
-      "output_primitives": [
-        "open_text",
-        "kv_score",
-        "classification"
-      ],
-      "traits": [
-        "结构化输出 (JSON Schema)",
-        "深度推理",
-        "长上下文"
-      ]
-    },
-    {
-      "id": "deepseek-v4-pro",
-      "provider": "AWS",
+      "id": "paraformer-v2",
+      "modelId": "paraformer-v2",
+      "provider": "Alibaba Cloud",
+      "protocol": "DashScope ASR v1",
+      "driver": "paraformer-file-v2",
+      "serviceOrigin": "Alibaba Cloud · CN",
       "deployZone": "中国 (CN)",
-      "serviceOrigin": "AWS · CN-East (Shanghai)",
-      "phase": 1,
-      "tier": "🏆 旗舰精度",
-      "unit": "千 Token",
-      "rate": 1,
-      "driver": "openai-chat-v1",
-      "family": "通用基础大模型",
-      "supported_tasks": [
-        "文本生成"
+      "taskCapabilities": [
+        {
+          "task": "语音识别 (ASR)",
+          "inputs": [
+            "audio"
+          ],
+          "outputs": [
+            "time_segment",
+            "open_text"
+          ],
+          "tasks": [
+            "audio-transcription"
+          ]
+        }
       ],
-      "input_modalities": [
-        "text"
-      ],
-      "output_primitives": [
-        "open_text",
-        "kv_score",
-        "classification"
-      ],
-      "traits": [
-        "结构化输出 (JSON Schema)",
-        "深度推理",
-        "长上下文"
+      "capabilityMeta": {
+        "category": "asr",
+        "languages": [
+          "zh",
+          "en",
+          "yue",
+          "ja",
+          "ko",
+          "de",
+          "fr",
+          "ru"
+        ],
+        "code_switching": true,
+        "diarization": true,
+        "mono_only_diarization": true,
+        "multichannel": true,
+        "hotwords_max": 0
+      },
+      "tasks": [
+        "audio-transcription"
       ]
     },
     {
-      "id": "claude-fable-5-2",
-      "provider": "AWS",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "AWS · US-East (Virginia)",
-      "phase": 1,
-      "tier": "🏆 旗舰精度",
-      "unit": "千 Token",
-      "rate": 1,
-      "driver": "native-multimodal-v1",
-      "family": "通用基础大模型",
-      "supported_tasks": [
-        "文本生成"
+      "id": "gemini-embedding-2",
+      "modelId": "gemini-embedding-2",
+      "provider": "Google",
+      "protocol": "Gemini v1beta",
+      "driver": "gemini-embed-content-v1beta",
+      "serviceOrigin": "Google · Global",
+      "deployZone": "Global",
+      "taskCapabilities": [
+        {
+          "task": "向量表征 (Embedding)",
+          "inputs": [
+            "image",
+            "text"
+          ],
+          "outputs": [
+            "vector"
+          ],
+          "tasks": [
+            "embedding"
+          ]
+        }
       ],
-      "input_modalities": [
-        "text"
-      ],
-      "output_primitives": [
-        "open_text",
-        "kv_score",
-        "classification"
-      ],
-      "traits": [
-        "结构化输出 (JSON Schema)",
-        "深度推理",
-        "长上下文"
+      "tasks": [
+        "embedding"
       ]
     },
     {
-      "id": "gpt-6.2-astra",
-      "provider": "AWS",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "AWS · US-East (Virginia)",
-      "phase": 1,
-      "tier": "🏆 旗舰精度",
-      "unit": "千 Token",
-      "rate": 1,
-      "driver": "openai-chat-v1",
-      "family": "通用基础大模型",
-      "supported_tasks": [
-        "文本生成"
+      "id": "siglip-2-onprem",
+      "modelId": "google/siglip2-so400m-patch14-384",
+      "provider": "Google",
+      "protocol": "Transformers",
+      "driver": "siglip2-forward",
+      "serviceOrigin": "Google · On-Prem VPC",
+      "deployZone": "客户内网",
+      "taskCapabilities": [
+        {
+          "task": "向量表征 (Embedding)",
+          "inputs": [
+            "image",
+            "text"
+          ],
+          "outputs": [
+            "vector"
+          ],
+          "tasks": [
+            "embedding"
+          ]
+        }
       ],
-      "input_modalities": [
-        "text"
-      ],
-      "output_primitives": [
-        "open_text",
-        "kv_score",
-        "classification"
-      ],
-      "traits": [
-        "结构化输出 (JSON Schema)",
-        "深度推理"
+      "tasks": [
+        "embedding"
       ]
-    },
-    {
-      "id": "qwen3-reranker-4b",
-      "provider": "AWS",
-      "deployZone": "亚太 (APAC)",
-      "serviceOrigin": "AWS · AP-Southeast (Singapore)",
-      "phase": 2,
-      "tier": "⚖️ 均衡主力",
-      "unit": "条",
-      "rate": 1,
-      "driver": "embedding-batch-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "重排 (Rerank)"
-      ],
-      "input_modalities": [
-        "text"
-      ],
-      "output_primitives": [
-        "kv_score"
-      ],
-      "traits": []
     },
     {
       "id": "jina-reranker-v3",
-      "provider": "Google Cloud",
-      "deployZone": "欧洲 (EU)",
-      "serviceOrigin": "Google Cloud · EU-Central (Frankfurt)",
-      "phase": 2,
-      "tier": "⚖️ 均衡主力",
-      "unit": "条",
-      "rate": 1,
-      "driver": "embedding-batch-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "重排 (Rerank)"
+      "modelId": "jina-reranker-v3",
+      "provider": "Jina AI",
+      "protocol": "Rerank v1",
+      "driver": "jina-rerank-v1",
+      "serviceOrigin": "Jina AI · Global",
+      "deployZone": "Global",
+      "taskCapabilities": [
+        {
+          "task": "重排 (Rerank)",
+          "inputs": [
+            "text"
+          ],
+          "outputs": [
+            "kv_score"
+          ],
+          "tasks": [
+            "rerank"
+          ]
+        }
       ],
-      "input_modalities": [
-        "text"
-      ],
-      "output_primitives": [
-        "kv_score"
-      ],
-      "traits": []
-    },
-    {
-      "id": "gpu/yolo26-l",
-      "provider": "AWS",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "AWS · US-East (Virginia)",
-      "phase": 3,
-      "tier": "⚖️ 均衡主力",
-      "unit": "",
-      "rate": 0,
-      "driver": "vision-serverless-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "目标检测"
-      ],
-      "input_modalities": [
-        "image"
-      ],
-      "output_primitives": [
-        "box_2d"
-      ],
-      "traits": []
-    },
-    {
-      "id": "gpu/sam-3.1",
-      "provider": "AWS",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "AWS · US-East (Virginia)",
-      "phase": 3,
-      "tier": "🏆 旗舰精度",
-      "unit": "",
-      "rate": 0,
-      "driver": "async-job-poll-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "图像/视频分割",
-        "目标检测"
-      ],
-      "input_modalities": [
-        "image",
-        "video"
-      ],
-      "output_primitives": [
-        "polygon_mask",
-        "box_2d"
-      ],
-      "traits": [
-        "开放词表",
-        "异步轮询"
-      ]
-    },
-    {
-      "id": "gpu/siglip-2",
-      "provider": "AWS",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "AWS · US-East (Virginia)",
-      "phase": 3,
-      "tier": "⚖️ 均衡主力",
-      "unit": "",
-      "rate": 0,
-      "driver": "embedding-batch-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "向量表征 (Embedding)"
-      ],
-      "input_modalities": [
-        "image",
-        "text"
-      ],
-      "output_primitives": [
-        "vector"
-      ],
-      "traits": [
-        "多模态向量",
-        "Apache 2.0"
-      ]
-    },
-    {
-      "id": "gpu/qwen3-asr",
-      "provider": "AWS",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "AWS · US-East (Virginia)",
-      "phase": 3,
-      "tier": "🏆 旗舰精度",
-      "unit": "",
-      "rate": 0,
-      "driver": "async-job-poll-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "语音识别 (ASR)"
-      ],
-      "input_modalities": [
-        "audio"
-      ],
-      "output_primitives": [
-        "time_segment",
-        "open_text"
-      ],
-      "traits": [
-        "说话人分离",
-        "时间戳",
-        "异步轮询"
-      ]
-    },
-    {
-      "id": "sam-3-lite",
-      "provider": "AWS",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "AWS · US-East (Virginia)",
-      "phase": 1,
-      "tier": "⚡ 极速经济",
-      "unit": "张",
-      "rate": 5,
-      "driver": "async-job-poll-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "图像/视频分割"
-      ],
-      "input_modalities": [
-        "image",
-        "video"
-      ],
-      "output_primitives": [
-        "polygon_mask"
-      ],
-      "traits": [
-        "异步轮询"
-      ]
-    },
-    {
-      "id": "yolo26-n",
-      "provider": "Google Cloud",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "Google Cloud · US-East (Virginia)",
-      "phase": 1,
-      "tier": "⚡ 极速经济",
-      "unit": "张",
-      "rate": 2,
-      "driver": "vision-serverless-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "目标检测"
-      ],
-      "input_modalities": [
-        "image"
-      ],
-      "output_primitives": [
-        "box_2d"
-      ],
-      "traits": []
-    },
-    {
-      "id": "rf-detr-seg-small",
-      "provider": "Google Cloud",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "Google Cloud · US-East (Virginia)",
-      "phase": 1,
-      "tier": "⚡ 极速经济",
-      "unit": "张",
-      "rate": 2,
-      "driver": "async-job-poll-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "图像/视频分割"
-      ],
-      "input_modalities": [
-        "image",
-        "video"
-      ],
-      "output_primitives": [
-        "polygon_mask"
-      ],
-      "traits": [
-        "异步轮询",
-        "Apache 2.0"
-      ]
-    },
-    {
-      "id": "rf-detr-nano",
-      "provider": "AWS",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "AWS · US-East (Virginia)",
-      "phase": 1,
-      "tier": "⚡ 极速经济",
-      "unit": "张",
-      "rate": 3,
-      "driver": "vision-serverless-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "目标检测"
-      ],
-      "input_modalities": [
-        "image"
-      ],
-      "output_primitives": [
-        "box_2d"
-      ],
-      "traits": [
-        "Apache 2.0"
-      ]
-    },
-    {
-      "id": "yoloe-v2-l",
-      "provider": "AWS",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "AWS · US-East (Virginia)",
-      "phase": 1,
-      "tier": "⚖️ 均衡主力",
-      "unit": "张",
-      "rate": 5,
-      "driver": "vision-serverless-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "目标检测"
-      ],
-      "input_modalities": [
-        "image"
-      ],
-      "output_primitives": [
-        "box_2d"
-      ],
-      "traits": []
-    },
-    {
-      "id": "deepseek-flash",
-      "provider": "AWS",
-      "deployZone": "亚太 (APAC)",
-      "serviceOrigin": "AWS · AP-Southeast (Singapore)",
-      "phase": 1,
-      "tier": "⚡ 极速经济",
-      "unit": "条",
-      "rate": 1,
-      "driver": "openai-chat-v1",
-      "family": "通用基础大模型",
-      "supported_tasks": [
-        "多模态理解",
-        "文本生成"
-      ],
-      "input_modalities": [
-        "image",
-        "video",
-        "text"
-      ],
-      "output_primitives": [
-        "kv_score",
-        "open_text",
-        "classification"
-      ],
-      "traits": [
-        "结构化输出 (JSON Schema)",
-        "图/视/音多模态输入",
-        "长上下文"
-      ]
-    },
-    {
-      "id": "gemini-3.5-flash-lite",
-      "provider": "Google Cloud",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "Google Cloud · US-Central (Iowa)",
-      "phase": 1,
-      "tier": "⚡ 极速经济",
-      "unit": "条",
-      "rate": 1,
-      "driver": "native-multimodal-v1",
-      "family": "通用基础大模型",
-      "supported_tasks": [
-        "多模态理解",
-        "文本生成"
-      ],
-      "input_modalities": [
-        "image",
-        "video",
-        "audio",
-        "text"
-      ],
-      "output_primitives": [
-        "kv_score",
-        "open_text",
-        "classification"
-      ],
-      "traits": [
-        "结构化输出 (JSON Schema)",
-        "图/视/音多模态输入",
-        "长上下文"
-      ]
-    },
-    {
-      "id": "whisper-large-v3-turbo",
-      "provider": "Google Cloud",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "Google Cloud · US-East (Virginia)",
-      "phase": 1,
-      "tier": "⚡ 极速经济",
-      "unit": "分钟",
-      "rate": 1,
-      "driver": "async-job-poll-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "语音识别 (ASR)"
-      ],
-      "input_modalities": [
-        "audio"
-      ],
-      "output_primitives": [
-        "time_segment",
-        "open_text"
-      ],
-      "traits": [
-        "时间戳",
-        "异步轮询"
-      ]
-    },
-    {
-      "id": "siglip-2-base",
-      "provider": "AWS",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "AWS · US-East (Virginia)",
-      "phase": 1,
-      "tier": "⚡ 极速经济",
-      "unit": "张",
-      "rate": 0.5,
-      "driver": "embedding-batch-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "向量表征 (Embedding)"
-      ],
-      "input_modalities": [
-        "image",
-        "text"
-      ],
-      "output_primitives": [
-        "vector"
-      ],
-      "traits": [
-        "多模态向量",
-        "Apache 2.0"
-      ]
-    },
-    {
-      "id": "qwen3-embedding-0.6b",
-      "provider": "AWS",
-      "deployZone": "北美 (US)",
-      "serviceOrigin": "AWS · US-East (Virginia)",
-      "phase": 1,
-      "tier": "⚡ 极速经济",
-      "unit": "条",
-      "rate": 0.5,
-      "driver": "embedding-batch-v1",
-      "family": "专用任务模型",
-      "supported_tasks": [
-        "向量表征 (Embedding)"
-      ],
-      "input_modalities": [
-        "text"
-      ],
-      "output_primitives": [
-        "vector"
-      ],
-      "traits": [
-        "文本向量"
+      "tasks": [
+        "rerank"
       ]
     }
   ]

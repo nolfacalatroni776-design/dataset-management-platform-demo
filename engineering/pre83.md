@@ -1,12 +1,12 @@
 # 预标注一期研发参考 / Implementation guide
 
-交互条目见 [PRE83-ONTOLOGY](reference.html#PRE83-ONTOLOGY)、[PRE83-PICK](reference.html#PRE83-PICK)、[PRE83-QUEUE](reference.html#PRE83-QUEUE)、[PG83-SCHEME](reference.html#PG83-SCHEME)。场景与业务数据分开，讲解回放不写业务库。
+交互条目见 [PRE83-ONTOLOGY](reference.html#PRE83-ONTOLOGY)、[PRE-TRIAL-01](reference.html#PRE-TRIAL-01)、[PRE83-REASON](reference.html#PRE83-REASON)、[PG83-SCHEME](reference.html#PG83-SCHEME)。历史方案可供回查；执行时重验当前主体权限。Review historical schemes without inheriting their execution rights.
 
 | 对象 / Record | 字段和操作 / Semantics |
 |---|---|
 | `orient.preannotation.schemes.v1` | `id,datasetId,source,archived,versions[].{number,savedAt,config}`。`schemeConfig` 白名单，`saveScheme` 追加，`snapshotScheme` 深拷贝。版本中排除名单、票据和凭证。Append revisions; do not embed credentials or receipts. |
 | `config` | `taskType,inputFields,inputFormat,contract.{roles,output,modelVersion,connectionRevision,adapter,validation},serviceId,versionIds,questionId,mappings,threshold,instruction,examples,execution,reviewRule`。本体任务只接受一个已发布 ID；分类 `contract.output.question` 保存名称和 ID。旧数组只读，迁移先重新选择。One published ID when required; preserve old arrays for reading. |
-| `tars.pre83.* / trial` | 域、空间、数据集、版本、子集隔离。`id,at,actor,split,manifest,config,cost,results`。`quoteKey` 覆盖配置、报价、当前人、输入范围和试跑 ID 集；仅当前窗口 `preview` 可授权。Historical logs never authorize submission. |
+| `trial` | 试跑锁定工作空间、数据集、版本成员、配置修订与操作者。结果只用于确认输入输出，历史记录不能授权新运行。Pin workspace, dataset, version members, configuration revision and actor. Historical trials do not authorize new runs. |
 | `preannotate` | `schemeSnapshot,runConfig,trialId,inputIds,inputRows,manifest,classificationQuestion,ontologySnapshots,integrationConnection,executionAttempts,results[itemId]`。`manifest[].resources[]` 包含 name/type/revision/stamp；缺少原修订记 null，stamp 为本地内容指纹，不作安全校验。Keep frozen members and snapshots with each job. |
 | `tars.pre83.* / review:runId` | 保存条件和人工决定，按成员与预测指纹定位。`valid/empty/invalid/failed` 不被覆写。`hardcaseFixedLists` 另存固定成员、来源、修订键、操作者及条件，复用浏览出口。Review logs never rewrite predictions. Fixed lists retain provenance. |
 
@@ -24,8 +24,8 @@ Restore versions, jobs and membership before reading `hardcaseFixedLists`. Accep
 
 ### 同一运行的重试边界 / Retry within a run
 
-按固定清单和字段读取最新回执。只有明确为超时、限流、暂时不可用的调用或读取失败才可重试；未知原因、输入或权限错误、未处理、合法空和有效缺分均不进入。格式校验错误和映射冲突保留原回执，修正配置并重新试跑后另开运行。取消后恢复也按同一规则；空清单不发起、不记尝试、不占点数。重试前重新校验执行权、连接和余额。多图按字段次执行，按原报价成员去重预留，成员整体有效才结算。保存被重试字段的原回执，按样本更新当前成功数，不改已交接名单或人工结论。
+按冻结名单和目标字段读取最近回执。只重试超时、限流和暂时不可用的失败项，重试前核对执行权限与连接。没有合格项时不发起调用。保留原回执并递增 attempt_no，不改动已交接名单、成功结果和人工结论。格式或映射错误需先修正配置、重新试跑并另建运行。
 
-Check the latest receipt for each pinned input field. Retry only explicit timeouts, throttling or temporary unavailability. Exclude unknown causes, input and access errors, pending items, valid empties and usable outputs without scores. Preserve format and mapping errors; fix the settings, rerun the trial and start a new job. Recheck permission, connection, balance and eligibility on requeue. No candidates means no request, attempt or hold. Process fields independently, reserve per unpaid member and settle only usable members. Keep prior receipts and issued lists intact.
+Check the latest receipt for each pinned member and target field. Retry only timeouts, throttling or temporary unavailability after checking execution rights and connection. Make no call for an empty retry list. Increment attempt_no and retain all prior receipts, issued lists, successful results and human decisions. Correct format or mapping errors before a new trial and run.
 
 验收 / Acceptance：道路 V1.1 day 全部划分，保留线 0.95。首次 171/194，11 超时恢复后 182/194，累计 205 字段次；6 格式、6 映射不变。历史 48 条仅 2 超时可补，恢复后 47/48；独立教学 5/8 → 6/8。 / Road at 0.95: 171/194 → 182/194 over 205 field runs, with six format and six mapping errors unchanged. The historical run reaches 47/48 after two timeouts recover; teaching replay is 5/8 → 6/8.
