@@ -1,360 +1,314 @@
-[
-  {
-    "id": "BASE-CAP",
-    "story": "工程师要找能画框的服务，按任务核对专用模型和通用模型的匹配依据。",
-    "storyEn": "An engineer checks why a specialized or general model qualifies for detection.",
-    "name": "行业标准模型分类与自动匹配",
-    "route": "studio",
-    "objects": [
-      "ModelAlias",
-      "ModelAdapter",
-      "RunRecord"
-    ],
-    "controls": "标准任务与特性|标准任务分类|技术特性|输入模态|输出原子体|服务提供方",
-    "goal": "区分通用基础大模型与专用任务模型，并用透明规则匹配平台业务工作流",
-    "rule": "按 7 类行业标准任务（文本生成、多模态理解、目标检测、图像/视频分割、语音识别 (ASR)、向量表征 (Embedding)、重排 (Rerank)）与标准技术特性（结构化输出、深度推理、多模态输入、长上下文、说话人分离、时间戳）建档。发起决策策展或自定义 JSON 抽取时自动匹配「文本生成 / 多模态理解 + 结构化输出 (JSON Schema)」；评估裁判自动匹配「深度推理」或旗舰基础大模型；专用任务精确按标准任务分类匹配。",
-    "source": "ModelAlias.supported_tasks/traits/input_modalities/output_primitives/tier 与 ModelAdapter.driver。"
-  },
-  {
-    "id": "BASE-DRIVER",
-    "story": "接口能连通却返回错格式，标注负责人要在试跑时发现问题。",
-    "storyEn": "A labeling lead checks response format even after a connection passes.",
-    "name": "模型自动适配与连接检查",
-    "route": "integrations?screen=models",
-    "objects": [
-      "ModelConnection",
-      "ConnectionTest",
-      "CredentialRef",
-      "ModelRevision"
-    ],
-    "controls": "模型与服务|服务提供方|Model ID|接口协议|识别能力|支持能力|测试连接|检查服务器连接|保存草稿|恢复草稿",
-    "goal": "接入时自动完成最小探测，预标注按方案校验并隔离异常结果",
-    "rule": "系统按提供方、标准协议与声明能力自动发起最小离线探测，不要求接入人选择 Adapter、驱动、测试任务或输出类型；探测失败阻断保存并保留原修订，探测通过保留完整能力供道路检测与客服单选等任务分别试跑。",
-    "source": "connectionTest.{scope,offline,task,kind,at}、taskCapabilities、capabilitySource 与 ModelRevision.revision。离线检查不探测公网，异常响应写入 0 条预测。"
-  },
-  {
-    "id": "BASE-ENGINE",
-    "story": "限流打断了推理，值班人从回执查出还要重试哪些输入。",
-    "storyEn": "After rate limiting, an operator identifies inputs that need retry from the receipts.",
-    "name": "六步推理与幂等结算",
-    "route": "studio",
-    "objects": [
-      "ExecutionSnapshot",
-      "InferenceShard",
-      "GatewayCall",
-      "RevisionLayer",
-      "CreditSettlement"
-    ],
-    "controls": "协议与推理执行架构|执行 20 条管线试跑|执行管线监控|冻结快照|仅重试失败样本|恢复未完成分片",
-    "goal": "在部分样本错误或限流时保持整批可追溯且不重复收费",
-    "rule": "按每片四条入队，记录额度与退避、协议回执、逐条延迟及失败原因；同一运行、样本、适配器生成唯一键。只对成功样本结算，失败退回，可单独重试。",
-    "source": "ExecutionSnapshot 固定版本、区域、驱动。本地 GatewayCall 形成 RPM/TPM、P50/P95；RevisionLayer 按 key 写入，CreditSettlement 引用原预扣。"
-  },
-  {
-    "id": "BASE-REGION",
-    "story": "客户只准在指定区域推理。管理员对照实际提供方和服务区域，排除不合适的端点。",
-    "storyEn": "A customer restricts inference to one region. The administrator checks the actual provider and service location to rule out unsuitable endpoints.",
-    "name": "服务提供来源与部署区域",
-    "route": "studio",
-    "objects": [
-      "Space",
-      "ModelAdapter",
-      "Entitlement"
-    ],
-    "controls": "部署区域|服务提供方|US|EU|APAC|CN|客户内网",
-    "goal": "按真实服务提供方与部署区域筛选推理端点，确保合规与数据驻留边界清晰",
-    "rule": "合规属性由「服务提供方 · 部署区域」决定而非人为贴标；支持按部署区域（US / EU / APAC / CN / On-Prem VPC）与服务提供方过滤。私有化二/三期「数据不出域」策略仅放行「部署区域 = 客户内网」的推理服务，自动屏蔽公网云端区域端点。",
-    "source": "ModelAlias.provider/deployZone/stage/protocol、Space.region 与内网数据驻留策略。"
-  },
-  {
-    "id": "BASE-TIER",
-    "story": "同一任务有多个可选模型，负责人对照试跑质量和费用，判断哪一个符合本批预算。",
-    "storyEn": "The lead compares trial quality and cost across models for one task to find an option within budget.",
-    "name": "模型档位与单价",
-    "route": "studio",
-    "objects": [
-      "ModelAdapter",
-      "Entitlement",
-      "Space"
-    ],
-    "controls": "成本档位|预标注成本档位|模型用量标尺|极速经济|旗舰精度|均衡主力",
-    "goal": "在同一任务内选择合适的准确率与成本",
-    "rule": "成本档位收敛当前任务兼容的模型，切换后显示单价并重新估算。SAM 3 采用概念或示例提示，SAM 2 保留点框分割。",
-    "source": "ModelAlias.tier/rate/unit 与模型协议、分期和空间地区。"
-  },
-  {
-    "id": "BASE-QUOTE",
-    "story": "名单扩大后，提交人按实际样本量重新核对估价，确认费用由谁承担。",
-    "storyEn": "After expanding the selection, the submitter rechecks the estimate against the actual sample count and verifies who pays.",
-    "name": "试跑确认与记账",
-    "route": "preannotations",
-    "objects": [
-      "Entitlement",
-      "RunRecord",
-      "Space"
-    ],
-    "controls": "BYOK|确认本次试跑报价|试跑报价",
-    "goal": "提交前按实际样本估价并确认谁支付模型费用",
-    "rule": "最多 20 条；按张、分钟、页、文本量或条数报价。BYOK 不扣平台点数；无余额只拦新任务，运行中的任务不重验余额。",
-    "source": "Tariff.rate/unit × 输入量；Quote 保存模型、Credits、折合人民币与美元；空间流水登记演示用量。"
-  },
-  {
-    "id": "BASE-AUTH",
-    "story": "新同事用受邀账号登录，要确认自己进的是获准加入的项目空间。",
-    "storyEn": "A new teammate signs in with the invited account and checks that the intended workspace is available.",
-    "name": "登录与注册",
-    "route": "auth",
-    "objects": [
-      "Account",
-      "Session",
-      "Space"
-    ],
-    "controls": "邮箱密码|密码登录|登录邮箱|密码$|登录$|目录身份|身份提供方|企业 SSO|第三方 SSO|以目录身份进入|验证码登录",
-    "goal": "识别用户并将访问限定在其所属空间",
-    "rule": "密码路径验证盐化摘要，目录路径匹配预置身份；失败累计五次即锁定十五分钟；会话最长八小时。",
-    "source": "Account.email、凭据摘要、目录映射、连续失败次数与 Session.expiresAt。"
-  },
-  {
-    "id": "BASE-ENROLL",
-    "story": "新同事注册后要加入项目，老同事忘了密码则找回原账号。",
-    "storyEn": "A new hire joins a workspace after registration while a returning member recovers the original account.",
-    "name": "注册与凭据恢复",
-    "route": "auth",
-    "objects": [
-      "Account",
-      "Invitation",
-      "Session"
-    ],
-    "controls": "注册|获取演示验证码|邮箱验证码|下一步|找回密码|重设密码|新空间名称|邀请码|创建空间|使用邀请码加入",
-    "goal": "为新用户建立首个空间成员关系或恢复本人凭据",
-    "rule": "验证码绑定该邮箱与五分钟时限；注册时选择创建空间或核对邀请邮箱；内网不公开注册。",
-    "source": "Account 的盐化摘要、Invitation.code/email/expires 与 Space.members。"
-  },
-  {
-    "id": "BASE-ACCOUNT",
-    "story": "项目成员在两个部门任职，切换身份后要看清各自有权读取的资料。",
-    "storyEn": "A member working across departments checks which data each identity can read.",
-    "name": "切换身份",
-    "route": "profile",
-    "objects": [
-      "Account",
-      "Session",
-      "Space"
-    ],
-    "controls": "账户菜单|个人中心|快速切换体验角色|退出登录|Owner|Member|Viewer|切换到此空间|工作空间",
-    "goal": "看到同一业务在不同身份或部门下的真实授权范围",
-    "rule": "校验当前空间成员关系，重新建立角色上下文；退出后深链接需登录。",
-    "source": "Session.email/space/expiresAt 与 Membership.role 共同解析 ACL。"
-  },
-  {
-    "id": "BASE-FILE",
-    "story": "客户收到两份同名包，交付人按下载记录查回各自的版本和运行。",
-    "storyEn": "A sender traces two identically named downloads to their versions and runs.",
-    "name": "导出中心与审计",
-    "route": "exports",
-    "objects": [
-      "ExportFile",
-      "RunRecord",
-      "VER",
-      "AuditEntry"
-    ],
-    "controls": "导出来源|文件状态|下载文件|查看来源版本|文件与导出|导出本次运行结果",
-    "goal": "证明下载的是哪个版本、哪次运行产生的文件",
-    "rule": "先校验部署、空间和源版本当前权限，再读取原始 Blob 并生成下载审计；不可访问版本不展示。",
-    "source": "ExportFile.dataset/version/task/feature 与 AuditEntry.actor/time。"
-  },
-  {
-    "id": "BASE-MEM",
-    "story": "负责人离职前，管理员检查剩余席位，确认仍有人能管理空间。",
-    "storyEn": "Before an owner leaves, the administrator checks seat availability and management coverage.",
-    "name": "成员与席位",
-    "route": "settings",
-    "objects": [
-      "Account",
-      "Space",
-      "Membership"
-    ],
-    "controls": "已加入成员|编辑角色|搜索成员|筛选角色|成员与席位|移除成员|确认移除|取消|成员邮箱列表|分配角色|批量自建账号|从企业目录同步",
-    "goal": "控制席位占用并防止无人管理空间",
-    "rule": "已加入与待接受邀请都占位，批量提交全量校验；最后一名 Owner 不得移除或降权。",
-    "source": "Space.limit 与活跃 Membership、未过期 Invitation 的数量。"
-  },
-  {
-    "id": "BASE-INV",
-    "story": "受邀人有两个邮箱，要认准收到邀请的账号并在过期前处理。",
-    "storyEn": "Someone with two email addresses checks which account was invited before the invitation expires.",
-    "name": "邀请处理",
-    "route": "settings",
-    "objects": [
-      "Invitation",
-      "Membership",
-      "Space"
-    ],
-    "controls": "邀请记录|创建批量邀请|复制邀请码|重发邀请|撤销邀请|接受邀请|拒绝邀请|我的邀请",
-    "goal": "确保邀请由正确的人在有效期内处理",
-    "rule": "接受前校验收件账号、期限和状态；重发轮换 code；撤销释放占位；不向生产邮箱发送邮件。",
-    "source": "Invitation.email/role/code/expires/status；接受后新增目标空间成员。"
-  },
-  {
-    "id": "BASE-ROLE",
-    "story": "外部人员只看结果，管理员按可授范围选角色。",
-    "storyEn": "An administrator selects a permitted role for a reviewer who only needs results.",
-    "name": "空间角色权限",
-    "route": "settings?tab=members",
-    "objects": [
-      "Space",
-      "Role",
-      "Membership"
-    ],
-    "controls": "角色与权限|自定义角色|角色名称|保存角色权限|查看数据集|执行批量任务|人工复核|下载文件|管理成员|管理角色|组织安全",
-    "goal": "对照内置角色与实际授权范围",
-    "rule": "从标题右侧新建或从列表编辑可维护的角色。在弹窗中核对数据与管理权限，保存后才生效。关闭入口不改动已有授权。",
-    "source": "Role.permissions 取依赖闭包，Membership.role 与 Invitation.role 用于引用校验。"
-  },
-  {
-    "id": "BASE-BILL",
-    "story": "扩充项目组之前，负责人检查本期容量和预算，内网部署还要核对授权。",
-    "storyEn": "Before expanding the team, the lead checks current capacity, budget or local license limits.",
-    "name": "用量与授权",
-    "route": "settings",
-    "objects": [
-      "Space",
-      "Entitlement",
-      "Notification"
-    ],
-    "controls": "用量与计费|License 授权|月度预算点数|告警阈值|保存预算|充值方式|申请点数|创建充值订单|本地存储池",
-    "goal": "让负责人看清本周期容量、预算或内网授权",
-    "rule": "云版校验正数预算和阈值，充值订单不直接入账；私有化隐藏金额与支付入口。",
-    "source": "Entitlement.seatLimit/expiry、credits ledger、budget 与 threshold。"
-  },
-  {
-    "id": "BASE-ORG",
-    "story": "同事调到另一部门，管理员按组织身份追查授权变更记录。",
-    "storyEn": "After a transfer, the administrator checks access changes against the member’s organization identity.",
-    "name": "组织治理",
-    "route": "settings",
-    "objects": [
-      "Space",
-      "Role",
-      "AuditEntry"
-    ],
-    "controls": "空间设置|组织安全与身份|配置企业 SSO|打开 F15",
-    "goal": "将组织身份和审计纳入同一个治理入口",
-    "rule": "按 security 权限打开已有 F48 / F15 页面，部门范围仍由空间上下文决定。",
-    "source": "Session.workspace、Role.permissions、IdentityMapping、AuditEntry。"
-  },
-  {
-    "id": "BASE-PROFILE",
-    "story": "工作邮箱变更后，成员自行更新联系方式，核对登录凭据。",
-    "storyEn": "After an email change, the member updates contact details and checks credentials.",
-    "name": "个人资料",
-    "route": "profile",
-    "objects": [
-      "Account",
-      "Membership",
-      "Space"
-    ],
-    "controls": "基础资料|头像|昵称|通知邮箱|手机号|职位|语言|时区|保存个人资料|我的组织|账号安全|更新密码|当前密码|新密码",
-    "goal": "由本人维护个人联系方式和凭据",
-    "rule": "登录邮箱只读；通知邮箱单独校验；修改密码须验证旧密码，头像受类型与大小限制。",
-    "source": "Account.profile、notificationEmail、timezone、passwordDigest 与所属空间 Membership。"
-  },
-  {
-    "id": "BASE-DEVICE",
-    "story": "电脑丢失，成员在对应空间撤掉这台设备的授权，保留其他设备。",
-    "storyEn": "A member revokes a lost laptop in the affected workspace while keeping other devices connected.",
-    "name": "已授权设备",
-    "route": "profile?area=devices",
-    "objects": [
-      "Account",
-      "DeviceSession",
-      "AuditEntry"
-    ],
-    "controls": "已授权设备|解除授权|退出登录|历史个人令牌",
-    "goal": "本人按工作空间管理单台设备授权。",
-    "rule": "本机或远程登录请求经本人确认后，CLI 与本机 SDK 共用会话。退出或解除只结束这一台的访问。历史上传令牌只保留原记录与撤销。",
-    "source": "设备会话记录账号、空间、批准时的权限上限、最近使用和状态。每次请求复核当前权限。"
-  },
-  {
-    "id": "BASE-API-ACCESS",
-    "story": "夜间任务要持续运行，Owner 在可授范围内给它独立的应用身份，避免依赖个人登录。",
-    "storyEn": "An Owner grants an overnight job a scoped application identity independent of personal sign-in.",
-    "name": "应用 API 访问",
-    "route": "integrations?screen=access",
-    "objects": [
-      "Space",
-      "ApiApplication",
-      "ApplicationGrant",
-      "CredentialVersion",
-      "AuditEntry"
-    ],
-    "controls": "API 访问|创建应用|轮换密钥|停用|启用|吊销",
-    "goal": "Owner 在可授范围内为无人值守任务创建独立的应用身份。",
-    "rule": "应用凭据换取短期令牌。服务按当前空间、数据集、操作、状态和有效期重新鉴权。导入还需连接和路径授权。轮换重叠 24 小时，吊销后不可恢复。",
-    "source": "成功或拒绝都记请求主体和渠道；应用调用的操作人为空，模拟发起人另记。原文密钥只在创建和轮换时展示一次。"
-  },
-  {
-    "id": "BASE-NOTICE",
-    "story": "成员清理未读消息时，需要认出仍待接受的邀请。",
-    "storyEn": "A member clearing unread notices can identify invitations still awaiting a decision.",
-    "name": "站内消息",
-    "route": "notifications",
-    "objects": [
-      "Notification",
-      "Account",
-      "RunRecord"
-    ],
-    "controls": "通知中心|通知类型|全部标为已读|标为已读|查看相关业务|打开全部通知",
-    "goal": "区分需处理的邀请与已收到但尚未读的消息",
-    "rule": "按类别与权限筛选消息；单条或批量已读仅更新当前人、当前空间的游标。",
-    "source": "Notification.id/type/route；read key 是账号、空间和消息 ID 组合。"
-  },
-  {
-    "id": "BASE-CANON",
-    "story": "两个服务的框格式不同，评测人需要按同一结构比对同一个目标。",
-    "storyEn": "Reviewers need a common representation to compare the same object across providers.",
-    "name": "标准外壳与原子体",
-    "route": "studio",
-    "objects": [
-      "CanonicalEnvelope",
-      "AtomicPrimitive",
-      "ModelAdapter"
-    ],
-    "controls": "模型方言适配沙盘|适配任务|模型方言|原始方言输出|归一化原子体|本体映射|适配置信阈值|裁剪越界坐标",
-    "goal": "让不同供应商对同一检测对象产出同一结构",
-    "rule": "YOLO 中心点、COCO 像素及 VLM 千分位角点先换算，再映射本体与筛选；越界可裁剪或拒绝。",
-    "source": "ModelAdapter + OntologyMappingRule 把 RawOutput 转成 CanonicalEnvelope.atoms。"
-  },
-  {
-    "id": "BASE-DEFENSE",
-    "story": "少数响应的 JSON 损坏，质检员要分开查看异常和仍能使用的回答。",
-    "storyEn": "A reviewer separates malformed JSON from usable answers in the same batch.",
-    "name": "受限输出与降级",
-    "route": "studio",
-    "objects": [
-      "LlmDefensePipeline",
-      "CanonicalEnvelope",
-      "AtomicPrimitive"
-    ],
-    "controls": "启用受限解码|重试上限|失败单条处理策略|四层防御样例|提示模板 ID|temperature",
-    "goal": "抑制脏 JSON 或不确定回答对整批数据的影响",
-    "rule": "按支持能力编译 response_schema；修复围栏/截断/尾逗号后校验；仅有限重试，失败保留原文而不写假框。",
-    "source": "LlmDefensePipeline 记录 attempts、parse_status、raw_output_ref；开放文本冻结 prompt、temperature 和 usage。"
-  },
-  {
-    "id": "BASE-AUDIT",
-    "story": "回查一条预测，标注员能辨认哪些内容被接受、哪些经修复、哪些只能参考。",
-    "storyEn": "A labeler checks which results were accepted, repaired or retained for reference only.",
-    "name": "解析审计",
-    "route": "preannotations",
-    "objects": [
-      "RunRecord",
-      "LlmDefensePipeline",
-      "CanonicalEnvelope"
-    ],
-    "controls": "解析质量|直接通过|容错修复|重试成功|单条降级|核对样本|固定信封|模型辅助参考",
-    "goal": "区分已接受的标注、修复结果和仅供参考的信息",
-    "rule": "按解析分类选择样本查看原文、步骤、原子体；辅助参考只进侧栏，不作为检测真值。",
-    "source": "RunRecord.canonical 中每条 item 的 attempts、atoms、usage 与 raw_output_ref。"
-  }
-]
+{
+  "source": "src/v3/features.js",
+  "total": 43,
+  "phaseCounts": [
+    32,
+    34,
+    36,
+    41,
+    43
+  ],
+  "items": [
+    {
+      "id": "F01",
+      "name": "浏览器分片直传",
+      "englishName": "Multipart browser upload",
+      "phase": 1,
+      "route": "importFlow"
+    },
+    {
+      "id": "F02",
+      "name": "Tars CLI / SDK / OpenAPI 批量上传",
+      "englishName": "Batch upload with the CLI, SDK or API",
+      "phase": 1,
+      "route": "importFlow?screen=program"
+    },
+    {
+      "id": "F03",
+      "name": "对象存储原位接入与增量同步",
+      "englishName": "Object storage mount and incremental sync",
+      "phase": 1,
+      "route": "importFlow?screen=storage"
+    },
+    {
+      "id": "F04",
+      "name": "多机位视觉与客服多文件配对及标注回流",
+      "englishName": "Multi-camera visual, support file pairing and label import",
+      "phase": 1,
+      "route": "importFlow"
+    },
+    {
+      "id": "F06",
+      "name": "SQL 数据库与数仓只读查询导入",
+      "englishName": "Import read-only SQL query results",
+      "phase": 1,
+      "route": "importFlow?screen=datalake"
+    },
+    {
+      "id": "F07",
+      "name": "行业专用格式直选接入（DICOM/NIfTI/LeRobot/MCAP/nuScenes/OpenLABEL）",
+      "englishName": "Explicit industry format intake (DICOM, NIfTI, LeRobot, MCAP, nuScenes, OpenLABEL)",
+      "phase": 2,
+      "route": "importFlow?dataset=ds_embodied_episodes"
+    },
+    {
+      "id": "F08",
+      "name": "MCAP / ROS2 流式解包与对象存储增量同步",
+      "englishName": "Read MCAP / ROS2 streams and object-storage sync",
+      "phase": 2,
+      "route": "importFlow"
+    },
+    {
+      "id": "F09",
+      "name": "数据集目录、场景导览与数据集卡",
+      "englishName": "Dataset catalog, industry guides and dataset cards",
+      "phase": 1,
+      "route": "catalog"
+    },
+    {
+      "id": "F10",
+      "name": "子集独立 Schema 管理",
+      "englishName": "Subset schema management",
+      "phase": 1,
+      "route": "overview?panel=editSubset"
+    },
+    {
+      "id": "F11",
+      "name": "标准 train / val / test 比例切分与防泄漏分组",
+      "englishName": "Standard train / val / test ratio splitting and anti-leakage grouping",
+      "phase": 1,
+      "route": "allocation?dataset=ds_road_202611&version=V1.1&subset=day&split=all"
+    },
+    {
+      "id": "F12",
+      "name": "不可变发布版本与版本 Diff",
+      "englishName": "Immutable releases and version comparisons",
+      "phase": 1,
+      "route": "overview?panel=versionDiff"
+    },
+    {
+      "id": "F13",
+      "name": "空间成员权限、受控分享与回收站",
+      "englishName": "Workspace permissions, controlled sharing and recycle bin",
+      "phase": 1,
+      "route": "overview?panel=share"
+    },
+    {
+      "id": "F14",
+      "name": "多场景受控导出与 CVAT / Label Studio 送标模板",
+      "englishName": "Controlled exports and CVAT / Label Studio handoff templates",
+      "phase": 1,
+      "route": "export"
+    },
+    {
+      "id": "F15",
+      "name": "合规操作审计日志（5 列精简）与 CSV / JSONL 导出",
+      "englishName": "5-column compliance audit log and CSV / JSONL export",
+      "phase": 1,
+      "route": "settings?tab=audit"
+    },
+    {
+      "id": "F16",
+      "name": "自适应表格、画廊与派生列",
+      "englishName": "Adaptive table, gallery and derived columns",
+      "phase": 1,
+      "route": "browse"
+    },
+    {
+      "id": "F17",
+      "name": "组合筛选、排序、随机抽样与已保存视图",
+      "englishName": "Filter, sort, sample and saved views",
+      "phase": 1,
+      "route": "browse?panel=filter"
+    },
+    {
+      "id": "F18",
+      "name": "模态自适应样本查看器（2D 视觉 / 多模态对话与图文 / 音频波形转写）",
+      "englishName": "Modality-adaptive sample viewer (2D Vision, Multimodal Dialogue & Image-Text, Audio Waveform & ASR)",
+      "phase": 1,
+      "route": "browse?dataset=ds_road_202611&subset=day&panel=detail&sample=road_000001"
+    },
+    {
+      "id": "F19",
+      "name": "自选规则数据质量检测与文本 PII 脱敏",
+      "englishName": "Quality checks and text PII redaction",
+      "phase": 1,
+      "route": "e_analysis?section=quality"
+    },
+    {
+      "id": "F20",
+      "name": "高级医学三视图 MPR 阅片、自动动作片段切分与连续帧 3D 点云追踪",
+      "englishName": "Advanced MPR radiology, auto segment slicing & 3D multi-frame tracking",
+      "phase": 3,
+      "route": "browse?dataset=ds_embodied_episodes&subset=episodes&panel=detail&sample=episodes_0001"
+    },
+    {
+      "id": "F21",
+      "name": "精确哈希与图像/文本近似去重",
+      "englishName": "Exact hash and visual/text near-duplicate detection",
+      "phase": 1,
+      "route": "e_analysis?section=duplicate"
+    },
+    {
+      "id": "F22",
+      "name": "Embedding 向量索引与二维投影",
+      "englishName": "Embedding indexes and 2D projections",
+      "phase": 1,
+      "route": "material"
+    },
+    {
+      "id": "F23",
+      "name": "跨模态语义检索与找相似",
+      "englishName": "Cross-modal semantic search and similarity",
+      "phase": 1,
+      "route": "browse"
+    },
+    {
+      "id": "F24",
+      "name": "二维语义画布与框选复核",
+      "englishName": "Embedded 2D semantic canvas and box-select review in Browse",
+      "phase": 1,
+      "route": "e_canvas"
+    },
+    {
+      "id": "F25",
+      "name": "本体版本与子集默认绑定",
+      "englishName": "Bind a subset to an ontology version",
+      "phase": 1,
+      "route": "ontology"
+    },
+    {
+      "id": "F26",
+      "name": "模型广场、已接入服务管理与单条试用 Playground",
+      "englishName": "Model Hub, connected endpoints management and single-sample Playground",
+      "phase": 1,
+      "route": "studio"
+    },
+    {
+      "id": "F27",
+      "name": "外部 API Key（BYOK）与内网私有推理端点接入",
+      "englishName": "External BYOK API keys and private intranet inference endpoints",
+      "phase": 1,
+      "route": "studio"
+    },
+    {
+      "id": "F28",
+      "name": "批量预标注与并发配置",
+      "englishName": "Batch pre-labeling with concurrency",
+      "phase": 1,
+      "route": "preannotations"
+    },
+    {
+      "id": "F29",
+      "name": "LLM 裁判打分 / 批量质检",
+      "englishName": "LLM Judge & Batch QA",
+      "phase": 1,
+      "route": "preannotations?dataset=ds_cs_202610"
+    },
+    {
+      "id": "F30",
+      "name": "标注统计与属性下钻",
+      "englishName": "Annotation statistics and attribute breakdowns",
+      "phase": 1,
+      "route": "e_annotations?dataset=ds_road_202611&subset=day"
+    },
+    {
+      "id": "F31",
+      "name": "工作空间级全局任务监控与数据集筛选",
+      "englishName": "Workspace-wide job monitoring with dataset filter",
+      "phase": 1,
+      "route": "jobs"
+    },
+    {
+      "id": "F32",
+      "name": "定量评估（2D 检测 / 多模态开放生成 / ASR WER·CER·DER）与错题下钻",
+      "englishName": "Quantitative evaluation (2D detection, open-gen, ASR WER/CER/DER) and error drill-down",
+      "phase": 1,
+      "route": "e_eval?dataset=ds_road_202611"
+    },
+    {
+      "id": "F33",
+      "name": "数据浏览预测难例（低置信度 / 多模型预测分歧）",
+      "englishName": "Unlabeled hard-case filter in Browse (low confidence / multi-model disagreement)",
+      "phase": 1,
+      "route": "browse?dataset=ds_road_202611"
+    },
+    {
+      "id": "F34",
+      "name": "子集合并与子集复制",
+      "englishName": "Subset merge and subset copy",
+      "phase": 3,
+      "route": "overview"
+    },
+    {
+      "id": "F35",
+      "name": "对象存储桶授权连通性配置（S3/GCS/OSS/MinIO）与空间只读用量",
+      "englishName": "Object storage bucket authorization (S3/GCS/OSS/MinIO) and read-only usage",
+      "phase": 1,
+      "route": "integrations?screen=datasources&group=object"
+    },
+    {
+      "id": "F36",
+      "name": "数据不出域公网熔断与内网隔离",
+      "englishName": "Data residency circuit-breaker and network isolation",
+      "phase": 1,
+      "route": "settings?tab=general"
+    },
+    {
+      "id": "F41",
+      "name": "空间用量配额（BYOK）、角色权限与只读 License 状态",
+      "englishName": "Workspace usage & quotas (BYOK), role RBAC and read-only license status",
+      "phase": 1,
+      "route": "settings?tab=billing"
+    },
+    {
+      "id": "F51",
+      "name": "2D 视觉模型训练",
+      "englishName": "2D vision model training",
+      "phase": 4,
+      "route": "training?dataset=ds_road_202611&scenario=road-gap"
+    },
+    {
+      "id": "F52",
+      "name": "语音转写：热词与微调",
+      "englishName": "Speech transcription: hotwords and fine-tuning",
+      "phase": 4,
+      "route": "training?dataset=ds_audio_asr_202611&scenario=accent-gap"
+    },
+    {
+      "id": "F53",
+      "name": "训练算力",
+      "englishName": "Training compute",
+      "phase": 4,
+      "route": "integrations?screen=compute"
+    },
+    {
+      "id": "F54",
+      "name": "已训练模型与验收结果",
+      "englishName": "Trained models and acceptance results",
+      "phase": 4,
+      "route": "studio?group=my-models"
+    },
+    {
+      "id": "F55",
+      "name": "接入服务状态",
+      "englishName": "Connected service status",
+      "phase": 4,
+      "route": "studio?group=deployments"
+    },
+    {
+      "id": "F57",
+      "name": "视觉语言模型微调",
+      "englishName": "Vision-language model fine-tuning",
+      "phase": 5,
+      "route": "training?dataset=ds_caption_pairs&scenario=caption-repair"
+    },
+    {
+      "id": "F58",
+      "name": "检索模型训练",
+      "englishName": "Retriever training",
+      "phase": 5,
+      "route": "training?dataset=ds_documents_review&scenario=citation-gap"
+    }
+  ]
+}

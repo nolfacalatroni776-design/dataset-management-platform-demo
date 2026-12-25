@@ -1,44 +1,44 @@
-id,phase,name,route
-F01,一期,浏览器分片直传,importFlow
-F02,一期,Tars CLI / SDK / OpenAPI 批量上传,importFlow?screen=program
-F03,一期,对象存储原位接入与 Hugging Face 导入,importFlow?screen=storage
-F04,一期,视觉与客服语音多文件配对,importFlow
-F06,二期,SQL 数据库与数仓只读查询导入,importFlow?screen=datalake
-F07,一期,LeRobot 同步组与脱敏 CT 序列接入,importFlow?dataset=ds_embodied_episodes
-F08,三期,MCAP / ROS2 流式解包与桶 Webhook 增量入库,importFlow
-F09,一期,数据集目录、行业导览与数据集卡,catalog
-F10,一期,子集独立 Schema 与展示布局,overview?panel=editSubset
-F11,一期,自动划分训练集、验证集和测试集,allocation?dataset=ds_road_202611&version=V1.1&subset=day&split=all
-F12,一期,不可变发布版本与版本 Diff,overview?panel=versionDiff
-F13,一期,权限、分享、公开页与回收站,overview?panel=share
-F14,一期,受控数据包导出与分页 API,export
-F15,一期,全链路操作审计与外部访问日志,settings?tab=audit
-F16,一期,零认知表格、画廊与派生列,browse
-F17,一期,组合筛选、排序、随机抽样与 Slice,browse?panel=filter
-F18,一期,多模态联动样本查看器,browse?dataset=ds_road_202611&subset=day&panel=detail&sample=road_000001
-F19,一期,自选规则数据质量检测,e_analysis?section=quality
-F20,二期,双臂 Episode 同步查看与 CT 阅片,browse?dataset=ds_embodied_episodes&subset=episodes&panel=detail&sample=episodes_0001
-F21,一期,精确哈希与近似内容去重,e_analysis?section=duplicate
-F22,一期,Embedding 向量索引与二维投影,e_canvas
-F23,一期,跨模态语义检索与找相似,browse
-F24,一期,二维语义画布与框选复核,e_canvas
-F25,二期,跨模态图文 / 音文一致性检查,e_analysis?section=consistency
-F26,一期,本体版本与子集默认绑定,ontology
-F27,一期,模型目录与单条试用台,studio
-F28,一期,商业 API 与客户已有推理端点（自动连接探测与分任务试跑）,studio
-F29,一期,预标注三层 Schema 与独立修订层,studio
-F30,二期,可视化自定义 JSON Schema 抽取,studio
-F31,三期,平台托管 GPU 部署与副本配置,studio
-F32,一期,批量预标注试跑与方案复用,browse?panel=preannotate
-F33,一期,决策模型批量策展与试跑算账,browse
-F34,一期,标注统计与属性下钻,preannotations?dataset=ds_road_202611
-F35,一期,拿不准样本连续人工复核,e_saved
-F36,一期,全局处理与探索运行记录,e_saved
-F41,一期,预测与真值定量评估,e_eval?dataset=ds_road_202611
-F42,一期,多模型比较与无真值难例挖掘,e_tasks
-F43,一期,精标平台与训练集群交接回流,browse?dataset=ds_road_202611
-F44,三期,Agent 沙箱评测与多步轨迹挖掘,e_tasks?dataset=ds_cs_202610
-F45,三期,Dataset CI Webhook 回归门禁,e_tasks
-F46,一期,客户自有内网存储网关,storage
-F47,二期,数据不出域熔断与离线镜像交付,settings?screen=delivery
-F48,一期,企业单点登录与工作空间访问（内置角色；三期增加自定义角色）,settings?tab=security
+id,phase,name,englishName,route
+"F01","1","浏览器分片直传","Multipart browser upload","importFlow"
+"F02","1","Tars CLI / SDK / OpenAPI 批量上传","Batch upload with the CLI, SDK or API","importFlow?screen=program"
+"F03","1","对象存储原位接入与增量同步","Object storage mount and incremental sync","importFlow?screen=storage"
+"F04","1","多机位视觉与客服多文件配对及标注回流","Multi-camera visual, support file pairing and label import","importFlow"
+"F06","1","SQL 数据库与数仓只读查询导入","Import read-only SQL query results","importFlow?screen=datalake"
+"F07","2","行业专用格式直选接入（DICOM/NIfTI/LeRobot/MCAP/nuScenes/OpenLABEL）","Explicit industry format intake (DICOM, NIfTI, LeRobot, MCAP, nuScenes, OpenLABEL)","importFlow?dataset=ds_embodied_episodes"
+"F08","2","MCAP / ROS2 流式解包与对象存储增量同步","Read MCAP / ROS2 streams and object-storage sync","importFlow"
+"F09","1","数据集目录、场景导览与数据集卡","Dataset catalog, industry guides and dataset cards","catalog"
+"F10","1","子集独立 Schema 管理","Subset schema management","overview?panel=editSubset"
+"F11","1","标准 train / val / test 比例切分与防泄漏分组","Standard train / val / test ratio splitting and anti-leakage grouping","allocation?dataset=ds_road_202611&version=V1.1&subset=day&split=all"
+"F12","1","不可变发布版本与版本 Diff","Immutable releases and version comparisons","overview?panel=versionDiff"
+"F13","1","空间成员权限、受控分享与回收站","Workspace permissions, controlled sharing and recycle bin","overview?panel=share"
+"F14","1","多场景受控导出与 CVAT / Label Studio 送标模板","Controlled exports and CVAT / Label Studio handoff templates","export"
+"F15","1","合规操作审计日志（5 列精简）与 CSV / JSONL 导出","5-column compliance audit log and CSV / JSONL export","settings?tab=audit"
+"F16","1","自适应表格、画廊与派生列","Adaptive table, gallery and derived columns","browse"
+"F17","1","组合筛选、排序、随机抽样与已保存视图","Filter, sort, sample and saved views","browse?panel=filter"
+"F18","1","模态自适应样本查看器（2D 视觉 / 多模态对话与图文 / 音频波形转写）","Modality-adaptive sample viewer (2D Vision, Multimodal Dialogue & Image-Text, Audio Waveform & ASR)","browse?dataset=ds_road_202611&subset=day&panel=detail&sample=road_000001"
+"F19","1","自选规则数据质量检测与文本 PII 脱敏","Quality checks and text PII redaction","e_analysis?section=quality"
+"F20","3","高级医学三视图 MPR 阅片、自动动作片段切分与连续帧 3D 点云追踪","Advanced MPR radiology, auto segment slicing & 3D multi-frame tracking","browse?dataset=ds_embodied_episodes&subset=episodes&panel=detail&sample=episodes_0001"
+"F21","1","精确哈希与图像/文本近似去重","Exact hash and visual/text near-duplicate detection","e_analysis?section=duplicate"
+"F22","1","Embedding 向量索引与二维投影","Embedding indexes and 2D projections","material"
+"F23","1","跨模态语义检索与找相似","Cross-modal semantic search and similarity","browse"
+"F24","1","二维语义画布与框选复核","Embedded 2D semantic canvas and box-select review in Browse","e_canvas"
+"F25","1","本体版本与子集默认绑定","Bind a subset to an ontology version","ontology"
+"F26","1","模型广场、已接入服务管理与单条试用 Playground","Model Hub, connected endpoints management and single-sample Playground","studio"
+"F27","1","外部 API Key（BYOK）与内网私有推理端点接入","External BYOK API keys and private intranet inference endpoints","studio"
+"F28","1","批量预标注与并发配置","Batch pre-labeling with concurrency","preannotations"
+"F29","1","LLM 裁判打分 / 批量质检","LLM Judge & Batch QA","preannotations?dataset=ds_cs_202610"
+"F30","1","标注统计与属性下钻","Annotation statistics and attribute breakdowns","e_annotations?dataset=ds_road_202611&subset=day"
+"F31","1","工作空间级全局任务监控与数据集筛选","Workspace-wide job monitoring with dataset filter","jobs"
+"F32","1","定量评估（2D 检测 / 多模态开放生成 / ASR WER·CER·DER）与错题下钻","Quantitative evaluation (2D detection, open-gen, ASR WER/CER/DER) and error drill-down","e_eval?dataset=ds_road_202611"
+"F33","1","数据浏览预测难例（低置信度 / 多模型预测分歧）","Unlabeled hard-case filter in Browse (low confidence / multi-model disagreement)","browse?dataset=ds_road_202611"
+"F34","3","子集合并与子集复制","Subset merge and subset copy","overview"
+"F35","1","对象存储桶授权连通性配置（S3/GCS/OSS/MinIO）与空间只读用量","Object storage bucket authorization (S3/GCS/OSS/MinIO) and read-only usage","integrations?screen=datasources&group=object"
+"F36","1","数据不出域公网熔断与内网隔离","Data residency circuit-breaker and network isolation","settings?tab=general"
+"F41","1","空间用量配额（BYOK）、角色权限与只读 License 状态","Workspace usage & quotas (BYOK), role RBAC and read-only license status","settings?tab=billing"
+"F51","4","2D 视觉模型训练","2D vision model training","training?dataset=ds_road_202611&scenario=road-gap"
+"F52","4","语音转写：热词与微调","Speech transcription: hotwords and fine-tuning","training?dataset=ds_audio_asr_202611&scenario=accent-gap"
+"F53","4","训练算力","Training compute","integrations?screen=compute"
+"F54","4","已训练模型与验收结果","Trained models and acceptance results","studio?group=my-models"
+"F55","4","接入服务状态","Connected service status","studio?group=deployments"
+"F57","5","视觉语言模型微调","Vision-language model fine-tuning","training?dataset=ds_caption_pairs&scenario=caption-repair"
+"F58","5","检索模型训练","Retriever training","training?dataset=ds_documents_review&scenario=citation-gap"

@@ -1,389 +1,769 @@
-[
-  {
-    "feature": "F01",
-    "chain": [
-      "UploadPart",
-      "UploadSession",
-      "Item"
-    ],
-    "rule": "按分片编号校验字节并合并；错误仅重试失败分片。"
-  },
-  {
-    "feature": "F02",
-    "chain": [
-      "UploadBatch",
-      "PreparedImport",
-      "ImportRun"
-    ],
-    "rule": "固定清单后并发上传，取得提交或重试回执。"
-  },
-  {
-    "feature": "F03",
-    "chain": [
-      "SourceConnection",
-      "AuthorizedLocation",
-      "ObjectReference"
-    ],
-    "rule": "按桶前缀或仓库修订定位源文件；执行前重查读取权限。"
-  },
-  {
-    "feature": "F04",
-    "chain": [
-      "PhysicalFile",
-      "PairGroup",
-      "Item"
-    ],
-    "rule": "以 stem、时间戳或 call_id 匹配文件，按本体和坐标验证后成条。"
-  },
-  {
-    "feature": "F06",
-    "chain": [
-      "SqlConnection",
-      "ReadOnlyQuery",
-      "ImportManifest"
-    ],
-    "rule": "只读查询预览字段及行数，确认后写入草稿。"
-  },
-  {
-    "feature": "F07",
-    "chain": [
-      "Episode / Series",
-      "AlignmentCheck",
-      "Item"
-    ],
-    "rule": "按 episode_index 校验双机位时长；按序列 UID 聚合并拒绝 PHI。"
-  },
-  {
-    "feature": "F08",
-    "chain": [
-      "BucketEvent",
-      "StreamMessage",
-      "Frame"
-    ],
-    "rule": "同桶同键同版本仅处理一次，按主题和时间拆出连续帧。"
-  },
-  {
-    "feature": "F09",
-    "chain": [
-      "Dataset",
-      "DataCard",
-      "DatasetVersion"
-    ],
-    "rule": "按场景、权限和目录索引定位数据集，可查看来源、版本和规模。"
-  },
-  {
-    "feature": "F10",
-    "chain": [
-      "Subset",
-      "FieldDefinition",
-      "DisplayLayout"
-    ],
-    "rule": "每个子集绑定独立字段定义和展示布局。"
-  },
-  {
-    "feature": "F11",
-    "chain": [
-      "DraftItem",
-      "SplitAssignment",
-      "Membership"
-    ],
-    "rule": "按比例、分组和种子预览草稿成员，可保留原测试集；保存不改已发布版本。"
-  },
-  {
-    "feature": "F12",
-    "chain": [
-      "DraftVersion",
-      "FrozenManifest",
-      "VersionDiff"
-    ],
-    "rule": "比较成员、字段与分布差异后固定版本。"
-  },
-  {
-    "feature": "F13",
-    "chain": [
-      "Role",
-      "ShareGrant",
-      "Dataset"
-    ],
-    "rule": "按受控范围读取、回收或彻底清理数据。"
-  },
-  {
-    "feature": "F14",
-    "chain": [
-      "ExportRun",
-      "ExportFile",
-      "AccessRecord"
-    ],
-    "rule": "固定范围和格式，下载实际导出包或按游标分页。"
-  },
-  {
-    "feature": "F15",
-    "chain": [
-      "OperationEvent / AccessRecord",
-      "AuditIndex",
-      "SIEM"
-    ],
-    "rule": "过滤责任人、类型及外部读取；内网转发使用独立配置。"
-  },
-  {
-    "feature": "F16",
-    "chain": [
-      "Item",
-      "ColumnDistribution",
-      "BrowseView"
-    ],
-    "rule": "表头微图汇总当前范围；真实 DOM 溢出才展示展开，派生列可隐藏。"
-  },
-  {
-    "feature": "F17",
-    "chain": [
-      "FilterExpression",
-      "SavedSlice",
-      "ItemSet"
-    ],
-    "rule": "组合条件、排序与跨页抽样均在同一范围求值。"
-  },
-  {
-    "feature": "F18",
-    "chain": [
-      "Item",
-      "ResourceReference",
-      "ViewerPane"
-    ],
-    "rule": "在双窗格核验来源及权限，独立查看媒体与标注。"
-  },
-  {
-    "feature": "F19",
-    "chain": [
-      "QualityRule",
-      "ScanRun",
-      "Finding"
-    ],
-    "rule": "提交前选择校验规则，保留逐样本发现。"
-  },
-  {
-    "feature": "F20",
-    "chain": [
-      "Episode / Series",
-      "Timeline / Window",
-      "Sample"
-    ],
-    "rule": "按时间轴联动视频和关节；按窗宽窗位重新映射切片灰度。"
-  },
-  {
-    "feature": "F21",
-    "chain": [
-      "Fingerprint",
-      "DuplicateGroup",
-      "ReviewDecision"
-    ],
-    "rule": "哈希与近似指纹分组后逐组复核。"
-  },
-  {
-    "feature": "F22",
-    "chain": [
-      "EmbeddingIndex",
-      "Projection",
-      "MaterialVersion"
-    ],
-    "rule": "固定字段、模型及成员后建立可复用索引。"
-  },
-  {
-    "feature": "F23",
-    "chain": [
-      "Query / ReferenceItem",
-      "VectorSearch",
-      "Neighbor"
-    ],
-    "rule": "文字或单样本查询返回相关样本与相似度。"
-  },
-  {
-    "feature": "F24",
-    "chain": [
-      "ProjectionPoint",
-      "SelectionRectangle",
-      "Selection"
-    ],
-    "rule": "框选二维点，回到来源样本并保留成员清单。"
-  },
-  {
-    "feature": "F25",
-    "chain": [
-      "ModalPair",
-      "AlignmentScore",
-      "Finding"
-    ],
-    "rule": "检查图文或音文配对，输出错配证据。"
-  },
-  {
-    "feature": "F26",
-    "chain": [
-      "Ontology",
-      "OntologyVersion",
-      "SubsetBinding"
-    ],
-    "rule": "标签与属性版本独立于样本修订。"
-  },
-  {
-    "feature": "F27",
-    "chain": [
-      "ModelAlias",
-      "PlaygroundInput",
-      "TrialResult"
-    ],
-    "rule": "逐模型接受一条素材并查看输出、延迟及执行边界。"
-  },
-  {
-    "feature": "F28",
-    "chain": [
-      "Endpoint",
-      "HealthCheck",
-      "RegisteredModel"
-    ],
-    "rule": "验证协议与认证设置后登记 API 或自有推理服务。"
-  },
-  {
-    "feature": "F29",
-    "chain": [
-      "InputSlot",
-      "TypedEnvelope",
-      "RevisionLayer"
-    ],
-    "rule": "类型匹配后按强类型信封和本体版本写独立结果，最右列只投影摘要。"
-  },
-  {
-    "feature": "F30",
-    "chain": [
-      "FieldDefinition",
-      "JsonSchema",
-      "StructuredRevision"
-    ],
-    "rule": "可视化配置字段、类型、枚举和必填约束，再实际试跑草稿。"
-  },
-  {
-    "feature": "F31",
-    "chain": [
-      "GpuProfile",
-      "Deployment",
-      "Replica"
-    ],
-    "rule": "按规格、权重和副本数配置托管模型。"
-  },
-  {
-    "feature": "F32",
-    "chain": [
-      "SchemeVersion",
-      "Trial",
-      "BatchRun"
-    ],
-    "rule": "小样本校验通过后执行并保存可复用方案。"
-  },
-  {
-    "feature": "F33",
-    "chain": [
-      "DecisionQuestion",
-      "CostTrial",
-      "DecisionRun"
-    ],
-    "rule": "先试跑最多二十条并估算成本，再全量写是非或评分结果。"
-  },
-  {
-    "feature": "F34",
-    "chain": [
-      "AnnotationLayer",
-      "AttributeBucket",
-      "MatchedItem"
-    ],
-    "rule": "统计对象实例与去重样本；按属性逐级下钻。"
-  },
-  {
-    "feature": "F35",
-    "chain": [
-      "UncertainAnswer",
-      "HumanReview",
-      "RevisedAnswer"
-    ],
-    "rule": "只更新待复核答案，连续进入下一条。"
-  },
-  {
-    "feature": "F36",
-    "chain": [
-      "DatasetVersion",
-      "RunRecord",
-      "OutputRevision"
-    ],
-    "rule": "追踪处理、探索和写回结果。"
-  },
-  {
-    "feature": "F41",
-    "chain": [
-      "Prediction / Truth",
-      "Match",
-      "ConfusionCell"
-    ],
-    "rule": "以 IoU 或转写字符错误定位预测与真值差异。"
-  },
-  {
-    "feature": "F42",
-    "chain": [
-      "ModelRun",
-      "PairComparison",
-      "HardCase"
-    ],
-    "rule": "识别改善、退步与无真值不确定性，沉淀证据。"
-  },
-  {
-    "feature": "F43",
-    "chain": [
-      "CandidateManifest",
-      "AnnotationHandoff",
-      "ReturnLayer"
-    ],
-    "rule": "精标与训练集群固定样本 ID 和坐标，回流时校验。"
-  },
-  {
-    "feature": "F44",
-    "chain": [
-      "Environment",
-      "AgentEpisode",
-      "FailureEvidence"
-    ],
-    "rule": "根据多步轨迹、终态与约束识别可复核难例。"
-  },
-  {
-    "feature": "F45",
-    "chain": [
-      "RegressionScore",
-      "Threshold",
-      "WebhookReceipt"
-    ],
-    "rule": "比较评测值和准入下限，返回通过或拦截回执。"
-  },
-  {
-    "feature": "F46",
-    "chain": [
-      "Gateway",
-      "Mount",
-      "StorageObject"
-    ],
-    "rule": "按部门空间与协议隔离对象；自检读写、实际回读文件字节。"
-  },
-  {
-    "feature": "F47",
-    "chain": [
-      "NetworkPolicy",
-      "EndpointDecision",
-      "SignedDelivery"
-    ],
-    "rule": "严格内网策略过滤公网 API；离线交付物依据签名清单验签。"
-  },
-  {
-    "feature": "F48",
-    "chain": [
-      "IdentityProvider",
-      "WorkspacePolicy",
-      "Session"
-    ],
-    "rule": "空间设置展示部署绑定的 SSO 状态；按成员角色执行访问控制。"
-  }
-]
+{
+  "source": "uml-model.json",
+  "objects": 63,
+  "relations": [
+    {
+      "id": "R-01",
+      "from": "DS",
+      "to": "VER",
+      "verb": "管理版本",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-02",
+      "from": "VER",
+      "to": "SUB",
+      "verb": "冻结子集结构",
+      "cardinality": "N:M（逻辑子集跨版本）"
+    },
+    {
+      "id": "R-03",
+      "from": "SUB",
+      "to": "SPL",
+      "verb": "包含划分",
+      "cardinality": "1:1..N"
+    },
+    {
+      "id": "R-04",
+      "from": "SPL",
+      "to": "ITEM",
+      "verb": "将样本归入划分",
+      "cardinality": "1:0..N（每版）"
+    },
+    {
+      "id": "R-05",
+      "from": "VER",
+      "to": "ITEM",
+      "verb": "固定成员及修订",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "R-06",
+      "from": "ITEM",
+      "to": "RES",
+      "verb": "引用字段对应的资源",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-08",
+      "from": "DS",
+      "to": "ACL",
+      "verb": "记录数据集访问授权",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-09",
+      "from": "DS",
+      "to": "TRASH",
+      "verb": "进入回收清理",
+      "cardinality": "1:0..N（生命周期）"
+    },
+    {
+      "id": "R-10",
+      "from": "SUB",
+      "to": "FIELD",
+      "verb": "定义字段和展示布局",
+      "cardinality": "1:0..N（含修订）"
+    },
+    {
+      "id": "R-11",
+      "from": "VER",
+      "to": "FIELD",
+      "verb": "固定字段修订",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "R-12",
+      "from": "FIELD",
+      "to": "ONT",
+      "verb": "绑定标注本体版本",
+      "cardinality": "N:0..1（每标注字段修订）"
+    },
+    {
+      "id": "R-13",
+      "from": "FIELD",
+      "to": "ANN",
+      "verb": "声明标注目标与类型",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-14",
+      "from": "ITEM",
+      "to": "ANN",
+      "verb": "保存样本的标注层",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-15",
+      "from": "ANN",
+      "to": "RES",
+      "verb": "绑定目标资源并核对回件修订",
+      "cardinality": "N:1"
+    },
+    {
+      "id": "R-16",
+      "from": "ONT",
+      "to": "PRED",
+      "verb": "限定预标注的输出格式",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-17",
+      "from": "MODEL",
+      "to": "PRED",
+      "verb": "为预标注任务提供推理",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-18",
+      "from": "PRED",
+      "to": "ANN",
+      "verb": "提供可查看或评估的预测层",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-19",
+      "from": "JOB",
+      "to": "DER",
+      "verb": "生成分析结果版本",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-20",
+      "from": "DER",
+      "to": "ITEM",
+      "verb": "按样本关联分析结果",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "R-21",
+      "from": "SRC",
+      "to": "LOC",
+      "verb": "管理授权位置",
+      "cardinality": "1:1..N（对象存储型）"
+    },
+    {
+      "id": "R-22",
+      "from": "SRC",
+      "to": "QUERY",
+      "verb": "提供查询所用的连接及修订",
+      "cardinality": "1:0..N（SQL 型）"
+    },
+    {
+      "id": "R-23",
+      "from": "LOC",
+      "to": "RES",
+      "verb": "仅授权外部原件读取",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-24",
+      "from": "LOC",
+      "to": "STORE",
+      "verb": "限定客户自有存储的写入范围",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-25",
+      "from": "DS",
+      "to": "STORE",
+      "verb": "声明默认存储策略",
+      "cardinality": "1:1（当前）"
+    },
+    {
+      "id": "R-26",
+      "from": "STORE",
+      "to": "FILE",
+      "verb": "保存写入的文件",
+      "cardinality": "1:0..N（每具体位置）"
+    },
+    {
+      "id": "R-27",
+      "from": "RES",
+      "to": "FILE",
+      "verb": "定位实际文件版本",
+      "cardinality": "N:0..1（每引用）"
+    },
+    {
+      "id": "R-28",
+      "from": "IMP",
+      "to": "SRC",
+      "verb": "锁定来源修订",
+      "cardinality": "N:0..M"
+    },
+    {
+      "id": "R-29",
+      "from": "IMP",
+      "to": "QUERY",
+      "verb": "保存提交时的查询配置",
+      "cardinality": "N:0..1"
+    },
+    {
+      "id": "R-30",
+      "from": "QUERY",
+      "to": "LOC",
+      "verb": "可选核验媒体读取位置",
+      "cardinality": "N:0..1"
+    },
+    {
+      "id": "R-31",
+      "from": "IMP",
+      "to": "VER",
+      "verb": "固定导入所用的草稿版本",
+      "cardinality": "N:1"
+    },
+    {
+      "id": "R-32",
+      "from": "IMP",
+      "to": "ITEM",
+      "verb": "新增样本或样本修订",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-33",
+      "from": "IMP",
+      "to": "LOC",
+      "verb": "记录来源的读取位置",
+      "cardinality": "N:0..M"
+    },
+    {
+      "id": "R-34",
+      "from": "EXP",
+      "to": "ITEM",
+      "verb": "固定导出的样本名单",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "R-35",
+      "from": "EXP",
+      "to": "RES",
+      "verb": "打包可读原件",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "R-36",
+      "from": "JOB",
+      "to": "AUD",
+      "verb": "记录处理任务的状态变化",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-37",
+      "from": "VIEW",
+      "to": "SUB",
+      "verb": "记录视图所属的子集",
+      "cardinality": "N:1"
+    },
+    {
+      "id": "R-38",
+      "from": "VIEW",
+      "to": "DER",
+      "verb": "固定视图使用的结果版本",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "R-39",
+      "from": "VIEW",
+      "to": "ITEM",
+      "verb": "保存名单中的样本",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "R-40",
+      "from": "IDX",
+      "to": "FIELD",
+      "verb": "绑定索引字段版本",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "R-41",
+      "from": "IDX",
+      "to": "ITEM",
+      "verb": "覆盖已有可用向量的样本",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "R-42",
+      "from": "JOB",
+      "to": "IDX",
+      "verb": "产生向量与投影",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-43",
+      "from": "EVAL",
+      "to": "ANN",
+      "verb": "固定评估使用的标注依据",
+      "cardinality": "N:M（取决于评估模式）"
+    },
+    {
+      "id": "R-44",
+      "from": "EVAL",
+      "to": "HARD",
+      "verb": "提供可复核的候选信号与证据",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-45",
+      "from": "HARD",
+      "to": "ITEM",
+      "verb": "关联原样本及修订",
+      "cardinality": "N:1（每候选）"
+    },
+    {
+      "id": "R-54",
+      "from": "IMP",
+      "to": "AUD",
+      "verb": "在操作记录中关联导入任务",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "R-55",
+      "from": "SRC",
+      "to": "ACL",
+      "verb": "按数据集提供使用授权",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "R-57",
+      "from": "IMP",
+      "to": "STORE",
+      "verb": "固定副本和产物的保存目标",
+      "cardinality": "N:0..1（新任务固定 1）"
+    },
+    {
+      "id": "FOUND-0",
+      "from": "Account",
+      "to": "Session",
+      "verb": "建立",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "FOUND-1",
+      "from": "Account",
+      "to": "Membership",
+      "verb": "持有",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "FOUND-2",
+      "from": "Space",
+      "to": "Membership",
+      "verb": "管理",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "FOUND-3",
+      "from": "Membership",
+      "to": "Role",
+      "verb": "授予",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "FOUND-4",
+      "from": "Invitation",
+      "to": "Membership",
+      "verb": "接受后建立",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "FOUND-5",
+      "from": "Space",
+      "to": "Entitlement",
+      "verb": "使用",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "FOUND-7",
+      "from": "Notification",
+      "to": "Account",
+      "verb": "送达",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "FOUND-8",
+      "from": "ExportFile",
+      "to": "RunRecord",
+      "verb": "来源于",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "FOUND-9",
+      "from": "AuditEntry",
+      "to": "ExportFile",
+      "verb": "记录下载",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "FOUND-12",
+      "from": "RunRecord",
+      "to": "CanonicalEnvelope",
+      "verb": "固定逐条回执",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "FOUND-13",
+      "from": "CanonicalEnvelope",
+      "to": "AtomicPrimitive",
+      "verb": "组合",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "FOUND-15",
+      "from": "ModelAlias",
+      "to": "ModelRevision",
+      "verb": "启用校验通过的修订",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "FOUND-18",
+      "from": "ModelRevision",
+      "to": "CredentialRef",
+      "verb": "引用加密密钥",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "FOUND-19",
+      "from": "ExecutionSnapshot",
+      "to": "ModelRevision",
+      "verb": "冻结已生效版本",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "FOUND-20",
+      "from": "ExecutionSnapshot",
+      "to": "InferenceShard",
+      "verb": "仅分派授权输入",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "FOUND-21",
+      "from": "InferenceShard",
+      "to": "GatewayCall",
+      "verb": "按并发限额调度",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "FOUND-22",
+      "from": "GatewayCall",
+      "to": "RevisionLayer",
+      "verb": "按幂等键写入",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "ACC90-1",
+      "from": "Account",
+      "to": "LoginRequest",
+      "verb": "确认或拒绝",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "ACC90-2",
+      "from": "LoginRequest",
+      "to": "DeviceSession",
+      "verb": "一次批准建立",
+      "cardinality": "1:0..1"
+    },
+    {
+      "id": "ACC90-3",
+      "from": "Space",
+      "to": "ApiApplication",
+      "verb": "登记",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "ACC90-4",
+      "from": "Account",
+      "to": "ApiApplication",
+      "verb": "创建但不代替调用",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "ACC90-5",
+      "from": "ApiApplication",
+      "to": "ApplicationGrant",
+      "verb": "受限于",
+      "cardinality": "1:1"
+    },
+    {
+      "id": "ACC90-6",
+      "from": "ApplicationGrant",
+      "to": "DS",
+      "verb": "指定或覆盖全空间",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "ACC90-7",
+      "from": "ApiApplication",
+      "to": "CredentialVersion",
+      "verb": "轮换",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "ACC90-8",
+      "from": "ApiApplication",
+      "to": "AuditEntry",
+      "verb": "记录请求结果",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "ACC90-9",
+      "from": "DeviceSession",
+      "to": "AuditEntry",
+      "verb": "记录本人请求",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "W2-1",
+      "from": "RES",
+      "to": "MedicalVolumeAsset",
+      "verb": "绑定序列修订",
+      "cardinality": "1:0..1"
+    },
+    {
+      "id": "W2-2",
+      "from": "EVAL",
+      "to": "EvaluationRun",
+      "verb": "冻结评估",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "W2-3",
+      "from": "EvaluationRun",
+      "to": "RunRecord",
+      "verb": "引用预测",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "W2-5",
+      "from": "EXP",
+      "to": "ExportFile",
+      "verb": "交付产物",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "W2-6",
+      "from": "ModelRevision",
+      "to": "ProtocolDriver",
+      "verb": "指定协议",
+      "cardinality": "N:1"
+    },
+    {
+      "id": "W2-7",
+      "from": "Space",
+      "to": "ONT",
+      "verb": "管理本体",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "T191-01",
+      "from": "Space",
+      "to": "ComputeTarget",
+      "verb": "管理执行位置",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "T191-02",
+      "from": "ComputeTarget",
+      "to": "CredentialRef",
+      "verb": "委托短期访问",
+      "cardinality": "N:0..1"
+    },
+    {
+      "id": "T191-03",
+      "from": "ComputeTarget",
+      "to": "LOC",
+      "verb": "挂载授权位置",
+      "cardinality": "N:0..1"
+    },
+    {
+      "id": "T191-04",
+      "from": "DS",
+      "to": "TrainingSpec",
+      "verb": "定义目标",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "T191-05",
+      "from": "TrainingSpec",
+      "to": "VER",
+      "verb": "锁定发布版本",
+      "cardinality": "N:1"
+    },
+    {
+      "id": "T191-06",
+      "from": "TrainingSpec",
+      "to": "SUB",
+      "verb": "选用子集",
+      "cardinality": "N:1"
+    },
+    {
+      "id": "T191-07",
+      "from": "TrainingSpec",
+      "to": "SPL",
+      "verb": "按用途冻结名单",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "T191-08",
+      "from": "TrainingSpec",
+      "to": "VIEW",
+      "verb": "引用错题名单",
+      "cardinality": "N:0..1"
+    },
+    {
+      "id": "T191-09",
+      "from": "TrainingSpec",
+      "to": "EvaluationRun",
+      "verb": "承接诊断报告",
+      "cardinality": "N:0..1"
+    },
+    {
+      "id": "T191-10",
+      "from": "TrainingSpec",
+      "to": "IDX",
+      "verb": "固定挖掘索引",
+      "cardinality": "N:0..1"
+    },
+    {
+      "id": "T191-11",
+      "from": "TrainingSpec",
+      "to": "ModelRevision",
+      "verb": "绑定父代",
+      "cardinality": "N:0..1"
+    },
+    {
+      "id": "T191-12",
+      "from": "TrainingSpec",
+      "to": "ComputeTarget",
+      "verb": "预检算力",
+      "cardinality": "N:0..1"
+    },
+    {
+      "id": "T191-13",
+      "from": "TrainingSpec",
+      "to": "TrainingRun",
+      "verb": "实例化",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "T191-14",
+      "from": "TrainingRun",
+      "to": "ComputeTarget",
+      "verb": "调度",
+      "cardinality": "N:1"
+    },
+    {
+      "id": "T191-15",
+      "from": "TrainingRun",
+      "to": "JOB",
+      "verb": "追踪尝试",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "T191-16",
+      "from": "TrainingRun",
+      "to": "TrainingRun",
+      "verb": "从旧运行派生",
+      "cardinality": "N:0..1"
+    },
+    {
+      "id": "T191-17",
+      "from": "TrainingRun",
+      "to": "ModelArtifactRevision",
+      "verb": "固化",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "T191-18",
+      "from": "ModelArtifactRevision",
+      "to": "ModelArtifactRevision",
+      "verb": "派生变体",
+      "cardinality": "N:0..1"
+    },
+    {
+      "id": "T191-19",
+      "from": "ModelArtifactRevision",
+      "to": "ModelRevision",
+      "verb": "继承基座",
+      "cardinality": "N:1"
+    },
+    {
+      "id": "T191-20",
+      "from": "ModelArtifactRevision",
+      "to": "EvaluationRun",
+      "verb": "引用成绩单",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "T191-21",
+      "from": "ModelArtifactRevision",
+      "to": "JOB",
+      "verb": "记录生产尝试",
+      "cardinality": "N:1"
+    },
+    {
+      "id": "T191-24",
+      "from": "ModelDeployment",
+      "to": "MODEL",
+      "verb": "登记服务",
+      "cardinality": "N:1"
+    },
+    {
+      "id": "T191-25",
+      "from": "ModelDeployment",
+      "to": "ModelRevision",
+      "verb": "引用固定修订",
+      "cardinality": "N:1"
+    },
+    {
+      "id": "T191-31",
+      "from": "ModelDeployment",
+      "to": "TrafficSamplingRule",
+      "verb": "应用采样修订",
+      "cardinality": "1:N"
+    },
+    {
+      "id": "T191-32",
+      "from": "TrafficSamplingRule",
+      "to": "VER",
+      "verb": "仅写目标草稿",
+      "cardinality": "N:1"
+    },
+    {
+      "id": "MC-01",
+      "from": "RES",
+      "to": "SPAN",
+      "verb": "定位派生片段",
+      "cardinality": "1:0..N"
+    },
+    {
+      "id": "MC-02",
+      "from": "IDX",
+      "to": "SPAN",
+      "verb": "覆盖可搜单元",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "MC-03",
+      "from": "VIEW",
+      "to": "SPAN",
+      "verb": "固定命中名单",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "MC-04",
+      "from": "EXP",
+      "to": "SPAN",
+      "verb": "导出片段引用",
+      "cardinality": "N:M"
+    },
+    {
+      "id": "MC-05",
+      "from": "ANN",
+      "to": "SPAN",
+      "verb": "锚定片段级标注或预测",
+      "cardinality": "N:0..1"
+    }
+  ]
+}

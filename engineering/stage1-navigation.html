@@ -1,1 +1,93 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>4412 · 页面入口与需求定位</title><style>body{max-width:840px;margin:3rem auto;font:16px/1.65 system-ui}section{border-top:1px solid #bbb}code{color:#275774}</style><h1>页面入口与需求定位</h1><p><a href="component-reading.html#ACC-LOGIN">设备登录 / Device login</a>　<a href="component-reading.html#ACC-APPS">API 访问 / API access</a>　<a href="Access.md">#90 产品详设与接口 / Access specification</a></p><section><h2>数据集管理 / Datasets</h2><code>#catalog</code><p>登录、切换工作空间和旧 #home 都进入目录；在所选数据集内进入概览、浏览、语义画布、难例或运行。</p></section><section><h2>概览 / Overview</h2><code>#overview</code><p>标题区导入与分享；版本头栏编辑、发布或创建草稿；子集和划分进入对应的数据范围。</p></section><section><h2>数据浏览 / Browse</h2><code>#browse</code><p>AI 处理与策展提供预标注、决策模型、向量与随机抽取；勾选样本后可从批量浮条限定运行范围。</p></section><section><h2>导入 / Import</h2><code>#importFlow</code><p>选择来源 → 组织样本 → 确认字段 → 确认目标并提交。默认自动识别；五组行业格式支持手动纠偏。</p></section><section><h2>本体管理 / Ontologies</h2><code>#ontology</code><p>维护复用的标注体系、标签和版本。</p></section><section><h2>模型广场 / Model Hub</h2><code>#studio</code><p>目录发现、默认路由、历史试用；模型服务凭证在集成管理。</p></section><section><h2>存储管理 / Storage</h2><code>#storage</code><p>SaaS 存储桶、资源摘要与重新检查；私有部署提供内网网关。</p></section><section><h2>集成 / Integrations</h2><code>#integrations</code><p>数据源、模型服务和 API 访问；第三阶段增加环境和 Agent。</p></section><section><h2>设备与应用 / Devices and applications</h2><code>#profile?area=devices · #integrations?screen=access</code><p>本人管理单台设备，Owner 管理应用。演示控制台可发起登录、道路导入和客服导出。</p></section><section><h2>文件与导出 / Exports</h2><code>#exports</code><p>下载和追踪导出文件。</p></section><section><h2>安全与访问 / Security</h2><code>#settings?tab=security</code><p>查看单点登录状态，前往个人中心管理已授权设备。</p></section><section><h2>审计日志 / Audit Log</h2><code>#settings?tab=audit</code><p>时间、操作人、动作、对象、状态五列。10 条每页；事件筛选和搜索影响导出 CSV 的范围。</p></section><section><h2>演示控制台 / Demo Console</h2><code>Demo Console</code><p>本页需求只采集当前业务模块；Alt+D 打开对应沙盘；业务飞轮默认关闭。</p></section></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tars · 7 大一级导航与页面入口定位</title>
+<style>
+  
+  :root{--bg:#f8fafc;--surface:#ffffff;--subtle:#f1f5f9;--wash:#e2e8f0;--ink:#0f172a;--ink2:#334155;--muted:#64748b;--border:#cbd5e1;--border2:#e2e8f0;--accent:#17478b;--accent-bg:#eff6ff;--err-bg:#fef2f2;--err-fg:#b91c1c;--err-border:#fca5a5}
+  *{box-sizing:border-box}
+  body{margin:0;font:14.5px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  header.eng-bar{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+  header.eng-bar .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15.5px;color:var(--ink)}
+  header.eng-bar nav{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:550}
+  header.eng-bar nav a[aria-current="page"]{color:#0f172a;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:2px}
+  .eng-wrap{max-width:1280px;margin:0 auto;padding:22px 20px 56px;scroll-margin-top:64px}
+  .eng-card{background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:18px 20px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  .pill{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:650;background:var(--subtle);color:var(--ink2);border:1px solid var(--border2);white-space:nowrap}
+  .pill.p1{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+  .pill.p2{background:#f0fdfa;color:#0f766e;border-color:#99f6e4}
+  .pill.p3{background:#faf5ff;color:#7e22ce;border-color:#e9d5ff}
+  .pill.p4{background:#fffbeb;color:#b45309;border-color:#fde68a}
+  .pill.p5{background:#fff1f2;color:#be123c;border-color:#fecdd3}
+
+  table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border2);border-radius:12px;overflow:hidden}
+  th,td{padding:11px 14px;border-bottom:1px solid var(--border2);text-align:left;vertical-align:top}
+  th{background:var(--subtle);font-size:12.5px;color:var(--ink2)}
+  tr:last-child td{border-bottom:0}
+</style>
+</head>
+<body>
+<header class="eng-bar">
+    <div class="brand"><span>Tars 研发参考</span><span class="pill">7 大导航入口</span></div>
+    <nav aria-label="研发参考导航">
+      <a href="reference.html">研发参考与架构动图</a><a href="index.html#list">5 期 43 项功能清单</a><a href="uml-reading.html">全局 UML 浏览器</a><a href="stage1-navigation.html" aria-current="page">7 大导航入口</a><a href="business-guide.html">业务场景闭环</a><a href="foundation.html">基础平台架构</a><a href="access-spec.html">访问与权限规范</a>
+      <a href="../index.html" target="_blank" rel="noopener">返回主应用 ↗</a>
+    </nav>
+  </header>
+<main class="eng-wrap">
+  <h1 style="margin:0 0 6px;font-size:22px">Tars 平台 7 大一级导航与核心工作台入口</h1>
+  <p style="margin:0 0 18px;color:var(--ink2)">与现行平台左侧一级导航严格 1:1 对齐（含独立「任务监控」与数据集内「模型训练」），对象存储统一归口至「集成管理」，不再保留废弃独立存储菜单或外部目录登录页。</p>
+  <table>
+    <thead><tr><th style="width:210px">菜单与模块</th><th style="width:220px">真实应用路由</th><th>核心能力职责</th><th style="width:140px">研发规格</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>数据集管理 / Datasets</strong></td>
+        <td><a href="../index.html#catalog" target="_blank" rel="noopener"><code>#catalog</code> ↗</a></td>
+        <td>数据集目录、场景导览、版本/子集/划分、两模式三端数据导入、多模态浏览与 7 类查看器、质量与去重、语义画布、批量预标注、模型评估与多模态片段策展</td>
+        <td><a href="reference.html#SHL-NAV-01">查阅模块规格 →</a></td>
+      </tr><tr>
+        <td><strong>数据集 · 模型训练 / Training</strong></td>
+        <td><a href="../index.html#training?dataset=ds_road_202611&amp;scenario=road-gap" target="_blank" rel="noopener"><code>#training?dataset=ds_road_202611&amp;scenario=road-gap</code> ↗</a></td>
+        <td>4/5 期 2D 视觉检测、ASR 热词与微调、VLM 微调与检索模型训练，含防泄漏检查、算力路由与断点续训</td>
+        <td><a href="reference.html#TRN-TAB">查阅模块规格 →</a></td>
+      </tr><tr>
+        <td><strong>本体管理 / Ontology</strong></td>
+        <td><a href="../index.html#ontology" target="_blank" rel="noopener"><code>#ontology</code> ↗</a></td>
+        <td>跨数据集共享的对象类别、属性、关系与分类题本体库，版本发布与子集默认绑定</td>
+        <td><a href="reference.html#SHL-NAV-02">查阅模块规格 →</a></td>
+      </tr><tr>
+        <td><strong>模型广场 / Model Hub</strong></td>
+        <td><a href="../index.html#studio" target="_blank" rel="noopener"><code>#studio</code> ↗</a></td>
+        <td>商业外部 API（BYOK）与组织自有私有端点接入、ASR 自由语种标签、按模态单条试用、已训练模型验收与接入服务状态</td>
+        <td><a href="reference.html#SHL-NAV-03">查阅模块规格 →</a></td>
+      </tr><tr>
+        <td><strong>集成管理 / Integrations</strong></td>
+        <td><a href="../index.html#integrations" target="_blank" rel="noopener"><code>#integrations</code> ↗</a></td>
+        <td>对象存储零拷贝授权（S3 / OSS / GCS / MinIO）、只读 SQL 数仓、Hugging Face 仓库、训练算力目标（BYOC）与应用 OAuth API 访问</td>
+        <td><a href="reference.html#SHL-NAV-05">查阅模块规格 →</a></td>
+      </tr><tr>
+        <td><strong>文件与导出 / Files &amp; Exports</strong></td>
+        <td><a href="../index.html#exports" target="_blank" rel="noopener"><code>#exports</code> ↗</a></td>
+        <td>导出中心、CVAT / Label Studio 精标送标包、Mode A 引用清单 / Mode B 物理包交付与按尝试重试</td>
+        <td><a href="reference.html#SHL-NAV-06">查阅模块规格 →</a></td>
+      </tr><tr>
+        <td><strong>任务监控 / Jobs Monitor</strong></td>
+        <td><a href="../index.html#jobs" target="_blank" rel="noopener"><code>#jobs</code> ↗</a></td>
+        <td>工作空间级全局异步任务监控（导入 / 预标注 / 评估 / 导出 / 训练），支持按数据集 ID、任务类型与状态联合筛选并同步 URL</td>
+        <td><a href="reference.html#SHL-NAV-08">查阅模块规格 →</a></td>
+      </tr><tr>
+        <td><strong>空间设置 / Workspace Settings</strong></td>
+        <td><a href="../index.html#settings" target="_blank" rel="noopener"><code>#settings</code> ↗</a></td>
+        <td>常规与安全（数据不出域公网熔断）、成员与角色（Owner / Member / Viewer）、平台托管存储用量与只读 BYOK/License 状态、5 列审计日志</td>
+        <td><a href="reference.html#SHL-NAV-07">查阅模块规格 →</a></td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="margin-top:16px;font-size:13px;color:var(--muted)">更多规范：<a href="access-spec.html">个人设备登录与应用 API 访问规范</a> · <a href="uml-reading.html">全局 UML 实体浏览器</a> · <a href="index.html#list">5 期 43 项功能清单</a></p>
+</main>
+</body>
+</html>

@@ -1,260 +1,252 @@
-[
-  {
-    "id": "F01",
-    "name": "浏览器分片直传",
-    "route": "importFlow",
-    "phase": 1
-  },
-  {
-    "id": "F02",
-    "name": "Tars CLI / SDK / OpenAPI 批量上传",
-    "route": "importFlow?screen=program",
-    "phase": 1
-  },
-  {
-    "id": "F03",
-    "name": "对象存储原位接入与 Hugging Face 导入",
-    "route": "importFlow?screen=storage",
-    "phase": 1
-  },
-  {
-    "id": "F04",
-    "name": "视觉与客服语音多文件配对",
-    "route": "importFlow",
-    "phase": 1
-  },
-  {
-    "id": "F06",
-    "name": "SQL 数据库与数仓只读查询导入",
-    "route": "importFlow?screen=datalake",
-    "phase": 2
-  },
-  {
-    "id": "F07",
-    "name": "LeRobot 同步组与脱敏 CT 序列接入",
-    "route": "importFlow?dataset=ds_embodied_episodes",
-    "phase": 1
-  },
-  {
-    "id": "F08",
-    "name": "MCAP / ROS2 流式解包与桶 Webhook 增量入库",
-    "route": "importFlow",
-    "phase": 3
-  },
-  {
-    "id": "F09",
-    "name": "数据集目录、行业导览与数据集卡",
-    "route": "catalog",
-    "phase": 1
-  },
-  {
-    "id": "F10",
-    "name": "子集独立 Schema 与展示布局",
-    "route": "overview?panel=editSubset",
-    "phase": 1
-  },
-  {
-    "id": "F11",
-    "name": "自动划分训练集、验证集和测试集",
-    "route": "allocation?dataset=ds_road_202611&version=V1.1&subset=day&split=all",
-    "phase": 1
-  },
-  {
-    "id": "F12",
-    "name": "不可变发布版本与版本 Diff",
-    "route": "overview?panel=versionDiff",
-    "phase": 1
-  },
-  {
-    "id": "F13",
-    "name": "权限、分享、公开页与回收站",
-    "route": "overview?panel=share",
-    "phase": 1
-  },
-  {
-    "id": "F14",
-    "name": "受控数据包导出与分页 API",
-    "route": "export",
-    "phase": 1
-  },
-  {
-    "id": "F15",
-    "name": "全链路操作审计与外部访问日志",
-    "route": "settings?tab=audit",
-    "phase": 1
-  },
-  {
-    "id": "F16",
-    "name": "零认知表格、画廊与派生列",
-    "route": "browse",
-    "phase": 1
-  },
-  {
-    "id": "F17",
-    "name": "组合筛选、排序、随机抽样与 Slice",
-    "route": "browse?panel=filter",
-    "phase": 1
-  },
-  {
-    "id": "F18",
-    "name": "多模态联动样本查看器",
-    "route": "browse?dataset=ds_road_202611&subset=day&panel=detail&sample=road_000001",
-    "phase": 1
-  },
-  {
-    "id": "F19",
-    "name": "自选规则数据质量检测",
-    "route": "e_analysis?section=quality",
-    "phase": 1
-  },
-  {
-    "id": "F20",
-    "name": "双臂 Episode 同步查看与 CT 阅片",
-    "route": "browse?dataset=ds_embodied_episodes&subset=episodes&panel=detail&sample=episodes_0001",
-    "phase": 2
-  },
-  {
-    "id": "F21",
-    "name": "精确哈希与近似内容去重",
-    "route": "e_analysis?section=duplicate",
-    "phase": 1
-  },
-  {
-    "id": "F22",
-    "name": "Embedding 向量索引与二维投影",
-    "route": "e_canvas",
-    "phase": 1
-  },
-  {
-    "id": "F23",
-    "name": "跨模态语义检索与找相似",
-    "route": "browse",
-    "phase": 1
-  },
-  {
-    "id": "F24",
-    "name": "二维语义画布与框选复核",
-    "route": "e_canvas",
-    "phase": 1
-  },
-  {
-    "id": "F25",
-    "name": "跨模态图文 / 音文一致性检查",
-    "route": "e_analysis?section=consistency",
-    "phase": 2
-  },
-  {
-    "id": "F26",
-    "name": "本体版本与子集默认绑定",
-    "route": "ontology",
-    "phase": 1
-  },
-  {
-    "id": "F27",
-    "name": "模型目录与单条试用台",
-    "route": "studio",
-    "phase": 1
-  },
-  {
-    "id": "F28",
-    "name": "商业 API 与客户已有推理端点",
-    "route": "studio",
-    "phase": 1
-  },
-  {
-    "id": "F29",
-    "name": "预标注三层 Schema 与独立修订层",
-    "route": "studio",
-    "phase": 1
-  },
-  {
-    "id": "F30",
-    "name": "可视化自定义 JSON Schema 抽取",
-    "route": "studio",
-    "phase": 2
-  },
-  {
-    "id": "F31",
-    "name": "平台托管 GPU 部署与副本配置",
-    "route": "studio",
-    "phase": 3
-  },
-  {
-    "id": "F32",
-    "name": "批量预标注试跑与方案复用",
-    "route": "browse?panel=preannotate",
-    "phase": 1
-  },
-  {
-    "id": "F33",
-    "name": "决策模型批量策展与试跑算账",
-    "route": "browse",
-    "phase": 1
-  },
-  {
-    "id": "F34",
-    "name": "标注统计与属性下钻",
-    "route": "preannotations?dataset=ds_road_202611",
-    "phase": 1
-  },
-  {
-    "id": "F35",
-    "name": "拿不准样本连续人工复核",
-    "route": "e_saved",
-    "phase": 1
-  },
-  {
-    "id": "F36",
-    "name": "全局处理与探索运行记录",
-    "route": "e_saved",
-    "phase": 1
-  },
-  {
-    "id": "F41",
-    "name": "预测与真值定量评估",
-    "route": "e_eval?dataset=ds_road_202611",
-    "phase": 1
-  },
-  {
-    "id": "F42",
-    "name": "多模型比较与无真值难例挖掘",
-    "route": "e_tasks",
-    "phase": 1
-  },
-  {
-    "id": "F43",
-    "name": "精标平台与训练集群交接回流",
-    "route": "browse?dataset=ds_road_202611",
-    "phase": 1
-  },
-  {
-    "id": "F44",
-    "name": "Agent 沙箱评测与多步轨迹挖掘",
-    "route": "e_tasks?dataset=ds_cs_202610",
-    "phase": 3
-  },
-  {
-    "id": "F45",
-    "name": "Dataset CI Webhook 回归门禁",
-    "route": "e_tasks",
-    "phase": 3
-  },
-  {
-    "id": "F46",
-    "name": "客户自有内网存储网关",
-    "route": "storage",
-    "phase": 1
-  },
-  {
-    "id": "F47",
-    "name": "数据不出域熔断与离线镜像交付",
-    "route": "settings?screen=delivery",
-    "phase": 2
-  },
-  {
-    "id": "F48",
-    "name": "企业单点登录与工作空间访问",
-    "route": "settings?tab=security",
-    "phase": 1
-  }
-]
+{
+  "source": "src/v3/features.js",
+  "phases": [
+    {
+      "phase": 1,
+      "title": "范围 1 · 基础功能",
+      "incremental": 32,
+      "cumulative": 32
+    },
+    {
+      "phase": 2,
+      "title": "范围 2 · 行业扩展",
+      "incremental": 2,
+      "cumulative": 34
+    },
+    {
+      "phase": 3,
+      "title": "范围 3 · 高级专业",
+      "incremental": 2,
+      "cumulative": 36
+    },
+    {
+      "phase": 4,
+      "title": "范围 4 · 2D/ASR 训练",
+      "incremental": 5,
+      "cumulative": 41
+    },
+    {
+      "phase": 5,
+      "title": "范围 5 · VLM/RAG 训练",
+      "incremental": 2,
+      "cumulative": 43
+    }
+  ],
+  "features": [
+    {
+      "id": "F01",
+      "phase": 1,
+      "name": "浏览器分片直传"
+    },
+    {
+      "id": "F02",
+      "phase": 1,
+      "name": "Tars CLI / SDK / OpenAPI 批量上传"
+    },
+    {
+      "id": "F03",
+      "phase": 1,
+      "name": "对象存储原位接入与增量同步"
+    },
+    {
+      "id": "F04",
+      "phase": 1,
+      "name": "多机位视觉与客服多文件配对及标注回流"
+    },
+    {
+      "id": "F06",
+      "phase": 1,
+      "name": "SQL 数据库与数仓只读查询导入"
+    },
+    {
+      "id": "F07",
+      "phase": 2,
+      "name": "行业专用格式直选接入（DICOM/NIfTI/LeRobot/MCAP/nuScenes/OpenLABEL）"
+    },
+    {
+      "id": "F08",
+      "phase": 2,
+      "name": "MCAP / ROS2 流式解包与对象存储增量同步"
+    },
+    {
+      "id": "F09",
+      "phase": 1,
+      "name": "数据集目录、场景导览与数据集卡"
+    },
+    {
+      "id": "F10",
+      "phase": 1,
+      "name": "子集独立 Schema 管理"
+    },
+    {
+      "id": "F11",
+      "phase": 1,
+      "name": "标准 train / val / test 比例切分与防泄漏分组"
+    },
+    {
+      "id": "F12",
+      "phase": 1,
+      "name": "不可变发布版本与版本 Diff"
+    },
+    {
+      "id": "F13",
+      "phase": 1,
+      "name": "空间成员权限、受控分享与回收站"
+    },
+    {
+      "id": "F14",
+      "phase": 1,
+      "name": "多场景受控导出与 CVAT / Label Studio 送标模板"
+    },
+    {
+      "id": "F15",
+      "phase": 1,
+      "name": "合规操作审计日志（5 列精简）与 CSV / JSONL 导出"
+    },
+    {
+      "id": "F16",
+      "phase": 1,
+      "name": "自适应表格、画廊与派生列"
+    },
+    {
+      "id": "F17",
+      "phase": 1,
+      "name": "组合筛选、排序、随机抽样与已保存视图"
+    },
+    {
+      "id": "F18",
+      "phase": 1,
+      "name": "模态自适应样本查看器（2D 视觉 / 多模态对话与图文 / 音频波形转写）"
+    },
+    {
+      "id": "F19",
+      "phase": 1,
+      "name": "自选规则数据质量检测与文本 PII 脱敏"
+    },
+    {
+      "id": "F20",
+      "phase": 3,
+      "name": "高级医学三视图 MPR 阅片、自动动作片段切分与连续帧 3D 点云追踪"
+    },
+    {
+      "id": "F21",
+      "phase": 1,
+      "name": "精确哈希与图像/文本近似去重"
+    },
+    {
+      "id": "F22",
+      "phase": 1,
+      "name": "Embedding 向量索引与二维投影"
+    },
+    {
+      "id": "F23",
+      "phase": 1,
+      "name": "跨模态语义检索与找相似"
+    },
+    {
+      "id": "F24",
+      "phase": 1,
+      "name": "二维语义画布与框选复核"
+    },
+    {
+      "id": "F25",
+      "phase": 1,
+      "name": "本体版本与子集默认绑定"
+    },
+    {
+      "id": "F26",
+      "phase": 1,
+      "name": "模型广场、已接入服务管理与单条试用 Playground"
+    },
+    {
+      "id": "F27",
+      "phase": 1,
+      "name": "外部 API Key（BYOK）与内网私有推理端点接入"
+    },
+    {
+      "id": "F28",
+      "phase": 1,
+      "name": "批量预标注与并发配置"
+    },
+    {
+      "id": "F29",
+      "phase": 1,
+      "name": "LLM 裁判打分 / 批量质检"
+    },
+    {
+      "id": "F30",
+      "phase": 1,
+      "name": "标注统计与属性下钻"
+    },
+    {
+      "id": "F31",
+      "phase": 1,
+      "name": "工作空间级全局任务监控与数据集筛选"
+    },
+    {
+      "id": "F32",
+      "phase": 1,
+      "name": "定量评估（2D 检测 / 多模态开放生成 / ASR WER·CER·DER）与错题下钻"
+    },
+    {
+      "id": "F33",
+      "phase": 1,
+      "name": "数据浏览预测难例（低置信度 / 多模型预测分歧）"
+    },
+    {
+      "id": "F34",
+      "phase": 3,
+      "name": "子集合并与子集复制"
+    },
+    {
+      "id": "F35",
+      "phase": 1,
+      "name": "对象存储桶授权连通性配置（S3/GCS/OSS/MinIO）与空间只读用量"
+    },
+    {
+      "id": "F36",
+      "phase": 1,
+      "name": "数据不出域公网熔断与内网隔离"
+    },
+    {
+      "id": "F41",
+      "phase": 1,
+      "name": "空间用量配额（BYOK）、角色权限与只读 License 状态"
+    },
+    {
+      "id": "F51",
+      "phase": 4,
+      "name": "2D 视觉模型训练"
+    },
+    {
+      "id": "F52",
+      "phase": 4,
+      "name": "语音转写：热词与微调"
+    },
+    {
+      "id": "F53",
+      "phase": 4,
+      "name": "训练算力"
+    },
+    {
+      "id": "F54",
+      "phase": 4,
+      "name": "已训练模型与验收结果"
+    },
+    {
+      "id": "F55",
+      "phase": 4,
+      "name": "接入服务状态"
+    },
+    {
+      "id": "F57",
+      "phase": 5,
+      "name": "视觉语言模型微调"
+    },
+    {
+      "id": "F58",
+      "phase": 5,
+      "name": "检索模型训练"
+    }
+  ]
+}

@@ -1,825 +1,874 @@
-{
-  "meaning": "对象的业务关系。from 是关系起点，to 是关系终点，基数按「起点 : 终点」书写。",
-  "guide": {
-    "direction": "箭头从关系起点指向关系终点。方向说明两个对象在这条关系中的角色；关系的具体含义由业务动作和类型说明。",
-    "example": "例如 R-33：导入任务记录授权对象存储中的读取位置，导入任务与回执是起点，授权对象存储位置是终点。选择任一对象时，关系方向保持不变。",
-    "cardinality": "基数按「起点 : 终点」书写。例如「数据集管理版本」为 1:0..N：一个数据集可有零个或多个版本，每个版本归属一个数据集。",
-    "types": {
-      "所有权": "表示业务上的归属或管理范围。",
-      "引用": "记录或使用另一个对象的标识或版本。",
-      "版本快照": "为一次操作或一个版本固定对象及其配置或修订。",
-      "派生": "基于起点对象生成结果或记录。"
-    },
-    "sameType": "起点与终点也可属于同一对象类型。例如 R-52：本次 Agent 评测运行引用原运行。满足两个方向的筛选条件，同一关系只显示一次。"
+[
+  {
+    "id": "R-01",
+    "from": "DS",
+    "to": "VER",
+    "verb": "管理版本",
+    "type": "所有权",
+    "cardinality": "1:0..N"
   },
-  "objects": [
-    {
-      "id": "DS",
-      "domain": "A",
-      "name": "数据集",
-      "type": "实体",
-      "identity": "数据集用 datasetId 定位，并保存所属租户、负责人和访问范围。目录列表与详情卡都读取同一份元信息，无需另建主表，例如两处都显示「道路场景图像集」。",
-      "plainDefinition": "数据集就是一个可交接的数据项目，团队在这里找数据、看归属和使用范围。例如负责道路样本的同事通过「道路场景图像集」查看有哪些版本可以使用。"
-    },
-    {
-      "id": "VER",
-      "domain": "A",
-      "name": "数据集版本",
-      "type": "版本化记录",
-      "identity": "用数据集编号与版本号识别。每个数据集至多有一个可写草稿；发布时固定成员、内容和结构，之后仍按数据集授权读取。例如修改 V1.1 的夜间记录不改变 V1.0。",
-      "plainDefinition": "版本是某一时点的一套数据和结构。像给交付包贴签：前一天交出去的 V1.0 不会因今天在 V1.1 补了雨夜图而变化。"
-    },
-    {
-      "id": "SUB",
-      "domain": "A",
-      "name": "数据集子集",
-      "type": "实体",
-      "identity": "用数据集内的 subsetId 定位，版本固定当时的子集结构和字段规则。比如日间 day 和夜间 night 分别查询，切到 night 不会把 day 的记录混入。",
-      "plainDefinition": "子集是在同一个数据集里按用途组织的一组数据，它可以有自己的列和浏览范围。例如团队分别管理白天与夜间道路图。"
-    },
-    {
-      "id": "SPL",
-      "domain": "A",
-      "name": "数据划分",
-      "type": "实体",
-      "identity": "用子集编号与 splitId 定位；它在同一结构里给样本分组。例如 train 和 test 共用 night 的字段，「全部划分」只汇总 night。",
-      "plainDefinition": "划分是在同一子集里贴一层分组标签。例如一批夜间图分别给训练和测试，字段定义照旧，只是读的人选不同组。"
-    },
-    {
-      "id": "ITEM",
-      "domain": "A",
-      "name": "样本与修订",
-      "type": "实体",
-      "identity": "item_id 识别逻辑样本；修订固定一份字段值和来源。列表显示的行号只是排序位置。例如补上 road_000001 的缺失字段会保存修订，原 ID 不变。",
-      "plainDefinition": "样本是用户逐条浏览或交接的一条记录。比如一条客服问答可以同时带录音和截图；补上截图仍是同一条记录，但内容有了新修订。"
-    },
-    {
-      "id": "RES",
-      "domain": "A",
-      "name": "资源引用",
-      "type": "记录",
-      "identity": "用样本修订、资源字段和资源版本确定要读哪份文件。例如 screenshot 的外部 URI 指向前视图，既不是样本 ID，也不代表已获读权限。",
-      "plainDefinition": "资源引用是按字段保存的文件地址和定位信息。例如一条记录的右侧道路图可以留在客户桶里，查看器获准后依地址打开。"
-    },
-    {
-      "id": "ACL",
-      "domain": "A",
-      "name": "访问授权",
-      "type": "关系记录",
-      "identity": "按作用范围、授权主体和允许动作保存记录。例如给同事读取某数据集的权限，不会跟着授予发布和改授权的权限。演示身份用于验证界面边界。",
-      "plainDefinition": "访问授权相当于一张写明人、范围和动作的通行证。例如小周可看道路集，但没有修改草稿或发布的许可。"
-    },
-    {
-      "id": "TRASH",
-      "domain": "A",
-      "name": "回收与清理记录",
-      "type": "记录",
-      "identity": "按数据集与删除事件记录。一项删除从可恢复进入最终清理；例如误删后在保留期内可恢复，清理完成仍保留审计记录。",
-      "plainDefinition": "这是回收站为每次删除保存的处理记录。比如误删一个数据集后能在保留期内找回；验证清理后这条记录还能说明何时发生过删除。"
-    },
-    {
-      "id": "FIELD",
-      "domain": "B",
-      "name": "字段规则与布局",
-      "type": "配置",
-      "identity": "每个子集分别保存字段定义及修订。它决定字段类型、用途和标注绑定，也记录查看器布局。例如 gt_detections 是绑定到 screenshot 的检测框字段。",
-      "plainDefinition": "字段规则告诉平台每列装什么、该如何校验和显示。例如前视图列装图片，检测框列描述这张图，查看器才能把框画对位置。"
-    },
-    {
-      "id": "ONT",
-      "domain": "B",
-      "name": "标注本体及版本",
-      "type": "版本化定义",
-      "identity": "用 ontologyId 与 versionId 识别一份标签词典及其版本。已发布版本固定类别、属性和选项，例如「车辆」和「行人」；跨版本怎样保持类别稳定身份仍需设计。",
-      "plainDefinition": "本体是给标注员和模型共用的标签说明书。例如道路模板列出车辆和行人可选值，并以发布版本保留当时的约定。"
-    },
-    {
-      "id": "ANN",
-      "domain": "B",
-      "name": "样本标注层",
-      "type": "分层记录",
-      "identity": "用样本修订、目标资源、结果层及其修订定位。人工真值、普通导入标注和模型预测各自存放；例如预测重跑生成另一层，既不覆盖人工车辆框，也不改写原导入标注。文件导入是来源，不自动决定用途。",
-      "plainDefinition": "标注层是一份附着在资源上的答案或候选答案。例如同一前视图可同时保留人工车辆框、从文件交来的待核实框、模型重跑的预测框，查看时可分别开关。每层可投影为 Annotation Facts，按框计实例、按样本 ID 去重计涉及样本。"
-    },
-    {
-      "id": "PRED",
-      "domain": "B",
-      "name": "预标注方案及结果",
-      "type": "配置与结果",
-      "identity": "保存可复用的参数方案，并按任务与样本记录每次输出。例如复用客服摘要方案跑另一条记录，会得到新的任务结果，不修改人工标注。",
-      "plainDefinition": "预标注对象记录模型怎么批量先填草稿，以及每条结果。例如客服摘要可以保存一套参数，下周再选新文本运行，产出另一批摘要。统计从实例事实聚合为 orient.annotation_stats.v1，筛选与回浏览沿用同一份命中名单。"
-    },
-    {
-      "id": "DER",
-      "domain": "B",
-      "name": "派生结果版本",
-      "type": "结果",
-      "identity": "用范围、结果版本和运行编号定位独立的分析结果。例如保存评估后，在浏览中读到 eval.fn；结果更新不会改写原样本字段规则，旧结果可继续复看。",
-      "plainDefinition": "这是分析写出的额外数据列及其版本。例如图文质检给每条样本一个匹配分，浏览时能筛低分，原图和原文不需要改。"
-    },
-    {
-      "id": "SRC",
-      "domain": "C",
-      "name": "数据源及修订",
-      "type": "版本化配置",
-      "identity": "用数据源或连接编号与修订定位一次登记。仓库按固定版本、数据库按模板、对象存储按位置读取；例如更新一个客户桶的授权会留下不同修订。",
-      "plainDefinition": "数据源是团队登记的一个外部读取入口。例如保存某个数据表连接后，导入员可重复使用，不用每次重新录入地址。"
-    },
-    {
-      "id": "LOC",
-      "domain": "C",
-      "name": "授权对象存储位置",
-      "type": "授权记录",
-      "identity": "用连接、位置编号和修订定位某桶或容器的前缀。分别保存列目录、读文件和写后读能力，例如只许读 refunds/T-042.json 时不能打开目录浏览。",
-      "plainDefinition": "存储位置是连接里允许操作的具体路径范围。例如同一个桶里可允许读 refunds/ 的文件，但不允许浏览或写入该目录。"
-    },
-    {
-      "id": "QUERY",
-      "domain": "C",
-      "name": "查询模板与输入快照",
-      "type": "配置与快照",
-      "identity": "查询配置保存连接、表、模板版本与参数。提交时另外固定本次记录清单，例如查询雨天道路并选前 100 条，重试仍依据该批快照。",
-      "plainDefinition": "查询模板记录怎样读表，输入快照记录这次到底取了哪些行。例如每天可查雨天记录，但周一已提交任务的前 100 条保持可追溯。"
-    },
-    {
-      "id": "STORE",
-      "domain": "C",
-      "name": "存储策略与平台桶",
-      "type": "配置与实体",
-      "identity": "保存写入策略与目标。比如选平台托管桶和选已获写权的客户前缀会得到不同目标；平台桶不会成为一条客户数据源记录。",
-      "plainDefinition": "存储策略决定要落盘时存到哪里。例如导入副本可放平台托管桶，也可放客户授权允许写入的位置。"
-    },
-    {
-      "id": "FILE",
-      "domain": "C",
-      "name": "平台文件与对象位置索引",
-      "type": "实体与记录",
-      "identity": "按保存位置和版本记录资源并计算用量。平台原件、客户副本、外部引用和临时文件分别统计，例如只引用客户原图不会增加平台原件数。",
-      "plainDefinition": "这是用于找文件和对账的资源目录。例如一张图只保留客户外链时仍有引用记录，但不会增加平台托管文件体积。"
-    },
-    {
-      "id": "MODEL",
-      "domain": "C",
-      "name": "模型服务与修订",
-      "type": "版本化配置",
-      "identity": "用服务或部署编号加修订定位可调用配置。例如两个端点都叫 YOLOv8 时仍是不同服务；任务需保存具体连接及版本。",
-      "plainDefinition": "模型服务告诉任务实际调用哪个部署。例如两个服务都显示 YOLOv8，任务仍能区分自己调用的是哪个端点和版本。"
-    },
-    {
-      "id": "IMP",
-      "domain": "D",
-      "name": "导入任务与回执",
-      "type": "任务",
-      "identity": "一个任务编号对应一次导入。它固定来源、范围、映射和保存目标，并保留实际输出与失败明细。例如首批成功导入两条，在回执中能按 ID 找回两条。",
-      "plainDefinition": "导入任务是一次搬数据或登记外部引用的执行记录。比如从本地交来四个视频，回执说明最终写了几条、每条 ID 和跳过或失败原因。"
-    },
-    {
-      "id": "EXP",
-      "domain": "D",
-      "name": "导出任务与导出文件",
-      "type": "任务与文件",
-      "identity": "一个任务编号对应一次导出。记录固定名单、格式及布局，并生成交接文件；例如将已发布的日间样本导出为 COCO 包，后续训练由下游发起。",
-      "plainDefinition": "导出任务是一次把确定范围的数据交给其他人的操作。比如选定雨夜测试名单后生成 COCO ZIP，收件人可核对成员和缺失原件。"
-    },
-    {
-      "id": "JOB",
-      "domain": "D",
-      "name": "处理任务及尝试",
-      "type": "任务与尝试",
-      "identity": "用任务编号识别请求，用尝试编号区分每次执行。例如首次部分失败后只重试失败项，新尝试仍挂原任务；各类任务各自保存细节。",
-      "plainDefinition": "处理任务管理一件耗时的工作及每次尝试。例如 图片预标注部分失败，运营可查看失败步骤及是否支持继续。"
-    },
-    {
-      "id": "AUD",
-      "domain": "D",
-      "name": "操作与访问记录",
-      "type": "记录",
-      "identity": "记录谁在什么范围做了什么，以及来源或关联任务。例如记录某人导出已发布版；操作日志不能替代任务的进行中或完成状态。",
-      "plainDefinition": "这是回答「谁在何时做了什么」的记录。比如有人误分享，管理员可回查发布、授权或导出动作，而无需从任务进度猜测。"
-    },
-    {
-      "id": "VIEW",
-      "domain": "E",
-      "name": "保存视图与样本名单",
-      "type": "配置与名单",
-      "identity": "按数据集版本与子集保存条件以及使用的结果版本。需要交接时另存固定 ID 名单，例如雨天条件仍可复用，已送同事审核的 30 条成员则不变。",
-      "plainDefinition": "保存视图像书签，记住查询条件；样本名单像交接表，记住成员。例如雨夜条件可周周复用，但本周送审的 30 条不能随查询结果变化。"
-    },
-    {
-      "id": "IDX",
-      "domain": "E",
-      "name": "向量索引与二维画布",
-      "type": "结果",
-      "identity": "用版本、子集、字段、覆盖名单、模型和结果编号识别。比如前视图的索引只给覆盖且前视图有效的样本排序；二维画布是另一步展示。",
-      "plainDefinition": "向量索引像为相似搜索建的目录，二维画布用点展示这些样本的位置。例如可直接按前视图找近似道路，不必先画出整张图。"
-    },
-    {
-      "id": "EVAL",
-      "domain": "E",
-      "name": "评估与难例挖掘任务",
-      "type": "任务与结果",
-      "identity": "任务记录输入名单、证据来源和规则，结果记录有效覆盖及命中。例如用两组预测比较框差异，或用 Agent 轨迹核对步骤；缺证据的规则不可判定，仍保留其他已证实命中。",
-      "plainDefinition": "这是描述要用哪些样本、哪些证据和什么规则找问题的任务。比如用人工框与模型框比较漏检，再把有证据的记录交给复核。"
-    },
-    {
-      "id": "HARD",
-      "domain": "E",
-      "name": "难例候选清单与复核名单",
-      "type": "派生名单",
-      "identity": "以样本与运行归并候选，保留每条原因及证据。比如一张图同时误报和漏报只占一行，复核后决定入库、送修或排除；后续相似召回仍能查到种子和分数。低置信度、超时、标签存疑或无轨迹本身不证明模型失败；训练由下游负责。",
-      "plainDefinition": "这是给人工逐条看原因的错题本。例如一张道路图既漏检行人也误报车辆，候选只显示一行，人工判断入库、送修还是排除。"
-    },
-    {
-      "id": "ENV",
-      "domain": "F",
-      "name": "环境版本",
-      "type": "资产",
-      "identity": "用环境编号和发布版本固定输入、工具和状态契约。例如本机 refund-desk@1 既返回回复，也保存退款账本的终态及调用轨迹。",
-      "plainDefinition": "环境是 Agent 能操作、又能被重置和检查的小型业务场景。例如退款环境为每次尝试准备独立的订单和账本。"
-    },
-    {
-      "id": "AGT",
-      "domain": "F",
-      "name": "Agent 版本",
-      "type": "资产",
-      "identity": "用 Agent 编号和版本固定输入与允许调用的工具。例如本机的 @1、@2、@3 是三个不同固定策略；远端资产登记和外部轨迹尚未接入执行。",
-      "plainDefinition": "Agent 版本是能在环境中执行任务的一套固定策略。例如一版读最新退款单，另一版可能还读一张旧单，选版本才能重现行为。"
-    },
-    {
-      "id": "RUN",
-      "domain": "F",
-      "name": "Agent 评测运行",
-      "type": "任务与输入清单",
-      "identity": "一次运行用运行编号查找，固定名单、环境、Agent 版本、配对试跑和启用的规则，例如同时查回复和账本；复测会创建新的运行编号。",
-      "plainDefinition": "运行是一批已经定好范围和规则的 Agent 测试。例如对五条退款问答各跑两次，系统可按运行号找回当时所用环境和结果。"
-    },
-    {
-      "id": "EP",
-      "domain": "F",
-      "name": "评测回合、执行尝试与轨迹",
-      "type": "运行记录",
-      "identity": "用回合、尝试和事件序号定位原始过程。例如退款样本第 1 次尝试的第 3 步读取旧单；只有证据充分时才能认定业务或步骤失败，执行故障和证据缺失另记。",
-      "plainDefinition": "这是一次交互在微观层面发生了什么。例如回合内某次尝试，第 3 步调用了读单工具，可查参数和该步发生的状态变化。"
-    },
-    {
-      "id": "DEC",
-      "domain": "F",
-      "name": "评分与复核决定",
-      "type": "结果与记录",
-      "identity": "把每条规则的评分、依据和人工决定挂在具体尝试上。例如第 3 步违规可确认入库，没有轨迹则记录不可判定；复核加原因，不修改原轨迹。",
-      "plainDefinition": "这是系统评分和人工判断留下的记录。例如确认读旧单导致违规时写明步骤与入库理由；缺证据时保留不可判定。"
-    }
-  ],
-  "edges": [
-    {
-      "id": "R-01",
-      "from": "DS",
-      "verb": "管理版本",
-      "to": "VER",
-      "cardinality": "1:0..N",
-      "type": "所有权",
-      "impact": "数据集改名不改版本身份；已发布不能原地改内容；清理前核查被引用版",
-      "evidence": "src/Panels.jsx; PRD-DS §2.3"
-    },
-    {
-      "id": "R-02",
-      "from": "VER",
-      "verb": "冻结子集结构",
-      "to": "SUB",
-      "cardinality": "N:M（逻辑子集跨版本）",
-      "type": "版本快照",
-      "impact": "草稿改名、移除或改布局不改旧版；物理成员表待定",
-      "evidence": "src/App.jsx snapshotMeta; PRD-DS §2"
-    },
-    {
-      "id": "R-03",
-      "from": "SUB",
-      "verb": "包含划分",
-      "to": "SPL",
-      "cardinality": "1:1..N",
-      "type": "所有权",
-      "impact": "不能用「全部划分」作为目标实体；删除前落实成员去向",
-      "evidence": "src/Panels.jsx; PRD-DS §2.4–2.5"
-    },
-    {
-      "id": "R-04",
-      "from": "SPL",
-      "verb": "将样本归入划分",
-      "to": "ITEM",
-      "cardinality": "1:0..N（每版）",
-      "type": "引用",
-      "impact": "移动或比例重配影响草稿成员范围；旧版不变。跨子集需兼容映射",
-      "evidence": "src/moveModel.js; src/Workflows.jsx"
-    },
-    {
-      "id": "R-05",
-      "from": "VER",
-      "verb": "固定成员及修订",
-      "to": "ITEM",
-      "cardinality": "N:M",
-      "type": "版本快照",
-      "impact": "删草稿成员或追加模态不影响已发布；持久清单/增量存储方案待定",
-      "evidence": "src/App.jsx snapshots; PRD-DS §2.6"
-    },
-    {
-      "id": "R-06",
-      "from": "ITEM",
-      "verb": "引用字段对应的资源",
-      "to": "RES",
-      "cardinality": "1:0..N",
-      "type": "引用",
-      "impact": "资源被停用/变化时显示不可访问；不得用新对象冒充当时版本",
-      "evidence": "src/viewer/MultimodalViewer.jsx; PRD-STO §3"
-    },
-    {
-      "id": "R-08",
-      "from": "DS",
-      "verb": "记录数据集访问授权",
-      "to": "ACL",
-      "cardinality": "1:0..N",
-      "type": "所有权",
-      "impact": "转移负责人或降低权限后，重新检查列表可见范围及操作权限；公开访问仅限已发布内容。",
-      "evidence": "src/Panels.jsx; src/workbench/db.js"
-    },
-    {
-      "id": "R-09",
-      "from": "DS",
-      "verb": "进入回收清理",
-      "to": "TRASH",
-      "cardinality": "1:0..N（生命周期）",
-      "type": "派生",
-      "impact": "移出目录并保留名字；恢复期后清理，外部原件和共享引用保留",
-      "evidence": "src/recycle.js; src/RecycleBin.jsx"
-    },
-    {
-      "id": "R-10",
-      "from": "SUB",
-      "verb": "定义字段和展示布局",
-      "to": "FIELD",
-      "cardinality": "1:0..N（含修订）",
-      "type": "所有权",
-      "impact": "首次导入定义字段；之后只能明确追加字段。调整展示布局不改源字段。",
-      "evidence": "src/importflow/index.jsx; src/Panels.jsx"
-    },
-    {
-      "id": "R-11",
-      "from": "VER",
-      "verb": "固定字段修订",
-      "to": "FIELD",
-      "cardinality": "N:M",
-      "type": "版本快照",
-      "impact": "字段和类型变化不重写发布快照；结果版本目录另议",
-      "evidence": "src/App.jsx snapshotMeta; R5 CR-FMT-05"
-    },
-    {
-      "id": "R-12",
-      "from": "FIELD",
-      "verb": "绑定标注本体版本",
-      "to": "ONT",
-      "cardinality": "N:0..1（每标注字段修订）",
-      "type": "引用",
-      "impact": "升级词表先选择新版本；旧解析不自动应用新标签",
-      "evidence": "src/ontology/OntologyConfig.jsx; src/importflow/index.jsx"
-    },
-    {
-      "id": "R-13",
-      "from": "FIELD",
-      "verb": "声明标注目标与类型",
-      "to": "ANN",
-      "cardinality": "1:0..N",
-      "type": "所有权",
-      "impact": "目标资源类型不兼容时拒绝；已有层不能因改名自动串到同名新字段",
-      "evidence": "src/annotations.js; src/importflow/annotationCheck.js"
-    },
-    {
-      "id": "R-14",
-      "from": "ITEM",
-      "verb": "保存样本的标注层",
-      "to": "ANN",
-      "cardinality": "1:0..N",
-      "type": "所有权",
-      "impact": "移除草稿样本不改历史标注层；未提供标注与明确标记为无标注对象分别处理。",
-      "evidence": "src/App.jsx; src/viewer/MultimodalViewer.jsx"
-    },
-    {
-      "id": "R-15",
-      "from": "ANN",
-      "verb": "标注指定资源",
-      "to": "RES",
-      "cardinality": "N:1（每层）",
-      "type": "引用",
-      "impact": "两个相机同对象短号独立；按明确目标和坐标投影",
-      "evidence": "src/workbench/Detect.jsx; AGY-AGENT"
-    },
-    {
-      "id": "R-16",
-      "from": "ONT",
-      "verb": "限定预标注的输出格式",
-      "to": "PRED",
-      "cardinality": "1:0..N",
-      "type": "版本快照",
-      "impact": "方案和任务绑定本体版本；更换版本须保存新配置，旧结果保持可读。",
-      "evidence": "src/ontology/Preannotation.jsx; src/ontology/model.js"
-    },
-    {
-      "id": "R-17",
-      "from": "MODEL",
-      "verb": "为预标注任务提供推理",
-      "to": "PRED",
-      "cardinality": "1:0..N",
-      "type": "版本快照",
-      "impact": "停用/不兼容阻新提交；同版本名不同 ID 不可代用；旧结果不变",
-      "evidence": "QA4315 ISS-01; src/ontology/Preannotation.jsx"
-    },
-    {
-      "id": "R-18",
-      "from": "PRED",
-      "verb": "提供可查看或评估的预测层",
-      "to": "ANN",
-      "cardinality": "1:0..N",
-      "type": "派生",
-      "impact": "预测结果独立于原始标注。查看或评估预测结果时不自动新增或改动原字段。",
-      "evidence": "src/ontology/results.js; R5 CR-DS-07"
-    },
-    {
-      "id": "R-19",
-      "from": "JOB",
-      "verb": "生成分析结果版本",
-      "to": "DER",
-      "cardinality": "1:0..N",
-      "type": "派生",
-      "impact": "重新运行同一项分析会生成新版本。历史视图仍可读取保存时引用的结果版本。",
-      "evidence": "src/explore/QualityRunPanel.jsx; src/browseViews.js"
-    },
-    {
-      "id": "R-20",
-      "from": "DER",
-      "verb": "按样本关联分析结果",
-      "to": "ITEM",
-      "cardinality": "N:M",
-      "type": "引用",
-      "impact": "修改或删除当前样本，不重写旧运行的结果。区分已有结果和未覆盖的样本。",
-      "evidence": "src/App.jsx; src/explore/QualityRunPanel.jsx"
-    },
-    {
-      "id": "R-21",
-      "from": "SRC",
-      "verb": "管理授权位置",
-      "to": "LOC",
-      "cardinality": "1:1..N（对象存储型）",
-      "type": "所有权",
-      "impact": "最后项、草稿和历史引用阻止移除；每个位置单独验权",
-      "evidence": "src/workbench/sources.js; QA4315 ISS-04"
-    },
-    {
-      "id": "R-22",
-      "from": "SRC",
-      "verb": "提供查询所用的连接及修订",
-      "to": "QUERY",
-      "cardinality": "1:0..N（SQL 型）",
-      "type": "版本快照",
-      "impact": "更换连接凭证不改历史查询回执。再次查询须重新验证权限并读取数据。",
-      "evidence": "src/datalake/DataLakeQuery.jsx; src/datalake/localExecutor.js"
-    },
-    {
-      "id": "R-23",
-      "from": "LOC",
-      "verb": "授予读取原件的权限",
-      "to": "RES",
-      "cardinality": "1:0..N",
-      "type": "引用",
-      "impact": "授权失效或来源停用后，保留历史来源记录并拒绝新的读取；不删除客户原件。",
-      "evidence": "src/workbench/sources.js; QA4315"
-    },
-    {
-      "id": "R-24",
-      "from": "LOC",
-      "verb": "限定客户自有存储的写入范围",
-      "to": "STORE",
-      "cardinality": "1:0..N",
-      "type": "引用",
-      "impact": "目标位置须通过写入后读取验证。权限不满足的位置不在目标选项里；仍被引用的路径前缀受保护。",
-      "evidence": "src/workbench/sources.js; src/storage/model.js"
-    },
-    {
-      "id": "R-25",
-      "from": "DS",
-      "verb": "声明默认存储策略",
-      "to": "STORE",
-      "cardinality": "1:1（当前）",
-      "type": "引用",
-      "impact": "切换目标仅影响以后写入；历史位置保留；迁移是否允许待决",
-      "evidence": "src/storage/model.js; PRD-STO §2.5"
-    },
-    {
-      "id": "R-26",
-      "from": "STORE",
-      "verb": "保存写入的文件",
-      "to": "FILE",
-      "cardinality": "1:0..N（每具体位置）",
-      "type": "所有权",
-      "impact": "清理前核对文件归属和引用；共享文件及客户原件保留。",
-      "evidence": "src/storage/Storage.jsx; src/RecycleBin.jsx"
-    },
-    {
-      "id": "R-27",
-      "from": "RES",
-      "verb": "定位实际文件版本",
-      "to": "FILE",
-      "cardinality": "N:0..1（每引用）",
-      "type": "引用",
-      "impact": "不可访问时显示失效；不把外部引用和平台复制合计为同一容量",
-      "evidence": "PRD-STO §3; src/storage/Storage.jsx"
-    },
-    {
-      "id": "R-28",
-      "from": "IMP",
-      "verb": "锁定来源修订",
-      "to": "SRC",
-      "cardinality": "N:0..1（本地/公开仓库可无登记）",
-      "type": "版本快照",
-      "impact": "失效/改修订后新提交需重读；旧回执保留 ID、修订、输入",
-      "evidence": "src/importflow/index.jsx; QA4315; IMPORT-QA"
-    },
-    {
-      "id": "R-29",
-      "from": "IMP",
-      "verb": "保存提交时的查询配置",
-      "to": "QUERY",
-      "cardinality": "N:0..1",
-      "type": "版本快照",
-      "impact": "保留连接编号、表、模板版本、条件、预览上限、导入范围及目标。再次查询前重新验权，不改原回执，也不会自动写入。",
-      "evidence": "src/datalake/DataLakeQuery.jsx; src/importflow/index.jsx; IMPORT-REPAIR"
-    },
-    {
-      "id": "R-30",
-      "from": "QUERY",
-      "verb": "可选核验媒体读取位置",
-      "to": "LOC",
-      "cardinality": "N:0..1",
-      "type": "引用",
-      "impact": "SQL 决定记录范围。未关联获授权位置时可导入记录、路径和标注，但不读取或预览媒体；关联后逐一核对完整对象键。预览为本地示例，整批仍只有一个导入任务。",
-      "evidence": "src/datalake/DataLakeQuery.jsx; src/datalake/media.js; IMPORT-REPAIR"
-    },
-    {
-      "id": "R-31",
-      "from": "IMP",
-      "verb": "固定导入所用的草稿版本",
-      "to": "VER",
-      "cardinality": "N:1",
-      "type": "版本快照",
-      "impact": "切换目标后重新计算映射和重复记录；不能向已发布版本写入。",
-      "evidence": "src/importflow/index.jsx"
-    },
-    {
-      "id": "R-32",
-      "from": "IMP",
-      "verb": "新增样本或样本修订",
-      "to": "ITEM",
-      "cardinality": "1:0..N",
-      "type": "派生",
-      "impact": "不得覆盖非空值；重试只处理失败项。目标子集内全部重复时，任务完成且写入 0 条，不增媒体引用。授权受阻的任务保留原编号，不再补写。",
-      "evidence": "src/importflow/importRunner.js; src/datalake/localExecutor.js; IMPORT-REPAIR"
-    },
-    {
-      "id": "R-33",
-      "from": "IMP",
-      "verb": "记录来源的读取位置",
-      "to": "LOC",
-      "cardinality": "N:0..1（导入来源）",
-      "type": "版本快照",
-      "impact": "远端文件按授权位置和对象键读取。SQL 关联媒体时，任务记录读取位置及授权修订，只为待写入的记录保留媒体引用，写入前重查读取权限。只导入记录或全部跳过时不增媒体引用。这个位置只需读取权限；保存目标见 R-57。",
-      "evidence": "src/workbench/sources.js; src/importflow/index.jsx; src/datalake/localExecutor.js; IMPORT-REPAIR"
-    },
-    {
-      "id": "R-34",
-      "from": "EXP",
-      "verb": "固定导出的样本名单",
-      "to": "ITEM",
-      "cardinality": "N:M",
-      "type": "版本快照",
-      "impact": "重新导出时按当前权限核验；已生成的导出包不随筛选条件变化。导出包有效期待定。",
-      "evidence": "src/Workflows.jsx; PRD-DS §5.2.7"
-    },
-    {
-      "id": "R-35",
-      "from": "EXP",
-      "verb": "打包可读原件",
-      "to": "RES",
-      "cardinality": "N:M",
-      "type": "引用",
-      "impact": "缺附件输出缺项；持有数据集访问不自动拥有原件下载权",
-      "evidence": "src/exporters/originalAssets.js; R6"
-    },
-    {
-      "id": "R-36",
-      "from": "JOB",
-      "verb": "记录处理任务的状态变化",
-      "to": "AUD",
-      "cardinality": "1:0..N",
-      "type": "派生",
-      "impact": "尝试更替不抹旧事件；写入和接入日志权限独查",
-      "evidence": "src/activity.js; src/App.jsx; PRD-DS §6"
-    },
-    {
-      "id": "R-37",
-      "from": "VIEW",
-      "verb": "记录视图所属的子集",
-      "to": "SUB",
-      "cardinality": "N:1",
-      "type": "引用",
-      "impact": "换子集清不兼容条件；重命名后的稳定字段 ID 迁移待决",
-      "evidence": "src/browseViews.js; src/App.jsx"
-    },
-    {
-      "id": "R-38",
-      "from": "VIEW",
-      "verb": "固定视图使用的结果版本",
-      "to": "DER",
-      "cardinality": "N:M",
-      "type": "版本快照",
-      "impact": "切最新派生版本不改变保存时的引用；删旧结果需先查依赖",
-      "evidence": "src/browseViews.js; R5 CR-EXP-06"
-    },
-    {
-      "id": "R-39",
-      "from": "VIEW",
-      "verb": "保存名单中的样本",
-      "to": "ITEM",
-      "cardinality": "N:M",
-      "type": "版本快照",
-      "impact": "固定名单按样本编号保存成员；只保存筛选条件的视图会按当前条件重新查询。",
-      "evidence": "src/Panels.jsx; src/explore/MiningResults.jsx"
-    },
-    {
-      "id": "R-40",
-      "from": "IDX",
-      "verb": "绑定索引字段版本",
-      "to": "FIELD",
-      "cardinality": "N:M",
-      "type": "引用",
-      "impact": "换版需签名兼容才复用；字段失效不可作选择",
-      "evidence": "src/explore/vectorRegistry.js; SEARCH-QA"
-    },
-    {
-      "id": "R-41",
-      "from": "IDX",
-      "verb": "覆盖已有可用向量的样本",
-      "to": "ITEM",
-      "cardinality": "N:M",
-      "type": "派生",
-      "impact": "未被索引覆盖或目标字段缺值的样本不进入相似度排序。切换划分后按新范围重新计算覆盖比例。",
-      "evidence": "src/explore/browseSearch.js; SEARCH-QA"
-    },
-    {
-      "id": "R-42",
-      "from": "JOB",
-      "verb": "产生向量与投影",
-      "to": "IDX",
-      "cardinality": "1:0..N",
-      "type": "派生",
-      "impact": "投影失败可复用向量，恢复只补失败阶段",
-      "evidence": "src/MaterialTask.jsx; src/explore/SemanticBuild.jsx"
-    },
-    {
-      "id": "R-43",
-      "from": "EVAL",
-      "verb": "固定评估使用的标注依据",
-      "to": "ANN",
-      "cardinality": "N:M（取决于评估模式）",
-      "type": "版本快照",
-      "impact": "监督评估选真值与预测，无真值模式不要求参考，双预测可选两个预测来源。参与比较的来源须对齐目标字段和匹配规则；缺失预测不等于有效空预测。",
-      "evidence": "src/explore/detectionAP.js; src/explore/MiningConfigure.jsx; R5 CR-EXP-10"
-    },
-    {
-      "id": "R-44",
-      "from": "EVAL",
-      "verb": "提供可复核的候选信号与证据",
-      "to": "HARD",
-      "cardinality": "1:0..N",
-      "type": "派生",
-      "impact": "交付模型处理不好的数据清单而非总分排行榜；同一样本同次运行命中多项合并展示原因并保留运行与失败步骤；低置信度/超时/标签存疑/无轨迹不自动判模型失败；一条规则缺证据不抹掉其他已证实命中；未评价保持 null 不折算 0",
-      "evidence": "src/explore/MiningResults.jsx; src/explore/miningModel.js; src/workbench/episode.js"
-    },
-    {
-      "id": "R-45",
-      "from": "HARD",
-      "verb": "关联原样本及修订",
-      "to": "ITEM",
-      "cardinality": "N:1（每候选）",
-      "type": "引用",
-      "impact": "人工确认入库不改数据版本或真值；送标修正与排除留在来源任务，跨修订合并须人工确认。",
-      "evidence": "src/workbench/runs.js; AGY-AGENT"
-    },
-    {
-      "id": "R-46",
-      "from": "RUN",
-      "verb": "固定运行使用的环境版本",
-      "to": "ENV",
-      "cardinality": "N:1",
-      "type": "版本快照",
-      "impact": "停用后不能发起新的运行，已完成的运行与证据仍可查看；远程环境尚未接入执行。",
-      "evidence": "src/workbench/runs.js; src/workbench/episode.js"
-    },
-    {
-      "id": "R-47",
-      "from": "RUN",
-      "verb": "固定运行使用的 Agent 版本",
-      "to": "AGT",
-      "cardinality": "N:1",
-      "type": "版本快照",
-      "impact": "更换 Agent 版本会新建一次复测，保留原环境、样本名单及其他参数。",
-      "evidence": "src/workbench/runs.js; AGY-AGENT"
-    },
-    {
-      "id": "R-48",
-      "from": "RUN",
-      "verb": "锁定样本名单",
-      "to": "ITEM",
-      "cardinality": "N:M",
-      "type": "版本快照",
-      "impact": "并行导入或修改不会替换运行输入；仅匹配条目可执行",
-      "evidence": "src/workbench/runs.js; AGY-AGENT"
-    },
-    {
-      "id": "R-49",
-      "from": "RUN",
-      "verb": "执行并记录评测回合",
-      "to": "EP",
-      "cardinality": "1:0..N",
-      "type": "所有权",
-      "impact": "每次尝试按事件序号去重。取消后拒收迟到的结果。当前本机执行在关闭浏览器后不继续运行。",
-      "evidence": "src/workbench/runs.js; src/workbench/db.js"
-    },
-    {
-      "id": "R-50",
-      "from": "EP",
-      "verb": "生成逐项规则命中与复核记录",
-      "to": "DEC",
-      "cardinality": "1:0..N",
-      "type": "派生",
-      "impact": "同次运行可按 EvalConfig 组合结果信号与过程信号（也支持只评结果）；同一样本同次运行命中多项合并展示原因并保留运行与失败步骤；缺证据规则报不可判定且不抹掉其他已证实命中；超时与无轨迹不自动判模型失败，绝不以文本回复替代业务终态",
-      "evidence": "src/workbench/runs.js; src/workbench/episode.js; AGY-AGENT"
-    },
-    {
-      "id": "R-51",
-      "from": "DEC",
-      "verb": "人工确认后加入难例库",
-      "to": "HARD",
-      "cardinality": "N:0..1（同一失败事件去重）",
-      "type": "派生",
-      "impact": "只有确认真难例才入池，送标修正或排除不入池；重复确认不增加难例。不同失败原因或样本修订不会自动合并。",
-      "evidence": "src/workbench/runs.js; AGY-AGENT"
-    },
-    {
-      "id": "R-52",
-      "from": "RUN",
-      "verb": "引用原运行进行复测",
-      "to": "RUN",
-      "cardinality": "N:0..1（本次运行 : 原运行）",
-      "type": "引用",
-      "impact": "复测新建运行并引用原运行。更改随机种子后不能作为同条件复测。",
-      "evidence": "src/workbench/runs.js; AGY-AGENT"
-    },
-    {
-      "id": "R-54",
-      "from": "IMP",
-      "verb": "在操作记录中关联导入任务",
-      "to": "AUD",
-      "cardinality": "1:0..N",
-      "type": "派生",
-      "impact": "回执、操作与任务尝试分开；生产审计留存策略待决",
-      "evidence": "src/importflow/index.jsx; src/activity.js"
-    },
-    {
-      "id": "R-55",
-      "from": "SRC",
-      "verb": "按数据集提供使用授权",
-      "to": "ACL",
-      "cardinality": "N:M",
-      "type": "引用",
-      "impact": "业务身份和允许数据集两层校验；对象位置还有能力检查",
-      "evidence": "src/integrations/model.js; QA4315 ISS-05/06"
-    },
-    {
-      "id": "R-56",
-      "from": "RUN",
-      "verb": "按授权发起运行和复核",
-      "to": "ACL",
-      "cardinality": "N:M",
-      "type": "引用",
-      "impact": "无权限的账号看不到相关运行；发起人或管理员可以取消。",
-      "evidence": "src/workbench/db.js; src/workbench/runs.js"
-    },
-    {
-      "id": "R-57",
-      "from": "IMP",
-      "verb": "固定副本和产物的保存目标",
-      "to": "STORE",
-      "cardinality": "N:0..1（新任务固定 1）",
-      "type": "版本快照",
-      "impact": "无论首批或常规导入，任务按数据集策略使用平台存储桶或客户自有存储。客户自有存储须固定位置、路径和修订，并在保存前重查写入和写后读取的权限。只导入 SQL 记录或保留远端引用时，不复制客户原件。更换目标须重新检查，历史配置保持不变。生产云端写入尚未验证。",
-      "evidence": "src/importflow/index.jsx; src/importflow/importRunner.js; src/datalake/localExecutor.js; src/workbench/sources.js; IMPORT-REPAIR"
-    }
-  ]
-}
+  {
+    "id": "R-02",
+    "from": "VER",
+    "to": "SUB",
+    "verb": "冻结子集结构",
+    "type": "版本快照",
+    "cardinality": "N:M（逻辑子集跨版本）"
+  },
+  {
+    "id": "R-03",
+    "from": "SUB",
+    "to": "SPL",
+    "verb": "包含划分",
+    "type": "所有权",
+    "cardinality": "1:1..N"
+  },
+  {
+    "id": "R-04",
+    "from": "SPL",
+    "to": "ITEM",
+    "verb": "将样本归入划分",
+    "type": "引用",
+    "cardinality": "1:0..N（每版）"
+  },
+  {
+    "id": "R-05",
+    "from": "VER",
+    "to": "ITEM",
+    "verb": "固定成员及修订",
+    "type": "版本快照",
+    "cardinality": "N:M"
+  },
+  {
+    "id": "R-06",
+    "from": "ITEM",
+    "to": "RES",
+    "verb": "引用字段对应的资源",
+    "type": "引用",
+    "cardinality": "1:0..N"
+  },
+  {
+    "id": "R-08",
+    "from": "DS",
+    "to": "ACL",
+    "verb": "记录数据集访问授权",
+    "type": "所有权",
+    "cardinality": "1:0..N"
+  },
+  {
+    "id": "R-09",
+    "from": "DS",
+    "to": "TRASH",
+    "verb": "进入回收清理",
+    "type": "派生",
+    "cardinality": "1:0..N（生命周期）"
+  },
+  {
+    "id": "R-10",
+    "from": "SUB",
+    "to": "FIELD",
+    "verb": "定义字段和展示布局",
+    "type": "所有权",
+    "cardinality": "1:0..N（含修订）"
+  },
+  {
+    "id": "R-11",
+    "from": "VER",
+    "to": "FIELD",
+    "verb": "固定字段修订",
+    "type": "版本快照",
+    "cardinality": "N:M"
+  },
+  {
+    "id": "R-12",
+    "from": "FIELD",
+    "to": "ONT",
+    "verb": "绑定标注本体版本",
+    "type": "引用",
+    "cardinality": "N:0..1（每标注字段修订）"
+  },
+  {
+    "id": "R-13",
+    "from": "FIELD",
+    "to": "ANN",
+    "verb": "声明标注目标与类型",
+    "type": "所有权",
+    "cardinality": "1:0..N"
+  },
+  {
+    "id": "R-14",
+    "from": "ITEM",
+    "to": "ANN",
+    "verb": "保存样本的标注层",
+    "type": "所有权",
+    "cardinality": "1:0..N"
+  },
+  {
+    "id": "R-15",
+    "from": "ANN",
+    "to": "RES",
+    "verb": "绑定目标资源并核对回件修订",
+    "type": "引用",
+    "cardinality": "N:1"
+  },
+  {
+    "id": "R-16",
+    "from": "ONT",
+    "to": "PRED",
+    "verb": "限定预标注的输出格式",
+    "type": "版本快照",
+    "cardinality": "1:0..N"
+  },
+  {
+    "id": "R-17",
+    "from": "MODEL",
+    "to": "PRED",
+    "verb": "为预标注任务提供推理",
+    "type": "版本快照",
+    "cardinality": "1:0..N"
+  },
+  {
+    "id": "R-18",
+    "from": "PRED",
+    "to": "ANN",
+    "verb": "提供可查看或评估的预测层",
+    "type": "派生",
+    "cardinality": "1:0..N"
+  },
+  {
+    "id": "R-19",
+    "from": "JOB",
+    "to": "DER",
+    "verb": "生成分析结果版本",
+    "type": "派生",
+    "cardinality": "1:0..N"
+  },
+  {
+    "id": "R-20",
+    "from": "DER",
+    "to": "ITEM",
+    "verb": "按样本关联分析结果",
+    "type": "引用",
+    "cardinality": "N:M"
+  },
+  {
+    "id": "R-21",
+    "from": "SRC",
+    "to": "LOC",
+    "verb": "管理授权位置",
+    "type": "所有权",
+    "cardinality": "1:1..N（对象存储型）"
+  },
+  {
+    "id": "R-22",
+    "from": "SRC",
+    "to": "QUERY",
+    "verb": "提供查询所用的连接及修订",
+    "type": "版本快照",
+    "cardinality": "1:0..N（SQL 型）"
+  },
+  {
+    "id": "R-23",
+    "from": "LOC",
+    "to": "RES",
+    "verb": "仅授权外部原件读取",
+    "type": "引用",
+    "cardinality": "1:0..N"
+  },
+  {
+    "id": "R-24",
+    "from": "LOC",
+    "to": "STORE",
+    "verb": "限定客户自有存储的写入范围",
+    "type": "引用",
+    "cardinality": "1:0..N"
+  },
+  {
+    "id": "R-25",
+    "from": "DS",
+    "to": "STORE",
+    "verb": "声明默认存储策略",
+    "type": "引用",
+    "cardinality": "1:1（当前）"
+  },
+  {
+    "id": "R-26",
+    "from": "STORE",
+    "to": "FILE",
+    "verb": "保存写入的文件",
+    "type": "所有权",
+    "cardinality": "1:0..N（每具体位置）"
+  },
+  {
+    "id": "R-27",
+    "from": "RES",
+    "to": "FILE",
+    "verb": "定位实际文件版本",
+    "type": "引用",
+    "cardinality": "N:0..1（每引用）"
+  },
+  {
+    "id": "R-28",
+    "from": "IMP",
+    "to": "SRC",
+    "verb": "锁定来源修订",
+    "type": "版本快照",
+    "cardinality": "N:0..M"
+  },
+  {
+    "id": "R-29",
+    "from": "IMP",
+    "to": "QUERY",
+    "verb": "保存提交时的查询配置",
+    "type": "版本快照",
+    "cardinality": "N:0..1"
+  },
+  {
+    "id": "R-30",
+    "from": "QUERY",
+    "to": "LOC",
+    "verb": "可选核验媒体读取位置",
+    "type": "引用",
+    "cardinality": "N:0..1"
+  },
+  {
+    "id": "R-31",
+    "from": "IMP",
+    "to": "VER",
+    "verb": "固定导入所用的草稿版本",
+    "type": "版本快照",
+    "cardinality": "N:1"
+  },
+  {
+    "id": "R-32",
+    "from": "IMP",
+    "to": "ITEM",
+    "verb": "新增样本或样本修订",
+    "type": "派生",
+    "cardinality": "1:0..N"
+  },
+  {
+    "id": "R-33",
+    "from": "IMP",
+    "to": "LOC",
+    "verb": "记录来源的读取位置",
+    "type": "版本快照",
+    "cardinality": "N:0..M"
+  },
+  {
+    "id": "R-34",
+    "from": "EXP",
+    "to": "ITEM",
+    "verb": "固定导出的样本名单",
+    "type": "版本快照",
+    "cardinality": "N:M"
+  },
+  {
+    "id": "R-35",
+    "from": "EXP",
+    "to": "RES",
+    "verb": "打包可读原件",
+    "type": "引用",
+    "cardinality": "N:M"
+  },
+  {
+    "id": "R-36",
+    "from": "JOB",
+    "to": "AUD",
+    "verb": "记录处理任务的状态变化",
+    "type": "派生",
+    "cardinality": "1:0..N"
+  },
+  {
+    "id": "R-37",
+    "from": "VIEW",
+    "to": "SUB",
+    "verb": "记录视图所属的子集",
+    "type": "引用",
+    "cardinality": "N:1"
+  },
+  {
+    "id": "R-38",
+    "from": "VIEW",
+    "to": "DER",
+    "verb": "固定视图使用的结果版本",
+    "type": "版本快照",
+    "cardinality": "N:M"
+  },
+  {
+    "id": "R-39",
+    "from": "VIEW",
+    "to": "ITEM",
+    "verb": "保存名单中的样本",
+    "type": "版本快照",
+    "cardinality": "N:M"
+  },
+  {
+    "id": "R-40",
+    "from": "IDX",
+    "to": "FIELD",
+    "verb": "绑定索引字段版本",
+    "type": "引用",
+    "cardinality": "N:M"
+  },
+  {
+    "id": "R-41",
+    "from": "IDX",
+    "to": "ITEM",
+    "verb": "覆盖已有可用向量的样本",
+    "type": "派生",
+    "cardinality": "N:M"
+  },
+  {
+    "id": "R-42",
+    "from": "JOB",
+    "to": "IDX",
+    "verb": "产生向量与投影",
+    "type": "派生",
+    "cardinality": "1:0..N"
+  },
+  {
+    "id": "R-43",
+    "from": "EVAL",
+    "to": "ANN",
+    "verb": "固定评估使用的标注依据",
+    "type": "版本快照",
+    "cardinality": "N:M（取决于评估模式）"
+  },
+  {
+    "id": "R-44",
+    "from": "EVAL",
+    "to": "HARD",
+    "verb": "提供可复核的候选信号与证据",
+    "type": "派生",
+    "cardinality": "1:0..N"
+  },
+  {
+    "id": "R-45",
+    "from": "HARD",
+    "to": "ITEM",
+    "verb": "关联原样本及修订",
+    "type": "引用",
+    "cardinality": "N:1（每候选）"
+  },
+  {
+    "id": "R-54",
+    "from": "IMP",
+    "to": "AUD",
+    "verb": "在操作记录中关联导入任务",
+    "type": "派生",
+    "cardinality": "1:0..N"
+  },
+  {
+    "id": "R-55",
+    "from": "SRC",
+    "to": "ACL",
+    "verb": "按数据集提供使用授权",
+    "type": "引用",
+    "cardinality": "N:M"
+  },
+  {
+    "id": "R-57",
+    "from": "IMP",
+    "to": "STORE",
+    "verb": "固定副本和产物的保存目标",
+    "type": "版本快照",
+    "cardinality": "N:0..1（新任务固定 1）"
+  },
+  {
+    "id": "FOUND-0",
+    "from": "Account",
+    "to": "Session",
+    "verb": "建立",
+    "type": "业务关联",
+    "cardinality": "1:N"
+  },
+  {
+    "id": "FOUND-1",
+    "from": "Account",
+    "to": "Membership",
+    "verb": "持有",
+    "type": "业务关联",
+    "cardinality": "1:N"
+  },
+  {
+    "id": "FOUND-2",
+    "from": "Space",
+    "to": "Membership",
+    "verb": "管理",
+    "type": "业务关联",
+    "cardinality": "1:N"
+  },
+  {
+    "id": "FOUND-3",
+    "from": "Membership",
+    "to": "Role",
+    "verb": "授予",
+    "type": "业务关联",
+    "cardinality": "1:N"
+  },
+  {
+    "id": "FOUND-4",
+    "from": "Invitation",
+    "to": "Membership",
+    "verb": "接受后建立",
+    "type": "业务关联",
+    "cardinality": "1:N"
+  },
+  {
+    "id": "FOUND-5",
+    "from": "Space",
+    "to": "Entitlement",
+    "verb": "使用",
+    "type": "业务关联",
+    "cardinality": "1:N"
+  },
+  {
+    "id": "FOUND-7",
+    "from": "Notification",
+    "to": "Account",
+    "verb": "送达",
+    "type": "业务关联",
+    "cardinality": "1:N"
+  },
+  {
+    "id": "FOUND-8",
+    "from": "ExportFile",
+    "to": "RunRecord",
+    "verb": "来源于",
+    "type": "业务关联",
+    "cardinality": "1:N"
+  },
+  {
+    "id": "FOUND-9",
+    "from": "AuditEntry",
+    "to": "ExportFile",
+    "verb": "记录下载",
+    "type": "业务关联",
+    "cardinality": "1:N"
+  },
+  {
+    "id": "FOUND-12",
+    "from": "RunRecord",
+    "to": "CanonicalEnvelope",
+    "verb": "固定逐条回执",
+    "type": "业务关联",
+    "cardinality": "1:N"
+  },
+  {
+    "id": "FOUND-13",
+    "from": "CanonicalEnvelope",
+    "to": "AtomicPrimitive",
+    "verb": "组合",
+    "type": "业务关联",
+    "cardinality": "1:0..N"
+  },
+  {
+    "id": "FOUND-15",
+    "from": "ModelAlias",
+    "to": "ModelRevision",
+    "verb": "启用校验通过的修订",
+    "type": "业务关联",
+    "cardinality": "1:N"
+  },
+  {
+    "id": "FOUND-18",
+    "from": "ModelRevision",
+    "to": "CredentialRef",
+    "verb": "引用加密密钥",
+    "type": "业务关联",
+    "cardinality": "1:N"
+  },
+  {
+    "id": "FOUND-19",
+    "from": "ExecutionSnapshot",
+    "to": "ModelRevision",
+    "verb": "冻结已生效版本",
+    "type": "业务关联",
+    "cardinality": "1:N"
+  },
+  {
+    "id": "FOUND-20",
+    "from": "ExecutionSnapshot",
+    "to": "InferenceShard",
+    "verb": "仅分派授权输入",
+    "type": "业务关联",
+    "cardinality": "1:N"
+  },
+  {
+    "id": "FOUND-21",
+    "from": "InferenceShard",
+    "to": "GatewayCall",
+    "verb": "按并发限额调度",
+    "type": "业务关联",
+    "cardinality": "1:N"
+  },
+  {
+    "id": "FOUND-22",
+    "from": "GatewayCall",
+    "to": "RevisionLayer",
+    "verb": "按幂等键写入",
+    "type": "业务关联",
+    "cardinality": "1:N"
+  },
+  {
+    "id": "ACC90-1",
+    "from": "Account",
+    "to": "LoginRequest",
+    "verb": "确认或拒绝",
+    "type": "业务关联",
+    "cardinality": "1:N"
+  },
+  {
+    "id": "ACC90-2",
+    "from": "LoginRequest",
+    "to": "DeviceSession",
+    "verb": "一次批准建立",
+    "type": "业务关联",
+    "cardinality": "1:0..1"
+  },
+  {
+    "id": "ACC90-3",
+    "from": "Space",
+    "to": "ApiApplication",
+    "verb": "登记",
+    "type": "业务关联",
+    "cardinality": "1:N"
+  },
+  {
+    "id": "ACC90-4",
+    "from": "Account",
+    "to": "ApiApplication",
+    "verb": "创建但不代替调用",
+    "type": "业务关联",
+    "cardinality": "1:N"
+  },
+  {
+    "id": "ACC90-5",
+    "from": "ApiApplication",
+    "to": "ApplicationGrant",
+    "verb": "受限于",
+    "type": "业务关联",
+    "cardinality": "1:1"
+  },
+  {
+    "id": "ACC90-6",
+    "from": "ApplicationGrant",
+    "to": "DS",
+    "verb": "指定或覆盖全空间",
+    "type": "业务关联",
+    "cardinality": "N:M"
+  },
+  {
+    "id": "ACC90-7",
+    "from": "ApiApplication",
+    "to": "CredentialVersion",
+    "verb": "轮换",
+    "type": "业务关联",
+    "cardinality": "1:N"
+  },
+  {
+    "id": "ACC90-8",
+    "from": "ApiApplication",
+    "to": "AuditEntry",
+    "verb": "记录请求结果",
+    "type": "业务关联",
+    "cardinality": "1:N"
+  },
+  {
+    "id": "ACC90-9",
+    "from": "DeviceSession",
+    "to": "AuditEntry",
+    "verb": "记录本人请求",
+    "type": "业务关联",
+    "cardinality": "1:N"
+  },
+  {
+    "id": "W2-1",
+    "from": "RES",
+    "to": "MedicalVolumeAsset",
+    "verb": "绑定序列修订",
+    "cardinality": "1:0..1",
+    "type": "业务关联"
+  },
+  {
+    "id": "W2-2",
+    "from": "EVAL",
+    "to": "EvaluationRun",
+    "verb": "冻结评估",
+    "cardinality": "1:N",
+    "type": "业务关联"
+  },
+  {
+    "id": "W2-3",
+    "from": "EvaluationRun",
+    "to": "RunRecord",
+    "verb": "引用预测",
+    "cardinality": "N:M",
+    "type": "业务关联"
+  },
+  {
+    "id": "W2-5",
+    "from": "EXP",
+    "to": "ExportFile",
+    "verb": "交付产物",
+    "cardinality": "1:0..N",
+    "type": "业务关联"
+  },
+  {
+    "id": "W2-6",
+    "from": "ModelRevision",
+    "to": "ProtocolDriver",
+    "verb": "指定协议",
+    "cardinality": "N:1",
+    "type": "业务关联"
+  },
+  {
+    "id": "W2-7",
+    "from": "Space",
+    "to": "ONT",
+    "verb": "管理本体",
+    "cardinality": "1:N",
+    "type": "业务关联"
+  },
+  {
+    "id": "T191-01",
+    "from": "Space",
+    "to": "ComputeTarget",
+    "verb": "管理执行位置",
+    "cardinality": "1:N",
+    "type": "业务关联"
+  },
+  {
+    "id": "T191-02",
+    "from": "ComputeTarget",
+    "to": "CredentialRef",
+    "verb": "委托短期访问",
+    "cardinality": "N:0..1",
+    "type": "业务关联"
+  },
+  {
+    "id": "T191-03",
+    "from": "ComputeTarget",
+    "to": "LOC",
+    "verb": "挂载授权位置",
+    "cardinality": "N:0..1",
+    "type": "业务关联"
+  },
+  {
+    "id": "T191-04",
+    "from": "DS",
+    "to": "TrainingSpec",
+    "verb": "定义目标",
+    "cardinality": "1:N",
+    "type": "业务关联"
+  },
+  {
+    "id": "T191-05",
+    "from": "TrainingSpec",
+    "to": "VER",
+    "verb": "锁定发布版本",
+    "cardinality": "N:1",
+    "type": "业务关联"
+  },
+  {
+    "id": "T191-06",
+    "from": "TrainingSpec",
+    "to": "SUB",
+    "verb": "选用子集",
+    "cardinality": "N:1",
+    "type": "业务关联"
+  },
+  {
+    "id": "T191-07",
+    "from": "TrainingSpec",
+    "to": "SPL",
+    "verb": "按用途冻结名单",
+    "cardinality": "N:M",
+    "type": "业务关联"
+  },
+  {
+    "id": "T191-08",
+    "from": "TrainingSpec",
+    "to": "VIEW",
+    "verb": "引用错题名单",
+    "cardinality": "N:0..1",
+    "type": "业务关联"
+  },
+  {
+    "id": "T191-09",
+    "from": "TrainingSpec",
+    "to": "EvaluationRun",
+    "verb": "承接诊断报告",
+    "cardinality": "N:0..1",
+    "type": "业务关联"
+  },
+  {
+    "id": "T191-10",
+    "from": "TrainingSpec",
+    "to": "IDX",
+    "verb": "固定挖掘索引",
+    "cardinality": "N:0..1",
+    "type": "业务关联"
+  },
+  {
+    "id": "T191-11",
+    "from": "TrainingSpec",
+    "to": "ModelRevision",
+    "verb": "绑定父代",
+    "cardinality": "N:0..1",
+    "type": "业务关联"
+  },
+  {
+    "id": "T191-12",
+    "from": "TrainingSpec",
+    "to": "ComputeTarget",
+    "verb": "预检算力",
+    "cardinality": "N:0..1",
+    "type": "业务关联"
+  },
+  {
+    "id": "T191-13",
+    "from": "TrainingSpec",
+    "to": "TrainingRun",
+    "verb": "实例化",
+    "cardinality": "1:N",
+    "type": "业务关联"
+  },
+  {
+    "id": "T191-14",
+    "from": "TrainingRun",
+    "to": "ComputeTarget",
+    "verb": "调度",
+    "cardinality": "N:1",
+    "type": "业务关联"
+  },
+  {
+    "id": "T191-15",
+    "from": "TrainingRun",
+    "to": "JOB",
+    "verb": "追踪尝试",
+    "cardinality": "1:N",
+    "type": "业务关联"
+  },
+  {
+    "id": "T191-16",
+    "from": "TrainingRun",
+    "to": "TrainingRun",
+    "verb": "从旧运行派生",
+    "cardinality": "N:0..1",
+    "type": "业务关联"
+  },
+  {
+    "id": "T191-17",
+    "from": "TrainingRun",
+    "to": "ModelArtifactRevision",
+    "verb": "固化",
+    "cardinality": "1:N",
+    "type": "业务关联"
+  },
+  {
+    "id": "T191-18",
+    "from": "ModelArtifactRevision",
+    "to": "ModelArtifactRevision",
+    "verb": "派生变体",
+    "cardinality": "N:0..1",
+    "type": "业务关联"
+  },
+  {
+    "id": "T191-19",
+    "from": "ModelArtifactRevision",
+    "to": "ModelRevision",
+    "verb": "继承基座",
+    "cardinality": "N:1",
+    "type": "业务关联"
+  },
+  {
+    "id": "T191-20",
+    "from": "ModelArtifactRevision",
+    "to": "EvaluationRun",
+    "verb": "引用成绩单",
+    "cardinality": "N:M",
+    "type": "业务关联"
+  },
+  {
+    "id": "T191-21",
+    "from": "ModelArtifactRevision",
+    "to": "JOB",
+    "verb": "记录生产尝试",
+    "cardinality": "N:1",
+    "type": "业务关联"
+  },
+  {
+    "id": "T191-24",
+    "from": "ModelDeployment",
+    "to": "MODEL",
+    "verb": "登记服务",
+    "cardinality": "N:1",
+    "type": "业务关联"
+  },
+  {
+    "id": "T191-25",
+    "from": "ModelDeployment",
+    "to": "ModelRevision",
+    "verb": "引用固定修订",
+    "cardinality": "N:1",
+    "type": "业务关联"
+  },
+  {
+    "id": "T191-31",
+    "from": "ModelDeployment",
+    "to": "TrafficSamplingRule",
+    "verb": "应用采样修订",
+    "cardinality": "1:N",
+    "type": "业务关联"
+  },
+  {
+    "id": "T191-32",
+    "from": "TrafficSamplingRule",
+    "to": "VER",
+    "verb": "仅写目标草稿",
+    "cardinality": "N:1",
+    "type": "业务关联"
+  },
+  {
+    "id": "MC-01",
+    "from": "RES",
+    "to": "SPAN",
+    "verb": "定位派生片段",
+    "cardinality": "1:0..N",
+    "type": "业务关联"
+  },
+  {
+    "id": "MC-02",
+    "from": "IDX",
+    "to": "SPAN",
+    "verb": "覆盖可搜单元",
+    "cardinality": "N:M",
+    "type": "业务关联"
+  },
+  {
+    "id": "MC-03",
+    "from": "VIEW",
+    "to": "SPAN",
+    "verb": "固定命中名单",
+    "cardinality": "N:M",
+    "type": "业务关联"
+  },
+  {
+    "id": "MC-04",
+    "from": "EXP",
+    "to": "SPAN",
+    "verb": "导出片段引用",
+    "cardinality": "N:M",
+    "type": "业务关联"
+  },
+  {
+    "id": "MC-05",
+    "from": "ANN",
+    "to": "SPAN",
+    "verb": "锚定片段级标注或预测",
+    "cardinality": "N:0..1",
+    "type": "业务关联"
+  }
+]

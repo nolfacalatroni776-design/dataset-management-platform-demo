@@ -1,610 +1,303 @@
-{
-  "version": "4412-stage1",
-  "items": [
-    {
-      "id": "F01",
-      "story": "上传大文件时断了网，采集员只需补传失败的部分。",
-      "storyEn": "After a network interruption, the collector resends only failed parts.",
-      "name": "浏览器分片直传",
-      "route": "importFlow",
-      "phase": 1,
-      "objects": [
-        "UploadPart",
-        "UploadSession",
-        "Item"
-      ],
-      "rule": "按分片编号校验字节并合并；错误仅重试失败分片。"
-    },
-    {
-      "id": "F02",
-      "story": "每天夜里交件，开发者用回执找出次日要补传的文件。",
-      "storyEn": "A developer checks overnight receipts for files to resend.",
-      "name": "Tars CLI / SDK / OpenAPI 批量上传",
-      "route": "importFlow?screen=program",
-      "phase": 1,
-      "objects": [
-        "UploadBatch",
-        "PreparedImport",
-        "ImportRun"
-      ],
-      "rule": "固定清单后并发上传，取得提交或重试回执。"
-    },
-    {
-      "id": "F03",
-      "story": "数据已经在客户侧，导入人按来源找回这一版原件。",
-      "storyEn": "The importer locates the right revision in customer storage.",
-      "name": "对象存储原位接入与 Hugging Face 导入",
-      "route": "importFlow?screen=storage",
-      "phase": 1,
-      "objects": [
-        "SourceConnection",
-        "AuthorizedLocation",
-        "ObjectReference"
-      ],
-      "rule": "按桶前缀或仓库修订定位源文件；执行前重查读取权限。"
-    },
-    {
-      "id": "F04",
-      "story": "客服录音和转写分开交付，导入人要把同一通电话配在一起。",
-      "storyEn": "An importer reunites each call with its separately delivered transcript.",
-      "name": "视觉与客服语音多文件配对",
-      "route": "importFlow",
-      "phase": 1,
-      "objects": [
-        "PhysicalFile",
-        "PairGroup",
-        "Item"
-      ],
-      "rule": "以 stem、时间戳或 call_id 匹配文件，按本体和坐标验证后成条。"
-    },
-    {
-      "id": "F06",
-      "story": "运营只取当月工单，先核对命中量再入库。",
-      "storyEn": "Operations checks the monthly ticket count before import.",
-      "name": "SQL 数据库与数仓只读查询导入",
-      "route": "importFlow?screen=datalake",
-      "phase": 2,
-      "objects": [
-        "SqlConnection",
-        "ReadOnlyQuery",
-        "ImportManifest"
-      ],
-      "rule": "只读查询预览字段及行数，确认后写入草稿。"
-    },
-    {
-      "id": "F07",
-      "story": "复核人需要两路画面时间一致，也要拦下带身份信息的影像。",
-      "storyEn": "Reviewers need synchronized views and must exclude identifiable scans.",
-      "name": "LeRobot 同步组与脱敏 CT 序列接入",
-      "route": "importFlow?dataset=ds_embodied_episodes",
-      "phase": 1,
-      "objects": [
-        "Episode / Series",
-        "AlignmentCheck",
-        "Item"
-      ],
-      "rule": "按 episode_index 校验双机位时长；按序列 UID 聚合并拒绝 PHI。"
-    },
-    {
-      "id": "F08",
-      "story": "设备重复发来通知，采集组仍只收一份连续帧。",
-      "storyEn": "Repeat notifications should yield one frame sequence for the collection team.",
-      "name": "MCAP / ROS2 流式解包与桶 Webhook 增量入库",
-      "route": "importFlow",
-      "phase": 3,
-      "objects": [
-        "BucketEvent",
-        "StreamMessage",
-        "Frame"
-      ],
-      "rule": "同桶同键同版本仅处理一次，按主题和时间拆出连续帧。"
-    },
-    {
-      "id": "F09",
-      "story": "同名图集很多，项目成员凭场景和来源认准上次使用的那版。",
-      "storyEn": "A teammate distinguishes similar datasets by scene, source and release.",
-      "name": "数据集目录、行业导览与数据集卡",
-      "route": "catalog",
-      "phase": 1,
-      "objects": [
-        "Dataset",
-        "DataCard",
-        "DatasetVersion"
-      ],
-      "rule": "按场景、权限和目录索引定位数据集，可查看来源、版本和规模。"
-    },
-    {
-      "id": "F10",
-      "story": "图像和录音共用项目，管理员给它们各配合适的字段和预览方式。",
-      "storyEn": "An owner chooses separate fields and previews for images and audio in one project.",
-      "name": "子集独立 Schema 与展示布局",
-      "route": "overview?panel=editSubset",
-      "phase": 1,
-      "objects": [
-        "Subset",
-        "FieldDefinition",
-        "DisplayLayout"
-      ],
-      "rule": "每个子集绑定独立字段定义和展示布局。"
-    },
-    {
-      "id": "F11",
-      "story": "再加一批样本时，训练负责人想留住原来的独立测试集。",
-      "storyEn": "A training lead keeps the holdout intact as new samples arrive.",
-      "name": "自动划分训练集、验证集和测试集",
-      "route": "allocation?dataset=ds_road_202611&version=V1.1&subset=day&split=all",
-      "phase": 1,
-      "objects": [
-        "DraftItem",
-        "SplitAssignment",
-        "Membership"
-      ],
-      "rule": "按比例、分组和种子预览草稿成员，可保留原测试集；保存不改已发布版本。"
-    },
-    {
-      "id": "F12",
-      "story": "下游要复跑实验，发布人先说明两版差在哪。",
-      "storyEn": "A publisher identifies version changes before another team reruns an experiment.",
-      "name": "不可变发布版本与版本 Diff",
-      "route": "overview?panel=versionDiff",
-      "phase": 1,
-      "objects": [
-        "DraftVersion",
-        "FrozenManifest",
-        "VersionDiff"
-      ],
-      "rule": "比较成员、字段与分布差异后固定版本。"
-    },
-    {
-      "id": "F13",
-      "story": "合作结束，管理员核对还有谁能读这些资料，再决定是否回收。",
-      "storyEn": "At project close the administrator checks remaining readers before retiring data.",
-      "name": "权限、分享、公开页与回收站",
-      "route": "overview?panel=share",
-      "phase": 1,
-      "objects": [
-        "Role",
-        "ShareGrant",
-        "Dataset"
-      ],
-      "rule": "按受控范围读取、回收或彻底清理数据。"
-    },
-    {
-      "id": "F14",
-      "story": "交件人要一次给文件，定时任务却要分批读同一版。",
-      "storyEn": "A sender needs a package while a scheduled job reads that release in pages.",
-      "name": "受控数据包导出与分页 API",
-      "route": "export",
-      "phase": 1,
-      "objects": [
-        "ExportRun",
-        "ExportFile",
-        "AccessRecord"
-      ],
-      "rule": "固定范围和格式，下载实际导出包或按游标分页。"
-    },
-    {
-      "id": "F15",
-      "story": "外部读取失败，审计员按时间查调用和权限改动。",
-      "storyEn": "An auditor traces a failed external read to access events and grant changes.",
-      "name": "全链路操作审计与外部访问日志",
-      "route": "settings?tab=audit",
-      "phase": 1,
-      "objects": [
-        "OperationEvent / AccessRecord",
-        "AuditIndex",
-        "SIEM"
-      ],
-      "rule": "过滤责任人、类型及外部读取；内网转发使用独立配置。"
-    },
-    {
-      "id": "F16",
-      "story": "抽检员要看原始文字，可以收起计算结果，再展开截断的单元格。",
-      "storyEn": "A reviewer hides computed values to inspect truncated source text.",
-      "name": "零认知表格、画廊与派生列",
-      "route": "browse",
-      "phase": 1,
-      "objects": [
-        "Item",
-        "ColumnDistribution",
-        "BrowseView"
-      ],
-      "rule": "表头微图汇总当前范围；真实 DOM 溢出才展示展开，派生列可隐藏。"
-    },
-    {
-      "id": "F17",
-      "story": "质检员只抽夜间低分样本，抽样也要覆盖后面的页。",
-      "storyEn": "A reviewer samples low-scoring night scenes across all pages.",
-      "name": "组合筛选、排序、随机抽样与 Slice",
-      "route": "browse?panel=filter",
-      "phase": 1,
-      "objects": [
-        "FilterExpression",
-        "SavedSlice",
-        "ItemSet"
-      ],
-      "rule": "组合条件、排序与跨页抽样均在同一范围求值。"
-    },
-    {
-      "id": "F18",
-      "story": "怀疑标错机位，复核人并排看原图和标注。",
-      "storyEn": "A reviewer checks an apparent camera mismatch against the original image.",
-      "name": "多模态联动样本查看器",
-      "route": "browse?dataset=ds_road_202611&subset=day&panel=detail&sample=road_000001",
-      "phase": 1,
-      "objects": [
-        "Item",
-        "ResourceReference",
-        "ViewerPane"
-      ],
-      "rule": "在双窗格核验来源及权限，独立查看媒体与标注。"
-    },
-    {
-      "id": "F19",
-      "story": "录音组只想查静音问题，检查后要能找到每条异常。",
-      "storyEn": "The audio team checks silence and traces each finding to a recording.",
-      "name": "自选规则数据质量检测",
-      "route": "e_analysis?section=quality",
-      "phase": 1,
-      "objects": [
-        "QualityRule",
-        "ScanRun",
-        "Finding"
-      ],
-      "rule": "提交前选择校验规则，保留逐样本发现。"
-    },
-    {
-      "id": "F20",
-      "story": "工程师回看机器人松爪时刻，影像复核人则要看清指定切片。",
-      "storyEn": "Engineers locate a gripper release while imaging reviewers inspect a specific slice.",
-      "name": "双臂 Episode 同步查看与 CT 阅片",
-      "route": "browse?dataset=ds_embodied_episodes&subset=episodes&panel=detail&sample=episodes_0001",
-      "phase": 2,
-      "objects": [
-        "Episode / Series",
-        "Timeline / Window",
-        "Sample"
-      ],
-      "rule": "按时间轴联动视频和关节；按窗宽窗位重新映射切片灰度。"
-    },
-    {
-      "id": "F21",
-      "story": "同一张图被缩小后又交了一遍，策展人复查相似组再决定保留哪张。",
-      "storyEn": "A curator checks resized duplicates before choosing a copy to retain.",
-      "name": "精确哈希与近似内容去重",
-      "route": "e_analysis?section=duplicate",
-      "phase": 1,
-      "objects": [
-        "Fingerprint",
-        "DuplicateGroup",
-        "ReviewDecision"
-      ],
-      "rule": "哈希与近似指纹分组后逐组复核。"
-    },
-    {
-      "id": "F22",
-      "story": "多轮检索都用同一批图，工程师建一次索引供后续复用。",
-      "storyEn": "An engineer indexes an image batch once for repeated searches.",
-      "name": "Embedding 向量索引与二维投影",
-      "route": "e_canvas",
-      "phase": 1,
-      "objects": [
-        "EmbeddingIndex",
-        "Projection",
-        "MaterialVersion"
-      ],
-      "rule": "固定字段、模型及成员后建立可复用索引。"
-    },
-    {
-      "id": "F23",
-      "story": "图片没有天气标签，复核人拿雨天照片找同类场景。",
-      "storyEn": "A reviewer retrieves rainy scenes by example when weather tags are missing.",
-      "name": "跨模态语义检索与找相似",
-      "route": "browse",
-      "phase": 1,
-      "objects": [
-        "Query / ReferenceItem",
-        "VectorSearch",
-        "Neighbor"
-      ],
-      "rule": "文字或单样本查询返回相关样本与相似度。"
-    },
-    {
-      "id": "F24",
-      "story": "发现一簇离群点，策展人圈出后回原图核实。",
-      "storyEn": "A curator inspects the originals behind a cluster of outliers.",
-      "name": "二维语义画布与框选复核",
-      "route": "e_canvas",
-      "phase": 1,
-      "objects": [
-        "ProjectionPoint",
-        "SelectionRectangle",
-        "Selection"
-      ],
-      "rule": "框选二维点，回到来源样本并保留成员清单。"
-    },
-    {
-      "id": "F25",
-      "story": "质检员怀疑字幕错位，要找到对应的声音片段。",
-      "storyEn": "A reviewer checks the audio behind a suspect subtitle.",
-      "name": "跨模态图文 / 音文一致性检查",
-      "route": "e_analysis?section=consistency",
-      "phase": 2,
-      "objects": [
-        "ModalPair",
-        "AlignmentScore",
-        "Finding"
-      ],
-      "rule": "检查图文或音文配对，输出错配证据。"
-    },
-    {
-      "id": "F26",
-      "story": "类别改名后，标注负责人仍要解释历史任务用的旧定义。",
-      "storyEn": "A labeling lead traces earlier definitions after a class rename.",
-      "name": "本体版本与子集默认绑定",
-      "route": "ontology",
-      "phase": 1,
-      "objects": [
-        "Ontology",
-        "OntologyVersion",
-        "SubsetBinding"
-      ],
-      "rule": "标签与属性版本独立于样本修订。"
-    },
-    {
-      "id": "F27",
-      "story": "选型时工程师把同一条素材交给候选服务，看看实际能返回什么。",
-      "storyEn": "An engineer compares responses to one input across candidate services.",
-      "name": "模型目录与单条试用台",
-      "route": "studio",
-      "phase": 1,
-      "objects": [
-        "ModelAlias",
-        "PlaygroundInput",
-        "TrialResult"
-      ],
-      "rule": "逐模型接受一条素材并查看输出、延迟及执行边界。"
-    },
-    {
-      "id": "F28",
-      "story": "团队已有推理服务，负责人接入后要让标注员按不同任务试跑。",
-      "storyEn": "A lead connects an existing service so labelers can try it on different tasks.",
-      "name": "商业 API 与客户已有推理端点",
-      "route": "studio",
-      "phase": 1,
-      "objects": [
-        "Endpoint",
-        "HealthCheck",
-        "RegisteredModel"
-      ],
-      "rule": "Owner 填写提供方、Model ID、地址与凭证；系统自动识别或读取声明能力并执行最小连接探测，不要求配置 Adapter、驱动、测试任务或输出类型。连接失败阻断保存并保留原修订；保存后保留全部能力供预标注分任务试跑，异常输出不写入错误标注。",
-      "ruleEn": "Owners enter provider, Model ID, endpoint and credential; Tars recognizes or reads declared capabilities and runs a minimal probe automatically without adapter, driver, test task or output type settings. Connection failures block saving and keep the active revision; saving preserves full capabilities for separate pre-labeling trials and invalid outputs never write erroneous annotations."
-    },
-    {
-      "id": "F29",
-      "story": "标注员要对照新预测和人工真值，不能把两份结果写到一起。",
-      "storyEn": "A labeler needs separate predictions and human references for comparison.",
-      "name": "预标注三层 Schema 与独立修订层",
-      "route": "studio",
-      "phase": 1,
-      "objects": [
-        "InputSlot",
-        "TypedEnvelope",
-        "RevisionLayer"
-      ],
-      "rule": "类型匹配后按强类型信封和本体版本写独立结果，最右列只投影摘要。"
-    },
-    {
-      "id": "F30",
-      "story": "客服组要从工单中抽取指定信息，先用一条记录检查缺项。",
-      "storyEn": "The support team tests extraction on one ticket to catch missing fields.",
-      "name": "可视化自定义 JSON Schema 抽取",
-      "route": "studio",
-      "phase": 2,
-      "objects": [
-        "FieldDefinition",
-        "JsonSchema",
-        "StructuredRevision"
-      ],
-      "rule": "可视化配置字段、类型、枚举和必填约束，再实际试跑草稿。"
-    },
-    {
-      "id": "F31",
-      "story": "推理请求增加，部署人核对用哪版权重、需要几个副本。",
-      "storyEn": "An operator checks weights and replica needs as traffic grows.",
-      "name": "平台托管 GPU 部署与副本配置",
-      "route": "studio",
-      "phase": 3,
-      "objects": [
-        "GpuProfile",
-        "Deployment",
-        "Replica"
-      ],
-      "rule": "按规格、权重和副本数配置托管模型。"
-    },
-    {
-      "id": "F32",
-      "story": "下周还要标同类图片，负责人想复用已经试过的方案。",
-      "storyEn": "The lead reuses a tested setup for the next batch of images.",
-      "name": "批量预标注试跑与方案复用",
-      "route": "browse?panel=preannotate",
-      "phase": 1,
-      "objects": [
-        "SchemeVersion",
-        "Trial",
-        "BatchRun"
-      ],
-      "rule": "小样本校验通过后执行并保存可复用方案。"
-    },
-    {
-      "id": "F33",
-      "story": "全量检查前，策展人要知道回答能否用、预算够不够。",
-      "storyEn": "A curator checks answer quality and budget before a full run.",
-      "name": "决策模型批量策展与试跑算账",
-      "route": "browse",
-      "phase": 1,
-      "objects": [
-        "DecisionQuestion",
-        "CostTrial",
-        "DecisionRun"
-      ],
-      "rule": "先试跑最多二十条并估算成本，再全量写是非或评分结果。"
-    },
-    {
-      "id": "F34",
-      "story": "一张图可能有多个框，负责人既要知道框数也要知道覆盖多少图片。",
-      "storyEn": "The lead checks both box count and image coverage.",
-      "name": "标注统计与属性下钻",
-      "route": "preannotations?dataset=ds_road_202611",
-      "phase": 1,
-      "objects": [
-        "AnnotationLayer",
-        "AttributeBucket",
-        "MatchedItem"
-      ],
-      "rule": "统计对象实例与去重样本；按属性逐级下钻。"
-    },
-    {
-      "id": "F35",
-      "story": "审核员接着看上次未定的回答，已经确认的无需再处理。",
-      "storyEn": "A reviewer resumes unresolved answers and leaves confirmed ones intact.",
-      "name": "拿不准样本连续人工复核",
-      "route": "e_saved",
-      "phase": 1,
-      "objects": [
-        "UncertainAnswer",
-        "HumanReview",
-        "RevisedAnswer"
-      ],
-      "rule": "只更新待复核答案，连续进入下一条。"
-    },
-    {
-      "id": "F36",
-      "story": "派生列数值有变，分析员要追到写入它的那次运行。",
-      "storyEn": "An analyst identifies the run that wrote a changed derived value.",
-      "name": "全局处理与探索运行记录",
-      "route": "e_saved",
-      "phase": 1,
-      "objects": [
-        "DatasetVersion",
-        "RunRecord",
-        "OutputRevision"
-      ],
-      "rule": "追踪处理、探索和写回结果。"
-    },
-    {
-      "id": "F41",
-      "story": "评测人从分数回到原图或录音，找出错框或错字。",
-      "storyEn": "An evaluator traces a score back to a misplaced box or transcription error.",
-      "name": "预测与真值定量评估",
-      "route": "e_eval?dataset=ds_road_202611",
-      "phase": 1,
-      "objects": [
-        "Prediction / Truth",
-        "Match",
-        "ConfusionCell"
-      ],
-      "rule": "以 IoU 或转写字符错误定位预测与真值差异。"
-    },
-    {
-      "id": "F42",
-      "story": "没有真值时，审核人用模型分歧排出优先复核的样本。",
-      "storyEn": "Without references, a reviewer uses model disagreement to prioritize checks.",
-      "name": "多模型比较与无真值难例挖掘",
-      "route": "e_tasks",
-      "phase": 1,
-      "objects": [
-        "ModelRun",
-        "PairComparison",
-        "HardCase"
-      ],
-      "rule": "识别改善、退步与无真值不确定性，沉淀证据。"
-    },
-    {
-      "id": "F43",
-      "story": "精标回件到了，验收人要把框对回送出的原图。",
-      "storyEn": "A reviewer matches returned boxes to the images originally sent out.",
-      "name": "精标平台与训练集群交接回流",
-      "route": "browse?dataset=ds_road_202611",
-      "phase": 1,
-      "objects": [
-        "CandidateManifest",
-        "AnnotationHandoff",
-        "ReturnLayer"
-      ],
-      "rule": "精标与训练集群固定样本 ID 和坐标，回流时校验。"
-    },
-    {
-      "id": "F44",
-      "story": "代理虽然完成任务，评测人还要查过程有没有越过限制。",
-      "storyEn": "An evaluator checks the steps of a successful agent run for violations.",
-      "name": "Agent 沙箱评测与多步轨迹挖掘",
-      "route": "e_tasks?dataset=ds_cs_202610",
-      "phase": 3,
-      "objects": [
-        "Environment",
-        "AgentEpisode",
-        "FailureEvidence"
-      ],
-      "rule": "根据多步轨迹、终态与约束识别可复核难例。"
-    },
-    {
-      "id": "F45",
-      "story": "换数据后得分下降，发布人要知道是否达到了准入要求。",
-      "storyEn": "A publisher checks whether a score drop after a data change blocks release.",
-      "name": "Dataset CI Webhook 回归门禁",
-      "route": "e_tasks",
-      "phase": 3,
-      "objects": [
-        "RegressionScore",
-        "Threshold",
-        "WebhookReceipt"
-      ],
-      "rule": "比较评测值和准入下限，返回通过或拦截回执。"
-    },
-    {
-      "id": "F46",
-      "story": "内网管理员在部门自己的目录试写，读回确认权限和内容都正确。",
-      "storyEn": "An administrator verifies departmental access and bytes with a test write and readback.",
-      "name": "客户自有内网存储网关",
-      "route": "storage",
-      "phase": 1,
-      "objects": [
-        "Gateway",
-        "Mount",
-        "StorageObject"
-      ],
-      "rule": "按部门空间与协议隔离对象；自检读写、实际回读文件字节。"
-    },
-    {
-      "id": "F47",
-      "story": "现场不能连公网，交付人核对离线镜像来源后才安装。",
-      "storyEn": "At a disconnected site, the installer verifies the offline image before use.",
-      "name": "数据不出域熔断与离线镜像交付",
-      "route": "settings?screen=delivery",
-      "phase": 2,
-      "objects": [
-        "NetworkPolicy",
-        "EndpointDecision",
-        "SignedDelivery"
-      ],
-      "rule": "严格内网策略过滤公网 API；离线交付物依据签名清单验签。"
-    },
-    {
-      "id": "F48",
-      "story": "新人用企业账号报到，管理员还得核对在哪个空间担任什么角色。",
-      "storyEn": "After corporate sign-in, the administrator checks the new member’s workspace and role.",
-      "name": "企业单点登录与工作空间访问",
-      "route": "settings?tab=security",
-      "phase": 1,
-      "objects": [
-        "IdentityProvider",
-        "WorkspacePolicy",
-        "Session"
-      ],
-      "rule": "空间设置展示部署绑定的 SSO 状态。第一、二期仅分配内置角色；第三期开放自定义角色编辑与分配。按原角色保留已有授权与待接受邀请。",
-      "ruleEn": "Settings shows deployment-specific SSO. Only built-in roles are assignable in phases one and two. Phase three adds editing and assignment of custom roles. Preserve existing grants and pending invitations.",
-      "membershipRoute": "settings?tab=members"
-    }
-  ]
-}
+[
+  {
+    "id": "F01",
+    "name": "浏览器分片直传",
+    "englishName": "Multipart browser upload",
+    "phase": 1,
+    "route": "importFlow"
+  },
+  {
+    "id": "F02",
+    "name": "Tars CLI / SDK / OpenAPI 批量上传",
+    "englishName": "Batch upload with the CLI, SDK or API",
+    "phase": 1,
+    "route": "importFlow?screen=program"
+  },
+  {
+    "id": "F03",
+    "name": "对象存储原位接入与增量同步",
+    "englishName": "Object storage mount and incremental sync",
+    "phase": 1,
+    "route": "importFlow?screen=storage"
+  },
+  {
+    "id": "F04",
+    "name": "多机位视觉与客服多文件配对及标注回流",
+    "englishName": "Multi-camera visual, support file pairing and label import",
+    "phase": 1,
+    "route": "importFlow"
+  },
+  {
+    "id": "F06",
+    "name": "SQL 数据库与数仓只读查询导入",
+    "englishName": "Import read-only SQL query results",
+    "phase": 1,
+    "route": "importFlow?screen=datalake"
+  },
+  {
+    "id": "F07",
+    "name": "行业专用格式直选接入（DICOM/NIfTI/LeRobot/MCAP/nuScenes/OpenLABEL）",
+    "englishName": "Explicit industry format intake (DICOM, NIfTI, LeRobot, MCAP, nuScenes, OpenLABEL)",
+    "phase": 2,
+    "route": "importFlow?dataset=ds_embodied_episodes"
+  },
+  {
+    "id": "F08",
+    "name": "MCAP / ROS2 流式解包与对象存储增量同步",
+    "englishName": "Read MCAP / ROS2 streams and object-storage sync",
+    "phase": 2,
+    "route": "importFlow"
+  },
+  {
+    "id": "F09",
+    "name": "数据集目录、场景导览与数据集卡",
+    "englishName": "Dataset catalog, industry guides and dataset cards",
+    "phase": 1,
+    "route": "catalog"
+  },
+  {
+    "id": "F10",
+    "name": "子集独立 Schema 管理",
+    "englishName": "Subset schema management",
+    "phase": 1,
+    "route": "overview?panel=editSubset"
+  },
+  {
+    "id": "F11",
+    "name": "标准 train / val / test 比例切分与防泄漏分组",
+    "englishName": "Standard train / val / test ratio splitting and anti-leakage grouping",
+    "phase": 1,
+    "route": "allocation?dataset=ds_road_202611&version=V1.1&subset=day&split=all"
+  },
+  {
+    "id": "F12",
+    "name": "不可变发布版本与版本 Diff",
+    "englishName": "Immutable releases and version comparisons",
+    "phase": 1,
+    "route": "overview?panel=versionDiff"
+  },
+  {
+    "id": "F13",
+    "name": "空间成员权限、受控分享与回收站",
+    "englishName": "Workspace permissions, controlled sharing and recycle bin",
+    "phase": 1,
+    "route": "overview?panel=share"
+  },
+  {
+    "id": "F14",
+    "name": "多场景受控导出与 CVAT / Label Studio 送标模板",
+    "englishName": "Controlled exports and CVAT / Label Studio handoff templates",
+    "phase": 1,
+    "route": "export"
+  },
+  {
+    "id": "F15",
+    "name": "合规操作审计日志（5 列精简）与 CSV / JSONL 导出",
+    "englishName": "5-column compliance audit log and CSV / JSONL export",
+    "phase": 1,
+    "route": "settings?tab=audit"
+  },
+  {
+    "id": "F16",
+    "name": "自适应表格、画廊与派生列",
+    "englishName": "Adaptive table, gallery and derived columns",
+    "phase": 1,
+    "route": "browse"
+  },
+  {
+    "id": "F17",
+    "name": "组合筛选、排序、随机抽样与已保存视图",
+    "englishName": "Filter, sort, sample and saved views",
+    "phase": 1,
+    "route": "browse?panel=filter"
+  },
+  {
+    "id": "F18",
+    "name": "模态自适应样本查看器（2D 视觉 / 多模态对话与图文 / 音频波形转写）",
+    "englishName": "Modality-adaptive sample viewer (2D Vision, Multimodal Dialogue & Image-Text, Audio Waveform & ASR)",
+    "phase": 1,
+    "route": "browse?dataset=ds_road_202611&subset=day&panel=detail&sample=road_000001"
+  },
+  {
+    "id": "F19",
+    "name": "自选规则数据质量检测与文本 PII 脱敏",
+    "englishName": "Quality checks and text PII redaction",
+    "phase": 1,
+    "route": "e_analysis?section=quality"
+  },
+  {
+    "id": "F20",
+    "name": "高级医学三视图 MPR 阅片、自动动作片段切分与连续帧 3D 点云追踪",
+    "englishName": "Advanced MPR radiology, auto segment slicing & 3D multi-frame tracking",
+    "phase": 3,
+    "route": "browse?dataset=ds_embodied_episodes&subset=episodes&panel=detail&sample=episodes_0001"
+  },
+  {
+    "id": "F21",
+    "name": "精确哈希与图像/文本近似去重",
+    "englishName": "Exact hash and visual/text near-duplicate detection",
+    "phase": 1,
+    "route": "e_analysis?section=duplicate"
+  },
+  {
+    "id": "F22",
+    "name": "Embedding 向量索引与二维投影",
+    "englishName": "Embedding indexes and 2D projections",
+    "phase": 1,
+    "route": "material"
+  },
+  {
+    "id": "F23",
+    "name": "跨模态语义检索与找相似",
+    "englishName": "Cross-modal semantic search and similarity",
+    "phase": 1,
+    "route": "browse"
+  },
+  {
+    "id": "F24",
+    "name": "二维语义画布与框选复核",
+    "englishName": "Embedded 2D semantic canvas and box-select review in Browse",
+    "phase": 1,
+    "route": "e_canvas"
+  },
+  {
+    "id": "F25",
+    "name": "本体版本与子集默认绑定",
+    "englishName": "Bind a subset to an ontology version",
+    "phase": 1,
+    "route": "ontology"
+  },
+  {
+    "id": "F26",
+    "name": "模型广场、已接入服务管理与单条试用 Playground",
+    "englishName": "Model Hub, connected endpoints management and single-sample Playground",
+    "phase": 1,
+    "route": "studio"
+  },
+  {
+    "id": "F27",
+    "name": "外部 API Key（BYOK）与内网私有推理端点接入",
+    "englishName": "External BYOK API keys and private intranet inference endpoints",
+    "phase": 1,
+    "route": "studio"
+  },
+  {
+    "id": "F28",
+    "name": "批量预标注与并发配置",
+    "englishName": "Batch pre-labeling with concurrency",
+    "phase": 1,
+    "route": "preannotations"
+  },
+  {
+    "id": "F29",
+    "name": "LLM 裁判打分 / 批量质检",
+    "englishName": "LLM Judge & Batch QA",
+    "phase": 1,
+    "route": "preannotations?dataset=ds_cs_202610"
+  },
+  {
+    "id": "F30",
+    "name": "标注统计与属性下钻",
+    "englishName": "Annotation statistics and attribute breakdowns",
+    "phase": 1,
+    "route": "e_annotations?dataset=ds_road_202611&subset=day"
+  },
+  {
+    "id": "F31",
+    "name": "工作空间级全局任务监控与数据集筛选",
+    "englishName": "Workspace-wide job monitoring with dataset filter",
+    "phase": 1,
+    "route": "jobs"
+  },
+  {
+    "id": "F32",
+    "name": "定量评估（2D 检测 / 多模态开放生成 / ASR WER·CER·DER）与错题下钻",
+    "englishName": "Quantitative evaluation (2D detection, open-gen, ASR WER/CER/DER) and error drill-down",
+    "phase": 1,
+    "route": "e_eval?dataset=ds_road_202611"
+  },
+  {
+    "id": "F33",
+    "name": "数据浏览预测难例（低置信度 / 多模型预测分歧）",
+    "englishName": "Unlabeled hard-case filter in Browse (low confidence / multi-model disagreement)",
+    "phase": 1,
+    "route": "browse?dataset=ds_road_202611"
+  },
+  {
+    "id": "F34",
+    "name": "子集合并与子集复制",
+    "englishName": "Subset merge and subset copy",
+    "phase": 3,
+    "route": "overview"
+  },
+  {
+    "id": "F35",
+    "name": "对象存储桶授权连通性配置（S3/GCS/OSS/MinIO）与空间只读用量",
+    "englishName": "Object storage bucket authorization (S3/GCS/OSS/MinIO) and read-only usage",
+    "phase": 1,
+    "route": "integrations?screen=datasources&group=object"
+  },
+  {
+    "id": "F36",
+    "name": "数据不出域公网熔断与内网隔离",
+    "englishName": "Data residency circuit-breaker and network isolation",
+    "phase": 1,
+    "route": "settings?tab=general"
+  },
+  {
+    "id": "F41",
+    "name": "空间用量配额（BYOK）、角色权限与只读 License 状态",
+    "englishName": "Workspace usage & quotas (BYOK), role RBAC and read-only license status",
+    "phase": 1,
+    "route": "settings?tab=billing"
+  },
+  {
+    "id": "F51",
+    "name": "2D 视觉模型训练",
+    "englishName": "2D vision model training",
+    "phase": 4,
+    "route": "training?dataset=ds_road_202611&scenario=road-gap"
+  },
+  {
+    "id": "F52",
+    "name": "语音转写：热词与微调",
+    "englishName": "Speech transcription: hotwords and fine-tuning",
+    "phase": 4,
+    "route": "training?dataset=ds_audio_asr_202611&scenario=accent-gap"
+  },
+  {
+    "id": "F53",
+    "name": "训练算力",
+    "englishName": "Training compute",
+    "phase": 4,
+    "route": "integrations?screen=compute"
+  },
+  {
+    "id": "F54",
+    "name": "已训练模型与验收结果",
+    "englishName": "Trained models and acceptance results",
+    "phase": 4,
+    "route": "studio?group=my-models"
+  },
+  {
+    "id": "F55",
+    "name": "接入服务状态",
+    "englishName": "Connected service status",
+    "phase": 4,
+    "route": "studio?group=deployments"
+  },
+  {
+    "id": "F57",
+    "name": "视觉语言模型微调",
+    "englishName": "Vision-language model fine-tuning",
+    "phase": 5,
+    "route": "training?dataset=ds_caption_pairs&scenario=caption-repair"
+  },
+  {
+    "id": "F58",
+    "name": "检索模型训练",
+    "englishName": "Retriever training",
+    "phase": 5,
+    "route": "training?dataset=ds_documents_review&scenario=citation-gap"
+  }
+]

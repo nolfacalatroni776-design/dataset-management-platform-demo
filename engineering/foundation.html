@@ -1,1 +1,118 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>基础平台与模型适配 · Tars 研发参考</title><style>body{max-width:1000px;margin:35px auto;padding:0 18px;font:15px/1.7 system-ui;color:#233b35}img{width:100%;height:auto}section{padding:14px 0;border-bottom:1px solid #cdd5d1}code{white-space:pre-wrap}</style><a href="index.html#list">返回 43 项分期清单</a><h1>基础平台与模型方言适配</h1><p>基础治理与 F29/F32/F36 的工程细化，不改变已确认分期数量。</p><img src="inference-engine.svg" alt="六步推理执行与结算"/><img src="canonical-defense.svg" alt="模型适配专属架构图"><section id="BASE-CAP"><h2>行业标准模型分类与自动匹配</h2><p>01 · 工程师要找能画框的服务，按任务核对专用模型和通用模型的匹配依据。 / An engineer checks why a specialized or general model qualifies for detection.</p><p>02 · 按 7 类行业标准任务（文本生成、多模态理解、目标检测、图像/视频分割、语音识别 (ASR)、向量表征 (Embedding)、重排 (Rerank)）与标准技术特性（结构化输出、深度推理、多模态输入、长上下文、说话人分离、时间戳）建档。发起决策策展或自定义 JSON 抽取时自动匹配「文本生成 / 多模态理解 + 结构化输出 (JSON Schema)」；评估裁判自动匹配「深度推理」或旗舰基础大模型；专用任务精确按标准任务分类匹配。</p><p>03 · ModelAlias.supported_tasks/traits/input_modalities/output_primitives/tier 与 ModelAdapter.driver。</p><p>04 · ModelAlias → ModelAdapter → RunRecord</p><a href="../index.html#studio">体验此操作</a></section><section id="BASE-DRIVER"><h2>自动连接探测与分任务预标注校验 / Automatic connection probe and per-task validation</h2><p>接口能连通却返回错格式，标注负责人要在试跑时发现问题。 / A labeling lead checks response format even after a connection passes. Owner 在集成管理或模型广场填写服务商、Model ID、地址与凭证。系统自动识别目录能力或读取声明能力，按标准协议发起最小连接探测，不要求配置 Adapter、驱动、测试任务或输出类型。连接失败时阻断保存并保留现行修订；保存后完整能力保留，由预标注按道路检测、客服单选等具体方案分别试跑，格式错误、未映射类别或越界响应均隔离为失败回执，不写入错误标注。</p><p>Owners supply provider, Model ID, endpoint and credentials in Integrations or Model Hub. Tars resolves catalog or declared capabilities and runs a minimal probe automatically with no adapter, driver, test task or output type configuration. Failed checks block saving and preserve the active revision. Saved connections retain all capabilities for separate pre-labeling trials such as road detection and support classification, isolating malformed, unmapped or out-of-bounds replies with zero predictions written.</p><p>connectionTest.{scope, offline, task, kind, at} · taskCapabilities · capabilitySource。离线最小探测仅校验协议与回包壳层，不替代真实任务试跑。Offline minimal probes verify protocol framing only and never replace per-task scheme trials.</p><a href="../index.html#integrations?screen=models">打开模型服务 / Open model services</a></section><section id="BASE-ENGINE"><h2>执行与回执 / Execution and receipts</h2><p>限流打断了推理，值班人从回执查出还要重试哪些输入。 / After rate limiting, an operator identifies inputs that need retry from the receipts. 按模型修订和任务选择协议，试跑确认后固定成员及有序输入。重试保留原尝试，不重复写入。Pin model revision, task, members and ordered inputs. Preserve prior attempts on retry.</p><p><a href="component-reading.html#PRE-TRIAL-01">试跑 / Trial</a> · <a href="component-reading.html#PRE-ENVELOPE-01">信封 / Envelope</a></p><h2>登录与注册</h2><p>01 · 识别用户并将访问限定在其所属空间</p><p>02 · 密码路径验证盐化摘要，目录路径匹配预置身份；失败累计五次即锁定十五分钟；会话最长八小时。</p><p>03 · Account.email、凭据摘要、目录映射、连续失败次数与 Session.expiresAt。</p><p>04 · Account → Session → Space</p><a href="../index.html#auth">体验此操作</a></section><section id="BASE-ENROLL"><h2>注册与凭据恢复</h2><p>01 · 新同事注册后要加入项目，老同事忘了密码则找回原账号。 / A new hire joins a workspace after registration while a returning member recovers the original account.</p><p>02 · 验证码绑定该邮箱与五分钟时限；注册时选择创建空间或核对邀请邮箱；内网不公开注册。</p><p>03 · Account 的盐化摘要、Invitation.code/email/expires 与 Space.members。</p><p>04 · Account → Invitation → Session</p><a href="../index.html#auth">体验此操作</a></section><section id="BASE-ACCOUNT"><h2>切换身份</h2><p>01 · 项目成员在两个部门任职，切换身份后要看清各自有权读取的资料。 / A member working across departments checks which data each identity can read.</p><p>02 · 校验当前空间成员关系，重新建立角色上下文；退出后深链接需登录。</p><p>03 · Session.email/space/expiresAt 与 Membership.role 共同解析 ACL。</p><p>04 · Account → Session → Space</p><a href="../index.html#profile">体验此操作</a></section><section id="BASE-FILE"><h2>导出中心与审计</h2><p>01 · 客户收到两份同名包，交付人按下载记录查回各自的版本和运行。 / A sender traces two identically named downloads to their versions and runs.</p><p>02 · 先校验部署、空间和源版本当前权限，再读取原始 Blob 并生成下载审计；不可访问版本不展示。</p><p>03 · ExportFile.dataset/version/task/feature 与 AuditEntry.actor/time。</p><p>04 · ExportFile → RunRecord → VER → AuditEntry</p><a href="../index.html#exports">体验此操作</a></section><section id="BASE-MEM"><h2>成员与席位</h2><p>01 · 负责人离职前，管理员检查剩余席位，确认仍有人能管理空间。 / Before an owner leaves, the administrator checks seat availability and management coverage.</p><p>02 · 已加入与待接受邀请都占位，批量提交全量校验；最后一名 Owner 不得移除或降权。</p><p>03 · Space.limit 与活跃 Membership、未过期 Invitation 的数量。</p><p>04 · Account → Space → Membership</p><a href="../index.html#settings">体验此操作</a></section><section id="BASE-INV"><h2>邀请处理</h2><p>01 · 受邀人有两个邮箱，要认准收到邀请的账号并在过期前处理。 / Someone with two email addresses checks which account was invited before the invitation expires.</p><p>02 · 接受前校验收件账号、期限和状态；重发轮换 code；撤销释放占位；不向生产邮箱发送邮件。</p><p>03 · Invitation.email/role/code/expires/status；接受后新增目标空间成员。</p><p>04 · Invitation → Membership → Space</p><a href="../index.html#settings">体验此操作</a></section><section id="BASE-ROLE"><h2>成员与角色 / Members and roles</h2><p>外部人员只看结果，管理员按可授范围选角色。 / An administrator selects a permitted role for a reviewer who only needs results. 第一、二期仅分配 Owner、Member、Viewer。第三期具备角色管理权的人可从标题右侧新建，或从角色行编辑。弹窗按名称、数据操作和空间管理分组；保存才更新权限。成员或待接受邀请仍在引用时不能删除。</p><p>In phases one and two assign only Owner, Member or Viewer. In phase three role managers create from the header or edit a row. Review the name, data rights and administration rights before saving. Members and pending invitations block deletion.</p><p>切换范围保留 Membership.role 与 Invitation.role。Changing scope preserves grants and invitation references.</p><a href="../index.html#settings?tab=members">打开成员与角色 / Open members and roles</a></section><section id="BASE-BILL"><h2>用量与授权</h2><p>01 · 扩充项目组之前，负责人检查本期容量和预算，内网部署还要核对授权。 / Before expanding the team, the lead checks current capacity, budget or local license limits.</p><p>02 · 云版校验正数预算和阈值，充值订单不直接入账；私有化隐藏金额与支付入口。</p><p>03 · Entitlement.seatLimit/expiry、credits ledger、budget 与 threshold。</p><p>04 · Space → Entitlement → Notification</p><a href="../index.html#settings">体验此操作</a></section><section id="BASE-ORG"><h2>组织治理</h2><p>01 · 同事调到另一部门，管理员按组织身份追查授权变更记录。 / After a transfer, the administrator checks access changes against the member’s organization identity.</p><p>02 · 按 security 权限打开已有 F48 / F15 页面，部门范围仍由空间上下文决定。</p><p>03 · Session.workspace、Role.permissions、IdentityMapping、AuditEntry。</p><p>04 · Space → Role → AuditEntry</p><a href="../index.html#settings">体验此操作</a></section><section id="BASE-PROFILE"><h2>个人资料</h2><p>01 · 工作邮箱变更后，成员自行更新联系方式，核对登录凭据。 / After an email change, the member updates contact details and checks credentials.</p><p>02 · 登录邮箱只读；通知邮箱单独校验；修改密码须验证旧密码，头像受类型与大小限制。</p><p>03 · Account.profile、notificationEmail、timezone、passwordDigest 与所属空间 Membership。</p><p>04 · Account → Membership → Space</p><a href="../index.html#profile">体验此操作</a></section><section id="BASE-DEVICE"><h2>已授权设备</h2><p>01 · 电脑丢失，成员在对应空间撤掉这台设备的授权，保留其他设备。 / A member revokes a lost laptop in the affected workspace while keeping other devices connected.</p><p>02 · 本机或远程登录请求经本人确认后，CLI 与本机 SDK 共用会话。退出或解除只结束这一台的访问。历史上传令牌只保留原记录与撤销。</p><p>03 · 设备会话记录账号、空间、批准时的权限上限、最近使用和状态。每次请求复核当前权限。</p><p>04 · Account → DeviceSession → AuditEntry</p><a href="../index.html#profile?area=devices">体验此操作</a></section><section id="BASE-API-ACCESS"><h2>应用 API 访问</h2><p>01 · 夜间任务要持续运行，Owner 在可授范围内给它独立的应用身份，避免依赖个人登录。 / An Owner grants an overnight job a scoped application identity independent of personal sign-in.</p><p>02 · 应用凭据换取短期令牌。服务按当前空间、数据集、操作、状态和有效期重新鉴权。导入还需连接和路径授权。轮换重叠 24 小时，吊销后不可恢复。</p><p>03 · 成功或拒绝都记请求主体和渠道；应用调用的操作人为空，模拟发起人另记。原文密钥只在创建和轮换时展示一次。</p><p>04 · Space → ApiApplication → ApplicationGrant → CredentialVersion → AuditEntry</p><a href="../index.html#integrations?screen=access">体验此操作</a></section><p><a href="component-reading.html#ACC-LOGIN">设备登录 / Device login</a>　<a href="component-reading.html#ACC-APPS">API 访问 / API access</a>　<a href="Access.md">#90 产品详设与接口 / Access specification</a></p><section id="BASE-NOTICE"><h2>站内消息</h2><p>01 · 成员清理未读消息时，需要认出仍待接受的邀请。 / A member clearing unread notices can identify invitations still awaiting a decision.</p><p>02 · 按类别与权限筛选消息；单条或批量已读仅更新当前人、当前空间的游标。</p><p>03 · Notification.id/type/route；read key 是账号、空间和消息 ID 组合。</p><p>04 · Notification → Account → RunRecord</p><a href="../index.html#notifications">体验此操作</a></section><section id="BASE-CANON"><h2>标准外壳与原子体</h2><p>01 · 两个服务的框格式不同，评测人需要按同一结构比对同一个目标。 / Reviewers need a common representation to compare the same object across providers.</p><p>02 · YOLO 中心点、COCO 像素及 VLM 千分位角点先换算，再映射本体与筛选；越界可裁剪或拒绝。</p><p>03 · ModelAdapter + OntologyMappingRule 把 RawOutput 转成 CanonicalEnvelope.atoms。</p><p>04 · CanonicalEnvelope → AtomicPrimitive → ModelAdapter</p><a href="../index.html#studio">体验此操作</a></section><section id="BASE-DEFENSE"><h2>受限输出与降级</h2><p>01 · 少数响应的 JSON 损坏，质检员要分开查看异常和仍能使用的回答。 / A reviewer separates malformed JSON from usable answers in the same batch.</p><p>02 · 按支持能力编译 response_schema；修复围栏/截断/尾逗号后校验；仅有限重试，失败保留原文而不写假框。</p><p>03 · LlmDefensePipeline 记录 attempts、parse_status、raw_output_ref；开放文本冻结 prompt、temperature 和 usage。</p><p>04 · LlmDefensePipeline → CanonicalEnvelope → AtomicPrimitive</p><a href="../index.html#studio">体验此操作</a></section><section id="BASE-AUDIT"><h2>解析审计</h2><p>01 · 回查一条预测，标注员能辨认哪些内容被接受、哪些经修复、哪些只能参考。 / A labeler checks which results were accepted, repaired or retained for reference only.</p><p>02 · 按解析分类选择样本查看原文、步骤、原子体；辅助参考只进侧栏，不作为检测真值。</p><p>03 · RunRecord.canonical 中每条 item 的 attempts、atoms、usage 与 raw_output_ref。</p><p>04 · RunRecord → LlmDefensePipeline → CanonicalEnvelope</p><a href="../index.html#preannotations">体验此操作</a></section><h2>服务目录与授权 / Services and grants</h2><p>按服务读取来源、协议和支持任务。区域未知时须向提供方确认。Read capabilities per service. Confirm unknown residency with the provider.</p><a href="model-routing.json">服务清单 / Service directory</a> · <a href="component-reading.html#MDL-RESIDENCY-01">数据驻留 / Residency</a> · <a href="component-reading.html#SET-LICENSE-POOL">授权 / Grants</a><h2>对象关系</h2><p>Account — 建立 → Session</p><p>Account — 持有 → Membership</p><p>Space — 管理 → Membership</p><p>Membership — 授予 → Role</p><p>Invitation — 接受后建立 → Membership</p><p>Space — 使用 → Entitlement</p><p>Account — 仅撤销历史记录 → PersonalToken</p><p>Account — 授权 → DeviceSession</p><p>Space — 登记 → ApiApplication</p><p>Notification — 送达 → Account</p><p>ExportFile — 来源于 → RunRecord</p><p>AuditEntry — 记录下载 → ExportFile</p><p>ModelAdapter — 应用 → OntologyMappingRule</p><p>LlmDefensePipeline — 运行校验与修复 → ModelAdapter</p><p>RunRecord — 固定逐条回执 → CanonicalEnvelope</p><p>CanonicalEnvelope — 组合 → AtomicPrimitive</p><p>CanonicalEnvelope — 记录转换版本 → ModelAdapter</p><p>ModelAlias — 启用校验通过的修订 → ModelRevision</p><p>ModelRevision — 冻结协议配置 → ProtocolDriver</p><p>AdapterProbe — 校验后方可生效 → ModelRevision</p><p>ModelRevision — 引用加密密钥 → CredentialRef</p><p>ExecutionSnapshot — 冻结已生效版本 → ModelRevision</p><p>ExecutionSnapshot — 仅分派授权输入 → InferenceShard</p><p>InferenceShard — 按额度调度 → GatewayCall</p><p>GatewayCall — 按幂等键写入 → RevisionLayer</p><p>CreditSettlement — 退回失败预扣 → ExecutionSnapshot</p></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>基础平台与模型执行架构 · Tars 研发参考</title>
+<style>
+  
+  :root{--bg:#f8fafc;--surface:#ffffff;--subtle:#f1f5f9;--wash:#e2e8f0;--ink:#0f172a;--ink2:#334155;--muted:#64748b;--border:#cbd5e1;--border2:#e2e8f0;--accent:#17478b;--accent-bg:#eff6ff;--err-bg:#fef2f2;--err-fg:#b91c1c;--err-border:#fca5a5}
+  *{box-sizing:border-box}
+  body{margin:0;font:14.5px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  header.eng-bar{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+  header.eng-bar .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15.5px;color:var(--ink)}
+  header.eng-bar nav{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:550}
+  header.eng-bar nav a[aria-current="page"]{color:#0f172a;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:2px}
+  .eng-wrap{max-width:1280px;margin:0 auto;padding:22px 20px 56px;scroll-margin-top:64px}
+  .eng-card{background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:18px 20px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  .pill{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:650;background:var(--subtle);color:var(--ink2);border:1px solid var(--border2);white-space:nowrap}
+  .pill.p1{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+  .pill.p2{background:#f0fdfa;color:#0f766e;border-color:#99f6e4}
+  .pill.p3{background:#faf5ff;color:#7e22ce;border-color:#e9d5ff}
+  .pill.p4{background:#fffbeb;color:#b45309;border-color:#fde68a}
+  .pill.p5{background:#fff1f2;color:#be123c;border-color:#fecdd3}
+
+  .arch-imgs{display:grid;gap:14px;margin:16px 0 22px}
+  .arch-imgs img{width:100%;height:auto;border-radius:10px;border:1px solid var(--border2)}
+  .sec-grid{display:grid;gap:14px}
+  .sec-card{background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:16px 20px}
+  .sec-card h2{margin:0 0 8px;font-size:16.5px;color:var(--accent)}
+  .sec-card p{margin:6px 0;color:var(--ink)}
+  .sec-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding-top:8px;border-top:1px dashed var(--border2);font-size:12.5px}
+</style>
+</head>
+<body>
+<header class="eng-bar">
+    <div class="brand"><span>Tars 研发参考</span><span class="pill">基础平台与推理架构</span></div>
+    <nav aria-label="研发参考导航">
+      <a href="reference.html">研发参考与架构动图</a><a href="index.html#list">5 期 43 项功能清单</a><a href="uml-reading.html">全局 UML 浏览器</a><a href="stage1-navigation.html">7 大导航入口</a><a href="business-guide.html">业务场景闭环</a><a href="foundation.html" aria-current="page">基础平台架构</a><a href="access-spec.html">访问与权限规范</a>
+      <a href="../index.html" target="_blank" rel="noopener">返回主应用 ↗</a>
+    </nav>
+  </header>
+<main class="eng-wrap">
+  <h1 style="margin:0 0 6px;font-size:22px">基础平台与模型协议执行架构</h1>
+  <p style="margin:0 0 14px;color:var(--ink2)">对应 5 期 43 项功能清单中的 BYOK 凭据校验、独立修订层落库、工作空间 RBAC 与合规审计主干架构（与 <a href="uml-reading.html">全局 UML 实体模型</a> 及 <a href="access-spec.html">访问与权限规范</a> 严格同步）。</p>
+  <div class="arch-imgs">
+    <img src="inference-engine.svg" alt="六步异步推理执行与独立修订层落库">
+    <img src="canonical-defense.svg" alt="模型方言统一与结构校验架构">
+  </div>
+  <div class="sec-grid">
+    <section id="BASE-CAP" class="sec-card">
+      <h2>行业标准模型分类与自动匹配</h2>
+      <p>按 7 类行业标准任务（文本生成、多模态理解、目标检测、图像/视频分割、语音识别 ASR、向量表征、重排）与能力元数据（闭集类别表、ASR 自由 ISO/BCP-47 语种、热词与声道）建档；发起批量预标注、LLM 裁判或语义检索时按真实能力元数据自动过滤兼容候选。</p>
+      <div class="sec-meta">
+        <code>ModelAlias → ModelRevision → ProtocolDriver → RunRecord</code>
+        <a href="../index.html#studio" target="_blank" rel="noopener">打开对应业务页面 ↗</a>
+      </div>
+    </section>
+<section id="BASE-DRIVER" class="sec-card">
+      <h2>自动连接探测与分任务预标注校验</h2>
+      <p>Owner 在模型广场或集成管理填写服务商、上游 Model ID、推理端点地址与 BYOK 凭据或内网私有端点配置。系统自动按标准协议发起最小连接探测，校验失败阻断保存并保留原生效修订；保存后完整能力交由批量预标注按具体方案执行 1–3 条试跑核验。</p>
+      <div class="sec-meta">
+        <code>ModelRevision.capabilityMeta · ProtocolDriver · CredentialRef</code>
+        <a href="../index.html#integrations?screen=models" target="_blank" rel="noopener">打开对应业务页面 ↗</a>
+      </div>
+    </section>
+<section id="BASE-ENGINE" class="sec-card">
+      <h2>异步推理执行、独立修订层与单条重试</h2>
+      <p>提交批处理时冻结样本名单、有序输入配方、模型修订与本体版本。所有返回经统一 CanonicalEnvelope 解析并写入独立修订层，绝不覆写真值列；瞬时失败项保留原始回执并仅对失败成员断点重试。</p>
+      <div class="sec-meta">
+        <code>ExecutionSnapshot → InferenceShard → GatewayCall → RevisionLayer</code>
+        <a href="../index.html#preannotations" target="_blank" rel="noopener">打开对应业务页面 ↗</a>
+      </div>
+    </section>
+<section id="BASE-AUTH" class="sec-card">
+      <h2>账号认证、角色权限与工作空间隔离</h2>
+      <p>支持邮箱密码、邮箱验证码、自助注册与密码找回（私有部署默认账号密码认证）；工作空间级内置 Owner / Member / Viewer 三级角色，与数据集级 Managers / Readers 授权取交集校验。</p>
+      <div class="sec-meta">
+        <code>Account → Session → Space → Membership → Role</code>
+        <a href="../index.html#settings?tab=members" target="_blank" rel="noopener">打开对应业务页面 ↗</a>
+      </div>
+    </section>
+<section id="BASE-USAGE" class="sec-card">
+      <h2>平台托管存储用量与只读授权（BYOK / License）</h2>
+      <p>云端 BYOK 模式只读展示外部模型端点数、平台托管存储用量（外部对象存储零拷贝引用不计入托管容量）、活跃席位与本月作业，模型推理费用由客户通过自有 API Key 与厂商直接结算；私有部署只读展示离线 License 编号、有效期、席位上限与严格不出域状态。</p>
+      <div class="sec-meta">
+        <code>Space → Entitlement (BYOK / License) → AuditEntry</code>
+        <a href="../index.html#settings?tab=billing" target="_blank" rel="noopener">打开对应业务页面 ↗</a>
+      </div>
+    </section>
+<section id="BASE-API-ACCESS" class="sec-card">
+      <h2>个人设备会话与应用 OAuth API 访问</h2>
+      <p>个人终端（CLI / 本机 SDK）通过浏览器确认建立单设备会话；自动化流水线由 Owner 登记独立 OAuth 应用身份，按指定数据集或空间授予分项操作权限，Secret 仅创建与轮换时展示一次，轮换支持 24 小时平滑重叠。</p>
+      <div class="sec-meta">
+        <code>Space → ApiApplication → ApplicationGrant → CredentialVersion → AuditEntry</code>
+        <a href="../index.html#integrations?screen=access" target="_blank" rel="noopener">打开对应业务页面 ↗</a>
+      </div>
+    </section>
+<section id="BASE-AUDIT" class="sec-card">
+      <h2>合规审计日志与导出中心</h2>
+      <p>空间内关键读写、权限变更、明文 PII 访问、导出交付均写入不可变审计事件（5 列精简视图并支持 CSV / JSONL 导出）；导出中心按尝试号关联状态与 SHA-256 校验，失败重试严格按冻结快照重建。</p>
+      <div class="sec-meta">
+        <code>ExportFile → RunRecord → VER → AuditEntry</code>
+        <a href="../index.html#exports" target="_blank" rel="noopener">打开对应业务页面 ↗</a>
+      </div>
+    </section>
+  </div>
+  <div class="eng-card" style="margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+    <strong>关联参考：</strong>
+    <a href="reference.html#data-architecture">数据存储与四层架构动图</a>
+    <a href="access-spec.html">个人设备登录与应用 API 规范</a>
+    <a href="uml-reading.html">全局对象模型（UML）</a>
+    <a href="model-routing.json" download>下载服务路由表 (model-routing.json)</a>
+  </div>
+</main>
+</body>
+</html>

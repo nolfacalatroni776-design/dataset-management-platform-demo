@@ -57,7 +57,7 @@ class ITEM {
   +fieldValues
   +source
   +deleted
-  +file_slots
+  +file_refs
 }
 ITEM "1" --> "0..N" RES : 引用字段对应的资源
 ITEM "1" --> "0..N" ANN : 保存样本的标注层
@@ -67,12 +67,12 @@ class RES {
   +targetField
   +resourceVersion
   +uri
-  +access
+  +read_status
   +parent_asset_id
   +seek_map_ref
   +source_identity_strength
-  +field_id___element_id___ordinal
   +file_snapshot
+  +locator
 }
 RES "N" --> "0..1（每引用）" FILE : 定位实际文件版本
 RES "1" --> "0..1" MedicalVolumeAsset : 绑定序列修订
@@ -128,8 +128,7 @@ class ANN {
   +resource_revision
   +span_ref
 }
-ANN "N" --> "1（每层）" RES : 标注指定资源
-ANN "N" --> "1" RES : 核对回件修订
+ANN "N" --> "1" RES : 绑定目标资源并核对回件修订
 ANN "N" --> "0..1" SPAN : 锚定片段级标注或预测
 class PRED {
   +predictionId
@@ -310,51 +309,6 @@ class HARD {
   +seedSimilarity___diversityRepresentative
 }
 HARD "N" --> "1（每候选）" ITEM : 关联原样本及修订
-class ENV {
-  +envId___version
-  +version
-  +contract
-  +assets
-  +runnable
-}
-class AGT {
-  +agentId___version
-  +version
-  +inputContract
-  +toolContract
-  +strategies
-}
-class RUN {
-  +runId
-  +envId
-  +agentId
-  +sampleList
-  +evalConfig
-  +refRunId
-}
-RUN "N" --> "1" ENV : 固定运行使用的环境版本
-RUN "N" --> "1" AGT : 固定运行使用的 Agent 版本
-RUN "N" --> "M" ITEM : 锁定样本名单
-RUN "1" --> "0..N" EP : 执行并记录评测回合
-RUN "N" --> "0..1（本次运行 " RUN : 引用原运行进行复测
-RUN "N" --> "M" ACL : 按授权发起运行和复核
-class EP {
-  +episodeId___attemptId
-  +attemptId
-  +runId
-  +finalReply
-  +businessState
-  +trace
-}
-EP "1" --> "0..N" DEC : 生成逐项规则命中与复核记录
-class DEC {
-  +decisionId
-  +attemptId
-  +ruleScores
-  +review
-  +reason
-}
-DEC "N" --> "0..1（同一失败事件去重）" HARD : 人工确认后加入难例库
 class Account {
   +email
   +name
@@ -362,7 +316,6 @@ class Account {
 }
 Account "1" --> "N" Session : 建立
 Account "1" --> "N" Membership : 持有
-Account "1" --> "N" PersonalToken : 撤销历史令牌
 Account "1" --> "N" LoginRequest : 确认或拒绝
 Account "1" --> "N" ApiApplication : 创建但不代替调用
 class Session {
@@ -401,13 +354,10 @@ class Role {
 }
 class Entitlement {
   +license_id
+  +seat_limit
+  +storage_quota_bytes
+  +residency_mode
   +expiry
-  +budget
-}
-class PersonalToken {
-  +id
-  +digest
-  +revoked
 }
 class Notification {
   +id
@@ -460,30 +410,16 @@ class CanonicalEnvelope {
   +start_sec___end_sec
 }
 CanonicalEnvelope "1" --> "0..N" AtomicPrimitive : 组合
-CanonicalEnvelope "N" --> "1" ModelAdapter : 记录转换版本
 class AtomicPrimitive {
   +atom_id
   +kind
   +payload
 }
-class ModelAdapter {
-  +adapter_id
-  +source_dialect
-  +coordinate_frame
-}
-ModelAdapter "1" --> "N" OntologyMappingRule : 应用
 class OntologyMappingRule {
   +rule_id
   +ontology_version
   +label_map
 }
-class LlmDefensePipeline {
-  +pipeline_id
-  +retry_limit
-  +fallback
-  +parse_status
-}
-LlmDefensePipeline "1" --> "N" ModelAdapter : 运行校验与修复
 class ModelAlias {
   +id
   +supported_tasks
@@ -498,13 +434,6 @@ class ProtocolDriver {
   +request_template
   +response_map
 }
-class AdapterProbe {
-  +id
-  +latency
-  +atom
-  +verified
-}
-AdapterProbe "1" --> "N" ModelRevision : 校验后方可生效
 class CredentialRef {
   +id
   +cipher
@@ -518,7 +447,6 @@ class ModelRevision {
   +schema_version
   +capabilityMeta
 }
-ModelRevision "1" --> "N" ProtocolDriver : 冻结协议配置
 ModelRevision "1" --> "N" CredentialRef : 引用加密密钥
 ModelRevision "N" --> "1" ProtocolDriver : 指定协议
 class ExecutionSnapshot {
@@ -534,7 +462,7 @@ class InferenceShard {
   +item_ids
   +status
 }
-InferenceShard "1" --> "N" GatewayCall : 按额度调度
+InferenceShard "1" --> "N" GatewayCall : 按并发限额调度
 class GatewayCall {
   +item_id
   +attempts
@@ -548,13 +476,6 @@ class RevisionLayer {
   +item_id
   +adapter_id
 }
-class CreditSettlement {
-  +transaction_id
-  +reserved
-  +succeeded
-  +refund
-}
-CreditSettlement "1" --> "N" ExecutionSnapshot : 退回失败预扣
 class LoginRequest {
   +id
   +account
