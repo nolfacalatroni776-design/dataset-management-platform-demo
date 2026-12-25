@@ -60,6 +60,7 @@ classDiagram
   }
   ITEM "1" --> "0..N" RES : 引用字段对应的资源
   ITEM "1" --> "0..N" ANN : 保存样本的标注层
+  ITEM "1" --> "0..N" CandidateSet : 承载多候选响应列
   class RES {
     +itemRev___targetField___resourceVersion
     +item_id
@@ -239,6 +240,8 @@ classDiagram
   EXP "N" --> "M" RES : 打包可读原件
   EXP "1" --> "0..N" ExportFile : 交付产物
   EXP "N" --> "M" SPAN : 导出片段引用
+  EXP "N" --> "M" PreferenceRanking : 导出 DPO 偏好对与完整排序清单
+  EXP "N" --> "M" VideoTrack : 导出 Video Tracks JSON 与 MOT 轨迹
   class JOB {
     +taskId___attempt
     +attempt
@@ -297,6 +300,8 @@ classDiagram
   EVAL "N" --> "M（取决于评估模式）" ANN : 固定评估使用的标注依据
   EVAL "1" --> "0..N" HARD : 提供可复核的候选信号与证据
   EVAL "1" --> "N" EvaluationRun : 冻结评估
+  EVAL "N" --> "M" PreferenceRanking : 计算首选一致率与正反序一致率
+  EVAL "N" --> "M" VideoTrack : 逐帧匹配计算 MOTA / IDF1 / IDSW
   class HARD {
     +candidateId
     +runId
@@ -664,3 +669,28 @@ classDiagram
     +segmenter_rev
     +alignment_rev
   }
+  class CandidateSet {
+    +candidate_id
+    +model
+    +text
+    +image
+  }
+  class PreferenceRanking {
+    +target_field
+    +winner_id
+    +ranking
+    +tied
+    +scores
+    +rationale
+    +position_consistent
+  }
+  PreferenceRanking "N" --> "1" CandidateSet : 显式 target_field 绑定候选列
+  class VideoTrack {
+    +target_field
+    +track_id
+    +label
+    +frame_index
+    +bbox
+    +occluded
+  }
+  VideoTrack "N" --> "1" RES : 显式 target_field 绑定原生视频

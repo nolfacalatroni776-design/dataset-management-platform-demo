@@ -4949,6 +4949,66 @@
       "reading": "reference.html#EVL-INDUSTRY-01"
     },
     {
+      "id": "VWR-PREF-RANK-01",
+      "name": "多候选偏好排序查看器",
+      "englishName": "Multi-Candidate Preference Ranking Viewer",
+      "reading": "reference.html#VWR-PREF-RANK-01"
+    },
+    {
+      "id": "IMP-PREF-RANK-01",
+      "name": "多候选偏好排序快车道导入与显式绑定",
+      "englishName": "Preference Ranking Fast-Lane Import & Explicit Binding",
+      "reading": "reference.html#IMP-PREF-RANK-01"
+    },
+    {
+      "id": "PRE-PREF-JUDGE-01",
+      "name": "多候选偏好裁判批量预标注（防位置偏置）",
+      "englishName": "Multi-Candidate Preference Judge Pre-Labeling (Swap-Order Guard)",
+      "reading": "reference.html#PRE-PREF-JUDGE-01"
+    },
+    {
+      "id": "EVL-PREF-01",
+      "name": "多候选偏好裁判定量评估与分歧下钻",
+      "englishName": "Preference Ranking Judge Evaluation & Divergence Drill-Down",
+      "reading": "reference.html#EVL-PREF-01"
+    },
+    {
+      "id": "IMP-TTS-SINGLE-01",
+      "name": "单句 TTS 零新类型导入与 LJSpeech 清单解析",
+      "englishName": "Single-Utterance TTS Zero-New-Type Import & LJSpeech Parsing",
+      "reading": "reference.html#IMP-TTS-SINGLE-01"
+    },
+    {
+      "id": "PRE-TTS-QC-01",
+      "name": "单句 TTS 回译质检（复用 ASR 与单句 CER/WER）",
+      "englishName": "Single-Utterance TTS Back-Translation QC (ASR Reuse & CER/WER)",
+      "reading": "reference.html#PRE-TTS-QC-01"
+    },
+    {
+      "id": "VWR-VIDEO-TRACK-STAGE",
+      "name": "原生视频时间片段与跨帧跟踪双轨查看器",
+      "englishName": "Native Video Temporal & Cross-Frame Tracking Viewer",
+      "reading": "reference.html#VWR-VIDEO-TRACK-STAGE"
+    },
+    {
+      "id": "PRE-VIDEO-TRACK-01",
+      "name": "原生视频跨帧目标跟踪批量预标注",
+      "englishName": "Native Video Cross-Frame Object Tracking Pre-Labeling",
+      "reading": "reference.html#PRE-VIDEO-TRACK-01"
+    },
+    {
+      "id": "PRE-VIDEO-TEMPORAL-01",
+      "name": "原生视频时间片段理解批量预标注",
+      "englishName": "Native Video Temporal Segment Understanding Pre-Labeling",
+      "reading": "reference.html#PRE-VIDEO-TEMPORAL-01"
+    },
+    {
+      "id": "EVL-VTRK-01",
+      "name": "原生视频跨帧目标跟踪评估（MOTA / IDF1 / ID Switches）",
+      "englishName": "Cross-Frame Video Tracking Evaluation (MOTA / IDF1 / ID Switches)",
+      "reading": "reference.html#EVL-VTRK-01"
+    },
+    {
       "id": "EVL-3D-01",
       "name": "点云本地中心距匹配",
       "englishName": "Local point-cloud center matching",
@@ -7607,6 +7667,24 @@
       "reading": "reference.html#HX-INDUSTRY-01"
     },
     {
+      "id": "EXP-DPO-RANK-01",
+      "name": "DPO 偏好对与完整候选排序 JSONL 导出",
+      "englishName": "DPO Preference Pairs & Full Candidate Ranking JSONL Export",
+      "reading": "reference.html#EXP-DPO-RANK-01"
+    },
+    {
+      "id": "EXP-LJSPEECH-01",
+      "name": "LJSpeech / 单句 TTS 训练清单导出",
+      "englishName": "LJSpeech / Single-Utterance TTS Manifest Export",
+      "reading": "reference.html#EXP-LJSPEECH-01"
+    },
+    {
+      "id": "EXP-VIDEO-MOT-01",
+      "name": "原生视频 MOT 轨迹与时间片段清单导出",
+      "englishName": "Native Video MOT Tracks & Temporal Segments Export",
+      "reading": "reference.html#EXP-VIDEO-MOT-01"
+    },
+    {
       "id": "HX-PII",
       "name": "导出文本字段 PII 脱敏校验与外发白名单",
       "englishName": "Export Text PII Redaction Review & Field Allowlist",
@@ -8379,6 +8457,18 @@
       "name": "进入工作空间设置中心",
       "englishName": "Open Workspace Settings",
       "reading": "reference.html#SHL-NAV-07"
+    },
+    {
+      "id": "SHL-NOTIF-DRAWER-01",
+      "name": "通知中心抽屉交互与状态管理",
+      "englishName": "Notification Center Drawer Interaction & State",
+      "reading": "reference.html#SHL-NOTIF-DRAWER-01"
+    },
+    {
+      "id": "SHL-MOTION-FOCUS-01",
+      "name": "全站高频弹窗抽屉焦点环与动效一致规范",
+      "englishName": "Global Modal/Drawer Focus-Ring & Motion Consistency",
+      "reading": "reference.html#SHL-MOTION-FOCUS-01"
     },
     {
       "id": "SET-SPACE-SAVE-01",

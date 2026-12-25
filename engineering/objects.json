@@ -4720,5 +4720,184 @@
     "opCount": 0,
     "ccBadges": [],
     "fieldCount": 14
+  },
+  {
+    "id": "CandidateSet",
+    "name": "多候选响应集合",
+    "type": "值对象",
+    "stereotype": "«值对象»",
+    "domain": "B",
+    "workPackage": "W05",
+    "workPackages": [
+      "W05",
+      "W08",
+      "W11"
+    ],
+    "boundary": "随样本字段写入与校验",
+    "identity": "绑定至样本的 candidates 字段，每个候选条目由组内唯一 candidate_id 标识。",
+    "plainDefinition": "同一提示词下多个模型生成的候选回答集合（Pairwise 或 Best-of-N），支持纯文本或图文混合候选，是偏好排序与 DPO/GRPO 对齐的数据载体。",
+    "crossCutting": false,
+    "fieldCount": 4,
+    "opCount": 0,
+    "x": 1240,
+    "y": 540,
+    "attributes": [
+      {
+        "name": "candidate_id",
+        "group": "PK",
+        "type": "String",
+        "constraint": "同组唯一非空标识（如 A/B/C），禁止重复。"
+      },
+      {
+        "name": "model",
+        "group": "DAT",
+        "type": "String?",
+        "constraint": "生成该候选的模型标识（如 GPT-6-Luna / Qwen3-32B），缺省隐藏。"
+      },
+      {
+        "name": "text",
+        "group": "DAT",
+        "type": "String?",
+        "constraint": "候选文本内容；与 image 至少一项非空。"
+      },
+      {
+        "name": "image",
+        "group": "DAT",
+        "type": "FileRef?",
+        "constraint": "可选多模态候选图片引用。"
+      }
+    ],
+    "operations": [],
+    "ccBadges": []
+  },
+  {
+    "id": "PreferenceRanking",
+    "name": "偏好排序标注",
+    "type": "实体",
+    "stereotype": "«实体»",
+    "domain": "B",
+    "workPackage": "W06",
+    "workPackages": [
+      "W06",
+      "W08",
+      "W11",
+      "W12"
+    ],
+    "boundary": "显式绑定目标 candidates 列，不覆盖既有真值",
+    "identity": "以 preference_ranking 标注字段落库，显式记录 target_field 指向对应 CandidateSet 列。",
+    "plainDefinition": "人工偏好真值或裁判模型对多候选响应的胜出选择、全序排名、平局判断与正反序防偏置校验结果，驱动偏好评估与 DPO 偏好对导出。",
+    "crossCutting": false,
+    "fieldCount": 7,
+    "opCount": 0,
+    "x": 1460,
+    "y": 540,
+    "attributes": [
+      {
+        "name": "target_field",
+        "group": "FK",
+        "type": "FIELD.name",
+        "constraint": "显式指向目标 candidates 列，多列时强制手选。"
+      },
+      {
+        "name": "winner_id",
+        "group": "DAT",
+        "type": "String?",
+        "constraint": "首选胜出 candidate_id，必须存在于绑定候选集合。"
+      },
+      {
+        "name": "ranking",
+        "group": "DAT",
+        "type": "String[]?",
+        "constraint": "从优到劣唯一排序数组；导出标准 DPO 取首尾配对。"
+      },
+      {
+        "name": "tied",
+        "group": "DAT",
+        "type": "Boolean?",
+        "constraint": "标记平局；标准 DPO 导出自动跳过并记录跳过条数。"
+      },
+      {
+        "name": "scores",
+        "group": "DAT",
+        "type": "Map<String,Number>?",
+        "constraint": "按 candidate_id 索引的分值映射，键必须存在。"
+      },
+      {
+        "name": "rationale",
+        "group": "DAT",
+        "type": "String?",
+        "constraint": "裁判或审核员排序依据说明。"
+      },
+      {
+        "name": "position_consistent",
+        "group": "DAT",
+        "type": "Boolean?",
+        "constraint": "仅在开启 swap_order_check 复评时记录，不造假。"
+      }
+    ],
+    "operations": [],
+    "ccBadges": []
+  },
+  {
+    "id": "VideoTrack",
+    "name": "跨帧视频目标轨迹",
+    "type": "实体",
+    "stereotype": "«实体»",
+    "domain": "B",
+    "workPackage": "W06",
+    "workPackages": [
+      "W06",
+      "W08",
+      "W11",
+      "W12"
+    ],
+    "boundary": "显式绑定目标 video 列，严禁伪造帧间插值",
+    "identity": "以 video_tracks 标注字段落库，显式记录 target_field 指向对应视频列，轨迹内按 track_id 与严格递增 frame_index 定位。",
+    "plainDefinition": "原生视频中跨帧目标的稳定轨迹实体，记录每个真实标注帧的归一化边界框与遮挡状态，支撑双轨查看器、MOTA/IDF1/ID Switches 评估与 MOT 导出。",
+    "crossCutting": false,
+    "fieldCount": 6,
+    "opCount": 0,
+    "x": 1680,
+    "y": 540,
+    "attributes": [
+      {
+        "name": "target_field",
+        "group": "FK",
+        "type": "FIELD.name",
+        "constraint": "显式指向目标 video 列，多视频列强制手选。"
+      },
+      {
+        "name": "track_id",
+        "group": "PK",
+        "type": "String",
+        "constraint": "单视频片段内唯一轨迹编号（如 T01）。"
+      },
+      {
+        "name": "label",
+        "group": "DAT",
+        "type": "String",
+        "constraint": "目标语义类别（vehicle / pedestrian / cyclist 等）。"
+      },
+      {
+        "name": "frame_index",
+        "group": "DAT",
+        "type": "Integer (≥0)",
+        "constraint": "轨迹内严格递增帧号，禁止重复或倒序。"
+      },
+      {
+        "name": "bbox",
+        "group": "DAT",
+        "type": "Float[4]",
+        "constraint": "归一化 [x, y, w, h]，宽高严格为正且在 [0,1] 内。"
+      },
+      {
+        "name": "occluded",
+        "group": "DAT",
+        "type": "Boolean?",
+        "constraint": "帧级遮挡标记；confidence 仅预测层携带，真值省略。"
+      }
+    ],
+    "operations": [],
+    "ccBadges": []
   }
 ]

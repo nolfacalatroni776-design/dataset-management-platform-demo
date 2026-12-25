@@ -1,8 +1,8 @@
 # Tars 产品研发需求审阅稿
 
-本稿收录 1385 条逐点手写的需求，按平台 7 大一级导航模块分组。编号用于定位同一条中英文规格。
+本稿收录 1400 条逐点手写的需求，按平台 7 大一级导航模块分组。编号用于定位同一条中英文规格。
 
-## 数据集管理（954）
+## 数据集管理（964）
 
 ### SHL-NAV-01 · 进入数据集管理目录 / Open the Dataset Catalog
 
@@ -18407,6 +18407,336 @@ A shared model name alone never establishes comparability or independent executi
 
 - EVL-AB-COMPARE-01 · 模型评估 A/B 同口径对比与胜负切片分析 / Model Evaluation A/B Comparison & Win/Loss Slice Analysis [口径联动 / Related behavior]：行业评估同样受统一的 A/B 同口径准入门禁约束。 / Enforces the unified A/B comparability admission gate across all domain evaluators.
 
+### VWR-PREF-RANK-01 · 多候选偏好排序查看器 / Multi-Candidate Preference Ranking Viewer
+
+核心业务流 / Workflow
+
+**用户故事与多候选对比场景 / User Story & Multi-Candidate Review**
+
+后训练算法与质检人员在复核 RLHF / DPO / GRPO 样本时，需要把同一提示词下的 2–4 份候选回复并排铺开，快速比对人工真值排序与裁判模型预测排序的差异。
+
+Post-training engineers and reviewers inspecting RLHF / DPO / GRPO items compare 2–4 candidate responses side by side against ground-truth and judge rankings.
+
+**候选网格、胜出与平局展示规则 / Candidate Grid, Winner & Tie Display**
+
+查看器复用全幅多模态查看器壳子与可收起右侧属性栏：顶部展示 prompt 及可选图文 prompt_image，主区支持 2–4 列自适应并排或单列切换，每张候选卡显示候选编号、来源模型、胜出/排序/平局徽章与可选分值，并支持展开 Raw JSON。
+
+Built inside the full-width multimodal viewer shell with a collapsible inspector: displays prompt and optional prompt_image above a 2–4 column responsive grid (or single-column toggle), showing candidate IDs, model names, winner/rank/tie badges, optional scores, and a Raw JSON toggle.
+
+**真值与裁判对照及正反序标记 / Ground-Truth vs Judge & Position Consistency**
+
+当样本同时存在真值列与预测裁判列时，顶部即时计算并展示「真值 vs 裁判一致 / 分歧」横幅与裁判理由 rationale；仅在数据真实包含 position_consistent 布尔字段时才展示正反序一致或偏移徽章。
+
+When both ground-truth and judge ranking columns exist, the header displays live agreement or divergence alongside rationale; the position-consistency badge renders strictly when position_consistent is present.
+
+**空值与多模态图文边界 / Missing Signals & Multimodal Boundaries**
+
+候选支持纯文本或图文混合内容；任何缺失的模型名、分值或正反序字段均自动隐藏，绝不编造默认分数或硬编码置信度。
+
+Candidates support text or image-plus-text content; absent model names, scores, or position checks are omitted cleanly without fabricating defaults.
+
+**关联需求 / Related requirements**
+
+- IMP-PREF-RANK-01 · 多候选偏好排序快车道导入与显式绑定 / Preference Ranking Fast-Lane Import & Explicit Binding [上游数据 / Data source]：由多候选快车道导入或按 ID 补列写入的 candidates 与 preference_ranking 驱动展示。 / Driven by candidates and preference_ranking columns ingested via fast-lane import or by-ID backfill.
+- EVL-PREF-01 · 多候选偏好裁判定量评估与分歧下钻 / Preference Ranking Judge Evaluation & Divergence Drill-Down [口径联动 / Related behavior]：评估报告点击分歧样本下钻时直达本查看器定位分歧项。 / Evaluation divergence drill-downs open directly in this viewer.
+
+### IMP-PREF-RANK-01 · 多候选偏好排序快车道导入与显式绑定 / Preference Ranking Fast-Lane Import & Explicit Binding
+
+核心业务流 / Workflow
+
+**用户故事与推荐名快车道 / User Story & Recommended-Name Fast Lane**
+
+数据负责人上传包含 prompt、candidates 与 preference_ranking 的 JSONL/CSV 清单时，希望合法列名自动识别并直达预览，同时拦截所有悬空候选 ID 脏数据。
+
+Data owners uploading prompt, candidates, and preference_ranking manifests expect automatic recognition for valid headers alongside strict blocking of dangling candidate IDs.
+
+**多候选与排序引用完整性校验 / Candidates & Ranking Referential Validation**
+
+candidates 要求非空数组且至少 2 项，candidate_id 唯一非空且含有效文本或图片。preference_ranking 要求至少包含 winner_id、ranking[] 或 tied: true 之一。所有 winner_id、ranking[] 元素及 scores 键均须存在于绑定的 candidates 列表中，否则精确报出行号与非法 ID 阻断入库。
+
+candidates requires at least 2 entries with unique candidate_id and non-empty text or image; preference_ranking requires winner_id, ranking[], or tied: true and validates every referenced ID against the bound candidates list, blocking import with exact row and ID errors on mismatch.
+
+**多列显式绑定与按 ID 补列回流 / Explicit Multi-Column Binding & By-ID Backfill**
+
+目标子集仅有一个 candidates 列时自动预选 target_field（可手动更改）；若存在多个 candidates 列则强制显式选择，绝不静默默认第一列。三端均支持「按 ID 补充字段或标注」写入独立裁判列而不覆盖人工真值。
+
+A single candidates column auto-selects target_field (changeable); multiple candidates columns require explicit user selection with no silent first-column fallback. All three intake sources support by-ID backfill into independent judge columns without overwriting ground truth.
+
+**异常降级与错误行定位 / Graceful Fallback & Error Row Localization**
+
+当推荐名列包含非法结构时自动降级为普通 json 避免卡死上传；仅当实际校验失败行数大于 0 时显示「下载错误行清单」按钮，0 错行时保持界面整洁。
+
+Malformed recommended-name columns fall back gracefully to plain json; the rejected-rows download button renders only when errorRowCount > 0.
+
+**关联需求 / Related requirements**
+
+- IMP-TREE-PREVIEW · 使用全宽前 5 行实时预览表核对字段与整列校验 / Inspect Full-Width 5-Row Live Preview Table and Whole-Column Validation [口径联动 / Related behavior]：在第 2 步前 5 行实时预览表与表头映射中完成类型与目标列确认。 / Column types and explicit target_field bindings are confirmed in Step 2 inline headers.
+- PRE-PREF-JUDGE-01 · 多候选偏好裁判批量预标注（防位置偏置） / Multi-Candidate Preference Judge Pre-Labeling (Swap-Order Guard) [触发目标 / Opens]：入库后的 candidates 子集可直接发起多候选偏好裁判预标注。 / Ingested candidates subsets feed directly into Preference Ranking Judge pre-labeling.
+
+### PRE-PREF-JUDGE-01 · 多候选偏好裁判批量预标注（防位置偏置） / Multi-Candidate Preference Judge Pre-Labeling (Swap-Order Guard)
+
+核心业务流 / Workflow
+
+**用户故事与智能任务预选 / User Story & Smart Task Pre-Selection**
+
+对齐工程师需要对新采集的数千组多候选回答批量产出偏好裁判结果，并在写入前先用正反序互换校验排查大模型裁判的位置偏置。
+
+Alignment engineers batch-judge thousands of multi-candidate response groups while guarding against LLM judge position bias via swap-order verification.
+
+**列绑定、裁判模型与 Rubric 配置 / Column Binding, Judge Model & Rubric Setup**
+
+位于含 candidates 字段的子集点击「新建预标注任务」时智能默认选中「多候选偏好裁判」。表单依次配置 prompt 列、candidates 列（多列强制手选）与裁判模型（GPT-6 Luna / Gemini 3.1 Pro / Claude 4.6 Sonnet）。输出标注列固定为 preference_ranking 并显式记录 target_field，同时支持自定义评分 Rubric。
+
+Opening New Pre-label Task on a subset with candidates auto-selects Preference Ranking Judge, configuring prompt column, candidates column (explicit when multiple exist), judge model (GPT-6 Luna, Gemini 3.1 Pro, Claude 4.6 Sonnet), output column (preference_ranking with explicit target_field), and rubric.
+
+**防位置偏置：正反序互换校验机制 / Position-Bias Guard: Swap-Order Verification**
+
+默认开启「防位置偏置：正反序互换校验（swap_order_check）」：同组候选调换展示顺序复评，一致记 position_consistent: true，正反序结论冲突记 position_consistent: false 并支持在运行详情一键筛选送入人工复核。
+
+Enables Swap-Order Verification (swap_order_check) by default: evaluates reversed candidate order to stamp position_consistent: true on agreement or flag position drift for one-click human review.
+
+**冻结报告、失败隔离与一键评估衔接 / Frozen Report, Failure Isolation & Eval Handoff**
+
+任务遵循 Run-First 流程并同步写入全局任务监控：冻结详情页展示首选胜出分布、正反序一致率、单条超时失败隔离与重试入口，并支持「用此结果新建模型评估」一键携带范围与输出层跳转。
+
+Follows the Run-First workflow and syncs with Workspace Jobs: frozen run details show winner distribution, swap-order consistency, isolated failure retry, and one-click handoff to Model Evaluation.
+
+**关联需求 / Related requirements**
+
+- PRE-RUNLIST-01 · 查看批量预标注运行历史列表 / View Batch Pre-Labeling Run History [口径联动 / Related behavior]：作为质量打分 / 裁判评判任务族的核心运行记录纳入预标注历史列表。 / Tracked in the Run-First pre-labeling list under the scoring/judge task family.
+- EVL-PREF-01 · 多候选偏好裁判定量评估与分歧下钻 / Preference Ranking Judge Evaluation & Divergence Drill-Down [触发目标 / Opens]：点击运行详情右上角按钮一键预填并创建偏好裁判定量评估。 / Launches quantitative Preference Ranking Evaluation directly from the run detail view.
+
+### EVL-PREF-01 · 多候选偏好裁判定量评估与分歧下钻 / Preference Ranking Judge Evaluation & Divergence Drill-Down
+
+指标与展示 / Metric
+
+**用户故事与实时纯函数评估口径 / User Story & Pure Real-Data Evaluation Rules**
+
+算法负责人需要量化裁判模型与人工偏好真值的对齐程度，核查哪些业务域或候选模型上裁判最容易误判，并直接打开分歧样本复核。
+
+ML leads measure how closely a judge model aligns with human preference truth, slice errors by domain or winning model, and drill straight into divergent items.
+
+**首选一致率、全序匹配、Kendall τ 与正反序一致率 / Winner Agreement, Exact Rank, Kendall τ & Position Consistency**
+
+评估引擎仅对同时具备有效真值与预测排序的配对样本实时运行纯函数：计算首选一致率（Winner Agreement）、全序完全匹配率（Exact Rank Match）、平均排序相关性（Kendall τ）与正反序位置一致率（Position Consistency）。
+
+Computes pure real-data metrics exclusively across validly paired samples: Winner Agreement, Exact Rank Match, mean Kendall τ, and Position Consistency.
+
+**按业务域与胜出模型分桶及分歧下钻 / Domain/Model Buckets & Divergence Drill-Down**
+
+冻结报告提供按业务域与按真值胜出模型的分桶柱图及逐组明细表；点击「分歧样本下钻」或任意分歧行直接打开 PreferenceRankingViewer 定位该样本，也可一键沉淀为固定待复核集。
+
+Frozen reports provide domain and winning-model breakdown charts plus a per-sample alignment table; clicking Drill Divergent opens PreferenceRankingViewer directly on the divergent item or saves a fixed review set.
+
+**缺失信号降级约束 / Missing Signal Honesty Guard**
+
+若预测运行未开启正反序校验或有效分母为 0，对应指标严格显示「—」并注明覆盖数，绝不填充假百分比或默认分值。
+
+When swap-order checks were not run or a denominator is zero, metrics render "—" with exact coverage counts rather than fabricating percentages.
+
+**关联需求 / Related requirements**
+
+- EVL-REPORT-01 · 查看不可变模型评估诊断报告 / Inspect Immutable Model Evaluation Report [口径联动 / Related behavior]：复用统一冻结评估报告壳子与元数据条，支持重跑与同协议 A/B 对比。 / Shares the immutable evaluation report shell, re-run, and A/B comparison contracts.
+- VWR-PREF-RANK-01 · 多候选偏好排序查看器 / Multi-Candidate Preference Ranking Viewer [触发目标 / Opens]：从分歧下钻按钮直达多候选偏好排序查看器。 / Opens PreferenceRankingViewer directly from divergence drill-downs.
+
+### IMP-TTS-SINGLE-01 · 单句 TTS 零新类型导入与 LJSpeech 清单解析 / Single-Utterance TTS Zero-New-Type Import & LJSpeech Parsing
+
+核心业务流 / Workflow
+
+**用户故事与零新类型复用原则 / User Story & Zero-New-Type Reuse Principle**
+
+语音合成数据团队导入 LJSpeech / Emilia 范式的单句音频与文本配对集时，不需要也不应该被迫制造冗余字段类型或伪造多段时间戳数组。
+
+Speech synthesis teams importing LJSpeech / Emilia single-utterance audio-text pairs reuse existing field types without inventing redundant schemas or fake timestamp segments.
+
+**LJSpeech 管道分隔清单与普通音频表格解析 / LJSpeech Pipe CSV & Plain Audio Table Parsing**
+
+系统严格复用标准 audio + string（text / transcript_text）及可选属性列（speaker_id、emotion、language、duration_sec、mos_score）；解析器原生识别无表头管道分隔 LJSpeech metadata.csv（id|text|normalized_text），妥善保留英文句内逗号并自动映射 audio 文件名。
+
+Reuses standard audio + string columns plus optional metadata (speaker_id, emotion, language, duration_sec, mos_score); natively parses headerless pipe-delimited LJSpeech metadata.csv while preserving commas inside English sentences.
+
+**可选属性列按需展示与按 ID 补列 / Present-Only Attributes & By-ID Backfill**
+
+右侧属性栏仅渲染样本实际存在的属性字段，缺省即隐藏；支持按 ID 补列追加 mos_score、speaker_id 或回译列 pred_transcript 而不改动参考原文。
+
+Inspector panels render only attributes actually present on each sample; by-ID backfill appends mos_score, speaker_id, or pred_transcript without mutating reference text.
+
+**与多段长录音 ASR 的边界区分 / Boundary vs Multi-Segment ASR Datasets**
+
+当子集含 audio + 文本列且无 segments 分段列时，导入与查看器自动进入单句原文核对模式，不会误报缺少 segments 分段错误。
+
+Subsets with audio + text and no segments column ingest and open cleanly in single-utterance reference mode without false missing-segments blocks.
+
+**关联需求 / Related requirements**
+
+- PRE-TTS-QC-01 · 单句 TTS 回译质检（复用 ASR 与单句 CER/WER） / Single-Utterance TTS Back-Translation QC (ASR Reuse & CER/WER) [触发目标 / Opens]：入库后的单句音频集可直接复用 ASR 任务运行回译质检。 / Ingested single-utterance subsets reuse ASR pre-labeling for back-translation QC.
+- EXP-LJSPEECH-01 · LJSpeech / 单句 TTS 训练清单导出 / LJSpeech / Single-Utterance TTS Manifest Export [触发目标 / Opens]：质检通过的单句音频可导出为标准 LJSpeech metadata.csv 训练清单。 / Verified utterances export directly as standard LJSpeech metadata.csv manifests.
+
+### PRE-TTS-QC-01 · 单句 TTS 回译质检（复用 ASR 与单句 CER/WER） / Single-Utterance TTS Back-Translation QC (ASR Reuse & CER/WER)
+
+核心业务流 / Workflow
+
+**用户故事与单句回译质检复用 ASR / User Story & Reusing ASR for TTS Back-Translation QC**
+
+TTS 团队在合成或录制大批单句音频后，需要用成熟 ASR 模型批量回译并对照参考原文筛出吞字、错读与发音异常的坏样本。
+
+TTS teams back-transcribe single-utterance recordings with mainstream ASR models to catch mispronunciations, dropped characters, and synthesis artifacts against reference text.
+
+**单句纯文本回译配置与模型选型 / Plain-Text Back-Translation Config & Models**
+
+系统直接复用「语音转写 ASR」任务，不造虚假的“语音合成”预标注任务。在无 segments 的单句音频子集打开新建预标注时自动切换为「单句回译质检」模式，复用 Paraformer-v2 / Whisper-Large-v3 / Nova-3。任务默认输出纯文本至 pred_transcript 并关闭说话人分离。
+
+Reuses Speech Transcription (ASR) directly without inventing a fake synthesis task: on single-utterance subsets without segments, defaults to plain-text back-translation writing pred_transcript with diarization off.
+
+**单句 CER / WER 评估与 DER 诚实留空 / Single-Utterance CER/WER & Honest DER Omission**
+
+评估阶段复用统一 ASR 评估器配对 text 与 pred_transcript（或回译运行回执），实时计算单句 CER 与拉丁词界 WER；因无多说话人时间分段，DER 严格显示「—」绝不造假。
+
+Evaluation reuses the ASR evaluator pairing text against pred_transcript (or the run receipt) to compute real single-utterance CER and whitespace WER while honestly displaying "—" for DER when no segments exist.
+
+**逐字 Diff 查看器下钻闭环 / Character-Diff Viewer Drill-Down Loop**
+
+在评估报告点击任意高错样本直接下钻单句原文核对查看器，实时播放音频波形并核对逐字插入/删除/替换 Diff。
+
+Clicking any high-error sample drills straight into the single-utterance viewer with real waveform playback and character-level Diff highlighting.
+
+**关联需求 / Related requirements**
+
+- PRE-ASR-CFG-01 · 语音 ASR 动态参数配置（语种 / 热词 / 说话人分离 / 声道） / Dynamic ASR Transcription Parameters (Language / Hotwords / Diarization / Channels) [口径联动 / Related behavior]：沿用语音转写参数配置框架，在单句回译模式下自动精简为纯文本输出。 / Built on the ASR configuration paradigm, streamlining output to plain text for single-utterance QC.
+- EVL-CHAR-01 · 语音转写字符错误率（CER） / Speech Character Error Rate (CER) [口径联动 / Related behavior]：单句回译评估与长录音 ASR 共用同一套 Unicode 字符 CER 与拉丁词 WER 计分纯函数。 / Shares the exact Unicode CER and Latin WER scoring pure functions with long-form ASR.
+
+### VWR-VIDEO-TRACK-STAGE · 原生视频时间片段与跨帧跟踪双轨查看器 / Native Video Temporal & Cross-Frame Tracking Viewer
+
+核心业务流 / Workflow
+
+**用户故事与原生视频双轨审阅 / User Story & Native Video Dual-Track Review**
+
+自动驾驶与视频理解工程师需要在同一屏内播放原视频、按帧前后步进、点击事件时间片段直达关键帧，并核对跨帧目标的 track_id 连续性与遮挡状态。
+
+Autonomous driving and video-understanding engineers play native clips, step frame by frame, seek via temporal segments, and audit track_id continuity and occlusions on one screen.
+
+**逐帧真实叠框与 GT/Pred 标签防重叠 / Real Frame-Matched Boxes & Anti-Overlap Labels**
+
+顶部为原生 video 画布叠加 SVG 逐帧框层（真值实线、预测虚线），GT 标签默认贴框上沿外侧、Pred 标签默认贴框下沿外侧并执行二维防碰撞避让，确保相近框 0 叠字；32px 等高控制栏提供播放/暂停、上一帧/下一帧（←/→ 快捷键）、倍速与图层显隐。
+
+Overlays a real frame-matched SVG box layer (solid GT, dashed Pred) on native video; GT labels anchor above the top edge while Pred labels anchor below the bottom edge with 2D collision avoidance for zero overlap, paired with a 32px transport bar supporting ←/→ stepping and speed control.
+
+**时间片段与跨帧轨迹同步时间轴 / Synchronized Temporal & Track Lifespan Timelines**
+
+下方提供同步双层时间轴：上轨渲染 temporal_detections 时间片段色块（点击即时跳转），下轨渲染每条 video_tracks 的跨帧生命周期条（点击隔离高亮轨迹并在右侧展开逐帧坐标表）。
+
+Synchronized dual timeline below renders clickable temporal_detections spans on top and per-track video_tracks lifespans underneath, isolating selected tracks and listing exact per-frame coordinates in the inspector.
+
+**严禁伪造插值框与置信度边界 / Zero Synthetic Interpolation & Confidence Guard**
+
+严格按真实记录的 frames[] 匹配当前帧：轨迹起止帧外绝不伪造平移框或插值框，人工真值绝不硬编码 confidence: 1。
+
+Matches strictly against recorded frames[]: never fabricates drifting or interpolated boxes outside a track span and never hardcodes confidence: 1 on ground truth.
+
+**关联需求 / Related requirements**
+
+- PRE-VIDEO-TRACK-01 · 原生视频跨帧目标跟踪批量预标注 / Native Video Cross-Frame Object Tracking Pre-Labeling [上游数据 / Data source]：渲染跨帧目标跟踪预标注产出的 pred_video_tracks 虚线轨迹层。 / Renders pred_video_tracks dashed overlays produced by video tracking pre-labeling.
+- EVL-VTRK-01 · 原生视频跨帧目标跟踪评估（MOTA / IDF1 / ID Switches） / Cross-Frame Video Tracking Evaluation (MOTA / IDF1 / ID Switches) [口径联动 / Related behavior]：跨帧跟踪评估点击 ID 切换事件时直达本查看器核查切换帧。 / Video tracking evaluation ID-switch drill-downs jump straight into this viewer.
+
+### PRE-VIDEO-TRACK-01 · 原生视频跨帧目标跟踪批量预标注 / Native Video Cross-Frame Object Tracking Pre-Labeling
+
+核心业务流 / Workflow
+
+**用户故事与跨帧目标跟踪预标注 / User Story & Cross-Frame Video Tracking Pre-Label**
+
+视频数据团队需要对新采集的城市交通与巡检视频批量产出带稳定 track_id 的逐帧边界框，并在遮挡恢复后尽量减少 ID 切换。
+
+Video teams batch-generate stable track_id frame-level bounding boxes across traffic and inspection clips while minimizing ID switches across occlusions.
+
+**主流模型选型与 track_buffer 参数 / Mainstream Trackers & track_buffer Parameter**
+
+在包含 video 字段的数据集下提供跨帧目标跟踪任务，支持选择业界主流模型 SAM 2.1 Video 与 YOLO26 + ByteTrack，配置检测置信度阈值与最大丢失帧缓冲（track_buffer，默认 30 帧）。
+
+Offers Cross-Frame Object Tracking on video datasets with mainstream trackers (SAM 2.1 Video and YOLO26 + ByteTrack), exposing confidence threshold and track_buffer (default 30 frames).
+
+**显式视频列绑定与轨迹结构落库 / Explicit Video Binding & Canonical Track Storage**
+
+显式记录 target_field 指向目标 video 列，输出结构遵循 canonical video_tracks 契约（tracks[].{track_id, label, frames[]}），单条轨迹内 frame_index 严格递增且不覆盖既有人工真值。
+
+Explicitly records target_field to the target video column and persists canonical video_tracks payloads with strictly increasing frame_index per track without overwriting ground truth.
+
+**冻结报告与 MOTA/IDF1 评估衔接 / Frozen Report & MOTA/IDF1 Evaluation Handoff**
+
+历史运行同步至全局任务监控，冻结详情展示总轨迹数、帧框数与配置快照，并支持一键跳转发起 MOTA / IDF1 跟踪评估。
+
+Syncs with Workspace Jobs, displaying track counts, frame-box totals, and config snapshots in frozen run details with one-click handoff to MOTA/IDF1 evaluation.
+
+**关联需求 / Related requirements**
+
+- EVL-VTRK-01 · 原生视频跨帧目标跟踪评估（MOTA / IDF1 / ID Switches） / Cross-Frame Video Tracking Evaluation (MOTA / IDF1 / ID Switches) [触发目标 / Opens]：点击「用此结果新建模型评估」一键预填跨帧跟踪评估。 / Launches MOTA/IDF1 tracking evaluation directly from frozen run details.
+- VWR-VIDEO-TRACK-STAGE · 原生视频时间片段与跨帧跟踪双轨查看器 / Native Video Temporal & Cross-Frame Tracking Viewer [触发目标 / Opens]：在数据浏览中打开轨迹结果核对遮挡帧与框精度。 / Inspects resulting track overlays inside VideoTrackingViewer.
+
+### PRE-VIDEO-TEMPORAL-01 · 原生视频时间片段理解批量预标注 / Native Video Temporal Segment Understanding Pre-Labeling
+
+核心业务流 / Workflow
+
+**用户故事与视频时间片段理解 / User Story & Video Temporal Understanding**
+
+视频理解工程师需要快速把长视频切分为带起止秒数、行为类别与自然语言描述的事件片段，供后续检索、策展与时间轴精标复核。
+
+Video-understanding engineers segment raw clips into timestamped event spans with labels and natural-language captions for search, curation, and timeline review.
+
+**多模态视频模型与事件指令配置 / Multimodal Video Models & Event Prompting**
+
+支持在原生视频数据集上选用 Gemini 3.1 Pro 或 Qwen3-VL，自定义事件切分指令并显式绑定目标 video 列，输出至独立 temporal_detections 标注列。
+
+Supports Gemini 3.1 Pro and Qwen3-VL on native video datasets with customizable event instructions and explicit video column binding, writing to an independent temporal_detections column.
+
+**秒级时间窗校验与查看器联动 / Second-Precision Window Validation & Viewer Sync**
+
+输出每条片段强制校验 0 ≤ start_sec < end_sec、非空 label 与可选 caption / confidence，落库后即时同步至双轨查看器上层时间片段轨。
+
+Validates 0 <= start_sec < end_sec, non-empty label, and optional caption/confidence on every span, immediately syncing with the top temporal lane in VideoTrackingViewer.
+
+**任务监控与时间片段清单导出衔接 / Jobs Monitoring & Temporal Export Handoff**
+
+运行回执同步进入全局任务监控，并可直接衔接 Temporal JSONL 时间片段清单导出。
+
+Execution receipts appear in Workspace Jobs and feed directly into Temporal JSONL manifest exports.
+
+**关联需求 / Related requirements**
+
+- VWR-VIDEO-TRACK-STAGE · 原生视频时间片段与跨帧跟踪双轨查看器 / Native Video Temporal & Cross-Frame Tracking Viewer [触发目标 / Opens]：产出的时间片段直接渲染在视频双轨查看器时间轴中支持点击跳转。 / Generated segments populate the clickable temporal timeline in VideoTrackingViewer.
+- EXP-VIDEO-MOT-01 · 原生视频 MOT 轨迹与时间片段清单导出 / Native Video MOT Tracks & Temporal Segments Export [触发目标 / Opens]：审核通过的时间片段可直接导出为标准 Temporal JSONL 清单。 / Reviewed temporal windows export directly as Temporal JSONL manifests.
+
+### EVL-VTRK-01 · 原生视频跨帧目标跟踪评估（MOTA / IDF1 / ID Switches） / Cross-Frame Video Tracking Evaluation (MOTA / IDF1 / ID Switches)
+
+指标与展示 / Metric
+
+**用户故事与逐帧 IoU 轨迹匹配协议 / User Story & Per-Frame IoU Track Matching Protocol**
+
+感知与跟踪算法工程师需要基于真实逐帧真值轨迹定量评估跟踪器质量，精准捕获遮挡后发生 ID 切换的视频与帧号。
+
+Perception and tracking engineers evaluate trackers quantitatively against frame-level ground-truth tracks to pinpoint clips and exact frames where ID switches occur.
+
+**MOTA、IDF1、ID Switches 与帧级精召 / MOTA, IDF1, ID Switches & Frame Precision/Recall**
+
+纯函数评估器按帧索引对同类别真值框与预测框执行贪心 IoU 匹配，实时计算 MOTA（1 − (FN + FP + IDSW) / GT）、基于全局 1:1 轨迹关联的 IDF1、总 ID 切换次数（ID Switches）及帧级检测精度与召回率。
+
+Matches same-class GT and predicted boxes per frame via greedy IoU matching to compute real MOTA, global 1:1 assignment IDF1, total ID Switches, and frame-level precision and recall.
+
+**轨迹切换事件明细与视频查看器下钻 / ID Switch Event Ledger & Video Viewer Drill-Down**
+
+冻结报告清晰列出每一次轨迹 ID 切换事件（样本 ID、发生帧号、真值 track_id、预测前后 ID 变更）以及按视频/场景切片表，点击「下钻轨迹切换视频」或单条切换事件直达 VideoTrackingViewer 核查。
+
+Frozen reports list every ID switch event (clip ID, frame_index, GT track_id, predicted ID transition) alongside per-clip tables, drilling straight into VideoTrackingViewer on click.
+
+**无真值框与零分母诚实边界 / Zero-Denominator & Missing-Track Boundary**
+
+若范围无有效配对轨迹或真值帧框总数为 0，指标严格显示「—」并阻断空分母伪造分数。
+
+When paired tracks are missing or GT frame boxes equal zero, metrics display "—" cleanly with zero fabricated values.
+
+**关联需求 / Related requirements**
+
+- EVL-REPORT-01 · 查看不可变模型评估诊断报告 / Inspect Immutable Model Evaluation Report [口径联动 / Related behavior]：纳入 Run-First 冻结评估列表与统一元数据规范。 / Follows the Run-First immutable evaluation list and metadata contract.
+- VWR-VIDEO-TRACK-STAGE · 原生视频时间片段与跨帧跟踪双轨查看器 / Native Video Temporal & Cross-Frame Tracking Viewer [触发目标 / Opens]：点击轨迹切换事件或片段行直达视频双轨查看器。 / Jumps directly to VideoTrackingViewer from any ID-switch event or clip row.
+
 ### EVL-3D-01 · 点云本地中心距匹配 / Local point-cloud center matching
 
 指标与展示 / Metric
@@ -27894,7 +28224,7 @@ If the customer-side agent loses heartbeat or GPU teardown is unconfirmed, statu
 - BYOC-ROUTE · 为训练任务选定合规的自带算力目标 / Select Compliant BYOC Compute Target for Training [触发目标 / Opens]：第一步从已验证可用的自有算力目标中选择合规执行集群。 / Step 1 selects a verified, residency-compliant compute target.
 - BYOC-BUDGET · 设置训练任务预算封顶与最大时长熔断 / Configure Training Budget Cap & Max Wall-Clock Guard [触发目标 / Opens]：第二步结合参考费率设置本次训练任务的预算与时长封顶。 / Step 2 sets spend and wall-clock guardrails before job dispatch.
 
-## 文件与导出（43）
+## 文件与导出（46）
 
 ### SHL-NAV-06 · 进入文件与导出交付中心 / Open Files & Exports Delivery Center
 
@@ -28729,6 +29059,105 @@ Link citations through pages, blocks and chunks. Excluding gold_qa must also exc
 - IMP-PHI-01 · 医疗影像导入时的 PHI 脱敏来源声明硬门禁 / Enforce Medical Imaging PHI Source Declaration Hard Gate at Import [权限约束 / Access policy]：医疗影像导出前强制执行 PHI 脱敏合规硬校验。 / Medical exports enforce the PHI de-identification compliance gate before packaging.
 - PHI-EVIDENCE · 医疗数据的四级证据 / Four levels of PHI evidence [权限约束 / Access policy]：检查声明与驻留。 / Verify declaration and residency.
 
+### EXP-DPO-RANK-01 · DPO 偏好对与完整候选排序 JSONL 导出 / DPO Preference Pairs & Full Candidate Ranking JSONL Export
+
+核心业务流 / Workflow
+
+**用户故事与两种工业导出格式 / User Story & Two Industry Export Formats**
+
+模型对齐团队在完成多候选偏好复核后，需要按不同训练框架一键切换导出标准 DPO 三元组或完整 Best-of-N 候选排序清单。
+
+Alignment teams export reviewed multi-candidate preference subsets either as standard DPO triples or full Best-of-N candidate ranking records depending on their trainer.
+
+**标准 DPO 偏好对抽取与平局跳过统计 / Standard DPO Extraction & Tied-Row Skip Count**
+
+选择「DPO 偏好对 JSONL」时自动提取 ranking[0] 作为 chosen、ranking[last] 作为 rejected（兼容既有 rejected_answer 列）。导出自动跳过 tied: true 平局样本，并在导出前提示与 manifest.json 中明确报出跳过条数及样本 ID。
+
+Standard DPO Pairs JSONL extracts ranking[0] as chosen and ranking[last] as rejected (while staying compatible with legacy rejected_answer columns), skipping tied: true rows and reporting exact skipped counts and IDs in both UI and manifest.json.
+
+**完整候选排序 JSONL 交付结构 / Full Candidate Ranking JSONL Payload**
+
+选择「完整候选排序 JSONL」时完整保留 prompt、prompt_image（如有）与 candidates[]。同时输出完整 preference_ranking 对象（含 winner_id、ranking、tied、scores、rationale 与 position_consistent），供 GRPO 与奖励模型训练直读。
+
+Full Candidate Ranking JSONL retains prompt, optional prompt_image, candidates[], and the full preference_ranking object for GRPO and reward-model training.
+
+**权限、脱敏与清单留痕 / Permissions, Redaction & Manifest Provenance**
+
+导出遵循数据集只读/禁导权限门禁与可选文本 PII 脱敏，并自动附带 manifest.json 与 dataset_card.md。
+
+Honors dataset export permissions and optional text PII redaction while bundling manifest.json and dataset_card.md.
+
+**关联需求 / Related requirements**
+
+- HX-FORMAT · 确定下游可读取的文件格式 / Choose a format the recipient can read [口径联动 / Related behavior]：在导出面板的「偏好对齐导出模板」分组下提供两种工业格式自由切换。 / Exposed under Preference Alignment Templates in the Export format selector.
+- IMP-PREF-RANK-01 · 多候选偏好排序快车道导入与显式绑定 / Preference Ranking Fast-Lane Import & Explicit Binding [上游数据 / Data source]：消费经校验入库的 candidates 与 preference_ranking 字段数据。 / Consumes validated candidates and preference_ranking columns.
+
+### EXP-LJSPEECH-01 · LJSpeech / 单句 TTS 训练清单导出 / LJSpeech / Single-Utterance TTS Manifest Export
+
+核心业务流 / Workflow
+
+**用户故事与标准 metadata.csv 交付 / User Story & Standard metadata.csv Delivery**
+
+语音合成工程师需要将完成单句原文核对与回译质检的数据集导出为训练管线即插即用的 LJSpeech 清单。
+
+Speech synthesis engineers export verified single-utterance subsets as ready-to-train LJSpeech manifests.
+
+**管道分隔清洗与音频索引清单 / Pipe Escaping & Audio Index Manifest**
+
+导出包生成标准管道分隔 metadata.csv（表头 id|text|speaker_id|audio_path，自动清理换行与多余管道符）。同步输出结构化 audio_index.json，按样本实际存在的 speaker_id、emotion、language、duration_sec、mos_score 诚实输出，不补假值。
+
+Generates pipe-delimited metadata.csv (id|text|speaker_id|audio_path with newline/pipe sanitization) plus audio_index.json containing only genuinely present attributes per sample.
+
+**脱敏选项与原件引用边界 / Redaction Option & Source Reference Boundary**
+
+默认仅导出音频路径引用而不强行打包大体积 WAV 原件，支持勾选文本 PII 脱敏对导出文本即时脱敏且不污染源数据。
+
+Exports lightweight audio path references by default with optional non-mutating text PII redaction.
+
+**缺失必填字段阻断规则 / Missing Required Field Blocking**
+
+任一样本缺少有效 audio_path 或正文文本时明确报错阻断打包，避免训练脚本读到残缺空行。
+
+Blocks packaging with exact sample ID errors if any row lacks a valid audio_path or text value.
+
+**关联需求 / Related requirements**
+
+- HX-FORMAT · 确定下游可读取的文件格式 / Choose a format the recipient can read [口径联动 / Related behavior]：当音频子集包含单句文本列时在语音训练清单分组自动提供本模板。 / Automatically listed under ASR / TTS Training Manifests for single-utterance audio subsets.
+- IMP-TTS-SINGLE-01 · 单句 TTS 零新类型导入与 LJSpeech 清单解析 / Single-Utterance TTS Zero-New-Type Import & LJSpeech Parsing [上游数据 / Data source]：与 LJSpeech 零新类型导入形成双向标准闭环。 / Forms a lossless round-trip with LJSpeech zero-new-type import.
+
+### EXP-VIDEO-MOT-01 · 原生视频 MOT 轨迹与时间片段清单导出 / Native Video MOT Tracks & Temporal Segments Export
+
+核心业务流 / Workflow
+
+**用户故事与视频轨迹及时间窗导出 / User Story & Video Track & Temporal Window Exports**
+
+视频感知与多模态视频理解团队需要将复核后的跨帧跟踪轨迹与事件时间片段分别交付给跟踪训练框架与视频检索流水线。
+
+Video perception and multimodal teams export reviewed cross-frame tracks and temporal segments for downstream tracking trainers and video retrieval pipelines.
+
+**Video Tracks JSON 与标准 MOT 文本格式 / Video Tracks JSON & Standard MOT Text Format**
+
+「Video Tracks JSON & MOT 轨迹清单」同时输出规范 video_tracks.json（按片段归集轨迹与帧级坐标）与标准 MOT 行文本 mot_tracks.txt（frame,track_id,x,y,w,h,conf,label,clip_id）。
+
+Video Tracks JSON & MOT Export bundles canonical video_tracks.json alongside standard line-oriented mot_tracks.txt.
+
+**Temporal JSONL 时间片段清单结构 / Temporal JSONL Segment Manifest**
+
+「视频时间片段清单 (Temporal JSONL)」按行输出每个时间窗的 item_id、video_path、start_sec、end_sec、label、caption 与可选 confidence。
+
+Temporal JSONL exports one record per event window with item_id, video_path, start_sec, end_sec, label, caption, and optional confidence.
+
+**原视频零拷贝引用与版本范围锁 / Zero-Copy Video References & Version Scope Lock**
+
+所有导出均保留原视频零拷贝路径引用，受当前版本快照与范围锁约束并在 manifest.json 记录片段与轨迹行数统计。
+
+Preserves zero-copy video path references under the active version scope lock and records exact clip/line counts in manifest.json.
+
+**关联需求 / Related requirements**
+
+- HX-INDUSTRY-01 · 行业导出范围、必需字段与影像声明 / Industry export scope, required fields and imaging declarations [口径联动 / Related behavior]：在行业专用格式分组下按子集是否存在 video_tracks 或 temporal_detections 动态呈现。 / Dynamically surfaced under Specialized Formats when video_tracks or temporal_detections columns exist.
+- EVL-VTRK-01 · 原生视频跨帧目标跟踪评估（MOTA / IDF1 / ID Switches） / Cross-Frame Video Tracking Evaluation (MOTA / IDF1 / ID Switches) [上游数据 / Data source]：评估验收通过的视频跟踪数据集可直接进入本导出流程。 / Exported directly after passing MOTA/IDF1 tracking evaluation.
+
 ### HX-PII · 导出文本字段 PII 脱敏校验与外发白名单 / Export Text PII Redaction Review & Field Allowlist
 
 核心业务流 / Workflow
@@ -29172,7 +29601,7 @@ Server-side log redaction strips API keys, storage secrets, auth headers, and ra
 
 - JOB-DETAIL-01 · 任务监控右侧详情抽屉与回执核查 / Jobs Monitor Detail Drawer & Receipt Inspection [上游数据 / Data source]：内嵌展示于任务监控右侧详情抽屉的故障诊断区块。 / Displayed inside the diagnostics section of the Jobs Monitor detail drawer.
 
-## 空间设置（117）
+## 空间设置（119）
 
 ### SET-SPACE-01 · 当前空间名称 / Active workspace name
 
@@ -31608,6 +32037,72 @@ Navigation visibility and per-tab actions enforce independent role checks per wo
 
 - SET-TAB-01 · 管理空间常规信息与安全驻留策略 / Manage Workspace General Info & Residency Security [触发目标 / Opens]：默认打开「常规与安全」页签核对空间名称、区域与安全不出域开关。 / Defaults to General & Security for workspace metadata, region, and egress controls.
 - SET-TAB-02 · 管理工作空间成员、角色与待接受邀请 / Manage Workspace Members, Roles & Pending Invitations [触发目标 / Opens]：切换至「成员与角色」页签管理空间席位、角色与待接受邀请。 / Switches to Members & Roles for seat capacity, roles, and pending invitations.
+
+### SHL-NOTIF-DRAWER-01 · 通知中心抽屉交互与状态管理 / Notification Center Drawer Interaction & State
+
+核心业务流 / Workflow
+
+**用户故事与收件箱式通知抽屉 / User Story & Inbox-Style Notification Drawer**
+
+工作空间成员点击顶栏铃铛时，希望在不离开当前业务页面的前提下快速浏览运行完成、共享授权与系统通知，按分类过滤并一键标记已读或直达对应报告。
+
+Workspace members open the bell drawer without leaving their current page to triage completed runs, sharing updates, and system alerts, filter by category, mark items read, or jump straight to details.
+
+**分类筛选、单条已读与全部已读状态 / Category Filtering, Per-Item & Mark-All Read**
+
+抽屉工具栏提供 32px 等高的分类分段控件（全部 / 运行任务 / 共享 / 系统）与「全部标为已读」按钮；每条通知采用高信息密度收件箱行布局（6px 未读圆点、分类标签、相对时间、标题与单条标为已读/直达链接），彻底消除按钮文字重叠与冗余留白。
+
+Toolbar pairs a 32px segmented category filter (All / Runs / Sharing / System) with Mark all read; rows use a dense inbox layout (6px unread dot, category tag, relative time, title, inline action) with zero overlap or wasted whitespace.
+
+**焦点托管、32px 等高对齐与固定底栏 / Focus Management, 32px Alignment & Pinned Footer**
+
+打开抽屉时程序焦点落至抽屉容器本身（tabIndex=-1 且仅在键盘导航 :focus-visible 时显示焦点环），不会在右上角关闭按钮上误闪双层蓝框；底部固定 1px 顶边 Footer 承接「打开全部通知」。
+
+Opening the drawer moves programmatic focus to the dialog container itself (suppressing stray focus boxes on Close) and pins a 1px-bordered footer for Open All Notifications.
+
+**跳转任务详情与未读角标同步 / Deep-Link Navigation & Unread Badge Sync**
+
+点击任意通知的直达动作立即关闭抽屉、同步标记已读并扣减顶栏未读角标，确保亮暗主题与中英文下布局一致无横向溢出。
+
+Clicking any notification action closes the drawer, marks the item read, updates the top-bar unread badge, and preserves layout parity across light/dark themes and ZH/EN locales.
+
+**关联需求 / Related requirements**
+
+- SHL-MOTION-FOCUS-01 · 全站高频弹窗抽屉焦点环与动效一致规范 / Global Modal/Drawer Focus-Ring & Motion Consistency [口径联动 / Related behavior]：遵循全站统一实底抽屉表面、单层焦点环与 200ms 指数缓出过渡规范。 / Adheres to the global opaque drawer surface, single focus ring, and 200ms expo-out motion standard.
+- SHL-CLOSE-01 · 安全关闭当前业务弹窗与未保存变更保护 / Close Active Business Dialog with Unsaved-Change Guard [口径联动 / Related behavior]：右上角关闭按钮与顶部操作区保持 32px 等高对齐。 / Top-right Close button aligns at 32px with header actions.
+
+### SHL-MOTION-FOCUS-01 · 全站高频弹窗抽屉焦点环与动效一致规范 / Global Modal/Drawer Focus-Ring & Motion Consistency
+
+核心业务流 / Workflow
+
+**用户故事与全站高频弹窗抽屉一致性 / User Story & Global Modal/Drawer Consistency**
+
+用户在新建预标注抽屉、新建评估抽屉、导出配置、快捷检索（⌘K）与通知中心之间高频切换时，期望获得克制、统一且无视觉噪声的交互手感。
+
+Users switching frequently among Pre-label Create, Evaluation Create, Export, Quick Find (Cmd+K), and Notifications expect crisp, consistent, distraction-free interactions.
+
+**单层 :focus-visible 焦点环约束 / Single-Layer :focus-visible Ring Rule**
+
+全站统一采用单层 :focus-visible 焦点环（2px 主题强调色轮廓 + 2px 外偏移，彻底禁止叠加多层 box-shadow 蓝框），程序聚焦容器（dialog / 查看器控制壳）仅保留可达性焦点而不触发多余边框。
+
+Enforces a single-layer :focus-visible ring (2px accent outline + 2px offset, zero stacked box-shadow rings) while keeping programmatic dialog/shell focus visually clean.
+
+**实底表面、等高控件与统一缓动曲线 / Opaque Surfaces, Equal-Height Controls & Unified Easing**
+
+所有弹窗与右侧抽屉强制使用 100% 实底不透明背景，同排按钮与下拉控件保持 32px 等高（差值 ≤ 1px），动效统一采用 --ease-out-expo（抽屉 200ms、弹窗 180ms、遮罩 160ms、分段滑块 150ms），拒绝廉价流光脉冲与弹跳效果。
+
+All modals and slide-over drawers use 100% solid opaque surfaces, 32px equal-height inline controls (≤1px delta), and unified --ease-out-expo timing (200ms drawer, 180ms modal, 160ms backdrop, 150ms segmented pill) with zero gimmicky pulses.
+
+**减弱动态效果无障碍降级 / Reduced-Motion Accessibility Compliance**
+
+检测到系统开启 prefers-reduced-motion: reduce 时所有过渡自动归零至终态，兼顾无障碍舒适度与即时响应。
+
+Honors prefers-reduced-motion: reduce by snapping transitions directly to their resting state.
+
+**关联需求 / Related requirements**
+
+- SHL-NOTIF-DRAWER-01 · 通知中心抽屉交互与状态管理 / Notification Center Drawer Interaction & State [口径联动 / Related behavior]：通知中心抽屉为本规范的典型落地样板。 / Notification Center drawer implements this specification directly.
+- PRE-CREATE-01 · 新建批量预标注任务并配置输入与模型 / Create Batch Pre-Labeling Task & Configure Inputs [口径联动 / Related behavior]：新建预标注与新建评估右侧抽屉复用同一套实底与缓动契约。 / Pre-label and Evaluation creation drawers share the same opaque surface and easing contract.
 
 ### SET-SPACE-SAVE-01 · 保存空间资料更新与乐观锁并发保护 / Save Workspace Profile Changes with Optimistic Locking
 

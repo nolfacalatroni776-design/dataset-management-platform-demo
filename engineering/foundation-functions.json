@@ -95,8 +95,8 @@
     },
     {
       "id": "F14",
-      "name": "多场景受控导出与 CVAT / Label Studio 送标模板",
-      "englishName": "Controlled exports and CVAT / Label Studio handoff templates",
+      "name": "多场景受控导出（CVAT / Label Studio / DPO 偏好对 / LJSpeech / MOT 轨迹）",
+      "englishName": "Controlled exports (CVAT, Label Studio, DPO preference pairs, LJSpeech, MOT video tracks)",
       "phase": 1,
       "route": "export"
     },
@@ -123,8 +123,8 @@
     },
     {
       "id": "F18",
-      "name": "模态自适应样本查看器（2D 视觉 / 多模态对话与图文 / 音频波形转写）",
-      "englishName": "Modality-adaptive sample viewer (2D Vision, Multimodal Dialogue & Image-Text, Audio Waveform & ASR)",
+      "name": "模态自适应样本查看器（2D 视觉 / 多候选偏好对比 / 语音波形与单句 TTS / 原生视频双轨跟踪）",
+      "englishName": "Modality-adaptive sample viewer (2D Vision, Preference Ranking, Audio/Single-Utterance TTS, Native Video Dual-Track)",
       "phase": 1,
       "route": "browse?dataset=ds_road_202611&subset=day&panel=detail&sample=road_000001"
     },
@@ -179,8 +179,8 @@
     },
     {
       "id": "F26",
-      "name": "模型广场、已接入服务管理与单条试用 Playground",
-      "englishName": "Model Hub, connected endpoints management and single-sample Playground",
+      "name": "模型广场、已接入服务管理与单条试用 Playground（含偏好裁判与 SAM 2.1 Video 跟踪）",
+      "englishName": "Model Hub, connected endpoints management and single-sample Playground (incl. Preference Judge & SAM 2.1 Video)",
       "phase": 1,
       "route": "studio"
     },
@@ -193,15 +193,15 @@
     },
     {
       "id": "F28",
-      "name": "批量预标注与并发配置",
-      "englishName": "Batch pre-labeling with concurrency",
+      "name": "批量预标注与并发配置（含单句 TTS 回译质检与视频片段/跨帧跟踪）",
+      "englishName": "Batch pre-labeling with concurrency (incl. single-utterance TTS QC & video temporal/tracking)",
       "phase": 1,
       "route": "preannotations"
     },
     {
       "id": "F29",
-      "name": "LLM 裁判打分 / 批量质检",
-      "englishName": "LLM Judge & Batch QA",
+      "name": "LLM 裁判打分 / 多候选偏好裁判（正反序防偏置校验）",
+      "englishName": "LLM Judge & Multi-Candidate Preference Ranking (swap-order bias guard)",
       "phase": 1,
       "route": "preannotations?dataset=ds_cs_202610"
     },
@@ -221,8 +221,8 @@
     },
     {
       "id": "F32",
-      "name": "定量评估（2D 检测 / 多模态开放生成 / ASR WER·CER·DER）与错题下钻",
-      "englishName": "Quantitative evaluation (2D detection, open-gen, ASR WER/CER/DER) and error drill-down",
+      "name": "定量评估（2D 检测 / 偏好裁判 / ASR·单句 TTS / 跨帧跟踪 MOTA·IDF1）与错题下钻",
+      "englishName": "Quantitative evaluation (2D detection, preference judge, ASR/TTS, video tracking MOTA/IDF1) and drill-down",
       "phase": 1,
       "route": "e_eval?dataset=ds_road_202611"
     },

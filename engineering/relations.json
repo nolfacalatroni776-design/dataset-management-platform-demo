@@ -870,5 +870,61 @@
     "verb": "锚定片段级标注或预测",
     "cardinality": "N:0..1",
     "type": "业务关联"
+  },
+  {
+    "id": "T213-01",
+    "from": "ITEM",
+    "to": "CandidateSet",
+    "verb": "承载多候选响应列",
+    "cardinality": "1:0..N",
+    "type": "组合"
+  },
+  {
+    "id": "T213-02",
+    "from": "PreferenceRanking",
+    "to": "CandidateSet",
+    "verb": "显式 target_field 绑定候选列",
+    "cardinality": "N:1",
+    "type": "业务关联"
+  },
+  {
+    "id": "T213-03",
+    "from": "EVAL",
+    "to": "PreferenceRanking",
+    "verb": "计算首选一致率与正反序一致率",
+    "cardinality": "N:M",
+    "type": "业务关联"
+  },
+  {
+    "id": "T213-04",
+    "from": "EXP",
+    "to": "PreferenceRanking",
+    "verb": "导出 DPO 偏好对与完整排序清单",
+    "cardinality": "N:M",
+    "type": "业务关联"
+  },
+  {
+    "id": "T213-05",
+    "from": "VideoTrack",
+    "to": "RES",
+    "verb": "显式 target_field 绑定原生视频",
+    "cardinality": "N:1",
+    "type": "业务关联"
+  },
+  {
+    "id": "T213-06",
+    "from": "EVAL",
+    "to": "VideoTrack",
+    "verb": "逐帧匹配计算 MOTA / IDF1 / IDSW",
+    "cardinality": "N:M",
+    "type": "业务关联"
+  },
+  {
+    "id": "T213-07",
+    "from": "EXP",
+    "to": "VideoTrack",
+    "verb": "导出 Video Tracks JSON 与 MOT 轨迹",
+    "cardinality": "N:M",
+    "type": "业务关联"
   }
 ]
