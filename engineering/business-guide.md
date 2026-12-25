@@ -1,8 +1,8 @@
 # Tars 产品研发需求审阅稿
 
-本稿收录 1418 条逐点手写的需求。编号用于定位同一条中英文规格。未收录的功能不能视为已完成。
+本稿收录 1392 条逐点手写的需求。编号用于定位同一条中英文规格。未收录的功能不能视为已完成。
 
-## 数据集管理（963）
+## 数据集管理（955）
 
 ### SHL-NAV-01 · 打开数据集目录 / Open the dataset catalog
 
@@ -413,9 +413,9 @@ The mapping belongs to the run configuration. Example box B01 traces back to its
 > 关联核心业务流程图：`FLOW-07-PRELABEL` · 图 7 · 批量预标注 5 范式分流 + 3 条试跑 + 确定性 Adapter + 1 次重试失败隔离 / Fig 7 · Batch Pre-labeling 5 Paradigms, 3-Sample Trial, Deterministic Adapter & Failure Isolation
 
 
-批量跑之前，标注负责人想确认服务返回的框能落到图片上。沿用当前配置试跑一至三条合格样本，逐字段对照原始回件和解析结果。
+标注负责人试跑一至三条合格样本，核对类别、位置和分数。原始结果内可查本体编号。固定服务模式不能改任务、模型和列。文本格式检查只需输入列、结果列与分界值。
 
-Before a batch, the labeling lead checks whether returned boxes land on the images. A trial uses the current settings on one to three eligible samples and shows the raw response beside the parsed fields.
+Trial one to three eligible samples. Check classes, locations and scores. Raw output retains ontology IDs. A pinned service locks task, model and column. Text format checks use input fields, result field and cutoffs.
 
 
 至少一条可用且签名未变才允许正式提交。失败、越界或参数变化需重新验证；试跑不产生平台报价。
@@ -647,14 +647,14 @@ Use the current draft for managers when available; otherwise use the readable re
 入口动作 / Entry action
 
 
-让用户从多图缩略预览与叠加框直接识别数据集所属业务场景（覆盖通用视觉 2D 的安防交通、工业外观缺陷质检、零售货架陈列，以及多模态对话图文、语音转写 ASR 等），并一键进入相应数据集概览。
+点击封面或标题打开同一数据集。媒体集显示可读预览；无媒体的文本或对话集按数据集 ID 稳定选图。
 
-Recognize each dataset’s domain directly from its multi-frame cover thumbnails and overlays—spanning General Vision 2D (traffic/security, industrial surface defect QC, retail shelf SKU/out-of-stock), multimodal dialogue/image-text, and speech ASR—and open its overview in one click.
+Open the same dataset from its cover or title. Media datasets show available previews. Text or dialogue datasets without media use artwork selected consistently by dataset ID.
 
 
-点击预览区域进入与标题一致的数据集概览。封面内的框仅作辨识提示不执行编辑，记录数与子集数徽标跟随当前可读版本同步更新，不改变跳转目的地。
+刷新或切换列表不会随机更换艺术封面，也不会把封面作为样本。
 
-Clicking the preview opens the same dataset overview as the title. Cover boxes serve identification only and are not editable; row and subset count badges track the readable version without changing the destination.
+Reloading or changing layouts does not reshuffle artwork or add it to the samples.
 
 **关联需求 / Related requirements**
 
@@ -2500,24 +2500,24 @@ Show the total number of scored rows and preview at most the first hundred. The 
 
 - EVL-COVER-02 · 可评价样本 / Scorable sample pairs [上游数据 / Data source]：明细只包含真正完成配对计算的样本。 / Detail rows come only from pairs that were scored.
 
-### IMP-MAPCOL-01 · 选择写入方式和列 / Select intent and columns
+### IMP-MAPCOL-01 · 按 ID 补充字段 / Backfill columns by ID
 
 表单配置 / Form field
 
 
-新增样本、按 ID 补充字段和仅补充标注分别提交。按原字符串匹配 item_id，保留前导零。
+新音轨清单里的 001 与 1 是两个文本 ID。本地表、对象清单和 SQL 结果都要选 ID 列和待补列，不会新增样本。
 
-Submit new rows, column backfill and annotations separately. Match item_id as a literal string with leading zeros.
+In an audio delivery, 001 and 1 are distinct text IDs. Choose an ID column and fields in the local table, object manifest or SQL result. No items are created.
 
 
-回填只补选定列的空值。重复或未知编号进入错行清单，标注回件写入单独的新列。
+只填空值。重复 ID 整组拒绝；任一列与已有值冲突，整行跳过。确认时重查权限、修订和媒体引用。
 
-Fill only missing values in selected columns. Reject duplicate or unknown IDs. Save returned annotations in a separate column.
+Fill blanks only. Reject all occurrences of a duplicate ID and skip a whole row on any conflict. Recheck permissions, revision and media references at submission.
 
 **关联需求 / Related requirements**
 
 - IMP-REVIEW-01 · 核对已有子集的增量写入策略 / Review incremental writes to an existing subset [口径联动 / Related behavior]：比较写入目标。 / Compare write targets.
-- IMP-APPEND-POLICY · 按原样本编号补文件和标注 / Match files and annotations to the original sample IDs [口径联动 / Related behavior]：仅补充标注模式下的字段覆盖边界由冲突策略开关精确控制。 / Field overwrite boundaries in Append mode follow the selected conflict policy.
+- IMP-APPEND-POLICY · 把回件写入新标注列 / Write returns to a new annotation column [口径联动 / Related behavior]：查看回件新列规则。 / Check the new annotation column rules.
 
 ### IMP-PEEK-01 · 预览映射前的来源记录 / Preview source records during mapping
 
@@ -2535,7 +2535,7 @@ Show at most the first five input records with the actual preview count. Collaps
 
 **关联需求 / Related requirements**
 
-- IMP-MAPCOL-01 · 选择写入方式和列 / Select intent and columns [口径联动 / Related behavior]：查看实际值可帮助判断目标字段是否选对。 / Actual values help verify the chosen destination.
+- IMP-MAPCOL-01 · 按 ID 补充字段 / Backfill columns by ID [口径联动 / Related behavior]：查看实际值可帮助判断目标字段是否选对。 / Actual values help verify the chosen destination.
 
 ### IMP-TARGET-01 · 确认导入目标子集 / Confirm the import destination subset
 
@@ -2720,7 +2720,7 @@ Block an empty batch, unresolved collisions or invalid source field names. Map o
 
 **关联需求 / Related requirements**
 
-- IMP-MAPCOL-01 · 选择写入方式和列 / Select intent and columns [触发目标 / Opens]：来源列由已经核对的配对行提供。 / Reviewed paired rows supply the input columns for mapping.
+- IMP-MAPCOL-01 · 按 ID 补充字段 / Backfill columns by ID [触发目标 / Opens]：来源列由已经核对的配对行提供。 / Reviewed paired rows supply the input columns for mapping.
 
 ### IMP-COMMIT-01 · 按已核对的范围提交导入 / Submit a reviewed import batch
 
@@ -2926,9 +2926,9 @@ Inspect the preceding recording and its reference and predicted transcripts with
 Move backwards in list order without wrapping. Stop at the first item; switching stops the previous audio and loads the new waveform, speakers and lines.
 
 
-查看器打开时聚焦导航区。按 → 或 J 沿命中顺序前进，← 或 K 后退；首尾禁用相应方向。录音序号和加入选择沿用同一名单。
+打开录音时聚焦波形，左右键定位一秒；J 下一条、K 上一条，到首尾停止。
 
-Focus the navigation controls on open. Right or J moves forward through matches; Left or K moves back. Disable movement past either end. Audio position and selection use this same order.
+Audio opens with the waveform focused. Use arrows to seek one second, J for next and K for previous. Stop at either end.
 
 **关联需求 / Related requirements**
 
@@ -2949,9 +2949,9 @@ Continue through a batch of recordings without closing the workbench to locate t
 Open the adjacent later recording and stay on the last item rather than wrapping. Use the new audio’s own starting position instead of the prior playback time.
 
 
-查看器打开时聚焦导航区。按 → 或 J 沿命中顺序前进，← 或 K 后退；首尾禁用相应方向。录音序号和加入选择沿用同一名单。
+打开录音时聚焦波形，左右键定位一秒；J 下一条、K 上一条，到首尾停止。
 
-Focus the navigation controls on open. Right or J moves forward through matches; Left or K moves back. Disable movement past either end. Audio position and selection use this same order.
+Audio opens with the waveform focused. Use arrows to seek one second, J for next and K for previous. Stop at either end.
 
 **关联需求 / Related requirements**
 
@@ -3317,14 +3317,14 @@ Open the selected dataset/version pair with its current metadata. Require manage
 > 关联核心业务流程图：`FLOW-04-VERSION` · 图 4 · 版本草稿 → 发布预检 → 不可变快照 (rowsSha256) → 划分隔离与回收站状态机 / Fig 4 · Version Draft, Release Preflight, Immutable Snapshot (rowsSha256) & Recycle Bin FSM
 
 
-同一版里既有预训练语料也有检测样本。发布人按子集用途查清哪一组挡住了整版发布，免标注的语料也要有齐全的必填图像和读取许可。
+无标签草稿可以发布并导出，仍核对必填输入、文件读权和版本。
 
-A release mixes pretraining material and detection samples. The publisher checks each subset against its intended use to find what blocks the release. Even unlabeled corpora need every required image and read access.
+Publish and export unlabeled drafts after checking required inputs, file access and revision.
 
 
-例如：“语料”已通过。请为“检测训练”补齐 3 条缺失的框标注。任一子集有错误，整版暂不发布。
+显式监督子集仍需真值和训练、测试划分；评估样本不参与拟合。
 
-Example: The corpus passed. Add the three missing box annotations in Detection Training. Any error holds the entire release.
+Explicitly supervised subsets still require truth, training and test groups. Evaluation items never enter fitting.
 
 **关联需求 / Related requirements**
 
@@ -3512,7 +3512,7 @@ For example, day in road V1.1 has 240 members. Locking 48 test rows and dividing
 
 **关联需求 / Related requirements**
 
-- R2-ALLOC-MODE · 确定哪些成员参与划分分配 / Choose which members participate in allocation [触发目标 / Opens]：进入后选择按比例、手动选择或按视图指定，再核对各自影响范围。 / Choose ratio, manual or view assignment and verify the affected population.
+- R2-ALLOC-MODE · 确定哪些成员参与划分分配 / Choose which members participate in allocation [触发目标 / Opens]：按比例或手选分配 / Allocate by ratio or selection
 
 ### OVW-SUBSET-05 · 配置一个子集 / Configure one subset
 
@@ -3620,14 +3620,14 @@ Read the default flag in the version’s subset configuration, never infer it fr
 入口动作 / Entry action
 
 
-图文对准备交给外部团队做预训练。管理员把子集用途选为预训练语料，这批数据可以保留空标注，也无需硬分训练集和测试集。
+普通子集可以不标注、不划分。
 
-Image-caption pairs are going to an external pretraining team. Selecting pretraining corpus lets the administrator keep this subset unlabeled and unsplit.
+Ordinary subsets need no annotations or split assignment.
 
 
-管理员只能在草稿改用途。监督训练要有训练组和独立测试组；独立评估只需测试组。切换后重新核对字段和成员。
+新建时可以限定为仅评估。已有用途继续生效，保护规则不同的子集不能合并。
 
-Managers change use in a draft. Supervision requires training and independent test groups; evaluation needs a test group. Review fields and members again after switching.
+Choose evaluation only at creation if needed. Existing policies persist. Subsets with different policies cannot merge.
 
 **关联需求 / Related requirements**
 
@@ -4461,14 +4461,14 @@ Confirm before leaving if inputs are prepared or still loading but no job was su
 入口动作 / Entry action
 
 
-采集脚本每天都要写到同一处。开发者从当前页面取到指定数据集、版本和子集的接入示例，凭据位置只留占位符。
+在选择来源页打开代码示例。SDK、CLI 和 API 使用当前数据集、版本、子集、来源和模式。未确认的新目标显示占位符。
 
-A daily collection script needs a consistent destination. The developer opens the example for the current dataset, version and subset. Credentials appear only as placeholders.
+Open code examples on the source page. SDK, CLI and API reflect the dataset, version, subset, source and mode. Unconfirmed targets show placeholders.
 
 
-查看或复制不创建任务。实际请求重新检查机器身份、范围与写权。
+仅展示调用示意，不执行命令。标注回件返回本地上传。接口摘要不是可执行的接口定义。
 
-Viewing or copying creates no job. Recheck machine identity, scope and write access on request.
+Examples run no commands. Return annotations via local upload. The endpoint summary is not an executable API definition.
 
 **关联需求 / Related requirements**
 
@@ -4594,41 +4594,39 @@ Return to source selection and clear previous source, replay flags and transient
 > 关联核心业务流程图：`FLOW-01-IMPORT` · 图 1 · 三类来源、格式识别、医疗声明与草稿写入 / Fig 1 · Three intake sources, format checks, declarations and draft writes
 
 
-一段录音有多行转写，一次采集又可能包含多个文件。导入人核对来源后，按媒体、清单或行业结构组织样本，预览每条记到哪里。
+先核对只读的写入摘要，再检查样本如何成行。来源或目标不符时返回修改。
 
-One recording may have many transcript rows, while a sequence can span several files. After checking the source, the importer chooses media, manifest or domain grouping and previews the resulting samples.
+Check the read-only write summary, then inspect the sample rows. Go back to change the source or destination.
 
 
-修改成条方式重新计算候选和缺件。预览不写库，确认前核对目标子集和草稿修订。
+本地文件包按格式核对必需文件；SQL 显示查询结果，对象批次沿用来源格式。
 
-Recompute candidates and missing files on change. Preview writes nothing. Check subset and draft revision before commit.
+Check required files for local packages. SQL shows query results; object batches retain their source format.
 
 **关联需求 / Related requirements**
 
-- IMP-PAIR-01 · 顶栏单行配置与统一表/清单/协议引擎 / Single-row top bar & unified table/manifest/protocol engine [口径联动 / Related behavior]：顶栏单行配置目标子集、写入模式与数据格式。 / Top bar configures target subset, write mode, and data format in one row.
-- IMP-TREE-PREVIEW · 全宽前 5 行实时预览表 / Full-width 5-row live preview table [触发目标 / Opens]：前 5 行预览表内置表头内联字段映射，实时反映格式与策略切换。 / The 5-row preview table embeds inline column-header mapping and updates live.
-- IMP-SDK-ESCAPE · 复制自定义导入的 Python 示例 / Copy the Python example for a custom import [口径联动 / Related behavior]：复杂自定义结构通过底部折叠 Python SDK 逃生口承接。 / Complex custom structures use the bottom collapsed Python SDK escape hatch.
+- IMP-WRITE-MODE · 第一步：选择目标子集和写入模式 / Step 1: choose the subset and write mode [口径联动 / Related behavior]：返回第一步修改目标和模式 / Edit target and mode in step 1
+- IMP-TREE-PREVIEW · 全宽前 5 行实时预览表 / Full-width 5-row live preview table [口径联动 / Related behavior]：核对来源列 / Inspect source columns
 
-### IMP-PAIR-01 · 顶栏单行配置与统一表/清单/协议引擎 / Single-row top bar & unified table/manifest/protocol engine
+### IMP-PAIR-01 · 核对第二步导入格式 / Review the import format in step 2
 
 表单配置 / Form field
 
 > 关联核心业务流程图：`FLOW-01-IMPORT` · 图 1 · 三类来源、格式识别、医疗声明与草稿写入 / Fig 1 · Three intake sources, format checks, declarations and draft writes
 
 
-清单里有好几列像文件名。导入人对照实际媒体路径，只有命中至少一半的列才会被推荐用来配对，其余没配上的行可逐条追查。
+补列使用 ID 对照表，回件按目标标注类型核对。
 
-Several columns look like filenames. The importer can check them against actual media paths. Only columns matching at least half the rows are suggested for pairing, and each unmatched row remains available for inspection.
+Backfill uses an ID mapping table. Returns use the selected annotation type.
 
 
-优先完整相对路径，同名多义需明确选择。未引用媒体与清单缺件分别处理。
+新增文件包若识别有误，可选择兼容格式再核对缺件和媒体路径。
 
-Prefer full relative paths and resolve duplicate names explicitly. Handle orphan media separately from broken references.
+If detection is wrong, choose a compatible format for the new package and check missing files and media paths.
 
 **关联需求 / Related requirements**
 
-- IMP-FMT-01 · 核对实际文件与所选格式 / Check received files against the chosen format [上游数据 / Data source]：Stage 0–3 自动判定引擎驱动默认视图与按需提示条。 / Stages 0–3 drive the default mode and on-demand strips.
-- IMP-MAPCOL-01 · 选择写入方式和列 / Select intent and columns [口径联动 / Related behavior]：组装生成的列直接在预览表头内联映射到目标子集字段。 / Generated columns map directly inside the preview table headers.
+- IMP-INLINE-MAP-01 · 表头内联「来源列 → 目标子集已有字段」强 Schema 映射 / Inline column-header schema mapping (Source → Target Subset Field) [口径联动 / Related behavior]：确认字段去向 / Confirm column destinations
 
 ### IMP-CUSTOM-FALLBACK · 本地文件怎么分组，何时改用 SDK / Group local files or switch to the SDK
 
@@ -4646,7 +4644,7 @@ For deeper folders, custom joins or programmatic cleanup, developers can expand 
 
 **关联需求 / Related requirements**
 
-- IMP-SDK-ESCAPE · 复制自定义导入的 Python 示例 / Copy the Python example for a custom import [口径联动 / Related behavior]：超出本地轻量规则的结构展开底部 Python SDK 示例直接写入。 / Complex layouts expand the bottom Python SDK snippet to upsert directly.
+- IMP-SDK-ESCAPE · 复制自定义导入的 Python 示例 / Copy the Python example for a custom import [口径联动 / Related behavior]：核对当前目标。 / Check the current destination.
 
 ### IMP-SDK-ESCAPE · 复制自定义导入的 Python 示例 / Copy the Python example for a custom import
 
@@ -4658,37 +4656,32 @@ For deeper folders, custom joins or programmatic cleanup, developers can expand 
 Nested records do not fit the form. At the bottom of step two, developers can expand the Python SDK instructions for custom structures and copy the complete tars.Client().upsert_items(...) example.
 
 
-模板中英文注释严格随界面语言（中文 / EN）切换且零乱码，完整覆盖本地文件自动直传（tars.LocalFile）、对象存储 s3:// 零拷贝引用及自定义结构化标注构造，自动带入当前数据集 ID、目标子集与标注写入列。
+运行前核对数据集、草稿版本、子集与模式。新建目标确认前请替换占位符。
 
-Comments switch cleanly between Chinese and English with zero encoding issues, covering local auto-upload (tars.LocalFile), zero-copy s3:// references, and custom annotations using the active dataset ID, subset, and annotation column.
+Verify the dataset, draft version, subset and mode before running. Replace placeholders once the new target is confirmed.
 
 **关联需求 / Related requirements**
 
-- IMP-PAIR-01 · 顶栏单行配置与统一表/清单/协议引擎 / Single-row top bar & unified table/manifest/protocol engine [上游数据 / Data source]：自动注入当前目标子集、格式与标注写入列参数。 / Injects active subset, format, and annotation column automatically.
+- IMP-PAIR-01 · 核对第二步导入格式 / Review the import format in step 2 [上游数据 / Data source]：自动注入当前目标子集、格式与标注写入列参数。 / Injects active subset, format, and annotation column automatically.
 
 ### IMP-INLINE-MAP-01 · 表头内联「来源列 → 目标子集已有字段」强 Schema 映射 / Inline column-header schema mapping (Source → Target Subset Field)
 
 表单配置 / Form field
 
 
-Tars 为强 Schema 子集模型，将字段映射直接内嵌在 Step 2 前 5 行预览表的每一列列头，实现「看样本即映射」：同名且类型兼容列默认绿勾自动匹配已有字段；未匹配列在表头黄标高亮，可直接下拉选择「映射到已有字段 / ＋ 新增子集字段 / 不导入」；类型不兼容选择立即红标阻断并阻止提交。
+来源列可以映射到兼容字段、新建或明确跳过。
 
-Because Tars enforces a strict subset schema, Step 2 embeds target-field selectors directly inside every preview table column header: matching compatible columns auto-map with a green check, unmatched columns highlight in amber (map to existing / add new subset field / skip), and incompatible types turn red and block submission.
-
-
-列头同步标注推导类型徽章，对行业专用字段清晰标识 MedicalVolume、TimeSeries、PointCloud 与 Calibration，便于在入库前核验与行业查看器的字段契约。
-
-Column headers display inferred type badges—prominently distinguishing MedicalVolume, TimeSeries, PointCloud, and Calibration so teams verify viewer contracts before commit.
+Map a column to a compatible field, create one, or explicitly skip it.
 
 
-当目标为已有子集且本次导入列与该子集已有字段 0 重合（例如将非图文表或 DICOM 序列导入图文对子集）时，映射引导直接呈现在预览表顶部单行提示中，并排提供「新建子集导入」与「+ 全部新增为字段」；部分列未映射时在同一位置提示剩余列数与一键新增。
+新增剩余列只处理尚未决定的列。已选不导入的列不进入预览写入数、任务映射或结果。
 
-When targeting an existing subset with 0 column overlap, column-mismatch guidance renders inline at the top of the preview card with side-by-side "New subset" and "+ Add all as fields" actions; partial unmapped columns show the remaining count and bulk-add button in the same slot.
+Add remaining columns includes only undecided columns. Explicit skips stay out of write counts, job mappings and results.
 
 **关联需求 / Related requirements**
 
 - IMP-TREE-PREVIEW · 全宽前 5 行实时预览表 / Full-width 5-row live preview table [上游数据 / Data source]：表头映射与前 5 行真实样本值同屏展示。 / Header mapping sits directly above the first 5 live sample rows.
-- IMP-MAPCOL-01 · 选择写入方式和列 / Select intent and columns [口径联动 / Related behavior]：与字段去向与重名校验规则保持一致。 / Shares the same destination and duplicate-target validation rules.
+- IMP-MAPCOL-01 · 按 ID 补充字段 / Backfill columns by ID [口径联动 / Related behavior]：与字段去向与重名校验规则保持一致。 / Shares the same destination and duplicate-target validation rules.
 
 ### IMP-TREE-PREVIEW · 全宽前 5 行实时预览表 / Full-width 5-row live preview table
 
@@ -4706,7 +4699,7 @@ Shows the first 5 rows for fast visual verification while header KPI pills and b
 
 **关联需求 / Related requirements**
 
-- IMP-ORGANIZE-01 · Step 2 确认预览与导入工作区 / Step 2 Preview & Import workspace [上游数据 / Data source]：顶栏格式、写入模式或纯媒体分组切换后即时重算前 5 行与表头列。 / Recomputes rows and header columns live when format, write mode, or folder grouping changes.
+- IMP-ORGANIZE-01 · Step 2 确认预览与导入工作区 / Step 2 Preview & Import workspace [口径联动 / Related behavior]：按当前格式核对成行结果 / Review rows for the current format
 
 ### IMP-ORPHAN-01 · 清单未引用媒体互斥策略与杂项非媒体分级容错 / Mutually exclusive unreferenced-media policy & misc file tolerance
 
@@ -4724,7 +4717,7 @@ Recount candidates. Never fill a broken reference with an orphan. Report unrelat
 
 **关联需求 / Related requirements**
 
-- IMP-PAIR-01 · 顶栏单行配置与统一表/清单/协议引擎 / Single-row top bar & unified table/manifest/protocol engine [上游数据 / Data source]：所有容错状态均按需渲染，正常批次完全不占位。 / All tolerance banners render strictly on demand with zero height when clean.
+- IMP-PAIR-01 · 核对第二步导入格式 / Review the import format in step 2 [上游数据 / Data source]：所有容错状态均按需渲染，正常批次完全不占位。 / All tolerance banners render strictly on demand with zero height when clean.
 
 ### IMP-MAPPING-01 · 按需标注写入列与追加标注匹配 / On-demand annotation target column & append matching
 
@@ -4742,7 +4735,7 @@ Match the selected file_name, item_id or item_no uniquely within the target subs
 
 **关联需求 / Related requirements**
 
-- IMP-MAPCOL-01 · 选择写入方式和列 / Select intent and columns [触发目标 / Opens]：新增数据模式下的所有字段去向均直接在预览表头内联确认。 / In Add items mode, all field targets are confirmed inline in the preview table headers.
+- IMP-MAPCOL-01 · 按 ID 补充字段 / Backfill columns by ID [触发目标 / Opens]：新增数据模式下的所有字段去向均直接在预览表头内联确认。 / In Add items mode, all field targets are confirmed inline in the preview table headers.
 
 ### IMP-PREVIEW-01 · 三层状态分离与异常行高亮 / Three-tier readiness status & issue highlighting
 
@@ -4778,7 +4771,7 @@ Report missing and duplicate keys separately. Never merge by position or filenam
 
 **关联需求 / Related requirements**
 
-- IMP-PAIR-01 · 顶栏单行配置与统一表/清单/协议引擎 / Single-row top bar & unified table/manifest/protocol engine [上游数据 / Data source]：行号源自清单或标准协议解析位置。 / Line numbers come directly from manifest or protocol parsing.
+- IMP-PAIR-01 · 核对第二步导入格式 / Review the import format in step 2 [上游数据 / Data source]：行号源自清单或标准协议解析位置。 / Line numbers come directly from manifest or protocol parsing.
 
 ### IMP-PAIRSTATE-01 · 预览行状态 / Preview row status
 
@@ -4868,7 +4861,7 @@ Count each conflicting column once. Revalidate changes without silent conversion
 
 **关联需求 / Related requirements**
 
-- IMP-MAPCOL-01 · 选择写入方式和列 / Select intent and columns [上游数据 / Data source]：由表头内联强 Schema 校验实时计算。 / Computed live by inline header schema validation.
+- IMP-MAPCOL-01 · 按 ID 补充字段 / Backfill columns by ID [上游数据 / Data source]：由表头内联强 Schema 校验实时计算。 / Computed live by inline header schema validation.
 
 ### IMP-MISSING-01 · 缺引用校验策略切换 / Missing reference check policy
 
@@ -4888,7 +4881,7 @@ Recompute eligible rows after a change and preserve missing paths and exclusion 
 
 - IMP-PARTIAL-01 · 缺引用计数 / Missing reference count [上游数据 / Data source]：仅在检测到引用缺失时按需展示。 / Appears strictly on demand when missing references exist.
 
-### IMP-FMT-EVIDENCE · 行业格式首屏探针证据与来源标识 / Industry format probe evidence & source provenance
+### IMP-FMT-EVIDENCE · 核对行业格式和来源文件 / Check industry formats and source files
 
 指标与展示 / Metric
 
@@ -4924,7 +4917,7 @@ Automatically routes MedicalVolume, TimeSeries, and PointCloud + Calibration bat
 **关联需求 / Related requirements**
 
 - IMP-READBACK · 查看本次写入的样本 / View items written by this import [口径联动 / Related behavior]：复用批次写入回执名单与有效划分解析，确保跳转范围严格合法。 / Uses verified write receipts and valid split resolution so the deep link always resolves cleanly.
-- IMP-FMT-EVIDENCE · 行业格式首屏探针证据与来源标识 / Industry format probe evidence & source provenance [上游数据 / Data source]：承接行业格式首屏探针声明的专用字段契约。 / Continues the specialized field contract established during Step 2 probe verification.
+- IMP-FMT-EVIDENCE · 核对行业格式和来源文件 / Check industry formats and source files [上游数据 / Data source]：承接行业格式首屏探针声明的专用字段契约。 / Continues the specialized field contract established during Step 2 probe verification.
 
 ### RUN-DISTRIBUTION · 从统计分布找到具体结果 / Find individual results from a distribution
 
@@ -5126,7 +5119,7 @@ Carry source, version, subset, split and distinct IDs. Locate the first matching
 
 入口动作 / Entry action
 
-> 关联核心业务流程图：`FLOW-09-STATS` · 图 9 · 标注结果分析多原语动态分发聚合与下钻 / Fig 9 · Annotation Analytics Multi-Primitive Aggregator & Drilldown
+> 关联核心业务流程图：`FLOW-09-STATS` · 图 9 · 从结果统计下钻并返回 / Fig 9 · Review samples and return to analytics
 
 
 orient.annotation_stats.v1 保留原字段。meta 记录版本、子集、来源、范围、快照编号和命中名单。模型版本、服务修订、尝试次数和调用来源按回执提供，未知不补。
@@ -5792,9 +5785,9 @@ Build a batch from individual, nonadjacent samples in the current scope.
 Key the checkbox by stable sample ID. Clicking again removes it; on the first selection the secondary browse toolbar morphs in place without vertical layout shift into a tiered batch action bar (count & clear, explore/move, primary pre-label & export, and separated delete), reversing cleanly to browse tools on clear or uncheck to zero while returning focus. Selection neither edits data nor starts inference and clears on version or scope changes.
 
 
-先应用预测难例与排序，再取分页。道路 day 命中 106 条时，全选只加入这些 ID，范围外勾选另计保留。勾选和清空均不改草稿修订号。
+先筛选、排序再分页。全选精确替换跨页选择，确认前列出将移除的范围外数量。
 
-Apply prediction filters and sorting before pagination. Selecting all 106 road day matches adds just those IDs; retain and count earlier picks outside the list separately. Picking or clearing never revises the draft.
+Filter and sort before pagination. Select all replaces the selection across pages. Review the number removed before confirming.
 
 **关联需求 / Related requirements**
 
@@ -6380,23 +6373,18 @@ Record grid in the URL and preserve filters and selection. Retain a failed resou
 入口动作 / Entry action
 
 
-为后续批量操作加入完整查询范围，而不限于当前分页。
+确认后精确替换临时选择，使其恰好等于跨页全部命中 ID。
 
-Prepare a bulk selection covering the whole query rather than only the displayed page.
-
-
-点击结果数旁的选择全部打开确认框，列出范围、命中数、已有选择和预计新增数。确认按样本标识取并集；取消保留原选择，零命中时不能确认。
-
-Open confirmation beside the result count and display scope, hits, prior selections and expected additions. On confirmation take the union by sample ID. Cancel preserves the selection; disable confirmation for zero matches.
+Confirmation replaces the selection with exactly the matching IDs across all pages.
 
 
-先应用预测难例与排序，再取分页。道路 day 命中 106 条时，全选只加入这些 ID，范围外勾选另计保留。勾选和清空均不改草稿修订号。
+确认前显示将移除的范围外数量。取消保留原选择。选择与结果完全一致时显示已全选。
 
-Apply prediction filters and sorting before pagination. Selecting all 106 road day matches adds just those IDs; retain and count earlier picks outside the list separately. Picking or clearing never revises the draft.
+Check how many outside items will be removed. Cancel to keep the selection. All selected means an exact match.
 
 **关联需求 / Related requirements**
 
-- BRW-PICK-02 · 全选当前结果 / Select matching rows [口径联动 / Related behavior]：本页复选框只影响当前分页，跨页选择则使用完整查询结果。 / The page checkbox affects one page, whereas this selection uses the entire matching set.
+- BRW-PICK-02 · 全选当前结果 / Select matching rows [口径联动 / Related behavior]：本页勾选只影响当前分页。 / The page checkbox affects the current page.
 
 ### BRW-AUDIO-05 · 回听前三秒 / Replay the previous three seconds
 
@@ -6615,9 +6603,9 @@ Use the close control at top right or Escape when no child dialog or input owns 
 Review the preceding record in the current list order rather than subtracting one from the item number.
 
 
-首条置灰并提示已经是第一项；其他位置打开前一个样本标识，沿用当前窗格配置。焦点不在输入控件或子弹窗时可用左方向键。
+首条置灰并提示已经是第一项；其他位置打开前一个样本标识，沿用当前窗格配置。按 K 查看上一条，驾驶和录音的方向键留给帧与波形。
 
-Disable on the first result and explain the boundary. Otherwise open the preceding sample ID with the current pane configuration. Left arrow works when neither an input control nor a child dialog owns the keyboard.
+Press K for the previous item. Driving and audio reserve arrow keys for frames and playback.
 
 **关联需求 / Related requirements**
 
@@ -6628,19 +6616,14 @@ Disable on the first result and explain the boundary. Otherwise open the precedi
 入口动作 / Entry action
 
 
-连续检查当前查询命中的样本，无需关闭详情再点下一行。
+J 查看下一条，K 返回上一条，到首尾停下。静图可用左右键切换样本。
 
-Inspect consecutive matches without closing the viewer and opening another row.
-
-
-当前项之后有记录时可用；到末项置灰并说明已经是最后一项。按下一条或右方向键加载相邻样本并更新位置，不循环跳回首条。
-
-Enable when a following result exists. Disable at the end with a last-item explanation. Next or Right arrow loads the adjacent record and updates position without wrapping to the first item.
+J and K navigate samples and stop at the boundaries. On still images, use the arrows as well.
 
 
-查看器打开时聚焦导航区。按 → 或 J 沿命中顺序前进，← 或 K 后退；首尾禁用相应方向。录音序号和加入选择沿用同一名单。
+在驾驶查看器中左右键切步，文档中翻页，波形上定位一秒，聚焦 CT 时切层。输入框和弹窗优先处理键盘。
 
-Focus the navigation controls on open. Right or J moves forward through matches; Left or K moves back. Disable movement past either end. Audio position and selection use this same order.
+Arrows step through driving playback, turn document pages, seek one second on a waveform or change the focused CT slice. Inputs and dialogs take priority.
 
 **关联需求 / Related requirements**
 
@@ -11266,14 +11249,14 @@ A source determines what to read. Report a missing destination, stale region or 
 入口动作 / Entry action
 
 
-采集员要交一整天的素材。本地上传最多收 5,000 个文件、合计 2 GB。超过任一上限就停下这批，提示拆分或改用受控对象存储。
+Parquet 表格可以单独导入。有路径列时才需要提供对应媒体。
 
-A collector has a day of footage. Local upload accepts at most 5,000 files totaling up to 2 GB. Exceeding either limit stops the batch and suggests splitting it or using controlled object storage.
+Parquet tables stand alone. Supply media only for path columns.
 
 
-首次创建保留 11 个行业样例快捷入口，未建集时不显示返回数据集。文件能力以探针和预检为准。
+读取上限为每批 5,000 个文件、2 GB，压缩包解压后也要检查。演示每批最多保存 2 MiB 本地媒体，较大文件请用对象存储。
 
-Keep eleven sample shortcuts during creation. Hide return-to-dataset until creation. Use probes and preflight for format support.
+Read up to 5,000 files and 2 GB per batch, including extracted files. This demo saves up to 2 MiB of local media per batch. Use object storage for larger files.
 
 **关联需求 / Related requirements**
 
@@ -11534,21 +11517,21 @@ Map repository configurations and splits separately. Verify class dictionaries a
 - IMP-LOCAL-FORMATS · 判断本地上传能否接收这批文件 / Check whether a batch fits local upload [口径联动 / Related behavior]：打开本地上传支持格式与建议上限。 / Open local upload formats and limits.
 - IMP-SRC-03 · 从对象存储原位接入 / Import from object storage (zero-copy) [上游数据 / Data source]：查看对象存储原位接入。 / Open zero-copy object storage intake.
 
-### IMP-SDK-01 · 提交 SDK 导入 / Submit SDK ingestion
+### IMP-SDK-01 · 查看 SDK 示例 / View SDK examples
 
 入口动作 / Entry action
 
 > 关联核心业务流程图：`FLOW-12-SDK-INGEST` · 图 12 · 行业三级接入漏斗 → 统一 DataUnit 归一与 SDK / OpenAPI 异步入库链路 / Fig 12 · 3-Tier Industry Intake Funnel → Canonical DataUnit & SDK / OpenAPI Ingest Pipeline
 
 
-不超过 1,000 条且不超过 10 MB 才用 units[]。超任一限制即传 manifest_uri，包含 1,001–99,999 条和十万条以上。超服务上限分批。
+复制前检查目标草稿和子集。示例不代表已创建任务。
 
-Use units[] only at or below both 1,000 rows and 10 MB. Otherwise use manifest_uri, including 1,001–99,999 and 100,000+ rows. Split above service limits.
+Verify the draft and subset before copying. Viewing an example creates no job.
 
 
-校验来源授权、目标草稿和修订。dry_run=true 不写入；正式提交带 Idempotency-Key，相同请求重放原回执，异参同键拒绝。
+可下载接口摘要 JSON，核对动作和路径。
 
-Validate source grants, target draft and revision. dry_run=true writes nothing. Submit with Idempotency-Key; replay identical requests and reject changed parameters under the same key.
+Download the endpoint summary to review actions and paths.
 
 **关联需求 / Related requirements**
 
@@ -11574,7 +11557,7 @@ Poll GET /v1/ingest-jobs/{job_id}. Keep successes on PARTIAL_FAILED. Read GET /v
 
 **关联需求 / Related requirements**
 
-- IMP-SDK-01 · 提交 SDK 导入 / Submit SDK ingestion [触发目标 / Opens]：打开客户级 Python SDK 与 REST OpenAPI 接入指南抽屉。 / Opens the customer-facing Python SDK & REST OpenAPI guide drawer.
+- IMP-SDK-01 · 查看 SDK 示例 / View SDK examples [触发目标 / Opens]：打开客户级 Python SDK 与 REST OpenAPI 接入指南抽屉。 / Opens the customer-facing Python SDK & REST OpenAPI guide drawer.
 - IMP-MANIFEST-SCHEMA · 行业清单的记录结构 / Industry manifest records [口径联动 / Related behavior]：核对 Tars 行业通用清单（模式 B）与标准协议包（模式 A）字段定义。 / Cross-references Mode A standard bundles and Mode B Tars Industry Manifests.
 - PRE-CREATE-01 · 新建预标注任务并选择输入 / Choose inputs for a new pre-labeling run [口径联动 / Related behavior]：第四层强类型标注原语与全 12 类预标注标准输出 Schema 保持 1:1 坐标系一致。 / Layer 4 typed annotation primitives stay 1:1 aligned with the 12-type Pre-labeling Canonical Schema.
 - IMP-OPEN-INDUSTRY · 一键直达刚导入样本与行业查看器 / Open newly imported sample in industry viewer [触发目标 / Opens]：入库完成后自动路由至 7 类行业专用查看器与对应评估模块。 / Ingested DataUnits route automatically to all 7 industry viewers and evaluation modules.
@@ -11584,14 +11567,14 @@ Poll GET /v1/ingest-jobs/{job_id}. Keep successes on PARTIAL_FAILED. Read GET /v
 入口动作 / Entry action
 
 
-从聚类分布中的一个点找回实际样本，核对看似相邻的数据在内容上是否相似。
+Tab 进入散点图一次，用方向键移动焦点，回车点选，按住 Shift 可多选。
 
-Trace one point in the cluster plot back to the actual sample and inspect whether neighboring points really contain similar material.
+Tab into the plot once. Move focus with arrows, select with Enter and extend with Shift.
 
 
-悬停或键盘聚焦时显示样本预览；平移模式下单击选中这一条，Shift 点选增删一个成员。Enter 或空格支持键盘选择，双击打开详情。点位通过样本标识引用当前版本，不通过屏幕坐标反查。
+固定、移动、查看和导出只包括可见已选样本。隐藏成员仍保留在临时选择中。
 
-Hover or focus to preview. In pan mode click to select one sample, or Shift-click to toggle its membership. Enter and Space select from the keyboard; double-click opens details. Resolve the sample by its ID in the current version, never by reverse lookup of screen coordinates.
+Save, move, inspect and export only selected items still visible. Hidden IDs remain in the temporary selection.
 
 **关联需求 / Related requirements**
 
@@ -12043,14 +12026,14 @@ At generation, compare the saved value with the actual eligible population. It m
 表单配置 / Form field
 
 
-比例分配覆盖当前可写草稿子集的全部成员；移动已选只作用于已选名单；用筛选结果时要同时指定未命中数据的去处。
+在可写草稿中按比例划分，或手选非测试成员并指定现有的非测试目标。
 
-Ratio allocation covers every member of the writable draft subset. Move Selected acts only on the selection. Filter-based allocation also requires a destination for nonmatches.
+Allocate by ratio in a writable draft or manually assign non-test members to an existing non-test destination.
 
 
-手动选择会带入仍属于当前子集的浏览勾选项，也可按成员 ID 查找并增减。道路 day 有 240 条，只勾一条仍应预览全部 240 条的保存后分布。
+普通子集可以不划分。预览先检查测试成员和同源分组，确认时再核对权限及修订。
 
-Manual selection starts with the current Browse selection in this subset. Search by ID to add or remove members. Selecting one item in road day must still preview the final distribution across all 240.
+Ordinary subsets need no splits. Preview checks test membership and related groups. Confirmation rechecks access and revision.
 
 **关联需求 / Related requirements**
 
@@ -12061,14 +12044,14 @@ Manual selection starts with the current Browse selection in this subset. Search
 表单配置 / Form field
 
 
-全量重分默认 80% / 10% / 10%，非负百分比合计须为 100%。固定测试集时改填其余目标的相对权重，无需凑足 100。各项最多两位小数；种子为 0 至 2147483647 的整数。目标先取整，余量按小数余数、同余按目标显示顺序分配。
+没有测试成员时，可首次用比例分配建立测试集。所有比例合计 100%。
 
-Full reassignment defaults to 80% / 10% / 10%; nonnegative percentages must total 100%. With a fixed test set enter relative weights for the remaining splits. They need not sum to 100. Use up to two decimals and an integer seed of 0–2147483647. Floor targets and assign remaining seats by remainder, breaking ties by target order.
+With no test members, initialize the test set by ratio. Percentages must total 100%.
 
 
-道路 day 240 条解除测试集固定、不开分组时，全量目标为 192 / 24 / 24。同一名单、配置、种子可重现去向；改比例、种子、分组、分层或固定选项后原预览失效。
+已有测试成员不参与重分。道路 day 的 48 条测试成员固定，其余 192 条按训练与验证权重分配。
 
-With road day’s 240 members unlocked and no grouping, full reassignment targets 192 / 24 / 24. The same input, settings and seed reproduce membership. Changing weights, seed, grouping, stratification or the test lock discards the preview.
+Existing test members stay fixed. In road day, keep 48 test items and divide the remaining 192 by train and validation weights.
 
 **关联需求 / Related requirements**
 
@@ -12079,14 +12062,14 @@ With road day’s 240 members unlocked and no grouping, full reassignment target
 表单配置 / Form field
 
 
-train、val、test 已齐时复用 val，不额外创建 validation。自定义划分保留名称和 ID，默认权重为零。若缺少标准用途，必须明确勾选补齐，或只用已有划分并自行配平。
+缺少标准划分时，选择只用现有划分，或在保存时创建缺少项。
 
-A train / val / test subset reuses val without adding validation. Custom split names and IDs remain intact and start with zero weight. If a standard role is missing, explicitly add it or use existing splits and adjust their weights.
+Use existing splits only or create the missing standard splits on save.
 
 
-例如只有 archive 时，勾选补齐再取消预览，archive 仍是唯一划分。确认才随成员和规则一次保存新增划分；多个划分争用同一用途时先在设置核对，不能覆盖原名单。
+若现有划分没有可用目标，先选择创建缺少项再预览。
 
-For an archive-only subset, choosing to add the standard splits and cancelling the preview leaves archive alone. Confirmation saves new splits, membership and rule together. If standard roles are ambiguous, review split names before proportional allocation.
+When no existing destination is usable, choose to create missing splits before previewing.
 
 **关联需求 / Related requirements**
 
@@ -12097,14 +12080,14 @@ For an archive-only subset, choosing to add the standard splits and cancelling t
 表单配置 / Form field
 
 
-有测试成员时默认固定：测试框只读，显示实际数量及其占全子集比例，不填写测试权重。道路 day 显示 48 条、占 20%；剩余 192 条按 80:10 得 171 / 21。改为 8:2 得 154 / 38，原 48 个测试 ID 不变。
+首次按比例建立测试集后，手选和比例分配都不能移入或移出测试成员。
 
-Lock existing test members by default. The read-only test field shows its actual count and share of the subset and takes no weight. Road day shows 48 members, 20%. Weights of 80:10 split the remaining 192 into 171 / 21; 8:2 gives 154 / 38 with the same 48 test IDs.
+After the initial ratio allocation, manual and proportional assignments cannot add or remove test members.
 
 
-解除固定才按全子集计算测试目标。把含 test 与非 test 的同一来源保持在一起，与固定名单冲突时应点名来源并阻止预览；不可静默扩大测试集。
+测试集与其他划分出现同源样本时停止预览。不得靠移动测试成员解决冲突。
 
-Unlocking lets the whole subset determine the test target. A group containing both test and non-test members conflicts with a fixed test list. Name the source and block preview instead of expanding the test set.
+Block preview if a source group crosses the test boundary. Do not resolve conflicts by moving test members.
 
 **关联需求 / Related requirements**
 
@@ -12115,14 +12098,14 @@ Unlocking lets the whole subset determine the test target. A group containing bo
 表单配置 / Form field
 
 
-选择本子集有实际标量值的字段；同值成员归入同一划分。若参与行缺值或是数组、对象，不可生成可保存预览。整个来源组不可拆开凑比例。
+按录像编号分组，来自同段录像的帧不拆到不同划分。
 
-Choose a scalar field present in the subset. Equal values stay in one split. A missing value, array or object on a participating row blocks a committable preview. Keep the source group intact even if it exceeds its target.
+Group by recording ID to keep frames together.
 
 
-道路 day 全部 240 条的 source 相同。解除测试固定并按 source 分组，全组应去同一个划分；逐条核对来源，检查实际与目标差值及空集警示，再决定是否保存。
+整组分配可能偏离目标数。若与测试名单冲突，核对来源后再预览。
 
-All 240 road day members share a source. Unlock test and group by source: the entire group should have one destination. Inspect member sources, differences and empty-split warnings before saving.
+Whole groups can change counts. Resolve conflicts with the fixed test population before previewing again.
 
 **关联需求 / Related requirements**
 
@@ -12151,14 +12134,14 @@ For road day, choosing weather produces a row each for sunny, cloudy and rainy s
 表单配置 / Form field
 
 
-逐个划分目标选择当前筛选结果或同版本已保存视图，预览条件、时间与成员 ID；未命中任何目标的样本须显式指定承接划分。
+手选只列出可移动成员及已有的非测试目标。
 
-Assign each split destination from the current filtered result or a saved view in the same version, previewing conditions and member IDs, with an explicit residual split for unmatched rows.
+Manual assignment lists movable members and existing non-test destinations only.
 
 
-同一成员命中多个目标时须逐条或批量解决冲突，未解决前禁止提交。
+未选成员保留原划分，测试成员不变。
 
-Resolve overlapping target matches explicitly per item or in bulk before committing; input order never acts as an implicit tie-breaker.
+Unselected and test members retain their splits.
 
 **关联需求 / Related requirements**
 
@@ -12207,14 +12190,14 @@ Concurrent saves, releases, or revoked permissions reject the transaction atomic
 核心业务流 / Workflow
 
 
-训练负责人发现实分数和计划不同，可回看方法、范围、修订、目标数、实际数、影响条数和每条去向。比例分配还留算法版本、权重、种子、测试固定、分组、分层和类别统计；按视图分配则留来源条件、命中名单和冲突选择。
+回看已保存的分配规则、修订、目标数、实际数和成员去向。
 
-When actual split counts differ from the plan, the lead can inspect method, scope, revision, target and actual counts, affected total and individual destinations. Ratio runs retain algorithm version, weights, seed, test lock, groups, strata and class statistics. View runs retain source filters, matches and conflict choices.
+Review saved rules, revisions, targets, actual counts and destinations.
 
 
-刷新再进同版本和子集，按保存时间选择一条记录，按成员 ID 对照当时去向。取消、无任何成员或结构变化的预览、失效提交均不应追加记录或替换已有元数据。
+历史视图分配仍可查阅，不再用视图创建分配。
 
-Refresh, reopen the same version and subset, select a saved time and look up a member’s destination then. Cancellation, a no-change preview or a rejected write cannot append history or replace existing metadata.
+Older allocations based on views remain readable. New allocations do not use views.
 
 **关联需求 / Related requirements**
 
@@ -12452,7 +12435,7 @@ Invalidate confirmation and rebuild pairs after a path or object revision change
 
 **关联需求 / Related requirements**
 
-- IMP-MAPCOL-01 · 选择写入方式和列 / Select intent and columns [触发目标 / Opens]：逐列对照拟写入字段。 / Compare each input column with its destination.
+- IMP-MAPCOL-01 · 按 ID 补充字段 / Backfill columns by ID [触发目标 / Opens]：逐列对照拟写入字段。 / Compare each input column with its destination.
 
 ### DUP-FIELD · 选择用于判重的一列 / Choose the column used to group duplicates
 
@@ -14688,7 +14671,7 @@ Confirm detection type, purpose, target field and coordinates together. Identica
 
 **关联需求 / Related requirements**
 
-- IMP-MAPCOL-01 · 选择写入方式和列 / Select intent and columns [口径联动 / Related behavior]：核对字段归属。 / Check field ownership.
+- IMP-MAPCOL-01 · 按 ID 补充字段 / Backfill columns by ID [口径联动 / Related behavior]：核对字段归属。 / Check field ownership.
 
 ### INT80-PARSE · 原文怎样变成可核对的标准框？ / How does a raw payload become a verifiable detection?
 
@@ -15847,7 +15830,7 @@ Show duplicates and invalid names inline and in preflight. Block writes and rech
 **关联需求 / Related requirements**
 
 - IMP-MAP-ROLE · 字段映射：指定字段用途（原始内容 / 元数据 / 标注） / Field mapping: choose field role (Content / Metadata / Annotation) [口径联动 / Related behavior]：保存字段名与字段用途共同决定该列写入 Schema 后的业务角色。 / Output field name and role jointly define the column’s schema contract.
-- IMP-MAPCOL-01 · 选择写入方式和列 / Select intent and columns [上游数据 / Data source]：受同一套重名冲突与目标去向校验规则约束。 / Governed by the same duplicate-target and destination validation rules.
+- IMP-MAPCOL-01 · 按 ID 补充字段 / Backfill columns by ID [上游数据 / Data source]：受同一套重名冲突与目标去向校验规则约束。 / Governed by the same duplicate-target and destination validation rules.
 
 ### IMP-MAP-ROLE · 字段映射：指定字段用途（原始内容 / 元数据 / 标注） / Field mapping: choose field role (Content / Metadata / Annotation)
 
@@ -15866,7 +15849,7 @@ Revalidate bindings after a role change. Block missing targets and type mismatch
 **关联需求 / Related requirements**
 
 - IMP-MAP-NAME · 字段映射：设置保存字段名 / Field mapping: set destination field name [口径联动 / Related behavior]：与保存字段名一起构成该列写入子集的完整定义。 / Combines with output field name to define the destination column.
-- IMP-MAPCOL-01 · 选择写入方式和列 / Select intent and columns [触发目标 / Opens]：选择标注用途后需进一步绑定目标资源字段与真值/预测来源。 / Choosing Annotation requires binding target media and ground-truth/prediction purpose.
+- IMP-MAPCOL-01 · 按 ID 补充字段 / Backfill columns by ID [触发目标 / Opens]：选择标注用途后需进一步绑定目标资源字段与真值/预测来源。 / Choosing Annotation requires binding target media and ground-truth/prediction purpose.
 
 ### EVL-SLICE-MODE · 检测评估切片模式切换（按元数据 vs 按目标尺度 S/M/L） / Detection evaluation slice mode (Metadata vs Target Scale S/M/L)
 
@@ -16076,7 +16059,7 @@ Only members with dataset run permission on an editable draft can submit batch j
 **关联需求 / Related requirements**
 
 - PRE-TASK-01 · 任务输出与五态信封 / Task outputs and envelope states [触发目标 / Opens]：在工作台第一步选择任务类型并按数据集模态自动默认。 / Step 1 selects the task type with modality-aware defaults.
-- PRE-RUBRIC-01 · 质量打分 Prompt、评分维度与通过阈值 / Quality Scoring Prompt, Rubric Dimensions & Pass Threshold [触发目标 / Opens]：选择质量打分任务时在第二步配置 Prompt、评分维度与通过阈值。 / Step 2 configures Prompt, rubric dimensions, and pass threshold for Quality Scoring.
+- PRE-RUBRIC-01 · 文本格式检查 / Text format check [触发目标 / Opens]：选择质量打分任务时在第二步配置 Prompt、评分维度与通过阈值。 / Step 2 configures Prompt, rubric dimensions, and pass threshold for Quality Scoring.
 - PRE-SCORE-DRILL-01 · 质量打分结果写回与低分/边界分一键下钻 / Score Write-Back & Low/Borderline Review Drill-Down [触发目标 / Opens]：提交质量打分批次后可直接一键下钻低分与边界分样本。 / Submitting a scoring batch enables one-click low/borderline sample drill-down.
 
 ### PRE-TASK-01 · 任务输出与五态信封 / Task outputs and envelope states
@@ -16107,14 +16090,14 @@ Match by input signature and resource index. Successful writes differ from evalu
 - RUN-STATS-01 · 查看或导出聚合统计 JSON / Inspect or export aggregate statistics as JSON [口径联动 / Related behavior]：聚合统计导出 JSON 复用同一 Canonical Envelope 与任务原语口径。 / Aggregate statistics export shares the same Canonical Envelope and primitive rules.
 - PRE-ENVELOPE-01 · 结果信封与尝试键 / CanonicalEnvelope and attempts [上游数据 / Data source]：查看尝试键和五态映射。 / Inspect attempt keys and status projections.
 
-### PRE-RUBRIC-01 · 质量打分 Prompt、评分维度与通过阈值 / Quality Scoring Prompt, Rubric Dimensions & Pass Threshold
+### PRE-RUBRIC-01 · 文本格式检查 / Text format check
 
 表单配置 / Form field
 
 
-语义裁判锁定维度、权重和提示修订。rubric_score 范围 1.0–5.0，缺失为 null，不得记零。
+客服对话要先筛掉空白或异常重复。输入列在本地执行 text-check/v1，无需选择模型、语种或裁判提示。历史语义评分另行保留。
 
-Pin dimensions, weights and prompt revision for semantic grading. rubric_score ranges from 1.0 to 5.0. Missing is null, never zero.
+Screen support exchanges for blank or repetitive text. Run text-check/v1 locally without a model, language or judge prompt. Past semantic scores stay separate.
 
 
 text-check/v1 仅按字段、长度、字符多样性与异常字符生成 format_score。达到阈值即通过，不与语义分比较。
@@ -16274,9 +16257,9 @@ To measure gains on the same cases, reviewers subtract baseline B from candidate
 Recompute each metric on its own shared evidence. Subtract before formatting. Check character, diarization and word errors in that order. Swapping runs reverses improvements and regressions.
 
 
-复核名单只取选定切片内的去重样本。保留两次运行的顺序、版本和来源；空集合不能送复核。
+只列同版本、协议一致且有独立评分证据的对照。多份可选时指定 B；文档缺证据时说明原因。没有可计词数时 WER 留空。复核只取所选切片的去重名单。
 
-Review only distinct samples from the selected slice. Preserve run order, version and source. Do not submit an empty set.
+Only offer same-version, protocol-compatible peers with independent scoring evidence. Choose B when multiple peers qualify. Explain missing document evidence. Leave WER empty without eligible words. Deduplicate review IDs within the selected slice.
 
 **关联需求 / Related requirements**
 
@@ -16445,12 +16428,12 @@ Resolve missing or ambiguous mappings explicitly. Revalidate on model or ontolog
 
 入口动作 / Entry action
 
-> 关联核心业务流程图：`FLOW-09-STATS` · 图 9 · 标注结果分析多原语动态分发聚合与下钻 / Fig 9 · Annotation Analytics Multi-Primitive Aggregator & Drilldown
+> 关联核心业务流程图：`FLOW-09-STATS` · 图 9 · 从结果统计下钻并返回 / Fig 9 · Review samples and return to analytics
 
 
-标注负责人发现成功数比有框的图片多。统计只看固定名单中还能读的样本，正常空结果也算成功。成功、推理失败、校验失败和未处理合计应与范围总数相等，部分字段成功时另记可用对象数。
+从运行详情打开结果统计，先核对原范围。客服 NER 首次有 68 个实体、34 条有结果样本；高线调到 90% 时仅两条命中。下钻时单独保存命中编号，返回统计后恢复原筛选、分母、页签和试算阈值。低线只改变分档。
 
-The lead sees more successes than images with boxes. Only readable members of the frozen roster count, and valid empty responses are successes. Successes, inference failures, validation failures and unprocessed samples must add up to the scope total. Partial field success retains a separate usable object count.
+Open Analytics from run details. Support NER starts with 68 entities across 34 nonempty items. A 90% high cutoff matches two. Save hit IDs separately and restore the original filters, denominator, tab and cutoffs on return. The low cutoff only changes bins.
 
 
 详情内打开统计，旧结果层链接仍可用。检测看框、分类看答案、实体看跨度。转写按话轮统计前十二个热词、连续重复、中英混排、填充词与极短句。词频按出现次数，信号占比按话轮，名单按样本去重。超过 120 个有效字符提示检查切分。
@@ -16512,9 +16495,9 @@ Open active columns in the corresponding subset for filtering. Closing stays on 
 入口动作 / Entry action
 
 
-预标注跑完，算法工程师要拿这批预测和真值对照。按来源运行、版本、子集与目标字段选兼容算子。图像描述或实体抽取缺少适配时，不能改按检测计分。
+有评估执行权且能读冻结运行时，可从发布版 PRE-DOC-OCR-01 新建评估。沿用来源版本、子集、目标列和本批名单。不能写预测或重试；无适用算子时说明原因。
 
-After pre-labeling, an engineer wants to compare those predictions with ground truth. Pick a compatible evaluator by source run, version, subset and target field. Unsupported captioning or entity extraction must never fall back to detection scoring.
+With evaluation access and a readable frozen run, create an evaluation from published PRE-DOC-OCR-01. Retain version, subset, target field and batch membership. Do not write predictions or retry. Explain missing scorers.
 
 
 继承固定成员并分列本批、成功、可评价数量。发布版可按评估权限建报告，不要求写预测。
@@ -16791,43 +16774,52 @@ Mark unresolved digests for review. Preview similarity cannot establish identica
 
 - CUR-DUP · 按字段识别重复组并保留复核依据 / Group potential duplicates for review [口径联动 / Related behavior]：承接去重任务入口与参数 / Implements dedup execution contract
 
-### IMP-WRITE-MODE · 导入写入模式：新增样本 vs 仅补充标注 / Import Write Mode: Append Rows vs Annotations Only
+### IMP-WRITE-MODE · 第一步：选择目标子集和写入模式 / Step 1: choose the subset and write mode
 
 表单配置 / Form field
 
 
-原录音已经入库，这次只交了降噪音轨。导入人选按 ID 补字段，避免多建一条样本。另两种方式分别用于新增样本和只补标注，每次只选一种。
+导入人先确认可写草稿。新增样本可以新建子集；已有成员才可按 ID 补充字段或仅补充标注。
 
-The original recordings are already present. For cleaned audio, the importer backfills fields by ID to avoid duplicate samples. The other two mutually exclusive choices add new samples or supply annotations only.
+Choose a writable draft. Adding items can create a subset. Backfill and annotation returns require existing members.
 
 
-按 ID 补充字段只写入勾选列。原录音仍保存在 S3。
+本地、对象存储和 SQL 都支持补列。标注回件只收本地文件；检测框还要先选同一批次的交接清单。
 
-Backfill updates only the selected columns. The original recording stays in S3.
+Backfill from a local file, object storage or SQL. Annotation returns require local files; boxes also require a matching handoff.
+
+
+第二步只读显示模式、版本和子集。返回可继续使用原输入，确认变更来源、目标或模式后才清空。
+
+Step 2 shows the mode, version and subset. Going back keeps the input until a source, target or mode change is confirmed.
 
 **关联需求 / Related requirements**
 
-- IMP-APPEND-POLICY · 按原样本编号补文件和标注 / Match files and annotations to the original sample IDs [触发目标 / Opens]：选择仅补充标注时展开 3 冲突策略 / Reveals 3 conflict policies in Annotations Only mode
-- IMP-ORGANIZE-01 · Step 2 确认预览与导入工作区 / Step 2 Preview & Import workspace [口径联动 / Related behavior]：隶属导入第 2 步核心配置 / Part of Import Step 2
+- IMP-APPEND-POLICY · 把回件写入新标注列 / Write returns to a new annotation column [口径联动 / Related behavior]：回件如何保留原列 / Keep original annotations
+- IMP-MAPCOL-01 · 按 ID 补充字段 / Backfill columns by ID [口径联动 / Related behavior]：按 ID 补空值 / Fill empty fields by ID
 
-### IMP-APPEND-POLICY · 按原样本编号补文件和标注 / Match files and annotations to the original sample IDs
+### IMP-APPEND-POLICY · 把回件写入新标注列 / Write returns to a new annotation column
 
 核心业务流 / Workflow
 
 
-回件里同时有 001 和 1。导入人按样本 ID 原文匹配，能把新音轨分别补到两条记录上。
+复核人先选目标标注字段。分类值须符合字段定义。检测框需核对空间、数据集、草稿修订、子集、目标和批次；框用归一化的 [x,y,宽,高]。
 
-A return delivery contains both 001 and 1. Literal sample ID matching lets the importer attach each new track to its own record.
+Choose the target annotation field. Validate classification values against its definition. For boxes, verify workspace, dataset, draft revision, subset, target and handoff. Use normalized [x,y,width,height].
 
 
-非空文件不能覆盖。为新音轨另选一列；原件、预测、真值和划分保留。
+缺件只显示缺失 ID，收齐再写新列，保留原列和划分。无批次号的旧文件须唯一匹配并经人工确认。
 
-Select a new column if the audio slot is occupied. Keep originals, predictions, ground truth and splits intact.
+Preview missing IDs and submit a complete batch. Keep the original column and splits. Legacy files without a batch ID require a unique match and explicit confirmation.
+
+
+逐条核对图和框，批准后继续下一条。批次全部批准后才可绑定真值；两条回件不代表整个子集都已复核。
+
+Review each image and its boxes. Approval advances to the next pending item. Bind truth only after the batch is approved; two returns do not certify the whole subset.
 
 **关联需求 / Related requirements**
 
-- IMP-WRITE-MODE · 导入写入模式：新增样本 vs 仅补充标注 / Import Write Mode: Append Rows vs Annotations Only [上游数据 / Data source]：由仅补充标注模式激活 / Activated by Annotations-Only mode
-- IMP-COMMIT-01 · 按已核对的范围提交导入 / Submit a reviewed import batch [口径联动 / Related behavior]：写入结果计入导入事务回执 / Recorded in commit receipt
+- HX-MEDIA · 决定是否打包可读媒体原件 / Choose whether to include readable media [口径联动 / Related behavior]：从外发包取得模板 / Get the template from the handoff package
 
 ### IMP-MISSING-REF · 缺失媒体引用处理策略（必填阻断 / 留空跳过） / Missing Media Reference Policy (Block vs Skip)
 
@@ -16852,18 +16844,18 @@ Apply the chosen null or skip policy to optional references and report separate 
 表单配置 / Form field
 
 
-标注绑定具体资源列，再指明真值或预测用途。多机位不能按图像类型自动套用同一层。
+在第一步选择回件对应的标注字段，不按子集中其他字段猜测回件类型。
 
-Bind annotations to one resource field and declare reference or prediction. Never reuse a layer across cameras by media type.
+Choose the annotation field in step 1. Other fields in the subset do not determine the return type.
 
 
-目标缺失、类别不明确时保留待确认，不让未核对的预测进入真值分母。
+检测框匹配该字段的交接清单。分类回件展示允许值。
 
-Hold missing targets or unclear classes for review. Exclude unconfirmed predictions from reference counts.
+Match boxes to that field’s handoff. Classification examples show allowed values.
 
 **关联需求 / Related requirements**
 
-- IMP-APPEND-POLICY · 按原样本编号补文件和标注 / Match files and annotations to the original sample IDs [口径联动 / Related behavior]：配合冲突策略决定目标列写入行为 / Works with conflict policy on target writes
+- IMP-APPEND-POLICY · 把回件写入新标注列 / Write returns to a new annotation column [口径联动 / Related behavior]：按目标字段校验回件 / Validate the chosen field
 
 ### PRE-OPENVOCAB-01 · 开放词表：按本体类别指定提示词 / Open vocabulary: one prompt per ontology class
 
@@ -17249,14 +17241,14 @@ Thresholds affect highlights, never saved reports. Separate missing replies from
 核心业务流 / Workflow
 
 
-车辆在相邻两帧里像是跳了一段。复核人按场景内的有效时间顺序回放，沿同一轨迹 ID 连起历史位置查看。
+按左右键或点时间轴切步，不离开当前驾驶样本。没有连续原件时标明模拟回放。
 
-A vehicle seems to jump between frames. The reviewer replays the scene in valid timestamp order and follows past positions linked by track ID.
+Use arrows or the timeline to change steps within the driving sample. Playback is marked simulated when consecutive originals are unavailable.
 
 
-只有单帧时只看静态几何。时间断裂处分段，不外推运动。
+点云不可读时隐藏点云控制，单独保留有权限的相机。
 
-Show static geometry for one frame. Break trails at time gaps without extrapolation.
+Hide point cloud controls when unavailable. Keep permitted camera views accessible.
 
 **关联需求 / Related requirements**
 
@@ -18035,9 +18027,9 @@ A resumed run keeps its ID. Check the attempt number beside its state.
 An evaluation shows missed pedestrians in the distance. With a usable subset configuration, the engineer can start a training plan from that problem.
 
 
-草稿允许检查。要发起运行，需选择有权使用的发布版本和算力。
+每次新建都有独立编号和时间，清空旧目标、证据、核对结果和撤销记录。草稿可以检查；提交时复核发布版、执行权与算力。
 
-Drafts support checks. Launch requires access to a release and compute.
+Each new run gets a fresh ID and time. Clear goals, evidence, review and undo state. Drafts support checks; recheck release, run access and compute at submission.
 
 **关联需求 / Related requirements**
 
@@ -18050,14 +18042,14 @@ Drafts support checks. Launch requires access to a release and compute.
 入口动作 / Entry action
 
 
-单份报告只能说明本次错误。要判断退化，先确定比较顺序和切片。
+从单报进入时沿用报告的数据集、版本和子集。道路 002 带入 109 条待复核样本。没有等价名单时标明未附错例，不填零。
 
-One report shows errors. Regression requires an ordered pair and a slice.
+Use the report dataset, version and subset. Road 002 carries 109 items for review. If no equivalent list exists, show that no examples are attached rather than counting zero.
 
 
-没有可读错例时只带入目标。发现的测试错例留作诊断，不能加入训练名单。
+将道路 002 与 001 按此顺序比较，阴天切片只带两条退化证据。返回时恢复原报告或有序对比和切片。测试错例仅作诊断，不能混入训练。无权读取、无法拟合或没有执行权时说明原因。
 
-Without readable failures only the goal travels. Test failures remain diagnostic evidence.
+Compare Road 002 against 001. The overcast slice carries just its two regressions. Return to the original report or ordered comparison and slice. Test failures are diagnostic only. Explain missing read or run access and unsupported tasks.
 
 **关联需求 / Related requirements**
 
@@ -18073,9 +18065,9 @@ Without readable failures only the goal travels. Test failures remain diagnostic
 > 关联核心业务流程图：`FLOW-13-TRAIN-LOOP` · 图 13 · 从短板到训练验收 / Fig 13 · Train against a measured gap
 
 
-例如写“减少阴天误检”，再说明有哪些表现不能变差。
+任务明确时目标选填，也可带入评估中的薄弱项。
 
-For example, ask for fewer false alarms on cloudy days and name what must hold steady.
+Goals are optional for a known task. You can start from an evaluation gap.
 
 
 “提高精度”可能指精确率，也可能指平均精度。选定口径后再生成配置。
@@ -18108,65 +18100,26 @@ A better primary score can still violate the limit. Check both results.
 - TRN-GATE · 判断模型是否达标 / Assess the candidate [触发目标 / Opens]：判断是否越界 / Check limits
 - TRN-LOOP · 从问题到候选模型 / From a problem to a candidate [口径联动 / Related behavior]：定位验收环节 / Locate evaluation
 
-### TRN-SLO · 推理速度目标 / Inference latency target
-
-表单配置 / Form field
-
-
-记录卡型、每批请求数、并发量和 P95 上限。
-
-Specify GPU, batch size, concurrency and a P95 limit.
-
-
-并发 4 下的 54 毫秒不能证明并发 1 的目标已达成。严格小于也不含等于。
-
-A 54 ms result at concurrency four cannot certify concurrency one. A strict limit excludes equality.
-
-**关联需求 / Related requirements**
-
-- BYOC-ROUTE · 选择运行位置 / Choose compute [上游数据 / Data source]：确认目标卡型 / Identify GPU
-- DEP-BENCH · 核对压测负载 / Benchmark workload [触发目标 / Opens]：检查并发量 / Verify concurrency
-- DEP-DELIVER · 选择线上或离线交付 / Choose hosting or offline delivery [口径联动 / Related behavior]：决定是否重测 / Decide on retest
-
 ### TRN-COMPILE · 生成训练配置 / Generate configuration
 
 入口动作 / Entry action
 
-
-工程师写下要改善的错题后，可以按任务规则生成一份配置，检查目标对应哪批样本、准备怎么跑。
-
-After describing the errors to address, the engineer can generate a configuration from task rules and check its objective, sample scope and run parameters.
+> 关联核心业务流程图：`FLOW-13-TRAIN-LOOP` · 图 13 · 从短板到训练验收 / Fig 13 · Train against a measured gap
 
 
-目标为空或指标有歧义时停在输入处，不会沿用上次的配置提交。
+系统用任务规则整理目标、样本范围和运行参数。
 
-An empty goal or ambiguous metric blocks submission of a previous configuration.
+Task rules combine the goal, sample scope and runtime settings.
+
+
+目标留空沿用任务默认配置；指标有歧义时先选定一个指标。
+
+Leave the goal blank to use task defaults. Resolve ambiguous wording by selecting a metric.
 
 **关联需求 / Related requirements**
 
 - TRN-GOAL · 描述期望的变化 / Describe the change [上游数据 / Data source]：补充目标信息 / Clarify intent
-- TRN-ADOPT · 核对生成结果 / Review generated settings [触发目标 / Opens]：复核生成结果 / Review output
 - TRN-LOOP · 从问题到候选模型 / From a problem to a candidate [口径联动 / Related behavior]：对照提交内容 / Compare submission
-
-### TRN-ADOPT · 核对生成结果 / Review generated settings
-
-入口动作 / Entry action
-
-
-对照目标检查主指标、允许退化量和推理延迟。
-
-Compare the metric, regression tolerance and latency with your goal.
-
-
-调整输入后，旧摘要不再可提交。再次生成时修订号增加。
-
-Editing invalidates the summary. Generating again increments the revision.
-
-**关联需求 / Related requirements**
-
-- TRN-COMPILE · 生成训练配置 / Generate configuration [上游数据 / Data source]：查生成条件 / Inspect generation
-- TRN-EDIT · 修改运行参数 / Edit run settings [触发目标 / Opens]：调整不合适的值 / Adjust values
-- TRN-LOOP · 从问题到候选模型 / From a problem to a candidate [口径联动 / Related behavior]：核对最终修订 / Verify revision
 
 ### TRN-EDIT · 修改运行参数 / Edit run settings
 
@@ -18184,7 +18137,6 @@ Submission checks the revision. Reload changes from another window first.
 
 **关联需求 / Related requirements**
 
-- TRN-ADOPT · 核对生成结果 / Review generated settings [上游数据 / Data source]：确认采用哪个版本 / Confirm revision
 - TRN-CHECK · 查看数据检查结果 / Data checks [触发目标 / Opens]：重查数据约束 / Recheck data
 - TRN-LOOP · 从问题到候选模型 / From a problem to a candidate [口径联动 / Related behavior]：追溯运行参数 / Trace settings
 
@@ -18240,9 +18192,14 @@ An empty box list can mean a missed label. Retain only confirmed negatives.
 Samples have predictions but training lacks supervision. The engineer checks inputs, supervision fields and required splits to locate the gap. Predictions cannot substitute for ground truth.
 
 
-语料不创建训练运行。可选 JSONL、Parquet；有写入器时可选 .lance。无导出权限请联系管理员。
+无监督数据可先交付 JSONL 或 Parquet 清单；访问原件需单独授权。
 
-A corpus creates no training run. Choose JSONL, Parquet or .lance when a writer is available. Ask the administrator for export access.
+Unlabeled data can be delivered as JSONL or Parquet. Reading originals requires separate access.
+
+
+训练、验证、测试均需可读、有监督且跨划分去重。检查长音频对齐、图文证据页和检索引用；证据缺失或剔除后必需划分为空时禁止提交。
+
+Check readability, labels and overlap across all splits. Verify long audio alignment, visual evidence pages and retrieval citations. Missing evidence or an empty required split after exclusions blocks submission.
 
 **关联需求 / Related requirements**
 
@@ -18789,7 +18746,6 @@ Rebuild separately and compare results. Keep the old index active until cutover 
 **关联需求 / Related requirements**
 
 - RAG-MEASURE · 命中率与首次命中位置 / Recall and first hit [上游数据 / Data source]：查看回归结果 / Read regression scores
-- DEP-LIVE · 逐步发布线上服务 / Roll out a hosted model [触发目标 / Opens]：核实线上版本 / Check live version
 - RAG-FLOW · 从漏召回到检索更新 / Improve retrieval [口径联动 / Related behavior]：追踪索引变更 / Trace index change
 
 ### TRN-OPT · 调整优化参数 / Optimization settings
@@ -18857,6 +18813,8 @@ From 80% to below 100%, require trial evidence. Unknown or exhausted capacity bl
 ### TRN-FIX · 降低显存占用 / Reduce memory use
 
 入口动作 / Entry action
+
+> 关联核心业务流程图：`FLOW-13-TRAIN-LOOP` · 图 13 · 从短板到训练验收 / Fig 13 · Train against a measured gap
 
 
 先减小每卡批量，也可以重算部分中间结果来换取空间。
@@ -18966,9 +18924,9 @@ The last step may not be best. Inspect saved checkpoints before selecting weight
 To free a device temporarily, the operator requests a progress save during training. The status stays Pausing until the save finishes.
 
 
-保存失败时要查存储权限和余量，不能用残缺文件继续。
+等待当前请求、尝试和运行代次的完整检查点。迟到的训练指标不恢复运行；没有回执时保持暂停中。
 
-If saving fails, check storage access and space. Partial files cannot resume a run.
+Wait for a complete checkpoint matching this request, attempt and generation. Late metrics cannot resume training. With no receipt the pause remains pending.
 
 **关联需求 / Related requirements**
 
@@ -19006,9 +18964,9 @@ The new attempt keeps the ID and costs. Late metrics from prior attempts are ign
 A wrong data version prompts the operator to cancel. The device may still be releasing resources, so its capacity cannot be assumed available immediately.
 
 
-收到释放回执再显示已取消。终态任务不能通过继续按钮重启。
+本地排队且还未取得资源的任务可直接撤单。已分配资源时，只有当前取消请求对应的释放回执才能结束任务，迟到的指标不能恢复运行。
 
-Show cancellation after release confirmation. A terminal run cannot resume.
+Withdraw an unallocated local queue entry immediately. Once allocated, require a release receipt for this cancellation and allocation. Late metrics never restart the run.
 
 **关联需求 / Related requirements**
 
@@ -19105,9 +19063,9 @@ Passing still requires approval. A completion timestamp is not an approval recor
 > 关联核心业务流程图：`FLOW-13-TRAIN-LOOP` · 图 13 · 从短板到训练验收 / Fig 13 · Train against a measured gap
 
 
-评估里夜间漏检偏多，算法组想据此训练一个候选模型。选定数据版本，写清问题，核对训练名单和显存需求，再确认在哪跑、预算够不够。
+选择已发布版本和子集，核对可用样本、排除原因、主指标和预计显存。
 
-Nighttime misses prompt a candidate training run. The team selects the data version, describes the problem, checks membership and GPU memory, then confirms the execution location and budget.
+Check eligible items, exclusions, metric and estimated memory for a published subset.
 
 
 运行结束后按产物编号找独立报告。只有训练曲线时，暂不能判断能否交付。
@@ -19122,7 +19080,6 @@ Find the independent report by artifact ID. Training curves alone cannot establi
 - TRN-CHECK · 查看数据检查结果 / Data checks [触发目标 / Opens]：排查数据问题 / Inspect data
 - TRN-VRAM · 预计显存峰值 / Estimate peak memory [触发目标 / Opens]：估算峰值 / Estimate peak
 - TRN-EVAL · 查看独立评估 / Independent evaluation [触发目标 / Opens]：看独立结果 / Read evaluation
-- DEP-DELIVER · 选择线上或离线交付 / Choose hosting or offline delivery [触发目标 / Opens]：选择交付路径 / Choose delivery path
 
 ### TRN-BOOK · 从评估回到训练 / From evaluation to training
 
@@ -19239,7 +19196,6 @@ Check coverage and rank after training. Confirm index rebuild and cutover separa
 - RAG-LOSS · 召回与重排 / Retrieval and reranking [触发目标 / Opens]：选训练目标 / Set objective
 - RAG-MEASURE · 命中率与首次命中位置 / Recall and first hit [触发目标 / Opens]：复测命中 / Retest coverage
 - RAG-SWITCH · 切换检索版本 / Switch retrieval versions [触发目标 / Opens]：确认索引版本 / Check index
-- DEP-DELIVER · 选择线上或离线交付 / Choose hosting or offline delivery [触发目标 / Opens]：安排发布 / Plan release
 
 ### TRN-RECOVER · 中断后继续训练 / Recover interrupted training
 
@@ -19266,11 +19222,9 @@ An eligible resume increments the attempt on the same run. Terminal runs remain 
 - TRN-JOB · 关联任务记录 / Related job [触发目标 / Opens]：核对尝试编号 / Check attempt
 - TRN-LIVE · 查看训练进度 / Run progress [触发目标 / Opens]：观察恢复后进度 / Track resumed progress
 
-### MC-SRC · 原件留在对象桶与版本锁定 / Source objects & revision pinning
+### MC-SRC · 检查原件与授权 / Check file access
 
-表单配置 / Form field
-
-> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+入口动作 / Entry action
 
 
 同一帧的图像和点云可以分开存放。
@@ -19284,218 +19238,90 @@ Each file needs its own version and access check. Clear the point count and proj
 
 **关联需求 / Related requirements**
 
-- IMP-PAIR-01 · 顶栏单行配置与统一表/清单/协议引擎 / Single-row top bar & unified table/manifest/protocol engine [上游数据 / Data source]：承接两步导入登记的原件位置与授权修订。 / Inherits source locations and grant revisions from two-step import.
-- MC-SEEK · 导入旁路探针与字节定位 / Stage 1P probe & byte-range seek [触发目标 / Opens]：在锁定原件版本后执行头尾字节定位探针。 / Runs bounded Range probing after source revision is pinned.
-- MC-QRY · 搜索样本和片段 / Search samples and moments [口径联动 / Related behavior]：为全链路多模态检索与回放提供不可变原件身份。 / Provides immutable source identity across retrieval and playback.
+- BRW-INFO-04 · 追溯样本来源与版本成员关系 / Trace sample origin and version membership [触发目标 / Opens]：检查缺失文件。 / Inspect missing files.
 
-### MC-SEEK · 导入旁路探针与字节定位 / Stage 1P probe & byte-range seek
+### MC-VIDEO · 定位视频帧 / Locate a video frame
 
 入口动作 / Entry action
 
-> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+
+查看命中帧号和秒数。
+
+Read frame number and timestamp.
 
 
-复核人只想看长视频里的一小段。两步导入的自动识别不读二进制；只对获准的时序媒体另做限量头尾探测，核验 HTTP 206 和 Content-Range，解析 MP4 关键帧、MCAP 分块或音频定位表。选定的时间窗与解码所需的字节范围分开记录。
+打开所属样本。
 
-A reviewer wants one short clip from a long video. Automatic recognition during two-step import reads no binary data. Separate bounded head and tail probes on authorized timed media check HTTP 206 and Content-Range and parse MP4 keyframes, MCAP chunks or audio seek tables. Keep the time window separate from the byte range required for decoding.
-
-
-来源：Stage 1P 旁路探针与容器头部元信息；计算/判定：收到忽略 Range 的 200 响应立即中止大对象拉取，压缩归档内文件标为待解包；异常/回退：探针超预算转异步作业，单条坏媒体隔离不阻断整批导入。
-
-Source: Stage 1P sidecar probe and container headers. Rule: abort large downloads immediately on HTTP 200 ignoring Range and flag compressed archives as needs_staging. Fallback: over-budget probes move to async jobs and isolate corrupt files.
+Open the parent item.
 
 **关联需求 / Related requirements**
 
-- MC-SRC · 原件留在对象桶与版本锁定 / Source objects & revision pinning [上游数据 / Data source]：依赖已登记的原件版本与只读范围权限。 / Requires pinned source revisions and read-range grants.
-- MC-FALLBACK · 无定位表降级与代理估算 / No-seek fallback & proxy estimate [触发目标 / Opens]：当源端不支持 Range 或缺定位表时转入降级路径。 / Routes assets without valid seek maps to the fallback path.
-- MC-VIDEO · 视频切镜抽帧与裁片动作窗 / Video keyframes, crops & action clips [触发目标 / Opens]：向视频、点云与音频切分提供已校验的定位侧表。 / Supplies verified seek tables to video, scene and audio extractors.
+- MC-HIT · 查看片段位置 / Inspect moment location [触发目标 / Opens]：打开所属样本。 / Open the parent item.
 
-### MC-FALLBACK · 无定位表降级与代理估算 / No-seek fallback & proxy estimate
+### MC-SCENE · 核对同步帧 / Check synchronized frames
 
 入口动作 / Entry action
 
-> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+
+用同步时间核对点云所在帧。
+
+Use sync time to identify a scan.
 
 
-原桶不接受分段读取，或文件缺定位表，导入人仍能登记样本。复核人可分别查看 Range 和 Seek 状态，沿用时间码视图；如要生成轻量代理，须先获得授权并查看空间估算。
+失权时重新检查原件。
 
-When a bucket rejects range reads or a file lacks a seek table, the importer can still register it. Reviewers can check Range and Seek separately and keep the timecode view. Creating a lightweight proxy requires permission and a storage estimate first.
-
-
-来源：Stage 1P 探针失败回执与空间存储配额；计算/判定：无定位索引时不提供伪造的精确帧跳转，代理写入平台可写仓而非只读外桶；异常/回退：未获代理授权或配额不足时保留原件引用并禁止宣称可精确定位。
-
-Source: Stage 1P probe failure receipt and workspace storage quota. Rule: disable exact frame seek when unverified and store proxies only in writable platform storage. Fallback: keep metadata references without faking seek accuracy.
+Recheck access when needed.
 
 **关联需求 / Related requirements**
 
-- MC-SEEK · 导入旁路探针与字节定位 / Stage 1P probe & byte-range seek [上游数据 / Data source]：承接 Range 失败、长 GOP 或缺 Summary 的媒体项。 / Handles assets failing Range checks or missing container indexes.
-- MC-CACHE · 稀疏代表预览与可回收热缓存 / Sparse previews & rebuildable cache [口径联动 / Related behavior]：代理与预览均计入可回收缓存账目并注明重建成本。 / Tracks proxies and previews under reclaimable cache with rebuild cost.
-- JOB-DETAIL-01 · 任务详情抽屉 / Job details drawer [触发目标 / Opens]：在任务详情追踪单条媒体定位修复与代理生成日志。 / Tracks per-asset probe repair and proxy jobs in job details.
+- MC-SRC · 检查原件与授权 / Check file access [触发目标 / Opens]：失权时重新检查原件。 / Recheck access when needed.
 
-### MC-VIDEO · 视频切镜抽帧与裁片动作窗 / Video keyframes, crops & action clips
+### MC-AUDIO · 定位说话人 / Locate a speaker
 
-表单配置 / Form field
-
-> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+入口动作 / Entry action
 
 
-结合切镜检测、运动能量自适应抽帧与 1fps 保底提取候选帧，同时建立整帧向量、局部小目标裁片与 4 至 8 秒动作窗三层索引。点击 12:34.200 时从前一闭合关键帧解码到目标展示时刻，变帧率绝不按均速推算。
+同一录音可以有多个区间。
 
-Extract video candidates via scene cuts, motion energy and a 1fps floor, indexing full frames, small-object crops and 4 to 8 second action windows. Clicking 12:34.200 decodes from the prior access point to target PTS without VFR estimation.
+One recording may contain multiple intervals.
 
 
-来源：原片视频流、容器时基与关键帧偏移表；计算/判定：急刹等外源信号可触发满帧补采，小目标裁片独立召回防全局向量淹没；异常/回退：仅稀疏采样时标注采样间隔，无解码权或流损坏时退回获准预览。
+按说话人和轨道核对区间。
 
-Source: video stream, container timebase and GOP map. Rule: external triggers can request full-FPS bursts while object crops retrieve independently. Fallback: disclose sparse sampling intervals and fall back to permitted previews on decode errors.
+Compare intervals by speaker and track.
 
 **关联需求 / Related requirements**
 
-- MC-SEEK · 导入旁路探针与字节定位 / Stage 1P probe & byte-range seek [上游数据 / Data source]：读取容器时基与前序随机访问点字节偏移。 / Reads container timebases and prior random-access byte offsets.
-- MC-STORE · 三层混合湖仓与规模路由 / Three-tier lakehouse & scale routing [触发目标 / Opens]：将视频帧、裁片与动作窗写入片段湖仓。 / Persists video frames, crops and action clips into the MediaSpan lake.
-- MC-HIT · 查看片段位置 / Inspect moment location [口径联动 / Related behavior]：为卡片热区密度条与悬停扫帧提供精确时间锚。 / Feeds heat-strip markers and hover scrubbing on video hit cards.
+- MC-MERGE · 合并相邻片段 / Merge adjacent intervals [触发目标 / Opens]：按说话人和轨道核对区间。 / Compare intervals by speaker and track.
 
-### MC-SCENE · 3D 点云三信号联合场景对齐 / 3D point-cloud three-signal alignment
+### MC-STORE · 托管用量与配额 / Managed usage and quota
 
-表单配置 / Form field
-
-> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+入口动作 / Entry action
 
 
-以主激光雷达时刻为共同时间锚，联合同步环视相机与 BEV 视觉语义、自车急刹速度持续窗以及同一 3D 目标的距离和遮挡。相机滞后 18ms 会明确标出，超出 50ms 硬容差绝不强拼为同时发生。
+同一物理文件跨版本只计一次，未知大小单列。
 
-Anchor multi-sensor scenes to LiDAR time, joining surrounding-camera/BEV vision, ego sustained braking dynamics and same-object 3D distance/occlusion. Display an 18ms camera lag and reject joint evidence beyond the 50ms sync tolerance.
+Count a file once across versions. Report unknown sizes separately.
 
 
-来源：MCAP 分块索引、自车时序、3D 目标表与标定修订；计算/判定：同目标谓词要求同一实例同时满足类别、距离、遮挡与有效投影，禁止跨分钟拼接不同对象；异常/回退：缺标定仅分屏展示并禁用伪同步导出。
+外部引用不计入托管用量。
 
-Source: MCAP chunk index, ego ticks, object ticks and calibration revision. Rule: same-instance predicates require one object to satisfy class, distance, occlusion and valid projection. Fallback: uncalibrated frames open split-view only.
+Exclude external references.
 
 **关联需求 / Related requirements**
 
-- MC-SEEK · 导入旁路探针与字节定位 / Stage 1P probe & byte-range seek [上游数据 / Data source]：基于 MCAP 分块与标定修订读取同步帧字节段。 / Reads synced frame byte ranges from MCAP chunk maps and calibration.
-- MC-STORE · 三层混合湖仓与规模路由 / Three-tier lakehouse & scale routing [触发目标 / Opens]：把同步场景窗与三路特征写入多模态片段表。 / Writes aligned scenario windows and three-signal features to Tier 1.
-- MC-QRY · 搜索样本和片段 / Search samples and moments [口径联动 / Related behavior]：补齐点云检索方向并执行时钟同步与同目标过滤。 / Enables point-cloud retrieval with sync tolerance and same-object filters.
-
-### MC-AUDIO · 音频言语与声学双轨提取 / Dual-track speech & acoustic extraction
-
-表单配置 / Form field
-
-> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
-
-
-多声道分轨保留真实声道映射，在语音活动检测之前分叉出独立声学支路，避免静音中突发警笛或强噪被截断。内容轨支持专名精确短语与语义检索，声学轨保留信噪比、削波与重叠说话指标。
-
-Preserve original channels and fork the acoustic branch before VAD so sirens or bursts in silence are never dropped. The speech track serves exact phrase and semantic search while acoustics index SNR, clipping and speaker overlap.
-
-
-来源：分轨音频采样点、转写词句时间戳与声学特征模型；计算/判定：有词级对齐时高亮精确词窗，仅具整句时间戳时标明整句精度绝不伪造词边界；异常/回退：未知说话人不强行推定角色，失权只展示获准文本。
-
-Source: per-channel audio samples, ASR timestamps and acoustic models. Rule: highlight word spans only when aligned and label sentence-level timing honestly. Fallback: keep unknown speakers unassigned and hide revoked audio.
-
-**关联需求 / Related requirements**
-
-- MC-SEEK · 导入旁路探针与字节定位 / Stage 1P probe & byte-range seek [上游数据 / Data source]：读取 WAV 块对齐、FLAC 锚点或 Opus 预滚定位表。 / Uses WAV block alignment, FLAC seek tables or Opus preroll anchors.
-- MC-STORE · 三层混合湖仓与规模路由 / Three-tier lakehouse & scale routing [触发目标 / Opens]：分别存储言语转写与声学双轨片段特征。 / Stores dual-track speech and acoustic span features in Tier 1.
-- MC-HIT · 查看片段位置 / Inspect moment location [口径联动 / Related behavior]：驱动双轨波形高亮与 5 秒自动停止试听。 / Powers dual-track waveform highlights and 5-second auto-stop playback.
-
-### MC-STORE · 三层混合湖仓与规模路由 / Three-tier lakehouse & scale routing
-
-表单配置 / Form field
-
-> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
-
-
-默认写入位置只决定新文件写到哪里。
-
-The default write target determines where new files go.
-
-
-六张图、点云和标定共八个文件。前视字段与同名相机共用一个槽位。
-
-Six images, one scan and one calibration make eight files. The front image and its camera alias share a slot.
-
-**关联需求 / Related requirements**
-
-- VEC-PLAN · 核对哪些向量可复用、哪些要新建 / Inspect vector reuse and new work [口径联动 / Related behavior]：扩展既有向量规划为片段级多轨湖仓布局。 / Extends vector build planning to span-level multimodal lakehouse storage.
-- MC-CACHE · 稀疏代表预览与可回收热缓存 / Sparse previews & rebuildable cache [触发目标 / Opens]：将稀疏代表预览与定位表关联至片段目录。 / Links sparse representative previews and seek catalogs to spans.
-- MC-SERVE · 原子代次路由与副本漂移拦截 / Atomic generation routing & drift guard [触发目标 / Opens]：通过变更流将已校验快照投影至可选在线加速层。 / Projects committed snapshots to optional online serving replicas.
-
-### MC-CACHE · 稀疏代表预览与可回收热缓存 / Sparse previews & rebuildable cache
-
-指标与展示 / Metric
-
-> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
-
-
-预览可重建，清除预览不会删除原件。
-
-Previews can be rebuilt. Clearing them keeps the originals.
-
-
-清除成功才扣除缓存字节。撤权后停止读取，保留原件上次核验的大小。
-
-Deduct bytes only after successful removal. Revocation stops reads and preserves the last verified original size.
-
-**关联需求 / Related requirements**
-
-- MC-STORE · 三层混合湖仓与规模路由 / Three-tier lakehouse & scale routing [上游数据 / Data source]：从片段目录读取代表帧句柄与定位偏移。 / Reads representative preview handles and seek offsets from Tier 1.
-- MC-COVER · 增量索引覆盖度与缺口透明披露 / Incremental coverage & gap disclosure [触发目标 / Opens]：向可搜水位面板区分索引覆盖与缓存命中状态。 / Separates index readiness from preview cache hits in coverage status.
-- SET-USAGE-KPI-01 · 云端版资源用量只读指标卡（BYOK 零点卡） / Cloud SaaS Read-Only Usage KPI Cards (Zero-Credit BYOK) [口径联动 / Related behavior]：在空间用量明细中单列可回收预览缓存与重建成本。 / Reports reclaimable preview cache and rebuild cost in workspace usage.
-
-### MC-COVER · 增量索引覆盖度与缺口透明披露 / Incremental coverage & gap disclosure
-
-指标与展示 / Metric
-
-> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
-
-
-按内容摘要与提取器修订增量复用存量特征，千万级存量新增八万只编码八万。浏览页顶部仅在有缺口时克制展示覆盖度，如已覆盖 78% 且已完成部分立即可搜，点击可查排队、失败与过期明细并仅补缺口。
-
-Reuse existing embeddings strictly by content digest and extractor revision so 80k additions over 10M spans encode only 80k. Browse shows a compact coverage bar only when incomplete, letting users search ready portions and inspect gaps.
-
-
-来源：索引任务水位与各轨计划采样分母；计算/判定：区分已处理采样点与原始总帧数，联合硬条件展示可对齐交集，分母未知不报百分比；异常/回退：补建完成后提示刷新，绝不篡改已冻结的固定名单。
-
-Source: indexing watermarks and per-track planned denominators. Rule: distinguish processed samples from raw frames and report aligned intersections for joint filters. Fallback: prompt refresh on completion without mutating frozen views.
-
-**关联需求 / Related requirements**
-
-- MC-STORE · 三层混合湖仓与规模路由 / Three-tier lakehouse & scale routing [上游数据 / Data source]：读取最新已提交代次的各轨覆盖分母。 / Reads per-track coverage denominators from committed generations.
-- MC-QRY · 搜索样本和片段 / Search samples and moments [触发目标 / Opens]：把当前可搜覆盖与采样精度透传到混合检索诊断。 / Exposes ready coverage and sampling precision to hybrid search diagnostics.
-- JOB-DETAIL-01 · 任务详情抽屉 / Job details drawer [触发目标 / Opens]：点击查看缺口可跳转对应索引作业与单条失败项。 / Links coverage gaps directly to indexing jobs and failed items.
-
-### MC-SERVE · 原子代次路由与副本漂移拦截 / Atomic generation routing & drift guard
-
-表单配置 / Form field
-
-> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
-
-
-在线加速副本（2A 分布式或 2B 列库加向量库）全部在影子代次完成构建与对账后，由查询网关按完整代次键 G 一次原子切流。若列库在 G42 而向量库仍在 G41，网关立即拦截漂移，回退同版本已校验代次或报构建中。
-
-Online serving replicas (2A distributed or 2B column plus vector stores) build and reconcile in shadow generations before atomic gateway switching on key G. If column hits G42 while vectors stay at G41, the gateway blocks drift and falls back within the same version.
-
-
-来源：网关路由表、代次键 G 与各分片对账水位；计算/判定：同一次请求锁定单一 G 与权限水位，严禁偷偷回退到上个数据版本；异常/回退：撤权即时拒绝旧游标与缓存，对账失配隔离分片并重放变更流。
-
-Source: gateway routing table, key G and shard reconciliation watermarks. Rule: pin one G and ACL epoch per request and never silently query an older dataset version. Fallback: revoke cursors immediately on ACL loss and replay drifting shards.
-
-**关联需求 / Related requirements**
-
-- MC-STORE · 三层混合湖仓与规模路由 / Three-tier lakehouse & scale routing [上游数据 / Data source]：从 Tier 1 单点提交变更流消费阴影构建增量。 / Consumes single-source Tier 1 outbox changefeeds for shadow builds.
-- MC-RANK · 核对片段顺序 / Check moment order [触发目标 / Opens]：在代次校验通过后为多路召回提供过滤与向量引擎。 / Serves verified filtered vector and facet replicas to multi-track recall.
-- JOB-DETAIL-01 · 任务详情抽屉 / Job details drawer [口径联动 / Related behavior]：在全局任务监控展示在线副本同步进度与漂移告警。 / Surfaces index_sync progress and drift alerts in Global Jobs.
+- SET-USAGE-KPI-01 · 云端版资源用量只读指标卡（BYOK 零点卡） / Cloud SaaS Read-Only Usage KPI Cards (Zero-Credit BYOK) [触发目标 / Opens]：外部引用不计入托管用量。 / Exclude external references.
 
 ### MC-QRY · 搜索样本和片段 / Search samples and moments
 
-核心业务流 / Workflow
+入口动作 / Entry action
 
-> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 定位并交付片段 / Fig 15 · Find and share moments
 
 
-策展人要找视频里车辆突然并线的片段，在数据浏览的同一个搜索框检索。多段命中可能来自一条视频，摘要按父样本计数。
+在数据浏览页用同一搜索框查找样本。摘要按父样本计数。
 
-A curator searches for sudden lane changes in the Browse search box. Several matching clips may come from one video, so the summary counts parent samples.
+Search from the main browse field. The summary counts parent rows.
 
 
 当前授权范围有匹配片段时再显示段数。展开片段命中可查归属样本和位置。
@@ -19504,15 +19330,11 @@ Only matching moments in scope add a count. Expand Moments to inspect parents an
 
 **关联需求 / Related requirements**
 
-- MC-COVER · 增量索引覆盖度与缺口透明披露 / Incremental coverage & gap disclosure [上游数据 / Data source]：查询前读取各轨索引就绪率与采样精度提示。 / Checks per-track index coverage and sampling precision before execution.
-- MC-RANK · 核对片段顺序 / Check moment order [触发目标 / Opens]：将受权范围与组合条件送入多路召回与精排。 / Dispatches scoped predicates and blend weights to multi-track retrieval.
-- MC-SLICE · 保存片段名单 / Save selected moments [口径联动 / Related behavior]：命中结果可直接进入非破坏固定名单与切片入集。 / Feeds curated hits directly into fixed views and slice-to-subset flows.
+- MC-HIT · 查看片段位置 / Inspect moment location [触发目标 / Opens]：核对位置。 / Inspect positions.
 
 ### MC-RANK · 核对片段顺序 / Check moment order
 
-指标与展示 / Metric
-
-> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+入口动作 / Entry action
 
 
 片段来自当前筛选命中的父记录，按结果顺序列出。
@@ -19526,37 +19348,31 @@ Empty results hide evidence. Text and still images never inherit moments from an
 
 **关联需求 / Related requirements**
 
-- MC-QRY · 搜索样本和片段 / Search samples and moments [上游数据 / Data source]：接收已鉴权的硬条件、正负参考与通道权重。 / Receives authorized hard filters, positive/negative refs and track weights.
-- MC-SERVE · 原子代次路由与副本漂移拦截 / Atomic generation routing & drift guard [上游数据 / Data source]：按固定代次路由至嵌入式或分布式在线检索层。 / Routes queries to embedded or distributed serving engines at pinned G.
-- MC-MERGE · 时间轴邻帧合并与重叠抑制 / Temporal merge & overlap NMS [触发目标 / Opens]：将原子命中分数与证据交付时间轴邻帧合并。 / Passes scored atomic hits and evidence into temporal merging.
+- MC-HIT · 查看片段位置 / Inspect moment location [触发目标 / Opens]：检查证据。 / Inspect evidence.
 
-### MC-MERGE · 时间轴邻帧合并与重叠抑制 / Temporal merge & overlap NMS
+### MC-MERGE · 合并相邻片段 / Merge adjacent intervals
 
-筛选与视图 / Filter or view
-
-> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+入口动作 / Entry action
 
 
-将同一父源、同轨、同说话人的连续命中按设定间隔聚合为可读事件，例如 47 个连续 10Hz 命中帧自动合成 1 个事件并标峰帧 #143。绝不跨硬切镜或不同说话人合并，事件间空隙不计入实际证据时长。
+同一原件、修订、说话人与声道的相邻片段，间隔不超过两秒时可以合并。
 
-Merge adjacent hits from the same parent, track and speaker within a configurable gap—turning 47 consecutive 10Hz frames into 1 event peaking at #143. Never merge across hard cuts or different speakers, and exclude gaps from matched duration.
+Merge adjacent intervals up to two seconds apart on the same asset revision, speaker and channel.
 
 
-来源：排序后的原子命中列表与合并间隔配置；计算/判定：事件保留全部证据子区间、峰帧及贡献 ID，同实体重叠窗按 tIoU≥0.6 抑制，两名并行说话人同时保留；异常/回退：调整间隔仅重算分组不改原子命中，跨页边界不拆重。
+打开已保存的名单时按保存分组逐组复核原件与边界，不能用当前开关重排。
 
-Source: ranked atomic hits and merge-gap setting. Rule: keep all contributing span IDs and evidence intervals, run tIoU>=0.6 NMS per entity without suppressing distinct speakers. Fallback: changing gap regroups atomics without altering pagination consistency.
+Reopen saved groups in order. Verify their sources and boundaries independently of the current merge toggle.
 
 **关联需求 / Related requirements**
 
-- MC-RANK · 核对片段顺序 / Check moment order [上游数据 / Data source]：承接多路融合排序后的原子片段命中。 / Consumes RRF-ranked atomic span hits.
-- MC-HIT · 查看片段位置 / Inspect moment location [触发目标 / Opens]：将去重聚合后的可读事件交给三模态证据卡片展示。 / Delivers merged readable events to multimodal hit cards.
-- MC-PICK · 大规模去重离群复核与多样性抽样 / Near-dedup, outliers & k-Center sampling [口径联动 / Related behavior]：合并后的事件直接作为语义画布去重与抽样单元。 / Supplies merged events as the unit for canvas dedup and sampling.
+- MC-SLICE · 保存片段名单 / Save selected moments [触发目标 / Opens]：切换合并后重新勾选。 / Reselect after changing merge mode.
 
 ### MC-HIT · 查看片段位置 / Inspect moment location
 
 入口动作 / Entry action
 
-> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 定位并交付片段 / Fig 15 · Find and share moments
 
 
 展开后可见样本编号、录音起止时间、文档页码或同步帧。
@@ -19570,37 +19386,13 @@ Open the matching parent by ID. Stay in results if it is unavailable.
 
 **关联需求 / Related requirements**
 
-- MC-MERGE · 时间轴邻帧合并与重叠抑制 / Temporal merge & overlap NMS [上游数据 / Data source]：渲染聚合事件及其峰帧、子区间与 RRF 依据。 / Renders merged events with peak frames, sub-intervals and RRF reasons.
-- MC-PICK · 大规模去重离群复核与多样性抽样 / Near-dedup, outliers & k-Center sampling [触发目标 / Opens]：在复核证据后进入画布去重、离群核查与多样性抽样。 / Advances inspected hits into dedup, outlier review and diverse sampling.
-- MC-VIDEO · 视频切镜抽帧与裁片动作窗 / Video keyframes, crops & action clips [口径联动 / Related behavior]：点击视频热区按 GOP 精准解码至目标帧。 / Jumps from video heat strips to exact GOP-decoded target frames.
-
-### MC-PICK · 大规模去重离群复核与多样性抽样 / Near-dedup, outliers & k-Center sampling
-
-筛选与视图 / Filter or view
-
-> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
-
-
-在语义画布按片段粒度投影，支持余弦滑块实时折叠近重复（代表与成员双向验证防连锁误删）、在原始向量空间标出前 1% 离群供人工复核绝不自动删，并按 k-Center 贪心算法在保簇覆盖与锁定项下完成配额抽样。
-
-Project MediaSpans in Semantic Canvas with a live cosine near-duplicate slider using bidirectional representative checks to prevent chaining, flag top 1% original-space outliers for review without auto-deletion, and run k-Center sampling preserving locks and cluster coverage.
-
-
-来源：当前查询快照的全精度原始向量与簇分配；计算/判定：锁项超预算立即阻断，预算不足以覆盖全部簇时显式列出未覆盖簇，固定随机种子可重算复现；异常/回退：不同向量空间严禁混投，冻结名单在索引更新后成员不变。
-
-Source: original-space embeddings and cluster assignments for the query snapshot. Rule: block if locked items exceed budget, list uncovered clusters explicitly and keep deterministic seeds. Fallback: never mix incompatible vector spaces and freeze picks across reindexing.
-
-**关联需求 / Related requirements**
-
-- MC-HIT · 查看片段位置 / Inspect moment location [上游数据 / Data source]：承接用户在列表或画廊核查后的候选事件集。 / Receives curated event candidates after evidence inspection.
-- MC-SLICE · 保存片段名单 / Save selected moments [触发目标 / Opens]：将固定好的代表片段送入切片入集草稿或预标注。 / Sends frozen representative slices to draft subset or pre-labeling.
-- MC-REF · 导出片段引用清单 / Export moment references [触发目标 / Opens]：将同一冻结名单直接交付为零拷贝引用清单。 / Exports the same frozen selection directly as a zero-copy manifest.
+- MC-SLICE · 保存片段名单 / Save selected moments [触发目标 / Opens]：选择片段。 / Select moments.
 
 ### MC-SLICE · 保存片段名单 / Save selected moments
 
 入口动作 / Entry action
 
-> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 定位并交付片段 / Fig 15 · Find and share moments
 
 
 同一视频截出几段，策展人交接时既要交代选了哪些片段，也要报原视频数。名单保留各段和去重后的父样本编号。
@@ -19614,97 +19406,81 @@ Saving a list neither copies media nor moves holdout clips into training.
 
 **关联需求 / Related requirements**
 
-- MC-PICK · 大规模去重离群复核与多样性抽样 / Near-dedup, outliers & k-Center sampling [上游数据 / Data source]：消费固定名单或多样性抽样产出的代表片段。 / Consumes frozen lists or k-Center sampled representative slices.
-- MC-TRAIN · 检查同源样本 / Check related samples [触发目标 / Opens]：将入集切片推进预标注、防泄漏核验与版本发布。 / Advances sliced drafts into pre-labeling, anti-leakage checks and release.
-- MC-EXPORT · 模式 B 物理实体切片与音频归零 / Mode B physical slice export & 0.0s rebase [口径联动 / Related behavior]：抽屉提供一键改为实体文件导出的旁路入口。 / Offers an explicit side switch to export physical files instead.
+- MC-REF · 导出片段引用清单 / Export moment references [触发目标 / Opens]：下载所选引用。 / Download selected references.
 
 ### MC-REF · 导出片段引用清单 / Export moment references
 
 入口动作 / Entry action
 
-> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 定位并交付片段 / Fig 15 · Find and share moments
 
 
-清单只含文件引用。接收方无法读取原件时，请导出实体包。
+只导出勾选片段的 JSONL 和清单。引用保留父样本、资源修订和定位信息。
 
-A manifest contains references. Export a file bundle if the recipient cannot read the originals.
+Export selected JSONL references and a manifest with parent IDs, resource revisions and locations.
 
 
-先读 items，再按 entry_id 关联 files。JSONL、Parquet 和具备写入器时的 Lance 使用同一份名单。
+下载前再次核对来源。读取原件仍需相应存储权限。
 
-Read items first and join files by entry_id. JSONL, Parquet and Lance with a writer use the same membership.
+Recheck sources before download. Reading originals requires storage permission.
 
 **关联需求 / Related requirements**
 
-- MC-PICK · 大规模去重离群复核与多样性抽样 / Near-dedup, outliers & k-Center sampling [上游数据 / Data source]：直接读取已固定的片段名单而不改动子集成员。 / Reads the frozen slice list without mutating subset membership.
-- MC-RECEIPT · 策展作业监控与失败分片单独重试 / Curation jobs & failed-slice retry [触发目标 / Opens]：生成可校验成员回执并在文件中心按权限领取。 / Produces verifiable export receipts in the Files center.
-- HX-GENERATE · 生成数据包并核验交付 / Build and verify the package [口径联动 / Related behavior]：复用平台统一导出门禁、字段白名单与审计链路。 / Reuses platform export gates, allowlists and audit trails.
+- MC-SRC · 检查原件与授权 / Check file access [触发目标 / Opens]：复核原件版本。 / Verify file versions.
 
-### MC-EXPORT · 模式 B 物理实体切片与音频归零 / Mode B physical slice export & 0.0s rebase
+### MC-EXPORT · 交付整件文件 / Deliver whole files
 
 入口动作 / Entry action
 
-> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+
+缺少原件读权时，在允许复制的范围内交付整件 ZIP。
+
+With copy permission, send whole files to recipients without source access.
 
 
-接收方拿不到原件，交付人准备打实体包，先按来源区核对预计复制的字节数。跨区复制可能产生费用。
+缺件时不能报完整，只重试失败件。
 
-A recipient cannot access the originals. Before bundling files, the sender checks estimated bytes by source region because cross-region copies may incur charges.
-
-
-实体包缺件时只重试失败文件。全部原件通过校验后才能下载；禁出域时停止读取。
-
-Retry only missing files. Download after all originals pass verification. Block reads prohibited by residency policy.
+Never mark incomplete bundles complete. Retry failed files only.
 
 **关联需求 / Related requirements**
 
-- MC-PICK · 大规模去重离群复核与多样性抽样 / Near-dedup, outliers & k-Center sampling [上游数据 / Data source]：承接确认需独立物理交付的片段选区。 / Takes curated selections requiring standalone media files.
-- MC-RECEIPT · 策展作业监控与失败分片单独重试 / Curation jobs & failed-slice retry [触发目标 / Opens]：进入全局任务队列生成逐片映射表与失败重试回执。 / Submits slice_export jobs with mapping.jsonl and partial-retry receipts.
-- HX-GENERATE · 生成数据包并核验交付 / Build and verify the package [口径联动 / Related behavior]：与平台导出禁令与文件中心生命周期策略保持一致。 / Follows global forbidExport and export file retention policies.
+- MC-SRC · 检查原件与授权 / Check file access [触发目标 / Opens]：缺件时不能报完整，只重试失败件。 / Never mark incomplete bundles complete. Retry failed files only.
 
-### MC-RECEIPT · 策展作业监控与失败分片单独重试 / Curation jobs & failed-slice retry
+### MC-FILE · 引用清单或原文件 / References or originals
 
-指标与展示 / Metric
-
-> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+入口动作 / Entry action
 
 
-部分片段处理失败，交付人可先下载校验通过的产物和映射表，只关联重试失败片段，保留原任务编号及审计记录。全局监控收录媒体探针、片段提取、特征索引、副本同步和实体切片五类作业。
+JSONL 和 Parquet 用 entry_id 关联 items 与 files，按 field_id、element_id 和 ordinal 还原顺序。
 
-If some clips fail, the sender can download verified outputs and mappings and start a linked retry for failed clips only, preserving the original job ID and audit trail. Global monitoring covers media probes, span extraction, feature indexing, replica sync and physical slicing.
+Join items and files by entry_id in JSONL or Parquet. Restore order by field_id, element_id and ordinal.
 
 
-来源：全局任务尝试流与导出映射回执；计算/判定：按资产与轨道展示计划、完成、复用与失败数及单条错误码，取消操作释放预留配额并保留已校验分片；异常/回退：损坏源需换源重验，授权过期须恢复权限后再试。
+接收人无原件读权时核对复制许可。
 
-Source: global job attempts and export mapping receipts. Rule: track planned, done, reused and failed counts per asset/track; cancel releases reservations while keeping verified shards. Fallback: corrupt media needs source replacement and expired grants need re-auth.
+Check copy permission if recipients lack source access.
 
 **关联需求 / Related requirements**
 
-- MC-REF · 导出片段引用清单 / Export moment references [上游数据 / Data source]：追踪异步零拷贝清单任务的执行与下载回执。 / Tracks async zero-copy manifest generation and download receipts.
-- MC-EXPORT · 模式 B 物理实体切片与音频归零 / Mode B physical slice export & 0.0s rebase [上游数据 / Data source]：承接物理切片作业的逐片成功状态与失败清单。 / Tracks per-slice completion and failure lists for Mode B exports.
-- JOB-DETAIL-01 · 任务详情抽屉 / Job details drawer [触发目标 / Opens]：复用全局任务详情抽屉查看单条失败原因与重试入口。 / Reuses the Global Jobs detail drawer for per-item diagnostics and retry.
+- MC-EXPORT · 交付整件文件 / Deliver whole files [触发目标 / Opens]：接收人无原件读权时核对复制许可。 / Check copy permission if recipients lack source access.
 
 ### MC-TRAIN · 检查同源样本 / Check related samples
 
-核心业务流 / Workflow
-
-> 关联核心业务流程图：`FLOW-15-MULTIMODAL-CURATION` · 图 15 · 平台数据存储与多模态策展全景架构图 / Fig 15 · Platform storage and multimodal curation
+入口动作 / Entry action
 
 
-图文对没有监督标签，训练负责人可把预训练语料导出给外部集群。内置微调只接收监督数据。
+切片与父记录要一起检查划分用途，避免一份录音同时参与训练和测试。
 
-For unlabeled image-caption pairs, the training lead can export the pretraining corpus to an external cluster. Built-in fine-tuning requires supervised data.
+Check source and segment split roles together to avoid reusing a call across training and test.
 
 
-4/5 期内置微调面向监督与后训练。集群还需要单独取得原件读权。
+诊断证据仅供复查。修正样本并发布新版本，再重新检查训练名单。
 
-Phases 4 and 5 cover supervised fine-tuning and post-training. The cluster also needs access to the originals.
+Use diagnostic evidence for review. Correct the samples, publish a new release and check training membership again.
 
 **关联需求 / Related requirements**
 
-- MC-SLICE · 保存片段名单 / Save selected moments [上游数据 / Data source]：承接写入草稿的策展切片与父源血缘分组。 / Receives drafted curation slices with inherited source groups.
-- TRN-REPAIR · 补充可训练样本 / Repair training data [触发目标 / Opens]：衔接训练补数发布与前后可用样本对照流程。 / Connects directly into training replenishment and before/after diffs.
-- MC-QRY · 搜索样本和片段 / Search samples and moments [触发目标 / Opens]：复测暴露的新错例回到混合检索作为参考输入。 / Feeds post-release evaluation errors back as new hybrid search references.
+- TRN-CHECK · 查看数据检查结果 / Data checks [触发目标 / Opens]：发布后检查训练数据。 / Check training data after publication.
 
 ## 本体管理（48）
 
@@ -20651,16 +20427,16 @@ Remove unused definitions only. Toggle archive status for referenced ones, prese
 **关联需求 / Related requirements**
 
 
-## 模型广场（113）
+## 模型广场（96）
 
 ### SHL-NAV-03 · 进入精简模型广场 / Open the curated Model Hub
 
 入口动作 / Entry action
 
 
-算法工程师准备给新一批录音做转写。在模型广场查看当前范围和筛选条件下登记的服务，拿一条录音试用，也能从这里接入已有私有端点。
+算法工程师准备给新一批录音做转写。在模型广场筛选语音模型，查看固定转写样例，也能从这里接入已有私有端点。
 
-An engineer preparing a transcription batch can review all registered models matching the current scope and filters in Model Hub, try one recording or connect an existing private endpoint.
+An engineer preparing a transcription batch can filter speech models in Model Hub, inspect a fixed transcript or connect an existing private endpoint.
 
 
 在 On-Prem 严格不出域模式下仅展示已放行的客户内网端点，隐藏公网商业模型多档比价与商业化角标。
@@ -21161,19 +20937,14 @@ Selecting street.png shows its name and clears the previous receipt. Returning t
 表单配置 / Form field
 
 
-说明要模型针对这一条素材完成什么判断；纯文本试用中，该文字本身就是待处理输入。
+文本规则读取输入开头指定数量的字符，修改后清除旧结果。固定样例没有此输入。
 
-State what the model should judge about this item. In text-only trials, the text itself is the material to process.
-
-
-编辑后清空旧输出；文本生成不允许纯空白提示。视觉任务仍须有图片，不能用提示词代替缺失素材。
-
-Clear old output after an edit and reject blank text for text generation. Visual tasks still require an image; the prompt cannot substitute for missing material.
+The text rule reads up to the configured character limit and clears stale output on edits. Fixed examples have no such input.
 
 
-把本次提示和所选素材一起作为此次请求的输入。它不修改模型默认系统配置，也不成为数据集字段。
+例如把最多字符数设为 4，只有开头四个字符参与匹配。改变上限后重新运行。
 
-Send the prompt with the selected material as input to this trial. It changes neither model-wide configuration nor a dataset field.
+For example, a limit of four uses only the first four characters. Run again after changing the limit.
 
 **关联需求 / Related requirements**
 
@@ -21207,9 +20978,9 @@ Attach the cutoff to this single trial only; do not overwrite the threshold of a
 入口动作 / Entry action
 
 
-服务刚换过凭据，工程师先拿一条素材试用。执行前重验服务、空间执行权和输入类型；真实调用还需有效凭据和外发授权，失败时留下原因。
+查看向量、重排、语音或图文描述等固定样例时，直接展示输出，不接收自定义输入。文本规则按最多字符数截取输入；离线结果不代表连通。
 
-After a credential change, an engineer tries one item. Recheck the service, workspace execution rights and input type. Live calls also require valid credentials and outbound permission. Keep the failure reason.
+Fixed embedding, reranking, audio and caption examples show their output directly with no custom input. Local text rules truncate at the character limit. Offline results do not verify a connection.
 
 
 离线预览标记 execution=offline_preview、provider_called=false。预置转写和示意框不能证明服务已响应。
@@ -22278,9 +22049,9 @@ Check source and use again when weights change. Keep workspace entitlement separ
 External BYOK calls send selected inputs to the provider. Check consent, region and retention first. Exclude fields barred from transfer.
 
 
-自建服务按配置走内网。以实际端点和路由审计验证驻留，未知时不得承诺数据留在本地。原件位置与输出桶分别记录。
+核对地址和区域。内网地址配公网区域，或公网地址配内网区域，均标为驻留信息待核对。实际路由另需审计。
 
-Self-hosted calls target the private route. Verify residency using endpoint and routing evidence. Unknown routes provide no guarantee. Record source and output locations separately.
+Check endpoint and region together. A private address in a public region or the reverse requires a residency review. Actual routing needs separate audit evidence.
 
 **关联需求 / Related requirements**
 
@@ -22329,9 +22100,9 @@ Store the list on the visual task revision. Revalidate mappings after changes an
 One run produced raw weights and several inference formats. The reviewer selects the delivery version by ID to open its own report.
 
 
-指定版本不可读时返回列表，避免把另一版的指标显示在这里。
+区分待验收、未通过、通过待批准和已批准。详情列审批人、时间、意见与报告。原清单不可读时不显示其他版本代替。
 
-An unavailable revision leaves the list open without substituting another result.
+Distinguish pending evaluation, failed, passed awaiting approval, and approved. Show reviewer, time, note and reports. Never substitute another release for an unavailable manifest.
 
 **关联需求 / Related requirements**
 
@@ -22359,39 +22130,21 @@ Compare digests first, then hardware and seed when results diverge.
 - DEP-ACCEPT · 核对交付资格 / Delivery eligibility [触发目标 / Opens]：核实审批对象 / Identify approval target
 - ART-REUSE · 把已批准版本用于预标注 / Reuse an approved revision [口径联动 / Related behavior]：确认固定引用 / Check pinned identity
 
-### ART-TRY · 单条试用条件 / Trial requirements
-
-入口动作 / Entry action
-
-
-需要能解析当前修订的服务和一条符合输入要求的样本。
-
-A trial needs a service resolving this revision and a compatible input.
-
-
-没有实际返回结果时不能报告解析成功，也不能借压测延迟当作本次耗时。
-
-Without a response there is no parse result. Benchmark latency cannot stand in for trial time.
-
-**关联需求 / Related requirements**
-
-- ART-LIST · 查看模型版本 / Model revisions [上游数据 / Data source]：检查所选版本 / Check selected version
-- ART-PRE · 固定版本预标注 / Pin a service for pre-labeling [触发目标 / Opens]：核对输入字段 / Verify input field
-- ART-REUSE · 把已批准版本用于预标注 / Reuse an approved revision [口径联动 / Related behavior]：评估服务可用性 / Check service availability
-
 ### ART-PRE · 固定版本预标注 / Pin a service for pre-labeling
 
 入口动作 / Entry action
 
-
-把批准的服务编号、修订、模型摘要和输入列带到可写草稿。
-
-Carry the approved service ID, revision, digest and input field into a writable draft.
+> 关联核心业务流程图：`FLOW-14-MODEL-DEPLOY` · 图 14 · 使用已接入服务 / Fig 14 · Connected services
 
 
-连接已升级或任务类型不匹配时停止提交。预测结果单独保存，等待复核。
+有执行权且能写目标草稿时，从道路 FP16 或语音 A1 打开对应草稿，核对只读任务、模型和输入列。发布版仍只读。
 
-Block submission on service upgrades or task mismatch. Save predictions separately for review.
+With run access and a writable target draft, open the matching draft from Road FP16 or Speech A1. Verify the locked task, model and input column. Releases remain read-only.
+
+
+试跑与提交都核对产物编号、摘要、服务修订、子集和输入列。服务缺失、停用、修订漂移或撤权时停止，不改用同名最新版本。新预测回执保留修订和摘要。
+
+At trial and submission verify artifact ID, digest, service revision, subset and input. Missing, disabled, changed or unauthorized services block reuse. Never substitute a newer namesake. Keep the revision and digest in the receipt.
 
 **关联需求 / Related requirements**
 
@@ -22399,31 +22152,29 @@ Block submission on service upgrades or task mismatch. Save predictions separate
 - PRE-ENVELOPE-01 · 结果信封与尝试键 / CanonicalEnvelope and attempts [触发目标 / Opens]：确认预测存放位置 / Locate predictions
 - ART-REUSE · 把已批准版本用于预标注 / Reuse an approved revision [口径联动 / Related behavior]：追踪使用的模型 / Trace model use
 
-### DEP-LIST · 查看端点与离线包 / Endpoints and bundles
+### DEP-LIST · 运行服务 / Running services
 
-筛选与视图 / Filter or view
+入口动作 / Entry action
 
-
-交付人要确认线上跑了多少流量，现场拿的是哪版模型。可分别选择端点和离线包，前者显示流量比例，后者显示模型版本。
-
-A delivery lead checks traffic on the live endpoint and the version sent to the site. Endpoints and offline bundles are independently selectable and show traffic share and model version respectively.
+> 关联核心业务流程图：`FLOW-14-MODEL-DEPLOY` · 图 14 · 使用已接入服务 / Fig 14 · Connected services
 
 
-切换对象时清除一次性密钥，现场回执仅显示在所属包下。
+只列有权使用的已登记服务。目录预置供查看样例，不计作连接。无本修订在线验证回执时标为未验证连接，停用单独显示。
 
-Switching clears one-time secrets. Receipts remain scoped to their bundle.
+List authorized registered services only. Exclude catalog examples. Distinguish disabled services from connections without a live verification receipt for this revision.
+
+
+普通成员查看名称、状态和修订。空间负责人可查看和复制地址。
+
+Members see name, status and revision. Only workspace owners may view and copy the endpoint.
 
 **关联需求 / Related requirements**
 
-- DEP-CREATE · 创建托管端点 / Create a hosted endpoint [上游数据 / Data source]：核对创建依据 / Inspect origin
-- DEP-CANARY · 逐档调整流量 / Advance traffic in stages [触发目标 / Opens]：查看当前流量 / Read traffic share
-- DEP-LIVE · 逐步发布线上服务 / Roll out a hosted model [口径联动 / Related behavior]：跟踪服务状态 / Track service state
+- DEP-COPY · 复制服务地址 / Copy service address [触发目标 / Opens]：核对服务后复制地址。 / Check the service before copying its address.
 
 ### DEP-ACCEPT · 核对交付资格 / Delivery eligibility
 
 入口动作 / Entry action
-
-> 关联核心业务流程图：`FLOW-14-MODEL-DEPLOY` · 图 14 · 模型交付与回流 / Fig 14 · Release and feedback
 
 
 验收通过的版本可以送审。审批人核对具体版本和摘要后填写意见。
@@ -22439,13 +22190,10 @@ Approval does not route traffic. Deployment still requires permission, weights a
 
 - TRN-GATE · 判断模型是否达标 / Assess the candidate [上游数据 / Data source]：查验收条件 / Review criteria
 - DEP-CONVERT · 核对推理格式 / Runtime formats [触发目标 / Opens]：检查格式差异 / Check formats
-- DEP-DELIVER · 选择线上或离线交付 / Choose hosting or offline delivery [口径联动 / Related behavior]：确认交付方式 / Choose delivery
 
 ### DEP-CONVERT · 核对推理格式 / Runtime formats
 
 表单配置 / Form field
-
-> 关联核心业务流程图：`FLOW-14-MODEL-DEPLOY` · 图 14 · 模型交付与回流 / Fig 14 · Release and feedback
 
 
 压缩权重或转换引擎会产生另一个模型版本。
@@ -22461,13 +22209,10 @@ Measure output and latency on target hardware instead of reusing native results.
 
 - DEP-ACCEPT · 核对交付资格 / Delivery eligibility [上游数据 / Data source]：核对原版资格 / Inspect original approval
 - DEP-BENCH · 核对压测负载 / Benchmark workload [触发目标 / Opens]：查看实测结果 / See measured results
-- DEP-DELIVER · 选择线上或离线交付 / Choose hosting or offline delivery [口径联动 / Related behavior]：选取交付文件 / Choose deliverables
 
 ### DEP-BENCH · 核对压测负载 / Benchmark workload
 
 入口动作 / Entry action
-
-> 关联核心业务流程图：`FLOW-14-MODEL-DEPLOY` · 图 14 · 模型交付与回流 / Fig 14 · Release and feedback
 
 
 按版本读取目标卡型，再看批量、并发数和原版对照。
@@ -22481,9 +22226,7 @@ Report distinct workloads separately. Missing measurements cannot establish spee
 
 **关联需求 / Related requirements**
 
-- TRN-SLO · 推理速度目标 / Inference latency target [上游数据 / Data source]：核对速度目标 / Check latency target
 - DEP-DIFF · 比较性能和质量 / Performance and quality [触发目标 / Opens]：比较实测差值 / Compare measurements
-- DEP-DELIVER · 选择线上或离线交付 / Choose hosting or offline delivery [口径联动 / Related behavior]：判断能否交付 / Decide eligibility
 
 ### DEP-DIFF · 比较性能和质量 / Performance and quality
 
@@ -22502,342 +22245,66 @@ Compare the 0.2 percentage point loss against its allowance and check latency se
 **关联需求 / Related requirements**
 
 - DEP-BENCH · 核对压测负载 / Benchmark workload [上游数据 / Data source]：读取原始压测 / Read benchmark
-- DEP-CREATE · 创建托管端点 / Create a hosted endpoint [触发目标 / Opens]：核对托管条件 / Verify hosting
-- DEP-PACK · 制作离线包 / Build an offline bundle [触发目标 / Opens]：核对离线条件 / Check packaging
-- DEP-DELIVER · 选择线上或离线交付 / Choose hosting or offline delivery [口径联动 / Related behavior]：解释选择依据 / Explain selection
 
-### DEP-CREATE · 创建托管端点 / Create a hosted endpoint
+### DEP-SAMPLE · 查找待复核样本 / Find samples pending review
 
 入口动作 / Entry action
 
 
-部署人选好目标资源并提交已获批的版本，凭端点编号和候选权重摘要核对实际部署的是哪份模型。
+只有授权仍有效且目标草稿仍开放的采样才会展示。
 
-The operator submits an approved version and target resources, then checks the endpoint ID and candidate weight digest to identify the deployed model.
-
-
-新端点从零流量开始。创建成功后仍要等待健康检查。
-
-New endpoints start at zero traffic. Wait for health checks after creation.
-
-**关联需求 / Related requirements**
-
-- DEP-DIFF · 比较性能和质量 / Performance and quality [上游数据 / Data source]：查版本依据 / Review revision
-- DEP-CANARY · 逐档调整流量 / Advance traffic in stages [触发目标 / Opens]：开始小流量验证 / Start limited rollout
-- DEP-LIVE · 逐步发布线上服务 / Roll out a hosted model [口径联动 / Related behavior]：核对服务入口 / Inspect endpoint
-
-### DEP-BATCH · 合并推理请求 / Request batching
-
-表单配置 / Form field
+Show pending samples only for an authorized source and open draft.
 
 
-同时到达的请求可以合为一批，以提高设备利用率。
+核对接收草稿及子集。
 
-Combine simultaneous requests to improve utilization.
-
-
-等待凑批也会占用响应时间。检查批量上限和最长排队时间。
-
-Batch formation adds delay. Check batch size and queue limits.
+Check the receiving draft and subset.
 
 **关联需求 / Related requirements**
 
-- DEP-CREATE · 创建托管端点 / Create a hosted endpoint [上游数据 / Data source]：查端点配置 / Read configuration
-- DEP-SCALE · 查看副本范围 / Replica limits [触发目标 / Opens]：核算副本需求 / Estimate replicas
-- DEP-LIVE · 逐步发布线上服务 / Roll out a hosted model [口径联动 / Related behavior]：解释响应变化 / Trace latency
+- DEP-DEST · 核对接收草稿 / Check review destination [触发目标 / Opens]：核对接收草稿及子集。 / Check the receiving draft and subset.
 
-### DEP-SCALE · 查看副本范围 / Replica limits
-
-表单配置 / Form field
-
-
-最低副本数决定空闲时仍保留多少实例。
-
-The minimum sets how many replicas remain while idle.
-
-
-允许缩到零时，下一次请求可能要等待加载权重。
-
-Scaling to zero can make the next request wait for model loading.
-
-**关联需求 / Related requirements**
-
-- DEP-BATCH · 合并推理请求 / Request batching [上游数据 / Data source]：核对单批容量 / Check batch capacity
-- DEP-ROLLBACK · 核对回滚目标 / Verify rollback target [触发目标 / Opens]：确认备用实例 / Check standby
-- DEP-LIVE · 逐步发布线上服务 / Roll out a hosted model [口径联动 / Related behavior]：评估服务容量 / Assess capacity
-
-### DEP-KEY · 轮换调用密钥 / Rotate application keys
+### DEP-DEST · 核对接收草稿 / Check review destination
 
 入口动作 / Entry action
 
 
-同一应用先签发替代密钥，保存只出现一次的明文。
+已发布或撤权后停止接收；重复事件不重复写入。
 
-Issue a replacement for the same application and capture its one-time secret.
-
-
-列表只保留尾号和状态。替代密钥过期或尚未签发，旧密钥不能撤销。
-
-The list retains suffixes and status. Revocation requires a valid replacement.
-
-**关联需求 / Related requirements**
-
-- DEP-CREATE · 创建托管端点 / Create a hosted endpoint [上游数据 / Data source]：确认所属端点 / Check endpoint
-- DEP-LIMIT · 查看调用限额 / Request limits [触发目标 / Opens]：核对应用限额 / Check application limits
-- DEP-COPY · 复制调用地址 / Copy endpoint address [触发目标 / Opens]：查调用地址 / Find endpoint URL
-- DEP-LIVE · 逐步发布线上服务 / Roll out a hosted model [口径联动 / Related behavior]：追踪接入权限 / Trace access
-
-### DEP-LIMIT · 查看调用限额 / Request limits
-
-表单配置 / Form field
+Stop on publication or revocation. Duplicate events must not write twice.
 
 
-每秒请求数、突发额度和同时执行数分别约束不同负载。
+按请求编号检查已写入的待审记录。
 
-Rate, burst and concurrency constrain different workloads.
-
-
-检查拒绝记录时，先区分请求过密和并发占满。
-
-Distinguish a rate spike from exhausted concurrency when investigating rejections.
+Inspect pending records by request ID.
 
 **关联需求 / Related requirements**
 
-- DEP-KEY · 轮换调用密钥 / Rotate application keys [上游数据 / Data source]：定位调用应用 / Identify application
-- DEP-CANARY · 逐档调整流量 / Advance traffic in stages [触发目标 / Opens]：核对流量样本 / Check traffic sample
-- DEP-LIVE · 逐步发布线上服务 / Roll out a hosted model [口径联动 / Related behavior]：排查限流原因 / Investigate limits
+- DEP-FEEDBACK · 复核采样记录 / Review sampled requests [触发目标 / Opens]：按请求编号检查已写入的待审记录。 / Inspect pending records by request ID.
 
-### DEP-CANARY · 逐档调整流量 / Advance traffic in stages
-
-入口动作 / Entry action
-
-> 关联核心业务流程图：`FLOW-14-MODEL-DEPLOY` · 图 14 · 模型交付与回流 / Fig 14 · Release and feedback
-
-
-健康检查通过后可从零调到 10%。随后每档至少观察 15 分钟和 1000 次候选请求。
-
-A passing health check permits 10%. Each later stage requires 15 minutes and 1,000 candidate requests.
-
-
-15 分钟只有 300 次时保持原比例。超出错误率或延迟限制也不能前进。
-
-Hold at 300 requests even after 15 minutes. Error or latency violations also block advancement.
-
-**关联需求 / Related requirements**
-
-- DEP-CREATE · 创建托管端点 / Create a hosted endpoint [上游数据 / Data source]：检查初始状态 / Check initial state
-- DEP-ROLLBACK · 核对回滚目标 / Verify rollback target [触发目标 / Opens]：处理异常指标 / Handle violations
-- DEP-SAMPLE · 查看低分采样 / Low-score sampling [触发目标 / Opens]：观察低分样本 / Inspect low scores
-- DEP-LIVE · 逐步发布线上服务 / Roll out a hosted model [口径联动 / Related behavior]：核对下一档 / Review next stage
-
-### DEP-ROLLBACK · 核对回滚目标 / Verify rollback target
+### DEP-COPY · 复制服务地址 / Copy service address
 
 入口动作 / Entry action
 
 
-灰度期间错误增加，值班人准备回退，先核对稳定版本和摘要，再确认路由代次及授权没有变。
+只复制当前授权服务登记的地址，不包含认证信息。
 
-Errors rise during canary rollout. Before rollback, the operator verifies the stable version and digest and checks that routing generation and authorization still match.
-
-
-请求恢复后还要等网关回执。缺少确认时不能宣称原服务已经恢复。
-
-Wait for gateway confirmation before reporting restored service.
-
-**关联需求 / Related requirements**
-
-- DEP-CANARY · 逐档调整流量 / Advance traffic in stages [上游数据 / Data source]：查询异常窗口 / Inspect failed windows
-- DEP-SUSPEND · 查看服务接入状态 / Serving state [触发目标 / Opens]：查看接入状态 / Read serving state
-- DEP-LIVE · 逐步发布线上服务 / Roll out a hosted model [口径联动 / Related behavior]：追溯恢复记录 / Trace recovery
-
-### DEP-SUSPEND · 查看服务接入状态 / Serving state
-
-入口动作 / Entry action
+Copy only the registered address, without credentials.
 
 
-暂停接入影响新请求，正在执行的请求仍需处理。
+来源或修订变化时回到服务列表重新核对。
 
-Suspension affects new requests. In-flight work still needs handling.
-
-
-仅依据端点返回的状态判断是否暂停。通知消息不能证明已经停止接入。
-
-Use endpoint state to confirm suspension. A notification alone proves nothing.
+Recheck the service if its source or revision changes.
 
 **关联需求 / Related requirements**
 
-- DEP-ROLLBACK · 核对回滚目标 / Verify rollback target [上游数据 / Data source]：检查稳定版本 / Verify stable version
-- DEP-LIST · 查看端点与离线包 / Endpoints and bundles [触发目标 / Opens]：查找其他端点 / Find other endpoints
-- DEP-LIVE · 逐步发布线上服务 / Roll out a hosted model [口径联动 / Related behavior]：确认当前可用性 / Check availability
-
-### DEP-SAMPLE · 查看低分采样 / Low-score sampling
-
-表单配置 / Form field
-
-> 关联核心业务流程图：`FLOW-14-MODEL-DEPLOY` · 图 14 · 模型交付与回流 / Fig 14 · Release and feedback
-
-
-核对当前端点绑定的规则。阈值是 0.65 时，0.649 符合条件，0.65 不符合。
-
-Read the rule for this endpoint. A 0.65 cutoff includes 0.649 but excludes 0.65.
-
-
-采样前还要检查授权、脱敏和重复请求。已有记录不代表已经写进草稿。
-
-Check consent, redaction and duplicates. A sampling record alone does not confirm a draft write.
-
-**关联需求 / Related requirements**
-
-- DEP-CANARY · 逐档调整流量 / Advance traffic in stages [上游数据 / Data source]：核对流量来源 / Identify traffic source
-- DEP-DEST · 核对采样目标草稿 / Sampling destination [触发目标 / Opens]：查草稿去向 / Find destination
-- DEP-FEEDBACK · 复核线上低分样本 / Review sampled requests [口径联动 / Related behavior]：复核样本状态 / Inspect review status
-
-### DEP-DEST · 核对采样目标草稿 / Sampling destination
-
-表单配置 / Form field
-
-
-规则固定数据集、子集、草稿版本和修订号。
-
-A rule pins the dataset, subset, draft version and revision.
-
-
-草稿已发布、修订改变或权限撤销时停写，不自动改投下一份草稿。
-
-Stop on publication, revision changes or revoked access. Do not redirect to another draft.
-
-**关联需求 / Related requirements**
-
-- DEP-SAMPLE · 查看低分采样 / Low-score sampling [上游数据 / Data source]：检查规则是否启用 / Check rule state
-- DEP-FEEDBACK · 复核线上低分样本 / Review sampled requests [口径联动 / Related behavior]：追踪待审记录 / Trace pending records
-
-### DEP-PACK · 制作离线包 / Build an offline bundle
-
-入口动作 / Entry action
-
-> 关联核心业务流程图：`FLOW-14-MODEL-DEPLOY` · 图 14 · 模型交付与回流 / Fig 14 · Release and feedback
-
-
-现场离线安装不能临时补文件。交付人先检查再分发许可、权重和目标硬件，再列出安装所需文件。
-
-At an offline site missing files cannot be fetched during installation. The sender checks redistribution rights, weights and target hardware to identify required files.
-
-
-包已生成只说明文件清单就绪，客户现场仍要独立核验。
-
-A built manifest does not establish successful installation at the customer site.
-
-**关联需求 / Related requirements**
-
-- DEP-DIFF · 比较性能和质量 / Performance and quality [上游数据 / Data source]：核对候选质量 / Verify quality
-- DEP-VERIFY · 检查现场兼容性 / Site compatibility [触发目标 / Opens]：查目标兼容性 / Check compatibility
-- DEP-AIRGAP · 交付到断网环境 / Deliver to an offline site [口径联动 / Related behavior]：核对包内材料 / Inspect contents
-
-### DEP-VERIFY · 检查现场兼容性 / Site compatibility
-
-入口动作 / Entry action
-
-
-对照现场 GPU 架构、可用显存和交付包许可。
-
-Compare the site GPU architecture, free memory and bundle license.
-
-
-架构不一致时可能需要在现场重建引擎。材料缺失时保留原服务。
-
-A different architecture may require a local rebuild. Keep existing service if materials are missing.
-
-**关联需求 / Related requirements**
-
-- DEP-PACK · 制作离线包 / Build an offline bundle [上游数据 / Data source]：读取制包目标 / Read build target
-- DEP-DOWNLOAD · 核对交付分卷 / Review bundle parts [触发目标 / Opens]：核对分卷完整性 / Check parts
-- DEP-AIRGAP · 交付到断网环境 / Deliver to an offline site [口径联动 / Related behavior]：判断能否安装 / Decide readiness
-
-### DEP-DOWNLOAD · 核对交付分卷 / Review bundle parts
-
-入口动作 / Entry action
-
-
-按清单核对基础运行环境和本次模型文件的分卷大小。
-
-Check part sizes for the base runtime and model files against the manifest.
-
-
-缺少任何一卷或摘要不符时应重新取得对应文件，不能直接安装。
-
-Replace any missing or mismatched part before installation.
-
-**关联需求 / Related requirements**
-
-- DEP-VERIFY · 检查现场兼容性 / Site compatibility [上游数据 / Data source]：查清单摘要 / Inspect manifest digest
-- DEP-INSTALL · 在断网环境安装 / Offline installation [触发目标 / Opens]：准备离线安装 / Prepare installation
-- DEP-AIRGAP · 交付到断网环境 / Deliver to an offline site [口径联动 / Related behavior]：复核交付内容 / Audit delivery
-
-### DEP-INSTALL · 在断网环境安装 / Offline installation
-
-入口动作 / Entry action
-
-> 关联核心业务流程图：`FLOW-14-MODEL-DEPLOY` · 图 14 · 模型交付与回流 / Fig 14 · Release and feedback
-
-
-现场工程师按包内说明核验交付物后安装，最后检查服务健康状态，确认服务能否接收请求。
-
-The site engineer verifies the delivery against the enclosed instructions, installs it and checks service health before accepting requests.
-
-
-现场检查失败时保留退出码和原服务。启动成功还需要比对实际推理结果。
-
-Preserve exit codes and the existing service on failure. After startup compare real outputs.
-
-**关联需求 / Related requirements**
-
-- DEP-DOWNLOAD · 核对交付分卷 / Review bundle parts [上游数据 / Data source]：确认文件齐备 / Verify files
-- DEP-SITE · 核对现场回执 / Site receipts [触发目标 / Opens]：提交现场结果 / Submit site results
-- DEP-AIRGAP · 交付到断网环境 / Deliver to an offline site [口径联动 / Related behavior]：处理现场异常 / Handle site failures
-
-### DEP-SITE · 核对现场回执 / Site receipts
-
-指标与展示 / Metric
-
-
-导入回执时同时比对包编号、清单摘要、产物修订和签名。
-
-Match the bundle ID, manifest digest, artifact revision and signature.
-
-
-另一台设备的旧包通过核验，不能让当前包变为已验收。
-
-Verification of a different bundle cannot certify this one.
-
-**关联需求 / Related requirements**
-
-- DEP-INSTALL · 在断网环境安装 / Offline installation [上游数据 / Data source]：核对安装结果 / Inspect installation
-- ART-PASSPORT · 查看模型来源 / Model provenance [触发目标 / Opens]：追查模型修订 / Trace revision
-- DEP-AIRGAP · 交付到断网环境 / Deliver to an offline site [口径联动 / Related behavior]：确认交付状态 / Verify delivery state
-
-### DEP-COPY · 复制调用地址 / Copy endpoint address
-
-入口动作 / Entry action
-
-
-只复制当前端点实际提供的地址，凭据由调用方另行配置。
-
-Copy the actual endpoint URL. Configure credentials separately.
-
-
-浏览器拒绝写剪贴板时提示复制失败，不改变服务状态。
-
-Clipboard denial reports a copy error without changing service state.
-
-**关联需求 / Related requirements**
-
-- DEP-KEY · 轮换调用密钥 / Rotate application keys [上游数据 / Data source]：选择应用凭据 / Select credentials
-- DEP-LIVE · 逐步发布线上服务 / Roll out a hosted model [口径联动 / Related behavior]：核对托管地址 / Check hosted URL
-- DEP-AIRGAP · 交付到断网环境 / Deliver to an offline site [口径联动 / Related behavior]：区分离线地址 / Identify local URL
+- DEP-LIST · 运行服务 / Running services [触发目标 / Opens]：来源或修订变化时回到服务列表重新核对。 / Recheck the service if its source or revision changes.
 
 ### ART-REUSE · 把已批准版本用于预标注 / Reuse an approved revision
 
 核心业务流 / Workflow
+
+> 关联核心业务流程图：`FLOW-14-MODEL-DEPLOY` · 图 14 · 使用已接入服务 / Fig 14 · Connected services
 
 
 新模型通过验收后，标注负责人想试标下一批图。先找到获准使用的修订，再核对推理服务、图像列和可写草稿。
@@ -22853,101 +22320,30 @@ Reselect after a revision change even if the name is unchanged. Predictions awai
 
 - ART-LIST · 查看模型版本 / Model revisions [触发目标 / Opens]：查候选列表 / Find candidate
 - ART-PASSPORT · 查看模型来源 / Model provenance [触发目标 / Opens]：追溯摘要 / Trace digest
-- ART-TRY · 单条试用条件 / Trial requirements [触发目标 / Opens]：核对试用条件 / Check trial needs
 - ART-PRE · 固定版本预标注 / Pin a service for pre-labeling [触发目标 / Opens]：带入固定服务 / Pin service
 - PRE-ENVELOPE-01 · 结果信封与尝试键 / CanonicalEnvelope and attempts [触发目标 / Opens]：检查输出内容 / Inspect output
 
-### DEP-DELIVER · 选择线上或离线交付 / Choose hosting or offline delivery
+### DEP-FEEDBACK · 复核采样记录 / Review sampled requests
 
-核心业务流 / Workflow
+入口动作 / Entry action
 
-> 关联核心业务流程图：`FLOW-14-MODEL-DEPLOY` · 图 14 · 模型交付与回流 / Fig 14 · Release and feedback
-
-
-同一版模型要交给联网和断网两处现场。交付人确认版本获批，再按各自硬件和负载核对质量与性能，决定提供端点还是离线包。
-
-Two sites need the same model, one without network access. The lead checks version approval, quality and performance against each site’s hardware and load before choosing an endpoint or offline bundle.
+> 关联核心业务流程图：`FLOW-14-MODEL-DEPLOY` · 图 14 · 使用已接入服务 / Fig 14 · Connected services
 
 
-托管看流量与健康检查，离线交付看包清单和现场回执。
+从可用服务展开待审记录，核对请求、输入和分数。
 
-Check traffic and health for hosting, manifests and site receipts for offline delivery.
-
-**关联需求 / Related requirements**
-
-- DEP-ACCEPT · 核对交付资格 / Delivery eligibility [触发目标 / Opens]：核对批准状态 / Verify approval
-- DEP-CONVERT · 核对推理格式 / Runtime formats [触发目标 / Opens]：选择运行格式 / Select format
-- DEP-BENCH · 核对压测负载 / Benchmark workload [触发目标 / Opens]：核查负载 / Check workload
-- DEP-DIFF · 比较性能和质量 / Performance and quality [触发目标 / Opens]：对照差值 / Compare changes
-- DEP-LIVE · 逐步发布线上服务 / Roll out a hosted model [触发目标 / Opens]：查看线上发布 / Review rollout
-- DEP-AIRGAP · 交付到断网环境 / Deliver to an offline site [触发目标 / Opens]：准备断网交付 / Prepare offline delivery
-
-### DEP-LIVE · 逐步发布线上服务 / Roll out a hosted model
-
-核心业务流 / Workflow
+Expand pending records to inspect request, input and score.
 
 
-新版本上线前，值班工程师先在零流量下检查，再分给它少量真实请求。请求量和观察时间都足够后，才判断能否扩大流量。
+仅展示经授权核验、与服务编号及修订一致且已写入目标草稿和子集的待审记录。没有记录就隐藏入口。
 
-Before rollout, the on-call engineer checks the version at zero traffic and then routes a small share of requests to it. Both sample volume and observation time must be sufficient to consider expanding traffic.
-
-
-超过限制先停止放量，核实回滚授权和稳定版本。恢复结果以回执为准。
-
-Hold on violations. Verify rollback permission and stable revision. Require recovery confirmation.
+Show pending records only after verifying authorization, service ID and revision, target draft and subset. Hide the entry without matching records.
 
 **关联需求 / Related requirements**
 
-- DEP-LIST · 查看端点与离线包 / Endpoints and bundles [触发目标 / Opens]：选端点 / Select endpoint
-- DEP-CREATE · 创建托管端点 / Create a hosted endpoint [触发目标 / Opens]：检查初始流量 / Check initial traffic
-- DEP-CANARY · 逐档调整流量 / Advance traffic in stages [触发目标 / Opens]：确认下一档 / Approve next stage
-- DEP-ROLLBACK · 核对回滚目标 / Verify rollback target [触发目标 / Opens]：核对回滚授权 / Verify rollback rights
-- DEP-SUSPEND · 查看服务接入状态 / Serving state [触发目标 / Opens]：检查接入状态 / Inspect serving state
-- DEP-FEEDBACK · 复核线上低分样本 / Review sampled requests [触发目标 / Opens]：复核异常请求 / Review sampled requests
+- DEP-SAMPLE · 查找待复核样本 / Find samples pending review [触发目标 / Opens]：没有授权或待审记录时不显示入口。 / The review entry requires both access and pending records.
 
-### DEP-FEEDBACK · 复核线上低分样本 / Review sampled requests
-
-核心业务流 / Workflow
-
-
-线上出现低分回答，复核人想把疑难样本交回标注组。从端点读取实际采样规则，核对阈值、脱敏状态和接收草稿。
-
-Low-scoring production replies need review by the labeling team. The reviewer checks the endpoint’s actual sampling threshold, redaction status and destination draft.
-
-
-待复核记录需要人工确认才能成为标注。没有写入回执时只列出采样记录。
-
-Pending records need human review. Without a write receipt, show sampling records only.
-
-**关联需求 / Related requirements**
-
-- DEP-SAMPLE · 查看低分采样 / Low-score sampling [触发目标 / Opens]：核对采样原因 / Check trigger
-- DEP-DEST · 核对采样目标草稿 / Sampling destination [触发目标 / Opens]：验证草稿修订 / Verify draft revision
-- TRN-BOOK · 从评估回到训练 / From evaluation to training [触发目标 / Opens]：回到问题记录 / Trace the gap
-
-### DEP-AIRGAP · 交付到断网环境 / Deliver to an offline site
-
-核心业务流 / Workflow
-
-
-现场无法联网补下载，交付人要按客户设备备齐模型、运行环境和核验文件。逐卷核对完整后再安装。
-
-The site cannot fetch missing dependencies. The delivery lead prepares the model, runtime and verification files for the target hardware and checks each volume before installation.
-
-
-包制作和现场验收是两次独立操作。导入匹配回执后才能确认现场结果。
-
-Packaging and site acceptance are separate. Confirm the site result with a matching receipt.
-
-**关联需求 / Related requirements**
-
-- DEP-PACK · 制作离线包 / Build an offline bundle [触发目标 / Opens]：查包内容 / Review contents
-- DEP-VERIFY · 检查现场兼容性 / Site compatibility [触发目标 / Opens]：核对设备要求 / Check hardware
-- DEP-DOWNLOAD · 核对交付分卷 / Review bundle parts [触发目标 / Opens]：清点分卷 / Count parts
-- DEP-INSTALL · 在断网环境安装 / Offline installation [触发目标 / Opens]：现场启动 / Start on site
-- DEP-SITE · 核对现场回执 / Site receipts [触发目标 / Opens]：验证回执 / Verify receipt
-
-## 集成管理（118）
+## 集成管理（117）
 
 ### SHL-NAV-05 · 打开集成管理（统一数据源与对象存储） / Open Integrations (Unified Data Sources & Object Storage)
 
@@ -25382,26 +24778,6 @@ Recalculate after switching. Identical GPUs can have different free memory.
 - TRN-VRAM · 预计显存峰值 / Estimate peak memory [触发目标 / Opens]：按余量估算 / Use free memory
 - BYOC-FLOW · 比较可用算力 / Compare compute options [口径联动 / Related behavior]：比较运行方式 / Compare options
 
-### BYOC-LOCAL · 本机训练同步 / Local run synchronization
-
-入口动作 / Entry action
-
-
-权重必须留在本机，训练人员可选择只上报指标。队友能看进度曲线，拿不到模型权重。
-
-When weights must stay on the local machine, the trainer can report metrics alone. Teammates see progress curves without receiving weights.
-
-
-制作离线包或托管服务前，先核实权重已经同步。
-
-Verify weight synchronization before hosting or packaging.
-
-**关联需求 / Related requirements**
-
-- BYOC-ROUTE · 选择运行位置 / Choose compute [上游数据 / Data source]：查本机位置 / Find device
-- TRN-LIVE · 查看训练进度 / Run progress [触发目标 / Opens]：看同步进度 / Inspect progress
-- BYOC-FLOW · 比较可用算力 / Compare compute options [口径联动 / Related behavior]：核实权重可用性 / Verify weights
-
 ### BYOC-PRICE · 查看算力报价 / Compute pricing
 
 指标与展示 / Metric
@@ -25427,14 +24803,14 @@ Missing prices do not mean free compute. Use billing records for actual cost.
 表单配置 / Form field
 
 
-输入本次任务能用的美元金额。提交摘要和运行记录使用同一笔预算。
+有报价且支持强制上限的资源可以选填预算。
 
-Enter the run limit in dollars. The summary and run share that amount.
+An optional cap is available on quoted resources that can enforce it.
 
 
-恢复运行时累计支出不清零。余款还需要覆盖保存和停机。
+自有集群无报价时只看资源需求。
 
-Resuming retains spending. Reserve enough for checkpointing and shutdown.
+Review compute needs when no rate is available.
 
 **关联需求 / Related requirements**
 
@@ -25447,9 +24823,9 @@ Resuming retains spending. Reserve enough for checkpointing and shutdown.
 核心业务流 / Workflow
 
 
-训练排队太久，负责人想换一处执行。先排除数据不允许去的环境，再比较自有集群、本机和云端设备的余量与报价。
+只在允许的区域比较已接入算力的空闲容量。
 
-A training queue is taking too long. The lead rules out locations forbidden for the data, then compares available capacity and quotes for a private cluster, local machine and cloud devices.
+Compare connected resources in permitted regions only.
 
 
 检查实际可用显存和权重位置。只有设备名称时还不能决定在哪运行。
@@ -25461,7 +24837,6 @@ Verify available memory and weight location. A device name alone cannot establis
 - BYOC-ADD · 查看训练算力 / Inspect compute targets [触发目标 / Opens]：查登记资源 / Read registry
 - BYOC-PROBE · 核对运行条件 / Inspect readiness [触发目标 / Opens]：看运行检查 / Inspect checks
 - BYOC-ROUTE · 选择运行位置 / Choose compute [触发目标 / Opens]：选择目标 / Choose target
-- BYOC-LOCAL · 本机训练同步 / Local run synchronization [触发目标 / Opens]：确认同步范围 / Check sync
 - BYOC-PRICE · 查看算力报价 / Compute pricing [触发目标 / Opens]：查计费标准 / Read rates
 - BYOC-BUDGET · 限制训练费用 / Set a spending limit [触发目标 / Opens]：核实上限 / Verify budget
 - TRN-RECOVER · 中断后继续训练 / Recover interrupted training [触发目标 / Opens]：预判恢复条件 / Plan recovery
@@ -25908,14 +25283,14 @@ Inspect label_field in the manifest. If the field or its media relationship is u
 表单配置 / Form field
 
 
-不勾选时只保留资源地址。勾选后对可读原件打包，并在 assets/missing.json 披露缺失引用；WebDataset 自行处理图像，不提供此开关。
+外发精标时随包附 handoff.json 和 return-template.jsonl。用模板原有的 item_id、handoff_id 和 target_field 填写 boxes。
 
-Without this option, retain resource references only. When selected, package readable originals and report missing references in assets/missing.json. WebDataset handles images itself and does not offer this switch.
+External labeling packages include handoff.json and return-template.jsonl. Keep item_id, handoff_id and target_field when supplying boxes.
 
 
-可在生成结果核对实际原件数、引用数与未取得的引用数。
+普通导出按所选格式处理原件。回件缺失或批次不一致时不要写入。
 
-After generation compare packaged file, reference and missing-reference counts.
+Ordinary exports follow the selected media format. Do not write incomplete or mismatched returns.
 
 **关联需求 / Related requirements**
 
@@ -28946,9 +28321,9 @@ Updates the header workspace switcher immediately and records a `workspace_updat
 After deleting an export, the administrator checks reclaimed space by comparing managed originals, features and indexes, preview cache and temporary bundles.
 
 
-外部引用单列。大小未知时标为待核对，不能把存储池总量重复累加。
+外部引用不占托管空间。同一物理对象只计一次；未知大小另列待核对数量。
 
-Show external bytes separately. Flag unknown sizes and never add the pool total twice.
+External references are excluded. Count each physical object once and report files of unknown size separately.
 
 **关联需求 / Related requirements**
 

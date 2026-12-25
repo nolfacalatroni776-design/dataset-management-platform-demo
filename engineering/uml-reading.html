@@ -1,9 +1,9 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Tars · 全局类图 / UML</title>
 <style>body{font:15px/1.6 system-ui;color:#173c44;max-width:1384px;margin:1rem auto;padding:0 1rem}svg{width:100%;height:auto}a{color:#006c61}</style>
 <nav><a href="component-reading.html">研发需求 / Requirements</a> · <a href="uml-canvas.svg">SVG</a> · <a href="uml-model.json">JSON</a> · <a href="uml-model.mmd">Mermaid</a> · <a href="uml-model.puml">PlantUML</a></nav>
-<p>74 个实体 / entities · 132 条关系 / relations · 点击关系定位目标实体 / Select a relationship to locate its target.</p>
-<svg xmlns="http://www.w3.org/2000/svg" width="1384" height="8314" viewBox="0 0 1384 8314" font-family="system-ui,sans-serif" font-size="14" fill="#173c44" style="background:#f3f8f7"><style>g:target rect{stroke:#ec8312;stroke-width:3}a:hover text{text-decoration:underline}</style><title>Tars · 全局实体关系 / Global class model</title>
-<text x="24" y="40" font-size="23" font-weight="700">Tars · 74 个类 / 132 条关系</text>
+<p>73 个实体 / entities · 125 条关系 / relations · 点击关系定位目标实体 / Select a relationship to locate its target.</p>
+<svg xmlns="http://www.w3.org/2000/svg" width="1384" height="8272" viewBox="0 0 1384 8272" font-family="system-ui,sans-serif" font-size="14" fill="#173c44" style="background:#f3f8f7"><style>g:target rect{stroke:#ec8312;stroke-width:3}a:hover text{text-decoration:underline}</style><title>Tars · 全局实体关系 / Global class model</title>
+<text x="24" y="40" font-size="23" font-weight="700">Tars · 73 个类 / 125 条关系</text>
 <text x="24" y="69">点击关联行跳到目标类 · 关系编号与 JSON 一致 / Select a relation to locate its target</text>
 <g id="DS" class="node" transform="translate(18 88)"><rect width="440" height="351" rx="9" fill="white" stroke="#a8c7c3"/><text x="15" y="28" font-size="17" font-weight="700">DS · 数据集</text>
 <text x="15" y="54"><title>稳定标识；删除恢复沿用原 ID。</title>PK · datasetId</text>
@@ -244,7 +244,7 @@
 <a id="R-34" href="#ITEM"><text x="15" y="291" fill="#006c61"><title>固定导出的样本名单</title>R-34 · N:M → ITEM</text></a>
 <a id="R-35" href="#RES"><text x="15" y="312" fill="#006c61"><title>打包可读原件</title>R-35 · N:M → RES</text></a>
 <a id="W2-5" href="#ExportFile"><text x="15" y="333" fill="#006c61"><title>交付产物</title>W2-5 · 1:0..N → ExportFile</text></a>
-<a id="MC-04" href="#SPAN"><text x="15" y="354" fill="#006c61"><title>清单或实体切片交付</title>MC-04 · N:M → SPAN</text></a>
+<a id="MC-04" href="#SPAN"><text x="15" y="354" fill="#006c61"><title>导出片段引用</title>MC-04 · N:M → SPAN</text></a>
 </g>
 <g id="JOB" class="node" transform="translate(18 2566)"><rect width="440" height="267" rx="9" fill="white" stroke="#a8c7c3"/><text x="15" y="28" font-size="17" font-weight="700">JOB · 处理任务及尝试</text>
 <text x="15" y="54"><title>重试新增尝试，不覆盖已成功产物。</title>PK · taskId + attempt</text>
@@ -682,7 +682,7 @@
 <a id="T191-16" href="#TrainingRun"><text x="15" y="375" fill="#006c61"><title>从旧运行派生</title>T191-16 · N:0..1 → TrainingRun</text></a>
 <a id="T191-17" href="#ModelArtifactRevision"><text x="15" y="396" fill="#006c61"><title>固化</title>T191-17 · 1:N → ModelArtifactRevision</text></a>
 </g>
-<g id="ModelArtifactRevision" class="node" transform="translate(18 7393)"><rect width="440" height="498" rx="9" fill="white" stroke="#a8c7c3"/><text x="15" y="28" font-size="17" font-weight="700">ModelArtifactRevision · 不可变模型产物修订</text>
+<g id="ModelArtifactRevision" class="node" transform="translate(18 7393)"><rect width="440" height="477" rx="9" fill="white" stroke="#a8c7c3"/><text x="15" y="28" font-size="17" font-weight="700">ModelArtifactRevision · 不可变模型产物修订</text>
 <text x="15" y="54"><title>按不可变空间标识和部署域隔离。改名不迁移资产。</title>FK · workspace</text>
 <text x="15" y="75"><title>逻辑外键指向 Membership.membership_id。</title>FK · created_by</text>
 <text x="15" y="96"><title>UTC 创建时间。</title>DAT · created_at</text>
@@ -702,48 +702,22 @@
 <a id="T191-19" href="#ModelRevision"><text x="15" y="396" fill="#006c61"><title>继承基座</title>T191-19 · N:1 → ModelRevision</text></a>
 <a id="T191-20" href="#EvaluationRun"><text x="15" y="417" fill="#006c61"><title>引用成绩单</title>T191-20 · N:M → EvaluationRun</text></a>
 <a id="T191-21" href="#JOB"><text x="15" y="438" fill="#006c61"><title>记录生产尝试</title>T191-21 · N:1 → JOB</text></a>
-<a id="T191-28" href="#OnPremBundle"><text x="15" y="459" fill="#006c61"><title>打包</title>T191-28 · 1:N → OnPremBundle</text></a>
 </g>
-<g id="ModelDeployment" class="node" transform="translate(472 7393)"><rect width="440" height="519" rx="9" fill="white" stroke="#a8c7c3"/><text x="15" y="28" font-size="17" font-weight="700">ModelDeployment · 托管模型部署端点</text>
+<g id="ModelDeployment" class="node" transform="translate(472 7393)"><rect width="440" height="330" rx="9" fill="white" stroke="#a8c7c3"/><text x="15" y="28" font-size="17" font-weight="700">ModelDeployment · 接入服务状态</text>
 <text x="15" y="54"><title>按不可变空间标识和部署域隔离。改名不迁移资产。</title>FK · workspace</text>
 <text x="15" y="75"><title>逻辑外键指向 Membership.membership_id。</title>FK · created_by</text>
 <text x="15" y="96"><title>UTC 创建时间。</title>DAT · created_at</text>
 <text x="15" y="117"><title>部署端点主键。</title>PK · deployment_id</text>
-<text x="15" y="138"><title>承载推理服务的算力目标。</title>FK · target_ref</text>
-<text x="15" y="159"><title>当前稳定版产物修订。</title>FK · stable_artifact</text>
-<text x="15" y="180"><title>当前灰度候选产物修订。</title>FK · candidate_artifact</text>
-<text x="15" y="201"><title>登记至模型广场的固定服务修订。</title>FK · service_ref</text>
-<text x="15" y="222"><title>生效推理与协议配置修订。</title>FK · config_ref</text>
-<text x="15" y="243"><title>发布、放量或回滚任务尝试。</title>FK · job_ref</text>
-<text x="15" y="264"><title>检索模型配对的影子/生效索引。</title>FK · index_ref</text>
-<text x="15" y="285"><title>路由 CAS 代次，回滚与升档严格递增。</title>DAT · route_generation</text>
-<text x="15" y="306"><title>候选流量权重 [0, 100]。</title>DAT · weight</text>
-<text x="15" y="327"><title>provisioning | warming | ready | canary | active | suspended | rollback_failed</title>DAT · state</text>
-<a id="T191-22" href="#ComputeTarget"><text x="15" y="354" fill="#006c61"><title>托管</title>T191-22 · N:1 → ComputeTarget</text></a>
-<a id="T191-23" href="#ModelArtifactRevision"><text x="15" y="375" fill="#006c61"><title>路由稳定版与候选</title>T191-23 · N:M → ModelArtifactRevision</text></a>
-<a id="T191-24" href="#MODEL"><text x="15" y="396" fill="#006c61"><title>登记服务</title>T191-24 · N:1 → MODEL</text></a>
-<a id="T191-25" href="#ModelRevision"><text x="15" y="417" fill="#006c61"><title>发布配置</title>T191-25 · 1:N → ModelRevision</text></a>
-<a id="T191-26" href="#JOB"><text x="15" y="438" fill="#006c61"><title>追踪发布与回滚</title>T191-26 · 1:N → JOB</text></a>
-<a id="T191-27" href="#IDX"><text x="15" y="459" fill="#006c61"><title>配对检索索引</title>T191-27 · N:0..1 → IDX</text></a>
-<a id="T191-31" href="#TrafficSamplingRule"><text x="15" y="480" fill="#006c61"><title>应用采样修订</title>T191-31 · 1:N → TrafficSamplingRule</text></a>
+<text x="15" y="138"><title>登记连接标识。</title>DAT · source</text>
+<text x="15" y="159"><title>登记至模型广场的固定服务修订。</title>FK · service_ref</text>
+<text x="15" y="180"><title>生效推理与协议配置修订。</title>FK · config_ref</text>
+<text x="15" y="201"><title>登记服务当前可用性。</title>DAT · state</text>
+<text x="15" y="222"><title>来源最近更新时间。</title>DAT · updated_at_source</text>
+<a id="T191-24" href="#MODEL"><text x="15" y="249" fill="#006c61"><title>登记服务</title>T191-24 · N:1 → MODEL</text></a>
+<a id="T191-25" href="#ModelRevision"><text x="15" y="270" fill="#006c61"><title>引用固定修订</title>T191-25 · N:1 → ModelRevision</text></a>
+<a id="T191-31" href="#TrafficSamplingRule"><text x="15" y="291" fill="#006c61"><title>应用采样修订</title>T191-31 · 1:N → TrafficSamplingRule</text></a>
 </g>
-<g id="OnPremBundle" class="node" transform="translate(926 7393)"><rect width="440" height="372" rx="9" fill="white" stroke="#a8c7c3"/><text x="15" y="28" font-size="17" font-weight="700">OnPremBundle · 私有化离线交付包</text>
-<text x="15" y="54"><title>按不可变空间标识和部署域隔离。改名不迁移资产。</title>FK · workspace</text>
-<text x="15" y="75"><title>逻辑外键指向 Membership.membership_id。</title>FK · created_by</text>
-<text x="15" y="96"><title>UTC 创建时间。</title>DAT · created_at</text>
-<text x="15" y="117"><title>离线包主键。</title>PK · bundle_id</text>
-<text x="15" y="138"><title>打包的已验收产物修订。</title>FK · artifact_revision_id</text>
-<text x="15" y="159"><title>制包与校验任务尝试。</title>FK · job_ref</text>
-<text x="15" y="180"><title>绑定的离线授权标识。</title>FK · license_id</text>
-<text x="15" y="201"><title>验证通过后的归档文件标识。</title>FK · file_id</text>
-<text x="15" y="222"><title>prebuilt | rebuild_offline | verified_fallback</title>DAT · compatibility</text>
-<text x="15" y="243"><title>包内清单校验摘要。</title>DAT · manifest_digest</text>
-<text x="15" y="264"><title>building | verifying | ready | failed | expired | revoked</title>DAT · state</text>
-<text x="15" y="285"><title>客户签名现场压测回执引用。</title>DAT · site_receipt_ref</text>
-<a id="T191-29" href="#JOB"><text x="15" y="312" fill="#006c61"><title>制作与校验</title>T191-29 · 1:N → JOB</text></a>
-<a id="T191-30" href="#FILE"><text x="15" y="333" fill="#006c61"><title>保留归档</title>T191-30 · N:0..1 → FILE</text></a>
-</g>
-<g id="TrafficSamplingRule" class="node" transform="translate(18 7927)"><rect width="440" height="372" rx="9" fill="white" stroke="#a8c7c3"/><text x="15" y="28" font-size="17" font-weight="700">TrafficSamplingRule · 受控线上回流采样规则</text>
+<g id="TrafficSamplingRule" class="node" transform="translate(926 7393)"><rect width="440" height="372" rx="9" fill="white" stroke="#a8c7c3"/><text x="15" y="28" font-size="17" font-weight="700">TrafficSamplingRule · 受控线上回流采样规则</text>
 <text x="15" y="54"><title>按不可变空间标识和部署域隔离。改名不迁移资产。</title>FK · workspace</text>
 <text x="15" y="75"><title>逻辑外键指向 Membership.membership_id。</title>FK · created_by</text>
 <text x="15" y="96"><title>UTC 创建时间。</title>DAT · created_at</text>
@@ -759,7 +733,7 @@
 <text x="15" y="306"><title>默认关闭；目标草稿发布即暂停。</title>DAT · enabled</text>
 <a id="T191-32" href="#VER"><text x="15" y="333" fill="#006c61"><title>仅写目标草稿</title>T191-32 · N:1 → VER</text></a>
 </g>
-<g id="SPAN" class="node" transform="translate(472 7927)"><rect width="440" height="372" rx="9" fill="white" stroke="#a8c7c3"/><text x="15" y="28" font-size="17" font-weight="700">SPAN · 媒体策展片段</text>
+<g id="SPAN" class="node" transform="translate(18 7885)"><rect width="440" height="372" rx="9" fill="white" stroke="#a8c7c3"/><text x="15" y="28" font-size="17" font-weight="700">SPAN · 媒体策展片段</text>
 <text x="15" y="54"><title>按不可变空间标识和部署域隔离。改名不迁移资产。</title>FK · workspace</text>
 <text x="15" y="75"><title>逻辑外键指向 Membership.membership_id。</title>FK · created_by</text>
 <text x="15" y="96"><title>UTC 创建时间。</title>DAT · created_at</text>

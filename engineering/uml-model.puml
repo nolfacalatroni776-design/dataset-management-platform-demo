@@ -240,7 +240,7 @@ class EXP {
 EXP "N" --> "M" ITEM : 固定导出的样本名单
 EXP "N" --> "M" RES : 打包可读原件
 EXP "1" --> "0..N" ExportFile : 交付产物
-EXP "N" --> "M" SPAN : 清单或实体切片交付
+EXP "N" --> "M" SPAN : 导出片段引用
 class JOB {
   +taskId___attempt
   +attempt
@@ -698,46 +698,20 @@ ModelArtifactRevision "N" --> "0..1" ModelArtifactRevision : 派生变体
 ModelArtifactRevision "N" --> "1" ModelRevision : 继承基座
 ModelArtifactRevision "N" --> "M" EvaluationRun : 引用成绩单
 ModelArtifactRevision "N" --> "1" JOB : 记录生产尝试
-ModelArtifactRevision "1" --> "N" OnPremBundle : 打包
 class ModelDeployment {
   +workspace
   +created_by
   +created_at
   +deployment_id
-  +target_ref
-  +stable_artifact
-  +candidate_artifact
+  +source
   +service_ref
   +config_ref
-  +job_ref
-  +index_ref
-  +route_generation
-  +weight
   +state
+  +updated_at_source
 }
-ModelDeployment "N" --> "1" ComputeTarget : 托管
-ModelDeployment "N" --> "M" ModelArtifactRevision : 路由稳定版与候选
 ModelDeployment "N" --> "1" MODEL : 登记服务
-ModelDeployment "1" --> "N" ModelRevision : 发布配置
-ModelDeployment "1" --> "N" JOB : 追踪发布与回滚
-ModelDeployment "N" --> "0..1" IDX : 配对检索索引
+ModelDeployment "N" --> "1" ModelRevision : 引用固定修订
 ModelDeployment "1" --> "N" TrafficSamplingRule : 应用采样修订
-class OnPremBundle {
-  +workspace
-  +created_by
-  +created_at
-  +bundle_id
-  +artifact_revision_id
-  +job_ref
-  +license_id
-  +file_id
-  +compatibility
-  +manifest_digest
-  +state
-  +site_receipt_ref
-}
-OnPremBundle "1" --> "N" JOB : 制作与校验
-OnPremBundle "N" --> "0..1" FILE : 保留归档
 class TrafficSamplingRule {
   +workspace
   +created_by
