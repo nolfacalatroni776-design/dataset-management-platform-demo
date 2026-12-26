@@ -1,8 +1,8 @@
 # Tars 产品研发需求审阅稿
 
-本稿收录 1400 条逐点手写的需求，按平台 7 大一级导航模块分组。编号用于定位同一条中英文规格。
+本稿收录 1395 条逐点手写的需求，按平台 7 大一级导航模块分组。编号用于定位同一条中英文规格。
 
-## 数据集管理（964）
+## 数据集管理（960）
 
 ### SHL-NAV-01 · 进入数据集管理目录 / Open the Dataset Catalog
 
@@ -299,9 +299,9 @@ Options are permission-filtered: Readers never see draft entries and receive 403
 
 **关键数据与接口契约 / Data & Contract**
 
-版本切换同步更新 URL 查询参数 `?version={version_id}`，确保复制链接与浏览器前进/后退可准确恢复对应快照上下文。
+版本切换同步更新 URL 查询参数 `?version={version_id}`，确保复制链接与浏览器前进/后退可准确恢复对应快照上下文。 已发布快照（如 V1.0）启用严格只读写锁，阻断导入、补列、预标注、质检写入与就地轻复核。客户端持久化采用工作空间隔离 IndexedDB，切空间绝不串读。
 
-Version selection stays synchronized with the URL query parameter `?version={version_id}` so copied links and browser history restore the exact snapshot context.
+Version selection stays synchronized with the URL query parameter `?version={version_id}` so copied links and browser history restore the exact snapshot context. Published releases (e.g., V1.0) enforce a strict write lock blocking import, backfill, pre-labeling, quality writes, and overlay review. Client persistence uses workspace-scoped IndexedDB with zero cross-workspace leakage.
 
 **关联需求 / Related requirements**
 
@@ -628,9 +628,9 @@ Before enqueuing, the server atomically rechecks five gates: (1) user has run an
 
 **关键数据与流转 / Data & Flow**
 
-入队生成唯一 `run_id` 与关联 `job_id`，冻结输入样本有序 ID 列表、模型修订、输出列名、本体版本与映射修订；执行过程中逐条写入独立预测结果层（不覆盖人工真值列），并按成功 / 有效空 / 失败三态聚合进度计数。
+入队生成唯一 `run_id` 与关联 `job_id`，冻结输入样本有序 ID 列表、模型修订、输出列名、本体版本与映射修订；执行过程中逐条写入独立预测结果层（不覆盖人工真值列），并按成功 / 有效空 / 失败三态聚合进度计数。 BYOK 外部模型批量作业强制启用 max_api_calls 调用上限保险丝，触发上限立即熔断并保留已完成结果与回执。
 
-Creates a unique run_id and linked job_id freezing the ordered sample roster, model revision, output layer name, ontology version, and mapping revision. Writes predictions into an isolated derived layer without overwriting human ground truth while tracking ok, valid-empty, and failed counts.
+Creates a unique run_id and linked job_id freezing the ordered sample roster, model revision, output layer name, ontology version, and mapping revision. Writes predictions into an isolated derived layer without overwriting human ground truth while tracking ok, valid-empty, and failed counts. BYOK batch jobs enforce a max_api_calls circuit breaker that safely halts at the cap while preserving completed items and a receipt.
 
 **关联需求 / Related requirements**
 
@@ -738,9 +738,9 @@ Only workspace Owners and Members with `dataset:create` permission see and trigg
 
 **关键数据与接口契约 / Data & Contract**
 
-服务端在单一事务内创建 `dataset_id`（不可变稳定标识）、初始版本 `V1.0`（状态 `draft`、`revision = 1`）、默认子集占位及初始 ACL 记录；创建人自动成为初始 `owner_id` 且包含于 `managers`。
+服务端在单一事务内创建 `dataset_id`（不可变稳定标识）、初始版本 `V1.0`（状态 `draft`、`revision = 1`）、默认子集占位及初始 ACL 记录；创建人自动成为初始 `owner_id` 且包含于 `managers`。 数据集名称去除首尾空白后须为 1–64 字符，超长或空白立即给出内联提示并禁用提交。
 
-The server atomically creates an immutable `dataset_id`, initial version `V1.0` (`status = draft`, `revision = 1`), default subset metadata, and initial ACLs in one transaction. The creator becomes the initial `owner_id` and is automatically included in `managers`.
+The server atomically creates an immutable `dataset_id`, initial version `V1.0` (`status = draft`, `revision = 1`), default subset metadata, and initial ACLs in one transaction. The creator becomes the initial `owner_id` and is automatically included in `managers`. Trimmed dataset names must be 1–64 characters; blank or over-length names show inline feedback and block submission.
 
 **关联需求 / Related requirements**
 
@@ -2713,9 +2713,9 @@ Enforces strict zero-plaintext logging across job logs, error reports, audits, a
 
 **关键数据与接口契约 / Data & Contract**
 
-登记至 `derived_column_registry`；字段包含 `{ field_id: "<src>_redacted", source_field, source_task_type: "pii", pii_rule_version, source_run_id, readonly: true }`。
+登记至 `derived_column_registry`；字段包含 `{ field_id: "<src>_redacted", source_field, source_task_type: "pii", pii_rule_version, source_run_id, readonly: true }`。 仅可写草稿允许生成 *_redacted 脱敏衍生列。当前浏览已发布快照时自动禁用写入并提示新建草稿。
 
-Registers in `derived_column_registry` as `{ field_id: "<src>_redacted", source_field, source_task_type: "pii", pii_rule_version, source_run_id, readonly: true }`.
+Registers in `derived_column_registry` as `{ field_id: "<src>_redacted", source_field, source_task_type: "pii", pii_rule_version, source_run_id, readonly: true }`. Generating *_redacted derived columns is permitted only on writable drafts; published snapshots disable writes and guide creating a draft.
 
 **关联需求 / Related requirements**
 
@@ -2765,9 +2765,9 @@ Requires write and execution rights on a writable draft; validates draft revisio
 
 **关键数据与接口契约 / Data & Contract**
 
-回执结构持久化 `{ scan_run_id, dataset_id, version, subset_id, field_id }`；同步保存 `rule_version, formula_version, member_count, measurable_count, unmeasurable_count, metrics[]`。
+回执结构持久化 `{ scan_run_id, dataset_id, version, subset_id, field_id }`；同步保存 `rule_version, formula_version, member_count, measurable_count, unmeasurable_count, metrics[]`。 已发布快照仅支持只读查看历史回执，禁止写回新质检列以保障交付快照不可变。
 
-Persists `{ scan_run_id, dataset_id, version, subset_id, field_id, rule_version, formula_version, member_count, measurable_count, unmeasurable_count, metrics[] }`.
+Persists `{ scan_run_id, dataset_id, version, subset_id, field_id, rule_version, formula_version, member_count, measurable_count, unmeasurable_count, metrics[] }`. Published snapshots allow read-only receipt inspection while blocking new write-back quality scans.
 
 **关联需求 / Related requirements**
 
@@ -5276,9 +5276,9 @@ In "Add Samples" mode, candidate columns are matched against actual local paths 
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-同名文件分布在不同子目录产生多义时，阻断自动配对并要求提供完整相对路径或显式消除歧义；清单缺引用与未被引用的孤立媒体始终分开计数与处理，绝不把孤立文件自动张冠李戴填给缺引用的行。
+同名文件分布在不同子目录产生多义时，阻断自动配对并要求提供完整相对路径或显式消除歧义；清单缺引用与未被引用的孤立媒体始终分开计数与处理，绝不把孤立文件自动张冠李戴填给缺引用的行。 按 ID 补列支持 conflict_policy 三态：skip_existing 仅填空值、overwrite_non_truth 仅覆写非真值列且保护锁定真值、append_annotations 追加独立标注列。
 
-Ambiguous basenames across subdirectories block auto-pairing until full relative paths or explicit disambiguation are provided. Missing references and unreferenced orphan media are always tracked separately—never backfilling broken references with orphans.
+Ambiguous basenames across subdirectories block auto-pairing until full relative paths or explicit disambiguation are provided. Missing references and unreferenced orphan media are always tracked separately—never backfilling broken references with orphans. By-ID backfill supports three conflict_policy modes: skip_existing (fill blanks only), overwrite_non_truth (updates non-truth columns while protecting truth), and append_annotations.
 
 **关联需求 / Related requirements**
 
@@ -5356,9 +5356,9 @@ Enabling "Transcript Segments" or "Conversation" validates the **entire column (
 
 **关键数据与接口契约 / Data & Contract**
 
-类型探测结果写入列定义 `{ name, role, type, targetField }`：`segments` 自动设置 `role = "annotation"` 并绑定 `targetField`；`conversation` 保持 `role = "row_data"`；其余未知数组保持 `type = "json"` 供下游自定义消费。
+类型探测结果写入列定义 `{ name, role, type, targetField }`：`segments` 自动设置 `role = "annotation"` 并绑定 `targetField`；`conversation` 保持 `role = "row_data"`；其余未知数组保持 `type = "json"` 供下游自定义消费。 Step 2 表头支持显式映射来源 split 列至 train / val / test 划分，非法划分值逐行标红拦截。
 
-Column definitions persist `{ name, role, type, targetField }`: `segments` assigns `role = "annotation"` with required `targetField`; `conversation` keeps `role = "row_data"`; other arrays stay `type = "json"`.
+Column definitions persist `{ name, role, type, targetField }`: `segments` assigns `role = "annotation"` with required `targetField`; `conversation` keeps `role = "row_data"`; other arrays stay `type = "json"`. Step 2 headers support explicitly mapping a source split column to train/val/test, blocking invalid values row by row.
 
 **关联需求 / Related requirements**
 
@@ -12336,9 +12336,9 @@ Browser upload enforces strict safety caps: **at most 5,000 files and 2 GB total
 
 **关键数据与接口契约 / Data & Contract**
 
-所有本地上传文件经三段式预签名分片直传至数据集默认托管存储桶，计算内容 SHA-256 摘要并登记为 `storage_kind = managed`；若表内媒体列填写的是 `s3://`、`oss://`、`gs://` 或 `https://` 云路径，则走授权对象存储校验而不触发本地上传复制。
+所有本地上传文件经三段式预签名分片直传至数据集默认托管存储桶，计算内容 SHA-256 摘要并登记为 `storage_kind = managed`；若表内媒体列填写的是 `s3://`、`oss://`、`gs://` 或 `https://` 云路径，则走授权对象存储校验而不触发本地上传复制。 一期聚焦 standalone、temporal_span 与 Parquet 表格行级入库；tar_range 与 parquet_cell 在线按需解码规划为二期能力。
 
-Local files stream via three-stage presigned multipart upload to the dataset’s managed bucket with SHA-256 digests (`storage_kind = managed`); cloud URIs (`s3://`, `oss://`, `gs://`, `https://`) inside tables validate against authorized object connections without copying.
+Local files stream via three-stage presigned multipart upload to the dataset’s managed bucket with SHA-256 digests (`storage_kind = managed`); cloud URIs (`s3://`, `oss://`, `gs://`, `https://`) inside tables validate against authorized object connections without copying. Phase 1 focuses on standalone, temporal_span, and Parquet tabular ingestion; online decoding of tar_range and parquet_cell is demarcated for Phase 2.
 
 **关联需求 / Related requirements**
 
@@ -12748,7 +12748,7 @@ Poll GET /v1/ingest-jobs/{job_id}. Keep successes on PARTIAL_FAILED. Read GET /v
 
 - IMP-SDK-01 · 按批量规模选用 SDK 直传（units[]）或千万级清单（manifest_uri） / Use Python SDK Direct Units vs. Large-Scale Manifest Ingestion [触发目标 / Opens]：打开客户级 Python SDK 与 REST OpenAPI 接入指南抽屉。 / Opens the customer-facing Python SDK & REST OpenAPI guide drawer.
 - IMP-MANIFEST-SCHEMA · 上传结构、字段类型与展示对照 / Upload layouts, field types and views [口径联动 / Related behavior]：核对 Tars 行业通用清单（模式 B）与标准协议包（模式 A）字段定义。 / Cross-references Mode A standard bundles and Mode B Tars Industry Manifests.
-- PRE-CREATE-01 · 新建批量预标注任务并配置输入与模型 / Create Batch Pre-Labeling Task & Configure Inputs [口径联动 / Related behavior]：第四层强类型标注原语与全 12 类预标注标准输出 Schema 保持 1:1 坐标系一致。 / Layer 4 typed annotation primitives stay 1:1 aligned with the 12-type Pre-labeling Canonical Schema.
+- PRE-CREATE-01 · 新建批量预标注任务并配置输入与模型 / Create Batch Pre-Labeling Task & Configure Inputs [口径联动 / Related behavior]：第四层强类型标注原语与全 15 类预标注标准输出 Schema 保持 1:1 坐标系一致。 / Layer 4 typed annotation primitives stay 1:1 aligned with the 15-type Pre-labeling Canonical Schema.
 - IMP-OPEN-INDUSTRY · 一键直达刚导入样本与行业查看器 / Open newly imported sample in industry viewer [触发目标 / Opens]：入库完成后自动路由至 7 类行业专用查看器与对应评估模块。 / Ingested DataUnits route automatically to all 7 industry viewers and evaluation modules.
 
 ### CAN-POINT-01 · 通过点击与无障碍键盘在画布散点图精准定位与多选样本 / Locate and Multi-Select Samples on the Scatter Plot via Pointer or Keyboard
@@ -15418,119 +15418,6 @@ Persisted annotations carry `source = "import"`, `source_channel = "file_import"
 - R2-FMT-YOLO · 按 YOLO 协议配对图片与标签并校验归一化边界框 / Pair Images and Labels Under YOLO Format and Validate Normalized Boxes [口径联动 / Related behavior]：YOLO 格式在导入向导第 2 步的配对与越界隔离入口规则见 YOLO 格式规格。 / See YOLO Format Pairing for the Step 2 wizard controls enforcing these rules.
 - IMP-HISTORY-05 · 查看单次导入回执 / Inspect a single import receipt [口径联动 / Related behavior]：落库后可通过导入回执核对实际配对成功数、缺失标签路径与隔离行。 / Post-commit receipts reconcile paired items, missing label paths, and isolated rows.
 
-### DEMO-SCOPE · 按产品交付阶段筛选工作区功能能力集 / Filter Workspace Capabilities by Release Stage
-
-筛选与视图 / Filter or view
-
-**用户故事 / User Story**
-
-当解决方案架构师或空间管理员需要对照团队当前订阅或上线阶段（基础数据管理 / 行业多模态扩展 / 全链路训练与评测）核对各模块可用功能清单时，通过能力集范围选择器切换可见的功能阶段视图。
-
-When a solution architect or workspace administrator wants to verify which platform modules are enabled for a given rollout tier (Core Data Management / Industry Multimodal Extensions / Full Training & Evaluation Lifecycle), they switch the capability scope selector.
-
-**交互与业务规则 / Interaction & Business Rules**
-
-选择器按产品阶段分组呈现对应已开放能力与行业格式支持清单，帮助团队清晰识别核心数据管理、医疗/智驾/具身/复杂文档行业能力及训练评估闭环的边界。切换后立即刷新导航可见项与功能对照视图。
-
-Groups platform capabilities and domain format support by rollout stage so teams can clearly inspect boundaries across core data workflows, vertical multimodal tooling (Medical, Driving, Embodied, Documents), and training/evaluation loops. Switching immediately updates the capability inventory and visible navigation.
-
-**前置校验与异常处理 / Validation & Error Handling**
-
-能力集范围仅控制产品功能阶段视图，绝不替代或提升账号的实际工作空间角色与数据集 ACL 权限。切换后若当前所处子页面不在新阶段范围内，系统自动安全回退至具备读权的数据集目录，不残留越权表单或异常空白态。
-
-Stage filtering governs feature-tier visibility only and never grants or escalates workspace roles or dataset ACLs. If the current route falls outside the selected tier, the UI safely redirects to the authorized dataset catalog without leaving stale forms or broken states.
-
-**关联需求 / Related requirements**
-
-- DEMO-PACKAGE · 选择行业数据物理包结构模板进行接入预演 / Inspect Industry Package Layouts Before Ingestion [口径联动 / Related behavior]：各行业接入格式模板的可用性随所选能力阶段同步对照。 / Available domain intake format templates align with the selected capability stage.
-- TRN-LOOP · 从问题目标到编译配方与显存验证的训练闭环 / End-to-End Training Setup Loop: Goal, Recipe & VRAM Check [触发目标 / Opens]：查看数据闭环、训练与交付全流程能力说明。 / Inspect the end-to-end data, training, and delivery lifecycle specification.
-
-### DEMO-PACKAGE · 选择行业数据物理包结构模板进行接入预演 / Inspect Industry Package Layouts Before Ingestion
-
-筛选与视图 / Filter or view
-
-**用户故事 / User Story**
-
-当数据工程师首次对接具身智能（LeRobot / MCAP）、自动驾驶（nuScenes / OpenLABEL）、医学 3D 影像（DICOM / NIfTI）、复杂文档或 SQL 数仓时，可在接入结构预演中选择对应行业包模板，直观对照目录结构、成条主键与必需文件清单。
-
-When a data engineer onboards a vertical dataset for the first time—such as Embodied AI (LeRobot / MCAP), Autonomous Driving (nuScenes / OpenLABEL), Medical 3D Imaging (DICOM / NIfTI), Complex Documents, or SQL warehouses—they select the corresponding package template to inspect directory layout, grouping keys, and required files.
-
-**交互与业务规则 / Interaction & Business Rules**
-
-每种模板明确展示物理文件到逻辑样本的映射契约：双机位具身 episode 必须提供动作时序表与两路不同相机原件（重复同一路视频不可充当双机位），共享分片保留相机时间区间与动作索引；CT 序列按 Series UID 聚合切片并按 InstanceNumber 排序，仅有诊断报告不能构成体序列；MCAP 按主题与时间戳归集消息。
-
-Each template documents the exact file-to-record contract: dual-camera embodied episodes require an action table plus two distinct camera streams (duplicating one stream is rejected) while preserving per-episode time ranges on shared shards; CT series group slices by Series UID sorted by InstanceNumber (a report alone cannot form a volume); MCAP groups messages by topic and timestamp.
-
-**前置校验与异常处理 / Validation & Error Handling**
-
-选择模板仅加载结构说明与待预检清单视图，不向目标数据集写入任何记录、不发起网络上传也不创建导入作业。真正执行入库时，仍须在导入向导中核验来源读权、目标草稿写权，并逐项解决预检检出的缺件或合规声明问题。
-
-Selecting a template only loads structural reference and preflight preview input—it writes nothing to any dataset, uploads no files, and creates no import job. Actual ingestion always requires source read permissions, target draft write rights, and passing all preflight checks.
-
-**关联需求 / Related requirements**
-
-- IMP-FMT-01 · 结合目录树、文件头探针与清单内容自动核验导入格式 / Verify Import Format via Directory Layout, File-Header Probes & Manifests [口径联动 / Related behavior]：了解正式导入向导中如何按文件头、目录与清单校验实际格式。 / See how the live import wizard verifies formats against directory layout, file headers, and manifests.
-- IMP-PLUGIN-01 · 按行业格式核对导入字段与查看方式 / Check imported fields and viewers by domain format [口径联动 / Related behavior]：核对各行业格式解析后对应的专用字段类型与查看器路由规则。 / Check the specialized field types and viewer routing mapped from each domain format.
-
-### DEMO-GUIDE · 从行业工作流导览直达对应功能工作台 / Navigate to a Workflow Workbench from the Industry Guide
-
-入口动作 / Entry action
-
-**用户故事 / User Story**
-
-当首次使用平台的数据负责人或行业团队希望按「接入 → 浏览复核 → 预标注与评估 → 训练交付」的标准路径快速定位对应业务页时，从行业工作流导览点击当前环节直达对应工作台。
-
-When a new data owner or vertical team wants to follow the standard "Ingest → Browse & Review → Pre-label & Evaluate → Train & Deliver" path without hunting through menus, they click a stage in the Industry Workflow Guide to jump straight to the matching workbench.
-
-**交互与业务规则 / Interaction & Business Rules**
-
-点击按当前所选行业与业务环节执行标准路由跳转，并带入推荐的数据集与版本上下文；到达目标页后，顶部上下文条清晰标示当前数据集、版本号与子集范围，便于确认后再执行业务操作。
-
-Performs standard route navigation for the selected industry and lifecycle stage with the matching dataset and version context. Once loaded, the page header clearly displays the active dataset, version, and subset so the user can verify scope before acting.
-
-**前置校验与异常处理 / Validation & Error Handling**
-
-导览跳转严格遵守当前账号权限与工作空间功能阶段：切换行业视图不会私自开通未授权的专业查看器，也不会改变当前账号在数据集上的读写 ACL；导航成功仅代表页面就绪，不构成任何解析、训练或导出回执。
-
-Guide navigation strictly respects account permissions and workspace capability stages: selecting a vertical view neither unlocks unauthorized specialist viewers nor alters dataset ACLs. Reaching the destination page is navigation only and never acts as an ingestion, training, or export receipt.
-
-**关联需求 / Related requirements**
-
-- DEMO-SCOPE · 按产品交付阶段筛选工作区功能能力集 / Filter Workspace Capabilities by Release Stage [口径联动 / Related behavior]：目标环节是否可用取决于当前空间开放的功能能力阶段。 / Whether a destination stage is active depends on the workspace capability stage.
-- SHL-NAV-01 · 进入数据集管理目录 / Open the Dataset Catalog [触发目标 / Opens]：若目标环节缺少可读资产，可返回数据集目录核对权限与版本。 / If no readable dataset exists for a stage, return to the catalog to check access and versions.
-
-### DEMO-ASK-01 · 发起功能规格评审提问与依据包流转 / Create a Bound Spec Review Inquiry with Evidence Package
-
-入口动作 / Entry action
-
-**用户故事 / User Story**
-
-当产品经理、研发工程师或交付顾问在评审某个具体界面控件的需求边界时，希望精准锁定当前控件对应的唯一规格编号、上下文版本与相关批注，打包发给对应负责人获得可追溯的正式答复。
-
-When a product manager, engineer, or delivery consultant reviews a specific UI control’s requirement boundary, they capture its exact spec ID, active data version, and selected review notes as a structured inquiry package to obtain a traceable official answer.
-
-**交互与业务规则 / Interaction & Business Rules**
-
-审阅者署名后在评审模式点选或框选页面上的唯一目标控件，核对自动采集的页面路由、数据版本及依据原文，仅打包用户主动勾选的关联讨论线程。导出问题包并转交评审收件方后，收件方按同一构建版本核对并回传带证据编号引用的答复包。
-
-After signing with a reviewer name, the user selects a single control on screen (directly or by box), verifies the captured route, data version, and spec excerpt, and includes only explicitly checked discussion threads. After exporting and transferring the inquiry package, the responder validates it against the matching build and returns a reply referencing package evidence IDs.
-
-**前置校验与异常处理 / Validation & Error Handling**
-
-每个问题包仅接收一份最终生效答复，拒绝静默覆盖；若需追问必须新建问题编号重新取证。导入答复包时严格校验原题 `question_id`、构建识别码与目标规格 ID 三者一致，任一不匹配直接拒收。点击答复回到原控件定位时，仅执行只读高亮聚焦并复核当前可见范围，绝不自动触发该控件的业务操作。
-
-Each inquiry accepts exactly one final answer and rejects silent overwrites; follow-up questions require a new inquiry. Reply import enforces exact matching of `question_id`, build hash, and target `spec_id`, rejecting mismatches. Jumping back to the original control performs read-only focus and visibility verification without ever invoking the control’s business action.
-
-**关键数据与接口契约 / Data & Contract**
-
-问题包 JSON 包含 `question_id`、`spec_id`、`build_id`、`route_context`、`dataset_version`、`evidence_items[]` 与 `reviewer_name`；答复包须携带对应的 `question_id`、`build_id` 与逐条引用的 `evidence_ids[]`。
-
-The inquiry JSON contains `question_id`, `spec_id`, `build_id`, `route_context`, `dataset_version`, `evidence_items[]`, and `reviewer_name`; replies must carry matching `question_id`, `build_id`, and cited `evidence_ids[]`.
-
-**关联需求 / Related requirements**
-
-- READING-MAP · 跨域研发阅读索引 / Cross-domain reading map [口径联动 / Related behavior]：跨模块评审需要核对底层共享契约时，可查阅跨域研发阅读索引。 / Use the cross-domain reading map when a review question spans shared module contracts.
-
 ### BOUNDARY-EVAL · 哪些导入标注参与评估 / Which imported annotations can be scored
 
 指标与展示 / Metric
@@ -18131,9 +18018,9 @@ Only members with dataset run and draft write access can submit; published read-
 
 **关键数据与流转 / Data & Flow**
 
-配置完成后先执行 1–3 条试跑生成绑定配置指纹的 `trial_receipt_id`，最终提交时锁定 `dataset_id`、`draft_revision`、有序样本名单、模型修订、输出列与本体版本快照。
+配置完成后先执行 1–3 条试跑生成绑定配置指纹的 `trial_receipt_id`，最终提交时锁定 `dataset_id`、`draft_revision`、有序样本名单、模型修订、输出列与本体版本快照。 子集存在多个兼容媒体或候选列时必须显式选定源列与 target_field，禁止静默取第一列。
 
-Requires a 1–3 item trial generating a config-bound trial_receipt_id; final submission freezes dataset_id, draft_revision, ordered sample IDs, model revision, output column, and ontology snapshot.
+Requires a 1–3 item trial generating a config-bound trial_receipt_id; final submission freezes dataset_id, draft_revision, ordered sample IDs, model revision, output column, and ontology snapshot. Subsets with multiple compatible media or candidate columns require explicit source and target_field selection without silent first-column fallback.
 
 **关联需求 / Related requirements**
 
@@ -18431,9 +18318,9 @@ When both ground-truth and judge ranking columns exist, the header displays live
 
 **空值与多模态图文边界 / Missing Signals & Multimodal Boundaries**
 
-候选支持纯文本或图文混合内容；任何缺失的模型名、分值或正反序字段均自动隐藏，绝不编造默认分数或硬编码置信度。
+候选支持纯文本或图文混合内容；任何缺失的模型名、分值或正反序字段均自动隐藏，绝不编造默认分数或硬编码置信度。 草稿版本支持查看器内就地轻复核（Overlay Review），可采纳、修正或驳回裁判预测；已发布快照自动锁定只读。
 
-Candidates support text or image-plus-text content; absent model names, scores, or position checks are omitted cleanly without fabricating defaults.
+Candidates support text or image-plus-text content; absent model names, scores, or position checks are omitted cleanly without fabricating defaults. Writable drafts support in-place Overlay Review to accept, override, or reject judge predictions; published snapshots stay strictly read-only.
 
 **关联需求 / Related requirements**
 
@@ -18530,9 +18417,9 @@ Frozen reports provide domain and winning-model breakdown charts plus a per-samp
 
 **缺失信号降级约束 / Missing Signal Honesty Guard**
 
-若预测运行未开启正反序校验或有效分母为 0，对应指标严格显示「—」并注明覆盖数，绝不填充假百分比或默认分值。
+若预测运行未开启正反序校验或有效分母为 0，对应指标严格显示「—」并注明覆盖数，绝不填充假百分比或默认分值。 分歧样本下钻采用短令牌参数 ?drill=<token>（drillToken）传递冻结名单，避免超长 URL 截断并在刷新后保持一致。
 
-When swap-order checks were not run or a denominator is zero, metrics render "—" with exact coverage counts rather than fabricating percentages.
+When swap-order checks were not run or a denominator is zero, metrics render "—" with exact coverage counts rather than fabricating percentages. Divergence drill-downs pass compact ?drill=<token> (drillToken) references to preserve exact frozen sample IDs across reloads without URL truncation.
 
 **关联需求 / Related requirements**
 
@@ -18728,9 +18615,9 @@ Frozen reports list every ID switch event (clip ID, frame_index, GT track_id, pr
 
 **无真值框与零分母诚实边界 / Zero-Denominator & Missing-Track Boundary**
 
-若范围无有效配对轨迹或真值帧框总数为 0，指标严格显示「—」并阻断空分母伪造分数。
+若范围无有效配对轨迹或真值帧框总数为 0，指标严格显示「—」并阻断空分母伪造分数。 ID Switch 与低召回轨迹下钻采用短令牌 ?drill=<token>（drillToken）锁定精确异常样本集合并定位时间戳。
 
-When paired tracks are missing or GT frame boxes equal zero, metrics display "—" cleanly with zero fabricated values.
+When paired tracks are missing or GT frame boxes equal zero, metrics display "—" cleanly with zero fabricated values. ID-switch and low-recall drill-downs use compact ?drill=<token> (drillToken) parameters to lock exact error samples and target timestamps.
 
 **关联需求 / Related requirements**
 
@@ -19756,9 +19643,9 @@ One real audio clock drives the high-DPI waveform playhead, ruler, speaker track
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-原件录音无读权或解码失败时，即使参考转写文本仍可读，也清晰提示「录音原件不可播放」并提供重试与血缘连接排查，绝不伪造波形峰值；仅有纯全文转写无时间戳时禁用跳段并说明无切点。
+原件录音无读权或解码失败时，即使参考转写文本仍可读，也清晰提示「录音原件不可播放」并提供重试与血缘连接排查，绝不伪造波形峰值；仅有纯全文转写无时间戳时禁用跳段并说明无切点。 草稿版本支持查看器内就地轻复核（Overlay Review），已发布快照锁定只读。控制栏明确区隔倍速 1× 与缩放 1×/2×/4× 避免误操作。
 
-When original audio is unreadable or revoked, displays "Audio original unavailable" with retry and Lineage links without fabricating waveform peaks—even if transcript text remains readable. Plain text without timestamps disables seeking cleanly.
+When original audio is unreadable or revoked, displays "Audio original unavailable" with retry and Lineage links without fabricating waveform peaks—even if transcript text remains readable. Plain text without timestamps disables seeking cleanly. Writable drafts support in-place Overlay Review while published snapshots stay read-only; controls clearly separate Speed 1x from Zoom 1x/2x/4x.
 
 **关联需求 / Related requirements**
 
@@ -20001,9 +19888,9 @@ Track residency from the source location. The destination bucket only locates th
 Different subsets can both have row one. Identify assets by workspace item_id while keeping item_no for subset display. Sample fields stay strictly separate from dataset version and split governance; target_field and targetField unify at boundaries and reject conflicts. FileRef validates physical locators (standalone, tar_range, parquet_cell, temporal_span), issuing distinct ref_ids per shard member without mistaking container shards for content parents.
 
 
-交接冻结版本、草稿修订、子集、划分、排序后的成员 ID 和列白名单。统计下钻 183 条，翻页仍为 183 条；改选 4 条后仅交 4 条。显式空集、成员过期或换版必须停止。
+交接冻结版本、草稿修订、子集、划分、排序后的成员 ID 和列白名单。统计下钻 183 条，翻页仍为 183 条；改选 4 条后仅交 4 条。显式空集、成员过期或换版必须停止。 一期交付对象级 standalone、temporal_span 与 Parquet 表格入库；tar_range 与 parquet_cell 在线按需解码明确归属二期规划。
 
-Freeze version, draft revision, subset, split, ordered members and allowed fields. Paging preserves all 183 drill-down matches; explicitly selecting four sends four. Stop for empty lists, stale members or version changes.
+Freeze version, draft revision, subset, split, ordered members and allowed fields. Paging preserves all 183 drill-down matches; explicitly selecting four sends four. Stop for empty lists, stale members or version changes. Phase 1 delivers object-level standalone, temporal_span, and Parquet tabular ingestion; online decoding for tar_range and parquet_cell is explicitly scoped to Phase 2.
 
 **关联需求 / Related requirements**
 
@@ -28617,9 +28504,9 @@ If any media read or serialization check fails mid-pack, the export job fails cl
 Choose picks, current matches or the entire subset explicitly. Paging through 183 drill-down rows preserves all 183 IDs.
 
 
-按 DATA-IDENTITY 冻结版本和名单。成员缺失则返回来源重选，不能缩小后静默提交。
+按 DATA-IDENTITY 冻结版本和名单。成员缺失则返回来源重选，不能缩小后静默提交。 全格式 PHI 门禁覆盖 JSONL、CSV、Parquet、COCO、SFT、DPO、MOT 与医疗专包。任意医疗样本缺少有效布尔脱敏声明（phiDeidentified !== true）时均强制阻断导出。导出权限统一读取单一策略源 forbidExport。
 
-Freeze version and members per DATA-IDENTITY. Missing IDs require reselection, never silent truncation.
+Freeze version and members per DATA-IDENTITY. Missing IDs require reselection, never silent truncation. Full-format PHI gating spans JSONL, CSV, Parquet, COCO, SFT, DPO, MOT, and medical packages; any row lacking boolean phiDeidentified === true blocks export. Permissions share a single forbidExport source.
 
 **关联需求 / Related requirements**
 
@@ -28699,9 +28586,9 @@ Inspect label_field in the manifest. If the field or its media relationship is u
 External labeling packages include handoff.json and return-template.jsonl. Keep item_id, handoff_id and target_field when supplying boxes.
 
 
-普通导出按所选格式处理原件。回件缺失或批次不一致时不要写入。
+普通导出按所选格式处理原件。回件缺失或批次不一致时不要写入。 多候选偏好与视频轨迹导出存在多列时必须显式选定源列，禁止静默取第一列。DPO 导出支持过滤正反序不一致（position_consistent === false）样本并准确计入跳过条数。
 
-Ordinary exports follow the selected media format. Do not write incomplete or mismatched returns.
+Ordinary exports follow the selected media format. Do not write incomplete or mismatched returns. DPO and MOT exports require explicit source-column selection when multiple columns exist without silent first-column fallback; DPO supports excluding position_consistent === false rows with exact skip counts.
 
 **关联需求 / Related requirements**
 
@@ -28999,9 +28886,9 @@ Pin a published support release and its zh subset. Export CSV or JSONL data, man
 After the job succeeds, choose View export package. Exports shows only the original JSONL or CSV archive for that job. Check the job ID, scope and count before downloading. If no single accessible package matches, check the job ID or permissions, or return to all files. Viewing the record never starts another export. Downloads still require current authorization.
 
 
-取单个原文件是另一请求，必须单独具有下载原始资源权限，并满足来源读取限制。能下载清单包不代表能拿原件；道路采集只有导入授权，连清单也不能导出。
+取单个原文件是另一请求，必须单独具有下载原始资源权限，并满足来源读取限制。能下载清单包不代表能拿原件；道路采集只有导入授权，连清单也不能导出。 所有导出入口与接口统一读取单一策略源 forbidExport。空间禁用导出或角色为只读 Viewer 时前端禁选并提示原因，服务端同步返回 403 防止绕过。
 
-Retrieving an original is a separate request requiring raw-download permission and source read access. Downloading the manifest archive grants no access to originals. Road collection has only import and cannot export even the manifest.
+Retrieving an original is a separate request requiring raw-download permission and source read access. Downloading the manifest archive grants no access to originals. Road collection has only import and cannot export even the manifest. All export controls and endpoints evaluate one forbidExport source; disabled workspace policy or Viewer role grays out UI controls and returns 403 on the server.
 
 **关联需求 / Related requirements**
 
@@ -29083,9 +28970,9 @@ Full Candidate Ranking JSONL retains prompt, optional prompt_image, candidates[]
 
 **权限、脱敏与清单留痕 / Permissions, Redaction & Manifest Provenance**
 
-导出遵循数据集只读/禁导权限门禁与可选文本 PII 脱敏，并自动附带 manifest.json 与 dataset_card.md。
+导出遵循数据集只读/禁导权限门禁与可选文本 PII 脱敏，并自动附带 manifest.json 与 dataset_card.md。 存在多个 preference_ranking 列时强制显式选择源列。支持勾选排除 position_consistent === false 样本并与平局跳过数分项统计。
 
-Honors dataset export permissions and optional text PII redaction while bundling manifest.json and dataset_card.md.
+Honors dataset export permissions and optional text PII redaction while bundling manifest.json and dataset_card.md. Multiple preference_ranking columns require explicit selection; supports excluding position_consistent === false rows with separate skip counters alongside ties.
 
 **关联需求 / Related requirements**
 
@@ -29149,9 +29036,9 @@ Temporal JSONL exports one record per event window with item_id, video_path, sta
 
 **原视频零拷贝引用与版本范围锁 / Zero-Copy Video References & Version Scope Lock**
 
-所有导出均保留原视频零拷贝路径引用，受当前版本快照与范围锁约束并在 manifest.json 记录片段与轨迹行数统计。
+所有导出均保留原视频零拷贝路径引用，受当前版本快照与范围锁约束并在 manifest.json 记录片段与轨迹行数统计。 存在多组 video_tracks 或 temporal_segments 列时必须显式选择导出源列，导出前统一通过全格式 PHI 与 forbidExport 门禁。
 
-Preserves zero-copy video path references under the active version scope lock and records exact clip/line counts in manifest.json.
+Preserves zero-copy video path references under the active version scope lock and records exact clip/line counts in manifest.json. Multiple video_tracks or temporal_segments columns require explicit source selection and pass unified PHI and forbidExport gates.
 
 **关联需求 / Related requirements**
 
@@ -29407,9 +29294,9 @@ Shows attempt-scoped error messages, trace_id, redacted diagnostic excerpts, and
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-缺失的可选字段明确显示「未记录」，绝不自行推算或编造模型费用；仅当来源上下文（如原导入批次或预标注运行）仍存在且用户具备对应权限时才激活源页跳转入口。
+缺失的可选字段明确显示「未记录」，绝不自行推算或编造模型费用；仅当来源上下文（如原导入批次或预标注运行）仍存在且用户具备对应权限时才激活源页跳转入口。 详情抽屉支持对运行中或排队任务执行取消任务，以及对失败、部分失败或已取消任务执行重试任务并写入审计日志。
 
-Missing optional fields display "Not recorded" without fabricating costs. Source navigation activates only when the underlying run still exists and the user has permission.
+Missing optional fields display "Not recorded" without fabricating costs. Source navigation activates only when the underlying run still exists and the user has permission. The detail drawer supports canceling queued/running jobs and retrying failed, partial-failed, or canceled jobs with audit logging.
 
 **关联需求 / Related requirements**
 
@@ -29601,7 +29488,7 @@ Server-side log redaction strips API keys, storage secrets, auth headers, and ra
 
 - JOB-DETAIL-01 · 任务监控右侧详情抽屉与回执核查 / Jobs Monitor Detail Drawer & Receipt Inspection [上游数据 / Data source]：内嵌展示于任务监控右侧详情抽屉的故障诊断区块。 / Displayed inside the diagnostics section of the Jobs Monitor detail drawer.
 
-## 空间设置（119）
+## 空间设置（118）
 
 ### SET-SPACE-01 · 当前空间名称 / Active workspace name
 
@@ -31915,23 +31802,6 @@ Each audit event preserves timestamp, actor, role, source IP, category, before/a
 **关联需求 / Related requirements**
 
 - SET-AUD-02 · 导出审计日志（CSV / JSONL） / Export Audit Logs (CSV / JSONL) [口径联动 / Related behavior]：需要实际取得当前查询结果，可在审计页导出 CSV 或 JSONL。 / Export CSV or JSONL in the audit view to obtain the current result set.
-
-### ADP-FILM · 登录页的品牌动画 / Sign-in animation
-
-入口动作 / Entry action
-
-
-取景框沿数据流移动，框内的声波代表音频。中英文界面均显示品牌标语 “Data Builds AI.”，表单无需等待动画加载。
-
-A moving frame follows the data stream and carries a waveform. Both languages show “Data Builds AI.” The form is ready independently of the animation.
-
-
-暂停后停留在当前画面，再播放时从这里继续。系统开启减少动态效果时显示静帧。播放状态不影响登录方式、输入或验证码倒计时。
-
-Pause holds the current frame. Play resumes from there. Reduced motion shows a still. Playback leaves the sign-in method, input and verification timer intact.
-
-**关联需求 / Related requirements**
-
 
 ### ACC-LOGIN · 账号会话、设备绑定与工作空间归属隔离原则 / Account Session, Device Binding & Workspace Isolation
 

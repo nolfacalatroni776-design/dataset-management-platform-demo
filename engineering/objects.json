@@ -1140,7 +1140,7 @@
         ]
       },
       {
-        "name": "按 12 类 Canonical Schema 落库与分声道转写",
+        "name": "按 15 类 Canonical Schema 落库与分声道转写",
         "kind": "async",
         "authorization": "数据集写权限与模型调用权",
         "state": "运行",

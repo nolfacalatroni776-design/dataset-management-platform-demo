@@ -4151,30 +4151,6 @@
       "reading": "reference.html#IMP-CASE-YOLO"
     },
     {
-      "id": "DEMO-SCOPE",
-      "name": "按产品交付阶段筛选工作区功能能力集",
-      "englishName": "Filter Workspace Capabilities by Release Stage",
-      "reading": "reference.html#DEMO-SCOPE"
-    },
-    {
-      "id": "DEMO-PACKAGE",
-      "name": "选择行业数据物理包结构模板进行接入预演",
-      "englishName": "Inspect Industry Package Layouts Before Ingestion",
-      "reading": "reference.html#DEMO-PACKAGE"
-    },
-    {
-      "id": "DEMO-GUIDE",
-      "name": "从行业工作流导览直达对应功能工作台",
-      "englishName": "Navigate to a Workflow Workbench from the Industry Guide",
-      "reading": "reference.html#DEMO-GUIDE"
-    },
-    {
-      "id": "DEMO-ASK-01",
-      "name": "发起功能规格评审提问与依据包流转",
-      "englishName": "Create a Bound Spec Review Inquiry with Evidence Package",
-      "reading": "reference.html#DEMO-ASK-01"
-    },
-    {
       "id": "BOUNDARY-EVAL",
       "name": "哪些导入标注参与评估",
       "englishName": "Which imported annotations can be scored",
@@ -8427,12 +8403,6 @@
       "name": "核对并导出空间操作审计记录",
       "englishName": "Review and export workspace audit records",
       "reading": "reference.html#SET-AUD-FORWARD"
-    },
-    {
-      "id": "ADP-FILM",
-      "name": "登录页的品牌动画",
-      "englishName": "Sign-in animation",
-      "reading": "reference.html#ADP-FILM"
     },
     {
       "id": "ACC-LOGIN",
