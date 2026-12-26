@@ -34,26 +34,26 @@
 <header class="eng-bar">
     <div class="brand"><span>Tars 研发参考</span><span class="pill">7 大导航入口</span></div>
     <nav aria-label="研发参考导航">
-      <a href="reference.html">研发参考与架构动图</a><a href="index.html#list">5 期 43 项功能清单</a><a href="uml-reading.html">全局 UML 浏览器</a><a href="stage1-navigation.html" aria-current="page">7 大导航入口</a><a href="business-guide.html">业务场景闭环</a><a href="foundation.html">基础平台架构</a><a href="access-spec.html">访问与权限规范</a>
+      <a href="reference.html">研发参考与架构动图</a><a href="index.html#list">3 期 37 项功能清单</a><a href="uml-reading.html">全局 UML 浏览器</a><a href="stage1-navigation.html" aria-current="page">7 大导航入口</a><a href="business-guide.html">业务场景闭环</a><a href="foundation.html">基础平台架构</a><a href="access-spec.html">访问与权限规范</a>
       <a href="../index.html" target="_blank" rel="noopener">返回主应用 ↗</a>
     </nav>
   </header>
 <main class="eng-wrap">
   <h1 style="margin:0 0 6px;font-size:22px">Tars 平台 7 大一级导航与核心工作台入口</h1>
-  <p style="margin:0 0 18px;color:var(--ink2)">与现行平台左侧一级导航严格 1:1 对齐（含独立「任务监控」与数据集内「模型训练」），对象存储统一归口至「集成管理」，不再保留废弃独立存储菜单或外部目录登录页。</p>
+  <p style="margin:0 0 18px;color:var(--ink2)">与现行平台左侧一级导航严格 1:1 对齐（数据集内收敛为概览、数据浏览、批量预标注、模型评估 4 个核心 Tab，并配备轻量「外部训练对接」抽屉），对象存储统一归口至「集成管理」。</p>
   <table>
     <thead><tr><th style="width:210px">菜单与模块</th><th style="width:220px">真实应用路由</th><th>核心能力职责</th><th style="width:140px">研发规格</th></tr></thead>
     <tbody>
       <tr>
         <td><strong>数据集管理 / Datasets</strong></td>
         <td><a href="../index.html#catalog" target="_blank" rel="noopener"><code>#catalog</code> ↗</a></td>
-        <td>数据集目录、场景导览、版本/子集/划分、两模式三端数据导入、多模态浏览与 7 类查看器、质量与去重、语义画布、批量预标注、模型评估与多模态片段策展</td>
+        <td>数据集目录、场景导览、版本/子集/划分、两模式三端数据导入、多模态浏览与 7 类查看器、质量与去重、语义画布、批量预标注、模型评估与外部训练对接抽屉</td>
         <td><a href="reference.html#SHL-NAV-01">查阅模块规格 →</a></td>
       </tr><tr>
-        <td><strong>数据集 · 模型训练 / Training</strong></td>
-        <td><a href="../index.html#training?dataset=ds_road_202611&amp;scenario=road-gap" target="_blank" rel="noopener"><code>#training?dataset=ds_road_202611&amp;scenario=road-gap</code> ↗</a></td>
-        <td>4/5 期 2D 视觉检测、ASR 热词与微调、VLM 微调与检索模型训练，含防泄漏检查、算力路由与断点续训</td>
-        <td><a href="reference.html#TRN-TAB">查阅模块规格 →</a></td>
+        <td><strong>数据集 · 外部训练对接 / External Training</strong></td>
+        <td><a href="../index.html#e_eval?dataset=ds_road_202611" target="_blank" rel="noopener"><code>#e_eval?dataset=ds_road_202611</code> ↗</a></td>
+        <td>从评估报告或数据集概览一键打开「外部训练对接」抽屉：锁定不可变发布快照、强制排除 test 集、输出 Python SDK / CLI 清单与预测回流评测闭环</td>
+        <td><a href="reference.html#EXT-TRAIN-01">查阅模块规格 →</a></td>
       </tr><tr>
         <td><strong>本体管理 / Ontology</strong></td>
         <td><a href="../index.html#ontology" target="_blank" rel="noopener"><code>#ontology</code> ↗</a></td>
@@ -62,12 +62,12 @@
       </tr><tr>
         <td><strong>模型广场 / Model Hub</strong></td>
         <td><a href="../index.html#studio" target="_blank" rel="noopener"><code>#studio</code> ↗</a></td>
-        <td>商业外部 API（BYOK）与组织自有私有端点接入、ASR 自由语种标签、按模态单条试用、已训练模型验收与接入服务状态</td>
+        <td>可用模型目录（含单条试用 Playground）与模型连接配置（商业外部 BYOK API 与组织自有私有推理端点接入）</td>
         <td><a href="reference.html#SHL-NAV-03">查阅模块规格 →</a></td>
       </tr><tr>
         <td><strong>集成管理 / Integrations</strong></td>
         <td><a href="../index.html#integrations" target="_blank" rel="noopener"><code>#integrations</code> ↗</a></td>
-        <td>对象存储零拷贝授权（S3 / OSS / GCS / MinIO）、只读 SQL 数仓、Hugging Face 仓库、训练算力目标（BYOC）与应用 OAuth API 访问</td>
+        <td>对象存储零拷贝授权（S3 / OSS / GCS / MinIO）、只读 SQL 数仓、数据集仓库与应用 OAuth API 访问</td>
         <td><a href="reference.html#SHL-NAV-05">查阅模块规格 →</a></td>
       </tr><tr>
         <td><strong>文件与导出 / Files &amp; Exports</strong></td>
@@ -77,7 +77,7 @@
       </tr><tr>
         <td><strong>任务监控 / Jobs Monitor</strong></td>
         <td><a href="../index.html#jobs" target="_blank" rel="noopener"><code>#jobs</code> ↗</a></td>
-        <td>工作空间级全局异步任务监控（导入 / 预标注 / 评估 / 导出 / 训练），支持按数据集 ID、任务类型与状态联合筛选并同步 URL</td>
+        <td>工作空间级全局异步任务监控（导入 / 预标注 / 评估 / 导出 / 向量索引 / 去重质检），支持按数据集 ID、任务类型与状态联合筛选并同步 URL</td>
         <td><a href="reference.html#SHL-NAV-08">查阅模块规格 →</a></td>
       </tr><tr>
         <td><strong>空间设置 / Workspace Settings</strong></td>
@@ -87,7 +87,7 @@
       </tr>
     </tbody>
   </table>
-  <p style="margin-top:16px;font-size:13px;color:var(--muted)">更多规范：<a href="access-spec.html">个人设备登录与应用 API 访问规范</a> · <a href="uml-reading.html">全局 UML 实体浏览器</a> · <a href="index.html#list">5 期 43 项功能清单</a></p>
+  <p style="margin-top:16px;font-size:13px;color:var(--muted)">更多规范：<a href="access-spec.html">个人设备登录与应用 API 访问规范</a> · <a href="uml-reading.html">全局 UML 实体浏览器</a> · <a href="index.html#list">3 期 37 项功能清单</a></p>
 </main>
 </body>
 </html>

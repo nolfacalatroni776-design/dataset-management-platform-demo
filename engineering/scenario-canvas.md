@@ -28,12 +28,12 @@
 - 核心实体：ONT, MODEL, ModelRevision, PRED, CanonicalEnvelope, RevisionLayer
 - 规格入口：reference.html#MDL-TRY-05
 
-## SC-05 定量评估、A/B 对比、4/5 期模型训练与产物验收 / Evaluation, A/B Comparison, Training & Artifact Acceptance
+## SC-05 定量评估、A/B 对比与外部训练集群开放闭环 / Evaluation, A/B Comparison & External Training Handoff Loop
 
-针对 2D 检测、多模态开放生成与 ASR WER/CER/DER 执行定量评估与同口径 A/B 对比；将诊断切片直接带入 2D / ASR / VLM / 检索训练闭环，产物验收批准后复用至预标注与线上采样回流。
+针对 2D 检测、多候选偏好裁判、ASR/TTS 与视频跨帧跟踪执行定量评估与同口径 A/B 对比；一键打开「外部训练对接」抽屉导出非测试集发布快照至 Slurm/K8s/Ray，训后回传预测列回到 Tars 跑黄金集 A/B 验收。
 
-- 核心实体：EVAL, EvaluationRun, TrainingSpec, TrainingRun, ComputeTarget, ModelArtifactRevision, ModelDeployment
-- 规格入口：reference.html#TRN-LOOP
+- 核心实体：EVAL, EvaluationRun, ExternalTrainingHandoff, VER, SUB, MODEL
+- 规格入口：reference.html#EXT-TRAIN-01
 
 ## SC-06 多模态片段策展、受控导出与全局任务监控 / Multimodal Moment Curation, Controlled Export & Jobs Monitor
 

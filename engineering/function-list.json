@@ -253,51 +253,9 @@
   },
   {
     "id": "F51",
-    "name": "2D 视觉模型训练",
-    "englishName": "2D vision model training",
-    "phase": 4,
-    "route": "training?dataset=ds_road_202611&scenario=road-gap"
-  },
-  {
-    "id": "F52",
-    "name": "语音转写：热词与微调",
-    "englishName": "Speech transcription: hotwords and fine-tuning",
-    "phase": 4,
-    "route": "training?dataset=ds_audio_asr_202611&scenario=accent-gap"
-  },
-  {
-    "id": "F53",
-    "name": "训练算力",
-    "englishName": "Training compute",
-    "phase": 4,
-    "route": "integrations?screen=compute"
-  },
-  {
-    "id": "F54",
-    "name": "已训练模型与验收结果",
-    "englishName": "Trained models and acceptance results",
-    "phase": 4,
-    "route": "studio?group=my-models"
-  },
-  {
-    "id": "F55",
-    "name": "接入服务状态",
-    "englishName": "Connected service status",
-    "phase": 4,
-    "route": "studio?group=deployments"
-  },
-  {
-    "id": "F57",
-    "name": "视觉语言模型微调",
-    "englishName": "Vision-language model fine-tuning",
-    "phase": 5,
-    "route": "training?dataset=ds_caption_pairs&scenario=caption-repair"
-  },
-  {
-    "id": "F58",
-    "name": "检索模型训练",
-    "englishName": "Retriever training",
-    "phase": 5,
-    "route": "training?dataset=ds_documents_review&scenario=citation-gap"
+    "name": "外部训练集群对接与评测回流",
+    "englishName": "External training cluster handoff & evaluation loop",
+    "phase": 1,
+    "route": "e_eval?dataset=ds_road_202611"
   }
 ]

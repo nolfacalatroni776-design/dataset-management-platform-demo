@@ -4011,147 +4011,30 @@
     "fieldCount": 7
   },
   {
-    "id": "ComputeTarget",
-    "name": "训练算力目标",
-    "domain": "C",
-    "identity": "按 (target_id, rev) 定位；配置修改升 rev，心跳仅更新健康探针。",
-    "type": "实体",
-    "stereotype": "«实体»",
-    "workPackage": "192",
-    "workPackages": [
-      "192"
-    ],
-    "boundary": "按 workspaceId、部署域及修订校验",
-    "plainDefinition": "训练算力目标",
-    "crossCutting": false,
-    "attributes": [
-      {
-        "name": "workspace",
-        "type": "Space.workspaceId",
-        "constraint": "按不可变空间标识和部署域隔离。改名不迁移资产。",
-        "group": "FK"
-      },
-      {
-        "name": "created_by",
-        "type": "Membership.membership_id",
-        "constraint": "逻辑外键指向 Membership.membership_id。",
-        "group": "FK"
-      },
-      {
-        "name": "created_at",
-        "type": "Instant",
-        "constraint": "UTC 创建时间。",
-        "group": "DAT"
-      },
-      {
-        "name": "target_id",
-        "type": "UUID",
-        "constraint": "算力目标主键。",
-        "group": "PK"
-      },
-      {
-        "name": "rev",
-        "type": "Int",
-        "constraint": "配置修订号，修改递增。",
-        "group": "PK"
-      },
-      {
-        "name": "credential_ref",
-        "type": "CredentialRef.id?",
-        "constraint": "委托短期访问凭据引用。",
-        "group": "FK"
-      },
-      {
-        "name": "storage_ref",
-        "type": "LOC(sourceId,locationId,revision)?",
-        "constraint": "挂载已授权存储位置修订。",
-        "group": "FK"
-      },
-      {
-        "name": "track",
-        "type": "Enum",
-        "constraint": "byoc | local | cloud",
-        "group": "DAT"
-      },
-      {
-        "name": "provider",
-        "type": "Enum",
-        "constraint": "kubernetes | slurm | skypilot | pai | local_cli | cloud",
-        "group": "DAT"
-      },
-      {
-        "name": "region",
-        "type": "String",
-        "constraint": "计算所在区域与驻留域。",
-        "group": "DAT"
-      },
-      {
-        "name": "queue",
-        "type": "String",
-        "constraint": "集群队列或资源分区。",
-        "group": "DAT"
-      },
-      {
-        "name": "gpu_profiles",
-        "type": "JSON",
-        "constraint": "可用卡型、显存与已校准 profile 清单。",
-        "group": "DAT"
-      },
-      {
-        "name": "status",
-        "type": "Enum",
-        "constraint": "pending | ready | offline | disabled",
-        "group": "DAT"
-      }
-    ],
-    "operations": [],
-    "opCount": 0,
-    "ccBadges": [],
-    "fieldCount": 13
-  },
-  {
-    "id": "TrainingSpec",
-    "name": "训练配置修订",
+    "id": "ExternalTrainingHandoff",
+    "name": "外部训练对接与回流闭环",
     "domain": "D",
-    "identity": "按 (spec_id, rev) 定位；固化不可变，提交前锁定 VER(datasetId,version) 与 split_refs[]。",
+    "identity": "按 handoff_id 定位；锁定不可变发布快照 VER(datasetId,version) 与子集 SUB，强制排除 test 评估集，复用 forbidExport 与医疗 PHI 门禁，支持外部集群拉取与预测列回流 A/B 评测。",
     "type": "实体",
     "stereotype": "«实体»",
-    "workPackage": "192",
+    "workPackage": "218",
     "workPackages": [
-      "192"
+      "218"
     ],
-    "boundary": "按 workspaceId、部署域及修订校验",
-    "plainDefinition": "训练配置修订",
+    "boundary": "按 workspaceId、已发布版本与导出合规门禁校验",
+    "plainDefinition": "外部训练集群对接配置与预测回流闭环",
     "crossCutting": false,
     "attributes": [
       {
         "name": "workspace",
         "type": "Space.workspaceId",
-        "constraint": "按不可变空间标识和部署域隔离。改名不迁移资产。",
+        "constraint": "按不可变空间标识和部署域隔离。",
         "group": "FK"
       },
       {
-        "name": "created_by",
-        "type": "Membership.membership_id",
-        "constraint": "逻辑外键指向 Membership.membership_id。",
-        "group": "FK"
-      },
-      {
-        "name": "created_at",
-        "type": "Instant",
-        "constraint": "UTC 创建时间。",
-        "group": "DAT"
-      },
-      {
-        "name": "spec_id",
+        "name": "handoff_id",
         "type": "UUID",
-        "constraint": "训练配方主键。",
-        "group": "PK"
-      },
-      {
-        "name": "rev",
-        "type": "Int",
-        "constraint": "配方修订号，修改递增。",
+        "constraint": "外部训练对接记录主键。",
         "group": "PK"
       },
       {
@@ -4163,7 +4046,7 @@
       {
         "name": "version_ref",
         "type": "VER(datasetId,version)",
-        "constraint": "复合逻辑外键锁定已发布版本。",
+        "constraint": "仅允许绑定不可变已发布快照，拒绝草稿。",
         "group": "FK"
       },
       {
@@ -4173,448 +4056,46 @@
         "group": "FK"
       },
       {
-        "name": "split_refs[]",
-        "type": "SPL(subsetId,splitId,purpose,memberDigest)[]",
-        "constraint": "显式按用途绑定冻结划分名单。",
-        "group": "FK"
-      },
-      {
-        "name": "target_ref",
-        "type": "ComputeTarget(target_id,rev)?",
-        "constraint": "预检绑定的算力目标修订。",
-        "group": "FK"
-      },
-      {
-        "name": "source_eval",
-        "type": "EvaluationRun.evaluation_id?",
-        "constraint": "承接主诊断评估报告。",
-        "group": "FK"
-      },
-      {
-        "name": "source_eval_pair[]",
-        "type": "EvaluationRun.evaluation_id[2]?",
-        "constraint": "有序 A/B 诊断报告对 [A, B]。",
-        "group": "FK"
-      },
-      {
-        "name": "view_id",
-        "type": "VIEW.viewId?",
-        "constraint": "可选错题诊断固定名单。",
-        "group": "FK"
-      },
-      {
-        "name": "parent_model",
-        "type": "ModelRevision.revision?",
-        "constraint": "对比基准父代服务修订。",
-        "group": "FK"
-      },
-      {
-        "name": "index_id",
-        "type": "IDX(indexId,resultVersion)?",
-        "constraint": "补数或检索训练绑定的向量索引修订。",
-        "group": "FK"
-      },
-      {
-        "name": "field_notes",
-        "type": "JSON",
-        "constraint": "JSON Pointer 来源理由与人工锁状态。",
+        "name": "excluded_splits",
+        "type": "String[]",
+        "constraint": "硬锁定排除 [\"test\"]，防止测试集泄漏。",
         "group": "DAT"
       },
       {
-        "name": "status",
+        "name": "delivery_format",
         "type": "Enum",
-        "constraint": "draft | needs_input | checking | blocked | ready | sealed",
-        "group": "DAT"
-      }
-    ],
-    "operations": [],
-    "opCount": 0,
-    "ccBadges": [],
-    "fieldCount": 17
-  },
-  {
-    "id": "TrainingRun",
-    "name": "训练运行实例",
-    "domain": "D",
-    "identity": "按 training_run_id 定位；唯一 (spec_ref, launch_nonce)，单一恢复所有者与 fencing_epoch。",
-    "type": "实体",
-    "stereotype": "«实体»",
-    "workPackage": "192",
-    "workPackages": [
-      "192"
-    ],
-    "boundary": "按 workspaceId、部署域及修订校验",
-    "plainDefinition": "训练运行实例",
-    "crossCutting": false,
-    "attributes": [
-      {
-        "name": "workspace",
-        "type": "Space.workspaceId",
-        "constraint": "按不可变空间标识和部署域隔离。改名不迁移资产。",
-        "group": "FK"
-      },
-      {
-        "name": "created_by",
-        "type": "Membership.membership_id",
-        "constraint": "逻辑外键指向 Membership.membership_id。",
-        "group": "FK"
-      },
-      {
-        "name": "created_at",
-        "type": "Instant",
-        "constraint": "UTC 创建时间。",
+        "constraint": "coco_yolo_manifest | dpo_jsonl | audio_ljspeech_manifest | video_mot_json | jsonl_manifest",
         "group": "DAT"
       },
       {
-        "name": "training_run_id",
-        "type": "UUID",
-        "constraint": "训练运行主键。",
-        "group": "PK"
-      },
-      {
-        "name": "spec_ref",
-        "type": "TrainingSpec(spec_id,rev)",
-        "constraint": "固化引用的训练配方修订。",
-        "group": "FK"
-      },
-      {
-        "name": "target_ref",
-        "type": "ComputeTarget(target_id,rev)",
-        "constraint": "调度目标算力修订。",
-        "group": "FK"
-      },
-      {
-        "name": "job_ref",
-        "type": "JOB(taskId,attempt)",
-        "constraint": "当前活跃尝试指针；历史尝试按 taskId 不可变反查。",
-        "group": "FK"
-      },
-      {
-        "name": "parent_run_id",
-        "type": "TrainingRun.training_run_id?",
-        "constraint": "派生来源运行（可空且不可成环）。",
-        "group": "FK"
-      },
-      {
-        "name": "launch_nonce",
+        "name": "truth_field",
         "type": "String",
-        "constraint": "幂等提交键，配合 spec_ref 永久唯一。",
+        "constraint": "显式绑定的监督真值列名。",
         "group": "DAT"
       },
       {
-        "name": "fencing_epoch",
-        "type": "Int",
-        "constraint": "单一恢复所有者栅栏代次，拦截迟到旧包。",
-        "group": "DAT"
+        "name": "source_eval_id",
+        "type": "EVAL.evalId?",
+        "constraint": "可选来源评估报告或 A/B 退化切片上下文。",
+        "group": "FK"
       },
       {
-        "name": "state",
-        "type": "Enum",
-        "constraint": "queued | provisioning | running | checkpointing | finalizing | succeeded | pausing | paused | cancelling | paused_budget | recovering | cancelled | failed | failed_numeric",
-        "group": "DAT"
+        "name": "return_endpoint_ref",
+        "type": "MODEL.serviceId?",
+        "constraint": "可选训后接入的外部私有推理端点（vLLM / Triton / HTTP）。",
+        "group": "FK"
       },
       {
-        "name": "spent_usd_micro",
-        "type": "Int64",
-        "constraint": "累计微美元费用，重试不重置。",
-        "group": "DAT"
-      },
-      {
-        "name": "stop_reason",
+        "name": "return_prediction_column",
         "type": "String?",
-        "constraint": "plateau | budget | numeric | cancelled",
+        "constraint": "CLI 按 item_id 回传的独立预测列名（不覆写真值）。",
         "group": "DAT"
       }
     ],
     "operations": [],
     "opCount": 0,
     "ccBadges": [],
-    "fieldCount": 13
-  },
-  {
-    "id": "ModelArtifactRevision",
-    "name": "不可变模型产物修订",
-    "domain": "C",
-    "identity": "按 artifact_revision_id 定位；唯一 (lineage_id, ordinal)，A0/A1/A2 不可回填覆写；批准记录写 AUD。",
-    "type": "实体",
-    "stereotype": "«实体»",
-    "workPackage": "192",
-    "workPackages": [
-      "192"
-    ],
-    "boundary": "按 workspaceId、部署域及修订校验",
-    "plainDefinition": "不可变模型产物修订",
-    "crossCutting": false,
-    "attributes": [
-      {
-        "name": "workspace",
-        "type": "Space.workspaceId",
-        "constraint": "按不可变空间标识和部署域隔离。改名不迁移资产。",
-        "group": "FK"
-      },
-      {
-        "name": "created_by",
-        "type": "Membership.membership_id",
-        "constraint": "逻辑外键指向 Membership.membership_id。",
-        "group": "FK"
-      },
-      {
-        "name": "created_at",
-        "type": "Instant",
-        "constraint": "UTC 创建时间。",
-        "group": "DAT"
-      },
-      {
-        "name": "artifact_revision_id",
-        "type": "UUID",
-        "constraint": "产物修订主键。",
-        "group": "PK"
-      },
-      {
-        "name": "training_run_id",
-        "type": "TrainingRun.training_run_id",
-        "constraint": "产出本次原生候选的训练运行。",
-        "group": "FK"
-      },
-      {
-        "name": "derived_from",
-        "type": "ModelArtifactRevision?",
-        "constraint": "派生父修订（如 A1 来自 A0，A2 来自 A1）。",
-        "group": "FK"
-      },
-      {
-        "name": "base_revision",
-        "type": "ModelRevision.revision?",
-        "constraint": "继承基座配置；外部无配置基座须锁可分发权重凭证。",
-        "group": "FK"
-      },
-      {
-        "name": "eval_refs[]",
-        "type": "EvaluationRun.evaluation_id[]",
-        "constraint": "冻结验收评估成绩单（A0 待验收可为空）。",
-        "group": "FK"
-      },
-      {
-        "name": "job_ref",
-        "type": "JOB(taskId,attempt)",
-        "constraint": "生产或转换本次修订的任务尝试。",
-        "group": "FK"
-      },
-      {
-        "name": "lineage_id",
-        "type": "UUID",
-        "constraint": "同一运行血缘标识。",
-        "group": "DAT"
-      },
-      {
-        "name": "ordinal",
-        "type": "Int",
-        "constraint": "修订序号 A0/A1/A2。",
-        "group": "DAT"
-      },
-      {
-        "name": "kind",
-        "type": "Enum",
-        "constraint": "native | adapter | decoder | engine",
-        "group": "DAT"
-      },
-      {
-        "name": "digest",
-        "type": "SHA256",
-        "constraint": "不可变清单摘要。",
-        "group": "DAT"
-      },
-      {
-        "name": "verdict",
-        "type": "Enum",
-        "constraint": "pending | pass | fail | inconclusive",
-        "group": "DAT"
-      },
-      {
-        "name": "approved",
-        "type": "Boolean",
-        "constraint": "批准绑定版本摘要与审批人。验收通过不自动批准。",
-        "group": "DAT"
-      }
-    ],
-    "operations": [],
-    "opCount": 0,
-    "ccBadges": [],
-    "fieldCount": 15
-  },
-  {
-    "id": "ModelDeployment",
-    "name": "接入服务状态",
-    "domain": "C",
-    "identity": "按登记来源读取服务修订、状态与更新时间。",
-    "type": "实体",
-    "stereotype": "«实体»",
-    "workPackage": "192",
-    "workPackages": [
-      "192"
-    ],
-    "boundary": "按 workspaceId、部署域及修订校验",
-    "plainDefinition": "接入服务状态",
-    "crossCutting": false,
-    "attributes": [
-      {
-        "name": "workspace",
-        "type": "Space.workspaceId",
-        "constraint": "按不可变空间标识和部署域隔离。改名不迁移资产。",
-        "group": "FK"
-      },
-      {
-        "name": "created_by",
-        "type": "Membership.membership_id",
-        "constraint": "逻辑外键指向 Membership.membership_id。",
-        "group": "FK"
-      },
-      {
-        "name": "created_at",
-        "type": "Instant",
-        "constraint": "UTC 创建时间。",
-        "group": "DAT"
-      },
-      {
-        "name": "deployment_id",
-        "type": "UUID",
-        "constraint": "部署端点主键。",
-        "group": "PK"
-      },
-      {
-        "name": "source",
-        "type": "String",
-        "constraint": "登记连接标识。",
-        "group": "DAT"
-      },
-      {
-        "name": "service_ref",
-        "type": "MODEL(serviceId,revision)",
-        "constraint": "登记至模型广场的固定服务修订。",
-        "group": "FK"
-      },
-      {
-        "name": "config_ref",
-        "type": "ModelRevision.revision",
-        "constraint": "生效推理与协议配置修订。",
-        "group": "FK"
-      },
-      {
-        "name": "state",
-        "type": "Enum",
-        "constraint": "登记服务当前可用性。",
-        "group": "DAT"
-      },
-      {
-        "name": "updated_at_source",
-        "type": "DateTime?",
-        "constraint": "来源最近更新时间。",
-        "group": "DAT"
-      }
-    ],
-    "operations": [],
-    "opCount": 0,
-    "ccBadges": [],
-    "fieldCount": 9
-  },
-  {
-    "id": "TrafficSamplingRule",
-    "name": "受控线上回流采样规则",
-    "domain": "E",
-    "identity": "按 (rule_id, rev) 定位；仅写入锁定可写草稿 VER(datasetId,version)，草稿发布或权限漂移自动暂停。",
-    "type": "实体",
-    "stereotype": "«实体»",
-    "workPackage": "192",
-    "workPackages": [
-      "192"
-    ],
-    "boundary": "按 workspaceId、部署域及修订校验",
-    "plainDefinition": "受控线上回流采样规则",
-    "crossCutting": false,
-    "attributes": [
-      {
-        "name": "workspace",
-        "type": "Space.workspaceId",
-        "constraint": "按不可变空间标识和部署域隔离。改名不迁移资产。",
-        "group": "FK"
-      },
-      {
-        "name": "created_by",
-        "type": "Membership.membership_id",
-        "constraint": "逻辑外键指向 Membership.membership_id。",
-        "group": "FK"
-      },
-      {
-        "name": "created_at",
-        "type": "Instant",
-        "constraint": "UTC 创建时间。",
-        "group": "DAT"
-      },
-      {
-        "name": "rule_id",
-        "type": "UUID",
-        "constraint": "采样规则主键。",
-        "group": "PK"
-      },
-      {
-        "name": "rev",
-        "type": "Int",
-        "constraint": "采样规则修订号。",
-        "group": "PK"
-      },
-      {
-        "name": "deployment_id",
-        "type": "ModelDeployment.deployment_id",
-        "constraint": "关联托管端点。",
-        "group": "FK"
-      },
-      {
-        "name": "dataset_id",
-        "type": "DS.datasetId",
-        "constraint": "回流目标数据集。",
-        "group": "FK"
-      },
-      {
-        "name": "subset_id",
-        "type": "SUB.subsetId",
-        "constraint": "回流目标子集。",
-        "group": "FK"
-      },
-      {
-        "name": "draft_ref",
-        "type": "VER(datasetId,version)",
-        "constraint": "复合外键锁定可写草稿版本。",
-        "group": "FK"
-      },
-      {
-        "name": "latest_import",
-        "type": "IMP.taskId?",
-        "constraint": "最近一次脱敏写入导入任务。",
-        "group": "FK"
-      },
-      {
-        "name": "mode",
-        "type": "Enum",
-        "constraint": "random | low | either",
-        "group": "DAT"
-      },
-      {
-        "name": "threshold",
-        "type": "Decimal?",
-        "constraint": "严格小于阈值触发（如 0.649 < 0.65）。",
-        "group": "DAT"
-      },
-      {
-        "name": "enabled",
-        "type": "Boolean",
-        "constraint": "默认关闭；目标草稿发布即暂停。",
-        "group": "DAT"
-      }
-    ],
-    "operations": [],
-    "opCount": 0,
-    "ccBadges": [],
-    "fieldCount": 13
+    "fieldCount": 11
   },
   {
     "id": "SPAN",

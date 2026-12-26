@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1384" height="7630" viewBox="0 0 1384 7630" font-family="system-ui,-apple-system,sans-serif" font-size="13" fill="#0f172a" style="background:#f8fafc"><style>g:target rect:first-of-type{stroke:#d97706;stroke-width:3}a:hover text{text-decoration:underline}</style><title>Tars · 全局实体关系 / Global Class Model</title>
-<text x="24" y="38" font-size="22" font-weight="700" fill="#0f172a">Tars · 66 个核心实体 / 116 条业务关系</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1384" height="6922" viewBox="0 0 1384 6922" font-family="system-ui,-apple-system,sans-serif" font-size="13" fill="#0f172a" style="background:#f8fafc"><style>g:target rect:first-of-type{stroke:#d97706;stroke-width:3}a:hover text{text-decoration:underline}</style><title>Tars · 全局实体关系 / Global Class Model</title>
+<text x="24" y="38" font-size="22" font-weight="700" fill="#0f172a">Tars · 61 个核心实体 / 95 条业务关系</text>
 <text x="24" y="64" font-size="13.5" fill="#475569">按业务域分组 · 完整展示字段中文说明与关系基数 · 推荐使用 uml-reading.html 交互浏览 / Interactive view in uml-reading.html</text>
-<g id="DS" class="node" transform="translate(18 84)"><rect width="440" height="362" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">DS · 数据集</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
+<g id="DS" class="node" transform="translate(18 84)"><rect width="440" height="340" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">DS · 数据集</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>稳定标识；删除恢复沿用原 ID。</title>PK · datasetId <tspan fill="#64748b">— 稳定标识；删除恢复沿用原 ID。</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>数据卡显示名称；目录可按名称及 ID 查找。</title>DAT · name <tspan fill="#64748b">— 数据卡显示名称；目录可按名称及 ID 查找。</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>稳定成员标识，交接不转让个人令牌。</title>FK · owner <tspan fill="#64748b">— 稳定成员标识，交接不转让个人令牌。</tspan></text>
@@ -14,7 +14,6 @@
 <a id="R-08" href="#ACL"><text x="14" y="254" font-size="12" fill="#1d4ed8"><title>记录数据集访问授权</title>R-08 · 1:0..N → ACL (记录数据集访问授权)</text></a>
 <a id="R-09" href="#TRASH"><text x="14" y="276" font-size="12" fill="#1d4ed8"><title>进入回收清理</title>R-09 · 1:0..N（生命周期） → TRASH (进入回收清理)</text></a>
 <a id="R-25" href="#STORE"><text x="14" y="298" font-size="12" fill="#1d4ed8"><title>声明默认存储策略</title>R-25 · 1:1（当前） → STORE (声明默认存储策略)</text></a>
-<a id="T191-04" href="#TrainingSpec"><text x="14" y="320" font-size="12" fill="#1d4ed8"><title>定义目标</title>T191-04 · 1:N → TrainingSpec (定义目标)</text></a>
 </g>
 <g id="VER" class="node" transform="translate(472 84)"><rect width="440" height="362" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">VER · 数据集版本</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>同一数据集内版本唯一；不是物理表主键合同。</title>PK · datasetId + version <tspan fill="#64748b">— 同一数据集内版本唯一；不是物理表主键合同。</tspan></text>
@@ -330,7 +329,7 @@
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · space <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="118" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · expiresAt <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 </g>
-<g id="Space" class="node" transform="translate(926 3332)"><rect width="440" height="252" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">Space · 工作空间</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
+<g id="Space" class="node" transform="translate(926 3332)"><rect width="440" height="230" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">Space · 工作空间</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>PK · name <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · seatLimit <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · membership <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
@@ -338,40 +337,39 @@
 <a id="FOUND-5" href="#Entitlement"><text x="14" y="144" font-size="12" fill="#1d4ed8"><title>使用</title>FOUND-5 · 1:N → Entitlement (使用)</text></a>
 <a id="ACC90-3" href="#ApiApplication"><text x="14" y="166" font-size="12" fill="#1d4ed8"><title>登记</title>ACC90-3 · 1:N → ApiApplication (登记)</text></a>
 <a id="W2-7" href="#ONT"><text x="14" y="188" font-size="12" fill="#1d4ed8"><title>管理本体</title>W2-7 · 1:N → ONT (管理本体)</text></a>
-<a id="T191-01" href="#ComputeTarget"><text x="14" y="210" font-size="12" fill="#1d4ed8"><title>管理执行位置</title>T191-01 · 1:N → ComputeTarget (管理执行位置)</text></a>
 </g>
-<g id="Membership" class="node" transform="translate(18 3600)"><rect width="440" height="164" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">Membership · 空间成员</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
+<g id="Membership" class="node" transform="translate(18 3578)"><rect width="440" height="164" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">Membership · 空间成员</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>PK · membership_id <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · account <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · role <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <a id="FOUND-3" href="#Role"><text x="14" y="122" font-size="12" fill="#1d4ed8"><title>授予</title>FOUND-3 · 1:N → Role (授予)</text></a>
 </g>
-<g id="Invitation" class="node" transform="translate(472 3600)"><rect width="440" height="186" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">Invitation · 成员邀请</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
+<g id="Invitation" class="node" transform="translate(472 3578)"><rect width="440" height="186" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">Invitation · 成员邀请</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>PK · code <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · email <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · expires <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="118" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · status <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <a id="FOUND-4" href="#Membership"><text x="14" y="144" font-size="12" fill="#1d4ed8"><title>接受后建立</title>FOUND-4 · 1:N → Membership (接受后建立)</text></a>
 </g>
-<g id="Role" class="node" transform="translate(926 3600)"><rect width="440" height="142" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">Role · 角色权限</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
+<g id="Role" class="node" transform="translate(926 3578)"><rect width="440" height="142" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">Role · 角色权限</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>PK · name <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · permission <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · dependency <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 </g>
-<g id="Entitlement" class="node" transform="translate(18 3802)"><rect width="440" height="186" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">Entitlement · 空间用量与只读授权（BYOK / License）</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
+<g id="Entitlement" class="node" transform="translate(18 3780)"><rect width="440" height="186" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">Entitlement · 空间用量与只读授权（BYOK / License）</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>离线 License 或云端空间配额档案标识。</title>PK · license_id <tspan fill="#64748b">— 离线 License 或云端空间配额档案标识。</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>工作空间活跃成员与待接受邀请合计席位上限。</title>DAT · seat_limit <tspan fill="#64748b">— 工作空间活跃成员与待接受邀请合计席位上限。</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>托管存储用量配额上限（外部零拷贝引用不计入）。</title>DAT · storage_quota_bytes <tspan fill="#64748b">— 托管存储用量配额上限（外部零拷贝引用不计入）。</tspan></text>
 <text x="14" y="118" font-size="12" fill="#1e293b"><title>cloud_byok | onprem_strict_vpc</title>DAT · residency_mode <tspan fill="#64748b">— cloud_byok | onprem_strict</tspan></text>
 <text x="14" y="140" font-size="12" fill="#1e293b"><title>私有部署离线 License 有效期截止日期。</title>DAT · expiry <tspan fill="#64748b">— 私有部署离线 License 有效期截止日期。</tspan></text>
 </g>
-<g id="Notification" class="node" transform="translate(472 3802)"><rect width="440" height="164" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">Notification · 站内通知</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
+<g id="Notification" class="node" transform="translate(472 3780)"><rect width="440" height="164" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">Notification · 站内通知</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>PK · id <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · type <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · readKey <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <a id="FOUND-7" href="#Account"><text x="14" y="122" font-size="12" fill="#1d4ed8"><title>送达</title>FOUND-7 · 1:N → Account (送达)</text></a>
 </g>
-<g id="ExportFile" class="node" transform="translate(926 3802)"><rect width="440" height="208" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">ExportFile · 导出文件</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
+<g id="ExportFile" class="node" transform="translate(926 3780)"><rect width="440" height="208" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">ExportFile · 导出文件</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>PK · id <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · dataset_version <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · run_id <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
@@ -379,20 +377,20 @@
 <text x="14" y="140" font-size="12" fill="#1e293b"><title>产物所属尝试。</title>DAT · attempt_no <tspan fill="#64748b">— 产物所属尝试。</tspan></text>
 <a id="FOUND-8" href="#RunRecord"><text x="14" y="166" font-size="12" fill="#1d4ed8"><title>来源于</title>FOUND-8 · 1:N → RunRecord (来源于)</text></a>
 </g>
-<g id="AuditEntry" class="node" transform="translate(18 4026)"><rect width="440" height="164" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">AuditEntry · 审计事件</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
+<g id="AuditEntry" class="node" transform="translate(18 4004)"><rect width="440" height="164" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">AuditEntry · 审计事件</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>PK · id <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · actor <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · event <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <a id="FOUND-9" href="#ExportFile"><text x="14" y="122" font-size="12" fill="#1d4ed8"><title>记录下载</title>FOUND-9 · 1:N → ExportFile (记录下载)</text></a>
 </g>
-<g id="RunRecord" class="node" transform="translate(472 4026)"><rect width="440" height="186" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">RunRecord · 运行记录</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
+<g id="RunRecord" class="node" transform="translate(472 4004)"><rect width="440" height="186" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">RunRecord · 运行记录</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>PK · run_id <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · model_version <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · status <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="118" font-size="12" fill="#1e293b"><title>锁定版本成员、子集、字段顺序和输入编码。</title>DAT · input_revision <tspan fill="#64748b">— 锁定版本成员、子集、字段顺序和输入编码。</tspan></text>
 <a id="FOUND-12" href="#CanonicalEnvelope"><text x="14" y="144" font-size="12" fill="#1d4ed8"><title>固定逐条回执</title>FOUND-12 · 1:N → CanonicalEnvelope (固定逐条回执)</text></a>
 </g>
-<g id="CanonicalEnvelope" class="node" transform="translate(926 4026)"><rect width="440" height="560" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">CanonicalEnvelope · 固定输出信封</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
+<g id="CanonicalEnvelope" class="node" transform="translate(926 4004)"><rect width="440" height="560" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">CanonicalEnvelope · 固定输出信封</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>运行可有多个成员和尝试。</title>FK · run_id <tspan fill="#64748b">— 运行可有多个成员和尝试。</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · item_id <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · dataset_version <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
@@ -416,17 +414,17 @@
 <text x="14" y="492" font-size="12" fill="#1e293b"><title>语音分段左闭右开，audioManifest 同为秒。</title>DAT · start_sec / end_sec <tspan fill="#64748b">— 语音分段左闭右开，audioManifest 同为秒</tspan></text>
 <a id="FOUND-13" href="#AtomicPrimitive"><text x="14" y="518" font-size="12" fill="#1d4ed8"><title>组合</title>FOUND-13 · 1:0..N → AtomicPrimitive (组合)</text></a>
 </g>
-<g id="AtomicPrimitive" class="node" transform="translate(18 4602)"><rect width="440" height="142" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">AtomicPrimitive · 原子标注体</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
+<g id="AtomicPrimitive" class="node" transform="translate(18 4580)"><rect width="440" height="142" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">AtomicPrimitive · 原子标注体</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>PK · atom_id <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · kind <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · payload <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 </g>
-<g id="OntologyMappingRule" class="node" transform="translate(472 4602)"><rect width="440" height="142" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">OntologyMappingRule · 本体映射规则</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
+<g id="OntologyMappingRule" class="node" transform="translate(472 4580)"><rect width="440" height="142" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">OntologyMappingRule · 本体映射规则</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>PK · rule_id <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · ontology_version <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · label_map <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 </g>
-<g id="ModelAlias" class="node" transform="translate(926 4602)"><rect width="440" height="230" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">ModelAlias · 模型能力别名</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
+<g id="ModelAlias" class="node" transform="translate(926 4580)"><rect width="440" height="230" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">ModelAlias · 模型能力别名</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>PK · id <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · supported_tasks <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · input_modalities <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
@@ -435,17 +433,17 @@
 <text x="14" y="162" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · tier <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <a id="FOUND-15" href="#ModelRevision"><text x="14" y="188" font-size="12" fill="#1d4ed8"><title>启用校验通过的修订</title>FOUND-15 · 1:N → ModelRevision (启用校验通过的修订)</text></a>
 </g>
-<g id="ProtocolDriver" class="node" transform="translate(18 4848)"><rect width="440" height="142" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">ProtocolDriver · 协议驱动</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
+<g id="ProtocolDriver" class="node" transform="translate(18 4826)"><rect width="440" height="142" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">ProtocolDriver · 协议驱动</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>PK · driver <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · request_template <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · response_map <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 </g>
-<g id="CredentialRef" class="node" transform="translate(472 4848)"><rect width="440" height="142" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">CredentialRef · 凭证引用</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
+<g id="CredentialRef" class="node" transform="translate(472 4826)"><rect width="440" height="142" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">CredentialRef · 凭证引用</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>PK · id <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · cipher <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · iv <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 </g>
-<g id="ModelRevision" class="node" transform="translate(926 4848)"><rect width="440" height="252" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">ModelRevision · 生效配置修订</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
+<g id="ModelRevision" class="node" transform="translate(926 4826)"><rect width="440" height="252" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">ModelRevision · 生效配置修订</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>PK · revision <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · driver <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · credentialRef <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
@@ -455,7 +453,7 @@
 <a id="FOUND-18" href="#CredentialRef"><text x="14" y="188" font-size="12" fill="#1d4ed8"><title>引用加密密钥</title>FOUND-18 · 1:N → CredentialRef (引用加密密钥)</text></a>
 <a id="W2-6" href="#ProtocolDriver"><text x="14" y="210" font-size="12" fill="#1d4ed8"><title>指定协议</title>W2-6 · N:1 → ProtocolDriver (指定协议)</text></a>
 </g>
-<g id="ExecutionSnapshot" class="node" transform="translate(18 5116)"><rect width="440" height="208" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">ExecutionSnapshot · 运行快照</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
+<g id="ExecutionSnapshot" class="node" transform="translate(18 5094)"><rect width="440" height="208" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">ExecutionSnapshot · 运行快照</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>PK · run_id <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · dataset_version <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · model_revision <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
@@ -463,26 +461,26 @@
 <a id="FOUND-19" href="#ModelRevision"><text x="14" y="144" font-size="12" fill="#1d4ed8"><title>冻结已生效版本</title>FOUND-19 · 1:N → ModelRevision (冻结已生效版本)</text></a>
 <a id="FOUND-20" href="#InferenceShard"><text x="14" y="166" font-size="12" fill="#1d4ed8"><title>仅分派授权输入</title>FOUND-20 · 1:N → InferenceShard (仅分派授权输入)</text></a>
 </g>
-<g id="InferenceShard" class="node" transform="translate(472 5116)"><rect width="440" height="164" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">InferenceShard · 队列分片</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
+<g id="InferenceShard" class="node" transform="translate(472 5094)"><rect width="440" height="164" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">InferenceShard · 队列分片</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>PK · shard_id <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · item_ids <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · status <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <a id="FOUND-21" href="#GatewayCall"><text x="14" y="122" font-size="12" fill="#1d4ed8"><title>按并发限额调度</title>FOUND-21 · 1:N → GatewayCall (按并发限额调度)</text></a>
 </g>
-<g id="GatewayCall" class="node" transform="translate(926 5116)"><rect width="440" height="186" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">GatewayCall · 协议调用</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
+<g id="GatewayCall" class="node" transform="translate(926 5094)"><rect width="440" height="186" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">GatewayCall · 协议调用</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>PK · item_id <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · attempts <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · latency <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="118" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · raw_output_ref <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <a id="FOUND-22" href="#RevisionLayer"><text x="14" y="144" font-size="12" fill="#1d4ed8"><title>按幂等键写入</title>FOUND-22 · 1:N → RevisionLayer (按幂等键写入)</text></a>
 </g>
-<g id="RevisionLayer" class="node" transform="translate(18 5340)"><rect width="440" height="164" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">RevisionLayer · 独立修订层</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
+<g id="RevisionLayer" class="node" transform="translate(18 5318)"><rect width="440" height="164" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">RevisionLayer · 独立修订层</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>PK · key <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · run_id <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · item_id <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 <text x="14" y="118" font-size="12" fill="#1e293b"><title>保存在当前部署与空间范围内。</title>DAT · adapter_id <tspan fill="#64748b">— 保存在当前部署与空间范围内。</tspan></text>
 </g>
-<g id="LoginRequest" class="node" transform="translate(472 5340)"><rect width="440" height="208" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">LoginRequest · 单次登录请求</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
+<g id="LoginRequest" class="node" transform="translate(472 5318)"><rect width="440" height="208" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">LoginRequest · 单次登录请求</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>本人在有效期内核对并确认或拒绝</title>PK · id <tspan fill="#64748b">— 本人在有效期内核对并确认或拒绝</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>本人在有效期内核对并确认或拒绝</title>DAT · account <tspan fill="#64748b">— 本人在有效期内核对并确认或拒绝</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>本人在有效期内核对并确认或拒绝</title>DAT · workspace <tspan fill="#64748b">— 本人在有效期内核对并确认或拒绝</tspan></text>
@@ -490,7 +488,7 @@
 <text x="14" y="140" font-size="12" fill="#1e293b"><title>本人在有效期内核对并确认或拒绝</title>DAT · expiresAt <tspan fill="#64748b">— 本人在有效期内核对并确认或拒绝</tspan></text>
 <a id="ACC90-2" href="#DeviceSession"><text x="14" y="166" font-size="12" fill="#1d4ed8"><title>一次批准建立</title>ACC90-2 · 1:0..1 → DeviceSession (一次批准建立)</text></a>
 </g>
-<g id="DeviceSession" class="node" transform="translate(926 5340)"><rect width="440" height="230" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">DeviceSession · 设备会话</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
+<g id="DeviceSession" class="node" transform="translate(926 5318)"><rect width="440" height="230" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">DeviceSession · 设备会话</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>本人退出或解除；设备授权上限与当前权限取交集</title>PK · id <tspan fill="#64748b">— 本人退出或解除；设备授权上限与当前权限取交集</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>本人退出或解除；设备授权上限与当前权限取交集</title>DAT · account <tspan fill="#64748b">— 本人退出或解除；设备授权上限与当前权限取交集</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>本人退出或解除；设备授权上限与当前权限取交集</title>DAT · workspace <tspan fill="#64748b">— 本人退出或解除；设备授权上限与当前权限取交集</tspan></text>
@@ -499,7 +497,7 @@
 <text x="14" y="162" font-size="12" fill="#1e293b"><title>本人退出或解除；设备授权上限与当前权限取交集</title>DAT · lastUsedAt <tspan fill="#64748b">— 本人退出或解除；设备授权上限与当前权限取交集</tspan></text>
 <a id="ACC90-9" href="#AuditEntry"><text x="14" y="188" font-size="12" fill="#1d4ed8"><title>记录本人请求</title>ACC90-9 · 1:N → AuditEntry (记录本人请求)</text></a>
 </g>
-<g id="ApiApplication" class="node" transform="translate(18 5586)"><rect width="440" height="274" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">ApiApplication · 应用身份</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
+<g id="ApiApplication" class="node" transform="translate(18 5564)"><rect width="440" height="274" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">ApiApplication · 应用身份</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>空间 Owner 在可授范围内管理，吊销不可逆</title>PK · id <tspan fill="#64748b">— 空间 Owner 在可授范围内管理，吊销不可逆</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>空间 Owner 在可授范围内管理，吊销不可逆</title>DAT · clientId <tspan fill="#64748b">— 空间 Owner 在可授范围内管理，吊销不可逆</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>空间 Owner 在可授范围内管理，吊销不可逆</title>DAT · creator <tspan fill="#64748b">— 空间 Owner 在可授范围内管理，吊销不可逆</tspan></text>
@@ -510,19 +508,19 @@
 <a id="ACC90-7" href="#CredentialVersion"><text x="14" y="210" font-size="12" fill="#1d4ed8"><title>轮换</title>ACC90-7 · 1:N → CredentialVersion (轮换)</text></a>
 <a id="ACC90-8" href="#AuditEntry"><text x="14" y="232" font-size="12" fill="#1d4ed8"><title>记录请求结果</title>ACC90-8 · 1:N → AuditEntry (记录请求结果)</text></a>
 </g>
-<g id="ApplicationGrant" class="node" transform="translate(472 5586)"><rect width="440" height="186" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">ApplicationGrant · 应用授权</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
+<g id="ApplicationGrant" class="node" transform="translate(472 5564)"><rect width="440" height="186" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">ApplicationGrant · 应用授权</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>指定数据集或明确全空间，分项校验</title>PK · appId <tspan fill="#64748b">— 指定数据集或明确全空间，分项校验</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>指定数据集或明确全空间，分项校验</title>DAT · all <tspan fill="#64748b">— 指定数据集或明确全空间，分项校验</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>指定数据集或明确全空间，分项校验</title>DAT · datasetIds <tspan fill="#64748b">— 指定数据集或明确全空间，分项校验</tspan></text>
 <text x="14" y="118" font-size="12" fill="#1e293b"><title>指定数据集或明确全空间，分项校验</title>DAT · ops <tspan fill="#64748b">— 指定数据集或明确全空间，分项校验</tspan></text>
 <a id="ACC90-6" href="#DS"><text x="14" y="144" font-size="12" fill="#1d4ed8"><title>指定或覆盖全空间</title>ACC90-6 · N:M → DS (指定或覆盖全空间)</text></a>
 </g>
-<g id="CredentialVersion" class="node" transform="translate(926 5586)"><rect width="440" height="142" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">CredentialVersion · 应用凭据版本</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
+<g id="CredentialVersion" class="node" transform="translate(926 5564)"><rect width="440" height="142" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">CredentialVersion · 应用凭据版本</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>仅启用且不处于重叠期的应用可轮换</title>PK · appId <tspan fill="#64748b">— 仅启用且不处于重叠期的应用可轮换</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>仅启用且不处于重叠期的应用可轮换</title>PK · version <tspan fill="#64748b">— 仅启用且不处于重叠期的应用可轮换</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>仅启用且不处于重叠期的应用可轮换</title>DAT · overlapUntil <tspan fill="#64748b">— 仅启用且不处于重叠期的应用可轮换</tspan></text>
 </g>
-<g id="MedicalVolumeAsset" class="node" transform="translate(18 5876)"><rect width="440" height="208" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">MedicalVolumeAsset · 医疗体序列</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
+<g id="MedicalVolumeAsset" class="node" transform="translate(18 5854)"><rect width="440" height="208" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">MedicalVolumeAsset · 医疗体序列</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>序列和资源修订。</title>PK · series_revision <tspan fill="#64748b">— 序列和资源修订。</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>严格 true 且无冲突才可通过声明门禁。</title>DAT · phi_declaration <tspan fill="#64748b">— 严格 true 且无冲突才可通过声明门禁。</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>unverified | verified | failed</title>DAT · verification_status <tspan fill="#64748b">— unverified | verified | fa</tspan></text>
@@ -530,7 +528,7 @@
 <text x="14" y="140" font-size="12" fill="#1e293b"><title>原件位置与修订，未知不推断。</title>DAT · residency <tspan fill="#64748b">— 原件位置与修订，未知不推断。</tspan></text>
 <text x="14" y="162" font-size="12" fill="#1e293b"><title>同次检查的报告配对键。</title>DAT · report_key <tspan fill="#64748b">— 同次检查的报告配对键。</tspan></text>
 </g>
-<g id="EvaluationRun" class="node" transform="translate(472 5876)"><rect width="440" height="252" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#be123c"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">EvaluationRun · 评估运行</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#be123c">域 E</text>
+<g id="EvaluationRun" class="node" transform="translate(472 5854)"><rect width="440" height="252" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#be123c"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">EvaluationRun · 评估运行</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#be123c">域 E</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>单次评估。</title>PK · evaluation_id <tspan fill="#64748b">— 单次评估。</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>按目标和来源配对。</title>FK · source_run_id <tspan fill="#64748b">— 按目标和来源配对。</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>区分 format_score 与 rubric_score。</title>DAT · scorer_method <tspan fill="#64748b">— 区分 format_score 与 rubric_s</tspan></text>
@@ -540,122 +538,24 @@
 <text x="14" y="184" font-size="12" fill="#1e293b"><title>固定参考层、预测层及输入输出字段。</title>DAT · locked_layers <tspan fill="#64748b">— 固定参考层、预测层及输入输出字段。</tspan></text>
 <a id="W2-3" href="#RunRecord"><text x="14" y="210" font-size="12" fill="#be123c"><title>引用预测</title>W2-3 · N:M → RunRecord (引用预测)</text></a>
 </g>
-<g id="ComputeTarget" class="node" transform="translate(926 5876)"><rect width="440" height="406" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#7c3aed"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">ComputeTarget · 训练算力目标</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#7c3aed">域 C</text>
-<text x="14" y="52" font-size="12" fill="#1e293b"><title>按不可变空间标识和部署域隔离。改名不迁移资产。</title>FK · workspace <tspan fill="#64748b">— 按不可变空间标识和部署域隔离。改名不迁移资产。</tspan></text>
-<text x="14" y="74" font-size="12" fill="#1e293b"><title>逻辑外键指向 Membership.membership_id。</title>FK · created_by <tspan fill="#64748b">— 逻辑外键指向 Membership.membersh</tspan></text>
-<text x="14" y="96" font-size="12" fill="#1e293b"><title>UTC 创建时间。</title>DAT · created_at <tspan fill="#64748b">— UTC 创建时间。</tspan></text>
-<text x="14" y="118" font-size="12" fill="#1e293b"><title>算力目标主键。</title>PK · target_id <tspan fill="#64748b">— 算力目标主键。</tspan></text>
-<text x="14" y="140" font-size="12" fill="#1e293b"><title>配置修订号，修改递增。</title>PK · rev <tspan fill="#64748b">— 配置修订号，修改递增。</tspan></text>
-<text x="14" y="162" font-size="12" fill="#1e293b"><title>委托短期访问凭据引用。</title>FK · credential_ref <tspan fill="#64748b">— 委托短期访问凭据引用。</tspan></text>
-<text x="14" y="184" font-size="12" fill="#1e293b"><title>挂载已授权存储位置修订。</title>FK · storage_ref <tspan fill="#64748b">— 挂载已授权存储位置修订。</tspan></text>
-<text x="14" y="206" font-size="12" fill="#1e293b"><title>byoc | local | cloud</title>DAT · track <tspan fill="#64748b">— byoc | local | cloud</tspan></text>
-<text x="14" y="228" font-size="12" fill="#1e293b"><title>kubernetes | slurm | skypilot | pai | local_cli | cloud</title>DAT · provider <tspan fill="#64748b">— kubernetes | slurm | skypi</tspan></text>
-<text x="14" y="250" font-size="12" fill="#1e293b"><title>计算所在区域与驻留域。</title>DAT · region <tspan fill="#64748b">— 计算所在区域与驻留域。</tspan></text>
-<text x="14" y="272" font-size="12" fill="#1e293b"><title>集群队列或资源分区。</title>DAT · queue <tspan fill="#64748b">— 集群队列或资源分区。</tspan></text>
-<text x="14" y="294" font-size="12" fill="#1e293b"><title>可用卡型、显存与已校准 profile 清单。</title>DAT · gpu_profiles <tspan fill="#64748b">— 可用卡型、显存与已校准 profile 清单。</tspan></text>
-<text x="14" y="316" font-size="12" fill="#1e293b"><title>pending | ready | offline | disabled</title>DAT · status <tspan fill="#64748b">— pending | ready | offline </tspan></text>
-<a id="T191-02" href="#CredentialRef"><text x="14" y="342" font-size="12" fill="#7c3aed"><title>委托短期访问</title>T191-02 · N:0..1 → CredentialRef (委托短期访问)</text></a>
-<a id="T191-03" href="#LOC"><text x="14" y="364" font-size="12" fill="#7c3aed"><title>挂载授权位置</title>T191-03 · N:0..1 → LOC (挂载授权位置)</text></a>
+<g id="ExternalTrainingHandoff" class="node" transform="translate(926 5854)"><rect width="440" height="406" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#b45309"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">ExternalTrainingHandoff · 外部训练对接与回流闭环</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#b45309">域 D</text>
+<text x="14" y="52" font-size="12" fill="#1e293b"><title>按不可变空间标识和部署域隔离。</title>FK · workspace <tspan fill="#64748b">— 按不可变空间标识和部署域隔离。</tspan></text>
+<text x="14" y="74" font-size="12" fill="#1e293b"><title>外部训练对接记录主键。</title>PK · handoff_id <tspan fill="#64748b">— 外部训练对接记录主键。</tspan></text>
+<text x="14" y="96" font-size="12" fill="#1e293b"><title>所属数据集标识。</title>FK · dataset_id <tspan fill="#64748b">— 所属数据集标识。</tspan></text>
+<text x="14" y="118" font-size="12" fill="#1e293b"><title>仅允许绑定不可变已发布快照，拒绝草稿。</title>FK · version_ref <tspan fill="#64748b">— 仅允许绑定不可变已发布快照，拒绝草稿。</tspan></text>
+<text x="14" y="140" font-size="12" fill="#1e293b"><title>目标子集标识。</title>FK · subset_id <tspan fill="#64748b">— 目标子集标识。</tspan></text>
+<text x="14" y="162" font-size="12" fill="#1e293b"><title>硬锁定排除 [&quot;test&quot;]，防止测试集泄漏。</title>DAT · excluded_splits <tspan fill="#64748b">— 硬锁定排除 [&quot;test&quot;]，防止测试集泄漏。</tspan></text>
+<text x="14" y="184" font-size="12" fill="#1e293b"><title>coco_yolo_manifest | dpo_jsonl | audio_ljspeech_manifest | video_mot_json | jsonl_manifest</title>DAT · delivery_format <tspan fill="#64748b">— coco_yolo_manifest | dpo_j</tspan></text>
+<text x="14" y="206" font-size="12" fill="#1e293b"><title>显式绑定的监督真值列名。</title>DAT · truth_field <tspan fill="#64748b">— 显式绑定的监督真值列名。</tspan></text>
+<text x="14" y="228" font-size="12" fill="#1e293b"><title>可选来源评估报告或 A/B 退化切片上下文。</title>FK · source_eval_id <tspan fill="#64748b">— 可选来源评估报告或 A/B 退化切片上下文。</tspan></text>
+<text x="14" y="250" font-size="12" fill="#1e293b"><title>可选训后接入的外部私有推理端点（vLLM / Triton / HTTP）。</title>FK · return_endpoint_ref <tspan fill="#64748b">— 可选训后接入的外部私有推理端点（vLLM / Tri</tspan></text>
+<text x="14" y="272" font-size="12" fill="#1e293b"><title>CLI 按 item_id 回传的独立预测列名（不覆写真值）。</title>DAT · return_prediction_column <tspan fill="#64748b">— CLI 按 item_id 回传的独立预测列名（不覆</tspan></text>
+<a id="EXT218-01" href="#VER"><text x="14" y="298" font-size="12" fill="#b45309"><title>锁定不可变发布快照</title>EXT218-01 · N:1 → VER (锁定不可变发布快照)</text></a>
+<a id="EXT218-02" href="#SUB"><text x="14" y="320" font-size="12" fill="#b45309"><title>排除test导出子集</title>EXT218-02 · N:1 → SUB (排除test导出子集)</text></a>
+<a id="EXT218-03" href="#EVAL"><text x="14" y="342" font-size="12" fill="#b45309"><title>承接短板与A/B回流</title>EXT218-03 · N:0..1 → EVAL (承接短板与A/B回流)</text></a>
+<a id="EXT218-04" href="#MODEL"><text x="14" y="364" font-size="12" fill="#b45309"><title>可选接入私有端点</title>EXT218-04 · N:0..1 → MODEL (可选接入私有端点)</text></a>
 </g>
-<g id="TrainingSpec" class="node" transform="translate(18 6298)"><rect width="440" height="648" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#b45309"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">TrainingSpec · 训练配置修订</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#b45309">域 D</text>
-<text x="14" y="52" font-size="12" fill="#1e293b"><title>按不可变空间标识和部署域隔离。改名不迁移资产。</title>FK · workspace <tspan fill="#64748b">— 按不可变空间标识和部署域隔离。改名不迁移资产。</tspan></text>
-<text x="14" y="74" font-size="12" fill="#1e293b"><title>逻辑外键指向 Membership.membership_id。</title>FK · created_by <tspan fill="#64748b">— 逻辑外键指向 Membership.membersh</tspan></text>
-<text x="14" y="96" font-size="12" fill="#1e293b"><title>UTC 创建时间。</title>DAT · created_at <tspan fill="#64748b">— UTC 创建时间。</tspan></text>
-<text x="14" y="118" font-size="12" fill="#1e293b"><title>训练配方主键。</title>PK · spec_id <tspan fill="#64748b">— 训练配方主键。</tspan></text>
-<text x="14" y="140" font-size="12" fill="#1e293b"><title>配方修订号，修改递增。</title>PK · rev <tspan fill="#64748b">— 配方修订号，修改递增。</tspan></text>
-<text x="14" y="162" font-size="12" fill="#1e293b"><title>所属数据集标识。</title>FK · dataset_id <tspan fill="#64748b">— 所属数据集标识。</tspan></text>
-<text x="14" y="184" font-size="12" fill="#1e293b"><title>复合逻辑外键锁定已发布版本。</title>FK · version_ref <tspan fill="#64748b">— 复合逻辑外键锁定已发布版本。</tspan></text>
-<text x="14" y="206" font-size="12" fill="#1e293b"><title>目标子集标识。</title>FK · subset_id <tspan fill="#64748b">— 目标子集标识。</tspan></text>
-<text x="14" y="228" font-size="12" fill="#1e293b"><title>显式按用途绑定冻结划分名单。</title>FK · split_refs[] <tspan fill="#64748b">— 显式按用途绑定冻结划分名单。</tspan></text>
-<text x="14" y="250" font-size="12" fill="#1e293b"><title>预检绑定的算力目标修订。</title>FK · target_ref <tspan fill="#64748b">— 预检绑定的算力目标修订。</tspan></text>
-<text x="14" y="272" font-size="12" fill="#1e293b"><title>承接主诊断评估报告。</title>FK · source_eval <tspan fill="#64748b">— 承接主诊断评估报告。</tspan></text>
-<text x="14" y="294" font-size="12" fill="#1e293b"><title>有序 A/B 诊断报告对 [A, B]。</title>FK · source_eval_pair[] <tspan fill="#64748b">— 有序 A/B 诊断报告对 [A, B]。</tspan></text>
-<text x="14" y="316" font-size="12" fill="#1e293b"><title>可选错题诊断固定名单。</title>FK · view_id <tspan fill="#64748b">— 可选错题诊断固定名单。</tspan></text>
-<text x="14" y="338" font-size="12" fill="#1e293b"><title>对比基准父代服务修订。</title>FK · parent_model <tspan fill="#64748b">— 对比基准父代服务修订。</tspan></text>
-<text x="14" y="360" font-size="12" fill="#1e293b"><title>补数或检索训练绑定的向量索引修订。</title>FK · index_id <tspan fill="#64748b">— 补数或检索训练绑定的向量索引修订。</tspan></text>
-<text x="14" y="382" font-size="12" fill="#1e293b"><title>JSON Pointer 来源理由与人工锁状态。</title>DAT · field_notes <tspan fill="#64748b">— JSON Pointer 来源理由与人工锁状态。</tspan></text>
-<text x="14" y="404" font-size="12" fill="#1e293b"><title>draft | needs_input | checking | blocked | ready | sealed</title>DAT · status <tspan fill="#64748b">— draft | needs_input | chec</tspan></text>
-<a id="T191-05" href="#VER"><text x="14" y="430" font-size="12" fill="#b45309"><title>锁定发布版本</title>T191-05 · N:1 → VER (锁定发布版本)</text></a>
-<a id="T191-06" href="#SUB"><text x="14" y="452" font-size="12" fill="#b45309"><title>选用子集</title>T191-06 · N:1 → SUB (选用子集)</text></a>
-<a id="T191-07" href="#SPL"><text x="14" y="474" font-size="12" fill="#b45309"><title>按用途冻结名单</title>T191-07 · N:M → SPL (按用途冻结名单)</text></a>
-<a id="T191-08" href="#VIEW"><text x="14" y="496" font-size="12" fill="#b45309"><title>引用错题名单</title>T191-08 · N:0..1 → VIEW (引用错题名单)</text></a>
-<a id="T191-09" href="#EvaluationRun"><text x="14" y="518" font-size="12" fill="#b45309"><title>承接诊断报告</title>T191-09 · N:0..1 → EvaluationRun (承接诊断报告)</text></a>
-<a id="T191-10" href="#IDX"><text x="14" y="540" font-size="12" fill="#b45309"><title>固定挖掘索引</title>T191-10 · N:0..1 → IDX (固定挖掘索引)</text></a>
-<a id="T191-11" href="#ModelRevision"><text x="14" y="562" font-size="12" fill="#b45309"><title>绑定父代</title>T191-11 · N:0..1 → ModelRevision (绑定父代)</text></a>
-<a id="T191-12" href="#ComputeTarget"><text x="14" y="584" font-size="12" fill="#b45309"><title>预检算力</title>T191-12 · N:0..1 → ComputeTarget (预检算力)</text></a>
-<a id="T191-13" href="#TrainingRun"><text x="14" y="606" font-size="12" fill="#b45309"><title>实例化</title>T191-13 · 1:N → TrainingRun (实例化)</text></a>
-</g>
-<g id="TrainingRun" class="node" transform="translate(472 6298)"><rect width="440" height="450" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#b45309"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">TrainingRun · 训练运行实例</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#b45309">域 D</text>
-<text x="14" y="52" font-size="12" fill="#1e293b"><title>按不可变空间标识和部署域隔离。改名不迁移资产。</title>FK · workspace <tspan fill="#64748b">— 按不可变空间标识和部署域隔离。改名不迁移资产。</tspan></text>
-<text x="14" y="74" font-size="12" fill="#1e293b"><title>逻辑外键指向 Membership.membership_id。</title>FK · created_by <tspan fill="#64748b">— 逻辑外键指向 Membership.membersh</tspan></text>
-<text x="14" y="96" font-size="12" fill="#1e293b"><title>UTC 创建时间。</title>DAT · created_at <tspan fill="#64748b">— UTC 创建时间。</tspan></text>
-<text x="14" y="118" font-size="12" fill="#1e293b"><title>训练运行主键。</title>PK · training_run_id <tspan fill="#64748b">— 训练运行主键。</tspan></text>
-<text x="14" y="140" font-size="12" fill="#1e293b"><title>固化引用的训练配方修订。</title>FK · spec_ref <tspan fill="#64748b">— 固化引用的训练配方修订。</tspan></text>
-<text x="14" y="162" font-size="12" fill="#1e293b"><title>调度目标算力修订。</title>FK · target_ref <tspan fill="#64748b">— 调度目标算力修订。</tspan></text>
-<text x="14" y="184" font-size="12" fill="#1e293b"><title>当前活跃尝试指针；历史尝试按 taskId 不可变反查。</title>FK · job_ref <tspan fill="#64748b">— 当前活跃尝试指针；历史尝试按 taskId 不可变反</tspan></text>
-<text x="14" y="206" font-size="12" fill="#1e293b"><title>派生来源运行（可空且不可成环）。</title>FK · parent_run_id <tspan fill="#64748b">— 派生来源运行（可空且不可成环）。</tspan></text>
-<text x="14" y="228" font-size="12" fill="#1e293b"><title>幂等提交键，配合 spec_ref 永久唯一。</title>DAT · launch_nonce <tspan fill="#64748b">— 幂等提交键，配合 spec_ref 永久唯一。</tspan></text>
-<text x="14" y="250" font-size="12" fill="#1e293b"><title>单一恢复所有者栅栏代次，拦截迟到旧包。</title>DAT · fencing_epoch <tspan fill="#64748b">— 单一恢复所有者栅栏代次，拦截迟到旧包。</tspan></text>
-<text x="14" y="272" font-size="12" fill="#1e293b"><title>queued | provisioning | running | checkpointing | finalizing | succeeded | pausing | paused | cancelling | paused_budget | recovering | cancelled | failed | failed_numeric</title>DAT · state <tspan fill="#64748b">— queued | provisioning | ru</tspan></text>
-<text x="14" y="294" font-size="12" fill="#1e293b"><title>累计微美元费用，重试不重置。</title>DAT · spent_usd_micro <tspan fill="#64748b">— 累计微美元费用，重试不重置。</tspan></text>
-<text x="14" y="316" font-size="12" fill="#1e293b"><title>plateau | budget | numeric | cancelled</title>DAT · stop_reason <tspan fill="#64748b">— plateau | budget | numeric</tspan></text>
-<a id="T191-14" href="#ComputeTarget"><text x="14" y="342" font-size="12" fill="#b45309"><title>调度</title>T191-14 · N:1 → ComputeTarget (调度)</text></a>
-<a id="T191-15" href="#JOB"><text x="14" y="364" font-size="12" fill="#b45309"><title>追踪尝试</title>T191-15 · 1:N → JOB (追踪尝试)</text></a>
-<a id="T191-16" href="#TrainingRun"><text x="14" y="386" font-size="12" fill="#b45309"><title>从旧运行派生</title>T191-16 · N:0..1 → TrainingRun (从旧运行派生)</text></a>
-<a id="T191-17" href="#ModelArtifactRevision"><text x="14" y="408" font-size="12" fill="#b45309"><title>固化</title>T191-17 · 1:N → ModelArtifactRevision (固化)</text></a>
-</g>
-<g id="ModelArtifactRevision" class="node" transform="translate(926 6298)"><rect width="440" height="494" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#7c3aed"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">ModelArtifactRevision · 不可变模型产物修订</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#7c3aed">域 C</text>
-<text x="14" y="52" font-size="12" fill="#1e293b"><title>按不可变空间标识和部署域隔离。改名不迁移资产。</title>FK · workspace <tspan fill="#64748b">— 按不可变空间标识和部署域隔离。改名不迁移资产。</tspan></text>
-<text x="14" y="74" font-size="12" fill="#1e293b"><title>逻辑外键指向 Membership.membership_id。</title>FK · created_by <tspan fill="#64748b">— 逻辑外键指向 Membership.membersh</tspan></text>
-<text x="14" y="96" font-size="12" fill="#1e293b"><title>UTC 创建时间。</title>DAT · created_at <tspan fill="#64748b">— UTC 创建时间。</tspan></text>
-<text x="14" y="118" font-size="12" fill="#1e293b"><title>产物修订主键。</title>PK · artifact_revision_id <tspan fill="#64748b">— 产物修订主键。</tspan></text>
-<text x="14" y="140" font-size="12" fill="#1e293b"><title>产出本次原生候选的训练运行。</title>FK · training_run_id <tspan fill="#64748b">— 产出本次原生候选的训练运行。</tspan></text>
-<text x="14" y="162" font-size="12" fill="#1e293b"><title>派生父修订（如 A1 来自 A0，A2 来自 A1）。</title>FK · derived_from <tspan fill="#64748b">— 派生父修订（如 A1 来自 A0，A2 来自 A1）</tspan></text>
-<text x="14" y="184" font-size="12" fill="#1e293b"><title>继承基座配置；外部无配置基座须锁可分发权重凭证。</title>FK · base_revision <tspan fill="#64748b">— 继承基座配置；外部无配置基座须锁可分发权重凭证。</tspan></text>
-<text x="14" y="206" font-size="12" fill="#1e293b"><title>冻结验收评估成绩单（A0 待验收可为空）。</title>FK · eval_refs[] <tspan fill="#64748b">— 冻结验收评估成绩单（A0 待验收可为空）。</tspan></text>
-<text x="14" y="228" font-size="12" fill="#1e293b"><title>生产或转换本次修订的任务尝试。</title>FK · job_ref <tspan fill="#64748b">— 生产或转换本次修订的任务尝试。</tspan></text>
-<text x="14" y="250" font-size="12" fill="#1e293b"><title>同一运行血缘标识。</title>DAT · lineage_id <tspan fill="#64748b">— 同一运行血缘标识。</tspan></text>
-<text x="14" y="272" font-size="12" fill="#1e293b"><title>修订序号 A0/A1/A2。</title>DAT · ordinal <tspan fill="#64748b">— 修订序号 A0/A1/A2。</tspan></text>
-<text x="14" y="294" font-size="12" fill="#1e293b"><title>native | adapter | decoder | engine</title>DAT · kind <tspan fill="#64748b">— native | adapter | decoder</tspan></text>
-<text x="14" y="316" font-size="12" fill="#1e293b"><title>不可变清单摘要。</title>DAT · digest <tspan fill="#64748b">— 不可变清单摘要。</tspan></text>
-<text x="14" y="338" font-size="12" fill="#1e293b"><title>pending | pass | fail | inconclusive</title>DAT · verdict <tspan fill="#64748b">— pending | pass | fail | in</tspan></text>
-<text x="14" y="360" font-size="12" fill="#1e293b"><title>批准绑定版本摘要与审批人。验收通过不自动批准。</title>DAT · approved <tspan fill="#64748b">— 批准绑定版本摘要与审批人。验收通过不自动批准。</tspan></text>
-<a id="T191-18" href="#ModelArtifactRevision"><text x="14" y="386" font-size="12" fill="#7c3aed"><title>派生变体</title>T191-18 · N:0..1 → ModelArtifactRevision (派生变体)</text></a>
-<a id="T191-19" href="#ModelRevision"><text x="14" y="408" font-size="12" fill="#7c3aed"><title>继承基座</title>T191-19 · N:1 → ModelRevision (继承基座)</text></a>
-<a id="T191-20" href="#EvaluationRun"><text x="14" y="430" font-size="12" fill="#7c3aed"><title>引用成绩单</title>T191-20 · N:M → EvaluationRun (引用成绩单)</text></a>
-<a id="T191-21" href="#JOB"><text x="14" y="452" font-size="12" fill="#7c3aed"><title>记录生产尝试</title>T191-21 · N:1 → JOB (记录生产尝试)</text></a>
-</g>
-<g id="ModelDeployment" class="node" transform="translate(18 6962)"><rect width="440" height="340" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#7c3aed"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">ModelDeployment · 接入服务状态</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#7c3aed">域 C</text>
-<text x="14" y="52" font-size="12" fill="#1e293b"><title>按不可变空间标识和部署域隔离。改名不迁移资产。</title>FK · workspace <tspan fill="#64748b">— 按不可变空间标识和部署域隔离。改名不迁移资产。</tspan></text>
-<text x="14" y="74" font-size="12" fill="#1e293b"><title>逻辑外键指向 Membership.membership_id。</title>FK · created_by <tspan fill="#64748b">— 逻辑外键指向 Membership.membersh</tspan></text>
-<text x="14" y="96" font-size="12" fill="#1e293b"><title>UTC 创建时间。</title>DAT · created_at <tspan fill="#64748b">— UTC 创建时间。</tspan></text>
-<text x="14" y="118" font-size="12" fill="#1e293b"><title>部署端点主键。</title>PK · deployment_id <tspan fill="#64748b">— 部署端点主键。</tspan></text>
-<text x="14" y="140" font-size="12" fill="#1e293b"><title>登记连接标识。</title>DAT · source <tspan fill="#64748b">— 登记连接标识。</tspan></text>
-<text x="14" y="162" font-size="12" fill="#1e293b"><title>登记至模型广场的固定服务修订。</title>FK · service_ref <tspan fill="#64748b">— 登记至模型广场的固定服务修订。</tspan></text>
-<text x="14" y="184" font-size="12" fill="#1e293b"><title>生效推理与协议配置修订。</title>FK · config_ref <tspan fill="#64748b">— 生效推理与协议配置修订。</tspan></text>
-<text x="14" y="206" font-size="12" fill="#1e293b"><title>登记服务当前可用性。</title>DAT · state <tspan fill="#64748b">— 登记服务当前可用性。</tspan></text>
-<text x="14" y="228" font-size="12" fill="#1e293b"><title>来源最近更新时间。</title>DAT · updated_at_source <tspan fill="#64748b">— 来源最近更新时间。</tspan></text>
-<a id="T191-24" href="#MODEL"><text x="14" y="254" font-size="12" fill="#7c3aed"><title>登记服务</title>T191-24 · N:1 → MODEL (登记服务)</text></a>
-<a id="T191-25" href="#ModelRevision"><text x="14" y="276" font-size="12" fill="#7c3aed"><title>引用固定修订</title>T191-25 · N:1 → ModelRevision (引用固定修订)</text></a>
-<a id="T191-31" href="#TrafficSamplingRule"><text x="14" y="298" font-size="12" fill="#7c3aed"><title>应用采样修订</title>T191-31 · 1:N → TrafficSamplingRule (应用采样修订)</text></a>
-</g>
-<g id="TrafficSamplingRule" class="node" transform="translate(472 6962)"><rect width="440" height="384" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#be123c"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">TrafficSamplingRule · 受控线上回流采样规则</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#be123c">域 E</text>
-<text x="14" y="52" font-size="12" fill="#1e293b"><title>按不可变空间标识和部署域隔离。改名不迁移资产。</title>FK · workspace <tspan fill="#64748b">— 按不可变空间标识和部署域隔离。改名不迁移资产。</tspan></text>
-<text x="14" y="74" font-size="12" fill="#1e293b"><title>逻辑外键指向 Membership.membership_id。</title>FK · created_by <tspan fill="#64748b">— 逻辑外键指向 Membership.membersh</tspan></text>
-<text x="14" y="96" font-size="12" fill="#1e293b"><title>UTC 创建时间。</title>DAT · created_at <tspan fill="#64748b">— UTC 创建时间。</tspan></text>
-<text x="14" y="118" font-size="12" fill="#1e293b"><title>采样规则主键。</title>PK · rule_id <tspan fill="#64748b">— 采样规则主键。</tspan></text>
-<text x="14" y="140" font-size="12" fill="#1e293b"><title>采样规则修订号。</title>PK · rev <tspan fill="#64748b">— 采样规则修订号。</tspan></text>
-<text x="14" y="162" font-size="12" fill="#1e293b"><title>关联托管端点。</title>FK · deployment_id <tspan fill="#64748b">— 关联托管端点。</tspan></text>
-<text x="14" y="184" font-size="12" fill="#1e293b"><title>回流目标数据集。</title>FK · dataset_id <tspan fill="#64748b">— 回流目标数据集。</tspan></text>
-<text x="14" y="206" font-size="12" fill="#1e293b"><title>回流目标子集。</title>FK · subset_id <tspan fill="#64748b">— 回流目标子集。</tspan></text>
-<text x="14" y="228" font-size="12" fill="#1e293b"><title>复合外键锁定可写草稿版本。</title>FK · draft_ref <tspan fill="#64748b">— 复合外键锁定可写草稿版本。</tspan></text>
-<text x="14" y="250" font-size="12" fill="#1e293b"><title>最近一次脱敏写入导入任务。</title>FK · latest_import <tspan fill="#64748b">— 最近一次脱敏写入导入任务。</tspan></text>
-<text x="14" y="272" font-size="12" fill="#1e293b"><title>random | low | either</title>DAT · mode <tspan fill="#64748b">— random | low | either</tspan></text>
-<text x="14" y="294" font-size="12" fill="#1e293b"><title>严格小于阈值触发（如 0.649 &lt; 0.65）。</title>DAT · threshold <tspan fill="#64748b">— 严格小于阈值触发（如 0.649 &lt; 0.65）。</tspan></text>
-<text x="14" y="316" font-size="12" fill="#1e293b"><title>默认关闭；目标草稿发布即暂停。</title>DAT · enabled <tspan fill="#64748b">— 默认关闭；目标草稿发布即暂停。</tspan></text>
-<a id="T191-32" href="#VER"><text x="14" y="342" font-size="12" fill="#be123c"><title>仅写目标草稿</title>T191-32 · N:1 → VER (仅写目标草稿)</text></a>
-</g>
-<g id="SPAN" class="node" transform="translate(926 6962)"><rect width="440" height="384" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">SPAN · 媒体策展片段</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
+<g id="SPAN" class="node" transform="translate(18 6276)"><rect width="440" height="384" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">SPAN · 媒体策展片段</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#1d4ed8">域 A</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>按不可变空间标识和部署域隔离。改名不迁移资产。</title>FK · workspace <tspan fill="#64748b">— 按不可变空间标识和部署域隔离。改名不迁移资产。</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>逻辑外键指向 Membership.membership_id。</title>FK · created_by <tspan fill="#64748b">— 逻辑外键指向 Membership.membersh</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>UTC 创建时间。</title>DAT · created_at <tspan fill="#64748b">— UTC 创建时间。</tspan></text>
@@ -671,13 +571,13 @@
 <text x="14" y="316" font-size="12" fill="#1e293b"><title>切分或抽帧规则修订号。</title>DAT · segmenter_rev <tspan fill="#64748b">— 切分或抽帧规则修订号。</tspan></text>
 <text x="14" y="338" font-size="12" fill="#1e293b"><title>多传感器时钟对齐与标定修订号。</title>DAT · alignment_rev <tspan fill="#64748b">— 多传感器时钟对齐与标定修订号。</tspan></text>
 </g>
-<g id="CandidateSet" class="node" transform="translate(18 7362)"><rect width="440" height="164" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#0f766e"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">CandidateSet · 多候选响应集合</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#0f766e">域 B</text>
+<g id="CandidateSet" class="node" transform="translate(472 6276)"><rect width="440" height="164" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#0f766e"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">CandidateSet · 多候选响应集合</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#0f766e">域 B</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>同组唯一非空标识（如 A/B/C），禁止重复。</title>PK · candidate_id <tspan fill="#64748b">— 同组唯一非空标识（如 A/B/C），禁止重复。</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>生成该候选的模型标识（如 GPT-6-Luna / Qwen3-32B），缺省隐藏。</title>DAT · model <tspan fill="#64748b">— 生成该候选的模型标识（如 GPT-6-Luna / </tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>候选文本内容；与 image 至少一项非空。</title>DAT · text <tspan fill="#64748b">— 候选文本内容；与 image 至少一项非空。</tspan></text>
 <text x="14" y="118" font-size="12" fill="#1e293b"><title>可选多模态候选图片引用。</title>DAT · image <tspan fill="#64748b">— 可选多模态候选图片引用。</tspan></text>
 </g>
-<g id="PreferenceRanking" class="node" transform="translate(472 7362)"><rect width="440" height="252" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#0f766e"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">PreferenceRanking · 偏好排序标注</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#0f766e">域 B</text>
+<g id="PreferenceRanking" class="node" transform="translate(926 6276)"><rect width="440" height="252" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#0f766e"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">PreferenceRanking · 偏好排序标注</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#0f766e">域 B</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>显式指向目标 candidates 列，多列时强制手选。</title>FK · target_field <tspan fill="#64748b">— 显式指向目标 candidates 列，多列时强制手</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>首选胜出 candidate_id，必须存在于绑定候选集合。</title>DAT · winner_id <tspan fill="#64748b">— 首选胜出 candidate_id，必须存在于绑定候</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>从优到劣唯一排序数组；导出标准 DPO 取首尾配对。</title>DAT · ranking <tspan fill="#64748b">— 从优到劣唯一排序数组；导出标准 DPO 取首尾配对。</tspan></text>
@@ -687,7 +587,7 @@
 <text x="14" y="184" font-size="12" fill="#1e293b"><title>仅在开启 swap_order_check 复评时记录，不造假。</title>DAT · position_consistent <tspan fill="#64748b">— 仅在开启 swap_order_check 复评时记</tspan></text>
 <a id="T213-02" href="#CandidateSet"><text x="14" y="210" font-size="12" fill="#0f766e"><title>显式 target_field 绑定候选列</title>T213-02 · N:1 → CandidateSet (显式 target_field 绑定候选列)</text></a>
 </g>
-<g id="VideoTrack" class="node" transform="translate(926 7362)"><rect width="440" height="230" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#0f766e"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">VideoTrack · 跨帧视频目标轨迹</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#0f766e">域 B</text>
+<g id="VideoTrack" class="node" transform="translate(18 6676)"><rect width="440" height="230" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#0f766e"/><text x="14" y="29" font-size="15.5" font-weight="700" fill="#0f172a">VideoTrack · 跨帧视频目标轨迹</text><text x="426" y="28" font-size="11" font-weight="600" text-anchor="end" fill="#0f766e">域 B</text>
 <text x="14" y="52" font-size="12" fill="#1e293b"><title>显式指向目标 video 列，多视频列强制手选。</title>FK · target_field <tspan fill="#64748b">— 显式指向目标 video 列，多视频列强制手选。</tspan></text>
 <text x="14" y="74" font-size="12" fill="#1e293b"><title>单视频片段内唯一轨迹编号（如 T01）。</title>PK · track_id <tspan fill="#64748b">— 单视频片段内唯一轨迹编号（如 T01）。</tspan></text>
 <text x="14" y="96" font-size="12" fill="#1e293b"><title>目标语义类别（vehicle / pedestrian / cyclist 等）。</title>DAT · label <tspan fill="#64748b">— 目标语义类别（vehicle / pedestria</tspan></text>

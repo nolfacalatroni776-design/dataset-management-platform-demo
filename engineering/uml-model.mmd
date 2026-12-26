@@ -13,7 +13,6 @@ classDiagram
   DS "1" --> "0..N" ACL : 记录数据集访问授权
   DS "1" --> "0..N（生命周期）" TRASH : 进入回收清理
   DS "1" --> "1（当前）" STORE : 声明默认存储策略
-  DS "1" --> "N" TrainingSpec : 定义目标
   class VER {
     +datasetId___version
     +datasetVersionId
@@ -337,7 +336,6 @@ classDiagram
   Space "1" --> "N" Entitlement : 使用
   Space "1" --> "N" ApiApplication : 登记
   Space "1" --> "N" ONT : 管理本体
-  Space "1" --> "N" ComputeTarget : 管理执行位置
   class Membership {
     +membership_id
     +account
@@ -538,121 +536,23 @@ classDiagram
     +locked_layers
   }
   EvaluationRun "N" --> "M" RunRecord : 引用预测
-  class ComputeTarget {
+  class ExternalTrainingHandoff {
     +workspace
-    +created_by
-    +created_at
-    +target_id
-    +rev
-    +credential_ref
-    +storage_ref
-    +track
-    +provider
-    +region
-    +queue
-    +gpu_profiles
-    +status
-  }
-  ComputeTarget "N" --> "0..1" CredentialRef : 委托短期访问
-  ComputeTarget "N" --> "0..1" LOC : 挂载授权位置
-  class TrainingSpec {
-    +workspace
-    +created_by
-    +created_at
-    +spec_id
-    +rev
+    +handoff_id
     +dataset_id
     +version_ref
     +subset_id
-    +split_refs__
-    +target_ref
-    +source_eval
-    +source_eval_pair__
-    +view_id
-    +parent_model
-    +index_id
-    +field_notes
-    +status
+    +excluded_splits
+    +delivery_format
+    +truth_field
+    +source_eval_id
+    +return_endpoint_ref
+    +return_prediction_column
   }
-  TrainingSpec "N" --> "1" VER : 锁定发布版本
-  TrainingSpec "N" --> "1" SUB : 选用子集
-  TrainingSpec "N" --> "M" SPL : 按用途冻结名单
-  TrainingSpec "N" --> "0..1" VIEW : 引用错题名单
-  TrainingSpec "N" --> "0..1" EvaluationRun : 承接诊断报告
-  TrainingSpec "N" --> "0..1" IDX : 固定挖掘索引
-  TrainingSpec "N" --> "0..1" ModelRevision : 绑定父代
-  TrainingSpec "N" --> "0..1" ComputeTarget : 预检算力
-  TrainingSpec "1" --> "N" TrainingRun : 实例化
-  class TrainingRun {
-    +workspace
-    +created_by
-    +created_at
-    +training_run_id
-    +spec_ref
-    +target_ref
-    +job_ref
-    +parent_run_id
-    +launch_nonce
-    +fencing_epoch
-    +state
-    +spent_usd_micro
-    +stop_reason
-  }
-  TrainingRun "N" --> "1" ComputeTarget : 调度
-  TrainingRun "1" --> "N" JOB : 追踪尝试
-  TrainingRun "N" --> "0..1" TrainingRun : 从旧运行派生
-  TrainingRun "1" --> "N" ModelArtifactRevision : 固化
-  class ModelArtifactRevision {
-    +workspace
-    +created_by
-    +created_at
-    +artifact_revision_id
-    +training_run_id
-    +derived_from
-    +base_revision
-    +eval_refs__
-    +job_ref
-    +lineage_id
-    +ordinal
-    +kind
-    +digest
-    +verdict
-    +approved
-  }
-  ModelArtifactRevision "N" --> "0..1" ModelArtifactRevision : 派生变体
-  ModelArtifactRevision "N" --> "1" ModelRevision : 继承基座
-  ModelArtifactRevision "N" --> "M" EvaluationRun : 引用成绩单
-  ModelArtifactRevision "N" --> "1" JOB : 记录生产尝试
-  class ModelDeployment {
-    +workspace
-    +created_by
-    +created_at
-    +deployment_id
-    +source
-    +service_ref
-    +config_ref
-    +state
-    +updated_at_source
-  }
-  ModelDeployment "N" --> "1" MODEL : 登记服务
-  ModelDeployment "N" --> "1" ModelRevision : 引用固定修订
-  ModelDeployment "1" --> "N" TrafficSamplingRule : 应用采样修订
-  class TrafficSamplingRule {
-    +workspace
-    +created_by
-    +created_at
-    +rule_id
-    +rev
-    +deployment_id
-    +dataset_id
-    +subset_id
-    +draft_ref
-    +latest_import
-    +mode
-    +threshold
-    +enabled
-  }
-  TrafficSamplingRule "N" --> "1" VER : 仅写目标草稿
+  ExternalTrainingHandoff "N" --> "1" VER : 锁定不可变发布快照
+  ExternalTrainingHandoff "N" --> "1" SUB : 排除test导出子集
+  ExternalTrainingHandoff "N" --> "0..1" EVAL : 承接短板与A/B回流
+  ExternalTrainingHandoff "N" --> "0..1" MODEL : 可选接入私有端点
   class SPAN {
     +workspace
     +created_by

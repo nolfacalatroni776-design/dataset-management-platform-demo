@@ -4,32 +4,20 @@
     {
       "phase": 1,
       "title": "范围 1 · 基础功能",
-      "incremental": 32,
-      "cumulative": 32
+      "incremental": 33,
+      "cumulative": 33
     },
     {
       "phase": 2,
       "title": "范围 2 · 行业扩展",
       "incremental": 2,
-      "cumulative": 34
+      "cumulative": 35
     },
     {
       "phase": 3,
       "title": "范围 3 · 高级专业",
       "incremental": 2,
-      "cumulative": 36
-    },
-    {
-      "phase": 4,
-      "title": "范围 4 · 2D/ASR 训练",
-      "incremental": 5,
-      "cumulative": 41
-    },
-    {
-      "phase": 5,
-      "title": "范围 5 · VLM/RAG 训练",
-      "incremental": 2,
-      "cumulative": 43
+      "cumulative": 37
     }
   ],
   "features": [
@@ -215,38 +203,8 @@
     },
     {
       "id": "F51",
-      "phase": 4,
-      "name": "2D 视觉模型训练"
-    },
-    {
-      "id": "F52",
-      "phase": 4,
-      "name": "语音转写：热词与微调"
-    },
-    {
-      "id": "F53",
-      "phase": 4,
-      "name": "训练算力"
-    },
-    {
-      "id": "F54",
-      "phase": 4,
-      "name": "已训练模型与验收结果"
-    },
-    {
-      "id": "F55",
-      "phase": 4,
-      "name": "接入服务状态"
-    },
-    {
-      "id": "F57",
-      "phase": 5,
-      "name": "视觉语言模型微调"
-    },
-    {
-      "id": "F58",
-      "phase": 5,
-      "name": "检索模型训练"
+      "phase": 1,
+      "name": "外部训练集群对接与评测回流"
     }
   ]
 }

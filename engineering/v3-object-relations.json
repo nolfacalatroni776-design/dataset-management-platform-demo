@@ -1,6 +1,6 @@
 {
   "source": "uml-model.json",
-  "objects": 66,
+  "objects": 61,
   "relations": [
     {
       "id": "R-01",
@@ -556,179 +556,32 @@
       "cardinality": "1:N"
     },
     {
-      "id": "T191-01",
-      "from": "Space",
-      "to": "ComputeTarget",
-      "verb": "管理执行位置",
-      "cardinality": "1:N"
-    },
-    {
-      "id": "T191-02",
-      "from": "ComputeTarget",
-      "to": "CredentialRef",
-      "verb": "委托短期访问",
-      "cardinality": "N:0..1"
-    },
-    {
-      "id": "T191-03",
-      "from": "ComputeTarget",
-      "to": "LOC",
-      "verb": "挂载授权位置",
-      "cardinality": "N:0..1"
-    },
-    {
-      "id": "T191-04",
-      "from": "DS",
-      "to": "TrainingSpec",
-      "verb": "定义目标",
-      "cardinality": "1:N"
-    },
-    {
-      "id": "T191-05",
-      "from": "TrainingSpec",
+      "id": "EXT218-01",
+      "from": "ExternalTrainingHandoff",
       "to": "VER",
-      "verb": "锁定发布版本",
+      "verb": "锁定不可变发布快照",
       "cardinality": "N:1"
     },
     {
-      "id": "T191-06",
-      "from": "TrainingSpec",
+      "id": "EXT218-02",
+      "from": "ExternalTrainingHandoff",
       "to": "SUB",
-      "verb": "选用子集",
+      "verb": "排除test导出子集",
       "cardinality": "N:1"
     },
     {
-      "id": "T191-07",
-      "from": "TrainingSpec",
-      "to": "SPL",
-      "verb": "按用途冻结名单",
-      "cardinality": "N:M"
-    },
-    {
-      "id": "T191-08",
-      "from": "TrainingSpec",
-      "to": "VIEW",
-      "verb": "引用错题名单",
+      "id": "EXT218-03",
+      "from": "ExternalTrainingHandoff",
+      "to": "EVAL",
+      "verb": "承接短板与A/B回流",
       "cardinality": "N:0..1"
     },
     {
-      "id": "T191-09",
-      "from": "TrainingSpec",
-      "to": "EvaluationRun",
-      "verb": "承接诊断报告",
-      "cardinality": "N:0..1"
-    },
-    {
-      "id": "T191-10",
-      "from": "TrainingSpec",
-      "to": "IDX",
-      "verb": "固定挖掘索引",
-      "cardinality": "N:0..1"
-    },
-    {
-      "id": "T191-11",
-      "from": "TrainingSpec",
-      "to": "ModelRevision",
-      "verb": "绑定父代",
-      "cardinality": "N:0..1"
-    },
-    {
-      "id": "T191-12",
-      "from": "TrainingSpec",
-      "to": "ComputeTarget",
-      "verb": "预检算力",
-      "cardinality": "N:0..1"
-    },
-    {
-      "id": "T191-13",
-      "from": "TrainingSpec",
-      "to": "TrainingRun",
-      "verb": "实例化",
-      "cardinality": "1:N"
-    },
-    {
-      "id": "T191-14",
-      "from": "TrainingRun",
-      "to": "ComputeTarget",
-      "verb": "调度",
-      "cardinality": "N:1"
-    },
-    {
-      "id": "T191-15",
-      "from": "TrainingRun",
-      "to": "JOB",
-      "verb": "追踪尝试",
-      "cardinality": "1:N"
-    },
-    {
-      "id": "T191-16",
-      "from": "TrainingRun",
-      "to": "TrainingRun",
-      "verb": "从旧运行派生",
-      "cardinality": "N:0..1"
-    },
-    {
-      "id": "T191-17",
-      "from": "TrainingRun",
-      "to": "ModelArtifactRevision",
-      "verb": "固化",
-      "cardinality": "1:N"
-    },
-    {
-      "id": "T191-18",
-      "from": "ModelArtifactRevision",
-      "to": "ModelArtifactRevision",
-      "verb": "派生变体",
-      "cardinality": "N:0..1"
-    },
-    {
-      "id": "T191-19",
-      "from": "ModelArtifactRevision",
-      "to": "ModelRevision",
-      "verb": "继承基座",
-      "cardinality": "N:1"
-    },
-    {
-      "id": "T191-20",
-      "from": "ModelArtifactRevision",
-      "to": "EvaluationRun",
-      "verb": "引用成绩单",
-      "cardinality": "N:M"
-    },
-    {
-      "id": "T191-21",
-      "from": "ModelArtifactRevision",
-      "to": "JOB",
-      "verb": "记录生产尝试",
-      "cardinality": "N:1"
-    },
-    {
-      "id": "T191-24",
-      "from": "ModelDeployment",
+      "id": "EXT218-04",
+      "from": "ExternalTrainingHandoff",
       "to": "MODEL",
-      "verb": "登记服务",
-      "cardinality": "N:1"
-    },
-    {
-      "id": "T191-25",
-      "from": "ModelDeployment",
-      "to": "ModelRevision",
-      "verb": "引用固定修订",
-      "cardinality": "N:1"
-    },
-    {
-      "id": "T191-31",
-      "from": "ModelDeployment",
-      "to": "TrafficSamplingRule",
-      "verb": "应用采样修订",
-      "cardinality": "1:N"
-    },
-    {
-      "id": "T191-32",
-      "from": "TrafficSamplingRule",
-      "to": "VER",
-      "verb": "仅写目标草稿",
-      "cardinality": "N:1"
+      "verb": "可选接入私有端点",
+      "cardinality": "N:0..1"
     },
     {
       "id": "MC-01",

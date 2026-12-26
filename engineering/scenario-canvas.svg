@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1124" height="456" viewBox="0 0 1124 456" font-family="system-ui,-apple-system,sans-serif" style="background:#f8fafc">
   <text x="24" y="36" font-size="20" font-weight="700" fill="#0f172a">Tars 六大核心业务场景闭环总览（SC-01 ～ SC-06）</text>
-  <text x="24" y="58" font-size="12.5" fill="#64748b">对齐现行 5 期 43 项能力真源与 63 个全局 UML 业务实体</text>
+  <text x="24" y="58" font-size="12.5" fill="#64748b">对齐现行 3 期 37 项能力真源与精简后的全局 UML 业务实体</text>
   <g transform="translate(24 78)">
       <rect width="344" height="162" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
       <rect width="344" height="5" rx="3" fill="#1d4ed8"/>
@@ -45,11 +45,11 @@
       <rect width="344" height="162" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
       <rect width="344" height="5" rx="3" fill="#be123c"/>
       <text x="14" y="28" font-size="12" font-weight="700" fill="#be123c">SC-05</text>
-      <text x="14" y="50" font-size="14.5" font-weight="700" fill="#0f172a">定量评估、A/B 对比、4/5 期模型训练与产物验收</text>
-      <text x="14" y="72" font-size="11.5" fill="#64748b">Evaluation, A/B Comparison, Training &amp; Artifact Acceptance</text>
-      <text x="14" y="102" font-size="12" fill="#334155">针对 2D 检测、多模态开放生成与 ASR WER/CE</text>
-      <text x="14" y="121" font-size="12" fill="#334155">R/DER 执行定量评估与同口径 A/B 对比；将诊断切…</text>
-      <text x="14" y="146" font-size="11" font-weight="600" fill="#be123c">核心实体：EVAL · EvaluationRun · TrainingSpec · TrainingRun · ComputeTarget · ModelArtifactRevision · ModelDeployment</text>
+      <text x="14" y="50" font-size="14.5" font-weight="700" fill="#0f172a">定量评估、A/B 对比与外部训练集群开放闭环</text>
+      <text x="14" y="72" font-size="11.5" fill="#64748b">Evaluation, A/B Comparison &amp; External Training Handoff Loop</text>
+      <text x="14" y="102" font-size="12" fill="#334155">针对 2D 检测、多候选偏好裁判、ASR/TTS 与视频</text>
+      <text x="14" y="121" font-size="12" fill="#334155">跨帧跟踪执行定量评估与同口径 A/B 对比；一键打开「外…</text>
+      <text x="14" y="146" font-size="11" font-weight="600" fill="#be123c">核心实体：EVAL · EvaluationRun · ExternalTrainingHandoff · VER · SUB · MODEL</text>
     </g>
 <g transform="translate(756 260)">
       <rect width="344" height="162" rx="10" fill="#ffffff" stroke="#cbd5e1"/>

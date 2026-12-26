@@ -36,13 +36,13 @@
 <header class="eng-bar">
     <div class="brand"><span>Tars 研发参考</span><span class="pill">六大业务闭环场景</span></div>
     <nav aria-label="研发参考导航">
-      <a href="reference.html">研发参考与架构动图</a><a href="index.html#list">5 期 43 项功能清单</a><a href="uml-reading.html">全局 UML 浏览器</a><a href="stage1-navigation.html">7 大导航入口</a><a href="business-guide.html" aria-current="page">业务场景闭环</a><a href="foundation.html">基础平台架构</a><a href="access-spec.html">访问与权限规范</a>
+      <a href="reference.html">研发参考与架构动图</a><a href="index.html#list">3 期 37 项功能清单</a><a href="uml-reading.html">全局 UML 浏览器</a><a href="stage1-navigation.html">7 大导航入口</a><a href="business-guide.html" aria-current="page">业务场景闭环</a><a href="foundation.html">基础平台架构</a><a href="access-spec.html">访问与权限规范</a>
       <a href="../index.html" target="_blank" rel="noopener">返回主应用 ↗</a>
     </nav>
   </header>
 <main class="eng-wrap">
   <h1 style="margin:0 0 6px;font-size:22px">Tars 端到端六大核心业务闭环（SC-01 ～ SC-06）</h1>
-  <p style="margin:0;color:var(--ink2)">聚焦现行 5 期 43 项真实生产能力，串联数据接入、存储授权、多模态浏览、模型预标注、评估训练与受控交付闭环。</p>
+  <p style="margin:0;color:var(--ink2)">聚焦现行 3 期 37 项真实生产能力，串联数据接入、存储授权、多模态浏览、模型预标注、权威评估与外部训练对接闭环。</p>
   <div style="margin:16px 0"><img src="scenario-canvas.svg" alt="六大核心业务场景闭环总览" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--border2)"></div>
   <div class="sc-grid">
     <article class="sc-card" id="SC-01">
@@ -100,14 +100,14 @@
 <article class="sc-card" id="SC-05">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
         <span class="pill p1">SC-05</span>
-        <small style="color:var(--muted)">Evaluation, A/B Comparison, Training &amp; Artifact Acceptance</small>
+        <small style="color:var(--muted)">Evaluation, A/B Comparison &amp; External Training Handoff Loop</small>
       </div>
-      <h2>定量评估、A/B 对比、4/5 期模型训练与产物验收</h2>
-      <p>针对 2D 检测、多模态开放生成与 ASR WER/CER/DER 执行定量评估与同口径 A/B 对比；将诊断切片直接带入 2D / ASR / VLM / 检索训练闭环，产物验收批准后复用至预标注与线上采样回流。</p>
-      <div class="sc-ents"><a class="pill" href="uml-reading.html#EVAL">EVAL</a><a class="pill" href="uml-reading.html#EvaluationRun">EvaluationRun</a><a class="pill" href="uml-reading.html#TrainingSpec">TrainingSpec</a><a class="pill" href="uml-reading.html#TrainingRun">TrainingRun</a><a class="pill" href="uml-reading.html#ComputeTarget">ComputeTarget</a><a class="pill" href="uml-reading.html#ModelArtifactRevision">ModelArtifactRevision</a><a class="pill" href="uml-reading.html#ModelDeployment">ModelDeployment</a></div>
+      <h2>定量评估、A/B 对比与外部训练集群开放闭环</h2>
+      <p>针对 2D 检测、多候选偏好裁判、ASR/TTS 与视频跨帧跟踪执行定量评估与同口径 A/B 对比；一键打开「外部训练对接」抽屉导出非测试集发布快照至 Slurm/K8s/Ray，训后回传预测列回到 Tars 跑黄金集 A/B 验收。</p>
+      <div class="sc-ents"><a class="pill" href="uml-reading.html#EVAL">EVAL</a><a class="pill" href="uml-reading.html#EvaluationRun">EvaluationRun</a><a class="pill" href="uml-reading.html#ExternalTrainingHandoff">ExternalTrainingHandoff</a><a class="pill" href="uml-reading.html#VER">VER</a><a class="pill" href="uml-reading.html#SUB">SUB</a><a class="pill" href="uml-reading.html#MODEL">MODEL</a></div>
       <div class="sc-actions">
-        <a href="reference.html#TRN-LOOP">阅读核心规格 →</a>
-        <a href="../index.html#training?dataset=ds_road_202611&amp;scenario=road-gap" target="_blank" rel="noopener">体验业务工作台 ↗</a>
+        <a href="reference.html#EXT-TRAIN-01">阅读核心规格 →</a>
+        <a href="../index.html#e_eval?dataset=ds_road_202611" target="_blank" rel="noopener">体验业务工作台 ↗</a>
       </div>
     </article>
 <article class="sc-card" id="SC-06">
