@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tars · 六大核心业务场景闭环指南</title>
+<title>Tars 六个典型客户操作流程（SC-01 ～ SC-06）</title>
 <style>
   
   :root{--bg:#f8fafc;--surface:#ffffff;--subtle:#f1f5f9;--wash:#e2e8f0;--ink:#0f172a;--ink2:#334155;--muted:#64748b;--border:#cbd5e1;--border2:#e2e8f0;--accent:#17478b;--accent-bg:#eff6ff;--err-bg:#fef2f2;--err-fg:#b91c1c;--err-border:#fca5a5}
@@ -34,24 +34,24 @@
 </head>
 <body>
 <header class="eng-bar">
-    <div class="brand"><span>Tars 研发参考</span><span class="pill">六大业务闭环场景</span></div>
+    <div class="brand"><span>Tars 研发参考</span><span class="pill">客户操作流程</span></div>
     <nav aria-label="研发参考导航">
-      <a href="reference.html">研发参考与架构动图</a><a href="index.html#list">3 期 37 项功能清单</a><a href="uml-reading.html">全局 UML 浏览器</a><a href="stage1-navigation.html">7 大导航入口</a><a href="business-guide.html" aria-current="page">业务场景闭环</a><a href="foundation.html">基础平台架构</a><a href="access-spec.html">访问与权限规范</a>
+      <a href="reference.html">研发参考与架构动图</a><a href="index.html#list">3 期 37 项功能清单</a><a href="uml-reading.html">全局 UML 浏览器</a><a href="stage1-navigation.html">7 大导航入口</a><a href="business-guide.html" aria-current="page">客户操作流程</a><a href="foundation.html">基础平台架构</a><a href="access-spec.html">访问与权限规范</a>
       <a href="../index.html" target="_blank" rel="noopener">返回主应用 ↗</a>
     </nav>
   </header>
 <main class="eng-wrap">
-  <h1 style="margin:0 0 6px;font-size:22px">Tars 端到端六大核心业务闭环（SC-01 ～ SC-06）</h1>
-  <p style="margin:0;color:var(--ink2)">聚焦现行 3 期 37 项真实生产能力，串联数据接入、存储授权、多模态浏览、模型预标注、权威评估与外部训练对接闭环。</p>
-  <div style="margin:16px 0"><img src="scenario-canvas.svg" alt="六大核心业务场景闭环总览" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--border2)"></div>
+  <h1>Tars 六个典型客户操作流程（SC-01 ～ SC-06）</h1>
+  <p>每个示例列出客户提供的材料、平台中的操作和交给下一位同事的结果。</p>
+  <div style="margin:16px 0"><img src="scenario-canvas.svg" alt="六个客户操作流程总览" style="width:100%;height:auto"></div>
   <div class="sc-grid">
     <article class="sc-card" id="SC-01">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
         <span class="pill p1">SC-01</span>
-        <small style="color:var(--muted)">Multi-Source Intake, Draft Versioning &amp; Split Governance</small>
+        <small style="color:var(--muted)">Import road photos and returned labels</small>
       </div>
-      <h2>多源接入、版本草稿与子集划分治理</h2>
-      <p>本地文件、对象存储零拷贝与只读 SQL 三端全开「新增样本」与「按 ID 补充字段或标注」两模式；媒体列按值自动识别，草稿受 CAS 乐观锁与防泄漏测试集锁定保护，发布后冻结不可变快照。</p>
+      <h2>把道路照片和标注交到同一份草稿</h2>
+      <p>采集团队先交道路照片和清单，标注方稍后再交框文件。</p><p>在草稿选择「新增样本」。收到框文件后，改选「按 ID 补充字段或标注」，按同一个编号核对原图。</p><p>数据负责人从回执检查漏件，确认后发布版本，供标注或评估团队读取。</p>
       <div class="sc-ents"><a class="pill" href="uml-reading.html#DS">DS</a><a class="pill" href="uml-reading.html#VER">VER</a><a class="pill" href="uml-reading.html#SUB">SUB</a><a class="pill" href="uml-reading.html#SPL">SPL</a><a class="pill" href="uml-reading.html#IMP">IMP</a><a class="pill" href="uml-reading.html#ITEM">ITEM</a><a class="pill" href="uml-reading.html#RES">RES</a></div>
       <div class="sc-actions">
         <a href="reference.html#IMP-WRITE-MODE">阅读核心规格 →</a>
@@ -61,10 +61,10 @@
 <article class="sc-card" id="SC-02">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
         <span class="pill p1">SC-02</span>
-        <small style="color:var(--muted)">Zero-Copy Object Storage Grants &amp; Managed Usage Isolation</small>
+        <small style="color:var(--muted)">Grant access to two camera sources</small>
       </div>
-      <h2>对象存储零拷贝授权与空间用量隔离</h2>
-      <p>在「集成管理」统一配置 S3 / OSS / GCS / MinIO 授权前缀与读写用途，每次读取按槽位实时复核权限；外部零拷贝原件不计入平台托管存储用量，撤权仅精准隔离受影响槽位。</p>
+      <h2>分别授权前视和后视相机</h2>
+      <p>前视图在 A 桶，后视图在 B 桶。原件都由客户保管。</p><p>在集成管理分别设置读取范围。撤销 B 的授权后，后视图和后视框不可查看，前视仍可打开。</p><p>数据管理员将可用连接交给审核员；托管缓存另计，原件不占平台托管容量。</p>
       <div class="sc-ents"><a class="pill" href="uml-reading.html#SRC">SRC</a><a class="pill" href="uml-reading.html#LOC">LOC</a><a class="pill" href="uml-reading.html#STORE">STORE</a><a class="pill" href="uml-reading.html#FILE">FILE</a><a class="pill" href="uml-reading.html#RES">RES</a><a class="pill" href="uml-reading.html#Entitlement">Entitlement</a></div>
       <div class="sc-actions">
         <a href="reference.html#STG-PAGE-01">阅读核心规格 →</a>
@@ -74,10 +74,10 @@
 <article class="sc-card" id="SC-03">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
         <span class="pill p1">SC-03</span>
-        <small style="color:var(--muted)">Multimodal Browse, Domain Viewers &amp; Semantic Curation</small>
+        <small style="color:var(--muted)">Select support calls for review</small>
       </div>
-      <h2>多模态浏览、全行业专用查看器与质量语义策展</h2>
-      <p>统一支持 2D 视觉、多候选偏好排序、ASR 多轨与单句 TTS 音频、原生视频双轨跨帧跟踪、3D 自动驾驶点云环视、具身 N-DoF 时序、医学 3D CT（真实 HU 门控）与复杂文档原页 PDF；配套质量扫描、去重与 2D 语义画布圈选。</p>
+      <h2>从客服录音中选出需要复核的对话</h2>
+      <p>质检员拿到一批录音和带时间的转写，想确认客户实际说了什么。</p><p>打开样本，点击有疑问的句子回听。筛出需要人工核对的录音，保存当前样本名单。</p><p>复核员按固定名单打开同一批录音和转写，逐条检查。</p>
       <div class="sc-ents"><a class="pill" href="uml-reading.html#ITEM">ITEM</a><a class="pill" href="uml-reading.html#FIELD">FIELD</a><a class="pill" href="uml-reading.html#IDX">IDX</a><a class="pill" href="uml-reading.html#VIEW">VIEW</a><a class="pill" href="uml-reading.html#CandidateSet">CandidateSet</a><a class="pill" href="uml-reading.html#VideoTrack">VideoTrack</a><a class="pill" href="uml-reading.html#MedicalVolumeAsset">MedicalVolumeAsset</a></div>
       <div class="sc-actions">
         <a href="reference.html#BRW-QUERY-01">阅读核心规格 →</a>
@@ -87,10 +87,10 @@
 <article class="sc-card" id="SC-04">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
         <span class="pill p1">SC-04</span>
-        <small style="color:var(--muted)">Ontology Pinning, Playground &amp; Batch Pre-labeling</small>
+        <small style="color:var(--muted)">Send model boxes for review</small>
       </div>
-      <h2>本体绑定、BYOK/私有模型单条试用与批量预标注</h2>
-      <p>在模型广场接入商业 BYOK API 或私有内网推理端点，按模态单条试用验证效果；批量预标注经 1–3 条试跑确认后异步执行，结果写入独立修订层，绝不污染人工真值。</p>
+      <h2>把模型预测框交给审核员</h2>
+      <p>算法同事先在模型广场用一张道路图片查看预测框。</p><p>到草稿选图像列、核对类别映射。试跑默认取 3 条真实有效样本，不足 3 条按实际 1–2 条；确认结果再提交批量任务。</p><p>审核员在预标注记录查看新的预测结果，原人工框仍保留。</p>
       <div class="sc-ents"><a class="pill" href="uml-reading.html#ONT">ONT</a><a class="pill" href="uml-reading.html#MODEL">MODEL</a><a class="pill" href="uml-reading.html#ModelRevision">ModelRevision</a><a class="pill" href="uml-reading.html#PRED">PRED</a><a class="pill" href="uml-reading.html#CanonicalEnvelope">CanonicalEnvelope</a><a class="pill" href="uml-reading.html#RevisionLayer">RevisionLayer</a></div>
       <div class="sc-actions">
         <a href="reference.html#MDL-TRY-05">阅读核心规格 →</a>
@@ -100,10 +100,10 @@
 <article class="sc-card" id="SC-05">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
         <span class="pill p1">SC-05</span>
-        <small style="color:var(--muted)">Evaluation, A/B Comparison &amp; External Training Handoff Loop</small>
+        <small style="color:var(--muted)">Export training data and compare returned predictions</small>
       </div>
-      <h2>定量评估、A/B 对比与外部训练集群开放闭环</h2>
-      <p>针对 2D 检测、多候选偏好裁判、ASR/TTS 与视频跨帧跟踪执行定量评估与同口径 A/B 对比；一键打开「外部训练对接」抽屉导出非测试集发布快照至 Slurm/K8s/Ray，训后回传预测列回到 Tars 跑黄金集 A/B 验收。</p>
+      <h2>导出训练范围，比较回传预测</h2>
+      <p>算法团队要用自己的集群训练，需要可复用的发布版数据范围。</p><p>在评估报告打开外部训练对接，下载训练清单；独立测试用途的样本不进入清单。客户在自有集群训练，把预测按样本编号写到获授权的可写目标。</p><p>Tars 固定数据范围并比较回传预测。评估员选择同数据集、版本、子集和真值列，在两侧共同可评的样本上重算差值。</p>
       <div class="sc-ents"><a class="pill" href="uml-reading.html#EVAL">EVAL</a><a class="pill" href="uml-reading.html#EvaluationRun">EvaluationRun</a><a class="pill" href="uml-reading.html#ExternalTrainingHandoff">ExternalTrainingHandoff</a><a class="pill" href="uml-reading.html#VER">VER</a><a class="pill" href="uml-reading.html#SUB">SUB</a><a class="pill" href="uml-reading.html#MODEL">MODEL</a></div>
       <div class="sc-actions">
         <a href="reference.html#EXT-TRAIN-01">阅读核心规格 →</a>
@@ -113,14 +113,14 @@
 <article class="sc-card" id="SC-06">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
         <span class="pill p1">SC-06</span>
-        <small style="color:var(--muted)">Multimodal Moment Curation, Controlled Export &amp; Jobs Monitor</small>
+        <small style="color:var(--muted)">Deliver selected audio clips</small>
       </div>
-      <h2>多模态片段策展、受控导出与全局任务监控</h2>
-      <p>在浏览中按父样本检索并合并视频/点云/音频/文档片段，保存零复制片段名单，按接收方权限选择 Mode A 引用清单（JSONL/Parquet）或 Mode B 物理包交付；全局任务监控实时追踪每条作业尝试与失败重试。</p>
+      <h2>交付一批选定的录音片段</h2>
+      <p>业务方需要核对几段录音。先在浏览中选片段，保存要交付的名单。</p><p>接收方有原件读权时可以交引用清单；需要文件时，先核对导出权限和数据集策略，再提交打包。</p><p>在任务监控查看打包结果，将清单或可下载文件交给接收方。清单本身不授予读取原件的权限。</p>
       <div class="sc-ents"><a class="pill" href="uml-reading.html#SPAN">SPAN</a><a class="pill" href="uml-reading.html#EXP">EXP</a><a class="pill" href="uml-reading.html#ExportFile">ExportFile</a><a class="pill" href="uml-reading.html#JOB">JOB</a><a class="pill" href="uml-reading.html#AUD">AUD</a><a class="pill" href="uml-reading.html#ACL">ACL</a></div>
       <div class="sc-actions">
         <a href="reference.html#MC-QRY">阅读核心规格 →</a>
-        <a href="../index.html#jobs" target="_blank" rel="noopener">体验业务工作台 ↗</a>
+        <a href="../index.html#browse" target="_blank" rel="noopener">体验业务工作台 ↗</a>
       </div>
     </article>
   </div>

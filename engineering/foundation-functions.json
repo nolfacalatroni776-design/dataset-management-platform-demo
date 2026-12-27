@@ -23,8 +23,8 @@
     },
     {
       "id": "F03",
-      "name": "对象存储原位接入与增量同步",
-      "englishName": "Object storage mount and incremental sync",
+      "name": "对象存储：登记授权位置，按引用导入",
+      "englishName": "Register an object storage location and import by reference",
       "phase": 1,
       "route": "importFlow?screen=storage"
     },
@@ -51,8 +51,8 @@
     },
     {
       "id": "F08",
-      "name": "MCAP / ROS2 流式解包与对象存储增量同步",
-      "englishName": "Read MCAP / ROS2 streams and object-storage sync",
+      "name": "读取 MCAP / ROS2 数据流，按存储变更增量同步",
+      "englishName": "Read MCAP / ROS2 streams and synchronize storage changes",
       "phase": 2,
       "route": "importFlow"
     },
@@ -135,8 +135,8 @@
     },
     {
       "id": "F20",
-      "name": "高级医学三视图 MPR 阅片、自动动作片段切分与连续帧 3D 点云追踪",
-      "englishName": "Advanced MPR radiology, auto segment slicing & 3D multi-frame tracking",
+      "name": "医学影像三视图、具身动作片段、连续帧点云追踪（链接仅示例具身动作片段）",
+      "englishName": "Medical MPR, episode segments and point-cloud tracking (link demonstrates episode segments only)",
       "phase": 3,
       "route": "browse?dataset=ds_embodied_episodes&subset=episodes&panel=detail&sample=episodes_0001"
     },
@@ -261,8 +261,8 @@
     },
     {
       "id": "F51",
-      "name": "外部训练集群对接与评测回流",
-      "englishName": "External training cluster handoff & evaluation loop",
+      "name": "外部训练：导出清单，在自有集群训练后回传预测并评估",
+      "englishName": "Export a training manifest, train on your cluster and return predictions for evaluation",
       "phase": 1,
       "route": "e_eval?dataset=ds_road_202611"
     }

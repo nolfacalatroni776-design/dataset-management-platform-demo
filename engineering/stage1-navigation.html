@@ -37,25 +37,25 @@
 <header class="eng-bar">
     <div class="brand"><span>Tars 研发参考</span><span class="pill">7 大导航入口</span></div>
     <nav aria-label="研发参考导航">
-      <a href="reference.html">研发参考与架构动图</a><a href="index.html#list">3 期 37 项功能清单</a><a href="uml-reading.html">全局 UML 浏览器</a><a href="stage1-navigation.html" aria-current="page">7 大导航入口</a><a href="business-guide.html">业务场景闭环</a><a href="foundation.html">基础平台架构</a><a href="access-spec.html">访问与权限规范</a>
+      <a href="reference.html">研发参考与架构动图</a><a href="index.html#list">3 期 37 项功能清单</a><a href="uml-reading.html">全局 UML 浏览器</a><a href="stage1-navigation.html" aria-current="page">7 大导航入口</a><a href="business-guide.html">客户操作流程</a><a href="foundation.html">基础平台架构</a><a href="access-spec.html">访问与权限规范</a>
       <a href="../index.html" target="_blank" rel="noopener">返回主应用 ↗</a>
     </nav>
   </header>
 <main class="eng-wrap">
   <h1 style="margin:0 0 6px;font-size:22px">Tars 平台 7 大一级导航与核心工作台入口</h1>
-  <p style="margin:0 0 18px;color:var(--ink2)">与现行平台左侧 7 大一级导航严格 1:1 对齐（数据集内收敛为概览、数据浏览、批量预标注、模型评估 4 个核心 Tab，并配备二级子入口「外部训练对接」抽屉），对象存储统一归口至「集成管理」。</p>
+  <p style="margin:0 0 18px;color:var(--ink2)">左侧有 7 个一级菜单。「外部训练对接」位于数据集内：打开概览或评估报告，再点开抽屉。模型广场用于试用模型，模型服务连接在集成管理中配置。</p>
   <table>
     <thead><tr><th style="width:240px">菜单与模块</th><th style="width:220px">真实应用路由</th><th>核心能力职责</th><th style="width:140px">研发规格</th></tr></thead>
     <tbody>
       <tr>
         <td><strong>数据集管理 / Datasets</strong></td>
         <td><a href="../index.html#catalog" target="_blank" rel="noopener"><code>#catalog</code> ↗</a></td>
-        <td>数据集目录、场景导览、版本/子集/划分、两模式三端数据导入、多模态浏览与多行业专用查看器、质量与去重、语义画布、批量预标注、模型评估与外部训练对接抽屉</td>
+        <td>打开数据集，选择版本和子集，导入样本或检查已有数据。</td>
         <td><a href="reference.html#SHL-NAV-01">查阅模块规格 →</a></td>
       </tr><tr class="sub-entry">
-        <td><div class="sub-indent"><span class="sub-badge">↳ 二级子入口（抽屉）</span><strong>数据集 · 外部训练对接 / External Training</strong></div></td>
+        <td><div class="sub-indent"><span class="sub-badge">↳ 二级子入口（抽屉）</span><strong>数据集内：外部训练对接 / External Training</strong></div></td>
         <td><a href="../index.html#e_eval?dataset=ds_road_202611" target="_blank" rel="noopener"><code>#e_eval?dataset=ds_road_202611</code> ↗</a></td>
-        <td>从评估报告或数据集概览一键打开「外部训练对接」抽屉：锁定不可变发布快照、强制排除 test 集、输出 Python SDK / CLI 清单与预测回流评测闭环</td>
+        <td>先到评估报告或概览，再打开外部训练对接抽屉，选择发布版并下载训练清单。</td>
         <td><a href="reference.html#EXT-TRAIN-01">查阅模块规格 →</a></td>
       </tr><tr>
         <td><strong>本体管理 / Ontology</strong></td>
@@ -70,7 +70,7 @@
       </tr><tr>
         <td><strong>集成管理 / Integrations</strong></td>
         <td><a href="../index.html#integrations" target="_blank" rel="noopener"><code>#integrations</code> ↗</a></td>
-        <td>对象存储零拷贝授权（S3 / OSS / GCS / MinIO）、只读 SQL 数仓、数据集仓库与应用 OAuth API 访问</td>
+        <td>配置对象存储、只读数据库和模型服务连接；在 API 访问中管理应用授权。</td>
         <td><a href="reference.html#SHL-NAV-05">查阅模块规格 →</a></td>
       </tr><tr>
         <td><strong>文件与导出 / Files &amp; Exports</strong></td>
@@ -85,7 +85,7 @@
       </tr><tr>
         <td><strong>空间设置 / Workspace Settings</strong></td>
         <td><a href="../index.html#settings" target="_blank" rel="noopener"><code>#settings</code> ↗</a></td>
-        <td>常规与安全（数据不出域公网熔断）、成员与角色（Owner / Member / Viewer）、平台托管存储用量与只读 BYOK/License 状态、5 列审计日志</td>
+        <td>管理成员和角色，查看存储用量与审计记录。私有部署可限制公网请求。</td>
         <td><a href="reference.html#SHL-NAV-07">查阅模块规格 →</a></td>
       </tr>
     </tbody>

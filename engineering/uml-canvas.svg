@@ -245,7 +245,7 @@
 </g></g>
 <g id="JOB" class="node" transform="translate(18 2634)"><rect width="440" height="276" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#b45309"/><g clip-path="url(#clip-uml-JOB)"><text x="14" y="29" font-size="14.5" font-weight="700" fill="#0f172a">JOB · 处理任务及尝试</text><text x="426" y="28" font-size="10.5" font-weight="650" text-anchor="end" fill="#b45309">T2 · 域 D</text>
 <text x="14" y="52" font-size="11.5" fill="#1e293b"><title>重试新增尝试，不覆盖已成功产物。</title>PK · taskId + attempt <tspan fill="#64748b">— 重试新增尝试，不覆盖已成功产物。</tspan></text>
-<text x="14" y="74" font-size="11.5" fill="#1e293b"><title>可能是序号或稳定 ID，不规定统一生产编码。</title>DAT · attempt <tspan fill="#64748b">— 可能是序号或稳定 ID，不规定统一生产编码…</tspan></text>
+<text x="14" y="74" font-size="11.5" fill="#1e293b"><title>同一 job_id 内从 1 递增，用于区分重试和迟到回调。</title>DAT · attempt_no <tspan fill="#64748b">— 同一 job_id 内从 1 递增，用于区分重试…</tspan></text>
 <text x="14" y="96" font-size="11.5" fill="#1e293b"><title>各家族仍按自身任务回执和历史追溯。</title>DAT · family <tspan fill="#64748b">— 各家族仍按自身任务回执和历史追溯。</tspan></text>
 <text x="14" y="118" font-size="11.5" fill="#1e293b"><title>防重、取消、部分完成及重试需分别验证。</title>REV/STATE · state <tspan fill="#64748b">— 防重、取消、部分完成及重试需分别验证…</tspan></text>
 <text x="14" y="140" font-size="11.5" fill="#1e293b"><title>保存固定输入及可用产物；任务成功不等于下游已使用。</title>DAT · outputs <tspan fill="#64748b">— 保存固定输入及可用产物；任务成功不等于下…</tspan></text>
@@ -310,7 +310,7 @@
 <text x="14" y="118" font-size="11.5" fill="#1e293b"><title>低置信度、超时或标签存疑不自动等于模型失败。</title>DAT · reasons <tspan fill="#64748b">— 低置信度、超时或标签存疑不自动等于模型失…</tspan></text>
 <text x="14" y="140" font-size="11.5" fill="#1e293b"><title>真正 0 保留；不可算用 null；没有平台统一难例分。</title>DAT · signals / nullableScore <tspan fill="#64748b">— 真正 0 保留；不可算用 nu…</tspan></text>
 <text x="14" y="162" font-size="11.5" fill="#1e293b"><title>真难例入库、送修或剔除、排除等；复核不改原标签。</title>DAT · reviewDecision / destin… <tspan fill="#64748b">— 真难例入库、送修或剔…</tspan></text>
-<text x="14" y="184" font-size="11.5" fill="#1e293b"><title>数据集、版本、子集、样本及修订定位送修门禁；4348 已独立验证通用移动提交拦截。</title>FK · repairGate <tspan fill="#64748b">— 数据集、版本、子集、样本及修订定位送修…</tspan></text>
+<text x="14" y="184" font-size="11.5" fill="#1e293b"><title>送修请求须匹配数据集、版本、子集、样本及当前修订。</title>FK · repairGate <tspan fill="#64748b">— 送修请求须匹配数据集、版本、子集、样本…</tspan></text>
 <text x="14" y="206" font-size="11.5" fill="#1e293b"><title>区分种子、相似度及代表样本；生产向量协议未验。</title>DAT · seedSimilarity / divers… <tspan fill="#64748b">— 区分种子、相似度及代…</tspan></text>
 <a id="R-45" href="#ITEM"><text x="14" y="232" font-size="11.5" fill="#be123c"><title>关联原样本及修订</title>R-45 · N:1（每候选） → ITEM (关联原样本及修订)</text></a>
 </g></g>
@@ -534,7 +534,7 @@
 <text x="14" y="96" font-size="11.5" fill="#1e293b"><title>区分 format_score 与 rubric_score。</title>DAT · scorer_method <tspan fill="#64748b">— 区分 format_score 与 rubric_score…</tspan></text>
 <text x="14" y="118" font-size="11.5" fill="#1e293b"><title>方法未知不比较。</title>DAT · scorer_version <tspan fill="#64748b">— 方法未知不比较。</tspan></text>
 <text x="14" y="140" font-size="11.5" fill="#1e293b"><title>结合类别映射、归一化与匹配参数冻结。</title>DAT · threshold <tspan fill="#64748b">— 结合类别映射、归一化与匹配参数冻结。</tspan></text>
-<text x="14" y="162" font-size="11.5" fill="#1e293b"><title>A/B 固定有序运行对与可评分交集。</title>DAT · paired_members <tspan fill="#64748b">— A/B 固定有序运行对与可评分交集。</tspan></text>
+<text x="14" y="162" font-size="11.5" fill="#1e293b"><title>固定 A、B 顺序，匹配数据集、版本、子集和真值列。分别返回 A 可评数、B 可评数及共同数；在交集重算差值，交集为空则返回原因。</title>DAT · paired_members <tspan fill="#64748b">— 固定 A、B 顺序，匹配数据集、版本…</tspan></text>
 <text x="14" y="184" font-size="11.5" fill="#1e293b"><title>固定参考层、预测层及输入输出字段。</title>DAT · locked_layers <tspan fill="#64748b">— 固定参考层、预测层及输入输出字段。</tspan></text>
 <a id="W2-3" href="#RunRecord"><text x="14" y="210" font-size="11.5" fill="#be123c"><title>引用预测</title>W2-3 · N:M → RunRecord (引用预测)</text></a>
 </g></g>
@@ -552,7 +552,7 @@
 <text x="14" y="272" font-size="11.5" fill="#1e293b"><title>CLI 按 item_id 回传的独立预测列名（不覆写真值）。</title>DAT · return_prediction_colum… <tspan fill="#64748b">— CLI 按 item_id 回传的独…</tspan></text>
 <a id="EXT218-01" href="#VER"><text x="14" y="298" font-size="11.5" fill="#b45309"><title>锁定不可变发布快照</title>EXT218-01 · N:1 → VER (锁定不可变发布快照)</text></a>
 <a id="EXT218-02" href="#SUB"><text x="14" y="320" font-size="11.5" fill="#b45309"><title>排除test导出子集</title>EXT218-02 · N:1 → SUB (排除test导出子集)</text></a>
-<a id="EXT218-03" href="#EVAL"><text x="14" y="342" font-size="11.5" fill="#b45309"><title>承接短板与A/B回流</title>EXT218-03 · N:0..1 → EVAL (承接短板与A/B回流)</text></a>
+<a id="EXT218-03" href="#EVAL"><text x="14" y="342" font-size="11.5" fill="#b45309"><title>对接记录关联来源评估报告</title>EXT218-03 · N:0..1 → EVAL (对接记录关联来源评估报…</text></a>
 <a id="EXT218-04" href="#MODEL"><text x="14" y="364" font-size="11.5" fill="#b45309"><title>可选接入私有端点</title>EXT218-04 · N:0..1 → MODEL (可选接入私有端点)</text></a>
 </g></g>
 <g id="SPAN" class="node" transform="translate(18 6314)"><rect width="440" height="386" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#1d4ed8"/><g clip-path="url(#clip-uml-SPAN)"><text x="14" y="29" font-size="14.5" font-weight="700" fill="#0f172a">SPAN · 媒体策展片段</text><text x="426" y="28" font-size="10.5" font-weight="650" text-anchor="end" fill="#1d4ed8">T4 · 域 A</text>

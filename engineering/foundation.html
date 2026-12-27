@@ -43,7 +43,7 @@
 <header class="eng-bar">
     <div class="brand"><span>Tars 研发参考</span><span class="pill">基础平台与推理架构</span></div>
     <nav aria-label="研发参考导航">
-      <a href="reference.html">研发参考与架构动图</a><a href="index.html#list">3 期 37 项功能清单</a><a href="uml-reading.html">全局 UML 浏览器</a><a href="stage1-navigation.html">7 大导航入口</a><a href="business-guide.html">业务场景闭环</a><a href="foundation.html" aria-current="page">基础平台架构</a><a href="access-spec.html">访问与权限规范</a>
+      <a href="reference.html">研发参考与架构动图</a><a href="index.html#list">3 期 37 项功能清单</a><a href="uml-reading.html">全局 UML 浏览器</a><a href="stage1-navigation.html">7 大导航入口</a><a href="business-guide.html">客户操作流程</a><a href="foundation.html" aria-current="page">基础平台架构</a><a href="access-spec.html">访问与权限规范</a>
       <a href="../index.html" target="_blank" rel="noopener">返回主应用 ↗</a>
     </nav>
   </header>
@@ -56,56 +56,56 @@
   </div>
   <div class="sec-grid">
     <section id="BASE-CAP" class="sec-card">
-      <h2>行业标准模型分类与自动匹配</h2>
-      <p>按 7 类行业标准任务（文本生成、多模态理解、目标检测、图像/视频分割、语音识别 ASR、向量表征、重排）与能力元数据（闭集类别表、ASR 自由 ISO/BCP-47 语种、热词与声道）建档；发起批量预标注、LLM 裁判或语义检索时按真实能力元数据自动过滤兼容候选。</p>
+      <h2>为任务选择模型</h2>
+      <p>给道路图片画框时，先选目标检测任务。候选列表按已登记的能力筛选，提交前还需核对模型支持的类别能否对应数据集本体。</p>
       <div class="sec-meta">
         <code>ModelAlias → ModelRevision → ProtocolDriver → RunRecord</code>
         <a href="../index.html#studio" target="_blank" rel="noopener">打开对应业务页面 ↗</a>
       </div>
     </section>
 <section id="BASE-DRIVER" class="sec-card">
-      <h2>自动连接探测与分任务预标注校验</h2>
-      <p>Owner 在模型广场或集成管理填写服务商、上游 Model ID、推理端点地址与 BYOK 凭据或内网私有端点配置。系统自动按标准协议发起最小连接探测，校验失败阻断保存并保留原生效修订；保存后完整能力交由批量预标注按具体方案执行 1–3 条试跑核验。</p>
+      <h2>检查模型服务配置</h2>
+      <p>接入私有服务时，填写端点、型号和凭证。配置检查只核对本地填写内容；在目标草稿中用真实样本试跑，才能检查这个模型是否能返回所需结果。</p>
       <div class="sec-meta">
         <code>ModelRevision.capabilityMeta · ProtocolDriver · CredentialRef</code>
         <a href="../index.html#integrations?screen=models" target="_blank" rel="noopener">打开对应业务页面 ↗</a>
       </div>
     </section>
 <section id="BASE-ENGINE" class="sec-card">
-      <h2>异步推理执行、独立修订层与单条重试</h2>
-      <p>提交批处理时冻结样本名单、有序输入配方、模型修订与本体版本。所有返回经统一 CanonicalEnvelope 解析并写入独立修订层，绝不覆写真值列；瞬时失败项保留原始回执并仅对失败成员断点重试。</p>
+      <h2>记录每次预测结果</h2>
+      <p>批量处理道路图片前，固定名单、模型修订和本体。返回框通过结构检查后写入新的预测列。人工真值保留；暂时失败且允许重试的成员另起一次尝试。</p>
       <div class="sec-meta">
         <code>ExecutionSnapshot → InferenceShard → GatewayCall → RevisionLayer</code>
         <a href="../index.html#preannotations" target="_blank" rel="noopener">打开对应业务页面 ↗</a>
       </div>
     </section>
 <section id="BASE-AUTH" class="sec-card">
-      <h2>账号认证、角色权限与工作空间隔离</h2>
-      <p>支持邮箱密码、邮箱验证码、自助注册与密码找回（私有部署默认账号密码认证）；工作空间级内置 Owner / Member / Viewer 三级角色，与数据集级 Managers / Readers 授权取交集校验。</p>
+      <h2>为同事开放数据集</h2>
+      <p>同事加入空间后还需取得数据集授权。Viewer 可以查看获授权发布版；下载还要具备导出权，数据集也不能禁止导出。</p>
       <div class="sec-meta">
         <code>Account → Session → Space → Membership → Role</code>
         <a href="../index.html#settings?tab=members" target="_blank" rel="noopener">打开对应业务页面 ↗</a>
       </div>
     </section>
 <section id="BASE-USAGE" class="sec-card">
-      <h2>平台托管存储用量与只读授权（BYOK / License）</h2>
-      <p>云端 BYOK 模式只读展示外部模型端点数、平台托管存储用量（外部对象存储零拷贝引用不计入托管容量）、活跃席位与本月作业，模型推理费用由客户通过自有 API Key 与厂商直接结算；私有部署只读展示离线 License 编号、有效期、席位上限与严格不出域状态。</p>
+      <h2>核对用量</h2>
+      <p>客户把原图留在自己的桶里时，外部引用不计入平台托管容量。自带密钥的模型调用费用由客户与服务商结算；私有部署在这里查看 License 到期时间。</p>
       <div class="sec-meta">
         <code>Space → Entitlement (BYOK / License) → AuditEntry</code>
         <a href="../index.html#settings?tab=billing" target="_blank" rel="noopener">打开对应业务页面 ↗</a>
       </div>
     </section>
 <section id="BASE-API-ACCESS" class="sec-card">
-      <h2>个人设备会话与应用 OAuth API 访问</h2>
-      <p>个人终端（CLI / 本机 SDK）通过浏览器确认建立单设备会话；自动化流水线由 Owner 登记独立 OAuth 应用身份，按指定数据集或空间授予分项操作权限，Secret 仅创建与轮换时展示一次，轮换支持 24 小时平滑重叠。</p>
+      <h2>区分个人终端与流水线</h2>
+      <p>工程师在自己的终端确认设备登录。夜间流水线则由 Owner 单独登记应用，限定可用数据集和操作，再用应用凭证交换短期令牌。</p>
       <div class="sec-meta">
         <code>Space → ApiApplication → ApplicationGrant → CredentialVersion → AuditEntry</code>
         <a href="../index.html#integrations?screen=access" target="_blank" rel="noopener">打开对应业务页面 ↗</a>
       </div>
     </section>
 <section id="BASE-AUDIT" class="sec-card">
-      <h2>合规审计日志与导出中心</h2>
-      <p>空间内关键读写、权限变更、明文 PII 访问、导出交付均写入不可变审计事件（5 列精简视图并支持 CSV / JSONL 导出）；导出中心按尝试号关联状态与 SHA-256 校验，失败重试严格按冻结快照重建。</p>
+      <h2>追查一次交付</h2>
+      <p>收到文件异常反馈时，先在导出中心找到该次尝试和校验值，再按作业编号核对审计记录。重建文件使用原快照，不把后续草稿变化带入交付。</p>
       <div class="sec-meta">
         <code>ExportFile → RunRecord → VER → AuditEntry</code>
         <a href="../index.html#exports" target="_blank" rel="noopener">打开对应业务页面 ↗</a>
@@ -126,12 +126,12 @@
         <span class="pill">CANCELLED</span>
       </div>
       <table class="fnd-table">
-        <thead><tr><th style="width:180px">状态 / 规则</th><th>统一语义与服务端硬不变量</th></tr></thead>
+        <thead><tr><th>作业状态</th><th>如何处理</th></tr></thead>
         <tbody>
-          <tr><td><code>QUEUED → RUNNING</code></td><td>入队校验鉴权、配额与快照后分配唯一 <code>job_id</code> 与初始 <code>attempt=1</code>；运行态可上报细粒度子阶段 <code>sub_phase</code>（<code>VALIDATING</code> / <code>INDEXING</code> / <code>INFERRING</code> / <code>PACKAGING</code>）。</td></tr>
-          <tr><td>终态不可逆</td><td>进入 <code>COMPLETED</code> / <code>PARTIAL_FAILED</code> / <code>FAILED</code> / <code>CANCELLED</code> 后禁止原地回退；旧尝试的迟到回调不得覆盖高 <code>attempt_no</code> 或终态记录。</td></tr>
-          <tr><td><code>PARTIAL_FAILED</code> 不回滚</td><td>批量导入、预标注、索引遇到局部坏行或上游 429/5xx 时，已成功成员完整保留落库绝不回滚，失败行逐条写入 <code>GET /v1/jobs/{job_id}/errors</code>（<code>application/x-ndjson</code>）供精准重试。</td></tr>
-          <tr><td>协作式取消（<code>CANCELLED</code>）</td><td>取消请求仅停止尚未派发的分片或队列任务，保留已完成成员的真实回执，绝不伪造回滚；重复取消请求幂等返回同一结果。</td></tr>
+          <tr><td><code>QUEUED → RUNNING</code></td><td>受理后返回 job_id，首次执行的 attempt_no 为 1。开始处理后可查询当前子阶段。</td></tr>
+          <tr><td>尝试终态</td><td>重试沿用 job_id，增加 attempt_no。已取消任务按原配置新建尝试，旧尝试的终态和回执保留；晚到的回调仍属于原尝试。</td></tr>
+          <tr><td><code>PARTIAL_FAILED</code></td><td>例如提交 1,000 行，998 行成功、2 行失败。一次上游超时可标 retryable=true；另一行引用缺失标 retryable=false，需要修正清单。已成功的 998 行不重写。</td></tr>
+          <tr><td><code>CANCELLED</code></td><td>具备 dataset:run 的用户从任务监控或源业务页请求取消；调度器确认后停止尚未派发的成员，保留已有结果。</td></tr>
         </tbody>
       </table>
 
@@ -142,7 +142,7 @@
           <tr><td><code>Idempotency-Key</code>（24h 窗口）</td><td>所有异步提交接口（<code>POST /v1/datasets/{id}/versions/{vid}/ingest-jobs</code>、<code>POST /v1/exports</code>、预标注/评估/质检/向量索引提交）强制携带请求头 <code>Idempotency-Key</code>。24 小时内<strong>同键同载荷指纹</strong>直接重放原 <code>job_id</code>（<code>idempotency_replayed: true</code>）；<strong>同键异载荷指纹</strong>立即拒绝并返回 <code>409 ERR_IDEMPOTENCY_CONFLICT</code>。</td></tr>
           <tr><td>写草稿乐观锁（CAS）</td><td>写入类作业（<code>import</code>、<code>quality_dedup</code> 写派生列、<code>prelabel</code> 写独立修订层）仅允许面向可写 <code>DRAFT</code>，提交与落库双校验 <code>expected_draft_revision</code>；若并发修订变化立即返回 <code>409 ERR_DRAFT_REVISION_CONFLICT</code>，直写已发布版本返回 <code>409 ERR_VERSION_IMMUTABLE</code>。</td></tr>
           <tr><td>只读消费快照隔离</td><td>消费类作业（<code>evaluation</code>、<code>export</code>、<code>vector_index</code> 及外部训练对接）在受理瞬间冻结成员集合、版本/<code>draft_revision</code> 与真值/本体指针，后续草稿增删改不污染运行中作业。</td></tr>
-          <tr><td>行级错误下载与重试协议</td><td>统一经 <code>GET /v1/jobs/{job_id}/errors</code> 流式拉取 NDJSON（每行含 <code>line / item_id / external_key / code / retryable / message</code>）。仅 <code>retryable=true</code>（如上游 429/5xx 超时）支持原地发起 <code>attempt + 1</code> 局部重试；格式或策略错误须修正输入后以新 <code>Idempotency-Key</code> 重新提交。</td></tr>
+          <tr><td>下载失败明细</td><td>GET /v1/jobs/{job_id}/errors 返回 NDJSON：line、item_id、external_key、code、retryable、message。写入类任务需可写草稿，仅重试 retryable=true 的失败成员；只读评估与导出按冻结快照重建。</td></tr>
         </tbody>
       </table>
 
@@ -154,7 +154,9 @@
           <tr><td><code>401</code></td><td><code>ERR_TOKEN_EXPIRED</code></td><td>设备会话已解除/过期或 OAuth 短期令牌失效；执行 <code>tars login</code> 或重新请求 <code>POST /v1/oauth/token</code> 换票。</td></tr>
           <tr><td><code>403</code></td><td><code>ERR_PERMISSION_DENIED</code> · <code>ERR_STORAGE_UNTRUSTED</code> · <code>ERR_EXPORT_FORBIDDEN</code></td><td>Viewer 越权写操作、媒体 URI 越出授权前缀（含 SSRF 拦截），或数据集开启「仅在线浏览 · 禁止导出」策略。</td></tr>
           <tr><td><code>404</code></td><td><code>ERR_JOB_NOT_FOUND</code></td><td>目标 <code>job_id</code> 不存在或当前主体无权访问所属空间/数据集（不泄露越权对象详情）。</td></tr>
-          <tr><td><code>409</code></td><td><code>ERR_VERSION_IMMUTABLE</code> · <code>ERR_DRAFT_REVISION_CONFLICT</code> · <code>ERR_IDEMPOTENCY_CONFLICT</code></td><td>直写已发布快照、草稿乐观锁版本号冲突，或复用 <code>Idempotency-Key</code> 时改动了请求载荷；拉取最新 <code>draft_revision</code> 或换新键重试。</td></tr>
+          <tr><td>409</td><td>ERR_VERSION_IMMUTABLE</td><td>目标已发布，选择可写草稿。</td></tr>
+          <tr><td>409</td><td>ERR_DRAFT_REVISION_CONFLICT</td><td>重新读取草稿并核对并发修改；确认后提交新修订。</td></tr>
+          <tr><td>409</td><td>ERR_IDEMPOTENCY_CONFLICT</td><td>核对同键提交的载荷。超时重放用原键原载荷；确属不同请求才换新键。</td></tr>
           <tr><td><code>422</code></td><td><code>ERR_PHI_UNVERIFIED</code> · <code>ERR_CALIB_INVALID</code></td><td>医疗影像缺失合法 <code>phi_declaration: true</code> 或存在未脱敏明文 PHI；智驾 3×3 内参或 4×4 外参正交性校验失败。</td></tr>
           <tr><td><code>429</code></td><td><code>ERR_RATE_LIMIT</code></td><td>触发工作空间并发或上游模型 RPM/TPM 限流；遵循 <code>Retry-After</code> 指数退避并复用原 <code>Idempotency-Key</code> 重试。</td></tr>
         </tbody>

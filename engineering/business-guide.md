@@ -16,9 +16,9 @@ When an ML engineer or data owner switches workspaces or returns from another mo
 
 **交互与业务规则 / Interaction & Business Rules**
 
-点击后加载当前活跃工作空间下的非回收数据集目录，默认停留在上次选择的范围页签（全部可读 / 我管理的）与视图布局（画廊 / 列表）；进入任意数据集的概览、浏览、预标注或评估子页时，左侧「数据集管理」持续保持高亮激活态。
+从预标注返回「数据集管理」，目录保留上次选择的范围（全部数据集或我管理的）和布局（画廊视图或紧凑列表）。目录只列当前空间可读且未回收的数据集；打开其中一项后，左侧仍选中「数据集管理」。
 
-Clicking loads non-trashed datasets in the active workspace, preserving the user’s last catalog scope tab (All Readable / Managed by Me) and layout (Gallery / List). While viewing any dataset subpage (Overview, Browse, Pre-labeling, or Evaluation), the "Datasets" nav item remains highlighted.
+Returning to Datasets from pre-labeling restores All datasets or Managed by me and the gallery or compact list. Only readable, active datasets in this workspace appear. Datasets stays selected while a dataset is open.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -287,9 +287,9 @@ When teammates have already added new samples to the active draft, yet a reviewe
 
 **交互与业务规则 / Interaction & Business Rules**
 
-下拉列表按版本号降序分组展示：顶部为当前活跃草稿（标注「草稿 · 可编辑」），下方为历次已发布版本（标注「已发布 · 只读」及发布时间）。切换版本后，当前所处的概览、数据浏览、统计或画布立即切换至新版本的独立成员集合、Schema 与权限边界，并自动清空上一版本的临时勾选名单以防跨版本误操作。
+可读草稿置顶，发布版按版本倒序。选择发布版后重载字段、权限和成员并清空勾选；原子集不存在时进入该版默认子集。要补列或复核请回可写草稿。切换工作空间后只读取该空间的草稿和运行记录。
 
-Lists versions newest-first, clearly separating the active draft ("Draft · Editable") from immutable releases ("Published · Read-only" with release timestamp). Switching immediately reloads Overview, Browse, Analytics, or Canvas against the target version’s own roster, schema, and write permissions, clearing any temporary row selection to prevent cross-version mistakes.
+The readable draft comes first, then releases newest first. Switching reloads fields, grants and members, clears picks and selects the destination’s default subset if the old one is absent. Use a writable draft for backfill or review. Switching workspace loads its drafts and runs only.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -299,9 +299,9 @@ Options are permission-filtered: Readers never see draft entries and receive 403
 
 **关键数据与接口契约 / Data & Contract**
 
-版本切换同步更新 URL 查询参数 `?version={version_id}`，确保复制链接与浏览器前进/后退可准确恢复对应快照上下文。 已发布快照（如 V1.0）启用严格只读写锁，阻断导入、补列、预标注、质检写入与就地轻复核。客户端持久化采用工作空间隔离 IndexedDB，切空间绝不串读。
+版本切换同步更新 URL 查询参数 `?version={version_id}`，确保复制链接与浏览器前进/后退可准确恢复对应快照上下文。
 
-Version selection stays synchronized with the URL query parameter `?version={version_id}` so copied links and browser history restore the exact snapshot context. Published releases (e.g., V1.0) enforce a strict write lock blocking import, backfill, pre-labeling, quality writes, and overlay review. Client persistence uses workspace-scoped IndexedDB with zero cross-workspace leakage.
+Version selection stays synchronized with the URL query parameter `?version={version_id}` so copied links and browser history restore the exact snapshot context.
 
 **关联需求 / Related requirements**
 
@@ -520,13 +520,13 @@ The mapping belongs to the run configuration. Example box B01 traces back to its
 
 入口动作 / Entry action
 
-> 关联核心业务流程图：`FLOW-07-PRELABEL` · 图 7 · 批量预标注 5 范式分流 + 3 条试跑 + 确定性 Adapter + 1 次重试失败隔离 / Fig 7 · Batch Pre-labeling 5 Paradigms, 3-Sample Trial, Deterministic Adapter & Failure Isolation
+> 关联核心业务流程图：`FLOW-07-PRELABEL` · 图 7 · 批量预标注：试跑 1–3 条，再提交名单 / Fig 7 · Batch pre-labeling: test 1–3 items before submitting the roster
 
 **用户故事 / User Story**
 
-在动辄数万条样本上提交批量预标注前，标注负责人必须先抽取 1 至 3 条真实待处理样本实际调用一次目标模型，核对检测框是否贴合、类别映射是否正确、转写分段或 JSON Schema 输出是否规范，避免跑完整批才发现 Prompt 写歪或坐标错位。
+负责人从本次待处理名单试跑 1–3 条真实样本：足 3 条默认取 3 条，不足时按实际 1–2 条。核对原文与预测或媒体上的框；没有可用输入时先修正范围。
 
-Before running batch pre-labeling across tens of thousands of samples, a labeling lead trials 1 to 3 eligible samples against the target model to inspect boxes, class mapping, transcript segments, or structured JSON before spending full batch time and budget.
+Try 1–3 real samples from the selected roster. Use three when available, otherwise the one or two eligible items. Compare outputs with source text or boxes on media. Correct the scope if no input qualifies.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -594,9 +594,9 @@ Freezes the compiled JSON Schema hash in the run snapshot and writes each unpack
 Provide collapsible System Prompt criteria, up to 5 Few-shot examples, and automatic PII sampling on the target text column during model configuration.
 
 
-当目标字段检出未脱敏 PII 且所选模型经外部云端 API 调用时，弹出合规提醒并提供「改用脱敏列（*_redacted）送审」一键切换，确保原始字段保持只读且敏感信息不外泄。
+文本含 PII 时，外部商业模型默认取 *_redacted；改发原文须有 pii:view_raw 并确认。端点只收脱敏输入时不可切原文。严格不出域的空间拒绝外部端点和公网存储，医疗缺来源脱敏声明时不能使用外部预标注或以任何格式导出。
 
-When unredacted PII is detected for an external cloud API model, show a compliance alert with a one-click switch to the redacted column (*_redacted) so raw PII never leaves the boundary.
+For PII text a commercial model defaults to *_redacted. Raw input requires pii:view_raw and confirmation; a redacted-only endpoint rejects it. Strict residency blocks external endpoints and public storage. A missing medical source de-identification declaration blocks external pre-labeling and every export format.
 
 **关联需求 / Related requirements**
 
@@ -606,13 +606,13 @@ When unredacted PII is detected for an external cloud API model, show a complian
 
 核心业务流 / Workflow
 
-> 关联核心业务流程图：`FLOW-07-PRELABEL` · 图 7 · 批量预标注 5 范式分流 + 3 条试跑 + 确定性 Adapter + 1 次重试失败隔离 / Fig 7 · Batch Pre-labeling 5 Paradigms, 3-Sample Trial, Deterministic Adapter & Failure Isolation
+> 关联核心业务流程图：`FLOW-07-PRELABEL` · 图 7 · 批量预标注：试跑 1–3 条，再提交名单 / Fig 7 · Batch pre-labeling: test 1–3 items before submitting the roster
 
 **用户故事 / User Story**
 
-试跑 3 条样本确认类别、框位和输出格式都达标后，标注负责人一键将完整合格样本名单提交为后台异步批量作业，关闭抽屉即可继续其他工作，稍后到运行列表或任务监控跟进进度。
+试跑回执与本次配置一致后，负责人确认有序名单并提交批量作业。足 3 条默认试跑 3 条，只有 1–2 条可用输入时按实数。关掉抽屉后可按运行编号查看进度。
 
-Once the 3-sample trial confirms accurate classes, boxes, and schema compliance, a labeling lead submits the frozen eligible roster as an asynchronous background batch job and tracks progress in Run History or Jobs Monitor.
+Confirm the ordered roster and submit once the trial receipt matches the configuration. Use three eligible samples when available or the actual one or two. Follow progress by run ID after closing the drawer.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -622,15 +622,15 @@ Clicking Submit sends a client Idempotency-Key to guard against duplicate submis
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-服务端在入队前原子重验五项门禁：① 当前用户具备该数据集的管理/执行权与草稿写权；② 目标草稿未被发布或删除；③ 目标模型端点仍处于已启用状态且符合数据不出域策略；④ 冻结样本名单非空；⑤ 试跑回执有效且配置哈希与当前提交参数完全一致。任一校验不通过立即拒单并返回明确错误原因。
+入队时复查执行权、草稿修订、模型可用性和试跑配置。外部 BYOK 模型必须设置 max_api_calls；达到调用上限时停止后续请求，保留已完成结果和逐条回执，剩余成员不记成功。
 
-Before enqueuing, the server atomically rechecks five gates: (1) user has run and draft write permissions; (2) target draft is still open; (3) model endpoint is enabled and passes egress checks; (4) frozen sample roster is non-empty; and (5) trial_receipt_id is unexpired and matches the exact submitted config hash. Any mismatch rejects submission cleanly.
+At enqueue check run access, draft revision, model availability and trial settings. A BYOK external model needs max_api_calls. Stop further requests at the cap, retain completed results and receipts, and leave unprocessed entries outside the success count.
 
 **关键数据与流转 / Data & Flow**
 
-入队生成唯一 `run_id` 与关联 `job_id`，冻结输入样本有序 ID 列表、模型修订、输出列名、本体版本与映射修订；执行过程中逐条写入独立预测结果层（不覆盖人工真值列），并按成功 / 有效空 / 失败三态聚合进度计数。 BYOK 外部模型批量作业强制启用 max_api_calls 调用上限保险丝，触发上限立即熔断并保留已完成结果与回执。
+提交后用 run_id 找预测层，用 job_id 查执行进度。名单、模型修订、目标列及本体映射按本次确认保存。成功和有效空都已有结果；失败看错误回执，尚无记录的成员单列待处理。预测不覆盖人工真值。
 
-Creates a unique run_id and linked job_id freezing the ordered sample roster, model revision, output layer name, ontology version, and mapping revision. Writes predictions into an isolated derived layer without overwriting human ground truth while tracking ok, valid-empty, and failed counts. BYOK batch jobs enforce a max_api_calls circuit breaker that safely halts at the cap while preserving completed items and a receipt.
+Use run_id to find predictions and job_id to follow execution. Store the confirmed roster, model revision, target field and ontology mapping. Successful and valid-empty items have results; failures have error receipts. Members with no result remain pending. Keep reviewed truth intact.
 
 **关联需求 / Related requirements**
 
@@ -641,7 +641,7 @@ Creates a unique run_id and linked job_id freezing the ordered sample roster, mo
 
 表单配置 / Form field
 
-> 关联核心业务流程图：`FLOW-07-PRELABEL` · 图 7 · 批量预标注 5 范式分流 + 3 条试跑 + 确定性 Adapter + 1 次重试失败隔离 / Fig 7 · Batch Pre-labeling 5 Paradigms, 3-Sample Trial, Deterministic Adapter & Failure Isolation
+> 关联核心业务流程图：`FLOW-07-PRELABEL` · 图 7 · 批量预标注：试跑 1–3 条，再提交名单 / Fig 7 · Batch pre-labeling: test 1–3 items before submitting the roster
 
 
 按任务、字段类型与部署域过滤。区分预置模型和已配置服务；私有环境无匹配时引导接入自有端点。
@@ -726,9 +726,9 @@ When a data owner starts a new project (such as road-scene imagery, support call
 
 **交互与业务规则 / Interaction & Business Rules**
 
-流程分两步：第 1 步填写数据集名称、简介（可选），并可展开高级选项配置默认托管写入桶、管理成员（Managers）与发布版读者（Readers）；第 2 步可直接选择空建并进入 V1.0 草稿，或在确认创建时同步提交首批数据导入任务。
+名称去除首尾空格后须有 1–64 个字符，否则在名称旁提示并停用提交。可选填简介、默认写入桶和初始成员。空建后打开 V1.0 草稿；选择首批导入时先建数据集，再显示导入进度。导入失败仍可用原数据集 ID 打开草稿。
 
-Creation uses a two-step flow: Step 1 captures the dataset name, optional description, and expandable settings for default managed bucket, Managers, and published-version Readers; Step 2 lets the user either create an empty V1.0 draft or submit the first data import batch in the same confirmation.
+Trim the name and require 1–64 characters; show the error beside the field and disable submission. Description, default bucket and initial grants are optional. Empty creation opens the V1.0 draft. A first import starts after creation; an import failure leaves the draft accessible under the same dataset ID.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -738,9 +738,9 @@ Only workspace Owners and Members with `dataset:create` permission see and trigg
 
 **关键数据与接口契约 / Data & Contract**
 
-服务端在单一事务内创建 `dataset_id`（不可变稳定标识）、初始版本 `V1.0`（状态 `draft`、`revision = 1`）、默认子集占位及初始 ACL 记录；创建人自动成为初始 `owner_id` 且包含于 `managers`。 数据集名称去除首尾空白后须为 1–64 字符，超长或空白立即给出内联提示并禁用提交。
+服务端在单一事务内创建 `dataset_id`（不可变稳定标识）、初始版本 `V1.0`（状态 `draft`、`revision = 1`）、默认子集占位及初始 ACL 记录；创建人自动成为初始 `owner_id` 且包含于 `managers`。
 
-The server atomically creates an immutable `dataset_id`, initial version `V1.0` (`status = draft`, `revision = 1`), default subset metadata, and initial ACLs in one transaction. The creator becomes the initial `owner_id` and is automatically included in `managers`. Trimmed dataset names must be 1–64 characters; blank or over-length names show inline feedback and block submission.
+The server atomically creates an immutable `dataset_id`, initial version `V1.0` (`status = draft`, `revision = 1`), default subset metadata, and initial ACLs in one transaction. The creator becomes the initial `owner_id` and is automatically included in `managers`.
 
 **关联需求 / Related requirements**
 
@@ -2123,9 +2123,9 @@ Atomically record actor, reason, deletion timestamp and expiry by dataset ID whi
 An active dataset becomes retained trash. A blocked request leaves it active; success opens trash. Only expiry or explicit purge advances it to cleanup.
 
 
-离线版按环境、空间与原数据集 ID 保存回收标记及操作序号。刷新再查；权限或序号已变化、到期、存储失败均不报成功。七天是恢复期限，不能据此证明物理删除。
+按环境、空间和原数据集 ID 回查回收标记与操作序号。恢复期限为七天；到期、失权或序号变化时拒绝恢复。物理清理结果以清理回执为准。
 
-Persist a tombstone and sequence by environment, workspace and dataset ID. Reload to verify. Reject changed grants or sequence, expiry and storage errors. The seven-day restore window does not prove physical deletion.
+Look up the tombstone and sequence by environment, workspace and original dataset ID. Restoration is available for seven days; deny expired, unauthorized or stale requests. A cleanup receipt records physical deletion.
 
 **关联需求 / Related requirements**
 
@@ -2707,15 +2707,15 @@ Detects phone numbers, emails, national IDs, payment cards, addresses, and IPs u
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-全链路执行严格零明文泄露约束：任务日志、错误报告、审计详情与统计分布严禁存储或回显任何敏感原文；仅可写草稿且具备执行权的成员可发起写回，生成后的 `*_redacted` 列自动穿透至样本查看器默认展示、外部模型送模校验与受控导出预检。
+只有具备执行权且草稿可写时才能生成 *_redacted 脱敏衍生列。已发布快照可查已有结果，需要补做脱敏时另开草稿。日志、错误报告与审计摘要不保存敏感原文。
 
-Enforces strict zero-plaintext logging across job logs, error reports, audits, and stats. Requires write and execution rights on an active draft; emitted `*_redacted` columns automatically propagate into Viewer defaults, external LLM egress checks, and export preflight.
+Generating *_redacted columns requires run access and a writable draft. Read existing results on a release; create a draft to redact additional fields. Omit sensitive raw values from logs, errors and audit excerpts.
 
 **关键数据与接口契约 / Data & Contract**
 
-登记至 `derived_column_registry`；字段包含 `{ field_id: "<src>_redacted", source_field, source_task_type: "pii", pii_rule_version, source_run_id, readonly: true }`。 仅可写草稿允许生成 *_redacted 脱敏衍生列。当前浏览已发布快照时自动禁用写入并提示新建草稿。
+登记至 `derived_column_registry`；字段包含 `{ field_id: "<src>_redacted", source_field, source_task_type: "pii", pii_rule_version, source_run_id, readonly: true }`。
 
-Registers in `derived_column_registry` as `{ field_id: "<src>_redacted", source_field, source_task_type: "pii", pii_rule_version, source_run_id, readonly: true }`. Generating *_redacted derived columns is permitted only on writable drafts; published snapshots disable writes and guide creating a draft.
+Registers in `derived_column_registry` as `{ field_id: "<src>_redacted", source_field, source_task_type: "pii", pii_rule_version, source_run_id, readonly: true }`.
 
 **关联需求 / Related requirements**
 
@@ -2759,15 +2759,15 @@ Freezes the active draft version, subset, split, member roster, target field, an
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-仅具备写权与执行权的成员可在可写草稿发起扫描写入；提交瞬间复核草稿修订号与目标字段存在性，若底层文件读取失败或解码超时，该条样本在回执中单列为「不可测（附原因码）」，不影响同批其他正常样本完成扫描。
+可写草稿上的扫描需写权及运行权，提交时复查修订和目标字段。发布版只能查看已有质检回执。原件不可读或解码超时的成员单列无法测量，不计作正常或异常。
 
-Requires write and execution rights on a writable draft; validates draft revision and field presence at submit. Individual decode or storage failures record as "Unmeasurable" with a reason code without aborting healthy rows.
+A scan writing to a draft needs write and run access. Recheck revision and target field at submission. A release exposes existing quality receipts only. Unreadable originals and decode timeouts are unmeasurable, outside both normal and anomaly counts.
 
 **关键数据与接口契约 / Data & Contract**
 
-回执结构持久化 `{ scan_run_id, dataset_id, version, subset_id, field_id }`；同步保存 `rule_version, formula_version, member_count, measurable_count, unmeasurable_count, metrics[]`。 已发布快照仅支持只读查看历史回执，禁止写回新质检列以保障交付快照不可变。
+回执结构持久化 `{ scan_run_id, dataset_id, version, subset_id, field_id }`；同步保存 `rule_version, formula_version, member_count, measurable_count, unmeasurable_count, metrics[]`。
 
-Persists `{ scan_run_id, dataset_id, version, subset_id, field_id, rule_version, formula_version, member_count, measurable_count, unmeasurable_count, metrics[] }`. Published snapshots allow read-only receipt inspection while blocking new write-back quality scans.
+Persists `{ scan_run_id, dataset_id, version, subset_id, field_id, rule_version, formula_version, member_count, measurable_count, unmeasurable_count, metrics[] }`.
 
 **关联需求 / Related requirements**
 
@@ -2863,21 +2863,21 @@ When a data engineer brings a local CSV/Parquet, object-storage manifest, or SQL
 
 **交互与业务规则 / Interaction & Business Rules**
 
-支持从本地表、授权对象清单或 SQL 查询结果三种来源统一操作：先选定来源 ID 列，系统按**严格文本原文**与目标子集成员 ID 比对（`001` 与 `1` 严格区分，绝不做数值去零转换）；随后逐列配置写入策略——映射到已有字段时仅填补空值（严格保留已有 `0`、`false` 与已确认空集，非空文件槽位禁止静默覆盖），或新建独立列写入（如新音轨列、新标注列）。预览区同步汇总「有效可写 / 无变化 / 拒绝 / 覆盖率」四项计数。
+从本地表、授权对象清单或 SQL 结果中选择来源 ID 列，按文本匹配，001 与 1 不同。普通字段默认只补空值，保留 0、false、已确认的空集和已有文件。需另存音轨或标注时选新列，预览中分别看可写、无变化、拒绝和覆盖率。
 
-Works uniformly across Local, Object Storage, and SQL sources: the user picks the source ID column for **literal string matching** (`001` ≠ `1`, no numeric coercion), then configures each column—existing fields fill blanks only (preserving existing `0`, `false`, confirmed empties, and occupied media slots) while new columns (such as new audio tracks or label layers) are created cleanly. Preview summarizes Valid, Unchanged, Rejected, and Coverage counts.
+Choose the ID column in a local table, authorized manifest or SQL result. Match as text so 001 differs from 1. Fill ordinary blanks by default, retaining 0, false, confirmed empty sets and existing files. Select a new column for a separate track or annotation. Preview writable, unchanged and rejected rows and coverage.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-异常处理严格透明：① 来源表中出现重复 ID 时，该 ID 对应的全部行整组拒绝；② 映射至已有非空字段发生异值冲突、引用文件不可读或类型不匹配时，整行跳过并在可下载错误清单中精确标出 `line`、`source_id`、`field` 与 `reason`；③ 当有效可写行数为 0 时，阻断提交，不新建空列也不递增草稿修订号。确认提交瞬间服务端重查写权、草稿修订与媒体引用可读性。
+同一来源 ID 重复，拒绝这个 ID 的全部行。已有非空字段与输入冲突、引用不可读或类型不符，跳过该行并在错误清单标出 ID 和原因。可写行为零时不建列，草稿修订不变。
 
-Exception handling is strict and transparent: (1) duplicate IDs in the source reject all occurrences as a group; (2) value conflicts on occupied fields, unreadable file references, or type errors skip the entire row and appear in a downloadable error report with `line`, `source_id`, `field`, and `reason`; (3) zero valid rows block commit so no empty columns or empty revisions are created. Commit re-verifies write rights, draft revision, and media readability.
+Reject all rows sharing a duplicate source ID. A conflicting nonempty field, unreadable reference or type mismatch skips that row; include its ID and reason in the error list. If no rows qualify, create no column and keep the draft revision.
 
 **关键数据与接口契约 / Data & Contract**
 
-错误报告结构遵循 `{ record_index, file, line, paths, field, reason }`；成功写入返回更新成员 ID 列表，严格保证 `added_count = 0` 且原样本划分与历史修订不受影响。
+错误文件给出 record_index、file、line、paths、field、reason。成功回执只列更新成员的 ID，added_count 为 0；原划分和历史修订保留。
 
-Error records follow `{ record_index, file, line, paths, field, reason }`; commits return updated member IDs while guaranteeing `added_count = 0` and preserving existing splits and revision history.
+Errors identify record_index, file, line, paths, field and reason. A success receipt lists updated member IDs with added_count equal to zero. The original splits and earlier revisions remain unchanged.
 
 **关联需求 / Related requirements**
 
@@ -3755,15 +3755,15 @@ When a data owner finishes imports, schema alignment, and split setup in a draft
 
 **交互与业务规则 / Interaction & Business Rules**
 
-预检弹窗只读呈现本次待固化版本号与草稿修订号、覆盖的子集与成员总数、与上一已发布版本的增删改/划分迁移 Diff 摘要、各子集划分用途以及待封存的派生结果目录，并逐项运行五项核心门禁：数据非空、字段必填与划分规则合规、无待处理删除标记、无正在运行的写入任务；操作者具备版本管理权（公开数据集额外增加第 6 项许可与来源授权确认）。普通无标签草稿满足上述门禁即可发布并导出；显式声明为监督训练用途的子集须同时核对真值字段与训练/测试划分隔离，评估样本不参与拟合。
+发布前核对草稿修订、成员变化和随版保存的派生结果。缺必填字段或仍有任务写入本草稿时，先处理阻断项。公开交付另需确认许可，监督训练还需核对真值。确认后修订变化，要按新修订重新预检。
 
-The modal displays the target version and draft revision, subset/member totals, diff summary vs. the previous release, split purposes, and the derived result catalog to seal, executing five core gates: non-empty members, required field and split-rule compliance, zero pending deletions, zero active write jobs, and version management permission (plus a 6th license/redistribution check for public datasets). Ordinary unlabeled drafts can publish and export once gates pass; explicitly supervised subsets additionally verify ground-truth coverage and train/test isolation.
+Review the draft revision, membership changes and derived results to be sealed. Resolve missing required fields and active writes first. Check licensing for public delivery and truth fields for supervised training. A revision change after confirmation requires a new preflight.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-仅活动草稿支持发起预检；已发布只读快照不可重复发布。任一门禁处于「阻断」态时，禁用确认复选框与「确认发布」按钮，并直接在行内列出具体阻断原因（如前 8 条缺失必填字段或冲突任务号）及一键跳转修复入口（如导入数据或查看运行中任务）。
+从活动草稿发起预检。若缺必填值或有冲突任务，列出相关行或任务号，确认框和发布按钮不可用。修完后重新预检；已发布的版本不能再次发布。
 
-Preflight applies only to active drafts, never already-published snapshots. Any "Blocked" gate disables the acknowledgement checkbox and "Confirm Publication" button, listing exact failure reasons (such as the first 8 field/split violations or active job IDs) with direct links to remediate.
+Start preflight on the active draft. Missing values or conflicting jobs show their rows or job IDs and disable confirmation and publication. Check again after correction. A release cannot be published a second time.
 
 **关键数据与接口契约 / Data & Contract**
 
@@ -4074,9 +4074,9 @@ Visible and enabled only for Managers on an active writable draft; hidden on pub
 The team needs one count across batches. A new merge target requires at least two draft subsets with identical confirmed schemas. Managers map the source splits here; incompatible fields must be resolved separately.
 
 
-客服 V1.1 的 zh 有 1,200 条，en 有 300 条，两个来源各自的 test／train 必须逐个指定去向；8 条意图分类样例的字段不同，不得混合。只开窗、取消或缺映射均不得迁移成员。
+客服草稿 zh 有 1,200 条，en 有 300 条，先逐个指定各自 train、test 的目标划分。字段不同的 8 条意图数据不参加。确认前两个来源不动；提交后按原成员 ID 核对新名单及合并后的来源状态，目标条数按不同 ID 统计。
 
-In support V1.1, zh has 1,200 rows and en has 300. Map each source’s test/train separately. The eight-row intent example has different fields and cannot join that merge. Opening, cancelling, or leaving a split unmapped must not move members.
+Map each train and test split for the support draft’s 1,200 zh and 300 en rows. Exclude eight intent rows with incompatible fields. Neither source changes before confirmation. Afterward reconcile the new roster and source states by original member ID; count distinct target IDs.
 
 
 字段兼容通过后还须完成每个来源划分的映射。对照提交前后各来源状态、新子集的原成员 ID 与数量；同名目标应阻止覆盖，取消应保留所有原名单。
@@ -4348,15 +4348,15 @@ When an experimental subset was created by mistake or a pilot batch is dropped f
 
 **交互与业务规则 / Interaction & Business Rules**
 
-移除操作仅作用于当前可写草稿：删除该草稿内该子集的定义与成员归属关系，绝不影响任何已发布历史版本中的同名子集、底层原件文件或外部对象存储。若被移除的是当前草稿的「默认子集」且草稿还存在其他子集，系统自动按顺序将下一有效子集指定为新的默认子集。
+移出子集只解除当前草稿中的成员归属，历史版和原件保留。移除非默认子集不改变默认项；移除默认子集须指定另一项接替。版本只剩一个子集时不能移除。
 
-Applies exclusively to the active writable draft: deletes the subset definition and draft membership rows while leaving all historical published releases, underlying originals, and external object storage untouched. If the default subset is removed and other subsets remain, the next remaining subset automatically becomes default.
+Removing a subset changes membership only in the current draft. Earlier versions and originals remain. Removing an ordinary subset leaves the default unchanged. Choose a successor when removing the default; the last subset cannot be removed.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-提交前服务端检查是否存在正写入该子集的活跃导入或预标注任务（存在则阻断并返回冲突任务 ID）、核验管理写权与草稿修订号；草稿中若仅剩唯一子集且禁止空数据集无子集，按平台规则提示或清空成员而非留下非法状态。
+提交时复查管理权限与草稿修订。仍有导入或预标注在写这个子集时，返回冲突任务编号；等任务结束后再提交。
 
-Before committing, the server checks for active import or pre-labeling jobs targeting this subset (blocking with conflicting job IDs if found), verifies manager rights, and enforces draft revision CAS.
+Recheck management access and the draft revision at submission. If an import or pre-label run is writing to the subset, return the conflicting job ID and wait for it to finish.
 
 **关联需求 / Related requirements**
 
@@ -4580,9 +4580,9 @@ Hovering or opening the column help explains the policy: soft-deleted datasets e
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-到期清理严格区分存储归属：仅清理平台托管桶中的专属副本、预览缓存与派生索引，绝不删除客户自有外部对象存储（S3 / OSS / GCS / MinIO）中的原件；若某回收项已到期，即使页面停留未刷新，服务端也会在提交时以 410 状态拒绝恢复。
+恢复截止后，即使从尚未刷新的页面提交也返回 410。托管副本、预览及索引按清理任务处理，到期本身不证明已经删除；客户桶内的原件保留。
 
-Expiry cleanup respects storage ownership: only platform-managed copies, preview caches, and derived indexes are purged—customer-owned external object storage files are never deleted. Even if a stale page remains open past expiry, the server rejects late restore attempts with HTTP 410.
+A restore request after expiry returns 410 even from a stale page. Cleanup handles managed copies, previews and indexes; expiry alone does not confirm deletion. Originals in the customer bucket remain.
 
 **关联需求 / Related requirements**
 
@@ -5026,9 +5026,9 @@ Recover missing members on their original import job while keeping the data alre
 Show the original job number, member IDs and submitted locations before confirmation. The service must recheck the caller’s permission, the draft version and subset, and the inputs against the stored receipt. If a check fails, keep the receipt and write nothing. Restore access or recover the original input before reopening the job.
 
 
-按原任务和成员标识补写，保留首次回执，追加一次尝试，分别记录请求、实际写入和仍失败的成员。展示编号可以对外引用：首次写入时把编号与成员标识一同保存，补写只给尚未写入的成员分配新号。刷新可以改变列表顺序，不能改号、转号或重复创建同一成员。
+原任务已有成功写入时，确认仅提交失败回执标为 retryable=true 的 ID。新尝试列出请求、实际补写与仍失败的成员，原回执保留。刷新后已写成员的 ID 和展示编号不变，新写成功的成员才取得编号。
 
-Append a retry receipt naming the requested, written and still-failed members; keep the first receipt intact. A display number can be cited outside the dataset. Save it with the member ID on the first successful write. During recovery, assign a new number only to a newly written member. A reload may reorder the list, but must never renumber a member, transfer its number or create a duplicate.
+When some rows already succeeded, submit only failed IDs marked retryable=true on their receipt. The new attempt lists requests, recovered members and remaining failures and preserves the first receipt. Existing IDs and display numbers survive reload; only newly written members receive numbers.
 
 
 例如第 3、8 行执行失败，第 4 行在预检已排除：取消后不应有第二份回执；确认后，第二份回执只列第 3、8 行对应的两个标识。刷新后各只有一个成员，先前成功成员内容不变；返回原列表仍可按同一任务号定位。
@@ -5241,9 +5241,9 @@ Upon entering Step 2 with an uploaded archive, cloud manifest, or SQL result, th
 
 **交互与业务规则 / Interaction & Business Rules**
 
-页面顶部固定只读写入摘要条（数据集、草稿版本、目标子集、写入模式与来源通道），如需更改点「返回第 1 步」；下方按来源形态呈现成条组织方式：本地文件包按检测格式（纯媒体目录、清单表格、COCO/YOLO/CVAT/Mask 标注协议或行业专包）展示文件数与候选样本数，对象存储批次沿用已验证清单或目录前缀成条，SQL 批次直接按只读查询结果行成条（一份媒体可关联多行；一条多传感器序列可引用多个文件）。
+按文件组织时，每个媒体文件各成一条；按清单组织时，一行可以引用多个文件，SQL 来源按查询行成条。切换方式后重算候选数和缺件，重新核对字段映射。目标草稿或子集要回第 1 步更改。
 
-Displays a fixed read-only summary bar (dataset, draft version, subset, write mode, source channel) with a "Back to Step 1" path. Below it, explains record formation by source: local packages show physical file vs. candidate sample counts under the active format (plain media, manifest table, COCO/YOLO/CVAT/Mask, or industry bundle); object batches keep their validated manifest/prefix layout; SQL batches map one query row per candidate record (supporting many-to-one media links and multi-file sequences).
+File mode creates one sample per media file; a manifest row can reference several files. SQL uses query rows. Changing organization recalculates candidates and missing files and calls for a mapping review. Change the destination draft or subset in Step 1.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -5270,15 +5270,15 @@ When a manifest has multiple filename-like columns (`file_id`, `raw_path`, `thum
 
 **交互与业务规则 / Interaction & Business Rules**
 
-在「新增样本」模式下，系统对照上传文件树或授权对象前缀比对清单候选路径列，仅将实际命中率 ≥ 50% 的列作为自动配对候选（优先匹配完整相对路径），若自动格式识别不符允许手动切换兼容格式并重跑缺件核查；在「按 ID 补充字段或标注」模式下，自动使用 ID 对照表与目标字段/标注类型校验规则，仅在外发检测框批次场景按需叠加交接清单核对。
+新增样本先用清单里的完整相对路径核对文件；命中率达到 50% 的列列为候选，逐行标出缺件。按 ID 补列另选目标字段：skip_existing 只补空值，overwrite_non_truth 可改非真值，append_annotations 写独立标注列。三种方式都保留锁定真值。
 
-In "Add Samples" mode, candidate columns are matched against actual local paths or authorized cloud prefixes (requiring ≥ 50% match rate for auto-pairing candidacy, preferring full relative paths), with manual compatible-format override if needed. In "Supplement by ID" mode, uses literal ID mapping tables and target field/annotation checks, adding handoff manifest verification on demand for batch box returns.
+For new samples match full relative paths against the files. Offer columns with at least 50% hits and identify missing files per row. By-ID backfill uses the selected field: skip_existing fills blanks, overwrite_non_truth may update non-truth fields, and append_annotations writes a separate annotation column. Locked truth stays intact.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-同名文件分布在不同子目录产生多义时，阻断自动配对并要求提供完整相对路径或显式消除歧义；清单缺引用与未被引用的孤立媒体始终分开计数与处理，绝不把孤立文件自动张冠李戴填给缺引用的行。 按 ID 补列支持 conflict_policy 三态：skip_existing 仅填空值、overwrite_non_truth 仅覆写非真值列且保护锁定真值、append_annotations 追加独立标注列。
+不同目录下都有同名文件时，要求完整相对路径或人工确认对应关系。清单缺件和未被引用的文件分别计数，孤立文件不自动补到缺件行。
 
-Ambiguous basenames across subdirectories block auto-pairing until full relative paths or explicit disambiguation are provided. Missing references and unreferenced orphan media are always tracked separately—never backfilling broken references with orphans. By-ID backfill supports three conflict_policy modes: skip_existing (fill blanks only), overwrite_non_truth (updates non-truth columns while protecting truth), and append_annotations.
+Require a full relative path or explicit mapping for names shared across folders. Count missing references and unreferenced files separately; an orphan file does not automatically fill a missing reference.
 
 **关联需求 / Related requirements**
 
@@ -5356,9 +5356,9 @@ Enabling "Transcript Segments" or "Conversation" validates the **entire column (
 
 **关键数据与接口契约 / Data & Contract**
 
-类型探测结果写入列定义 `{ name, role, type, targetField }`：`segments` 自动设置 `role = "annotation"` 并绑定 `targetField`；`conversation` 保持 `role = "row_data"`；其余未知数组保持 `type = "json"` 供下游自定义消费。 Step 2 表头支持显式映射来源 split 列至 train / val / test 划分，非法划分值逐行标红拦截。
+第 2 步可将来源 split 列映射到 train、val 或 test；逐行标出非法值，修正后再提交。字段定义保留 name、role、type 和 targetField：segments 绑定标注目标，conversation 保持 row_data，其他数组默认按 JSON 处理。
 
-Column definitions persist `{ name, role, type, targetField }`: `segments` assigns `role = "annotation"` with required `targetField`; `conversation` keeps `role = "row_data"`; other arrays stay `type = "json"`. Step 2 headers support explicitly mapping a source split column to train/val/test, blocking invalid values row by row.
+In Step 2 map a source split column to train, val or test. Mark invalid values per row and require correction. Field definitions retain name, role, type and targetField. Bind segments to their annotation target, keep conversation as row_data and default other arrays to JSON.
 
 **关联需求 / Related requirements**
 
@@ -5860,7 +5860,7 @@ Coverage counts distinct samples. Inspect members by field and resource. Distrib
 
 **关联需求 / Related requirements**
 
-- PRE-TASK-01 · 任务输出与五态信封 / Task outputs and envelope states [上游数据 / Data source]：聚合统计结构与核心预标注任务的 Canonical Envelope 契约严格对齐。 / Aggregate export fields align directly with the core pre-label Canonical Envelope contract.
+- PRE-TASK-01 · 任务选择与输出结构 / Task selection and output shapes [上游数据 / Data source]：聚合统计结构与核心预标注任务的 Canonical Envelope 契约严格对齐。 / Aggregate export fields align directly with the core pre-label Canonical Envelope contract.
 - RUN-HITS-01 · 在数据浏览中复核命中样本 / Review matching samples in Browse [触发目标 / Opens]：用命中成员表核对实例统计的样本分母。 / Check distinct member IDs against the instance counts.
 - RUN-FACTS-01 · 导出命中标注实例明细 / Export matching annotation instances [口径联动 / Related behavior]：需要追溯聚合中的单个目标时应查看实例明细。 / Use the instance-level export to trace individual targets behind an aggregate.
 
@@ -6252,21 +6252,21 @@ DatasetVersion.subsets (array) lists the version’s subsets; Subset.splits (arr
 
 **用户故事 / User Story**
 
-当数据架构师或成本管理员想核对当前版本中有多少条样本是通过零拷贝直接引用客户对象存储（S3 / OSS / GCS / MinIO）原件、而非复制占用平台托管存储时，查看概览顶部的「资源引用」指标卡。
+从概览检查这版数据有多少条样本登记了资源地址。要确认文件大小、存放位置或能否读取，可继续查对应对象。
 
-When a data architect or FinOps admin checks how many samples in the current version reference files in place on customer object storage (S3 / OSS / GCS / MinIO) rather than occupying platform-managed storage, they read the "External References" KPI card in Overview.
+Use Overview to count samples with a registered resource address in this version. Inspect the object separately for size, location or readability.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-指标按当前版本内至少包含一个外部对象引用字段（`storage_kind = external_ref`）的有效未删除成员去重计数，明确区分“样本条数”与“底层文件数”（例如一条自动驾驶 6 路环视样本引用 7 个外部文件仍计为 1 条引用成员）；纯文本表或全部文件托管在平台桶的样本计为 0。
+按当前版本中有资源地址的样本计数。同一条样本含六路相机和一份点云仍计一条。托管地址也可计入；这个数字不说明原件已能打开，也不能据此计算外部存储用量。
 
-Counts distinct non-deleted members in the active version carrying at least one external file reference (`storage_kind = external_ref`), clearly distinguishing member count from physical file count (e.g., a 6-camera + LiDAR driving sample counts as 1 referenced member). Pure text tables or platform-hosted uploads contribute 0.
+Count samples with a resource address in this version. Six cameras and a point cloud on one sample count once. Managed addresses also qualify. The count establishes neither file readability nor external storage usage.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-若某条外部存储连接暂时撤权或对象失效，只要该成员仍登记外部引用即保留在指标统计内并在存储详情中提示异常，绝不把失权外部引用悄悄改计为托管副本。
+已登记地址后来失权或失效，样本仍计入有地址的条数。打开原件时提示具体读取结果；统计卡不因此改记存储归属。
 
-If an external connection is temporarily revoked, registered members remain counted as external references while flagging access issues in Storage Settings—never reclassifying them as managed copies.
+A registered address still counts if it later expires or loses access. Opening the original reports the read outcome; the count does not change storage ownership.
 
 **关联需求 / Related requirements**
 
@@ -6563,15 +6563,15 @@ Filter and sort before pagination. Select all replaces the selection across page
 
 **用户故事 / User Story**
 
-当质检员按页浏览每页 50 条样本，确认当前页全部记录都符合导出或移划分要求时，点击表头左上角复选框一次勾选本页全部样本（或再次点击一键取消本页勾选），并可通过上方横幅按需进一步扩展至跨页全部命中。
+审核员逐页核对样本，可用表头选中或取消这一页；要把其他页也加入交付范围，再从横幅选择全部命中。
 
-When reviewing 50 rows per page and deciding the entire page belongs in a batch action, a reviewer clicks the top-left table header checkbox to select or deselect all rows on the current page—with the option to extend across all matching pages via the banner.
+A reviewer can select or clear one page from the header. Use the banner’s all-matches action to include records on other pages in the delivery.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-复选框支持三态反馈：未选（本页 0 条选中）、半选 indeterminate（本页部分行选中）与全选（本页全部行选中）。点击全选仅将本页当前可见的合法行加入选择集；跨页全选确认后才会精确替换为当前版本、子集、划分与筛选下的全部跨页命中并排除隐藏旧项。
+每页 50 条时，点表头只加入本页可选成员；表头按本页选中数显示未选、部分或全选。要选择跨页命中，另点「全选全部命中」并确认：当前命中 ID 替换整个旧选择，包括已被筛选隐藏的项。
 
-Supports three states: unchecked (0 on page), indeterminate (some on page), and checked (all on page). Toggling affects visible rows on the current page, while confirming the cross-page banner replaces the selection cleanly with all matching IDs across pages.
+On a 50-row page, the header adds eligible members on that page only. It reflects none, some or all selected here. Confirm Select all matches to replace the entire prior selection with current matching IDs, dropping hidden old picks.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -6641,9 +6641,9 @@ Two examples are two distinct member IDs. Rank by their mean representation only
 Start a similarity search from a specific field while retaining the sample identity and triggering field. The reviewer needs to know which inputs actually determined the ranking.
 
 
-探索 §3.1.5.5：字段入口只用该字段的单字段索引。冻结前版 image 曾使用 image+caption+source；候选只接受字段列表恰为 [image] 的索引。没有时保留参考，提示准备 image，不能展示组合排名。
+从图片字段查相似图时，只使用该字段的单列索引。若只有图片和标题的组合索引，保留所选参考图，提示准备图片索引，再显示排名。
 
-Exploration §3.1.5.5 requires a single-field index for the initiating field. The prior image entry used image+caption+source. The candidate accepts only [image]; otherwise retain the reference and offer image preparation, without a composite ranking.
+Searching from the image field requires an image-only index. If only a joint image and caption index exists, keep the reference image and offer to prepare an image index before ranking.
 
 **关联需求 / Related requirements**
 
@@ -6742,15 +6742,15 @@ Show duration and available text without peaks. Never infer silence from an exam
 
 **用户故事 / User Story**
 
-当复核人每天开工都要先过滤出“尚未确认、置信度低于 0.6 且按评分从低到高排序”的样本并希望保存成常用视图供次日一键恢复时，点击浏览工具栏「筛选与排序」展开综合筛选浮层。
+复核人要先看尚未确认、置信度低于 0.6 的样本，可打开「筛选与排序」，按分数从低到高查看。第二天还要用时，把应用后的条件保存为视图。
 
-When a reviewer starts every shift by filtering to unconfirmed samples with confidence < 0.6 sorted ascending—and wants to save that query as a reusable view—they click "Filter & Sort" in the Browse toolbar.
+Open Filter and sort to review unconfirmed samples below 0.6 confidence, starting with the lowest scores. Save the applied conditions as a view for the next review.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-展开面板保留当前子集、划分、排序与所有生效标签；快捷筛选（标注状态、媒体存在性、常用枚举标签）勾选即生效，复杂字段条件组支持在草稿区自由编排并实时预览预计命中条数，点击「应用」后统一刷新列表；底部或侧区提供已保存视图列表与新建保存入口。
+勾选快捷条件立即刷新列表。编辑「分数低于 0.6」这类字段条件只更新预计条数；点应用才改变命中名单。按 Esc 关闭时保留原已生效条件，保存视图记录的是已应用的查询。
 
-Preserves active subset, split, sorting, and filter chips on open. Quick facets (annotation state, media presence, category tags) apply immediately, whereas complex field-rule groups edit in a draft with live hit preview until "Apply" is clicked. Also houses saved views for one-click reload or saving.
+Quick filters refresh the list immediately. Editing a field rule such as score below 0.6 updates the estimate; Apply changes the results. Escape leaves the active query intact. A saved view records the applied conditions.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -6798,9 +6798,9 @@ When a reviewer filters 183 high-value error cases or checks 25 missed-box image
 
 **交互与业务规则 / Interaction & Business Rules**
 
-范围传递规则严格确定：① 从底部勾选操作条点击「导出」时，严格只交接已勾选的成员 ID；② 从评估统计、质量扫描或语义画布下钻进入浏览后发起导出时，完整继承原下钻的有序成员名单与数量（翻页不会缩水为当前页）；③ 从无勾选普通工具栏进入时默认定位当前筛选命中集合，用户可在导出页显式切换「已选 / 当前命中 / 整个子集」并以导出页最终确认条数为准。
+183 条命中里勾选了 25 条，从选中栏打开导出，初始名单就是这 25 个 ID。未勾选时，从下钻页进入则沿用来源名单和顺序，从普通工具栏进入则取当前命中。导出页可改选「已选」「当前命中」或「整个子集」，以最后确认的名单交付。
 
-Deterministic scope handoff: (1) exporting from the selection bar passes only checked member IDs; (2) exporting from an evaluation, quality, or canvas drill-down preserves the full ordered drill-down roster across pages; (3) exporting from the toolbar with no picks defaults to current filtered hits, with explicit scope confirmation inside the export configurator.
+Of 183 matches, select 25 and open Export from the selection bar to start with those 25 IDs. With no selection, a drill-down keeps its ordered list; the regular toolbar takes current matches. Choose Selected, Current matches or Entire subset in Export, then confirm the final list.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -6922,15 +6922,15 @@ After entering a new semantic query or reference image in the search popover, th
 
 **交互与业务规则 / Interaction & Business Rules**
 
-提交有效条件后原子执行四项动作：① 收起放大搜索浮层；② 以本次同类型条件替换旧关键词或旧语义/相似度条件（并同步在顶部展示可独立点叉撤销的检索条件标签）；③ 将分页重置为第 1 页；④ 触发结果总数重算、表格/画廊刷新，以及在满足授权范围时同步展示多模态片段命中条。
+已有关键词时提交相似搜索，关键词继续生效；再次提交相似搜索，只替换上次的相似条件。提交成功后关闭浮层并回第 1 页，可分别移除条件。输入无效则保留浮层，列表继续显示上次的结果。
 
-Valid submission atomically performs four updates: (1) collapses the search popover; (2) replaces the prior condition of the same search type while rendering dismissible filter chips; (3) resets pagination to Page 1; and (4) recomputes hit totals, reloads Table/Gallery rows, and updates the multimodal Moments bar when applicable.
+Adding a similarity search keeps the current keyword. Another similarity search replaces only the earlier similarity condition. On success close the overlay and return to page one; each condition can be removed separately. Invalid input leaves the overlay open and the previous results intact.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-若 Top-K、最低相似度越界、查询内容为空或所选索引已被删除/失效，阻断提交并保持浮层展开以便原地修正；检索接口超时或失败时保留清晰重试入口，绝不静默清空既有字段筛选或假装显示全量样本。
+Top-K 或最低相似度越界、输入为空、索引失效时，保留浮层并标明需要改的项目。请求超时可重试；原有字段条件和上次结果仍在。
 
-Invalid Top-K/similarity bounds, empty queries, or missing indexes block submission and keep the popover open for correction. Backend timeouts show an inline retry without silently clearing field filters or falling back to all rows.
+Keep the editor open for an invalid Top-K or minimum score, blank input or unavailable index. Mark the field to correct. A timed-out request can be retried with prior conditions and results intact.
 
 **关联需求 / Related requirements**
 
@@ -7225,15 +7225,15 @@ Inherits all active filters, sort order, and selections. For text-only subsets w
 
 **用户故事 / User Story**
 
-当审核员筛选出 340 条目标样本（跨 7 页），希望把全部 340 条一次性加入批量导出、移动或预标注名单，而不必逐页翻看点勾选，同时又不希望早先在另一个筛选条件下顺手勾过的 5 条隐藏样本偷偷混在里面时，点击「全选全部 N 条命中」并确认。
+这次筛选跨 7 页，共 340 条；另有 5 条旧选择不在命中范围。确认「全选全部命中」后只选这 340 条，取消则保持原选择。
 
-When a reviewer filters 340 matching samples spanning 7 pages and wants all 340 in a single bulk export, move, or pre-labeling batch—without accidentally keeping 5 hidden rows picked under an earlier filter—they click "Select All N Matches" and confirm.
+The filter has 340 matches across seven pages, with five prior picks outside the results. Confirm Select all matches to select exactly those 340; cancelling preserves the previous selection.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-若当前已有落在此筛选范围之外的旧勾选成员，确认条会明确告知「将移除 X 条范围外旧选择，并将选择精确替换为当前全部 N 条跨页命中 ID」；确认后临时选择集严格等于当前筛选条件下的完整跨页 ID 集合；当选择集与当前命中完全一致时按钮显示为「已全选」。
+确认条列出将移除的范围外选择数。确认后全部命中 ID 替换旧选择，翻页不改变名单；原选择与当前命中已相同时显示「已全选」。
 
-If previously checked rows lie outside the current filter, confirmation explicitly reports how many out-of-scope picks will be dropped before replacing the selection with the exact cross-page match set. When the selection exactly equals all matches, the control shows "All selected".
+Show the number of out-of-scope picks that will be removed. On confirmation replace all prior picks with matching IDs across pages. Show All selected when the sets already match.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -8755,15 +8755,15 @@ Before tuning detection thresholds for another pass, an evaluator saves the curr
 
 **交互与业务规则 / Interaction & Business Rules**
 
-点击「保存评估快照」后，服务端在单一事务内创建新的唯一 `eval_id`，固化保存成员名单、逐样本匹配对与计数、匹配配置、排除原因、总体指标及派生诊断值，并返回可分享的快照详情链接。再次保存会创建全新 `eval_id` 而绝不覆盖旧快照；同时将同版本、同子集下最新的 `eval.tp`、`eval.fp`、`eval.fn`、`eval.iou` 派生列指向本次修订。
+一次保存对应一个 eval_id，记录有序成员、逐条匹配和排除原因，并保存本次参数及指标。显式另存产生新编号。浏览时可按这份报告查看诊断列，历史报告仍读自己的结果，发布版样本和真值不随保存变化。
 
-Clicking Save snapshot creates a new immutable eval_id inside a single backend transaction—storing roster, per-sample pairs and counts, matching config, exclusions, headline metrics, and derived diagnostics—and returns a shareable link. Subsequent saves mint new eval_ids without overwriting past ones while pointing derived columns eval.tp, eval.fp, eval.fn, and eval.iou to the latest revision.
+Each saved eval_id keeps the roster, matches, exclusions, settings and metrics. An explicit new save gets its own ID. Browse can show the run’s diagnostic fields; older reports retain their values. Saving never edits release members or truth.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-仅具备数据集管理或评估保存权限的成员可执行保存，并要求目标媒体列存在兼容的真值与预测配对且至少 1 条可评价样本。保存请求携带 `Idempotency-Key` 防止重复落库；若遇权限不足、存储写入失败或并发冲突，保留当前页面状态并给出明确错误原因及重试入口，不沿用旧的成功提示。
+保存需要数据集管理权或评估保存权，以及至少一条可配对真值与预测的样本。同一 Idempotency-Key 重交取回原结果；无权、保存冲突或存储失败时保留当前配置并说明原因。
 
-Requires evaluation write permission, compatible ground truth and prediction sources on one target, and at least one scorable row. Uses an Idempotency-Key against double writes. On permission denial, storage error, or conflict, surfaces only this attempt’s error with retry without retaining prior success banners.
+Require dataset management or evaluation-save access and at least one pair of reference and prediction. Repeated requests with the same Idempotency-Key resolve to the original save. Keep settings and explain access, conflict or storage errors.
 
 **关键数据与流转 / Data & Flow**
 
@@ -8949,9 +8949,9 @@ A nonzero cell opens Browse filtered to the contributing IDs in the scoped versi
 
 **用户故事 / User Story**
 
-当策展人在数据浏览先用语义检索查出 Top-200 样本再切进语义画布，却发现画布只画了 186 个点时，需要明确理解画布严格遵循「版本 ∩ 子集 ∩ 划分 ∩ 浏览查询/筛选 ∩ 有效向量签名」五重交集，确保看到的每一个点都具备可比较的有效向量。
+从检索结果打开画布，先按当前版本、子集和划分取浏览命中的 ID，再找其中有兼容向量和坐标的样本。查看未显示名单可查出哪些记录缺向量或投影。
 
-When a curator runs a Top-200 semantic search in Browse and opens Semantic Canvas to see 186 dots, this contract guarantees the canvas plots strictly the 5-way intersection of version, subset, split, active Browse query/filters, and valid current-revision vector signatures.
+Starting from search results, take matching IDs in the current version, subset and split and plot those with compatible vectors and coordinates. The omitted list identifies missing vectors or projections.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -8961,9 +8961,9 @@ Carries the active Browse hit roster into Canvas, excludes members lacking vecto
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-当交集为空时展示空态并引导查看未显示成员或补建索引，严禁忽略浏览查询条件偷偷把全子集画出来误导策展决策。
+从 200 条检索结果进入画布，若其中 186 条有坐标，就按原检索范围绘制这 186 条。没有交集时保留查询，列出缺失原因并提供建索引入口。
 
-When the intersection is empty, renders an explicit empty state pointing to Omitted Members or Vector Preparation rather than ignoring Browse filters to plot the full subset.
+Opening the canvas from 200 search hits plots the 186 with coordinates if that is the overlap. An empty intersection keeps the query, lists missing evidence and offers index preparation.
 
 **关联需求 / Related requirements**
 
@@ -9037,15 +9037,15 @@ When a curator previously projected captions onto the canvas and now wants to pr
 
 **交互与业务规则 / Interaction & Business Rules**
 
-抽屉依次配置：参与计算的输入列（支持多列有序组合）、可用向量索引修订及兼容表征模型、投影方法（UMAP / t-SNE / PCA）及对应超参、以及可选期望聚类数（2–50 整数）。每次更改输入字段或模型后实时重算当前浏览筛选交集下的可用成员数，且在点击「构建画布」前绝不破坏当前已展示的投影画面。
+先选有序输入字段、索引修订和兼容模型，再选 UMAP、t-SNE 或 PCA。若指定聚类数，填 2–50 的整数且不能超过可用成员数。字段或模型变化时更新可用数；点构建前保留原画布。
 
-Configures ordered input columns, compatible index revision and embedding model, projection algorithm (UMAP / t-SNE / PCA) with hyperparameters, and optional cluster count (`2–50`). Changing inputs immediately recomputes eligible intersection counts without disturbing the active canvas until "Build Canvas" is triggered.
+Choose ordered input fields, index revision and a compatible model, then UMAP, t-SNE or PCA. An optional cluster count must be an integer from 2 to 50 and no greater than the eligible population. Update eligibility after field or model changes and retain the existing canvas until Build.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-当重新选择的字段/模型与当前浏览筛选交集为 0 条可用成员时，展示明确空态与未覆盖原因，严禁擅自抛弃浏览筛选改用整个子集代替；配置参数越界（如 UMAP `min_dist > 1` 或聚类数超过有效样本数）阻断启动与保存。
+选定字段和模型后，显示当前筛选内可处理的样本数。数量为零时保留筛选，检查字段及索引覆盖。UMAP 的 min_dist 小于 0 或大于 1 时在参数旁标错，修正后才能构建。
 
-If the intersection of filters and indexed items is 0, shows an explicit empty state instead of dropping Browse filters to use the whole subset. Out-of-range hyperparameters or cluster counts exceeding valid samples block execution and saving.
+Show how many filtered samples have usable input for the chosen field and model. At zero, retain the filter and inspect field and index coverage. Mark UMAP min_dist below 0 or above 1 at the field and require correction before building.
 
 **关联需求 / Related requirements**
 
@@ -9067,9 +9067,9 @@ A curator suspects a batch contains too many similar images. Projecting comparab
 Capture scope and input fields. Explain invalid inputs or an empty eligible population. Open progress for an existing queued or active build instead of submitting it again.
 
 
-若 200 条有效成员都没有兼容向量，回执应为复用 0、新增 200。只有成功且坐标有效的成员进入画布。
+200 条都没有兼容向量时，计划新建 200 条。全部成功才报告复用 0、新增 200；部分失败分别列出实际成功与失败数。只绘制坐标有效的点。
 
-For 200 eligible members with no compatible vectors, report zero reused and 200 new on success. Plot only valid coordinates.
+If all 200 items lack compatible vectors, plan 200 builds. Report zero reused and 200 new only on full success. Report actual successes and failures otherwise. Plot only points with valid coordinates.
 
 
 排队 → 向量补齐 → 计算坐标 → 登记结果。逐样本记录失效或失败原因；部分完成只绘成功点，整批失败保留先前可读投影并允许核对原因。
@@ -9097,15 +9097,15 @@ When Browse matches 500 samples yet Semantic Canvas plots only 438 dots, a curat
 
 **交互与业务规则 / Interaction & Business Rules**
 
-面板严格将未显示成员分为三类互不混淆的清单与计数：①「缺少有效向量（未建索引或原件签名已过期）」——附带一键跳转向量构建计划入口；②「二维坐标生成失败（如异常数值或损坏输入）」——列出具体样本 ID 与失败原因；③「被画布内属性筛选/搜索隐藏」——附带一键清除画布筛选恢复显示。
+500 条里只看到 438 个点时，打开未显示名单，逐条核对余下 62 条。先区分已绘制但被筛选隐藏的点，再查未生成点的原因：字段为空、原件读取失败、未纳入索引或投影失败。每个 ID 只计一次，按原因改筛选、补输入或重建。
 
-Separates omitted items into three explicit buckets with counts: (1) Missing/stale vector (with a direct link to Vector Preparation); (2) Projection failed (listing sample IDs and causes); and (3) Hidden by local canvas facet/search filters (with a one-click clear-filter control).
+If 438 of 500 points are visible, inspect the other 62 IDs. Separate plotted but filtered points from missing coordinates. An empty field, failed read, missing index entry or failed projection calls for a different fix. Count each ID once and offer the applicable filter, input or rebuild action.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-三类计数之和严格等于 `浏览命中总数 − 画布当前可见点数`；未显示成员绝不会在矩形框选或「固化可见已选」时被误选带入下游名单。
+未显示成员数等于浏览命中数减去当前可见点数。框选或保存可见名单时，只交接当前可见且选中的 ID。
 
-The three buckets strictly reconcile `Browse hits − visible canvas points`. Omitted members are guaranteed never to enter box selections or frozen lists.
+The omitted count is the Browse hit count minus visible points. Rectangle selection or saving the visible roster passes only visible selected IDs.
 
 **关联需求 / Related requirements**
 
@@ -9648,19 +9648,19 @@ After aggregating objects in the slice, compute 2×TP/(2×TP+FP+FN); do not aver
 
 - EVL-OBJECT-04 · 检测工作点计数汇总 / Detection operating-point counts [上游数据 / Data source]：切片 F1 使用相同工作点的三类对象事件定义。 / Slice F1 uses the same operating-point event definitions as the object summary.
 
-### EVL-AB-01 · 2D 视觉模型 A vs 基线模型 B 对比与生产闭环口径 / 2D Vision Model A vs Baseline B comparison & production contract
+### EVL-AB-01 · 比较两次二维检测评估 / Compare two 2D detection runs
 
 指标与展示 / Metric
 
 
-A 与基线 B 固定顺序，先对齐版本、参考层修订、类别、置信阈值与 IoU，再取可评价成员交集。
+A 与 B 取同数据集、同版本、同子集、同真值列。报告显示两侧可评数和共同可评数 N，交集成员才参加差值计算。
 
-Keep A and baseline B ordered. Align version, reference revision, classes, confidence and IoU before intersecting evaluable members.
+Match dataset, version, subset and truth field. Report evaluable counts on both sides and common N. Only common evaluable members contribute to deltas.
 
 
-只按交集重算指标。无分母或口径冲突不计算差值，不生成退化名单。
+类别和匹配阈值须一致；交集为空时停止比较。可比较时在共同名单上重算 A−B，并从同一名单查看退化样本。
 
-Recompute on the intersection only. Withhold deltas and regression sets on missing denominators or incompatible methods.
+Align classes and matching thresholds and block an empty intersection. Recompute A−B and identify regressions on the same common roster.
 
 **关联需求 / Related requirements**
 
@@ -12181,9 +12181,9 @@ RunInput.sample_id (string) identifies a frozen input. Intersect it with live me
 Distinguish completed inference from pending or failed work. A valid empty prediction is a success.
 
 
-显示整数。36 条输入中若 29 条有预测、3 条正常为空、4 条失败，此处显示 32。不要把空结果再加到 32 上。
+36 条输入里 29 条有预测，3 条返回合法空结果，4 条失败。成功数是 32，其中 3 条为空；不能把这 3 条再加一次。
 
-Show an integer. For 29 nonempty predictions, 3 valid empty predictions and 4 failures out of 36 inputs, show 32. Do not add the three empty results again.
+Of 36 inputs, 29 have predictions, three returned valid empty results and four failed. Success is 32, including the three empty responses.
 
 
 RunResult.state (enum) 记录每个输入的最终结果。统计当前范围内 state 为 valid 或 empty 的去重 sample_id；failed、invalid 和 pending 均排除。选择另一运行后重新取其结果。
@@ -12209,9 +12209,9 @@ Count successful responses reporting no target, so absence of detections is not 
 Show a sample count even though those samples have no instances. Include them in successes and display 0 for none.
 
 
-RunResult.state = empty 表示有效空响应。计数为当前范围内最终状态恰为 empty 的不同 sample_id 数；没有结果记录的样本是 pending，不算空。
+按 sample_id 去重统计当前范围内 state=empty 的结果。输入尚无结果记录时属于待处理，不计作有效空；同一回执重复到达不再增加空结果数。
 
-RunResult.state = empty means a valid empty response. Count distinct in-scope sample IDs whose final state is empty. A missing result is pending, never empty.
+Count distinct sample_id values with state=empty in scope. An input without a result remains pending, outside the valid-empty count. A duplicate receipt adds nothing.
 
 **关联需求 / Related requirements**
 
@@ -12336,9 +12336,9 @@ Browser upload enforces strict safety caps: **at most 5,000 files and 2 GB total
 
 **关键数据与接口契约 / Data & Contract**
 
-所有本地上传文件经三段式预签名分片直传至数据集默认托管存储桶，计算内容 SHA-256 摘要并登记为 `storage_kind = managed`；若表内媒体列填写的是 `s3://`、`oss://`、`gs://` 或 `https://` 云路径，则走授权对象存储校验而不触发本地上传复制。 一期聚焦 standalone、temporal_span 与 Parquet 表格行级入库；tar_range 与 parquet_cell 在线按需解码规划为二期能力。
+本地文件写入托管桶，登记 SHA-256 和 storage_kind=managed；表中的云路径核对授权后原位引用。一期支持 standalone 对象、temporal_span 片段及 Parquet 表格行；tar_range 和 parquet_cell 的在线按需解码属二期规划。
 
-Local files stream via three-stage presigned multipart upload to the dataset’s managed bucket with SHA-256 digests (`storage_kind = managed`); cloud URIs (`s3://`, `oss://`, `gs://`, `https://`) inside tables validate against authorized object connections without copying. Phase 1 focuses on standalone, temporal_span, and Parquet tabular ingestion; online decoding of tar_range and parquet_cell is demarcated for Phase 2.
+Save uploaded files in managed storage with SHA-256 and storage_kind=managed. Reference authorized cloud paths in place. Phase one supports standalone objects, temporal_span clips and Parquet rows. Online decoding of tar_range and parquet_cell is planned for phase two.
 
 **关联需求 / Related requirements**
 
@@ -12478,9 +12478,9 @@ Supports single or multi-file selection and single-layer archive inspection acro
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-选定文件立即校验三项硬边界：文件总数 ≤ 5,000（压缩包按解压后实际文件数计）、总字节数 ≤ 2 GB、文件句柄可读且不含路径穿越字符。超出任一上限即整批停止并提示拆分或切至对象存储原位接入；未点击最终提交前不会在目标草稿创建任何样本成员。
+本地单批最多 5,000 个文件、2 GB；压缩包解开后也按实际文件数和总字节数检查，超限不提交。文件不可读或路径越界时指出具体文件，修正后重新检查。
 
-Immediately validates three hard guards: ≤ 5,000 files (counted post-extraction for archives), ≤ 2 GB total bytes, and readable handles free of path traversal. Exceeding any limit halts the batch and suggests splitting or zero-copy Object Storage; zero members are written until final Commit.
+Local batches allow up to 5,000 files and 2 GB. Check extracted file count and total bytes too. Reject an oversized batch; identify an unreadable file or an out-of-root path so the importer can correct it.
 
 **关联需求 / Related requirements**
 
@@ -12559,9 +12559,9 @@ Groups choices into General Layouts (Manifest / Plain Media / Class Tree), Annot
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-手动指定某个格式后，若当前文件包缺少该格式必需的文件（如 LeRobot 缺少 `meta/info.json` 或分类树深度不足），系统保持用户所选格式不偷偷回退，并清晰列出缺少的文件清单与补传建议，阻断非法提交。
+选定 LeRobot 后若缺 meta/info.json，保留所选格式，列出待补文件并暂停提交。可以补齐文件重新检查，或自行改选其他格式。
 
-If required files for the manually chosen format are missing (e.g., `meta/info.json` for LeRobot), the UI keeps the user’s selection without silently reverting, lists exact missing inputs, and blocks commit until resolved.
+If LeRobot lacks meta/info.json, keep the selected format, list the missing file and pause submission. Add the file and recheck or choose a different format.
 
 **关联需求 / Related requirements**
 
@@ -13504,9 +13504,9 @@ Updates only members whose split actually changed, creates requested missing sta
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-提交瞬间服务端与客户端二次校验五项条件：操作者管理与运行权、目标版本仍为未回收可写草稿、`expected_draft_revision` 与预览生成时一致（若预览后有他人修改过样本/子集/标注则判定预览过期返回 409 并强制重新预览）；测试集锁与同源边界未被破坏、且不存在处于精标送修锁的冲突成员。
+预览后若同事移动了一条样本，提交时修订不符返回 409，不保存这份分配；重新预览后再确认。没有管理与运行权或目标草稿已不可写时停止。锁定测试成员和送修中的成员须留在原位，先调整名单。
 
-At commit, re-verifies five invariants: manager/run permission, active non-trashed writable draft, `expected_draft_revision` CAS equality (409 forcing fresh preview if anything changed post-preview), test-lock and group-boundary integrity, and absence of repair-locked conflicting members.
+If a colleague moves a sample after preview, submission returns 409 for the stale revision. Save no allocation; preview again. Stop if management or run access was lost or the draft is no longer writable. Adjust the list to leave locked test and in-review members in place.
 
 **关键数据与接口契约 / Data & Contract**
 
@@ -13875,9 +13875,9 @@ Use the variance of the Laplacian of grayscale luminance on a decodable image. A
 The frozen check uses 75 or lower as a review reference. Darkness and blur are distinct; decoding failure must not become a measured zero.
 
 
-复现冻结阈值时先将最长边缩到最多 160 像素，再计算方差；比较不同运行需保留预缩放与算法条件。
+计算清晰度方差前先把最长边缩到最多 160 像素。要比较两次运行，应同时核对缩放规则、算法和阈值。
 
-To reproduce the frozen threshold, downscale the longest side to at most 160 pixels before calculating variance. Preserve the resize and method when comparing runs.
+Before calculating sharpness variance, scale the longest edge to at most 160 pixels. Compare runs using their resize rule, algorithm and threshold.
 
 **关联需求 / Related requirements**
 
@@ -13957,9 +13957,9 @@ Distinguish a readable asset, an attempted read that failed, and no source or ev
 After running integrity, tie the result to the field, sample and run. Review missing or damaged candidates without overwriting source addresses.
 
 
-明确无效的必填路径或空列表可在冻结基础检查中记作 basic:1；真正尝试解码失败与尚无可测证据须分别计数。未知不能补进异常或正常分母。
+必填路径无效或列表为空时可记 basic:1。已尝试解码但失败的原件单列；没有证据可测的样本不计入正常或异常分母。
 
-The frozen basic check may assign basic:1 for an invalid required reference or empty list. Separate attempted decoding failures from absent evidence, and do not allocate unknowns to the normal or anomalous denominator.
+An invalid required path or empty list can yield basic:1. Count attempted decoding failures separately. Exclude unmeasurable samples from both normal and anomaly denominators.
 
 **关联需求 / Related requirements**
 
@@ -14285,9 +14285,9 @@ Require a manageable draft. Reject an empty name, a case-insensitive duplicate, 
 The name field starts with the current label of the selected split in this version and subset. Reopen the draft overview or its member list after saving: the new label appears, the URL keeps the original split key, and membership, job references and layout stay unchanged. Identically named splits in other versions or subsets keep their names.
 
 
-管理 §5.4.1、§2.3.1：有管理权即可修改展示名，不限草稿；用稳定 split_id 定位，重名拒绝，成员不动。当前展示名允许更新，发布快照、历史回执保留当时名称，旧链接仍定位原 ID。冻结部分路径以名称承载划分身份，不能据此宣称稳定 ID 迁移已完成。
+管理员可以修改划分展示名。提交携带原 split_id；同一子集内名称冲突时拒绝修改，改名不移动成员。发布快照和执行回执保留当时的名称。旧链接若只有名称、没有可解析的编号，提示重新选择。
 
-Management §§5.4.1 and 2.3.1: an authorized manager may rename the display label outside a draft. Identify the split by stable split_id, reject duplicates and do not move members. Current labels may update; frozen names and historical receipts retain their original label, and old links resolve the ID. Some frozen paths still use names as identity, so a stable-ID migration is not established.
+Managers can change a split label using its original split_id. Reject a duplicate label in the subset and leave members in place. Releases and receipts keep their recorded labels. If an old name-only link cannot be resolved, ask the reader to select a split.
 
 
 已发布概览和从该概览打开的列表显示此版封存的划分名；旧件只有划分键时沿用该键。两次打开同一历史链接，即使其间改过草稿名称，也应读到相同的原名和成员。
@@ -14552,9 +14552,9 @@ Check each saved example by its original ID when reopening a view. An in-scope m
 The index determines the comparison inputs. The example clip_pairs index lists image, caption and source. When switching indexes, keep the example but check its coverage anew.
 
 
-探索 §3.1.5.5 已定字段入口只可选本字段单列索引。曾用 clip_pairs 给 image 单列打分属于偏差；候选保留 #000002/image 作为待准备的查询，不自动改成组合输入。
+以样本 #000002 的 image 字段为参考时，选择只索引 image 的版本。没有可用版本就保留该参考图，等索引准备完成后再查。
 
-Exploration §3.1.5.5 restricts a field entry to a single-field index for that field. Using clip_pairs to score image alone was a deviation. The candidate keeps #000002/image pending preparation rather than substituting composite inputs.
+For the image field on sample #000002, select a revision that indexes image alone. If none is ready, keep the selected reference and resume the search after the index is available.
 
 **关联需求 / Related requirements**
 
@@ -14570,9 +14570,9 @@ Exploration §3.1.5.5 restricts a field entry to a single-field index for that f
 The cap applies after candidate filtering, thresholding and reference exclusion. In all pairs, using whole-row #000002 and reducing 20 to 3 leaves #000032, #000062 and #000092.
 
 
-合法整数 1–10000。冻结版输入 0 回退到 200 条无分数数据；候选保留上次有效检索，并标记当前输入不合法。清除参考是另一个动作。
+返回条数须是 1 到 10000 的整数。输入 0 时提示范围并保留上一次查询，直到用户修正条数；只有移除参考图才会清除这项相似条件。
 
-Valid integers range from 1 to 10000. The frozen page fell back to 200 unscored rows at zero. The candidate keeps the last valid search and identifies invalid input. Removing the reference is a separate action.
+The result limit must be a whole number from 1 to 10000. If the reader enters zero, show the allowed range and keep the previous search until corrected. Removing the reference image clears the similarity condition.
 
 **关联需求 / Related requirements**
 
@@ -14844,15 +14844,15 @@ Once a thousand-row import finishes (or partially succeeds), the importer clicks
 
 **交互与业务规则 / Interaction & Business Rules**
 
-跳转严格绑定原导入任务的 `job_id`、目标数据集、版本、子集与实际成功写入的 `written_member_ids[]` 名单，进入数据浏览时自动清空用户先前的临时勾选与旧关键词条件，仅展示本次写入成功的成员（部分写入成功时只列成功项，不包含失败行或预检排除行）。
+从回执打开实际写入的 ID，进入对应的版本和子集。清除旧勾选和不相关关键词；部分成功只展示成功成员，不包含失败行或预检排除项。
 
-Binds strictly to the job’s `job_id`, dataset, version, subset, and `written_member_ids[]`, clearing prior temporary selections and search filters in Browse so only actually written members appear (excluding failed or preflight-skipped rows).
+Open written IDs in the receipt’s version and subset. Clear old selections and unrelated keywords. On partial success, include successful writes only, excluding failed rows and preflight exclusions.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-仅当本次作业成功写入数 > 0 且当前用户对该目标版本与子集仍具备读权时启用该按钮；全部失败（0 写入）、任务仍在排队未落盘、或目标草稿已被删除/撤权时禁用并说明具体原因，绝不回退显示整个子集冒充本次写入结果。
+有成功写入且仍有读取权时，只打开本次成功的 ID。排队时提示尚未写入，零写入时没有可打开的名单；目标已移除或权限收回则分别说明原因。
 
-Enabled only when `written_count > 0` and the caller retains read access to the target version and subset. Disabled with clear explanation on 0-write failures, queued jobs, or deleted/revoked drafts—never falling back to the entire subset.
+Open only the successfully written IDs the reader can still access. Queued jobs have no writes yet; zero writes yield no list. Explain separately if the destination was removed or access was revoked.
 
 **关联需求 / Related requirements**
 
@@ -14991,9 +14991,9 @@ Before reviewing a CT series or including it in a delivery, a compliance officer
 
 **交互与业务规则 / Interaction & Business Rules**
 
-状态卡按当前序列的确切资源修订严格分离呈现三项信息：① `phi_declaration`（来源脱敏声明，导入准入要求严格布尔 `true`）；② `verification_status`（`unverified` | `verified` | `failed`——无独立核验结论始终显示 `unverified`，仅 `phi_declaration === true`；模型掩码或普通标签扫描均绝不可将其升级为 `verified`）；③ 原片物理驻留区域（与导出目标桶分开列示，未知位置标示「驻留待确认」）。
+来源声明为 true 只表示来源方已声明脱敏。没有本次资源修订的独立结论时，核验状态仍为 unverified；有结论才显示 verified 或 failed。掩码和标签扫描不能替代核验。原片位置与导出位置分开，原片位置未知时显示「驻留待确认」。
 
-Strictly separates three revision-bound facts: (1) `phi_declaration` (source assertion requiring boolean `true` at intake); (2) `verification_status` (`unverified` | `verified` | `failed`—remains `unverified` without an independent verdict; neither `phi_declaration === true`, masks, nor tag scans can promote it to `verified`); and (3) original volume residency (listed separately from export buckets, flagging unknown locations).
+A true source declaration records what the provider declared. Without an independent finding for this resource revision, the status remains unverified. Show verified or failed only for a recorded finding; masks and tag scans do not establish one. List original and destination locations separately and mark unknown residency.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -15051,15 +15051,15 @@ When an autonomous-driving perception reviewer spots a 3D pedestrian box in LiDA
 
 **交互与业务规则 / Interaction & Business Rules**
 
-工作台按 `(scene_id, sweep_timestamp, sensor_id)` 严格对齐点云帧与样本实际可用的多路环视相机（如 6 路环视，仅展示存在有效时间映射且具备读权的机位）；BEV 渲染坐标轴、同心距离环、点云与 3D 真值/预测框（支持俯视/3D 透视切换、按高度/反射强度着色及图层过滤），点击任意 3D 目标实时在对应环视相机上双向高亮其 2D 投影框并展示几何尺寸与航向角。
+用 scene_id、sweep_timestamp 和 sensor_id 对齐点云及可读机位。可切俯视或三维、按高度或反射强度着色，并筛选图层。点中三维目标时，在有标定的对应相机上高亮投影，旁边显示尺寸和航向角。
 
-Aligns LiDAR sweeps with available surround cameras strictly by `(scene_id, sweep_timestamp, sensor_id)`, rendering only cameras with valid time mappings and read access. Renders coordinate axes, range rings, point cloud, and 3D ground-truth/prediction boxes (supporting BEV/3D perspective, elevation/intensity coloring, and layer filters); clicking any 3D object highlights its calibrated 2D projection on matching cameras and shows dimensions/yaw.
+Align the cloud and readable cameras by scene_id, sweep_timestamp and sensor_id. Switch between top-down and perspective, color by height or reflectance and filter layers. Selecting a 3D object highlights its projection in calibrated cameras and shows dimensions and heading.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-严格执行传感器容错降级：① 缺少有效标定矩阵（内参非可逆或旋转矩阵非正交）时禁用 3D→2D 投影框叠层并清晰告警，绝不画错位框；② 点云原件连接撤权或不可读时立即隐藏点云与点数并提示连接失效，同时保持仍有读权的环视相机继续正常浏览。
+标定缺失或无效时保留可读相机画面，关闭点云投影框并标出原因。点云无读取权时隐藏点云与点数，有权读取的机位仍可看。检查内参是否可逆、旋转矩阵是否正交，再恢复投影。
 
-Strict graceful degradation: (1) missing or invalid calibration (non-invertible intrinsics or non-orthogonal rotation) disables 3D→2D projection overlays with a warning instead of drawing misaligned boxes; (2) revoked/unreadable LiDAR hides point-cloud controls and clears point counts while keeping permitted camera views accessible.
+Keep readable camera feeds when calibration is missing or invalid and explain why projected boxes are off. Hide the cloud and its point count if access is denied; other authorized cameras remain available. Check invertible intrinsics and an orthogonal rotation before restoring projections.
 
 **关键数据与接口契约 / Data & Contract**
 
@@ -15702,9 +15702,9 @@ Keep selections across explanations, traces and examples. Rulings do not rewrite
 表单配置 / Form field
 
 
-对需要本体的任务，只能选一套兼容且已发布的定义。选择会员权益专项体系替换客服意图体系；要取得两者的答案，分别创建运行。
+需要本体的预标注任务绑定一个兼容的发布版。子集默认项只作初选；改选会员权益就使用该定义代替客服意图，两个体系的结果要分两次运行。
 
-For tasks that require an ontology choose one compatible published definition. Membership replaces intent. Run the two separately for both answers.
+A task that needs an ontology binds one compatible release. The subset default proposes an initial choice. Choosing membership benefits replaces support intent; run each definition separately for both results.
 
 
 切换后清空原问题、相关示例和旧映射确认，原试跑只读。检测仍可映射同一本体中的多种对象。摘要等任务不要求本体。
@@ -17688,7 +17688,7 @@ If the source evaluation snapshot is revoked, mismatched, or missing members, di
 
 核心业务流 / Workflow
 
-> 关联核心业务流程图：`FLOW-07-PRELABEL` · 图 7 · 批量预标注 5 范式分流 + 3 条试跑 + 确定性 Adapter + 1 次重试失败隔离 / Fig 7 · Batch Pre-labeling 5 Paradigms, 3-Sample Trial, Deterministic Adapter & Failure Isolation
+> 关联核心业务流程图：`FLOW-07-PRELABEL` · 图 7 · 批量预标注：试跑 1–3 条，再提交名单 / Fig 7 · Batch pre-labeling: test 1–3 items before submitting the roster
 
 **批量预标注统一工作台定位 / Unified batch pre-labeling workspace**
 
@@ -17704,9 +17704,9 @@ The same images can receive quality scores. As with pre-labeling, select scope a
 
 **四步标准执行流程 / Four-step standard execution flow**
 
-所有任务类型均遵循一致的四步流转：选择样本范围与多输入字段、配置模型与输出口径（本体 / 转写格式 / Prompt 与评分维度）、实时试跑 3 条样本检查输出质量、确认后提交批量运行写回标准结果层。
+选定名单和输入字段，按任务配置本体、转写格式或评分要求。先试跑 1–3 条真实样本，足 3 条取 3 条，不足按实际 1–2 条；核对输出后提交整批，结果写入独立层。
 
-Every task follows the same four-stage flow: pick sample scope and input fields, configure the model and output spec (ontology, transcript format, or scoring prompt and rubric), run a live 3-item trial, and submit the batch run to write back a standard result layer.
+Select the roster and input fields, then set the ontology, transcript format or scoring criteria for the task. Try 1–3 real samples: three when available, otherwise one or two. Inspect output before submitting the roster to a separate result layer.
 
 **样本范围与跨页选择承接 / Sample scope and Browse selection handoff**
 
@@ -17716,9 +17716,9 @@ The top scope bar keeps subset and split selectors and inherits selected or filt
 
 **使用自有密钥或内网端点 / Use your own key or a private endpoint**
 
-工作台直接调用工作空间已配置的 BYOK 商业 API 或私有内网推理端点，不设立虚拟点卡余额拦截或付费确认阻塞，确保研发与质检团队在试跑核验后即可直接提交批量作业。
+选客户内网端点时核对部署和授权；用企业密钥访问外部服务时先检查数据外发限制，并设置 max_api_calls。达到调用上限后停止后续请求，已完成结果仍可查。
 
-The workspace connects directly to configured BYOK cloud APIs or private on-prem inference endpoints without virtual credit balance gates or billing blocks, letting teams submit batches immediately after verifying the 3-item trial.
+Check deployment and access for a private endpoint. For an external service using the organization’s key, check egress rules and set max_api_calls. Stop requests at the cap while retaining completed results.
 
 **历史批次核对与统计入口 / Historical batch history and statistics**
 
@@ -17734,34 +17734,34 @@ Only members with dataset run permission on an editable draft can submit batch j
 
 **关联需求 / Related requirements**
 
-- PRE-TASK-01 · 任务输出与五态信封 / Task outputs and envelope states [触发目标 / Opens]：在工作台第一步选择任务类型并按数据集模态自动默认。 / Step 1 selects the task type with modality-aware defaults.
+- PRE-TASK-01 · 任务选择与输出结构 / Task selection and output shapes [触发目标 / Opens]：在工作台第一步选择任务类型并按数据集模态自动默认。 / Step 1 selects the task type with modality-aware defaults.
 - PRE-RUBRIC-01 · 文本格式规则检查（无需调用大模型） / Deterministic Text Format Check (No LLM Required) [触发目标 / Opens]：选择质量打分任务时在第二步配置 Prompt、评分维度与通过阈值。 / Step 2 configures Prompt, rubric dimensions, and pass threshold for Quality Scoring.
 - PRE-SCORE-DRILL-01 · 质量打分结果写回与低分/边界分一键下钻 / Score Write-Back & Low/Borderline Review Drill-Down [触发目标 / Opens]：提交质量打分批次后可直接一键下钻低分与边界分样本。 / Submitting a scoring batch enables one-click low/borderline sample drill-down.
 
-### PRE-TASK-01 · 任务输出与五态信封 / Task outputs and envelope states
+### PRE-TASK-01 · 任务选择与输出结构 / Task selection and output shapes
 
 表单配置 / Form field
 
-> 关联核心业务流程图：`FLOW-07-PRELABEL` · 图 7 · 批量预标注 5 范式分流 + 3 条试跑 + 确定性 Adapter + 1 次重试失败隔离 / Fig 7 · Batch Pre-labeling 5 Paradigms, 3-Sample Trial, Deterministic Adapter & Failure Isolation
+> 关联核心业务流程图：`FLOW-07-PRELABEL` · 图 7 · 批量预标注：试跑 1–3 条，再提交名单 / Fig 7 · Batch pre-labeling: test 1–3 items before submitting the roster
 
 
-八类基础任务与四类行业扩展共用 PRE-ENVELOPE-01。只存 ok / valid_empty / pending / failed / invalid；空框与空实体须保留类型，坐标越界为 invalid。
+入口有 12 类任务（8 基础、4 行业）；附录 A 有 15 种标准输出结构（9 基础、6 行业）。按任务和绑定字段找对应结构，不能用结构数当菜单项数。
 
-Eight base tasks and four extensions share PRE-ENVELOPE-01. Persist ok / valid_empty / pending / failed / invalid. Preserve typed empty boxes and entities. Out-of-range coordinates are invalid.
-
-
-ASR 用 start_sec / end_sec、channel 和可选 speaker，保留 source_run_id。未完成时按上游任务号查询，不重复提交。
-
-ASR uses start_sec / end_sec, channel and optional speaker with source_run_id. Poll unfinished work by upstream ID without resubmitting.
+The menu has 12 tasks (8 base, 4 industry). Appendix A has 15 output shapes (9 base, 6 industry). Look up the shape by task and bound field; shapes are not menu entries.
 
 
-按字段签名与资源序号归位。落盘成功数不等于可评价成员数，单分类无标签不能评分。逐类型结构见输出附录。
+ASR 结果含 start_sec、end_sec、channel 和可选 speaker，按 source_run_id 查回来源。上游未完成时查原任务状态。
 
-Match by input signature and resource index. Successful writes differ from evaluable members. Unlabeled single-class results cannot score. See the output appendix.
+ASR records start_sec, end_sec, channel and optional speaker. Trace source_run_id and poll the original job while pending.
+
+
+按字段签名及资源序号读取 PRE-ENVELOPE-01。空框保留类型，越界坐标记 invalid。落盘成功不代表能评分，例如分类没有真值标签就不参评。
+
+Read PRE-ENVELOPE-01 by field signature and resource index. Preserve typed empty boxes and mark invalid coordinates. A saved result without a class reference cannot be scored.
 
 **关联需求 / Related requirements**
 
-- PRE-TRIAL-01 · 预标注提交前 1–3 条小样试跑预览 / Pre-Submit 1–3 Sample Trial Preview [触发目标 / Opens]：在 3 条试跑回执中按对应任务族原样预览输出与异常边界。 / Preview each task primitive and error boundary in the 3-item trial receipt.
+- PRE-TRIAL-01 · 预标注提交前 1–3 条小样试跑预览 / Pre-Submit 1–3 Sample Trial Preview [触发目标 / Opens]：查看本次 1–3 条试跑的输出及校验结果。 / Inspect outputs and validation results for this trial of 1–3 samples.
 - PRE-STATS-ENTRY-01 · 预标注结果统计分布与低置信下钻 / Pre-Labeling Result Analytics & Low-Confidence Drill-Down [口径联动 / Related behavior]：标注结果分析页按任务原语类型动态呈现对应的统计维度与图表。 / Annotation Analytics adapts charts and dimensions to each task primitive.
 - RUN-STATS-01 · 查看或导出聚合统计 JSON / Inspect or export aggregate statistics as JSON [口径联动 / Related behavior]：聚合统计导出 JSON 复用同一 Canonical Envelope 与任务原语口径。 / Aggregate statistics export shares the same Canonical Envelope and primitive rules.
 - PRE-ENVELOPE-01 · 结果信封与尝试键 / CanonicalEnvelope and attempts [上游数据 / Data source]：查看尝试键和五态映射。 / Inspect attempt keys and status projections.
@@ -17778,9 +17778,9 @@ Before sending thousands of support dialogues to an LLM judge, a data engineer r
 
 **交互与业务规则 / Interaction & Business Rules**
 
-选择文本格式检查算子（`text-check/v1`）后，界面自动隐藏模型选型、语种和裁判提示词面板，仅需配置待检文本输入列、结果输出列名与合格/异常分界阈值即可试跑和提交批量作业。检查产物写入独立 `format_score` 派生列，与语义 LLM 裁判分（`rubric_score`）严格分列保存，互不覆盖。
+文本格式检查 text-check/v1 只需指定文本列、输出列和通过线；这里不选裁判模型或语种。试跑看到的 format_score 表示格式符合程度，语义评分另存 rubric_score，两列可以并排查看。
 
-Selecting the deterministic text-check/v1 operator hides model, language, and judge-prompt panels, requiring only input columns, output column name, and pass/warn cutoffs. Outputs write to format_score separately from semantic LLM rubric_score layers.
+For text-check/v1 select text input, output column and cutoff. No judge model or language setting is needed. The trial’s format_score measures format; semantic judgments use rubric_score so both remain visible.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -17858,9 +17858,9 @@ An ML engineer evaluating a fresh night-pedestrian detection layer or ASR transc
 
 **交互与业务规则 / Interaction & Business Rules**
 
-新建评估同时支持在「草稿」与「已发布只读版本」上执行（评估本身为纯只读计算，不修改样本或真值）。抽屉按任务类型动态展示专属参数：2D 目标检测/分割配置 IoU 阈值与置信度工作点；分类配置宏/微平均口径；ASR 配置大小写/标点规范化与说话人分离开关；开放生成配置 `text-check/v1` 或大模型裁判标准。
+草稿和发布版都可用已有预测与真值计算评估，不改样本。检测按所选 IoU 和置信度匹配，分类使用选定的平均方式。语音按本次文本规范化规则计词；开放生成需区分格式检查与模型裁判。
 
-Runs read-only on both Draft and Published dataset versions without modifying samples or labels. Task-specific controls adapt dynamically: IoU and confidence operating point for 2D vision, macro/micro averaging for classification, normalization and diarization options for ASR, and deterministic format or LLM rubric scoring for open generation.
+Evaluate existing predictions and references on a draft or release without editing samples. Detection uses the chosen IoU and confidence thresholds; classification uses the selected averaging method. ASR counts words under the run’s normalization. For generation distinguish format checks from a model judgment.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -17903,9 +17903,9 @@ Pin members, eligible intersection, source runs and parameters. Verify persisten
 
 **用户故事 / User Story**
 
-哪怕后续团队对数据集草稿补充了新图或重跑了预标注，模型评审人与客户验收方依然需要按原 `eval_id` 精确复现当初汇报时的总分、每类 PR 曲线、混淆矩阵、弱势切片和逐条错题明细。
+向客户重开一份已交付的评估报告时，按 eval_id 读取当时的总体分数、分类曲线和错题名单。草稿后来加图或重跑预测，都不改变这份报告。
 
-Even after teammates add images to a draft or rerun pre-labeling, model reviewers need to reopen any past eval_id and reproduce the exact headline scores, per-class metrics, confusion matrix, weak slices, and per-sample errors.
+Reopen a delivered report by eval_id to inspect its original overall score, class curves and errors. Later draft images or rerun predictions do not change it.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -17923,7 +17923,7 @@ Reports are strictly immutable. If predictions were later rerun, the report stay
 
 - EVL-AB-COMPARE-01 · 模型评估 A/B 同口径对比与胜负切片分析 / Model Evaluation A/B Comparison & Win/Loss Slice Analysis [触发目标 / Opens]：在报告页可直接选择同协议基线报告发起 A/B 指标对比。 / Allows launching an A/B comparison directly against a compatible baseline report.
 - BRW-EVAL-REVIEW · 在数据浏览中按评估错题下钻上下文执行逐条复核与路由 / Inspect & Route Evaluation Error Slices via Browse Review Bar [触发目标 / Opens]：点击报告内的误检、漏检或弱势切片可带入错题名单下钻到数据浏览复核。 / Drills down from false positives, misses, or weak slices into Browse with the exact error roster.
-- EXT-TRAIN-01 · 外部训练集群对接抽屉与版本防泄漏约束 / External training handoff drawer and release anti-leakage guard [触发目标 / Opens]：从评估报告打开「外部训练对接」抽屉，自动带入发布快照与短板错题切片。 / Opens External Training Handoff carrying the published release and weak-slice context.
+- EXT-TRAIN-01 · 选择发布版并交付外训样本 / Choose a release and hand off training samples [触发目标 / Opens]：从评估报告打开「外部训练对接」抽屉，自动带入发布快照与短板错题切片。 / Opens External Training Handoff carrying the published release and weak-slice context.
 
 ### EVL-AB-COMPARE-01 · 模型评估 A/B 同口径对比与胜负切片分析 / Model Evaluation A/B Comparison & Win/Loss Slice Analysis
 
@@ -17933,21 +17933,21 @@ Reports are strictly immutable. If predictions were later rerun, the report stay
 
 **用户故事 / User Story**
 
-把检测模型或 ASR 引擎从基线 B 升级到候选 A 后，算法评审人必须严格在同一批样本、同一份真值修订和同一计分协议下核对“A 相对 B 究竟提升了多少、在哪些切片反而退化了”，才能放心拍板上线。
+评审人在同一数据集、版本、子集和真值列下对照两次运行。页面分别列出 A 可评数、B 可评数和共同样本数，在双方都有结果的样本上重算差值。
 
-When upgrading a detector or ASR engine from baseline B to candidate A, reviewers must compare exact metric deltas and per-slice regressions on the exact same samples, ground-truth revision, and scoring protocol before approving release.
+Compare two runs on the same dataset, version, subset and truth column. Show the evaluable count for A, for B and for their intersection; recompute deltas on that intersection.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-候选下拉框自动仅列出与当前评估同数据集、同版本、同子集、同任务协议且具备独立评分回执的可比基线（多份可选时允许指定基线 B）。通过准入后，统一按 `候选 A − 基线 B` 计算总体指标差值、逐类差值、元数据/尺度切片胜负对比，并生成“A 改善 / B 更优 / 共同出错”三组去重复核样本名单供一键下钻浏览。
+选择同数据集、同版本、同子集、同真值列的两份评估，核对任务协议和评分回执。先列 A 可评数、B 可评数及共同可评样本数 N，仅在共同 ID 上重算 A−B；改善、退化及共同出错名单也取自这些 ID。
 
-Peer pickers list only same-dataset, same-version, same-subset, protocol-compatible runs with independent scoring receipts. Once admitted, deltas always compute as Candidate A minus Baseline B across overall KPIs, per-class metrics, and slices, producing deduplicated A-improved, B-better, and both-wrong review rosters.
+Select two runs with the same dataset, version, subset and truth column, compatible protocol and scoring receipts. Show evaluable A, evaluable B and common N. Recompute A−B only on those common IDs and build improvement, regression and shared-error lists from them.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-严格执行同口径防误比门禁：若版本、子集、任务类型、目标媒体列、参考真值列、真值修订、匹配阈值或有效样本集合任一项不一致，或存在重复样本 ID / 缺失文档评分证据，系统立即阻断差值计算，清晰说明具体冲突点并隐藏差值与复核名单。语音评测中若没有可计词数则 WER 留空不报 0。
+若共同可评样本数为零，保留 A、B 各自的数量并阻断比较。重复 ID、真值修订或匹配阈值不一致时先核对；任一侧缺相应任务的评分依据也不比较。语音没有可计词数时，WER 留空。
 
-Enforces strict comparability gates: any mismatch in version, subset, task, target column, reference ground truth, truth revision, matching thresholds, or sample roster—or duplicate IDs / missing scoring evidence—blocks comparison, explains the exact conflict, and hides deltas and rosters. ASR leaves WER blank rather than 0 when eligible word count is zero.
+When common N is zero, retain individual counts and block comparison. Resolve duplicate IDs, mismatched truth revisions or thresholds first. Missing task-specific scoring evidence on either side also blocks comparison. Leave WER blank without a word denominator.
 
 **关键数据与流转 / Data & Flow**
 
@@ -17959,7 +17959,7 @@ Computes comparisons read-only by exact inner join on sample IDs across the two 
 
 - EVL-REPORT-01 · 查看不可变模型评估诊断报告 / Inspect Immutable Model Evaluation Report [上游数据 / Data source]：A/B 对比的两侧数据分别读取自两份已冻结的不可变评估报告快照。 / Reads both sides directly from two frozen, immutable evaluation report snapshots.
 - EVL-SLICE-01 · 选择切片对比维度 / Choose a dimension for slice comparison [口径联动 / Related behavior]：对比视图沿用同一多维切片口径展示候选与基线在各细分场景的胜负差异。 / Applies the same slicing definitions to surface per-scenario wins and regressions.
-- EXT-TRAIN-01 · 外部训练集群对接抽屉与版本防泄漏约束 / External training handoff drawer and release anti-leakage guard [触发目标 / Opens]：从 A/B 退化切片打开「外部训练对接」，定向导出非测试集增训清单。 / Opens External Training Handoff from A/B regressed slices with test strictly excluded.
+- EXT-TRAIN-01 · 选择发布版并交付外训样本 / Choose a release and hand off training samples [触发目标 / Opens]：从 A/B 退化切片打开「外部训练对接」，定向导出非测试集增训清单。 / Opens External Training Handoff from A/B regressed slices with test strictly excluded.
 
 ### PRE-RUNLIST-01 · 查看批量预标注运行历史列表 / View Batch Pre-Labeling Run History
 
@@ -17998,7 +17998,7 @@ Each row keys on an immutable run_id bound to its frozen sample roster, model re
 
 入口动作 / Entry action
 
-> 关联核心业务流程图：`FLOW-07-PRELABEL` · 图 7 · 批量预标注 5 范式分流 + 3 条试跑 + 确定性 Adapter + 1 次重试失败隔离 / Fig 7 · Batch Pre-labeling 5 Paradigms, 3-Sample Trial, Deterministic Adapter & Failure Isolation
+> 关联核心业务流程图：`FLOW-07-PRELABEL` · 图 7 · 批量预标注：试跑 1–3 条，再提交名单 / Fig 7 · Batch pre-labeling: test 1–3 items before submitting the roster
 
 **用户故事 / User Story**
 
@@ -18008,21 +18008,21 @@ A quality lead wants to rerun pedestrian detection or support sentiment scoring 
 
 **交互与业务规则 / Interaction & Business Rules**
 
-在右侧配置抽屉内依次完成四步配置：① 确认目标草稿版本、子集与样本范围（自动承接从数据浏览传入的勾选或筛选名单，支持一键切回全子集）；② 选择任务类型与该任务兼容的已启用模型（切换模型时自动清除不兼容参数与上一次试跑回执）；③ 选择符合模型输入模态的数据集列与输出列命名（自动避开已有字段重名）；④ 按任务补齐专属配置（闭集视觉做类别映射、开放词表填类别词、ASR 设语种/声道/热词、LLM 设多维度 Schema 或 Prompt）。
+先确认草稿子集和从浏览页带入的样本名单，再选择任务和兼容模型。多列媒体或多组候选都适用时，须选定输入列及 target_field。按本次映射试跑后，确认预测写入的独立结果列。
 
-The right drawer walks through four steps: (1) confirm writable draft, subset, and sample scope (inheriting selected/filtered IDs from Browse with one-click reset to full subset); (2) choose task type and an enabled compatible model (switching models clears incompatible settings and prior trial receipts); (3) map modality-compatible input columns and a collision-free output layer name; (4) complete task-specific rules (class mapping, open-vocab prompts, ASR language/channel/hotwords, or LLM schema/prompt).
+Review the draft subset and roster passed from Browse before selecting a task and compatible model. Where several media or candidate columns qualify, choose the input column and target_field. Try this mapping before confirming the separate prediction output.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-仅具备数据集执行与草稿写权的成员可提交批量预标注；已发布只读版本或 Viewer 角色禁用提交并明确提示原因。若所选数据集包含未脱敏敏感字段而目标模型为受限外部公网端点，界面明确提示切换脱敏列（`*_redacted`）或改选内网私有端点。
+提交需有 dataset:run 及可写草稿。空间严格不出域时拒绝外部端点与公网存储，医疗缺脱敏来源声明时不调用外部模型。文本 PII 走外部商业模型默认选 *_redacted，切原文需 pii:view_raw 并确认；只收脱敏输入的端点不能改用原文。
 
-Only members with dataset run and draft write access can submit; published read-only versions and Viewers see clear disabled reasons. Sending unredacted sensitive columns to restricted external endpoints is blocked with guidance to pick redacted columns or a private endpoint.
+Submission needs dataset:run and a writable draft. Strict residency rejects external endpoints and public storage; a missing medical source de-identification declaration blocks an external model. Commercial models default to *_redacted for PII text. Raw text needs pii:view_raw and confirmation and remains forbidden at redacted-only endpoints.
 
 **关键数据与流转 / Data & Flow**
 
-配置完成后先执行 1–3 条试跑生成绑定配置指纹的 `trial_receipt_id`，最终提交时锁定 `dataset_id`、`draft_revision`、有序样本名单、模型修订、输出列与本体版本快照。 子集存在多个兼容媒体或候选列时必须显式选定源列与 target_field，禁止静默取第一列。
+配置完成后先执行 1–3 条试跑生成绑定配置指纹的 `trial_receipt_id`，最终提交时锁定 `dataset_id`、`draft_revision`、有序样本名单、模型修订、输出列与本体版本快照。
 
-Requires a 1–3 item trial generating a config-bound trial_receipt_id; final submission freezes dataset_id, draft_revision, ordered sample IDs, model revision, output column, and ontology snapshot. Subsets with multiple compatible media or candidate columns require explicit source and target_field selection without silent first-column fallback.
+Requires a 1–3 item trial generating a config-bound trial_receipt_id; final submission freezes dataset_id, draft_revision, ordered sample IDs, model revision, output column, and ontology snapshot.
 
 **关联需求 / Related requirements**
 
@@ -18253,15 +18253,15 @@ When finance, legal, or RAG teams audit complex PDFs with merged-cell tables and
 
 **交互与业务规则 / Interaction & Business Rules**
 
-双栏工作台严格按 `(document_revision, page_number, block_id, chunk_id)` 关联左侧原页渲染（支持四态互斥叠加。OCR + 切片 / 仅 OCR 框 / 仅 RAG 切片 / 隐藏框）与右侧解析视图（可切换 Markdown、表格、切片列表及只读结构化原值），确保审阅与下游 RAG 引用证据完全一致。
+选中表格块时，在同一 document_revision 和 page_number 定位原页，用 block_id 标出对应区域；切片用 chunk_id 对照。缺少对应关系时保留当前页并提示无法定位，不跳到其他修订的同名块。
 
-Links the left original-page renderer (with mutually exclusive overlay modes: OCR + Chunks / OCR Only / Chunks Only / Hidden) to the right parsed pane (Markdown, tables, chunk cards, and optional raw structured JSON) strictly via `(document_revision, page_number, block_id, chunk_id)`.
+Selecting a table locates its page in the same document_revision and page_number. Highlight the matching block_id and use chunk_id for the retrieval segment. If the mapping is absent, keep the page open and explain; do not jump to a similarly named block in another revision.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-当文档原件缺失读权或 PDF 渲染失败时，左侧呈现清晰错误与重试入口，右侧仍允许只读核对已保存的结构化解析块；切页与切换叠加模式绝不改写原始解析结果。
+原件无权读取或 PDF 渲染失败时，左栏提示原因并保留重试；右栏仍可查看已保存的解析块。翻页和切换叠层只改变视图，不写入解析结果。
 
-If the source PDF lacks read access or fails to render, the left pane shows an explicit error and retry while keeping saved parsed blocks readable on the right. Turning pages or toggling overlays never mutates parsed records.
+If the original is inaccessible or PDF rendering fails, show the reason and retry in the left pane. Saved parse blocks remain readable on the right. Page and overlay changes do not edit parsed results.
 
 **关联需求 / Related requirements**
 
@@ -18320,9 +18320,9 @@ When both ground-truth and judge ranking columns exist, the header displays live
 
 **空值与多模态图文边界 / Missing Signals & Multimodal Boundaries**
 
-候选支持纯文本或图文混合内容；任何缺失的模型名、分值或正反序字段均自动隐藏，绝不编造默认分数或硬编码置信度。 草稿版本支持查看器内就地轻复核（Overlay Review），可采纳、修正或驳回裁判预测；已发布快照自动锁定只读。
+复核人可在可写草稿中采纳、修正或驳回裁判的排序，发布版只读。文本和图文候选都按原内容展示，未记录模型、分值或换序结果时留空。
 
-Candidates support text or image-plus-text content; absent model names, scores, or position checks are omitted cleanly without fabricating defaults. Writable drafts support in-place Overlay Review to accept, override, or reject judge predictions; published snapshots stay strictly read-only.
+In a writable draft, Overlay Review lets a reviewer accept, correct or reject the judge’s ranking. Releases are read-only. Display text or multimodal candidates as recorded, leaving missing model, score or swap results blank.
 
 **关联需求 / Related requirements**
 
@@ -18419,9 +18419,9 @@ Frozen reports provide domain and winning-model breakdown charts plus a per-samp
 
 **缺失信号降级约束 / Missing Signal Honesty Guard**
 
-若预测运行未开启正反序校验或有效分母为 0，对应指标严格显示「—」并注明覆盖数，绝不填充假百分比或默认分值。 分歧样本下钻采用短令牌参数 ?drill=<token>（drillToken）传递冻结名单，避免超长 URL 截断并在刷新后保持一致。
+没有换序记录或有效分母时显示「—」与覆盖数。打开分歧名单后，?drill=<token>（drillToken）引用这次固定的样本 ID，刷新后仍是原名单。
 
-When swap-order checks were not run or a denominator is zero, metrics render "—" with exact coverage counts rather than fabricating percentages. Divergence drill-downs pass compact ?drill=<token> (drillToken) references to preserve exact frozen sample IDs across reloads without URL truncation.
+Show a dash and coverage if swap evidence or the denominator is missing. A disagreement list uses ?drill=<token> (drillToken) to refer to its fixed sample IDs across reloads.
 
 **关联需求 / Related requirements**
 
@@ -18473,9 +18473,9 @@ TTS teams back-transcribe single-utterance recordings with mainstream ASR models
 
 **单句纯文本回译配置与模型选型 / Plain-Text Back-Translation Config & Models**
 
-系统直接复用「语音转写 ASR」任务，不造虚假的“语音合成”预标注任务。在无 segments 的单句音频子集打开新建预标注时自动切换为「单句回译质检」模式，复用 Paraformer-v2 / Whisper-Large-v3 / Nova-3。任务默认输出纯文本至 pred_transcript 并关闭说话人分离。
+单句音频没有 segments 时，从语音转写任务进入「单句回译质检」。使用兼容 ASR 模型把录音转成 pred_transcript，与参考文本核对；默认关闭说话人分离，不生成新音频。
 
-Reuses Speech Transcription (ASR) directly without inventing a fake synthesis task: on single-utterance subsets without segments, defaults to plain-text back-translation writing pred_transcript with diarization off.
+For single utterances without segments, choose single-utterance checking in ASR. A compatible ASR model writes pred_transcript for comparison with the reference text. Diarization is off by default; the task produces no new audio.
 
 **单句 CER / WER 评估与 DER 诚实留空 / Single-Utterance CER/WER & Honest DER Omission**
 
@@ -18617,9 +18617,9 @@ Frozen reports list every ID switch event (clip ID, frame_index, GT track_id, pr
 
 **无真值框与零分母诚实边界 / Zero-Denominator & Missing-Track Boundary**
 
-若范围无有效配对轨迹或真值帧框总数为 0，指标严格显示「—」并阻断空分母伪造分数。 ID Switch 与低召回轨迹下钻采用短令牌 ?drill=<token>（drillToken）锁定精确异常样本集合并定位时间戳。
+没有配对轨迹或真值帧框为零时显示「—」。点 ID Switch 或低召回轨迹时，用 ?drill=<token>（drillToken）打开本次异常样本和对应时间戳。
 
-When paired tracks are missing or GT frame boxes equal zero, metrics display "—" cleanly with zero fabricated values. ID-switch and low-recall drill-downs use compact ?drill=<token> (drillToken) parameters to lock exact error samples and target timestamps.
+Show a dash without paired tracks or reference frame boxes. Selecting an ID switch or low-recall track uses ?drill=<token> (drillToken) to open the recorded samples and timestamps.
 
 **关联需求 / Related requirements**
 
@@ -18631,9 +18631,9 @@ When paired tracks are missing or GT frame boxes equal zero, metrics display "�
 指标与展示 / Metric
 
 
-同类目标按平面中心距一对一匹配，默认小于 2 米。缺失回执或未运行的帧单列未覆盖；有效空预测才允许把未匹配真值计为漏检。
+三维目标按同类对象的平面中心距一对一匹配，默认距离须小于 2 米。没有预测回执的帧单列未覆盖；收到有效空预测才把没匹配上的真值计为漏检。
 
-Match same-class objects one to one by planar center distance, below 2 m by default. Missing or unrun predictions are uncovered. A valid empty prediction can count unmatched references as misses.
+For 3D, match same-class objects one to one by planar center distance, below 2 m by default. Count frames with no prediction receipt as uncovered. An explicit valid empty prediction permits counting unmatched references as misses.
 
 
 按 15、30、50 米分桶，超过 50 米单列。mATE 为平面中心距均值，mASE 用同中心同朝向尺寸交并比计算，mAOE 取最短航向角差。缺尺寸或角度的配对不参与对应均值。
@@ -18641,9 +18641,9 @@ Match same-class objects one to one by planar center distance, below 2 m by defa
 Split ranges at 15, 30 and 50 meters with an overflow bin. Average planar distance, one minus aligned volume IoU and shortest yaw error. Missing size or yaw excludes only that metric.
 
 
-本地协议报告精确率、召回率和 F1，不能作为官方 nuScenes NDS。下钻只返回该桶漏检帧。
+按该中心距协议给出精确率、召回率和 F1。它没有计算完整 nuScenes NDS；打开距离分桶只列该桶的漏检帧。
 
-The local protocol reports precision, recall and F1, not official nuScenes NDS. Drill into missed frames in the selected range.
+Report precision, recall and F1 under this center-distance protocol. Full nuScenes NDS is not computed. Opening a distance bin lists its missed frames only.
 
 **关联需求 / Related requirements**
 
@@ -18691,9 +18691,9 @@ Match 2D boxes one-to-one below 0.12 normalized center distance. Measure sensiti
 Divide false positives by eligible scans, including confirmed negatives with valid receipts. Missing and failed receipts are not empty predictions.
 
 
-缺少体素掩码时体积 Dice 不可用。漏检按灶计，复核病例按编号去重。
+体积 Dice 需要配对体素掩码。缺掩码时留空并说明原因；漏检按病灶数计，交给复核人的病例名单按病例编号去重。
 
-Volumetric Dice is unavailable without voxel masks. Count missed lesions and deduplicate review IDs.
+Volumetric Dice requires paired voxel masks. Leave it unavailable with a reason when masks are missing. Count missed lesions and deduplicate case IDs in the review list.
 
 **关联需求 / Related requirements**
 
@@ -18879,9 +18879,9 @@ When external labelers return refined bounding boxes—or upstream systems backf
 
 **交互与业务规则 / Interaction & Business Rules**
 
-统一遵循非破坏性写回原则：① 补充标注默认写入新列（如 `{target_field}_rev` 或用户指定的无重名新列），完整保留原标注列、样本原件、历史预测与所属划分；② 文本 ID 按原文精确匹配（`001` ≠ `1`），绝不按行号顺序猜测配对；③ **交接清单按需校验**：普通业务字段补充、通用分类标注或无交接批次的标注导入无需绑定交接清单，仅校验字段定义/类别枚举与坐标合法性；当回件关联了外发精标检测框交接批次（含 `handoff_id`）或用户显式勾选交接核对时，才按需校验工作空间、数据集、草稿修订、子集、目标图像列与批次成员完整性（检测框须为归一化 `[x, y, w, h]` 且坐标在 `[0, 1]` 范围内）。
+ID 按文本匹配，001 和 1 对应不同记录。普通补列默认填空，冲突按行跳过；补充标注默认用新列，保留原标注。回件含 handoff_id 或操作人选择核对交接时，再查原名单和修订。
 
-Enforces non-destructive write-back: (1) supplemented annotations default to a new column (e.g., `{target_field}_rev` or a user-chosen collision-free column), preserving existing annotations, originals, predictions, and splits; (2) IDs match literally (`001` ≠ `1`), never by row order; (3) **On-demand handoff verification**: ordinary field backfills and general classification/label imports require no handoff manifest and validate against schema/class definitions directly; batch-tracked bounding-box returns (carrying `handoff_id` or opting into handoff verification) verify workspace, dataset, draft revision, subset, bound image column, normalized `[x, y, w, h]` geometry, and batch completeness.
+Match IDs as text: 001 and 1 are distinct. Fill empty ordinary fields by default and skip conflicting rows. Put returned annotations in a new column and retain the original. Check the handoff list and revision when the input has a handoff_id or the operator requests reconciliation.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -19450,9 +19450,9 @@ Viewpoint and coloring affect rendering only without altering coordinates or lab
 An engineer checks a gripper release across cameras. Shared time uses seconds. Each step advances 1 / fps seconds; all cameras and the timeline round the same time multiplied by frame rate. At 30 fps frame 192 advances to 193. At 50 fps, 3.2 seconds maps to frame 160.
 
 
-点击单机位放大进入主视角高清聚焦模式，同时在右侧保留其余两路同步小图监看并支持单击互换主视角；切换样本自动停止播放并重置状态。
+放大一个机位，其余可用画面缩小并保持同步。点另一机位可切换主画面；只有一个机位时只显示它。切换样本会停止播放并复位。
 
-Expanding a camera enters HD focus mode while retaining live synchronized PiP mini-monitors for the remaining two cameras; switching episodes stops playback and resets view state.
+Enlarge one camera and keep other available views synchronized as thumbnails. Select another to switch the main view. A single camera displays alone. Switching samples stops and resets playback.
 
 **关联需求 / Related requirements**
 
@@ -19579,21 +19579,21 @@ Backend enforces `role_permission ∩ dataset_forbid_export` on both `POST /expo
 
 **用户故事 / User Story**
 
-当视觉复核人放大一张 4K 道路图或工业质检图到 400% 检查远景小目标边界框、多边形轮廓或分割掩码是否严丝合缝贴合目标边缘时，需要底图与所有参考/预测标注严格共用同一原图坐标系与缩放平移变换，绝不出现“放大后框漂移”。
+查看道路图上的远处目标时，可以放大原图核对框、多边形和掩码。放大到 400% 也沿用原图坐标；缩放只改变显示比例。
 
-When a vision reviewer zooms a 4K road or factory image to 400% to verify whether small bounding boxes, polygons, or segmentation masks align tightly with target edges, the image and every reference/prediction overlay must share one native-resolution coordinate space and transform matrix so boxes never drift.
+Zoom the road image to inspect distant boxes, polygons and masks. Even at 400%, overlays use original image coordinates; zoom changes only display scale.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-画布按原图真实宽高 `(naturalWidth, naturalHeight)` 建立归一化与像素双基准，底图与所有开启的真值层、预测层及高亮选中框挂载于同一 SVG/Canvas 变换矩阵下，同步响应滚轮/按钮缩放、拖拽平移与「适应窗格」一键复位；支持点选画面框反向定位侧栏对象行并查看类别与置信度。
+按 naturalWidth、naturalHeight 换算归一化坐标与像素。原图、真值、预测及选中框共用缩放和平移变换，滚轮、按钮和「适应窗格」作用于所有图层；点框可定位侧栏对象，查看类别和置信度。
 
-Establishes coordinate geometry from original `(naturalWidth, naturalHeight)` and applies one shared pan/zoom transform to both image and overlays (ground truth, predictions, highlights), supporting zoom/pan/fit-to-pane plus clicking any box to focus its sidebar row.
+Convert normalized and pixel coordinates using naturalWidth and naturalHeight. Apply the same pan, zoom and fit transform to the image, truth, predictions and selected box. Selecting a box locates its class and confidence in the inspector.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-当原图因外部存储撤权或网络受限不可读、仅能渲染降级预览图时，画布角标明确标示「预览来源（非原图）」，且**严禁使用缩略图尺寸反向换算写回原图坐标**；图片损坏或无权限时展示明确故障状态并保留血缘排查入口。
+原图可读时用原图尺寸定位标注。只能取得预览时标出预览来源，不用缩略图尺寸写回原图坐标。两者都读不到时保留资源路径并显示读取失败。
 
-If original bytes are unavailable and a fallback preview renders, displays a clear "Preview source" badge and **never writes coordinates back using thumbnail dimensions**. Corrupt or unauthorized images show an explicit error state linked to Lineage.
+Use original dimensions when the image opens. Label preview-only images and never write original coordinates from thumbnail dimensions. If neither opens, retain the resource path and report the read failure.
 
 **关联需求 / Related requirements**
 
@@ -19612,9 +19612,9 @@ When a reviewer scrubs a dashcam clip to the exact turn moment or steps frame by
 
 **交互与业务规则 / Interaction & Business Rules**
 
-画布以媒体真实解码时间戳（`currentTime` 秒）作为唯一同步基准驱动视频帧、跟踪框叠层、底部胶片缩略图轨与时间段高亮，绝不对变帧率视频套用固定帧号近似换算；支持播放/暂停、0.5×/1×/2× 倍速、前后单步间隔微调以及点击事件分段直接跳至片段起点播放。
+拖到车辆转弯的时刻，视频画面、轨迹框和时间段高亮按同一媒体时间定位；该时刻没有框就清除上一帧的框。变帧率视频按实际时间戳步进，播放倍速不改变标注的时间坐标。
 
-Uses decoded media timestamps (`currentTime` in seconds) as the sole sync clock across video frames, track overlays, filmstrip thumbnails, and segment highlights without fixed-FPS approximation on VFR videos. Supports play/pause, `0.5×/1×/2×` speed, single-step nudging, and click-to-seek event segments.
+Seeking to a turn aligns video, track boxes and segment highlights to the media time. Clear old boxes when no annotation covers that time. Step through variable-rate video by its timestamps; playback speed does not shift annotations.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -19639,15 +19639,15 @@ When a speech QA reviewer hears overlapping customer-agent crosstalk, they inspe
 
 **交互与业务规则 / Interaction & Business Rules**
 
-真实音频解码时钟唯一驱动高 DPI 波形播放头、时间尺、说话人轨道高亮与右侧转写行聚焦；多声道录音严格保留文件头原始声道号（如 `ch0` / `ch1`），仅在存在明确声道-角色映射或说话人标注时才展示角色名（绝不默认假定左声道一定是客户、右声道一定是坐席）。支持波形缩放、区间循环复听、前后 3 秒快退/快进及倍速/音量调节（不修改原件振幅）。
+双方抢话时，点一行转写可把播放头移到对应时间，波形和轨道高亮随音频时钟移动。没有角色映射就显示 ch0、ch1，有映射才标客户或坐席。播放倍速与波形缩放分别设置；草稿可保存复核，发布版只读。
 
-One real audio clock drives the high-DPI waveform playhead, ruler, speaker tracks, and transcript focus. Multi-channel recordings keep literal header channel IDs (`ch0`, `ch1`) and display role labels only when explicit channel/speaker mappings exist (never assuming left = customer). Supports waveform zoom, loop playback, ±3s skip, and non-destructive speed/volume controls.
+During overlapping speech, select a transcript row to seek; waveform and track highlights follow the audio clock. Show ch0 and ch1 unless a role mapping identifies customer and agent. Playback speed and waveform zoom are separate. Save reviews in a draft; releases are read-only.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-原件录音无读权或解码失败时，即使参考转写文本仍可读，也清晰提示「录音原件不可播放」并提供重试与血缘连接排查，绝不伪造波形峰值；仅有纯全文转写无时间戳时禁用跳段并说明无切点。 草稿版本支持查看器内就地轻复核（Overlay Review），已发布快照锁定只读。控制栏明确区隔倍速 1× 与缩放 1×/2×/4× 避免误操作。
+录音原件无读权或解码失败时注明不能播放，允许查看已有的参考转写并重查来源。没有转写时间戳时不能跳段。播放速度 1× 与波形缩放 1×、2×、4× 使用独立控件。
 
-When original audio is unreadable or revoked, displays "Audio original unavailable" with retry and Lineage links without fabricating waveform peaks—even if transcript text remains readable. Plain text without timestamps disables seeking cleanly. Writable drafts support in-place Overlay Review while published snapshots stay read-only; controls clearly separate Speed 1x from Zoom 1x/2x/4x.
+If the original recording cannot be read or decoded, explain that playback is unavailable. Keep recorded text visible and allow a source check. Without timestamps, disable segment seeking. Playback speed 1× and waveform zoom 1×, 2× and 4× use separate controls.
 
 **关联需求 / Related requirements**
 
@@ -19662,9 +19662,9 @@ When original audio is unreadable or revoked, displays "Audio original unavailab
 
 **用户故事 / User Story**
 
-当客服质检员或外包复核员打开一条含客户手机号与地址的工单详情，无论是直接阅读多轮对话、展开原始 JSON 结构、在文本内搜索还是点击一键复制字段内容，系统都必须默认全程呈现脱敏后的占位文本，杜绝“正文脱敏了但点开原始 JSON 或复制出来全是明文”的隐私旁路漏洞。
+客服工单中的电话和地址默认显示脱敏值。对话正文、原始 JSON、字段搜索和复制使用同一种显示口径；有明文权限的审核员可另行确认查看原文。
 
-When a support reviewer opens a ticket containing phone numbers and addresses, every surface inside Sample Viewer—dialogue view, raw JSON view, in-pane search, and Copy Field—must consistently default to redacted tokens so opening JSON or copying never leaks raw PII.
+Show redacted phone numbers and addresses by default in support tickets. Apply the same choice to chat, raw JSON, field search and copy. An authorized reviewer may separately confirm a raw view.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -19674,9 +19674,9 @@ Whenever a read-only `*_redacted` column exists, Viewer defaults to redacted tok
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-不具备 `pii:view_raw` 权限的账号在前端不渲染明文切换开关，且后端 API 严格裁剪原始明文字段不下发至浏览器网络响应中。
+没有 pii:view_raw 权限时，明文切换控件不可用，查看器继续展示脱敏值。读取接口也要按权限裁剪响应；无权账号的响应不含原文字段。
 
-Accounts lacking `pii:view_raw` neither see the plaintext toggle nor receive unredacted strings in browser API payloads.
+Without pii:view_raw the raw-text control is disabled and the viewer shows the redacted value. The read API must also omit raw fields from the response for that account.
 
 **关联需求 / Related requirements**
 
@@ -19795,9 +19795,9 @@ Preserve order and masking policy across both states.
 Developers need each response after retries on the same sample. Issue an envelope_id per attempt and enforce uniqueness on (workspace, run_id, version_member_id, target_field/input_sig, resource_index, attempt_no). Multi-column signatures include order and encoding. Single resources use a fixed empty slot. sample_id locates a member and cannot authorize overwriting another run or resource.
 
 
-只存五态：ok 有有效结果；valid_empty 确认无目标，保留 objects:[] 等类型结构；pending 等待上游；failed 调用失败；invalid 收到非法结构。浏览投影为 valid、empty，后三态保留原名。outside 指名单外，missing 指无记录，raw 仅供原文诊断。
+结果外壳记录 ok、valid_empty、pending、failed 或 invalid。返回 objects:[] 且合法时属于 valid_empty；等待上游用 pending，调用失败用 failed，结构非法用 invalid。浏览显示 valid 或 empty；名单外为 outside，尚无记录为 missing，raw 留作诊断。
 
-Persist ok for usable output, valid_empty for confirmed absence with a typed payload such as objects:[], pending while waiting, failed for call errors and invalid for malformed responses. Project successes as valid and empty. Keep the other states. outside, missing and raw mean excluded, absent and diagnostic only.
+The envelope stores ok, valid_empty, pending, failed or invalid. A valid objects:[] response is valid_empty. Use pending while waiting, failed for a call failure and invalid for malformed output. Browse shows valid or empty; outside is off-roster, missing is absent and raw is diagnostic.
 
 
 运行锁定版本、子集、输入修订、服务、本体与解析器。回件校验请求键、修订和尝试号，重复回件去重，歧义隔离。仅瞬时失败可开新尝试；迟到结果留档，不替代新结果。跨资源按成员去重计覆盖，参评分母另算。
@@ -19844,9 +19844,9 @@ Read requires an active workspace session, role and dataset ACL. Managers may se
 Predictions and retries also require execution rights and a writable draft. Releases allow history and separate read-only evaluations with management eligibility and pairable inputs, never new predictions.
 
 
-交付：读权、导出权、目标授权同时通过，forbidExport 对 Owner 也有效。原文明文另验 pii:view_raw。下载与重试重新鉴权。
+Viewer 获授发布版读权与导出权后可导出该版。目标位置也须获授权，forbidExport 对 Owner 同样有效。下载和重试时重新检查，查看明文另需 pii:view_raw。
 
-Delivery requires read, export and destination grants. forbidExport binds even Owners. Raw personal data also requires pii:view_raw. Reauthorize downloads and retries.
+A Viewer may export a release with read and export grants. The destination must also be authorized; forbidExport applies to Owners too. Recheck at download and retry; raw text requires pii:view_raw.
 
 
 设备 CLI 取本人当前权限与设备授权交集。应用 API 核应用状态、密钥版本及轮换期限、空间、数据集白名单与操作范围；不继承创建者权限。
@@ -19888,9 +19888,9 @@ Track residency from the source location. The destination bucket only locates th
 Different subsets can both have row one. Identify assets by workspace item_id while keeping item_no for subset display. Sample fields stay strictly separate from dataset version and split governance; target_field and targetField unify at boundaries and reject conflicts. FileRef validates physical locators (standalone, tar_range, parquet_cell, temporal_span), issuing distinct ref_ids per shard member without mistaking container shards for content parents.
 
 
-交接冻结版本、草稿修订、子集、划分、排序后的成员 ID 和列白名单。统计下钻 183 条，翻页仍为 183 条；改选 4 条后仅交 4 条。显式空集、成员过期或换版必须停止。 一期交付对象级 standalone、temporal_span 与 Parquet 表格入库；tar_range 与 parquet_cell 在线按需解码明确归属二期规划。
+交接固定版本、草稿修订、子集、划分、有序成员和允许的列。183 条钻取结果翻页仍为 183 条；改选 4 条只交 4 条。空名单、过期或换版要重选。资源定位一期可读 standalone、temporal_span 和 Parquet 表格行；tar_range 与 parquet_cell 在线解码列入二期。
 
-Freeze version, draft revision, subset, split, ordered members and allowed fields. Paging preserves all 183 drill-down matches; explicitly selecting four sends four. Stop for empty lists, stale members or version changes. Phase 1 delivers object-level standalone, temporal_span, and Parquet tabular ingestion; online decoding for tar_range and parquet_cell is explicitly scoped to Phase 2.
+Pin version, draft revision, subset, split, ordered IDs and allowed fields. Paging keeps 183 drill-down IDs; selecting four hands off four. Reselect empty, stale or changed-version lists. Phase one supports standalone objects, temporal_span and Parquet rows. Online tar_range and parquet_cell decoding is planned for phase two.
 
 **关联需求 / Related requirements**
 
@@ -20187,15 +20187,15 @@ In "Fit Width" mode, container resizes automatically re-fit the page cleanly wit
 
 **用户故事 / User Story**
 
-当算法团队需要用自定义名称划分数据（例如 `city_holdout` 或 `night_eval`）但又要求训练与评测引擎能准确识别它究竟用于拟合训练、超参验证还是严格不可参与训练的独立测试集时，为该划分显式指定「划分用途」。
+团队把整座城市的道路样本留到训练后评测。在草稿里给 city_holdout 指定 test 用途；发布后，即使勾选加入验证集，交付清单也不含这些样本。
 
-When an ML team uses custom split names (such as `city_holdout` or `night_eval`) yet needs training and evaluation engines to enforce whether the split is for model fitting, validation tuning, or strict holdout testing, they assign an explicit Split Purpose.
+A team reserves a city for evaluation. Set city_holdout to test in the draft. After publication, its members stay out of the manifest even when validation is included.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-支持四种标准用途语义：`train`（参与训练拟合）、`validation`（用于训练期调参验证）、`test`（独立测试集，严格禁止进入训练拟合且首次分配后受锁保护）以及 `unset`（未指定，适用于普通无划分语料）。修改用途仅更新当前草稿的划分元数据，不移动任何样本成员，也不改变历史发布快照的用途定义。
+外训读取发布版的 splitPurpose：train 用于拟合，validation 可选；test 留作独立测试，analysis 只供分析，两者均不交付。遇到 unset 先核对用途。修改草稿用途不移动成员，也不改已有发布版。
 
-Supports four semantics: `train` (model fitting), `validation` (tuning/early stopping), `test` (strict holdout locked against training), and `unset` (ordinary unsplit corpus). Changing purpose updates draft metadata only without moving members or altering past releases.
+External training reads splitPurpose from the release. Include train for fitting and optionally validation. Exclude test and analysis; resolve unset before handoff. Editing a draft purpose does not move members or change a release.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -20208,79 +20208,79 @@ Populated locked `test` splits cannot be relabeled to `train` or `validation`. I
 - R2-ALLOC-LOCK · 锁定已建立的独立测试集以防止评估数据泄漏 / Lock Existing Test Split to Prevent Evaluation Leakage [口径联动 / Related behavior]：标记为独立测试用途的划分在首次分配后自动启用防篡改锁定。 / Splits marked as Test automatically engage immutability locks after initial assignment.
 - OVW-RELEASE-01 · 打开发布预检清单并核查草稿可发布性 / Open Release Preflight Checklist for Current Draft [口径联动 / Related behavior]：发布预检会对照各划分用途核查变更与监督训练隔离规则。 / Release preflight displays purpose changes and validates supervised split isolation.
 
-### EXT-TRAIN-01 · 外部训练集群对接抽屉与版本防泄漏约束 / External training handoff drawer and release anti-leakage guard
+### EXT-TRAIN-01 · 选择发布版并交付外训样本 / Choose a release and hand off training samples
 
 核心业务流 / Workflow
 
-> 关联核心业务流程图：`FLOW-13-EXTERNAL-TRAINING` · 图 13 · 外部训练集群对接与评测回流闭环 / Fig 13 · External Training Handoff & Eval Loop
+> 关联核心业务流程图：`FLOW-13-EXTERNAL-TRAINING` · 图 13 · 交付外训清单与回传预测 / Fig 13 · Training manifest and prediction return
 
 **用户故事 / User Story**
 
-当算法团队在 Tars 完成多模态数据治理与定量评估，准备使用自有的 Slurm、Kubernetes、Ray、LLaMA-Factory、Megatron、Ultralytics 或 PAI 集群启动训练时，可打开外部训练对接抽屉。触发入口位于评估报告详情（「对接外部训练」）及数据集概览或导出页（「外部训练对接」），直接生成防泄漏拉取代码与离线训练清单，无需在平台内维护重型训练调度器。
+算法团队从概览、评估报告或导出页打开外部训练对接，选择一个发布版。Tars 提供读取示例和训练清单，客户在自己的集群提交训练。
 
-When an ML team finishes multimodal curation or evaluation in Tars and wants to train on their own Slurm, Kubernetes, Ray, LLaMA-Factory, Megatron, Ultralytics, or PAI cluster, they open the External Training Handoff drawer from an evaluation report ("External Training") or Dataset Overview / Export to generate leak-safe pull snippets and manifests without an in-platform training scheduler.
+Open External Training from Overview, an evaluation report or Export. Choose a release for its read example and manifest. Submit training on the customer cluster.
 
 **配置与防泄漏规则 / Configuration & Anti-Leakage Rules**
 
-抽屉收敛为 3 项最小配置。① 目标发布版本仅允许选择不可变已发布快照（如 V1.0）；若从草稿版本（如 V1.1）打开，自动切换至最近发布版并提示；若尚无发布版则阻断生成并引导前往「检查并发布」。② 训练数据范围默认勾选 `train + val`，顶部显式锁定排除 `test` 评估集防数据泄漏；从评估报告打开时支持勾选定向增训短板切片，且同样强剔除 `test` 样本。③ 交付形态按模态自适应推荐：2D 视觉输出 COCO/YOLO Manifest，偏好排序输出 DPO JSONL，ASR/TTS 输出 Audio/LJSpeech Manifest，视频跟踪输出 Video Tracks / MOT JSON。
+清单取发布版的 splitPurpose，只含 train 和勾选加入的 validation。city_holdout 若为 test 仍排除，analysis 也不交付，unset 先核对。选 DPO 时逐行提供 prompt、chosen、rejected；平局和无有效偏好对分别列出跳过数。
 
-The drawer uses three minimal controls: (1) Target Release restricts selection to immutable published snapshots (e.g., V1.0), auto-selecting the latest release when launched from a draft (e.g., V1.1) and blocking generation with a "Review & Publish" action when no release exists; (2) Training Data Scope defaults to `train + val` with an explicit anti-leakage lock excluding `test`, and supports an optional weak-slice toggle when opened from an evaluation report while still stripping any `test` error rows; (3) Delivery Format auto-adapts by modality (COCO/YOLO Manifest for 2D vision, DPO JSONL for preference ranking, Audio/LJSpeech Manifest for ASR/TTS, and Video Tracks / MOT JSON for video tracking).
+Use the release’s splitPurpose: include train and optionally validation. Exclude city_holdout if marked test and exclude analysis; resolve unset first. In DPO each row has prompt, chosen and rejected. Count skipped ties separately from unusable pairs.
 
 **合规门禁与阻断处理 / Compliance Gates & Blocking**
 
-严格复用平台统一合规门禁，绝不留任何绕过通道。当数据集开启「仅在线浏览 · 禁止导出」（`isDatasetExportForbidden(d)`）或含未通过医疗 PHI 脱敏校验样本（`medicalExportPhiIssue(...)`）时，抽屉硬阻断代码生成、一键复制与清单下载并给出清晰原因；Owner / 管理员可一键跳转「分享与权限」调整策略。
+交付人要能读这个发布版并有导出权。forbidExport 开启或所选影像缺来源脱敏声明时，读取代码和下载入口均提示原因。DPO 筛选后没有可用对时，请改选范围，不生成空文件。
 
-Unified compliance gates apply with zero bypasses: if `isDatasetExportForbidden(d)` is active or `medicalExportPhiIssue(...)` flags unverified medical PHI rows, the drawer hard-blocks Python SDK / CLI generation, clipboard copy, and manifest download with an explicit reason and a direct "Open Share Policy" shortcut for owners/admins.
+The operator needs read and export access to this release. If forbidExport is enabled or a selected image lacks a source de-identification declaration, explain why code and download are unavailable. When no DPO pairs qualify, offer scope changes rather than an empty file.
 
 **SDK / CLI 交付契约 / SDK / CLI Delivery Contract**
 
-Python SDK 代码卡固定绑定 `dataset_id`、`version`（不可变发布版）、`subset`、`splits`、`exclude_splits=["test"]`、`truth_field` 与可选 `slice_filter`。原件通过按对象短时预签名或托管清单流式读取（`media_auth="presigned_url", streaming=True`），不依赖对象存储桶物理前缀假设；CLI 卡生成等价 `tars export` 命令并提供实时非测试集清单下载与审计落库。
+SDK 与 CLI 示例固定 dataset_id、version、subset、truth_field，并列出入选与排除的划分编号。选择评估切片时还要带上 slice_filter。下载回执记录实际输出条数。
 
-The Python SDK card pins `dataset_id`, immutable `version`, `subset`, `splits`, `exclude_splits=["test"]`, `truth_field`, and optional `slice_filter`, streaming originals via per-object short-lived presigned URLs (`media_auth="presigned_url", streaming=True`) with zero bucket-prefix assumptions (no physical path dependency). The CLI card outputs matching `tars export` commands and downloads a sanitized non-test manifest with audit logging.
+Pin dataset_id, version, subset and truth_field in the SDK and CLI examples. List included and excluded split IDs and pass slice_filter for a selected evaluation slice. Record the actual output count.
 
 **关联需求 / Related requirements**
 
-- OVW-VER-01 · 切换数据集版本（草稿与历史发布快照） / Switch Active Dataset Version (Draft vs. Published Snapshots) [上游数据 / Data source]：外部训练严格锁定不可变已发布版本快照，拒绝直接读取易变草稿。 / External training strictly pins immutable published releases rather than mutable drafts.
-- HX-SCOPE · 确定导出的样本名单 / Choose the export population [权限约束 / Access policy]：复用统一 forbidExport 与全格式医疗 PHI 脱敏导出门禁。 / Reuses the unified forbidExport and full-format medical PHI compliance gates.
+- OVW-VER-01 · 切换数据集版本（草稿与历史发布快照） / Switch Active Dataset Version (Draft vs. Published Snapshots) [上游数据 / Data source]：在版本列表选择用于交付的发布快照。 / Select the release to deliver from the version list.
+- HX-SCOPE · 确定导出的样本名单 / Choose the export population [权限约束 / Access policy]：检查 forbidExport 和所选医学影像的来源脱敏声明。 / Check forbidExport and source de-identification declarations for the selected medical images.
 - EVL-REPORT-01 · 查看不可变模型评估诊断报告 / Inspect Immutable Model Evaluation Report [上游数据 / Data source]：从评估报告详情打开时自动带入当前评估短板与错题切片上下文。 / Carries weak-slice and error-item context when launched from an evaluation report.
-- EXT-TRAIN-02 · 外部预测回流与黄金集 A/B 闭环 / External prediction backfill and golden-set A/B evaluation loop [触发目标 / Opens]：外部集群完成训练后通过推理端点或 CLI 补列回流预测，闭合评测循环。 / Continues into prediction backfill and golden-set A/B evaluation after external training.
+- EXT-TRAIN-02 · 回传外部预测并比较两次评估 / Return external predictions and compare two runs [触发目标 / Opens]：客户完成训练后，可用端点或预测文件把结果写入草稿。 / After training, return predictions to a draft using an endpoint or file.
 
-### EXT-TRAIN-02 · 外部预测回流与黄金集 A/B 闭环 / External prediction backfill and golden-set A/B evaluation loop
+### EXT-TRAIN-02 · 回传外部预测并比较两次评估 / Return external predictions and compare two runs
 
 核心业务流 / Workflow
 
-> 关联核心业务流程图：`FLOW-13-EXTERNAL-TRAINING` · 图 13 · 外部训练集群对接与评测回流闭环 / Fig 13 · External Training Handoff & Eval Loop
+> 关联核心业务流程图：`FLOW-13-EXTERNAL-TRAINING` · 图 13 · 交付外训清单与回传预测 / Fig 13 · Training manifest and prediction return
 
 **用户故事 / User Story**
 
-当算法工程师在外部训练集群完成权重微调后，需要以最低接入成本在 Tars 黄金留出集（`test`）上验证新模型是否真正修复短板且未引发通用能力退化。通过对接抽屉第 3 页签「训练后回流评测」，可按团队基建任选私有端点直连或离线预测回传，无缝回到 Tars 权威评估与 A/B 对比。
+客户跑完训练，要查新模型修正了哪些错题。先把预测写回可写草稿，发布后把两次评估的版本、子集和真值列对齐。
 
-After fine-tuning weights on an external cluster, ML engineers need a low-friction way to verify improvements and guard against regressions on Tars’s golden `test` holdout. The drawer’s "Post-Train Eval Loop" tab offers two open paths back into Tars evaluation and A/B comparison.
+To find which errors a new model corrected, return its predictions to a writable draft. Publish it, then match the version, subset and reference column for both evaluations.
 
-**双路径回流闭环 / Dual Return Paths**
+**回传方式 / Prediction return paths**
 
-提供两条零锁定回流路径。① 在自有 vLLM / Triton / 自建 HTTP 服务部署新权重后，前往「模型广场 → 模型连接配置」登记私有推理端点，直接对数据集发起批量预标注生成独立预测列。② 离线跑完测试集推理后，执行 `tars ingest --mode backfill --column pred_<run_name>` 按 `item_id` 写回独立预测列，随后在「模型评估」与基线做黄金集 A/B 对比。
+在线预测先登记推理端点，再对草稿运行预标注。已有预测文件时用 tars ingest 按 item_id 补列，--column 指定新预测列，--target-field 指定预测关联的输入字段。普通补列只接受目标草稿子集中可写且非受保护测试集的成员。
 
-Two zero-lock-in return paths are supported: (1) serve the checkpoint on vLLM, Triton, or custom HTTP, register the endpoint under Model Hub → Model Connections, and run batch pre-labeling; or (2) run offline inference on the cluster and push an independent prediction column via `tars ingest --mode backfill --column pred_<run_name> --target-field <target_field>` keyed by exact `item_id`, then run a paired A/B comparison against the baseline in Model Evaluation.
+Register an inference endpoint for online predictions and run pre-labeling on the draft. For a file, use tars ingest by item_id: --column names the new prediction column and --target-field binds its input field. Ordinary backfill accepts writable members of the draft subset outside protected test splits.
 
-**补列校验与真值保护 / Backfill Validation & Truth Protection**
+**目标草稿与真值保护 / Draft target and truth protection**
 
-回传预测列严格遵循按 ID 补列与真值保护规范。禁止覆写人工真值列，禁止新增未在子集中的孤立样本，必须显式绑定 `target_field` 并通过标注原语校验；若数据集已发布快照锁定只读，须写入对应可写草稿或新推理修订层。
+未知 ID 不创建样本，列名与人工真值冲突或预测结构不符时，返回出错行供修正。已发布版本保持只读；没有可写草稿时先建草稿，回传成功后再做评估。
 
-Prediction backfills strictly follow by-ID backfill and truth-protection rules: never overwriting reviewed ground truth, never creating orphan items outside the subset, requiring explicit `target_field` binding and primitive schema validation, and targeting a writable draft or revision layer when a release is locked read-only.
+Unknown IDs create no samples. Report rows with incompatible predictions or conflicts with reviewed truth for correction. Releases remain read-only; create a writable draft if needed and evaluate after the return succeeds.
 
-**黄金集 A/B 评估契约 / Golden-Set A/B Contract**
+**比较范围与基线 / Comparison scope and baseline**
 
-回流预测列落库后与内置预标注产物共享同一评测契约。支持执行 `tars eval compare --split test --truth <truth_field> --candidate pred_<run_name>` 命令行对比；也可在界面一键发起黄金集 A/B 对比，将剩余短板切片再次带入 `EXT-TRAIN-01` 形成轻量数据飞轮。
+从报告进入且有基线运行编号时，比较命令带 --baseline-run；从概览进入没有编号时先选基线。仅比较同数据集、版本、子集和真值列。分别显示 A 可评数、B 可评数和共同 N，在交集上重算差值。没有共同可评样本时阻断对比。
 
-Once ingested, backfilled prediction columns follow the same evaluation contract as native pre-labeling runs, supporting `tars eval compare --split test --truth <truth_field> --candidate pred_<run_name> --baseline-run <eval_run_id>` and one-click UI A/B comparison, looping any remaining weak slices back into `EXT-TRAIN-01`.
+Include --baseline-run when the source report supplies a baseline run ID; when Overview has none, select a baseline first. Match dataset, version, subset and truth field. Show evaluable A, evaluable B and common N and recompute deltas on their intersection. An empty intersection blocks comparison.
 
 **关联需求 / Related requirements**
 
-- EXT-TRAIN-01 · 外部训练集群对接抽屉与版本防泄漏约束 / External training handoff drawer and release anti-leakage guard [上游数据 / Data source]：承接外部训练对接导出的发布快照与短板切片，闭合训后验证。 / Closes the loop on releases and weak slices handed off via EXT-TRAIN-01.
+- EXT-TRAIN-01 · 选择发布版并交付外训样本 / Choose a release and hand off training samples [上游数据 / Data source]：从交付记录核对原发布版和当时选定的范围。 / Check the release and selected scope in the handoff record.
 - IMP-PAIR-01 · 核对第 2 步数据格式与媒体路径自动配对 / Verify Step 2 Format Detection and Media Path Pairing [口径联动 / Related behavior]：CLI 回传预测列复用按 ID 补列与真值保护策略。 / CLI prediction backfill reuses by-ID backfill and ground-truth protection rules.
 - MDL-RECONFIG-01 · 编辑模型端点配置与凭据轮换 / Edit Model Endpoint & Rotate Credentials [触发目标 / Opens]：私有推理端点方式通过模型广场登记并校验连通性与数据驻留边界。 / The private endpoint path registers and probes endpoints in Model Hub under residency rules.
-- EVL-AB-COMPARE-01 · 模型评估 A/B 同口径对比与胜负切片分析 / Model Evaluation A/B Comparison & Win/Loss Slice Analysis [触发目标 / Opens]：回传预测列后在模型评估页与基线报告执行同口径黄金集 A/B 对比。 / Runs paired golden-set A/B comparison against the baseline evaluation report.
+- EVL-AB-COMPARE-01 · 模型评估 A/B 同口径对比与胜负切片分析 / Model Evaluation A/B Comparison & Win/Loss Slice Analysis [触发目标 / Opens]：选择基线，在两份报告共同可评的样本上比较。 / Choose a baseline and compare the items evaluable in both reports.
 
 ### SHL-CRUMB-SWITCH · 数据集面包屑快速切换器 / Dataset breadcrumb quick switcher
 
@@ -20294,9 +20294,9 @@ When an engineer working inside Overview, Browse, Pre-labeling, or Evaluation wa
 
 **交互与业务规则 / Interaction & Business Rules**
 
-点击触发按钮在 Portal 浮层展开搜索框与当前空间全部可达数据集列表（展示模态图标、中英文名称、稳定 ID 与样本总量）；支持即时按名称、ID 或模态关键词过滤，以及键盘方向键（`↑` / `↓`）、`Enter` 确认与 `Esc` 关闭。
+点面包屑中的名称，在当前空间按名称或 ID 搜索可读数据集。同名时以 ID 区分。再选当前项只收起列表；切到另一项，按目标数据集重载版本和子集，不带旧筛选或选择。
 
-Clicking the trigger opens a portal popover with an instant search box and all accessible datasets in the active workspace (modality icon, localized name, stable ID, and item count), supporting filtering by name, ID, or modality plus keyboard `ArrowUp` / `ArrowDown` / `Enter` / `Escape` navigation.
+Select the dataset name in the breadcrumb to search readable datasets in this workspace by name or ID. Use the ID for namesakes. Picking the current dataset closes the list. Switching reloads the target version and subset without old filters or picks.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -20306,9 +20306,9 @@ Lists only readable, non-trashed datasets inside the active workspace. Picking t
 
 **关键数据与接口契约 / Data & Contract**
 
-切换动作按稳定 `datasetId` 更新路由状态与当前视图上下文，并严格复用当前登录主体的空间角色与数据集读写授权检查。
+切换路由用稳定 datasetId。能读取目标数据集才打开目标页；后续写入仍按该数据集授权检查。
 
-Dispatches dataset navigation by stable `datasetId` while enforcing the active principal’s workspace role and dataset read/manage grants.
+Resolve the route by stable datasetId. Open the destination only with read access and check its grants again for writes.
 
 **关联需求 / Related requirements**
 
@@ -20348,33 +20348,33 @@ All counts and ratios derive from `transcriptContent` inside `tars.annotation_st
 - RUN-STATS-01 · 查看或导出聚合统计 JSON / Inspect or export aggregate statistics as JSON [上游数据 / Data source]：转写内容信号与热词统计均来源于同一份聚合统计快照 JSON。 / Derived directly from the same aggregate statistics snapshot JSON.
 - RUN-DISTRIBUTION · 从统计分布找到具体结果 / Find individual results from a distribution [口径联动 / Related behavior]：点击异常信号或热词与点击分布直方图共用同一精确 sampleIds 下钻链路。 / Shares the exact sampleIds drill-down flow with distribution histograms.
 
-### EVL-REVIEWSET-01 · 将评估错例一键加入待复核集合 / Add evaluation error items to a Browse review set
+### EVL-REVIEWSET-01 · 把评估错例加入待复核集合 / Add evaluation error items to a Browse review set
 
 入口动作 / Entry action
 
 **用户故事 / User Story**
 
-在模型评估报告中发现某类错误（如漏检、类别混淆、高 WER 切片或偏好分歧）集中爆发时，评审人希望把这批错例固定成一份可反复回看的「待复核集合」，后续在数据浏览中逐条复核或导出送标，而不必每次重配筛选。
+评审人从报告中选一组漏检，存成名单交给标注负责人。下次在浏览页打开时，按原报告的那批样本复核。
 
-When an evaluation report exposes a cluster of errors (such as missed detections, class confusion, high-WER slices, or preference disagreements), reviewers want to save those exact sample IDs as a persistent Review Set in Browse for follow-up inspection or relabeling.
+A reviewer saves missed detections from a report for the labeling lead. Reopening the list in Browse returns to the samples identified in that report.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-点击「加入待复核集合 (N)」后，系统按当前评估报告的合法可评价集合（`eligibleIds`）对目标错例 ID 去重过滤，以固定有序名单（`fixedIds`）写入当前数据集的浏览保存视图列表，并弹出确认提示与短暂已添加反馈。
+把所选错例和该次评估的 eligibleIds 取交集，按原顺序去重。提示中的 N 是实际保存数；浏览视图以 fixedIds 保存这些成员。
 
-Clicking "Add to Review Set (N)" deduplicates and intersects the target IDs against the run’s `eligibleIds`, persists an immutable `fixedIds` Browse view scoped to the current dataset/version/subset and run ID, and shows toast confirmation.
+Intersect selected errors with eligibleIds from the run and deduplicate in original order. N is the number saved. The Browse view stores those members as fixedIds.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-当目标错例与可评价样本交集为空、当前账号无写视图权限或来源运行缺失有效成员时，按钮自动禁用并通过 `title` / `data-disabled-reason` 明确说明原因，绝不退回保存全量数据集。
+交集为空、来源缺成员证据或没有保存视图权限时，说明原因，不建名单。可以换一个有错例的切片，或向负责人申请权限。
 
-Automatically disables with an explicit reason (`title` and `data-disabled-reason`) when the eligible intersection is empty or permissions are missing—never falling back to saving the entire dataset.
+Explain an empty intersection, absent source membership or missing view permission without creating a list. Choose a slice with errors or request access as applicable.
 
 **关键数据与接口契约 / Data & Contract**
 
-生成的待复核集合完整记录来源 `eval_run_id`、固定 `fixedIds` 列表、目标版本与子集元数据，后续下钻、送标或对比均严格锁定该静态名单而不随草稿新增行漂移。
+记录来源 eval_run_id、数据集、版本和子集，下次从名单可回到原报告。同一样本出现在多个错误类别中也只保存一个 ID。
 
-Persists source `eval_run_id`, pinned `fixedIds`, version, and subset metadata so downstream review or labeling export never drifts as the draft evolves.
+Store the originating eval_run_id, dataset, version and subset so the list can reopen its report. Save a sample only once even when it belongs to multiple error categories.
 
 **关联需求 / Related requirements**
 
@@ -20387,9 +20387,9 @@ Persists source `eval_run_id`, pinned `fixedIds`, version, and subset metadata s
 
 **用户故事 / User Story**
 
-2D / 3D 目标检测评估只看 mAP 数值难以判断模型究竟是漏检严重、定位偏框还是把相邻类别混为一谈。错误归因分布条把全部检测误差拆成 5 个互不重叠的桶，让算法工程师一眼找到最该优化的短板并点击下钻看错图。
+审核员从检测报告打开漏检或误检记录。二维框按 IoU 和置信度判断匹配，三维框按同类目标中心距匹配；两种台账都能回到出错样本。
 
-Aggregate mAP alone cannot tell whether a detector suffers from misses, localization drift, or class confusion. The error ledger partitions all detection mistakes into five mutually exclusive buckets so engineers can pinpoint and inspect the dominant failure mode.
+Open a missed or false detection from its report. For 2D boxes use IoU and confidence at the operating point; for 3D match same-class centers by distance. Both ledgers link back to the affected sample.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -20399,20 +20399,20 @@ Partitions detection errors mutually exclusively into Missed (`missed`), Class C
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-点击任意非零堆叠段或分类胶囊，立即按该类别去重后的样本 ID 下钻至数据浏览；右上角同步提供「排查全部错例 (N)」与「加入待复核集合 (N)」。当全部 5 类错误均为 0 时展示干净无错态，绝不虚造占位条。
+点击一种错误可在浏览页查看该类的去重样本；也可以打开全部错例，或保存待复核名单。五类都为零时显示无错例，不提供空名单下钻。
 
-Clicking any non-zero segment or pill drills into Browse with that category’s deduplicated sample IDs, alongside "Inspect Errors (N)" and "Add to Review Set (N)" actions. When total errors equal zero, renders a clean zero-error state without synthetic bars.
+Select an error category to inspect distinct affected samples in Browse, open all errors or save a review list. With all five counts at zero, show no errors and disable the empty drill-down.
 
 **关键数据与接口契约 / Data & Contract**
 
-5 类错误归因严格取自本次评估冻结快照与固定 IoU / 置信度阈值的逐框匹配台账，确保同一预测框或真值框只计入唯一归因桶，分母与总数严格可加和。
+保存这次匹配使用的阈值、样本 ID 和真值与预测的引用。回查二维记录沿用原 IoU 和置信度，三维记录沿用中心距阈值；换阈值另做评估。
 
-Computed directly from the frozen evaluation run’s per-box matching ledger under pinned IoU and confidence thresholds, guaranteeing non-overlapping attribution counts.
+Save sample IDs, reference and prediction links, and matching settings. Reopen 2D records at the original IoU and confidence and 3D records at the original center-distance cutoff. Evaluate again to change thresholds.
 
 **关联需求 / Related requirements**
 
 - EVL-REPORT-01 · 查看不可变模型评估诊断报告 / Inspect Immutable Model Evaluation Report [上游数据 / Data source]：归因台账直接来自当前冻结评估报告的逐框匹配证据。 / Attribution ledger derives from the active frozen evaluation report’s per-box matches.
-- EVL-REVIEWSET-01 · 将评估错例一键加入待复核集合 / Add evaluation error items to a Browse review set [触发目标 / Opens]：一键将归因错例固定为待复核集合供数据浏览复查。 / Saves attributed error samples as a persistent Browse review set.
+- EVL-REVIEWSET-01 · 把评估错例加入待复核集合 / Add evaluation error items to a Browse review set [触发目标 / Opens]：一键将归因错例固定为待复核集合供数据浏览复查。 / Saves attributed error samples as a persistent Browse review set.
 
 ### VWR-PREF-STAGE · 多候选偏好排序全幅对比工作台 / Multi-candidate preference ranking full-bleed comparison stage
 
@@ -20432,9 +20432,9 @@ Uses the unified full-bleed viewer shell with a collapsible right inspector. The
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-所有 `winner_id` 与 `ranking[]` 均严格校验归属绑定 `candidates` 列的合法 `candidate_id`；未运行正反序互换检测时不伪造一致性标签；若数据集启用「仅在线浏览 · 禁止导出」，自动禁用原始 JSON 复制并提示策略原因。
+改判获胜者、确认平局或标记待剔除都写入草稿复核记录；待剔除的样本仍在。winner_id 和 ranking[] 只能引用绑定 candidates 列中的候选。没做换序检查就不显示一致性结论；forbidExport 生效时不可复制原始 JSON。
 
-Validates all `winner_id` and `ranking[]` references against the bound `candidates` column; omits position-consistency tags when swap-order checks were not run; disables raw JSON copy with an explicit policy reason whenever `forbidExport` is enabled.
+Changing a winner, confirming a tie or flagging for exclusion saves a draft review; the flagged sample remains. Resolve winner_id and ranking[] only against the bound candidates. Omit consistency when no swap check ran. Disable raw JSON copy under forbidExport.
 
 **关键数据与接口契约 / Data & Contract**
 
@@ -20453,32 +20453,32 @@ Consumes typed `candidates` and `preference_ranking` columns bound via `target_f
 
 **用户故事 / User Story**
 
-当数据负责人、合规审计员或算法工程师准备把某个已发布版本（如 `V1.0`）交付给外部训练集群或客户验收前，需要在一屏内查清该版本究竟由哪几批导入构建、当前脱敏与导出合规状态如何、挂载了哪些模型预标注层，以及曾被导出或外训交付过几次。
+交付人从概览的发布版行打开溯源。四张卡依次列本版导入批次、预标注运行、隐私与导出检查，以及导出和训练清单记录。
 
-Before handing an immutable published release (e.g., `V1.0`) to an external training cluster or customer audit, data owners and compliance reviewers need one consolidated view of its ingestion batches, privacy/export compliance status, pre-labeling model provenance, and historical deliveries.
+Open Lineage on a release row in Overview. Four cards cover its import batches, pre-label runs, privacy and export checks, and recorded exports and training manifests.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-点击数据集概览右侧已发布版本行的「溯源 / Lineage」按钮，打开实底侧滑抽屉，按四段卡片结构完整展示。① 数据来源批次（批号、子集、来源文件、写入/跳过计数）；② 合规与质检快照（`forbidExport` 策略、PII 脱敏列或命中数、医疗 PHI 已验/未验例数及最近质检任务）；③ 预标注与模型溯源（运行号、模型、写回列与覆盖数）；④ 外训与导出交付记录（交付类型、目标与条数）。
+隐私卡分别列扫描、标记含个人信息条数和脱敏列。未找到本版 PII 扫描记录时显示未找到；已扫描、未检出才显示零命中。医疗影像列「来源声明已脱敏 / 未声明」，不据此给出独立核验结论。数据集导出策略与本次合规检查分行。
 
-Clicking "Lineage" on any published version row in Dataset Overview opens a solid-opaque drawer presenting four provenance cards: (1) Ingestion Batches (batch ID, subset, source filename, written/skipped counts); (2) Compliance & Quality Snapshot (`forbidExport`, PII redaction coverage, medical PHI verification counts, latest QA run); (3) Pre-labeling & Model Provenance (run ID, model, output column, coverage); and (4) External Training & Export Deliveries.
+List scan evidence, the count of samples flagged for PII and redacted columns separately. Distinguish no scan record for this version from a completed scan with no hits. For medical images count source-declared and undeclared cases without implying independent verification. Separate export policy from compliance findings.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-仅在不可变已发布版本行提供溯源入口；若某版本基于基准快照初始化且暂无增量导入、预标注或交付记录，对应卡片诚实展示空态说明，绝不编造虚假批次号、时间或脱敏通过证明。
+导入卡只列明确关联本版的批次，即使其他版有记录也不借用。第四张卡按交付实体合并重复日志，逐条显示状态、记录中的目标和条数；失败记录保留，记录数不是成功交付次数。
 
-Available on immutable published version rows. When a release has no incremental import batches, pre-labeling runs, or deliveries, each card states so honestly without fabricating batch IDs, timestamps, or compliance certificates.
+Only import batches explicitly linked to this version appear, even when another version has records. The fourth card merges duplicate events per delivery and shows its status, recorded destination and count. Failed records remain; the record count is not the number of successful deliveries.
 
 **关键数据与接口契约 / Data & Contract**
 
-由 `aggregateVersionLineage(d, version)` 实时聚合并只读呈现 `VER`、`IMP`、`PRED`、`EXP`、`ExternalTrainingHandoff` 与数据集合规策略快照，打开与关闭抽屉不触发任何写操作或审计污染。
+打开或关闭抽屉只读取选中版本的血缘。缺少批次、运行、目标或状态时保留缺失提示，不从相邻版本或操作时间推算。
 
-Read-only aggregation via `aggregateVersionLineage(d, version)` joining `VER`, `IMP`, `PRED`, `EXP`, `ExternalTrainingHandoff`, and dataset compliance flags without side effects.
+Opening and closing the drawer only reads lineage for the selected release. Leave missing batches, runs, destinations or states marked as such instead of inferring them from another version or event time.
 
 **关联需求 / Related requirements**
 
 - OVW-VER-01 · 切换数据集版本（草稿与历史发布快照） / Switch Active Dataset Version (Draft vs. Published Snapshots) [上游数据 / Data source]：挂载于数据集概览右侧的已发布版本列表行。 / Launched from published version rows in the Dataset Overview sidebar.
-- EXT-TRAIN-01 · 外部训练集群对接抽屉与版本防泄漏约束 / External training handoff drawer and release anti-leakage guard [口径联动 / Related behavior]：外训清单下载与交付记录自动汇入本抽屉第 4 卡供合规追溯。 / External training manifest downloads record into Card 4 for compliance traceability.
+- EXT-TRAIN-01 · 选择发布版并交付外训样本 / Choose a release and hand off training samples [口径联动 / Related behavior]：外训清单下载与交付记录自动汇入本抽屉第 4 卡供合规追溯。 / External training manifest downloads record into Card 4 for compliance traceability.
 - OVW-SHARE-05 · 分享时设置工作空间内阅读范围 / Set workspace readership scope when sharing [权限约束 / Access policy]：合规快照同步反映数据集「仅在线浏览 · 禁止导出」策略状态。 / Compliance snapshot mirrors the dataset’s online-only forbidExport policy.
 
 ### MC-SRC · 多模态多存储原件的逐文件版本校验与失权精准降级 / Per-File Version Verification & Granular Access Degradation Across Stores
@@ -20901,7 +20901,7 @@ Diagnostic evidence is strictly for review—**never auto-mutating test splits o
 **关联需求 / Related requirements**
 
 - R2-ALLOC-GROUP · 配置按同源字段分组防泄漏（同组不拆） / Configure Group-Aware Split Anti-Leakage (Keep Groups Together) [口径联动 / Related behavior]：在草稿数据划分阶段开启「同源不拆」可从源头防止同组样本跨划分。 / Enable group-aware split allocation in drafts to prevent cross-split leakage at the source.
-- EXT-TRAIN-01 · 外部训练集群对接抽屉与版本防泄漏约束 / External training handoff drawer and release anti-leakage guard [触发目标 / Opens]：在外部训练对接前核对发布快照并强制排除 test 评估集。 / Verify the published snapshot and exclude test splits in External Training Handoff.
+- EXT-TRAIN-01 · 选择发布版并交付外训样本 / Choose a release and hand off training samples [触发目标 / Opens]：在外部训练对接前核对发布快照并强制排除 test 评估集。 / Verify the published snapshot and exclude test splits in External Training Handoff.
 
 ## 本体管理（48）
 
@@ -21266,9 +21266,9 @@ After guidelines upgrade to v2, a labeling lead pins v2 as the default ontology 
 
 **交互与业务规则 / Interaction & Business Rules**
 
-在绑定管理中选定目标数据集、子集与已发布的本体版本并确认固定。固定后，该子集后续新建兼容任务默认带出该本体版本；历史已完成的运行回执与正在执行的作业继续锁定各自启动时的原本体版本快照。
+子集默认本体用于填写新任务。已有列若绑定了特定本体版本，仍读该版本；改默认项不会重写旧类别或历史结果。
 
-Selects the target dataset, subset, and published ontology version to pin. Subsequent compatible tasks default to the pinned version, while completed receipts and in-flight jobs retain the snapshot locked when they started.
+Use the subset default to prefill new tasks. A field with an existing ontology binding keeps its pinned version; a new default does not relabel old results.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -21352,9 +21352,9 @@ Before rolling out updated labeling guidelines, a lead runs pre-publish checks t
 
 **交互与业务规则 / Interaction & Business Rules**
 
-点击「检查并发布」首先打开只读发布检查预览：汇总展示本体数据类型、对象类别数、分类题数、关系数、相较上一版本的变更清单及逐项校验结果。此时尚未正式发版，用户点击返回仍可继续编辑同一份草稿；仅当全部阻断级校验通过且用户点击确认发布后，才正式生成新版本（如 `v2`）。
+「检查并发布」先预览类别、题目、关系和相对上一版的改动。返回继续编辑不生成版本。修正阻断项并确认发布后，才生成供任务绑定的新版本。
 
-Clicking Check and publish opens a read-only review summary showing data type, class/question/relation counts, diff against the prior release, and rule checks. Returning leaves the draft editable. Only after all blocking checks pass and the user confirms Release is an immutable version (e.g., v2) minted.
+Check and publish previews classes, questions, relations and changes since the previous release. Returning to edit creates no version. Resolve blocking issues and confirm publication to create a version tasks can bind.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -21735,9 +21735,9 @@ On JSON syntax errors (missing commas, unclosed quotes, trailing commas), the in
 Check the objects, classifications and relationships arrays and their fields. Identify errors by path or definition. A referenced definition must keep its ID and kind; archive it to retire it.
 
 
-校验通过只显示状态，不更新草稿或发布任何版本。可保留错误输入，修正后原地重查。
+检查通过只标出这份 JSON 可以保存，草稿修订和发布版本都不变。出错则保留原输入和错误位置，修正后可再次检查。
 
-A passing check reports status without updating the draft or publishing. Keep invalid input available for correction and recheck in place.
+A passing check marks the JSON as ready to save without changing the draft revision or any release. Retain invalid input and the error location for correction and recheck.
 
 **关联需求 / Related requirements**
 
@@ -21851,9 +21851,9 @@ Keep the form open for an empty or duplicate name. On success save modality and 
 Allow maintainers to retire a particular definition while preserving interpretation of historical annotations.
 
 
-确认时重新核对草稿及引用：有引用则归档，无引用才移除；不能借此修改已发布版本。
+确认时重新检查草稿和引用。已有引用的定义归档，未使用才移除；确认期间新增引用则停止移除并请刷新，不披露未授权数据集。发布版照常可读。
 
-Recheck draft editability and references on confirmation. Archive referenced definitions and remove only unreferenced ones, leaving published versions intact.
+Recheck the draft and references at confirmation. Archive used definitions and remove unused ones. If a reference was added, stop removal and request a refresh without naming inaccessible datasets. Releases remain readable.
 
 **关联需求 / Related requirements**
 
@@ -21871,9 +21871,9 @@ A multimodal dataset may hold both a road-object detection column and a weather 
 
 **交互与业务规则 / Interaction & Business Rules**
 
-绑定记录以 `(dataset_id, version_id, subset_id, field_name)` 为精确目标键，关联不可变的 `(ontology_id, ontology_version)`。绑定生效后，浏览画廊、样本查看器、标注回流校验和评估混淆矩阵均读取该列对应的类别表与颜色定义。
+核对类别前先选目标列，按该列绑定的已发布本体版本取类别表。两列即使都叫车辆，也要按各自绑定的 class_id 解读结果。
 
-Binds (dataset_id, version_id, subset_id, field_name) to an immutable (ontology_id, ontology_version). Browse gallery, sample viewers, return validation, and evaluation matrices read classes and colors per bound column.
+Select the target field before inspecting classes and load its bound published ontology. Two fields can both say vehicle while their class_id values belong to different bindings.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -21898,9 +21898,9 @@ When guidelines add a "Cyclist" class and a "rides" relation, a labeling lead up
 
 **交互与业务规则 / Interaction & Business Rules**
 
-可视化表单与 JSON 编辑器底层共享同一棵规范抽象语法树（AST）：在表单新增或修改任意定义会即时同步到 JSON 视图；在 JSON 视图编辑完成后切回表单前自动执行 Schema 校验，确保双向无损同步。所有修改仅作用于当前草稿，已发布的历史版本始终只读不可变。
+表单和 JSON 编辑同一份本体草稿。JSON 结构有错时标出位置，保留输入供修改；通过校验后再切回表单。已发布版本不随草稿编辑变化。
 
-Form and JSON modes share a single canonical AST: form edits immediately reflect in JSON, and switching from JSON back to Form runs schema validation to guarantee lossless round-tripping. All edits apply strictly to the draft while published versions stay immutable.
+The form and JSON editor share one ontology draft. Mark invalid JSON in place and preserve the input for correction before returning to the form. Editing the draft leaves releases unchanged.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -21910,9 +21910,9 @@ Enforces unique class IDs, geometry compatibility with the ontology’s data typ
 
 **关键数据与流转 / Data & Flow**
 
-草稿 AST 持久化包含稳定 `class_id`、`display_name`、`color`、`geometry_type`、`attributes[]`、`questions[]` 与 `relations[]`，为发布快照；预标注映射及评估混淆矩阵提供唯一稳定的定义标识。
+草稿保存类别的稳定 class_id 及名称、颜色和几何类型。属性、题目和关系随确认发布的版本保存；预标注映射和混淆矩阵引用这个版本的类别 ID。
 
-Persists stable class_id, display_name, color, geometry_type, attributes[], questions[], and relations[] in the draft AST, providing immutable keys for publishing, pre-labeling mapping, and evaluation metrics.
+The draft stores stable class_id values with names, colors and geometry. Publish attributes, questions and relations with the confirmed version. Pre-label mappings and confusion matrices refer to class IDs from that version.
 
 **关联需求 / Related requirements**
 
@@ -21924,14 +21924,14 @@ Persists stable class_id, display_name, color, geometry_type, attributes[], ques
 角色与权限 / Roles and permissions
 
 
-确认时复查本体管理权、草稿修订与定义 ID。按版本和 sourceFeatureId 或旧 featureId 查全部受保护引用，不能以可见列表为空判定未使用。
+确认时核对本体管理权、草稿修订和定义 ID，按版本及 sourceFeatureId 或旧 featureId 检查全部引用。使用者看不到某个数据集时，其引用仍参加检查。
 
-Recheck ontology management, draft revision and definition ID. Inspect protected references by version and sourceFeatureId or legacy featureId, even outside visible results.
+At confirmation check management access, draft revision and definition ID. Inspect references by version and sourceFeatureId or legacy featureId, including those in inaccessible datasets.
 
 
-未引用才移除。已使用只能切换归档状态，保留发布版与运行快照。并发新增引用时拒绝移除并提示刷新，不披露无权查看的数据集名。
+新增引用时停止移除并提示刷新，不显示未授权的数据集名称。已有引用可归档并保留历史结果解释，未使用的定义才可移除。
 
-Remove unused definitions only. Toggle archive status for referenced ones, preserving releases and runs. Reject concurrent references and request a refresh without disclosing hidden dataset names.
+Stop removal if a reference was added and request a refresh without identifying inaccessible datasets. Archive used definitions to preserve historical meaning; remove only unused definitions.
 
 **关联需求 / Related requirements**
 
@@ -22245,9 +22245,9 @@ If another administrator deleted or revoked the model after the catalog loaded, 
 
 **用户故事 / User Story**
 
-面对数十个视觉、语音与大语言模型时，算法工程师需要结合标准任务类型、服务提供方、接入形态、行业适配及启停状态快速缩小候选范围，并按需在卡片视图与列表视图之间切换对比。
+在模型目录按任务和启用状态缩小范围，再按服务商、行业或接入方式筛选。切换卡片与列表保留条件；没有结果时可逐项撤销筛选。
 
-When choosing among dozens of vision, speech, and language models, an ML engineer narrows candidates by standard task, provider, connection mode, industry, and status, switching freely between card and list views.
+Narrow the directory by task and enabled status, then by provider, industry or connection type. Switching cards and list keeps the filters. Remove a filter if no models match.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -22299,9 +22299,9 @@ Disabled or unverified connections remain editable by Owners so they can be repa
 
 **用户故事 / User Story**
 
-工程师在模型详情页试用完一个候选模型后，希望一键返回模型目录继续比较同一筛选条件下的其他候选模型，而不必重新勾选行业、任务和搜索词。
+从模型详情返回目录，保留行业、任务、搜索词和布局。若刚停用了模型，列表显示它现在的状态；当前筛选只看启用模型时，它不再出现在结果里。
 
-After trying one candidate model in details, an engineer returns to the catalog to compare the next candidate under the exact same task, industry, and search filters.
+Returning from details restores industry, task, search and layout. Show the model’s current state after disablement; an enabled-only filter omits it.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -22325,9 +22325,9 @@ If the user toggled availability or saved endpoint edits while inside model deta
 
 **用户故事 / User Story**
 
-工程师在模型详情页核对完端点地址、协议和能力标签后，希望一键切回「单条试用」标签页，直接用单条素材测试该模型的真实返回效果。
+在详情中切到「单条试用」，保留当前模型 ID 和修订。能读模型资料不代表能执行推理；发请求前另查执行权限与端点配置。
 
-After checking endpoint settings, protocols, and capabilities in model details, an engineer switches to the Playground tab to test the model with a single sample.
+Opening Single trial retains the current model ID and revision. Reading model details does not grant inference access; check run permission and endpoint configuration before sending a request.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -22637,9 +22637,9 @@ Before launching a batch pre-labeling job, an ML engineer or labeling lead runs 
 
 **交互与业务规则 / Interaction & Business Rules**
 
-试用台按模型声明的任务模态自动适配输入与结果展示：视觉检测/分割支持上传图片并叠加框/掩码及置信度过滤；语音转写（ASR）支持上传音频并按时间戳分段回听；文本生成与向量/重排支持输入单条文本或对比文本对。当该模型已配置有效端点与凭据时，点击“运行单条试用”向真实推理服务发起单次同步请求并展示实测输出与耗时；当模型尚未配置 API Key 或鉴权凭据时，允许用户一键加载内置示例直观体验输入输出格式，并在结果区清晰引导有管理权限的成员前往配置凭据以启用真实调用。每次修改输入素材、提示词、语种或阈值后立即清空上一次旧结果，防止新旧错配。
+试用页按任务接收图片、录音、文本或文本对。有可用端点和凭据时提交一次推理并显示响应；缺凭据只提供预设样例。要处理自己的素材，由空间 Owner 配置服务后再运行。
 
-The playground adapts inputs and output rendering to the model’s declared modality: vision detection/segmentation accepts an uploaded image and renders boxes, masks, and threshold filtering; ASR accepts audio and displays timestamped segments synced with playback; text and embedding/reranking models accept text inputs or pairs. When the model has valid endpoint credentials, clicking Run sends one live synchronous inference request and displays the real response and latency. When no API key is configured yet, users can load a built-in example to inspect the input/output contract while seeing a clear prompt guiding workspace Owners to configure credentials for live calls. Editing any input, prompt, language, or threshold immediately clears stale output.
+The trial accepts images, recordings, text or text pairs by task. With an available endpoint and credentials, run one inference and show its response. Without credentials only presets are available; a workspace Owner must configure the service before using custom input.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -22649,9 +22649,9 @@ Before execution, the backend verifies four gates: (1) the user holds workspace 
 
 **关键数据与流转 / Data & Flow**
 
-单条试用请求携带 workspace_id、model_id、model_revision、task_type、标准化输入载荷及本次推理参数，返回结果包含 request_id；execution_mode（live 或 credential_required_example）、latency_ms 及按统一信封解析后的结构化输出（objects / segments / text / similarity / score）。所有试用结果仅驻留当前会话视图用于核验，绝不写入任何数据集草稿、正式版本或计入批量任务统计。
+实测记录保存模型修订、参数、请求编号及实测耗时。预设结果标为 credential_required_example，不为用户输入填入请求编号或推算耗时。
 
-Each trial request carries workspace_id, model_id, model_revision, task_type, normalized input payload, and inference parameters, returning request_id, execution_mode (live or credential_required_example), latency_ms, and normalized envelope output (objects, segments, text, similarity, or score). Trial outputs stay strictly transient in the current session and never mutate any dataset draft, published version, or batch job ledger.
+A live trial records model revision, parameters, request ID and measured latency. Label a preset credential_required_example; do not assign a request ID or estimated latency to custom input without a live request.
 
 **关联需求 / Related requirements**
 
@@ -23531,9 +23531,9 @@ Public commercial APIs default to "Allow only public or de-identified datasets" 
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-当数据集包含未脱敏 PII 或未标记公开/已脱敏时，批量预标注与单条试用路由会强制拦截将其发送至开启外发限制的外部端点，并提示切换脱敏衍生列（`*_redacted`）或改用内网私有端点。若端点地址网段与所选部署区域冲突，同步展示「驻留信息待核对」警告。
+文本含 PII 时，外部商业模型默认读取 *_redacted。要发送原文，须有 pii:view_raw 并确认；端点只接收脱敏输入时不能改选原文。医疗影像缺来源脱敏声明时不能发给外部模型。空间启用严格不出域后，改用已放行的内网端点。
 
-Batch pre-labeling and trials block unredacted or non-public datasets from calling restricted external endpoints, prompting users to select redacted columns (*_redacted) or switch to a private endpoint. Address/region mismatches raise a "Check residency details" warning.
+For PII text, a commercial endpoint defaults to *_redacted. Raw input needs pii:view_raw and confirmation; a redacted-only endpoint rejects it. A medical image without a source de-identification declaration cannot go to an external model. Strict workspace residency requires an approved internal endpoint.
 
 **关联需求 / Related requirements**
 
@@ -23578,9 +23578,9 @@ Before saving a new external API connection, an Owner verifies that the API key 
 
 **交互与业务规则 / Interaction & Business Rules**
 
-点击「测试连接」先在前端与服务端执行字段合法性校验，通过后由服务端使用当前填写的凭据（或编辑态已存密文引用）向目标端点发起轻量握手探活请求（最小载荷与超时保护），验证鉴权通过、模型标识有效且响应结构符合选定协议驱动。验证通过后按钮切换为「✓ 已通过」并解锁保存按钮。
+先检查端点地址、协议和凭据配置。配置检查通过不代表模型已经响应；只有收到与本次配置对应的探测回执，才可报告鉴权及协议验证结果。
 
-Clicking Test connection validates form fields first, then instructs the backend to send a lightweight handshake probe with timeout protection using the supplied credential (or saved secret reference on edit) to verify authentication, model existence, and wire-protocol compatibility. Passing unlocks Save and flips the button to "✓ Verified."
+Check endpoint address, protocol and credential settings first. A valid configuration does not establish a model response. Report authentication and protocol outcomes only with a probe receipt for that configuration.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -23684,15 +23684,15 @@ If a stored draft conflicts with stricter current policies (such as a public API
 
 **用户故事 / User Story**
 
-空间负责人在完成端点配置与连通性测试后，正式将新模型接入当前工作空间或发布已有连接的修订版，使其立刻出现在模型广场与下游预标注选模列表中供团队使用。
+登记新端点后，可在当前空间的模型目录找到这条连接。下游任务能否选它，还取决于启用状态、任务能力和数据外发限制。
 
-Once configuration and connectivity probes pass, a workspace Owner commits the new model or updated revision so the team can immediately use it in Model Hub and batch pre-labeling.
+Registration adds the endpoint to this workspace’s catalog. Whether a job can select it also depends on its enabled state, supported task and egress rules.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-保存按钮在连通测试通过前保持禁用；点击确认后按钮进入「正在保存…」防抖态防止重复提交。新建连接成功时自动分配工作空间内唯一标识并默认置为已启用（`on=true`），关闭弹窗后直接跳转到新模型详情页并弹出成功提示；编辑已有连接时严格保留原连接 ID、历史关联引用及原有启停状态，仅递增配置修订号（`revision + 1`）。
+新建连接保存后取得模型 ID。修改已有连接沿用原 ID 并增加修订号，原先停用的仍停用。重复提交同次保存不多建一条模型。
 
-Save stays disabled until connectivity tests pass and enters a pending lock during submission to prevent duplicate writes. New connections receive a workspace-unique ID, default to enabled (on=true), and navigate straight to the new model’s detail view. Editing preserves the existing ID, references, and enabled state while incrementing revision.
+Saving a new connection assigns a model ID. Editing retains its ID and increments the revision. A disabled connection stays disabled. Resubmitting the same save must not create a second model.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -23756,9 +23756,9 @@ Ahead of GPU maintenance or to stop unexpected external API spend, a workspace O
 
 **交互与业务规则 / Interaction & Business Rules**
 
-模型详情页顶栏提供启停开关：从「已停用」切为「已启用」即时生效；从「已启用」切为「已停用」时必须弹出二次确认弹窗，明确告知影响范围——“新任务将不能选择此模型；已排队或运行中的任务按提交时快照继续；已有输出完整保留”。停用后该模型立即从新建批量预标注选模列表移除，但在模型目录仍保留查看入口并加注「已停用」标识。
+停用前确认影响：新作业不能再选此模型，已排队或运行中的作业继续使用提交时固定的修订，既有结果仍可查。重新启用后按当前权限和任务能力恢复可选。
 
-The detail header provides an availability switch: enabling takes effect immediately, while disabling opens a confirmation dialog stating that new jobs cannot select the model, queued/running jobs continue on their submission snapshot, and existing outputs are retained. Disabled models disappear immediately from pre-labeling pickers while remaining inspectable in the catalog.
+Confirm before disabling: new jobs lose the candidate, queued or running jobs continue with their pinned revision, and earlier results remain readable. Re-enabling restores selection subject to access and task compatibility.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -23951,9 +23951,9 @@ Automatically derives a three-state residency classification from endpoint netwo
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-当出现内网地址搭配公网云区域、或公网地址搭配 On-Prem VPC 等矛盾配置时，强制标示「驻留信息待核对」并阻止在严格不出域模式下自动放行；实际网络路由合规另由基础设施与审计日志留痕核验。
+注册地址与声明区域不符时标为「驻留信息待核对」，严格不出域的空间不能选它运行。注册资料只能说明申报位置；实际网络路线要查部署和审计记录。
 
-Conflicting combinations (e.g., private IP with a public cloud region, or public domain with On-Prem VPC) force "Check residency details" and block automatic admission under strict no-egress mode.
+Flag a mismatch between address and declared region as residency pending. A strict workspace cannot run this endpoint. Registration records a declaration; deployment and audit records establish the route used.
 
 **关联需求 / Related requirements**
 
@@ -24212,9 +24212,9 @@ Limit creation to connection managers and preselect the current repository, data
 
 **用户故事 / User Story**
 
-要可靠复现一次多步交互式 Agent 评测回合，光有数据源或纯推理模型远远不够，还必须精确知道“哪个版本的执行代理在哪个版本的评测环境中按什么访问边界运行”。评测负责人在此统一盘点可配对的环境与代理资产。
+交互评估需要知道代理和环境各是哪一版。先分别登记固定版本，再看是否有该组合的验证记录；仅保存登记不能说明这个组合已经能运行。
 
-Reproducing an interactive agent evaluation requires knowing the exact paired agent version, environment version, and network/tool boundaries—not just a dataset or LLM endpoint.
+Interactive evaluation needs the exact agent and environment versions. Register each and look up a verification receipt for the pair. Registration alone does not establish a runnable combination.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -24392,9 +24392,9 @@ Once saved, platform listing, reading, and cached previews for that prefix cease
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-一条连接至少须保留 1 条有效授权位置（若需撤销最后一条，请改用「停用」或「删除连接」流程并走引用计数检查）；保存前服务端检查是否存在正依赖该前缀的活跃导入或导出作业，存在时给出受影响警告或按策略阻断。
+保存前检查仍在使用该前缀的作业，列出可见的影响范围。撤权后不再签发新地址，已签发的短期地址可能在到期前继续有效。连接须保留一个有效位置；要移除最后一个，先检查引用后停用或删除连接。
 
-A connection must keep at least one authorized location (to revoke the last one, use Disable or Delete Connection with reference-count protection). Before saving, the server checks active imports/exports referencing the prefix and warns or blocks accordingly.
+Check jobs using the prefix before saving and show visible impact. Revocation stops new signatures; issued short-lived addresses may work until expiry. A connection needs one valid location. Check references before disabling or deleting its last location.
 
 **关联需求 / Related requirements**
 
@@ -24678,9 +24678,9 @@ After entering host, credentials, and scope for a SQL warehouse, Hugging Face re
 
 **交互与业务规则 / Interaction & Business Rules**
 
-点击「验证连接」由服务端使用所填凭据（或编辑态原密文引用）执行最小只读探活（对象存储执行 `ListObjectsV2/HeadBucket` 限时探针、SQL 执行只读元数据与白名单表校验、仓库执行元数据握手），并返回验证结果、延迟及通过回执以解锁保存按钮。
+检查结果跟随本次位置和操作。能列出前缀不代表能读已知对象；登记 SQL 来源时也要区分能查看表结构与能读取获准行。只有实际请求有回执才显示对应能力已验证。
 
-Clicking Verify triggers a minimal read-only backend probe (e.g., ListObjectsV2/HeadBucket for object storage, read-only schema check for SQL, metadata handshake for repos) and unlocks Save upon receiving a passing receipt.
+Record what was checked at which location. Listing a prefix does not prove a known object is readable. For SQL distinguish inspecting metadata from reading permitted rows. Mark an ability verified only after its request returns evidence.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -24704,9 +24704,9 @@ When a collection team ingests weekly batches from the same SQL warehouse or pri
 
 **交互与业务规则 / Interaction & Business Rules**
 
-点击「保存连接」将经过连通性验证的数据源配置与授权范围写入工作空间连接表，使其立即可供导入向导选用。保存连接本身只登记访问能力，绝不自动扫描全库、读取或导入任何业务数据，也不会改动历史已提交任务所锁定的旧连接快照。
+保存登记后，有该位置授权的数据集可在导入时选这条连接。登记本身不读业务行、不启动导入；旧任务继续使用提交时的连接修订。
 
-Saving persists the verified data source config and scope to the workspace connection registry for immediate use in import flows. Saving never auto-reads or imports data and never mutates connection snapshots pinned by past jobs.
+After registration, datasets granted the location can select the connection in Import. Saving does not fetch business rows or start a job. Existing jobs retain the connection revision they were submitted with.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -24967,9 +24967,9 @@ Before saving a custom inference service in Integrations, an administrator runs 
 
 **交互与业务规则 / Interaction & Business Rules**
 
-点击「验证推理连接」由服务端发起受超时与 SSRF 防护约束的握手探针，核验 HTTPS/TLS（含自定义 CA）、鉴权头、模型标识及最小协议响应；验证通过后记录带时间戳与配置指纹的回执并解锁保存按钮。
+核对 HTTPS、鉴权、模型标识和协议。真实探测的回执记录配置指纹和时间；只做过表单检查时，仍显示远端连接待验证。
 
-Clicking Verify sends a timeout-guarded, SSRF-protected backend probe checking TLS (including custom CA), auth headers, model ID, and minimal wire response—unlocking Save with a config-bound verification receipt.
+Check HTTPS, authorization, model identity and protocol. A live probe receipt carries its configuration fingerprint and time. Form validation alone leaves remote connectivity unverified.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -24987,9 +24987,9 @@ Network errors, TLS failures, 401/403 auth errors, 404 unknown model, egress vio
 
 **用户故事 / User Story**
 
-标注团队配任务时发现缺了一个刚部署好的私有服务，管理员在集成管理完成登记并校验通过后保存该连接，使其立即出现在模型广场与批量预标注的可选服务列表中。
+保存模型服务后，用连接 ID 在模型目录查找。编辑配置不会恢复被停用的端点；创建新任务时只列已启用且能力匹配的修订。
 
-When a newly deployed inference service is missing during task setup, an administrator verifies and saves it in Integrations so it immediately becomes selectable across Model Hub and Batch Pre-labeling.
+Find a saved model service by connection ID in the catalog. Editing its configuration does not reactivate a disabled endpoint. New jobs list enabled compatible revisions only.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -25366,9 +25366,9 @@ Offer disable or enable according to the stored state. First show the impact; op
 New files must stay in a specified region. The administrator checks workspace buckets for status and capacity before opening a directory in that region.
 
 
-切换到桶清单，按当前可见范围展示；仅浏览此页不设置数据集默认桶，也不开始上传。
+旧存储入口转到当前空间的对象存储连接清单。能看到的位置按授权列出；浏览连接不会绑定默认桶，也不会提交上传。
 
-Open the bucket directory within current visibility grants. Browsing does not bind a dataset or initiate an upload.
+The old storage entry leads to object storage connections in the current workspace. List authorized locations; browsing does not bind a default bucket or submit an upload.
 
 **关联需求 / Related requirements**
 
@@ -25796,14 +25796,14 @@ Read the inspected object by identity. If its bytes are unavailable, report fail
 Usage defaults to a full bucket when one exists; a bucket-detail action starts with that bucket. Identify the requested bucket and a finite positive increment in TB.
 
 
-提交只生成等待审批的本地申请，不能把申请量当作已经生效的配额。tars-media-sg 满额后申请增加 1 TB，提交前后仍应是 0.8/0.8 TB，历史文件仍可查看。冻结原型不证明有生产审批、自动扩容或任务自动恢复。
+申请未获批准时保留原因和原配额，例如 0.8/0.8 TB；已有文件仍可读。提交申请不自动扩容，也不自动恢复因容量不足而停止的作业。
 
-Submission records a local request awaiting approval; it does not increase the quota. Requesting 1 TB for the full tars-media-sg should leave 0.8/0.8 TB unchanged and prior files readable. The prototype does not establish production approval, automatic expansion or automatic task resumption.
+If a request is declined, keep the reason and quota, for example 0.8/0.8 TB. Existing files remain readable. Submission alone neither raises the limit nor restarts stopped jobs.
 
 
-以申请号核对状态；拒批应保留理由，配额与旧文件不动。当前本地申请不等于真实审批结果。
+按申请号查看审批状态。被拒时显示原因，配额与原文件保持不变；只有批准并实际调整后才显示新的容量上限。
 
-Look up status by request ID. Rejection should preserve its reason without changing quota or old files; a local request is not a real approval decision.
+Look up the decision by request ID. A rejection gives its reason and leaves the quota and existing files unchanged. Show a new limit only after approval and the quota update.
 
 **关联需求 / Related requirements**
 
@@ -25899,9 +25899,9 @@ Deploy the new version and verify a successful exchange before the old version e
 Disabling is reversible. An expired grant needs a valid new end date and a status check. Revocation is final; show the affected application before confirmation. A valid token cannot bypass a removed dataset or operation. Restoring access never replays failed requests. Completed jobs and activity remain visible to authorized readers.
 
 
-下载时新签地址必须重新校验。已签发的对象存储地址在自身到期前可能继续有效，除非来源另行作废。撤权不承诺撤回已发 URL 或已下载的文件；需缩短地址有效期，严格场景使用可逐次鉴权的下载代理。
+撤回访问权后，新的下载地址不再签发。旧的短期地址可能继续有效到到期，除非存储方提前作废；已经下载的副本也不会被收回。需要每次检查授权时，经下载代理提供文件。
 
-Reauthorize each new download-link request. An already issued storage URL may work until its own expiry unless the storage service invalidates it. Revoking a grant cannot recall downloaded copies. Limit link lifetime, or serve downloads through a gateway that authorizes each read when immediate cutoff is required.
+Revocation stops issuance of new download URLs. A previously signed URL may work until expiry unless the storage provider invalidates it. Downloaded copies remain. Use an access-checking download proxy where each read must be authorized.
 
 **关联需求 / Related requirements**
 
@@ -25925,9 +25925,9 @@ Validates protocol compatibility, confirms the agent’s required tools fall wit
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-任一方版本号变更、权限边界收窄或接口协议不匹配均立即失效旧配对回执，阻断使用未验证组合发起交互式评测，并逐条指出不兼容的工具或协议差异。
+换代理版本、换环境版本或收窄权限后，原配对回执不再适用。重新核对工具和协议；缺少有效回执时保持未启用，并列出不匹配项。
 
-Any version bump, narrowed boundary, or schema mismatch invalidates prior pairing receipts and lists the exact incompatible tools or protocol differences.
+Changing either version or narrowing grants invalidates the pair receipt. Recheck tools and protocol. Keep the pair disabled and list mismatches until verification succeeds.
 
 **关联需求 / Related requirements**
 
@@ -26240,9 +26240,9 @@ Exclude the secret from stored assets, fingerprints, logs and trial outputs; dis
 Register an environment or agent for follow-up checks without admitting an unverified endpoint to runnable candidates.
 
 
-校验管理权限、资产类型、名称和版本，保存非敏感配置及兼容性结果，状态保持未启用。保存失败保留表单，成功后显示接入草稿。
+有管理权的成员填写资产类型、名称和版本，保存后得到未启用草稿。环境与代理都需固定版本；这次保存只登记配置，配对验证另外记录。保存失败保留输入。
 
-Validate management permission, kind, name and version. Save nonsensitive configuration and compatibility results with activation disabled. Preserve edits on failure and show the draft on success.
+An authorized manager enters kind, name and version and saves a disabled draft. Pin both environment and agent versions; this save registers configuration, with pair verification recorded separately. Keep edits if saving fails.
 
 **关联需求 / Related requirements**
 
@@ -26260,15 +26260,15 @@ Before retiring an old bucket connection, an administrator must verify whether a
 
 **交互与业务规则 / Interaction & Business Rules**
 
-点击删除连接时，弹出引用核查确认窗：列出受该连接影响的活跃数据集数、在途导入/导出任务数以及运行中预标注/评估任务数；当活跃引用数为 0 且管理员输入确认后执行删除；存在任意活跃引用时，清晰列出全部依赖对象链接并禁止直接硬删，引导先停用连接或完成迁移/结项。
+删除连接前显示受影响的数据集和在途任务数量。有活跃引用时保留连接，能看的依赖可打开；无权对象不显示名称。迁移或结束引用后，再由 Owner 确认删除。
 
-Deletion opens a dependency review listing active in-place dataset bindings, unfinished imports/exports, and running pre-labeling/evaluation jobs. Zero references permit confirmed deletion; any active reference blocks hard deletion and lists exact dependents so the admin can suspend or migrate first.
+Show affected dataset and in-flight job counts before deletion. Keep the connection while an active reference exists. Link only visible dependencies and omit inaccessible names. An Owner can confirm after migration or completion.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-服务端在数据库事务锁内实时统计全部活跃引用（不仅依赖前端打开弹窗时的旧快照），防止检查与确认删除之间恰好有新导入任务绑定该桶造成并发竞态；仅空间 Owner 可执行删除。
+服务端在确认删除时重新查引用。若开窗后又有任务使用该连接，取消本次删除并刷新影响范围。
 
-Backend re-counts all active references inside a database transaction at delete time (not relying on stale UI counts) to eliminate TOCTOU race conditions. Owner-only.
+Recheck references when deletion is confirmed. If a new job attached while the dialog was open, cancel deletion and refresh the impact list.
 
 **关键数据与流转 / Data & Flow**
 
@@ -26294,9 +26294,9 @@ When a teammate opens an old #storage bookmark after storage was consolidated in
 
 **交互与业务规则 / Interaction & Business Rules**
 
-访问历史 `#storage` 路由时自动重定向至当前工作空间的「集成管理 → 数据源」并聚焦对象存储连接目录；原旧版全桶文件树浏览器已正式下线不再恢复，避免与数据集资产视图职责重叠。
+旧 #storage 链接打开当前空间的「集成管理 → 数据源」，定位对象存储连接。到数据集内的浏览页查看样本；授权位置的读取与写入能力在连接详情分别核对。
 
-Automatically redirects legacy #storage URLs to Integrations → Data Sources focused on object-storage connections, without restoring the retired raw bucket file-tree browser.
+The old #storage link opens object storage connections under Integrations → Data sources in the current workspace. Browse samples inside the dataset. Check read and write access separately for each location in connection details.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -26328,9 +26328,9 @@ Collects connection name, provider, endpoint URL, bucket, region, authorized pre
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-后端强校验四项安全铁律：① 拦截内网元数据 IP（如 `169.254.169.254`）、回环地址与未授权私网段的 SSRF 攻击；② 私有部署开启严格数据不出域时阻断公有云公网桶端点；③ 强制 TLS 校验（私有 MinIO/Ceph 支持自定义 CA）；④ 密钥写入加密密钥库永不回显。
+保存对象存储前检查目标地址和 TLS 证书，私有服务可配置 CA。元数据地址、回环地址和未获授权的私网位置不可用。严格不出域的空间也不能选公网桶。凭据保存在密钥库，详情只显示引用。
 
-Backend enforces four security gates: (1) SSRF protection blocking metadata IPs (169.254.169.254), loopback, and disallowed private ranges; (2) strict on-prem no-egress blocking public cloud endpoints; (3) TLS validation with optional custom CA for MinIO/Ceph; (4) vaulted write-only secrets.
+Check the address and TLS certificate before saving; a private service may use a custom CA. Reject metadata, loopback and unauthorized private destinations. Strict workspaces also reject public-network buckets. Store secrets in the vault and display only a reference.
 
 **关键数据与流转 / Data & Flow**
 
@@ -26348,14 +26348,14 @@ Commits connection_id, provider, bucket, authorized_prefixes[], access_mode, cre
 入口动作 / Entry action
 
 
-固定连接修订及授权位置，分别验证已知对象读取与获准的前缀列举。只读测试不写入或删除。
+按连接修订和位置分别检查已知对象读取、前缀列举和写后读回。只读检查不写对象；可列举目录不说明其中一个已知文件可读。
 
-Pin connection revision and location. Check known-object reads and authorized prefix listing separately. Read-only tests never write or delete.
+Check known-object reads, prefix listing and write-readback per connection revision and location. A read-only test does not write. A successful listing does not prove a known file is readable.
 
 
-分别记录回执。对象不存在时更换测试样本，不据此判定整个位置不可读。
+每项能力单列回执。已知对象不存在时换一个样本重试，保留其他已验证能力；没有写后读回记录时不承诺可交付到该处。
 
-Keep separate receipts. Replace a missing test object instead of declaring the entire location unreadable.
+Record each capability separately. Replace a missing test object and retain other successful checks. Do not claim delivery capability without write-readback evidence.
 
 **关联需求 / Related requirements**
 
@@ -26371,14 +26371,14 @@ Keep separate receipts. Replace a missing test object instead of declaring the e
 List visible connections by ID in the workspace. Connection count is not bucket count. Resolve read and write grants by location.
 
 
-范围按空间隔离；本地仅核对授权登记，未发起远程探测。
+只列当前空间的授权位置。核对登记范围不会发起远端请求，读写能力以各位置的实际回执为准。
 
-Scope is workspace-specific. Local review checks registration without probing remote services.
+List granted locations in this workspace. Reviewing registration sends no remote request; check actual receipts for the location’s capabilities.
 
 **关联需求 / Related requirements**
 
 - STG-ADD-01 · 新增对象存储连接与服务端 SSRF / 不出域校验 / Create Object Storage Connection with SSRF & Egress Guards [触发目标 / Opens]：由此发起新增对象存储连接 / Entry to connect a new storage bucket
-- STG-TEST-01 · 核对已登记的对象存储范围 / Review registered storage grants [触发目标 / Opens]：核对位置能力。 / Review location capabilities.
+- STG-TEST-01 · 核对已登记的对象存储范围 / Review registered storage grants [触发目标 / Opens]：查看位置能力回执。 / Inspect location capability receipts.
 
 ### STG-COL-NAME · 存储连接名称与读写能力标识列 / Storage Connection Name & Read/Write Capability Column
 
@@ -26722,21 +26722,21 @@ Recheck export rights and source readability before streaming bytes; if an archi
 
 **用户故事 / User Story**
 
-昨晚推送给客户云桶的导出包因对方桶临时限流失败了；今天早上同事已经往草稿里又补录了 300 张新图，但客户等的是昨晚承诺的那一批固定名单。交付人点击重试时，必须 100% 按昨晚原版本、原修订和原样本顺序重建，绝不能偷偷换发今天的最新草稿。
+昨晚导出失败后，草稿又添了 300 张照片。重试交付仍用昨晚记录的版本、修订和有序 ID；找不回原名单时停止，提示从来源重新导出。
 
-When last night’s bucket export failed due to transient throttling and teammates added 300 images to the draft this morning, retrying the export must rebuild the exact promised batch—never silently substituting today’s latest draft.
+If the draft gained 300 photos after last night’s failed export, retry uses last night’s version, revision and ordered IDs. If the roster cannot be recovered, stop and offer a new export from the source.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-仅对状态为「失败」的导出记录开放「重试导出」按钮。点击后服务端新建一次独立尝试（保留原失败记录链路），严格按原记录冻结的 `dataset_id`、`version`、`revision`、有序样本 ID 名单与导出参数重新打包并投递。
+重新打包从原快照读取成员和导出参数，新尝试关联原失败记录。目标存储只缺部分对象时先核验已写入对象，只补缺失项；摘要冲突时保留原文件供核对。
 
-Enabled only on failed exports. Creates a new retry attempt linked to the original failure, rebuilding strictly from the frozen dataset_id, version, revision, ordered sample IDs, and export settings.
+A rebuild reads members and settings from the original snapshot and links the new attempt to the failed one. For a partially written destination, verify existing objects and write only missing ones. Keep files with conflicting digests for inspection.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-重建前强制核验 `rowsSha256` 摘要与原快照完整性：若原冻结快照已被清理、目标版本已不可读、摘要不符或用户导出权限已被撤销，立即报错中止并清晰告知原因，绝不静默降级为导出当前草稿。
+重建前核对 rowsSha256、冻结快照和当前导出权。快照缺失、摘要不同、来源不可读或权限收回时，停止这次尝试并指出原因。需要当前草稿的数据时请另建导出。
 
-Verifies rowsSha256 and snapshot integrity prior to rebuilding. Missing or purged snapshots, digest mismatches, or revoked permissions abort retry with an explicit error—never falling back to the current draft.
+Before rebuilding check rowsSha256, the frozen snapshot and current export access. Stop and identify a missing snapshot, mismatched digest, unreadable source or revoked grant. Create a separate export for current draft data.
 
 **关键数据与流转 / Data & Flow**
 
@@ -26859,14 +26859,14 @@ If any media read or serialization check fails mid-pack, the export job fails cl
 表单配置 / Form field
 
 
-明确选择勾选、当前命中或整个子集。统计下钻 183 条，翻页仍交接相同 183 个 ID。
+从勾选、当前命中或整个子集选择交付范围。钻取的 183 条按原 ID 交接，翻页不缩小名单。
 
-Choose picks, current matches or the entire subset explicitly. Paging through 183 drill-down rows preserves all 183 IDs.
+Select picks, current matches or the subset. A drill-down of 183 items keeps all 183 IDs across pages.
 
 
-按 DATA-IDENTITY 冻结版本和名单。成员缺失则返回来源重选，不能缩小后静默提交。 全格式 PHI 门禁覆盖 JSONL、CSV、Parquet、COCO、SFT、DPO、MOT 与医疗专包。任意医疗样本缺少有效布尔脱敏声明（phiDeidentified !== true）时均强制阻断导出。导出权限统一读取单一策略源 forbidExport。
+按 DATA-IDENTITY 固定版本与成员；找不齐成员时回来源重选。医疗影像不论交付格式，都要有来源脱敏声明。缺声明或 forbidExport 生效时不生成交付包。
 
-Freeze version and members per DATA-IDENTITY. Missing IDs require reselection, never silent truncation. Full-format PHI gating spans JSONL, CSV, Parquet, COCO, SFT, DPO, MOT, and medical packages; any row lacking boolean phiDeidentified === true blocks export. Permissions share a single forbidExport source.
+Pin version and members per DATA-IDENTITY. Return to the source if IDs are missing. Every medical export format needs the source de-identification declaration. A missing declaration or forbidExport blocks packaging.
 
 **关联需求 / Related requirements**
 
@@ -26941,14 +26941,14 @@ Inspect label_field in the manifest. If the field or its media relationship is u
 表单配置 / Form field
 
 
-外发精标时随包附 handoff.json 和 return-template.jsonl。用模板原有的 item_id、handoff_id 和 target_field 填写 boxes。
+外发精标附 handoff.json 和 return-template.jsonl。用模板中的 item_id、handoff_id 和 target_field 填写 boxes，回件不完整或批次不符时不写入。
 
-External labeling packages include handoff.json and return-template.jsonl. Keep item_id, handoff_id and target_field when supplying boxes.
+External labeling includes handoff.json and return-template.jsonl. Supply boxes using the original item_id, handoff_id and target_field. Reject incomplete or mismatched returns.
 
 
-普通导出按所选格式处理原件。回件缺失或批次不一致时不要写入。 多候选偏好与视频轨迹导出存在多列时必须显式选定源列，禁止静默取第一列。DPO 导出支持过滤正反序不一致（position_consistent === false）样本并准确计入跳过条数。
+普通导出按格式处理媒体。多列偏好排序或视频轨迹须选定源列；DPO 可排除 position_consistent === false 的成员，回执另列跳过数。
 
-Ordinary exports follow the selected media format. Do not write incomplete or mismatched returns. DPO and MOT exports require explicit source-column selection when multiple columns exist without silent first-column fallback; DPO supports excluding position_consistent === false rows with exact skip counts.
+Use the selected format for ordinary media exports. Choose a source when several ranking or track columns qualify. DPO can exclude position_consistent === false; record that skip count separately.
 
 **关联需求 / Related requirements**
 
@@ -27246,16 +27246,16 @@ Pin a published support release and its zh subset. Export CSV or JSONL data, man
 After the job succeeds, choose View export package. Exports shows only the original JSONL or CSV archive for that job. Check the job ID, scope and count before downloading. If no single accessible package matches, check the job ID or permissions, or return to all files. Viewing the record never starts another export. Downloads still require current authorization.
 
 
-取单个原文件是另一请求，必须单独具有下载原始资源权限，并满足来源读取限制。能下载清单包不代表能拿原件；道路采集只有导入授权，连清单也不能导出。 所有导出入口与接口统一读取单一策略源 forbidExport。空间禁用导出或角色为只读 Viewer 时前端禁选并提示原因，服务端同步返回 403 防止绕过。
+Viewer 可导出有权读取的发布版，前提是获授导出权且 forbidExport 未开启。所有导出入口与接口检查同一策略，拒绝时返回 403。下载单个原件另查原件下载权及来源读取限制；只有导入授权的道路项目不能导出清单。
 
-Retrieving an original is a separate request requiring raw-download permission and source read access. Downloading the manifest archive grants no access to originals. Road collection has only import and cannot export even the manifest. All export controls and endpoints evaluate one forbidExport source; disabled workspace policy or Viewer role grays out UI controls and returns 403 on the server.
+Viewers may export a readable release with an export grant when forbidExport is off. All export controls and endpoints check the same policy; denial returns 403. Downloading an original separately needs raw-download and source access. An import-only road project cannot export a manifest.
 
 **关联需求 / Related requirements**
 
 - EXP-FILE-01 · 下载就绪文件 / Download a ready file [口径联动 / Related behavior]：从文件与导出下载原包。 / Download the original package from Exports.
 - ACC-REVOKE · 权限刚收回，哪些请求会被拒绝？ / What happens immediately after access is removed? [口径联动 / Related behavior]：签发地址时再次检查。 / Recheck at link issuance.
 
-### HX-DELIVERY-02 · 核对授权根，写入并读回测试对象 / Check the authorized root, write and verify test objects
+### HX-DELIVERY-02 · 核对交付位置与写后读回权限 / Verify the delivery location and write-readback access
 
 表单配置 / Form field
 
@@ -27330,9 +27330,9 @@ Full Candidate Ranking JSONL retains prompt, optional prompt_image, candidates[]
 
 **权限、脱敏与清单留痕 / Permissions, Redaction & Manifest Provenance**
 
-导出遵循数据集只读/禁导权限门禁与可选文本 PII 脱敏，并自动附带 manifest.json 与 dataset_card.md。 存在多个 preference_ranking 列时强制显式选择源列。支持勾选排除 position_consistent === false 样本并与平局跳过数分项统计。
+有多个 preference_ranking 列时先选来源。可勾选排除 position_consistent === false 的成员；这类和跳过的平局分别计数。核对导出权限与 forbidExport 后，按所选文本脱敏设置生成文件，并附 manifest.json 和 dataset_card.md。
 
-Honors dataset export permissions and optional text PII redaction while bundling manifest.json and dataset_card.md. Multiple preference_ranking columns require explicit selection; supports excluding position_consistent === false rows with separate skip counters alongside ties.
+Select a source when several preference_ranking columns exist. Optionally exclude position_consistent === false and count those skips separately from ties. Check export rights and forbidExport, apply the selected text masking, and include manifest.json and dataset_card.md.
 
 **关联需求 / Related requirements**
 
@@ -27396,9 +27396,9 @@ Temporal JSONL exports one record per event window with item_id, video_path, sta
 
 **原视频零拷贝引用与版本范围锁 / Zero-Copy Video References & Version Scope Lock**
 
-所有导出均保留原视频零拷贝路径引用，受当前版本快照与范围锁约束并在 manifest.json 记录片段与轨迹行数统计。 存在多组 video_tracks 或 temporal_segments 列时必须显式选择导出源列，导出前统一通过全格式 PHI 与 forbidExport 门禁。
+有多组 video_tracks 或 temporal_segments 时，明确选择本次源列。按冻结范围保留视频引用，在 manifest.json 记录片段和轨迹行数。forbidExport 或医疗来源脱敏声明缺失会阻止生成。
 
-Preserves zero-copy video path references under the active version scope lock and records exact clip/line counts in manifest.json. Multiple video_tracks or temporal_segments columns require explicit source selection and pass unified PHI and forbidExport gates.
+Select the source if several video_tracks or temporal_segments columns exist. Keep video references in the frozen scope and record segment and track row counts in manifest.json. A forbidding export policy or missing medical de-identification declaration blocks generation.
 
 **关联需求 / Related requirements**
 
@@ -27449,19 +27449,19 @@ Scoped strictly to exports visible to the signed-in user within the active works
 
 - EXP-LIST-02 · 按文件类型筛选（全部 / 数据集导出 / 报告文件） / Filter by file type (All / Dataset Exports / Reports) [口径联动 / Related behavior]：叠加文件类型。 / Combine with file type.
 
-### EXP-COPY-PATH-01 · 复制导出包存储路径 / 预签名地址 / Copy Export Artifact URI / Presigned Path
+### EXP-COPY-PATH-01 · 复制存储路径 / Copy storage path
 
 入口动作 / Entry action
 
 
-复制归档记录的目标路径，供有权用户定位对象。
+从归档记录复制对象的存储路径，收件人仍需读取权限。
 
-Copy the recorded destination path so authorized users can locate the object.
+Copy the archived object’s storage path. The recipient still needs read access.
 
 
-路径不是预签名 URL。无路径不可复制，剪贴板失败提示手动复制。
+路径不是预签名 URL，不随复制生成授权。记录没有路径时禁用复制；剪贴板不可用时可手动选取路径。
 
-A path is not a signed URL. Disable absent paths and offer manual copying if clipboard access fails.
+A path is not a presigned URL and copying it grants no access. Disable copy if there is no path. Offer manual selection if the clipboard is unavailable.
 
 **关联需求 / Related requirements**
 
@@ -27473,21 +27473,21 @@ A path is not a signed URL. Disable absent paths and offer manual copying if cli
 
 **用户故事 / User Story**
 
-项目结项后为了释放工作空间托管存储配额，管理员需要清理半年前留下的旧交付 ZIP 包，但普通有权下载数据包的业务成员绝不应该能顺手把团队共享的归档删掉。
+交付结束后，管理员可以清理托管的交付包。先核对文件归谁保管，再决定是删除文件还是移除记录。
 
-To reclaim managed storage after project wrap-up, administrators delete old export ZIPs—while ordinary members allowed to download packages must never be able to delete shared archives.
+After delivery an administrator checks who holds the package before choosing to delete the file or remove its record.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-点击「删除交付包」打开二次确认弹窗，明确核对 `export_id`、来源数据集/版本、文件体积与物理存放位置（托管临时存储 vs. 客户外部桶引用）。确认删除后移除托管交付归档文件，刷新托管用量 KPI，同时保留只读审计日志以备合规追查。
+确认框列出交付编号、来源版本和存放位置。删除托管包后更新用量；移除客户桶记录只撤掉文件中心入口，客户对象保留，也不能再从这条记录重试。只有实际删除文件成功才显示已删除，操作历史保留。
 
-Confirmation displays export_id, source dataset/version, file size, and storage location (managed store vs. external bucket ref). Confirming removes managed bundle files, updates usage KPIs, and keeps an audit record.
+Confirm the delivery ID, source version and location. Deleting a managed package updates usage. Removing an external bucket record removes its retry entry and leaves the customer object intact. Report file deletion only after it succeeds and retain the audit history.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-删除权与下载权严格分离：即使拥有导出或下载权限，若不具备交付包删除权（通常限空间 Owner 或数据集管理员），删除按钮隐藏或禁用；正在进行中或推送中的交付任务不可删除，已推送至客户外部云桶的物理副本不在删除范围内并明确告知用户。
+下载权不含包删除权。没有删除权限或交付仍在进行时，不允许删除。已写入客户桶的文件由客户管理；从列表移除记录不改变这些文件。
 
-Deletion requires a dedicated grant separate from download rights. In-progress exports cannot be deleted, and deletion never touches physical copies already pushed to external customer buckets.
+Download access does not grant package deletion. Block deletion without the delete grant or while delivery is in progress. Files already delivered to a customer bucket remain under customer control when a list record is removed.
 
 **关联需求 / Related requirements**
 
@@ -27503,27 +27503,27 @@ Deletion requires a dedicated grant separate from download rights. In-progress e
 
 **用户故事 / User Story**
 
-交班时值班工程师需要一眼看清工作空间里还有多少进行中、失败或部分失败的后台任务，组合筛选定位出异常作业后，在右侧抽屉直接看清它卡在哪个处理阶段、有多少条样本失败，并一键跳回源页面处置。
+交班时按作业状态查找还在运行或需要处置的任务，打开一条记录可看失败阶段、样本数和来源。值班人可据此决定是否补跑。
 
-During shift handover, an on-call engineer checks running, failed, and partially failed workspace jobs, narrows down anomalies with combined filters, and opens the right drawer to see the failing stage, counts, and source remediation link.
+At handover filter jobs by state to find running work or failures needing attention. Open a record for the failing stage, counts and source before deciding on recovery.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-页面聚合 6 类标准后台作业（导入、导出、批量预标注、模型评估、向量索引、质量与去重分析），展示 `job_id`、数据集/版本/子集、作业类型、归一化状态、真实成功/失败成员进度、耗时、创建时间与执行人。顶部状态指标带与筛选栏共享同一查询集；打开右侧详情抽屉时按稳定 `job_id` 锁定，后台刷新列表不会错切抽屉内容。
+每行显示任务号、数据范围、类型、执行人和时间。状态指标与列表共用筛选条件；打开详情后按 job_id 保持选中，刷新不会跳到同名任务。
 
-Aggregates all 6 standard job types (import, export, pre-labeling, evaluation, vector indexing, quality/dedup analysis) with job_id, dataset/version/subset, normalized status, true member success/failure counts, duration, timestamp, and executor. The detail drawer pins to job_id across list refreshes.
+Rows show job ID, data scope, kind, actor and timing. Status counters and list share the filters. Pin an open drawer to job_id so a refresh cannot switch to a namesake job.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-仅展示当前空间可读且未移入回收站数据集的作业；监控台严格作为只读聚合视图呈现真实服务端回执，绝不伪造排队进度或本地篡改失败状态。跟踪编号为空时自动隐藏复制按钮；筛选无命中时提供一键重置筛选。
+监控列出当前空间可读且未回收数据集的 6 类标准后台作业：导入、预标注、评估、导出、向量索引、去重与质检。可从详情抽屉或源业务页取消和重试，两处都检查 dataset:run。筛选无命中时可清除条件。
 
-Scopes strictly to readable, un-trashed workspace datasets. Displays genuine server receipts without fabricating progress or masking failures. Hides Copy when trace ID is absent and offers filter reset on empty views.
+Monitor six job kinds on readable active datasets in the workspace: import, pre-label, evaluation, export, vector indexing, and deduplication/quality. Cancel or retry in the detail drawer or source page; both check dataset:run. Clear filters if nothing matches.
 
 **关键数据与流转 / Data & Flow**
 
-成功与失败进度计数严格取自作业实体的真实成员计数，绝不以当前分页行数或前端筛选条数代替任务总量；状态归一化忽略大小写并准确区分运行中、失败、部分失败、已取消与已完成。
+按任务回执显示成员数，翻页和筛选不改变总数。状态取 QUEUED / RUNNING / COMPLETED / PARTIAL_FAILED / FAILED / CANCELLED。缺少追踪号时仍可按任务号和尝试号定位。
 
-Progress counts reflect true server member totals—never page size or filtered row counts. Status normalization is case-insensitive and cleanly separates Running, Failed, Partial Failed, Canceled, and Completed.
+Use receipt counts independent of pagination and filters. States are QUEUED / RUNNING / COMPLETED / PARTIAL_FAILED / FAILED / CANCELLED. Use job ID and attempt number if the trace ID is missing.
 
 **关联需求 / Related requirements**
 
@@ -27648,15 +27648,15 @@ Clicking a failed job row opens a right-hand drawer pinned to its exact job_id, 
 
 **交互与业务规则 / Interaction & Business Rules**
 
-抽屉以独立尝试维度展示错误原因、请求追踪编号（`trace_id`）及脱敏诊断摘要，并提供「打开源任务上下文」「检查重试条件」「查看取消条件」等动作入口；仅当 `trace_id` 非空时才显示一键复制追踪编号按钮。
+抽屉按尝试列出失败阶段、脱敏摘要和 trace_id。详情和源业务页都有「取消任务」与重试入口，两处都检查 dataset:run；只有排队或运行中才能取消。操作写入审计，没有追踪号时按任务与尝试编号定位。
 
-Shows attempt-scoped error messages, trace_id, redacted diagnostic excerpts, and actions to open source context, check retry eligibility, or request stop. Copy trace ID hides automatically when no trace_id exists.
+The drawer shows stage, redacted error and trace_id per attempt. Both the drawer and source page offer Cancel job and eligible retries and check dataset:run. Only queued and running jobs can be cancelled. Audit each action and use job and attempt IDs if trace_id is absent.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-缺失的可选字段明确显示「未记录」，绝不自行推算或编造模型费用；仅当来源上下文（如原导入批次或预标注运行）仍存在且用户具备对应权限时才激活源页跳转入口。 详情抽屉支持对运行中或排队任务执行取消任务，以及对失败、部分失败或已取消任务执行重试任务并写入审计日志。
+缺失的可选字段明确显示「未记录」，绝不自行推算或编造模型费用；仅当来源上下文（如原导入批次或预标注运行）仍存在且用户具备对应权限时才激活源页跳转入口。
 
-Missing optional fields display "Not recorded" without fabricating costs. Source navigation activates only when the underlying run still exists and the user has permission. The detail drawer supports canceling queued/running jobs and retrying failed, partial-failed, or canceled jobs with audit logging.
+Missing optional fields display "Not recorded" without fabricating costs. Source navigation activates only when the underlying run still exists and the user has permission.
 
 **关联需求 / Related requirements**
 
@@ -27669,21 +27669,21 @@ Missing optional fields display "Not recorded" without fabricating costs. Source
 
 **用户故事 / User Story**
 
-在全局任务监控发现一条部分失败的导入或预标注作业后，工程师希望一键直达该作业所属数据集的原始执行详情页，直接查看报错行清单或发起局部重试，省去手动层层找数据集和版本号的麻烦。
+导入只成功一部分时，从监控详情打开原回执，即可核对失败的行和输入文件。预标注任务则打开对应运行的逐条结果。
 
-After spotting a partially failed import or pre-labeling job in Jobs Monitor, an engineer jumps in one click directly to the originating dataset run page to inspect failing rows or trigger partial retries.
+For a partially successful import, open its receipt from the monitor to inspect failed rows and source files. A pre-label job opens item results for its run.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-路由根据作业类型与不可变标识精准跳转：数据导入定位至本次导入回执；批量预标注定位至对应 `run_id` 运行详情；模型评估定位至不可变 `eval_id` 报告；导出定位至该交付记录；训练定位至对应 `training_run_id` 监控页。
+导入定位到原批次，预标注按 run_id 定位，评估按 eval_id 打开报告，导出进入对应交付记录。索引和去重质检按来源运行检查；没有来源时保留详情并说明。
 
-Routes precisely by job type and immutable ID: imports to the batch receipt, pre-labeling to run_id details, evaluation to eval_id report, exports to the delivery item, and training to training_run_id live monitor.
+Open the original import batch, pre-label run_id, evaluation report by eval_id, or export delivery record. Inspect index and deduplication/quality jobs by source run. Keep the drawer open and explain if its source is unavailable.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-跳转后源页面仍独立复验用户对目标数据集与动作的实时权限；任何取消或重试操作必须在源页面按尝试号与幂等键核验后执行，且只允许重试瞬时失败成员，不可重试永久解码错误。
+源页和监控详情调用同一任务操作，提交时复核 dataset:run、任务状态和尝试号。源页可查看输入及逐条回执；无执行权时保留只读详情。
 
-The destination page re-verifies live permissions for any action. Retries and cancellations run under source-level idempotency keys and restrict retries to transient failures only.
+The source page and monitor drawer use the same job action. Check dataset:run, state and attempt at submission. The source page shows inputs and per-item receipts; users without run access retain read-only details.
 
 **关联需求 / Related requirements**
 
@@ -27776,21 +27776,21 @@ If a link recipient lacks access to that dataset_id, no unauthorized rows render
 
 **用户故事 / User Story**
 
-一批 5,000 条样本的预标注里有 18 条因上游 API 短暂限流（429）报错、2 条因原始音频文件损坏解码失败。值班工程师希望一键只重跑那 18 条瞬时失败样本，既不浪费钱重跑已经成功的 4,980 条，也不白白反复重试注定失败的 2 条坏文件。
+5,000 条预标注中，4,980 条已成功、18 条限流且标为可重试，另有 2 条录音损坏。补跑只提交这 18 个 ID；坏录音先修原件，已成功的仍用原回执。
 
-When 18 out of 5,000 samples fail from transient 429 rate limits and 2 fail from corrupt audio files, operators retry only the 18 transient rows without paying to rerun the 4,980 successes or looping on the 2 permanently broken files.
+Of 5,000 pre-label items, 4,980 succeeded, 18 were rate-limited and marked retryable, and two recordings were corrupt. Retry only those 18 IDs. Repair the recordings first and keep the successes on their original receipt.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-任务详情将失败成员明确区分为「可重试瞬时失败（网络超时 / 429 限流 / 上游 5xx）」与「不可重试永久错误（媒体损坏 / 权限拒绝 / Schema 不合规）」。点击重试仅针对瞬时失败集合开启新尝试（`attempt_no + 1`），携带 `Idempotency-Key` 防止重复建单。
+写入作业只补原失败回执中 retryable=true 的成员，新尝试保留原任务号及旧回执。曾成功或有效空的成员不再写入。评估和导出按冻结快照重建；已取消任务按原配置新建尝试，旧记录仍是 CANCELLED。
 
-Separates transient retryable failures (timeout, 429, upstream 5xx) from permanent errors (corrupt media, 403, schema violation). Retrying spawns attempt_no + 1 strictly for transient members using an Idempotency-Key.
+For write jobs replay only failed members marked retryable=true on the original receipt. Keep the job ID and prior receipts; skip successful and valid-empty members. Rebuild evaluation and export from frozen snapshots. Restart a cancelled job as a new attempt with its original configuration and leave the old attempt CANCELLED.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-发起重试前服务端重验当前用户写权/执行权、目标草稿仍开放且关联模型/存储端点仍可用；当可重试成员数为 0 时禁用重试按钮并明确说明全部失败均为不可重试错误。
+详情和源页都检查 dataset:run。写入还需草稿可写；没有失败显示「无失败成员」，有失败但均不可重试则说明要修正输入。评估或导出找不到原快照时不能重建。同一请求键不重复增加尝试。
 
-Rechecks write/run permissions, open draft state, and endpoint availability before enqueuing. Disables Retry when zero transient retryable members exist.
+Both entry points check dataset:run. Writes need a writable draft. Distinguish no failed members from failures requiring input correction. Without their original snapshot, evaluation and export cannot be rebuilt. A repeated request key does not add an attempt.
 
 **关联需求 / Related requirements**
 
@@ -27802,21 +27802,21 @@ Rechecks write/run permissions, open draft state, and endpoint availability befo
 
 **用户故事 / User Story**
 
-执行人提交了一批耗时较长的批量任务后发现选错了参数，想立刻从任务监控回到源页请求停止，及时省下后续算力与 API 费用，同时清楚知道已经处理完的样本怎么处置。
+发现任务参数选错时，有执行权的成员可从详情发起取消。先查当前尝试是否仍可停止，再按回执核对已完成和未执行数。
 
-After realizing a long-running batch used wrong parameters, the executor requests cancellation to stop remaining work while keeping visibility into already completed members.
+If job parameters are wrong, an authorized operator can cancel from details. Check whether the attempt can still stop, then reconcile completed and unprocessed counts against its receipt.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-仅任务发起人本人或空间 Owner 在作业处于允许停止的排队/运行阶段可请求取消。下发取消后作业先保持「进行中 / 正在取消」，直至后端调度器确认停止并回传最终统计（保留已完成成员计数并按回执核对未执行数）后才转为「已取消」。
+有 dataset:run 才能从任务详情或源页取消 QUEUED、RUNNING 作业。服务确认停止后记 CANCELLED，保留已完成成员和未执行计数。取消失败时继续显示源回执状态。
 
-Only the job initiator or workspace Owner can request cancellation during cancelable queued/running stages. Status stays active until the backend confirms termination and reports exact completed vs. unexecuted member counts.
+With dataset:run, request cancellation of a QUEUED or RUNNING job in either the drawer or source page. Record CANCELLED only on confirmation and retain completed and unprocessed counts. A failed cancellation leaves the source state visible.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-若底层任务类型处于不可中断的原子提交阶段，界面如实保持进行中状态等待最终结果，绝不提前伪造「已取消」；重复提交取消请求保持幂等返回同一停止结果。
+作业已进入不可中断的提交阶段时，继续显示源状态，等服务返回最终结果。反复请求取消仍返回同一次停止结果。
 
-If a job is in a non-cancelable atomic commit phase, UI honestly keeps it in progress until the real outcome arrives—never faking Canceled. Duplicate cancel calls are idempotent.
+During a non-interruptible commit keep the source state visible until the service returns a final receipt. Repeated cancellation requests resolve to the same stop result.
 
 **关联需求 / Related requirements**
 
@@ -27828,9 +27828,9 @@ If a job is in a non-cancelable atomic commit phase, UI honestly keeps it in pro
 
 **用户故事 / User Story**
 
-任务失败时只给一句“Internal Error”根本没法排查。工程师需要在任务详情抽屉里直接看到标准错误分类码、卡住的步骤、脱敏后的核心报错摘要以及用于关联后端日志的 `trace_id`，一分钟内分清是数据问题、权限问题还是外部模型限流。
+先看失败阶段和错误码。限流时核对可重试成员，原件损坏先修文件，缺权限则找负责人恢复授权。有 trace_id 时可关联服务日志，没有时用任务号和尝试号查询。
 
-A generic "Internal Error" wastes debugging time. Engineers inspect normalized error codes, failing stage, redacted error excerpts, and a copyable trace_id inside Job Details to separate data, auth, and upstream rate-limit issues in seconds.
+Start with the failed stage and error code. For rate limits inspect eligible retries, for corruption repair the file, and for access errors restore the grant. Link to logs by trace_id or use job ID and attempt number if it is absent.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -27840,9 +27840,9 @@ Renders structured error codes (e.g., UPSTREAM_RATE_LIMIT, STORAGE_AUTH_DENIED, 
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-服务端日志脱敏管线强制剥离一切 API Key、对象存储 Secret、授权头与文本 PII 原文，确保任何具备任务查看权的成员排查故障时都不会看到敏感凭据或客户隐私。
+诊断摘要保留错误阶段和可查的编号。显示或复制前隐去密钥、授权头、存储凭据及含个人信息的原文；查看任务的权限不授予明文访问权。
 
-Server-side log redaction strips API keys, storage secrets, auth headers, and raw PII text before rendering diagnostics to any viewer.
+Keep the failing stage and lookup IDs in diagnostics. Remove keys, authorization headers, storage credentials and raw PII before display or copy. Job visibility does not grant raw-text access.
 
 **关联需求 / Related requirements**
 
@@ -27879,15 +27879,15 @@ Resolve the name from the active authorized workspace identifier, excluding orga
 
 **用户故事 / User Story**
 
-金融、医疗或车企内网项目在接入推理服务或存储桶前，安全管理员需要在「常规与安全」底部一眼确认“严格数据不出域”处于开启状态，确保平台从架构层面上彻底阻断任何样本原件或模型请求发往公网外部云厂商。
+管理员在「常规与安全」查看空间是否要求严格不出域。开启后，外部模型端点和公网存储都不能用于该空间的任务，已有连接也须重新按此规则检查。
 
-Before connecting inference servers or buckets in regulated private environments, a security administrator verifies Strict Data No-Egress at the bottom of General & Security to guarantee no originals or model calls can leave the customer VPC.
+General & Security shows whether the workspace requires strict residency. When enabled, jobs cannot use external model endpoints or public-network storage, including previously registered connections.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-私有化部署默认开启该单行开关；开启期间全站联动生效：模型广场仅展示已放行的客户内网端点并隐藏公网商业模型接入入口、集成管理阻断公网对象存储连接、单条试用与批量预标注均在后端二次校验目标端点属于内网 VPC。
+私有部署默认开启。预标注提交和单条试用都复核目标端点，存储操作另查目标位置；域外端点或公网桶被拒绝后，可改选已授权的内网服务。
 
-Defaults to ON for private deployments and enforces workspace-wide controls: Model Hub hides public commercial APIs, Integrations blocks public cloud buckets, and trials/pre-labeling enforce private-VPC-only routing on the backend.
+Private deployments enable the setting by default. Check the destination for each trial and batch; storage operations check the target location. If an external endpoint or public bucket is rejected, choose an authorized internal service.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -28158,9 +28158,9 @@ Explain disabled invites when rights or seats are missing. Protect the final Own
 
 **用户故事 / User Story**
 
-成员看完一条「预标注失败」提醒后，希望单独把这条标为已读并直接点进对应作业排查，但如果该数据集昨晚已经移入回收站或自己权限被撤销了，系统应当体面拦住并说明原因，而不是跳进一个崩溃的空白页。
+成员从失败通知查找原作业。打开前检查当前账号能否访问目标；不能访问时提示原因，成员仍可在通知列表查这条消息。
 
-After reading a job-failure notice, a member marks that single item read and jumps to the target job—or receives a clear notice if the target dataset was trashed or access was revoked, rather than crashing on a blank route.
+A member opens a failure notification to find the original job. Check current access first. If the target cannot open, explain and keep the notification available in the list.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -28170,9 +28170,9 @@ Binds Mark as Read and Open Target strictly to notification_id, recipient accoun
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-点击跳转前实时校验目标资源仍存在且当前用户仍具备访问权限：若目标已删除或失权，阻止跳转并给出清晰提示，同时保留该通知记录供审计留痕。
+目标已移除或已失权就不跳转，已读操作只影响本人这条消息。同一条已读消息再次点击，未读数不再减少。
 
-Verifies target existence and live permissions before navigating; if deleted or unauthorized, blocks navigation with an explanatory message while keeping the notice in history.
+Stay on the current page if the target was removed or access was revoked. Marking read affects this recipient’s message only; clicking a read message again leaves the badge count unchanged.
 
 **关联需求 / Related requirements**
 
@@ -28244,9 +28244,9 @@ Before adding teammates or importing large batches, workspace leads check seat c
 
 **交互与业务规则 / Interaction & Business Rules**
 
-按部署形态精准呈现只读概览：① 云端 SaaS（BYOK 模式）展示已接入外部模型端点数、平台托管存储占用分类（原件 / 特征与索引 / 预览缓存 / 临时导出包）、活跃席位与本月作业数，并清晰说明模型推理费用由企业凭自有 API Key 直接与模型厂商结算；无平台点卡或充值墙；② 私有化部署展示离线 License 编号、授权主体、到期时间、席位上限及数据驻留模式。
+云端空间显示模型连接、托管空间、活跃席位和本月作业数；自带密钥的推理费由企业向模型服务方结算。私有部署显示授权主体、许可证期限、席位上限和驻留模式。此页提供只读用量与许可信息。
 
-Tailors read-only metrics to deployment mode: (1) Cloud BYOK shows external endpoints, categorized managed storage (originals, features/indexes, preview cache, temporary bundles), active seats, and monthly jobs—clarifying that model fees settle directly with providers via customer API keys with zero platform credit walls; (2) On-Prem shows offline License ID, licensee, expiration date, seat cap, and residency mode.
+Cloud workspaces show model connections, managed storage, active seats and monthly jobs. The business pays its model provider for BYOK inference. Private deployments show license holder, term, seat limit and residency. This page provides read-only usage and license information.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -28308,19 +28308,19 @@ Read workspace region configuration in the cloud and the deployment domain on pr
 
 - STR-BUCKET-02 · 桶的物理云区域 / Bucket storage region [口径联动 / Related behavior]：核对某个具体对象位置时应使用桶的实际区域。 / Use the bucket’s physical region when verifying an individual object.
 
-### SET-PLAN-01 · 比较四档订阅套餐 / Compare subscription plans
+### SET-PLAN-01 · 查看空间方案与用量 / View workspace plan and usage
 
 入口动作 / Entry action
 
 
-比较当前订阅与其他计划的费用和能力，决定是否向空间发起变更申请。
+管理员查看本空间当前方案和用量，核对存储或席位上限。按部署形态显示适用的信息。
 
-Compare pricing and included capabilities across the current plan and alternatives before requesting a change.
+Administrators inspect the current workspace plan and usage to check storage or seat limits. Show the information applicable to this deployment.
 
 
-展开列出各档方案，仅非当前档显示申请入口。比较本身不登记订单、不扣款，也不自动扩充授权。
+云端可核对当前用量，私有部署可核对许可证和席位限制。查看方案不产生订单、不扣款，也不改变授权上限。
 
-Expand the plans and offer a change request only for alternatives to the current tier. Comparing creates no order, charge or grant.
+Cloud customers can inspect usage; private deployments can inspect their license and seat limits. Viewing plan details does not place an order, charge the account or change entitlements.
 
 **关联需求 / Related requirements**
 
@@ -28433,9 +28433,9 @@ Revoked, expired, or invalid invites are rejected by the server with updated sta
 Acknowledge the current user’s outstanding notifications within the active workspace.
 
 
-包括当前类别过滤之外的未读消息，零未读时禁用。操作只改变本人阅读状态，不接受邀请、不处理失败任务，也不影响他人。
+确认后把本人当前空间所有类别的未读消息标为已读，包括被筛选隐藏的通知；零未读时不能提交。不改变其他人的阅读状态或任务处理结果。
 
-Include unread messages outside the current category filter. Disable at zero unread. Update only this reader’s state; do not accept invites, retry jobs or affect other users.
+Mark all unread notices for this recipient in this workspace, including filtered-out categories. Disable at zero. Other recipients and task outcomes remain unchanged.
 
 **关联需求 / Related requirements**
 
@@ -28828,9 +28828,9 @@ Verify the account and pending status, mark the invitation declined and create n
 入口动作 / Entry action
 
 
-当前 3 期正式范围仅启用 Owner（空间管理员）、Member（执行成员）与 Viewer（只读复核）三类内置角色，不向工作空间开放或承诺自定义角色创建入口。
+空间使用 Owner、Member、Viewer 三个内置角色。管理员在成员行选择角色；角色定义不可编辑，也没有创建自定义角色的入口。
 
-The active 3-phase release enables only the three built-in roles (Owner, Member, Viewer); custom workspace role creation is not enabled or promised in this release.
+Use three built-in roles: Owner, Member and Viewer. Administrators select a role on the member row; role definitions are not editable and custom roles cannot be created.
 
 
 成员管理与角色矩阵严格以三类内置角色叠加数据集级 Managers / Readers 授权执行访问控制，避免权限碎片化与越权隐患。
@@ -28846,9 +28846,9 @@ Membership and access control operate strictly on the three built-in roles combi
 表单配置 / Form field
 
 
-当前仅启用 Owner、Member、Viewer 三类内置角色：Owner 具备空间成员、安全、模型连接与存储集成治理权；Member 具备数据读写、导入、预标注、评估与导出执行权；Viewer 仅限只读浏览与经授权的发布版导出。空间角色不能越过特定数据集、版本或文件的访问限制。
+Viewer 可读获授权发布版，有导出权且 forbidExport 未开启时也可导出；不能写草稿、取消任务或重试。空间角色不会扩大数据集和文件的授权范围。
 
-Only Owner, Member, and Viewer built-in roles are active: Owner governs workspace members, security, model endpoints, and storage integrations; Member runs imports, pre-labeling, evaluation, and exports; Viewer has read-only browsing and authorized release exports. Workspace roles never bypass dataset, version, or file grants.
+Viewers may read authorized releases and export them with an export grant when forbidExport is off. They cannot write drafts, cancel jobs or retry. Workspace roles do not extend dataset or file grants.
 
 
 权限集合遵循前置依赖不变量：执行、复核、导出与成员管理均依赖数据读权；空间安全与集成管理依赖管理员资格。该约束为只读内置契约，不开放前端勾选自定义角色。
@@ -28972,9 +28972,9 @@ Inline dropdown switches a member between Owner, Member, and Viewer, immediately
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-仅空间 Owner 可变更成员角色；系统强制拦截将当前空间最后一位活跃 Owner 降级为 Member 或 Viewer，避免空间陷入无主锁死状态。若目标成员已离职移除或发生并发角色冲突，返回明确提示并刷新列表。
+只有 Owner 能改成员角色。最后一位活跃 Owner 不可降为 Member 或 Viewer；并发变更导致名单已过期时，刷新后再核对目标成员。
 
-Owner-only. Strictly blocks demoting the last active Owner so a workspace can never become orphaned. Handles removed targets or concurrent updates gracefully.
+Only Owners can change roles. The last active Owner cannot become a Member or Viewer. Refresh a stale list after concurrent changes before confirming the intended member.
 
 **关联需求 / Related requirements**
 
@@ -28994,9 +28994,9 @@ When a teammate can enter a workspace but cannot open a sensitive dataset or pub
 
 **交互与业务规则 / Interaction & Business Rules**
 
-平台采用两层正交授权：① 空间层：`Owner` 拥有空间设置、成员邀请、集成连接、模型端点与安全策略管理权；`Member` 具备常规执行与协作能力；`Viewer` 全局严格只读。② 数据集层：每个数据集独立维护 `Managers`（可导入、改草稿、发布、建预标注/评估/训练、转交与删除）与 `Readers`（只读浏览、查看器与授权导出）。两层取交集生效，且已发布数据集版本对所有角色保持不可变只读。
+Owner 管空间设置和成员。数据集管理者在授权内可导入、改草稿、发布、发起预标注或评估，也可转交或删除数据集。Viewer 可读获授权的发布版，不能写入、取消或重试。有导出权且未触发 forbidExport 时可导出该版。发布版对所有角色只读。
 
-Enforces two orthogonal tiers: (1) Workspace tier—Owner manages settings, members, integrations, model endpoints, and security; Member executes workflows; Viewer is strictly read-only. (2) Dataset tier—per-dataset Managers (write drafts, publish, pre-label, train, delete) and Readers (browse, view, permitted export). Effective rights intersect both tiers, while published versions stay read-only for everyone.
+Owners administer workspace settings and members. Within their grants dataset managers may import, edit drafts, publish, run pre-labeling or evaluation, and transfer or delete a dataset. Viewers can read authorized releases but cannot write, cancel or retry. They may export such a release with export access if forbidExport is off. Releases are read-only for everyone.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -29044,9 +29044,9 @@ Confirming Remove immediately revokes workspace membership and derived dataset g
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-仅空间 Owner 可移除成员；严禁移除空间最后一位活跃 Owner。若被移除成员仍是某些数据集的唯一负责人，界面提示同步指定接管负责人或由空间 Owner 兜底接管。
+只有空间 Owner 能移除成员。若这人是某数据集唯一负责人，须在同次确认中显式指定接管人，未指定则不移除。最后一位活跃 Owner 不能移除或降级。
 
-Owner-only; strictly blocks removing the last active Owner. Warns if the removed member owns datasets so ownership can be reassigned cleanly.
+Only a workspace Owner can remove a member. If that member is a dataset’s sole owner, explicitly name a successor in the same confirmation or leave membership unchanged. The last active Owner cannot be removed or demoted.
 
 **关联需求 / Related requirements**
 
@@ -29426,9 +29426,9 @@ Offer this action only on unread rows. Record the read marker by account, worksp
 Follow a run, share or alert notification to its relevant business page.
 
 
-点击先将此条标为已读，再关闭通知抽屉并跳转其记录的目标。空间设置类通知只给可访问设置的负责人提供跳转，其他通知不能借此扩大业务权限。
+有权打开关联目标时，本条标为已读、关闭抽屉后前往目标。没有设置访问权的账号不提供设置跳转；单独标已读不改变当前位置，重复点击已读消息不再扣数。
 
-Mark this notice read, dismiss the drawer and follow its recorded destination. Settings notices expose navigation only to an authorized owner. A notification must not grant additional access to its target.
+For an accessible target, mark the message read, close the drawer and navigate. Do not offer settings links without settings access. Mark read alone leaves the page in place; repeated clicks on a read notice do not decrement the badge.
 
 
 失败事件带数据集、版本与作业编号时，打开记录的作业；历史导入异常通知只有任务列表目标，就标明没有作业编号，不拿另一个导入任务补齐。切换空间或账号后不沿用私人通知。
@@ -29834,9 +29834,9 @@ Datasets is the actionable parent; the space and current dataset names identify 
 
 **用户故事 / User Story**
 
-企业新接了一个需要数据严格物理隔离的客户项目，管理员希望从顶栏空间切换器或空间设置新建一个独立工作空间，并从一开始选定合规云区域（私有部署固定为 On-Prem VPC），确保数据集、模型连接、本体与审计彻底隔离。
+新项目要单独管理数据集和连接时，管理员可从空间切换器或设置创建空间。创建时选择默认区域，私有部署显示 On-Prem VPC；原件位置仍按实际存储位置核对。
 
-When onboarding a new client project requiring strict data isolation, an administrator creates a separate workspace from the top switcher or Settings and pins its cloud region (or On-Prem VPC for private deployments).
+Create a workspace from the switcher or Settings to manage a project’s datasets and connections separately. Choose a default region at creation; private deployments show On-Prem VPC. Check physical residency at the storage location.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -29846,15 +29846,15 @@ Shared modal requires a trimmed 1–64 character unique workspace name, optional
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-空间名称为空、超长或与已有空间重名时阻断提交并高亮提示；未获建空间授权的账号禁用提交。默认驻留区域在空间创建后作为合规锚点固定展示，不可随意漂移。
+名称为空、超长或与已有空间重名时，在名称栏提示修改。有建空间权限才能提交；建好后默认驻留区域只读显示。
 
-Empty, oversized, or duplicate workspace names block creation inline. Residency region locks as a compliance anchor once initialized.
+Flag a blank, overlong or duplicate name at the name field. Creating a workspace requires permission. Its default residency region is read-only after creation.
 
 **关键数据与流转 / Data & Flow**
 
-新空间创建独立命名空间 ID、默认安全策略（私有化默认开启严格不出域）、空成员与资产集合，并记入组织级创建审计日志。
+创建后为这个空间分配独立 ID，保存初始安全策略和创建记录。私有部署默认禁止数据出域，新的空间不继承其他空间的资产。
 
-Initializes an isolated workspace_id, default security policy (strict egress on for private installs), initial Owner membership, and an audit event.
+Creation assigns a workspace ID, records the initial security policy and logs the creation. Private deployments restrict egress by default. Assets from other workspaces are not inherited.
 
 **关联需求 / Related requirements**
 
@@ -30211,15 +30211,15 @@ Clearly badges "Current device" to prevent accidental self-revocation and writes
 
 **用户故事 / User Story**
 
-一条自动驾驶样本包含 6 路环视视频、1 份点云和 1 份标定文件共 8 个文件，管理员却只看到标定文件计入了平台托管用量。界面需要清晰透明地解释“托管存储 vs. 客户外部桶原位引用”的计量口径，打消客户对重复计费和存储膨胀的疑虑。
+一路样本包含六路客户相机文件、点云和托管的标定文件。用量页把客户桶引用与托管对象分列，可据此解释为什么只有标定文件计入原件托管容量。
 
-A driving sample has 8 files (6 cameras, 1 point cloud, 1 calibration), yet only the uploaded calibration counts toward managed storage because the heavy media stays in-place in the customer’s bucket.
+A sample references six customer camera files and a point cloud alongside a managed calibration file. Separate external references from managed objects so the owner can see why only calibration counts toward managed originals.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-仅实际上传并落盘到 Tars 平台托管桶的对象（本地上传原件、派生特征/向量索引、预览缩略图缓存、托管导出 ZIP）计入空间托管配额；通过 AWS S3/OSS/GCS/MinIO 零拷贝原位登记的外部文件在用量页单列外部引用统计，占用 0 字节平台托管配额。
+按实际存入托管桶的字节统计原件、索引、预览和交付包。客户桶原位引用单列数量，引用本身不占托管容量；另存到平台的缩略图按自己的大小计入。
 
-Only objects physically stored in Tars managed storage (local uploads, derived indexes, preview cache, managed export ZIPs) count toward managed quota; zero-copy external bucket references count as 0 managed bytes and report separately.
+Count managed bytes for originals, indexes, previews and packages. Report external references separately; a reference consumes no managed object bytes. A thumbnail stored on the platform counts at its own size.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -30270,21 +30270,21 @@ Workspace members open the bell drawer without leaving their current page to tri
 
 **分类筛选、单条已读与全部已读状态 / Category Filtering, Per-Item & Mark-All Read**
 
-抽屉工具栏提供 32px 等高的分类分段控件（全部 / 运行任务 / 共享 / 系统）与「全部标为已读」按钮；每条通知采用高信息密度收件箱行布局（6px 未读圆点、分类标签、相对时间、标题与单条标为已读/直达链接），彻底消除按钮文字重叠与冗余留白。
+抽屉预览最近通知，可按运行、共享或系统消息查看。点「全部标为已读」作用于本人当前空间所有类别，即使只看运行失败也一样。单行操作只影响该条。
 
-Toolbar pairs a 32px segmented category filter (All / Runs / Sharing / System) with Mark all read; rows use a dense inbox layout (6px unread dot, category tag, relative time, title, inline action) with zero overlap or wasted whitespace.
+Preview recent notifications and filter by jobs, sharing or system. Mark all read applies to every category for this recipient in this workspace, even while showing only failures. A row action affects one notice.
 
 **焦点托管、32px 等高对齐与固定底栏 / Focus Management, 32px Alignment & Pinned Footer**
 
-打开抽屉时程序焦点落至抽屉容器本身（tabIndex=-1 且仅在键盘导航 :focus-visible 时显示焦点环），不会在右上角关闭按钮上误闪双层蓝框；底部固定 1px 顶边 Footer 承接「打开全部通知」。
+键盘打开抽屉后焦点落在抽屉容器，按 Tab 可到筛选、消息操作和底部的「打开全部通知」。中英文窄宽度下都应能读标题和使用操作，不出现横向滚动。
 
-Opening the drawer moves programmatic focus to the dialog container itself (suppressing stray focus boxes on Close) and pins a 1px-bordered footer for Open All Notifications.
+Opening with the keyboard focuses the drawer. Tab reaches filters, message actions and Open all notifications in the footer. Titles and actions must remain usable in both languages without horizontal scrolling.
 
 **跳转任务详情与未读角标同步 / Deep-Link Navigation & Unread Badge Sync**
 
-点击任意通知的直达动作立即关闭抽屉、同步标记已读并扣减顶栏未读角标，确保亮暗主题与中英文下布局一致无横向溢出。
+单独标已读保留抽屉。打开关联目标前检查访问权；可访问时将本条标已读、关闭抽屉并跳转。不可访问时不打开目标，已读的消息再次点击不会重复扣数。
 
-Clicking any notification action closes the drawer, marks the item read, updates the top-bar unread badge, and preserves layout parity across light/dark themes and ZH/EN locales.
+Mark read alone leaves the drawer open. Before opening a linked target check access. When allowed, mark the notice read, dismiss the drawer and navigate. Do not open an inaccessible target or decrement the count twice for an already-read notice.
 
 **关联需求 / Related requirements**
 
@@ -30374,9 +30374,9 @@ Displays read-only breakdowns for managed originals, feature/vector indexes, pre
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-客户外部对象存储中的原位引用不计入托管用量；同一物理对象在跨版本复用时按内容指纹只计一次不重复累加；尚未探测到字节大小的异常对象单列「待核对对象数」，绝不按 0 字节静默忽略。
+多个版本引用同一托管对象时只统计一份。大小未知的对象另列待核对数，不把未知字节记为零。外部对象仅登记引用，不按其文件大小增加托管用量。
 
-External in-place references are excluded; deduplicated physical objects count once across versions; objects with unknown byte size report separately as "Pending size check" rather than zero.
+Count one managed object once across versions. Report objects of unknown size separately rather than counting them as zero bytes. External file sizes do not add to managed usage.
 
 **关联需求 / Related requirements**
 

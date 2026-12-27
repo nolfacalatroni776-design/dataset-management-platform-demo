@@ -651,7 +651,7 @@
     "id": "EXT218-03",
     "from": "ExternalTrainingHandoff",
     "to": "EVAL",
-    "verb": "承接短板与A/B回流",
+    "verb": "对接记录关联来源评估报告",
     "cardinality": "N:0..1",
     "type": "业务关联"
   },

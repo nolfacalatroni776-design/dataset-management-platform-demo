@@ -243,7 +243,7 @@ classDiagram
   EXP "N" --> "M" VideoTrack : 导出 Video Tracks JSON 与 MOT 轨迹
   class JOB {
     +taskId___attempt
-    +attempt
+    +attempt_no
     +family
     +state
     +outputs
@@ -551,7 +551,7 @@ classDiagram
   }
   ExternalTrainingHandoff "N" --> "1" VER : 锁定不可变发布快照
   ExternalTrainingHandoff "N" --> "1" SUB : 排除test导出子集
-  ExternalTrainingHandoff "N" --> "0..1" EVAL : 承接短板与A/B回流
+  ExternalTrainingHandoff "N" --> "0..1" EVAL : 对接记录关联来源评估报告
   ExternalTrainingHandoff "N" --> "0..1" MODEL : 可选接入私有端点
   class SPAN {
     +workspace

@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="528" viewBox="0 0 1240 528" font-family="system-ui,-apple-system,sans-serif" style="background:#f8fafc">
   <defs><clipPath id="sc-clip-0"><rect x="0" y="0" width="376" height="204" rx="10"/></clipPath><clipPath id="sc-clip-1"><rect x="0" y="0" width="376" height="204" rx="10"/></clipPath><clipPath id="sc-clip-2"><rect x="0" y="0" width="376" height="204" rx="10"/></clipPath><clipPath id="sc-clip-3"><rect x="0" y="0" width="376" height="204" rx="10"/></clipPath><clipPath id="sc-clip-4"><rect x="0" y="0" width="376" height="204" rx="10"/></clipPath><clipPath id="sc-clip-5"><rect x="0" y="0" width="376" height="204" rx="10"/></clipPath></defs>
-  <text x="24" y="36" font-size="20" font-weight="700" fill="#0f172a">Tars 六大核心业务场景闭环总览（SC-01 ～ SC-06）</text>
-  <text x="24" y="58" font-size="12.5" fill="#64748b">对齐现行 3 期 37 项能力真源与四层持久化 UML 业务实体</text>
+  <text x="24" y="36" font-size="20" font-weight="700" fill="#0f172a">Tars 六个典型客户操作流程（SC-01 ～ SC-06）</text>
+  <text x="24" y="58" font-size="12.5" fill="#64748b">按场景查看客户的输入、操作和交付结果。</text>
   <g transform="translate(24 78)">
       <rect width="384" height="204" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
       <rect width="384" height="5" rx="3" fill="#1d4ed8"/>
       <g clip-path="url(#sc-clip-0)">
         <text x="14" y="27" font-size="12" font-weight="700" fill="#1d4ed8">SC-01</text>
-        <text x="14" y="48" font-size="14" font-weight="700" fill="#0f172a">多源接入、版本草稿与子集划分治理</text>
-        <text x="14" y="67" font-size="10.8" fill="#64748b">Multi-Source Intake, Draft Versioning &amp; Split Governance</text>
-        <text x="14" y="94" font-size="11.8" fill="#334155">本地文件、对象存储零拷贝与只读 SQL 三端全开「新增样本」</text><text x="14" y="112" font-size="11.8" fill="#334155">与「按 ID 补充字段或标注」两模式；媒体列按值自动识别，</text><text x="14" y="130" font-size="11.8" fill="#334155">草稿受 CAS 乐观锁与防泄漏测试集锁定保护，发布后冻结不…</text>
+        <text x="14" y="48" font-size="14" font-weight="700" fill="#0f172a">把道路照片和标注交到同一份草稿</text>
+        <text x="14" y="67" font-size="10.8" fill="#64748b">Import road photos and returned labels</text>
+        <text x="14" y="94" font-size="11.8" fill="#334155">采集方交照片，标注方随后交框文件。</text><text x="14" y="112" font-size="11.8" fill="#334155">先新增图片，再按样本编号补框。</text><text x="14" y="130" font-size="11.8" fill="#334155">数据负责人核对回执后发布，供评估员读取。</text>
         <text x="14" y="164" font-size="10.8" font-weight="600" fill="#1d4ed8">核心实体：DS · VER · SUB · SPL · IMP · ITEM · RES</text>
       </g>
     </g>
@@ -18,9 +18,9 @@
       <rect width="384" height="5" rx="3" fill="#0f766e"/>
       <g clip-path="url(#sc-clip-1)">
         <text x="14" y="27" font-size="12" font-weight="700" fill="#0f766e">SC-02</text>
-        <text x="14" y="48" font-size="14" font-weight="700" fill="#0f172a">对象存储零拷贝授权与空间用量隔离</text>
-        <text x="14" y="67" font-size="10.8" fill="#64748b">Zero-Copy Object Storage Grants &amp; Managed Usage Isolation</text>
-        <text x="14" y="94" font-size="11.8" fill="#334155">在「集成管理」统一配置 S3 / OSS / GCS / MinIO 授权前缀</text><text x="14" y="112" font-size="11.8" fill="#334155">与读写用途，每次读取按槽位实时复核权限；外部零拷贝原件不</text><text x="14" y="130" font-size="11.8" fill="#334155">计入平台托管存储用量，撤权仅精准隔离受影响槽位。</text>
+        <text x="14" y="48" font-size="14" font-weight="700" fill="#0f172a">分别授权前视和后视相机</text>
+        <text x="14" y="67" font-size="10.8" fill="#64748b">Grant access to two camera sources</text>
+        <text x="14" y="94" font-size="11.8" fill="#334155">前后相机的照片分存在两个客户桶。</text><text x="14" y="112" font-size="11.8" fill="#334155">管理员分别授权，也可以单独撤回后视权限。</text><text x="14" y="130" font-size="11.8" fill="#334155">审核员只打开仍有读取权限的相机图像。</text>
         <text x="14" y="164" font-size="10.8" font-weight="600" fill="#0f766e">核心实体：SRC · LOC · STORE · FILE · RES</text><text x="14" y="180" font-size="10.8" font-weight="600" fill="#0f766e">Entitlement</text>
       </g>
     </g>
@@ -29,9 +29,9 @@
       <rect width="384" height="5" rx="3" fill="#7c3aed"/>
       <g clip-path="url(#sc-clip-2)">
         <text x="14" y="27" font-size="12" font-weight="700" fill="#7c3aed">SC-03</text>
-        <text x="14" y="48" font-size="14" font-weight="700" fill="#0f172a">多模态浏览、全行业专用查看器与质量语义策展</text>
-        <text x="14" y="67" font-size="10.8" fill="#64748b">Multimodal Browse, Domain Viewers &amp; Semantic Curation</text>
-        <text x="14" y="94" font-size="11.8" fill="#334155">统一支持 2D 视觉、多候选偏好排序、ASR 多轨与单句 TTS 音</text><text x="14" y="112" font-size="11.8" fill="#334155">频、原生视频双轨跨帧跟踪、3D 自动驾驶点云环视、具身 N-D</text><text x="14" y="130" font-size="11.8" fill="#334155">oF 时序、医学 3D CT（真实 HU 门控）与复杂文档原页 PDF…</text>
+        <text x="14" y="48" font-size="14" font-weight="700" fill="#0f172a">从客服录音中选出需要复核的对话</text>
+        <text x="14" y="67" font-size="10.8" fill="#64748b">Select support calls for review</text>
+        <text x="14" y="94" font-size="11.8" fill="#334155">质检员拿到客服录音与转写。</text><text x="14" y="112" font-size="11.8" fill="#334155">点转写回听原话，保存需要复核的录音名单。</text><text x="14" y="130" font-size="11.8" fill="#334155">复核员按同一份名单打开录音。</text>
         <text x="14" y="164" font-size="10.8" font-weight="600" fill="#7c3aed">核心实体：ITEM · FIELD · IDX · VIEW · CandidateSet</text><text x="14" y="180" font-size="10.8" font-weight="600" fill="#7c3aed">VideoTrack · MedicalVolumeAsset</text>
       </g>
     </g>
@@ -40,9 +40,9 @@
       <rect width="384" height="5" rx="3" fill="#b45309"/>
       <g clip-path="url(#sc-clip-3)">
         <text x="14" y="27" font-size="12" font-weight="700" fill="#b45309">SC-04</text>
-        <text x="14" y="48" font-size="14" font-weight="700" fill="#0f172a">本体绑定、BYOK/私有模型单条试用与批量预标注</text>
-        <text x="14" y="67" font-size="10.8" fill="#64748b">Ontology Pinning, Playground &amp; Batch Pre-labeling</text>
-        <text x="14" y="94" font-size="11.8" fill="#334155">在模型广场接入商业 BYOK API 或私有内网推理端点，按模态</text><text x="14" y="112" font-size="11.8" fill="#334155">单条试用验证效果；批量预标注经 1–3 条试跑确认后异步执</text><text x="14" y="130" font-size="11.8" fill="#334155">行，结果写入独立修订层，绝不污染人工真值。</text>
+        <text x="14" y="48" font-size="14" font-weight="700" fill="#0f172a">把模型预测框交给审核员</text>
+        <text x="14" y="67" font-size="10.8" fill="#64748b">Send model boxes for review</text>
+        <text x="14" y="94" font-size="11.8" fill="#334155">算法同事提供端点与带预测框的道路图。</text><text x="14" y="112" font-size="11.8" fill="#334155">核对类别，先试跑真实图片，再跑整批。</text><text x="14" y="130" font-size="11.8" fill="#334155">审核员查看新预测列，原人工框保留。</text>
         <text x="14" y="164" font-size="10.8" font-weight="600" fill="#b45309">核心实体：ONT · MODEL · ModelRevision · PRED</text><text x="14" y="180" font-size="10.8" font-weight="600" fill="#b45309">CanonicalEnvelope · RevisionLayer</text>
       </g>
     </g>
@@ -51,9 +51,9 @@
       <rect width="384" height="5" rx="3" fill="#be123c"/>
       <g clip-path="url(#sc-clip-4)">
         <text x="14" y="27" font-size="12" font-weight="700" fill="#be123c">SC-05</text>
-        <text x="14" y="48" font-size="14" font-weight="700" fill="#0f172a">定量评估、A/B 对比与外部训练集群开放闭环</text>
-        <text x="14" y="67" font-size="10.8" fill="#64748b">Evaluation, A/B Comparison &amp; External Training Handoff Loop</text>
-        <text x="14" y="94" font-size="11.8" fill="#334155">针对 2D 检测、多候选偏好裁判、ASR/TTS 与视频跨帧跟踪执</text><text x="14" y="112" font-size="11.8" fill="#334155">行定量评估与同口径 A/B 对比；一键打开「外部训练对接」抽</text><text x="14" y="130" font-size="11.8" fill="#334155">屉导出非测试集发布快照至 Slurm/K8s/Ray，训后回传预测…</text>
+        <text x="14" y="48" font-size="14" font-weight="700" fill="#0f172a">导出训练范围，比较回传预测</text>
+        <text x="14" y="67" font-size="10.8" fill="#64748b">Export training data and compare returned predictions</text>
+        <text x="14" y="94" font-size="11.8" fill="#334155">算法团队从发布版取训练清单，不含测试集。</text><text x="14" y="112" font-size="11.8" fill="#334155">客户在自有集群训练，按样本编号回传预测。</text><text x="14" y="130" font-size="11.8" fill="#334155">评估员在双方共同可评的样本上比较结果。</text>
         <text x="14" y="164" font-size="10.8" font-weight="600" fill="#be123c">核心实体：EVAL · EvaluationRun</text><text x="14" y="180" font-size="10.8" font-weight="600" fill="#be123c">ExternalTrainingHandoff · VER · SUB · MODEL</text>
       </g>
     </g>
@@ -62,9 +62,9 @@
       <rect width="384" height="5" rx="3" fill="#0369a1"/>
       <g clip-path="url(#sc-clip-5)">
         <text x="14" y="27" font-size="12" font-weight="700" fill="#0369a1">SC-06</text>
-        <text x="14" y="48" font-size="14" font-weight="700" fill="#0f172a">多模态片段策展、受控导出与全局任务监控</text>
-        <text x="14" y="67" font-size="10.8" fill="#64748b">Multimodal Moment Curation, Controlled Export &amp; Jobs Monitor</text>
-        <text x="14" y="94" font-size="11.8" fill="#334155">在浏览中按父样本检索并合并视频/点云/音频/文档片段，保存</text><text x="14" y="112" font-size="11.8" fill="#334155">零复制片段名单，按接收方权限选择 Mode A 引用清单（JSONL</text><text x="14" y="130" font-size="11.8" fill="#334155">/Parquet）或 Mode B 物理包交付；全局任务监控实时追踪…</text>
+        <text x="14" y="48" font-size="14" font-weight="700" fill="#0f172a">交付一批选定的录音片段</text>
+        <text x="14" y="67" font-size="10.8" fill="#64748b">Deliver selected audio clips</text>
+        <text x="14" y="94" font-size="11.8" fill="#334155">业务方选出一批需要核对的录音片段。</text><text x="14" y="112" font-size="11.8" fill="#334155">按接收方的原件读权，交付清单或打包。</text><text x="14" y="130" font-size="11.8" fill="#334155">接收方从导出记录取得清单或文件。</text>
         <text x="14" y="164" font-size="10.8" font-weight="600" fill="#0369a1">核心实体：SPAN · EXP · ExportFile · JOB · AUD · ACL</text>
       </g>
     </g>
