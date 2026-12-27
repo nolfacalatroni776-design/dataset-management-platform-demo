@@ -14,11 +14,11 @@
 - 核心实体：SRC, LOC, STORE, FILE, RES, Entitlement
 - 规格入口：reference.html#STG-PAGE-01
 
-## SC-03 多模态浏览、7 类行业查看器与质量语义策展 / Multimodal Browse, 7 Domain Viewers & Semantic Curation
+## SC-03 多模态浏览、全行业专用查看器与质量语义策展 / Multimodal Browse, Domain Viewers & Semantic Curation
 
-统一支持 2D 视觉、ASR 多轨波形转写、3D 自动驾驶点云与环视、具身 N-DoF 时序曲线、医学 3D CT（真实 HU 门控）、复杂文档原页 PDF 与结构化对话；配套质量扫描、去重与 2D 语义画布圈选。
+统一支持 2D 视觉、多候选偏好排序、ASR 多轨与单句 TTS 音频、原生视频双轨跨帧跟踪、3D 自动驾驶点云环视、具身 N-DoF 时序、医学 3D CT（真实 HU 门控）与复杂文档原页 PDF；配套质量扫描、去重与 2D 语义画布圈选。
 
-- 核心实体：ITEM, FIELD, IDX, VIEW, MedicalVolumeAsset
+- 核心实体：ITEM, FIELD, IDX, VIEW, CandidateSet, VideoTrack, MedicalVolumeAsset
 - 规格入口：reference.html#BRW-QUERY-01
 
 ## SC-04 本体绑定、BYOK/私有模型单条试用与批量预标注 / Ontology Pinning, Playground & Batch Pre-labeling

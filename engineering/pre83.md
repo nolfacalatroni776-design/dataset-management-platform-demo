@@ -4,7 +4,7 @@
 
 | 对象 / Record | 字段和操作 / Semantics |
 |---|---|
-| `orient.preannotation.schemes.v1` | `id,datasetId,source,archived,versions[].{number,savedAt,config}`。`schemeConfig` 白名单，`saveScheme` 追加，`snapshotScheme` 深拷贝。版本中排除名单、票据和凭证。Append revisions; do not embed credentials or receipts. |
+| `tars.preannotation.schemes.v1` | `id,datasetId,source,archived,versions[].{number,savedAt,config}`（解析层向下兼容历史旧键）。`schemeConfig` 白名单，`saveScheme` 追加，`snapshotScheme` 深拷贝。版本中排除名单、票据和凭证。Append revisions; do not embed credentials or receipts. |
 | `config` | `taskType,inputFields,inputFormat,contract.{roles,output,modelVersion,connectionRevision,adapter,validation},serviceId,versionIds,questionId,mappings,threshold,instruction,examples,execution,reviewRule`。本体任务只接受一个已发布 ID；分类 `contract.output.question` 保存名称和 ID。旧数组只读，迁移先重新选择。One published ID when required; preserve old arrays for reading. |
 | `trial` | 试跑锁定工作空间、数据集、版本成员、配置修订与操作者。结果只用于确认输入输出，历史记录不能授权新运行。Pin workspace, dataset, version members, configuration revision and actor. Historical trials do not authorize new runs. |
 | `preannotate` | `schemeSnapshot,runConfig,trialId,inputIds,inputRows,manifest,classificationQuestion,ontologySnapshots,integrationConnection,executionAttempts,results[itemId]`。`manifest[].resources[]` 包含 name/type/revision/stamp；缺少原修订记 null，stamp 为本地内容指纹，不作安全校验。Keep frozen members and snapshots with each job. |

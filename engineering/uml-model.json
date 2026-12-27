@@ -16,14 +16,14 @@
     },
     {
       "id": "C",
-      "name": "数据源、存储、模型与算力",
-      "englishName": "Sources, Storage, Models & Compute",
+      "name": "数据源、存储与模型服务",
+      "englishName": "Data Sources, Storage & Model Services",
       "color": "#7c3aed"
     },
     {
       "id": "D",
-      "name": "导入、导出、任务与训练",
-      "englishName": "Import, Export, Jobs & Training",
+      "name": "导入、导出、外部对接与任务",
+      "englishName": "Ingest, Export, Handoff & Jobs",
       "color": "#b45309"
     },
     {
@@ -31,6 +31,48 @@
       "name": "检索、画布、评估与线上回流",
       "englishName": "Search, Canvas, Evaluation & Feedback",
       "color": "#be123c"
+    }
+  ],
+  "tiers": [
+    {
+      "id": "core_table",
+      "code": "T1",
+      "label": "T1 · 核心持久化主表",
+      "shortLabel": "T1 核心主表",
+      "englishName": "Core Tables",
+      "color": "#1d4ed8",
+      "bg": "#eff6ff",
+      "note": "核心关系型主表（PostgreSQL），强制事务一致、草稿乐观锁与外键/软删约束。"
+    },
+    {
+      "id": "job_run",
+      "code": "T2",
+      "label": "T2 · 异步作业与运行快照",
+      "shortLabel": "T2 作业快照",
+      "englishName": "Job & Run Tables",
+      "color": "#b45309",
+      "bg": "#fffbeb",
+      "note": "异步任务状态机与不可变运行快照；行级失败明细落对象存储 NDJSON。"
+    },
+    {
+      "id": "auth_audit",
+      "code": "T3",
+      "label": "T3 · 鉴权凭据与审计日志",
+      "shortLabel": "T3 鉴权审计",
+      "englishName": "Auth & Audit Logs",
+      "color": "#7c3aed",
+      "bg": "#faf5ff",
+      "note": "短期 TTL 会话、KMS 密文凭据与 Append-Only 不可变审计分区表。"
+    },
+    {
+      "id": "derived_vo_runtime",
+      "code": "T4",
+      "label": "T4 · 派生索引 / 值对象 / 代码策略（勿建主表）",
+      "shortLabel": "T4 派生与值对象",
+      "englishName": "Views / VOs / Runtime (No Main Table)",
+      "color": "#0f766e",
+      "bg": "#f0fdfa",
+      "note": "向量索引、列内 JSON Schema 值对象或后端策略类，切勿按实体硬建独立关系型主表。"
     }
   ],
   "extensions": {
@@ -144,7 +186,8 @@
       "ccBadges": [
         "ACL",
         "TRASH"
-      ]
+      ],
+      "tier": "core_table"
     },
     {
       "id": "VER",
@@ -254,7 +297,8 @@
           ]
         }
       ],
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "core_table"
     },
     {
       "id": "SUB",
@@ -347,7 +391,8 @@
           ]
         }
       ],
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "core_table"
     },
     {
       "id": "SPL",
@@ -415,7 +460,8 @@
           ]
         }
       ],
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "core_table"
     },
     {
       "id": "ITEM",
@@ -529,7 +575,8 @@
           ]
         }
       ],
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "core_table"
     },
     {
       "id": "RES",
@@ -643,7 +690,8 @@
           ]
         }
       ],
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "core_table"
     },
     {
       "id": "ACL",
@@ -731,7 +779,8 @@
           ]
         }
       ],
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "auth_audit"
     },
     {
       "id": "TRASH",
@@ -805,7 +854,8 @@
           ]
         }
       ],
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "job_run"
     },
     {
       "id": "FIELD",
@@ -900,7 +950,8 @@
           ]
         }
       ],
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "core_table"
     },
     {
       "id": "ONT",
@@ -983,7 +1034,8 @@
           ]
         }
       ],
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "core_table"
     },
     {
       "id": "ANN",
@@ -1102,7 +1154,8 @@
           ]
         }
       ],
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "core_table"
     },
     {
       "id": "PRED",
@@ -1118,7 +1171,7 @@
       ],
       "boundary": "读取或派生记录",
       "identity": "保存可复用的参数方案，并按任务与样本记录每次输出。例如复用客服摘要方案跑另一条记录，会得到新的任务结果，不修改人工标注。",
-      "plainDefinition": "预标注对象记录模型怎么批量先填草稿，以及每条结果。例如客服摘要可以保存一套参数，下周再选新文本运行，产出另一批摘要。统计从实例事实聚合为 orient.annotation_stats.v1，筛选与回浏览沿用同一份命中名单。",
+      "plainDefinition": "预标注对象记录模型怎么批量先填草稿，以及每条结果。例如客服摘要可以保存一套参数，下周再选新文本运行，产出另一批摘要。统计从实例事实聚合为 tars.annotation_stats.v1，筛选与回浏览沿用同一份命中名单。",
       "crossCutting": false,
       "fieldCount": 6,
       "opCount": 3,
@@ -1195,7 +1248,8 @@
           ]
         }
       ],
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "job_run"
     },
     {
       "id": "DER",
@@ -1289,7 +1343,8 @@
       ],
       "ccBadges": [
         "JOB"
-      ]
+      ],
+      "tier": "derived_vo_runtime"
     },
     {
       "id": "SRC",
@@ -1378,7 +1433,8 @@
       ],
       "ccBadges": [
         "ACL"
-      ]
+      ],
+      "tier": "core_table"
     },
     {
       "id": "LOC",
@@ -1473,7 +1529,8 @@
           ]
         }
       ],
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "core_table"
     },
     {
       "id": "QUERY",
@@ -1552,7 +1609,8 @@
           ]
         }
       ],
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "job_run"
     },
     {
       "id": "STORE",
@@ -1631,7 +1689,8 @@
           ]
         }
       ],
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "core_table"
     },
     {
       "id": "FILE",
@@ -1697,7 +1756,8 @@
           ]
         }
       ],
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "core_table"
     },
     {
       "id": "MODEL",
@@ -1769,7 +1829,8 @@
           ]
         }
       ],
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "core_table"
     },
     {
       "id": "IMP",
@@ -1915,7 +1976,8 @@
       ],
       "ccBadges": [
         "AUD"
-      ]
+      ],
+      "tier": "job_run"
     },
     {
       "id": "EXP",
@@ -2028,7 +2090,8 @@
           ]
         }
       ],
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "job_run"
     },
     {
       "id": "JOB",
@@ -2113,7 +2176,8 @@
       ],
       "ccBadges": [
         "AUD"
-      ]
+      ],
+      "tier": "job_run"
     },
     {
       "id": "AUD",
@@ -2190,7 +2254,8 @@
       ],
       "ccBadges": [
         "JOB"
-      ]
+      ],
+      "tier": "auth_audit"
     },
     {
       "id": "VIEW",
@@ -2280,7 +2345,8 @@
           ]
         }
       ],
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "derived_vo_runtime"
     },
     {
       "id": "IDX",
@@ -2379,7 +2445,8 @@
       ],
       "ccBadges": [
         "JOB"
-      ]
+      ],
+      "tier": "derived_vo_runtime"
     },
     {
       "id": "EVAL",
@@ -2448,7 +2515,7 @@
           "name": "config",
           "group": "DAT",
           "type": "类型化规则配置",
-          "constraint": "按模态固化的评估指标与匹配阈值配置（2D/3D 检测、ASR WER/CER/DER、LLM/VLM 裁判与 RAG 忠实度），并与后续模型训练闭环联动。"
+          "constraint": "按模态固化的评估指标与匹配阈值配置（2D/3D 检测、ASR WER/CER/DER、LLM/VLM 裁判与 RAG 忠实度），支持一键对接外部训练集群并回流评测。"
         }
       ],
       "operations": [
@@ -2473,7 +2540,8 @@
           ]
         }
       ],
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "job_run"
     },
     {
       "id": "HARD",
@@ -2568,7 +2636,8 @@
           ]
         }
       ],
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "derived_vo_runtime"
     },
     {
       "id": "Account",
@@ -2607,7 +2676,8 @@
       "operations": [],
       "fieldCount": 3,
       "opCount": 0,
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "core_table"
     },
     {
       "id": "Session",
@@ -2652,7 +2722,8 @@
       "operations": [],
       "fieldCount": 4,
       "opCount": 0,
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "auth_audit"
     },
     {
       "id": "Space",
@@ -2691,7 +2762,8 @@
       "operations": [],
       "fieldCount": 3,
       "opCount": 0,
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "core_table"
     },
     {
       "id": "Membership",
@@ -2730,7 +2802,8 @@
       "operations": [],
       "fieldCount": 3,
       "opCount": 0,
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "core_table"
     },
     {
       "id": "Invitation",
@@ -2775,7 +2848,8 @@
       "operations": [],
       "fieldCount": 4,
       "opCount": 0,
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "core_table"
     },
     {
       "id": "Role",
@@ -2814,7 +2888,8 @@
       "operations": [],
       "fieldCount": 3,
       "opCount": 0,
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "core_table"
     },
     {
       "id": "Entitlement",
@@ -2865,7 +2940,8 @@
       "operations": [],
       "fieldCount": 5,
       "opCount": 0,
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "auth_audit"
     },
     {
       "id": "Notification",
@@ -2904,14 +2980,15 @@
       "operations": [],
       "fieldCount": 3,
       "opCount": 0,
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "auth_audit"
     },
     {
       "id": "ExportFile",
       "name": "导出文件",
       "type": "实体",
       "stereotype": "«实体»",
-      "domain": "A",
+      "domain": "D",
       "workPackage": "Stage1B",
       "workPackages": [
         "Stage1B"
@@ -2955,14 +3032,15 @@
       "operations": [],
       "fieldCount": 5,
       "opCount": 0,
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "job_run"
     },
     {
       "id": "AuditEntry",
       "name": "审计事件",
       "type": "实体",
       "stereotype": "«实体»",
-      "domain": "A",
+      "domain": "D",
       "workPackage": "Stage1B",
       "workPackages": [
         "Stage1B"
@@ -2994,14 +3072,15 @@
       "operations": [],
       "fieldCount": 3,
       "opCount": 0,
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "auth_audit"
     },
     {
       "id": "RunRecord",
       "name": "运行记录",
       "type": "实体",
       "stereotype": "«实体»",
-      "domain": "A",
+      "domain": "D",
       "workPackage": "Stage1B",
       "workPackages": [
         "Stage1B"
@@ -3039,7 +3118,8 @@
       "operations": [],
       "fieldCount": 4,
       "opCount": 0,
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "job_run"
     },
     {
       "id": "CanonicalEnvelope",
@@ -3186,7 +3266,8 @@
       "operations": [],
       "fieldCount": 21,
       "opCount": 0,
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "derived_vo_runtime"
     },
     {
       "id": "AtomicPrimitive",
@@ -3225,7 +3306,8 @@
       "operations": [],
       "fieldCount": 3,
       "opCount": 0,
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "derived_vo_runtime"
     },
     {
       "id": "OntologyMappingRule",
@@ -3264,14 +3346,15 @@
       "operations": [],
       "fieldCount": 3,
       "opCount": 0,
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "derived_vo_runtime"
     },
     {
       "id": "ModelAlias",
       "name": "模型能力别名",
       "type": "实体",
       "stereotype": "«实体»",
-      "domain": "A",
+      "domain": "C",
       "workPackage": "Stage1B",
       "workPackages": [
         "Stage1B"
@@ -3321,14 +3404,15 @@
       "operations": [],
       "fieldCount": 6,
       "opCount": 0,
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "derived_vo_runtime"
     },
     {
       "id": "ProtocolDriver",
       "name": "协议驱动",
       "type": "实体",
       "stereotype": "«实体»",
-      "domain": "A",
+      "domain": "C",
       "workPackage": "Stage1B",
       "workPackages": [
         "Stage1B"
@@ -3360,14 +3444,15 @@
       "operations": [],
       "fieldCount": 3,
       "opCount": 0,
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "derived_vo_runtime"
     },
     {
       "id": "CredentialRef",
       "name": "凭证引用",
       "type": "实体",
       "stereotype": "«实体»",
-      "domain": "A",
+      "domain": "C",
       "workPackage": "Stage1B",
       "workPackages": [
         "Stage1B"
@@ -3399,14 +3484,15 @@
       "operations": [],
       "fieldCount": 3,
       "opCount": 0,
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "auth_audit"
     },
     {
       "id": "ModelRevision",
       "name": "生效配置修订",
       "type": "实体",
       "stereotype": "«实体»",
-      "domain": "A",
+      "domain": "C",
       "workPackage": "Stage1B",
       "workPackages": [
         "Stage1B"
@@ -3456,7 +3542,8 @@
       "operations": [],
       "fieldCount": 6,
       "opCount": 0,
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "core_table"
     },
     {
       "id": "ExecutionSnapshot",
@@ -3501,7 +3588,8 @@
       "operations": [],
       "fieldCount": 4,
       "opCount": 0,
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "job_run"
     },
     {
       "id": "InferenceShard",
@@ -3540,7 +3628,8 @@
       "operations": [],
       "fieldCount": 3,
       "opCount": 0,
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "derived_vo_runtime"
     },
     {
       "id": "GatewayCall",
@@ -3585,7 +3674,8 @@
       "operations": [],
       "fieldCount": 4,
       "opCount": 0,
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "derived_vo_runtime"
     },
     {
       "id": "RevisionLayer",
@@ -3630,7 +3720,8 @@
       "operations": [],
       "fieldCount": 4,
       "opCount": 0,
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "job_run"
     },
     {
       "id": "LoginRequest",
@@ -3692,7 +3783,8 @@
       ],
       "fieldCount": 5,
       "opCount": 1,
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "auth_audit"
     },
     {
       "id": "DeviceSession",
@@ -3760,7 +3852,8 @@
       ],
       "fieldCount": 6,
       "opCount": 1,
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "auth_audit"
     },
     {
       "id": "ApiApplication",
@@ -3828,7 +3921,8 @@
       ],
       "fieldCount": 6,
       "opCount": 1,
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "core_table"
     },
     {
       "id": "ApplicationGrant",
@@ -3884,7 +3978,8 @@
       ],
       "fieldCount": 4,
       "opCount": 1,
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "core_table"
     },
     {
       "id": "CredentialVersion",
@@ -3934,7 +4029,8 @@
       ],
       "fieldCount": 3,
       "opCount": 1,
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "auth_audit"
     },
     {
       "id": "MedicalVolumeAsset",
@@ -3991,7 +4087,8 @@
       "operations": [],
       "opCount": 0,
       "ccBadges": [],
-      "fieldCount": 6
+      "fieldCount": 6,
+      "tier": "derived_vo_runtime"
     },
     {
       "id": "EvaluationRun",
@@ -4054,7 +4151,8 @@
       "operations": [],
       "opCount": 0,
       "ccBadges": [],
-      "fieldCount": 7
+      "fieldCount": 7,
+      "tier": "job_run"
     },
     {
       "id": "ExternalTrainingHandoff",
@@ -4141,7 +4239,8 @@
       "operations": [],
       "opCount": 0,
       "ccBadges": [],
-      "fieldCount": 11
+      "fieldCount": 11,
+      "tier": "job_run"
     },
     {
       "id": "SPAN",
@@ -4246,7 +4345,8 @@
       "operations": [],
       "opCount": 0,
       "ccBadges": [],
-      "fieldCount": 14
+      "fieldCount": 14,
+      "tier": "derived_vo_runtime"
     },
     {
       "id": "CandidateSet",
@@ -4295,7 +4395,8 @@
         }
       ],
       "operations": [],
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "derived_vo_runtime"
     },
     {
       "id": "PreferenceRanking",
@@ -4363,7 +4464,8 @@
         }
       ],
       "operations": [],
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "derived_vo_runtime"
     },
     {
       "id": "VideoTrack",
@@ -4425,7 +4527,8 @@
         }
       ],
       "operations": [],
-      "ccBadges": []
+      "ccBadges": [],
+      "tier": "derived_vo_runtime"
     }
   ],
   "relations": [
@@ -10522,6 +10625,42 @@
       "reading": "reference.html#EXT-TRAIN-02"
     },
     {
+      "id": "SHL-CRUMB-SWITCH",
+      "name": "数据集面包屑快速切换器",
+      "englishName": "Dataset breadcrumb quick switcher",
+      "reading": "reference.html#SHL-CRUMB-SWITCH"
+    },
+    {
+      "id": "RUN-DIST-ASR-CONTENT",
+      "name": "转写内容分布与文本清洗信号面板",
+      "englishName": "Transcript content distribution and quality signals panel",
+      "reading": "reference.html#RUN-DIST-ASR-CONTENT"
+    },
+    {
+      "id": "EVL-REVIEWSET-01",
+      "name": "将评估错例一键加入待复核集合",
+      "englishName": "Add evaluation error items to a Browse review set",
+      "reading": "reference.html#EVL-REVIEWSET-01"
+    },
+    {
+      "id": "EVL-ERR-LEDGER",
+      "name": "检测 5 类互斥错误归因分布与下钻条",
+      "englishName": "5-category mutually exclusive detection error attribution bar",
+      "reading": "reference.html#EVL-ERR-LEDGER"
+    },
+    {
+      "id": "VWR-PREF-STAGE",
+      "name": "多候选偏好排序全幅对比工作台",
+      "englishName": "Multi-candidate preference ranking full-bleed comparison stage",
+      "reading": "reference.html#VWR-PREF-STAGE"
+    },
+    {
+      "id": "OVW-LINEAGE-01",
+      "name": "版本血缘与合规溯源抽屉",
+      "englishName": "Version lineage and compliance provenance drawer",
+      "reading": "reference.html#OVW-LINEAGE-01"
+    },
+    {
       "id": "MC-SRC",
       "name": "多模态多存储原件的逐文件版本校验与失权精准降级",
       "englishName": "Per-File Version Verification & Granular Access Degradation Across Stores",
@@ -11387,8 +11526,8 @@
     },
     {
       "id": "SHL-NAV-05",
-      "name": "进入集成管理中心（数据源 / 模型服务 / 算力 / 凭据）",
-      "englishName": "Open Integrations Hub (Sources, Models, Compute & API Access)",
+      "name": "进入集成管理中心（数据源 / 模型服务 / API 访问）",
+      "englishName": "Open Integrations Hub (Data Sources, Model Services & API Access)",
       "reading": "reference.html#SHL-NAV-05"
     },
     {
@@ -12665,14 +12804,14 @@
     },
     {
       "id": "SET-CUSTOM-01",
-      "name": "编辑工作空间自定义角色",
-      "englishName": "Edit a workspace-specific role",
+      "name": "工作空间内置角色范围说明（暂不启用自定义角色）",
+      "englishName": "Built-in workspace roles scope (custom roles inactive)",
       "reading": "reference.html#SET-CUSTOM-01"
     },
     {
       "id": "SET-RIGHTS-01",
-      "name": "配置有依赖关系的角色权限",
-      "englishName": "Configure rights with prerequisites",
+      "name": "三类内置角色权限依赖与隔离规则",
+      "englishName": "Built-in role rights dependency and isolation rules",
       "reading": "reference.html#SET-RIGHTS-01"
     },
     {

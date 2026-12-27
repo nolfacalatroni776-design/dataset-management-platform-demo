@@ -29,8 +29,14 @@
   .sec-grid{display:grid;gap:14px}
   .sec-card{background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:16px 20px}
   .sec-card h2{margin:0 0 8px;font-size:16.5px;color:var(--accent)}
+  .sec-card h3{margin:14px 0 6px;font-size:14px;color:var(--ink)}
   .sec-card p{margin:6px 0;color:var(--ink)}
   .sec-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding-top:8px;border-top:1px dashed var(--border2);font-size:12.5px}
+  .fnd-table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0 12px}
+  .fnd-table th,.fnd-table td{border:1px solid var(--border2);padding:7px 9px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+  .fnd-table th{background:var(--subtle);color:var(--ink);font-weight:700}
+  .fnd-table code{background:var(--subtle);padding:1px 5px;border-radius:4px;font:12px ui-monospace,SFMono-Regular,Menlo,monospace}
+  .fsm-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;border-radius:9px;background:#f8fafc;border:1px solid var(--border2);margin:8px 0 12px;font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace}
 </style>
 </head>
 <body>
@@ -43,7 +49,7 @@
   </header>
 <main class="eng-wrap">
   <h1 style="margin:0 0 6px;font-size:22px">基础平台与模型协议执行架构</h1>
-  <p style="margin:0 0 14px;color:var(--ink2)">对应 3 期 37 项功能清单中的 BYOK 凭据校验、独立修订层落库、工作空间 RBAC 与合规审计主干架构（与 <a href="uml-reading.html">全局 UML 实体模型</a> 及 <a href="access-spec.html">访问与权限规范</a> 严格同步）。</p>
+  <p style="margin:0 0 14px;color:var(--ink2)">对应 3 期 37 项功能清单中的 BYOK 凭据校验、独立修订层落库、工作空间 RBAC、合规审计与 6 类异步长任务统一契约（与 <a href="uml-reading.html">全局 UML 实体模型</a>、<a href="reference.html#sdk-openapi-contract">附录 B 统一 SDK/API/CLI</a> 及 <a href="access-spec.html">访问与权限规范</a> 严格同步）。</p>
   <div class="arch-imgs">
     <img src="inference-engine.svg" alt="六步异步推理执行与独立修订层落库">
     <img src="canonical-defense.svg" alt="模型方言统一与结构校验架构">
@@ -105,10 +111,65 @@
         <a href="../index.html#exports" target="_blank" rel="noopener">打开对应业务页面 ↗</a>
       </div>
     </section>
+
+    <section id="async-jobs-contract" class="sec-card" style="border-left:4px solid var(--accent)">
+      <h2>§8 · 平台 6 类异步长任务统一状态机、幂等键、并发锁与错误码总契约</h2>
+      <p>覆盖 Tars 全部 6 类大批量异步后台作业：<code>import</code>（数据导入）、<code>quality_dedup</code>（质量与去重分析）、<code>prelabel</code>（批量预标注）、<code>evaluation</code>（模型评估）、<code>vector_index</code>（向量索引构建）与 <code>export</code>（受控导出打包），对外统一暴露 <code>GET /v1/jobs/{job_id}</code> 与 <code>GET /v1/jobs/{job_id}/errors</code>（NDJSON）。</p>
+
+      <h3>8.1 归一化状态机与终态不变量</h3>
+      <div class="fsm-strip">
+        <span class="pill p1">QUEUED</span> →
+        <span class="pill p2">RUNNING [VALIDATING / INDEXING / INFERRING / PACKAGING]</span> →
+        <span class="pill p3">COMPLETED</span> |
+        <span class="pill p4">PARTIAL_FAILED</span> |
+        <span class="pill p5">FAILED</span> |
+        <span class="pill">CANCELLED</span>
+      </div>
+      <table class="fnd-table">
+        <thead><tr><th style="width:180px">状态 / 规则</th><th>统一语义与服务端硬不变量</th></tr></thead>
+        <tbody>
+          <tr><td><code>QUEUED → RUNNING</code></td><td>入队校验鉴权、配额与快照后分配唯一 <code>job_id</code> 与初始 <code>attempt=1</code>；运行态可上报细粒度子阶段 <code>sub_phase</code>（<code>VALIDATING</code> / <code>INDEXING</code> / <code>INFERRING</code> / <code>PACKAGING</code>）。</td></tr>
+          <tr><td>终态不可逆</td><td>进入 <code>COMPLETED</code> / <code>PARTIAL_FAILED</code> / <code>FAILED</code> / <code>CANCELLED</code> 后禁止原地回退；旧尝试的迟到回调不得覆盖高 <code>attempt_no</code> 或终态记录。</td></tr>
+          <tr><td><code>PARTIAL_FAILED</code> 不回滚</td><td>批量导入、预标注、索引遇到局部坏行或上游 429/5xx 时，已成功成员完整保留落库绝不回滚，失败行逐条写入 <code>GET /v1/jobs/{job_id}/errors</code>（<code>application/x-ndjson</code>）供精准重试。</td></tr>
+          <tr><td>协作式取消（<code>CANCELLED</code>）</td><td>取消请求仅停止尚未派发的分片或队列任务，保留已完成成员的真实回执，绝不伪造回滚；重复取消请求幂等返回同一结果。</td></tr>
+        </tbody>
+      </table>
+
+      <h3>8.2 强制 Idempotency-Key 幂等协议与并发快照锁</h3>
+      <table class="fnd-table">
+        <thead><tr><th style="width:210px">机制维度</th><th>统一平台契约（6 类作业通用）</th></tr></thead>
+        <tbody>
+          <tr><td><code>Idempotency-Key</code>（24h 窗口）</td><td>所有异步提交接口（<code>POST /v1/datasets/{id}/versions/{vid}/ingest-jobs</code>、<code>POST /v1/exports</code>、预标注/评估/质检/向量索引提交）强制携带请求头 <code>Idempotency-Key</code>。24 小时内<strong>同键同载荷指纹</strong>直接重放原 <code>job_id</code>（<code>idempotency_replayed: true</code>）；<strong>同键异载荷指纹</strong>立即拒绝并返回 <code>409 ERR_IDEMPOTENCY_CONFLICT</code>。</td></tr>
+          <tr><td>写草稿乐观锁（CAS）</td><td>写入类作业（<code>import</code>、<code>quality_dedup</code> 写派生列、<code>prelabel</code> 写独立修订层）仅允许面向可写 <code>DRAFT</code>，提交与落库双校验 <code>expected_draft_revision</code>；若并发修订变化立即返回 <code>409 ERR_DRAFT_REVISION_CONFLICT</code>，直写已发布版本返回 <code>409 ERR_VERSION_IMMUTABLE</code>。</td></tr>
+          <tr><td>只读消费快照隔离</td><td>消费类作业（<code>evaluation</code>、<code>export</code>、<code>vector_index</code> 及外部训练对接）在受理瞬间冻结成员集合、版本/<code>draft_revision</code> 与真值/本体指针，后续草稿增删改不污染运行中作业。</td></tr>
+          <tr><td>行级错误下载与重试协议</td><td>统一经 <code>GET /v1/jobs/{job_id}/errors</code> 流式拉取 NDJSON（每行含 <code>line / item_id / external_key / code / retryable / message</code>）。仅 <code>retryable=true</code>（如上游 429/5xx 超时）支持原地发起 <code>attempt + 1</code> 局部重试；格式或策略错误须修正输入后以新 <code>Idempotency-Key</code> 重新提交。</td></tr>
+        </tbody>
+      </table>
+
+      <h3>8.3 平台标准 HTTP 错误码总表</h3>
+      <table class="fnd-table">
+        <thead><tr><th style="width:84px">HTTP</th><th style="width:290px">标准错误码（code）</th><th>触发场景与客户端处理建议</th></tr></thead>
+        <tbody>
+          <tr><td><code>400</code></td><td><code>ERR_SCHEMA_MISMATCH</code> · <code>ERR_CHECKSUM_MISMATCH</code></td><td>字段类型不兼容、必填项缺失、<code>units[]</code> 超出 1,000 条/10 MB 上限，或分片上传 SHA-256 校验不一致；修正载荷后重发。</td></tr>
+          <tr><td><code>401</code></td><td><code>ERR_TOKEN_EXPIRED</code></td><td>设备会话已解除/过期或 OAuth 短期令牌失效；执行 <code>tars login</code> 或重新请求 <code>POST /v1/oauth/token</code> 换票。</td></tr>
+          <tr><td><code>403</code></td><td><code>ERR_PERMISSION_DENIED</code> · <code>ERR_STORAGE_UNTRUSTED</code> · <code>ERR_EXPORT_FORBIDDEN</code></td><td>Viewer 越权写操作、媒体 URI 越出授权前缀（含 SSRF 拦截），或数据集开启「仅在线浏览 · 禁止导出」策略。</td></tr>
+          <tr><td><code>404</code></td><td><code>ERR_JOB_NOT_FOUND</code></td><td>目标 <code>job_id</code> 不存在或当前主体无权访问所属空间/数据集（不泄露越权对象详情）。</td></tr>
+          <tr><td><code>409</code></td><td><code>ERR_VERSION_IMMUTABLE</code> · <code>ERR_DRAFT_REVISION_CONFLICT</code> · <code>ERR_IDEMPOTENCY_CONFLICT</code></td><td>直写已发布快照、草稿乐观锁版本号冲突，或复用 <code>Idempotency-Key</code> 时改动了请求载荷；拉取最新 <code>draft_revision</code> 或换新键重试。</td></tr>
+          <tr><td><code>422</code></td><td><code>ERR_PHI_UNVERIFIED</code> · <code>ERR_CALIB_INVALID</code></td><td>医疗影像缺失合法 <code>phi_declaration: true</code> 或存在未脱敏明文 PHI；智驾 3×3 内参或 4×4 外参正交性校验失败。</td></tr>
+          <tr><td><code>429</code></td><td><code>ERR_RATE_LIMIT</code></td><td>触发工作空间并发或上游模型 RPM/TPM 限流；遵循 <code>Retry-After</code> 指数退避并复用原 <code>Idempotency-Key</code> 重试。</td></tr>
+        </tbody>
+      </table>
+
+      <div class="sec-meta">
+        <code>JOB → ExecutionSnapshot → RevisionLayer → AuditEntry</code>
+        <span><a href="reference.html#sdk-openapi-contract">互链：附录 B · SDK / OpenAPI / CLI 契约 →</a> · <a href="access-spec.html">访问与权限规范 →</a></span>
+      </div>
+    </section>
   </div>
   <div class="eng-card" style="margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center">
     <strong>关联参考：</strong>
     <a href="reference.html#data-architecture">数据存储与四层架构动图</a>
+    <a href="reference.html#sdk-openapi-contract">附录 B · SDK / OpenAPI / CLI 契约</a>
     <a href="access-spec.html">个人设备登录与应用 API 规范</a>
     <a href="uml-reading.html">全局对象模型（UML）</a>
     <a href="model-routing.json" download>下载服务路由表 (model-routing.json)</a>

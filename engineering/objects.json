@@ -98,7 +98,8 @@
     "ccBadges": [
       "ACL",
       "TRASH"
-    ]
+    ],
+    "tier": "core_table"
   },
   {
     "id": "VER",
@@ -208,7 +209,8 @@
         ]
       }
     ],
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "core_table"
   },
   {
     "id": "SUB",
@@ -301,7 +303,8 @@
         ]
       }
     ],
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "core_table"
   },
   {
     "id": "SPL",
@@ -369,7 +372,8 @@
         ]
       }
     ],
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "core_table"
   },
   {
     "id": "ITEM",
@@ -483,7 +487,8 @@
         ]
       }
     ],
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "core_table"
   },
   {
     "id": "RES",
@@ -597,7 +602,8 @@
         ]
       }
     ],
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "core_table"
   },
   {
     "id": "ACL",
@@ -685,7 +691,8 @@
         ]
       }
     ],
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "auth_audit"
   },
   {
     "id": "TRASH",
@@ -759,7 +766,8 @@
         ]
       }
     ],
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "job_run"
   },
   {
     "id": "FIELD",
@@ -854,7 +862,8 @@
         ]
       }
     ],
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "core_table"
   },
   {
     "id": "ONT",
@@ -937,7 +946,8 @@
         ]
       }
     ],
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "core_table"
   },
   {
     "id": "ANN",
@@ -1056,7 +1066,8 @@
         ]
       }
     ],
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "core_table"
   },
   {
     "id": "PRED",
@@ -1072,7 +1083,7 @@
     ],
     "boundary": "读取或派生记录",
     "identity": "保存可复用的参数方案，并按任务与样本记录每次输出。例如复用客服摘要方案跑另一条记录，会得到新的任务结果，不修改人工标注。",
-    "plainDefinition": "预标注对象记录模型怎么批量先填草稿，以及每条结果。例如客服摘要可以保存一套参数，下周再选新文本运行，产出另一批摘要。统计从实例事实聚合为 orient.annotation_stats.v1，筛选与回浏览沿用同一份命中名单。",
+    "plainDefinition": "预标注对象记录模型怎么批量先填草稿，以及每条结果。例如客服摘要可以保存一套参数，下周再选新文本运行，产出另一批摘要。统计从实例事实聚合为 tars.annotation_stats.v1，筛选与回浏览沿用同一份命中名单。",
     "crossCutting": false,
     "fieldCount": 6,
     "opCount": 3,
@@ -1149,7 +1160,8 @@
         ]
       }
     ],
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "job_run"
   },
   {
     "id": "DER",
@@ -1243,7 +1255,8 @@
     ],
     "ccBadges": [
       "JOB"
-    ]
+    ],
+    "tier": "derived_vo_runtime"
   },
   {
     "id": "SRC",
@@ -1332,7 +1345,8 @@
     ],
     "ccBadges": [
       "ACL"
-    ]
+    ],
+    "tier": "core_table"
   },
   {
     "id": "LOC",
@@ -1427,7 +1441,8 @@
         ]
       }
     ],
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "core_table"
   },
   {
     "id": "QUERY",
@@ -1506,7 +1521,8 @@
         ]
       }
     ],
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "job_run"
   },
   {
     "id": "STORE",
@@ -1585,7 +1601,8 @@
         ]
       }
     ],
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "core_table"
   },
   {
     "id": "FILE",
@@ -1651,7 +1668,8 @@
         ]
       }
     ],
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "core_table"
   },
   {
     "id": "MODEL",
@@ -1723,7 +1741,8 @@
         ]
       }
     ],
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "core_table"
   },
   {
     "id": "IMP",
@@ -1869,7 +1888,8 @@
     ],
     "ccBadges": [
       "AUD"
-    ]
+    ],
+    "tier": "job_run"
   },
   {
     "id": "EXP",
@@ -1982,7 +2002,8 @@
         ]
       }
     ],
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "job_run"
   },
   {
     "id": "JOB",
@@ -2067,7 +2088,8 @@
     ],
     "ccBadges": [
       "AUD"
-    ]
+    ],
+    "tier": "job_run"
   },
   {
     "id": "AUD",
@@ -2144,7 +2166,8 @@
     ],
     "ccBadges": [
       "JOB"
-    ]
+    ],
+    "tier": "auth_audit"
   },
   {
     "id": "VIEW",
@@ -2234,7 +2257,8 @@
         ]
       }
     ],
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "derived_vo_runtime"
   },
   {
     "id": "IDX",
@@ -2333,7 +2357,8 @@
     ],
     "ccBadges": [
       "JOB"
-    ]
+    ],
+    "tier": "derived_vo_runtime"
   },
   {
     "id": "EVAL",
@@ -2402,7 +2427,7 @@
         "name": "config",
         "group": "DAT",
         "type": "类型化规则配置",
-        "constraint": "按模态固化的评估指标与匹配阈值配置（2D/3D 检测、ASR WER/CER/DER、LLM/VLM 裁判与 RAG 忠实度），并与后续模型训练闭环联动。"
+        "constraint": "按模态固化的评估指标与匹配阈值配置（2D/3D 检测、ASR WER/CER/DER、LLM/VLM 裁判与 RAG 忠实度），支持一键对接外部训练集群并回流评测。"
       }
     ],
     "operations": [
@@ -2427,7 +2452,8 @@
         ]
       }
     ],
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "job_run"
   },
   {
     "id": "HARD",
@@ -2522,7 +2548,8 @@
         ]
       }
     ],
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "derived_vo_runtime"
   },
   {
     "id": "Account",
@@ -2561,7 +2588,8 @@
     "operations": [],
     "fieldCount": 3,
     "opCount": 0,
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "core_table"
   },
   {
     "id": "Session",
@@ -2606,7 +2634,8 @@
     "operations": [],
     "fieldCount": 4,
     "opCount": 0,
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "auth_audit"
   },
   {
     "id": "Space",
@@ -2645,7 +2674,8 @@
     "operations": [],
     "fieldCount": 3,
     "opCount": 0,
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "core_table"
   },
   {
     "id": "Membership",
@@ -2684,7 +2714,8 @@
     "operations": [],
     "fieldCount": 3,
     "opCount": 0,
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "core_table"
   },
   {
     "id": "Invitation",
@@ -2729,7 +2760,8 @@
     "operations": [],
     "fieldCount": 4,
     "opCount": 0,
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "core_table"
   },
   {
     "id": "Role",
@@ -2768,7 +2800,8 @@
     "operations": [],
     "fieldCount": 3,
     "opCount": 0,
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "core_table"
   },
   {
     "id": "Entitlement",
@@ -2819,7 +2852,8 @@
     "operations": [],
     "fieldCount": 5,
     "opCount": 0,
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "auth_audit"
   },
   {
     "id": "Notification",
@@ -2858,14 +2892,15 @@
     "operations": [],
     "fieldCount": 3,
     "opCount": 0,
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "auth_audit"
   },
   {
     "id": "ExportFile",
     "name": "导出文件",
     "type": "实体",
     "stereotype": "«实体»",
-    "domain": "A",
+    "domain": "D",
     "workPackage": "Stage1B",
     "workPackages": [
       "Stage1B"
@@ -2909,14 +2944,15 @@
     "operations": [],
     "fieldCount": 5,
     "opCount": 0,
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "job_run"
   },
   {
     "id": "AuditEntry",
     "name": "审计事件",
     "type": "实体",
     "stereotype": "«实体»",
-    "domain": "A",
+    "domain": "D",
     "workPackage": "Stage1B",
     "workPackages": [
       "Stage1B"
@@ -2948,14 +2984,15 @@
     "operations": [],
     "fieldCount": 3,
     "opCount": 0,
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "auth_audit"
   },
   {
     "id": "RunRecord",
     "name": "运行记录",
     "type": "实体",
     "stereotype": "«实体»",
-    "domain": "A",
+    "domain": "D",
     "workPackage": "Stage1B",
     "workPackages": [
       "Stage1B"
@@ -2993,7 +3030,8 @@
     "operations": [],
     "fieldCount": 4,
     "opCount": 0,
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "job_run"
   },
   {
     "id": "CanonicalEnvelope",
@@ -3140,7 +3178,8 @@
     "operations": [],
     "fieldCount": 21,
     "opCount": 0,
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "derived_vo_runtime"
   },
   {
     "id": "AtomicPrimitive",
@@ -3179,7 +3218,8 @@
     "operations": [],
     "fieldCount": 3,
     "opCount": 0,
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "derived_vo_runtime"
   },
   {
     "id": "OntologyMappingRule",
@@ -3218,14 +3258,15 @@
     "operations": [],
     "fieldCount": 3,
     "opCount": 0,
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "derived_vo_runtime"
   },
   {
     "id": "ModelAlias",
     "name": "模型能力别名",
     "type": "实体",
     "stereotype": "«实体»",
-    "domain": "A",
+    "domain": "C",
     "workPackage": "Stage1B",
     "workPackages": [
       "Stage1B"
@@ -3275,14 +3316,15 @@
     "operations": [],
     "fieldCount": 6,
     "opCount": 0,
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "derived_vo_runtime"
   },
   {
     "id": "ProtocolDriver",
     "name": "协议驱动",
     "type": "实体",
     "stereotype": "«实体»",
-    "domain": "A",
+    "domain": "C",
     "workPackage": "Stage1B",
     "workPackages": [
       "Stage1B"
@@ -3314,14 +3356,15 @@
     "operations": [],
     "fieldCount": 3,
     "opCount": 0,
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "derived_vo_runtime"
   },
   {
     "id": "CredentialRef",
     "name": "凭证引用",
     "type": "实体",
     "stereotype": "«实体»",
-    "domain": "A",
+    "domain": "C",
     "workPackage": "Stage1B",
     "workPackages": [
       "Stage1B"
@@ -3353,14 +3396,15 @@
     "operations": [],
     "fieldCount": 3,
     "opCount": 0,
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "auth_audit"
   },
   {
     "id": "ModelRevision",
     "name": "生效配置修订",
     "type": "实体",
     "stereotype": "«实体»",
-    "domain": "A",
+    "domain": "C",
     "workPackage": "Stage1B",
     "workPackages": [
       "Stage1B"
@@ -3410,7 +3454,8 @@
     "operations": [],
     "fieldCount": 6,
     "opCount": 0,
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "core_table"
   },
   {
     "id": "ExecutionSnapshot",
@@ -3455,7 +3500,8 @@
     "operations": [],
     "fieldCount": 4,
     "opCount": 0,
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "job_run"
   },
   {
     "id": "InferenceShard",
@@ -3494,7 +3540,8 @@
     "operations": [],
     "fieldCount": 3,
     "opCount": 0,
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "derived_vo_runtime"
   },
   {
     "id": "GatewayCall",
@@ -3539,7 +3586,8 @@
     "operations": [],
     "fieldCount": 4,
     "opCount": 0,
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "derived_vo_runtime"
   },
   {
     "id": "RevisionLayer",
@@ -3584,7 +3632,8 @@
     "operations": [],
     "fieldCount": 4,
     "opCount": 0,
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "job_run"
   },
   {
     "id": "LoginRequest",
@@ -3646,7 +3695,8 @@
     ],
     "fieldCount": 5,
     "opCount": 1,
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "auth_audit"
   },
   {
     "id": "DeviceSession",
@@ -3714,7 +3764,8 @@
     ],
     "fieldCount": 6,
     "opCount": 1,
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "auth_audit"
   },
   {
     "id": "ApiApplication",
@@ -3782,7 +3833,8 @@
     ],
     "fieldCount": 6,
     "opCount": 1,
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "core_table"
   },
   {
     "id": "ApplicationGrant",
@@ -3838,7 +3890,8 @@
     ],
     "fieldCount": 4,
     "opCount": 1,
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "core_table"
   },
   {
     "id": "CredentialVersion",
@@ -3888,7 +3941,8 @@
     ],
     "fieldCount": 3,
     "opCount": 1,
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "auth_audit"
   },
   {
     "id": "MedicalVolumeAsset",
@@ -3945,7 +3999,8 @@
     "operations": [],
     "opCount": 0,
     "ccBadges": [],
-    "fieldCount": 6
+    "fieldCount": 6,
+    "tier": "derived_vo_runtime"
   },
   {
     "id": "EvaluationRun",
@@ -4008,7 +4063,8 @@
     "operations": [],
     "opCount": 0,
     "ccBadges": [],
-    "fieldCount": 7
+    "fieldCount": 7,
+    "tier": "job_run"
   },
   {
     "id": "ExternalTrainingHandoff",
@@ -4095,7 +4151,8 @@
     "operations": [],
     "opCount": 0,
     "ccBadges": [],
-    "fieldCount": 11
+    "fieldCount": 11,
+    "tier": "job_run"
   },
   {
     "id": "SPAN",
@@ -4200,7 +4257,8 @@
     "operations": [],
     "opCount": 0,
     "ccBadges": [],
-    "fieldCount": 14
+    "fieldCount": 14,
+    "tier": "derived_vo_runtime"
   },
   {
     "id": "CandidateSet",
@@ -4249,7 +4307,8 @@
       }
     ],
     "operations": [],
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "derived_vo_runtime"
   },
   {
     "id": "PreferenceRanking",
@@ -4317,7 +4376,8 @@
       }
     ],
     "operations": [],
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "derived_vo_runtime"
   },
   {
     "id": "VideoTrack",
@@ -4379,6 +4439,7 @@
       }
     ],
     "operations": [],
-    "ccBadges": []
+    "ccBadges": [],
+    "tier": "derived_vo_runtime"
   }
 ]

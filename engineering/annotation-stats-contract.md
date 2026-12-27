@@ -12,7 +12,7 @@
 
 `<taskId>-annotation-facts.jsonl` 每行一个当前命中的实例。没有命中时文件为空；实例命中名单按 `sample_id` 去重。状态下钻可能只有成员而没有实例，使用 `coverage.idsByState`。真值或导入层没有任务时，文件名前缀用层 ID。
 
-| `orient.annotation_stats.v1` 字段 | 口径 |
+| `tars.annotation_stats.v1` 字段（兼容历史旧名） | 口径 |
 |---|---|
 | `schema_version / meta` | 版本常量；`dataset_id / version / subset / split / source_type / task_id / layer_id / target_field / ontology:{id,version} / generated_at / applied_filters`。过滤器以 `{field,value}` 逐项记录，基线为 `[]`。无任务或本体时相应标识为 null。 |
 | `coverage` | `total_samples = succeeded_samples + failed_samples + not_run_samples`；正常无目标 `valid_empty_samples` 属成功，超时和结构非法属失败。`samples_with_annotations / total_instances` 说明原始范围，`matched_samples / matched_instances` 说明当前命中，基线也返回这两个字段。 |

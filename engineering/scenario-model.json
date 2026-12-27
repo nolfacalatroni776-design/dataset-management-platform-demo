@@ -36,8 +36,8 @@
     },
     {
       "id": "SC-03",
-      "name": "多模态浏览、7 类行业查看器与质量语义策展",
-      "englishName": "Multimodal Browse, 7 Domain Viewers & Semantic Curation",
+      "name": "多模态浏览、全行业专用查看器与质量语义策展",
+      "englishName": "Multimodal Browse, Domain Viewers & Semantic Curation",
       "route": "../index.html#browse",
       "spec": "reference.html#BRW-QUERY-01",
       "entities": [
@@ -45,9 +45,11 @@
         "FIELD",
         "IDX",
         "VIEW",
+        "CandidateSet",
+        "VideoTrack",
         "MedicalVolumeAsset"
       ],
-      "summary": "统一支持 2D 视觉、ASR 多轨波形转写、3D 自动驾驶点云与环视、具身 N-DoF 时序曲线、医学 3D CT（真实 HU 门控）、复杂文档原页 PDF 与结构化对话；配套质量扫描、去重与 2D 语义画布圈选。"
+      "summary": "统一支持 2D 视觉、多候选偏好排序、ASR 多轨与单句 TTS 音频、原生视频双轨跨帧跟踪、3D 自动驾驶点云环视、具身 N-DoF 时序、医学 3D CT（真实 HU 门控）与复杂文档原页 PDF；配套质量扫描、去重与 2D 语义画布圈选。"
     },
     {
       "id": "SC-04",
@@ -5428,6 +5430,42 @@
       "reading": "reference.html#EXT-TRAIN-02"
     },
     {
+      "id": "SHL-CRUMB-SWITCH",
+      "name": "数据集面包屑快速切换器",
+      "englishName": "Dataset breadcrumb quick switcher",
+      "reading": "reference.html#SHL-CRUMB-SWITCH"
+    },
+    {
+      "id": "RUN-DIST-ASR-CONTENT",
+      "name": "转写内容分布与文本清洗信号面板",
+      "englishName": "Transcript content distribution and quality signals panel",
+      "reading": "reference.html#RUN-DIST-ASR-CONTENT"
+    },
+    {
+      "id": "EVL-REVIEWSET-01",
+      "name": "将评估错例一键加入待复核集合",
+      "englishName": "Add evaluation error items to a Browse review set",
+      "reading": "reference.html#EVL-REVIEWSET-01"
+    },
+    {
+      "id": "EVL-ERR-LEDGER",
+      "name": "检测 5 类互斥错误归因分布与下钻条",
+      "englishName": "5-category mutually exclusive detection error attribution bar",
+      "reading": "reference.html#EVL-ERR-LEDGER"
+    },
+    {
+      "id": "VWR-PREF-STAGE",
+      "name": "多候选偏好排序全幅对比工作台",
+      "englishName": "Multi-candidate preference ranking full-bleed comparison stage",
+      "reading": "reference.html#VWR-PREF-STAGE"
+    },
+    {
+      "id": "OVW-LINEAGE-01",
+      "name": "版本血缘与合规溯源抽屉",
+      "englishName": "Version lineage and compliance provenance drawer",
+      "reading": "reference.html#OVW-LINEAGE-01"
+    },
+    {
       "id": "MC-SRC",
       "name": "多模态多存储原件的逐文件版本校验与失权精准降级",
       "englishName": "Per-File Version Verification & Granular Access Degradation Across Stores",
@@ -6293,8 +6331,8 @@
     },
     {
       "id": "SHL-NAV-05",
-      "name": "进入集成管理中心（数据源 / 模型服务 / 算力 / 凭据）",
-      "englishName": "Open Integrations Hub (Sources, Models, Compute & API Access)",
+      "name": "进入集成管理中心（数据源 / 模型服务 / API 访问）",
+      "englishName": "Open Integrations Hub (Data Sources, Model Services & API Access)",
       "reading": "reference.html#SHL-NAV-05"
     },
     {
@@ -7571,14 +7609,14 @@
     },
     {
       "id": "SET-CUSTOM-01",
-      "name": "编辑工作空间自定义角色",
-      "englishName": "Edit a workspace-specific role",
+      "name": "工作空间内置角色范围说明（暂不启用自定义角色）",
+      "englishName": "Built-in workspace roles scope (custom roles inactive)",
       "reading": "reference.html#SET-CUSTOM-01"
     },
     {
       "id": "SET-RIGHTS-01",
-      "name": "配置有依赖关系的角色权限",
-      "englishName": "Configure rights with prerequisites",
+      "name": "三类内置角色权限依赖与隔离规则",
+      "englishName": "Built-in role rights dependency and isolation rules",
       "reading": "reference.html#SET-RIGHTS-01"
     },
     {
