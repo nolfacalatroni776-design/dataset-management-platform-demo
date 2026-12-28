@@ -1,0 +1,1297 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tars · 产品与数据全链路可视化说明（9 章）</title>
+<style>
+  
+  :root{--bg:#f8fafc;--surface:#ffffff;--subtle:#f1f5f9;--wash:#e2e8f0;--ink:#0f172a;--ink2:#334155;--muted:#64748b;--border:#cbd5e1;--border2:#e2e8f0;--accent:#17478b;--accent-bg:#eff6ff;--err-bg:#fef2f2;--err-fg:#b91c1c;--err-border:#fca5a5}
+  *{box-sizing:border-box}
+  body{margin:0;font:14.5px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  header.eng-bar{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+  header.eng-bar .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15.5px;color:var(--ink)}
+  header.eng-bar nav{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:550}
+  header.eng-bar nav a[aria-current="page"]{color:#0f172a;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:2px}
+  .eng-wrap{max-width:1280px;margin:0 auto;padding:22px 20px 56px;scroll-margin-top:64px}
+  .eng-card{background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:18px 20px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  .pill{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:650;background:var(--subtle);color:var(--ink2);border:1px solid var(--border2);white-space:nowrap}
+  .pill.p1{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+  .pill.p2{background:#f0fdfa;color:#0f766e;border-color:#99f6e4}
+  .pill.p3{background:#faf5ff;color:#7e22ce;border-color:#e9d5ff}
+  .pill.p4{background:#fffbeb;color:#b45309;border-color:#fde68a}
+  .pill.p5{background:#fff1f2;color:#be123c;border-color:#fecdd3}
+
+  
+  *, *::before, *::after { box-sizing: border-box; }
+  .pg-page-shell { max-width: 1200px; margin: 0 auto; padding: 22px 20px 56px; font-size: 13.5px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+
+  .pg-root {
+    --pg-blue: var(--chart-1, #2563eb);
+    --pg-teal: var(--chart-2, #0d9488);
+    --pg-amber: var(--chart-3, #d97706);
+    --pg-purple: var(--chart-4, #7c3aed);
+    --pg-rose: var(--chart-5, #e11d48);
+    --pg-soft-blue: color-mix(in srgb, var(--chart-1, #2563eb) 10%, var(--card, #ffffff));
+    --pg-soft-teal: color-mix(in srgb, var(--chart-2, #0d9488) 10%, var(--card, #ffffff));
+    --pg-soft-amber: color-mix(in srgb, var(--chart-3, #d97706) 10%, var(--card, #ffffff));
+    --pg-soft-purple: color-mix(in srgb, var(--chart-4, #7c3aed) 10%, var(--card, #ffffff));
+    --pg-soft-rose: color-mix(in srgb, var(--chart-5, #e11d48) 10%, var(--card, #ffffff));
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .pg-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border, #e5e7eb);
+  }
+  .pg-hero h1 {
+    margin: 0 0 4px;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+  }
+  .pg-hero p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted-foreground, #64748b);
+    max-width: 72ch;
+  }
+
+  .pg-mode {
+    display: inline-flex;
+    gap: 3px;
+    padding: 3px;
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: var(--radius, 8px);
+    background: var(--muted, #f1f5f9);
+    flex-shrink: 0;
+  }
+  .pg-mode button {
+    border: 0;
+    background: transparent;
+    color: var(--muted-foreground, #475569);
+    padding: 5px 10px;
+    border-radius: calc(var(--radius, 8px) - 2px);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pg-mode button:hover { color: var(--foreground, #171717); }
+  .pg-mode button[aria-pressed="true"] {
+    background: var(--card, #ffffff);
+    color: var(--foreground, #171717);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  }
+
+  .pg-panel {
+    background: var(--card, #ffffff);
+    color: var(--card-foreground, #171717);
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: var(--radius, 10px);
+    padding: 16px 18px;
+  }
+  .pg-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .pg-panel-head h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 650;
+  }
+  .pg-hint {
+    font-size: 12px;
+    color: var(--muted-foreground, #64748b);
+  }
+
+  .pg-svg-wrap { width: 100%; overflow-x: auto; }
+  .pg-svg { display: block; width: 100%; min-width: 720px; height: auto; }
+  .pg-node { cursor: pointer; }
+  .pg-node:hover rect.n-box { stroke-width: 2.2; }
+  .pg-node.is-active rect.n-box { stroke-width: 2.6; }
+
+  .pg-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pg-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: var(--radius, 8px);
+    border: 1px solid var(--border, #e5e7eb);
+    background: var(--card, #ffffff);
+    color: var(--foreground, #171717);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 550;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pg-tab:hover {
+    background: var(--accent, #f1f5f9);
+    color: var(--accent-foreground, #0f172a);
+  }
+  .pg-tab[aria-selected="true"] {
+    background: var(--primary, #0f172a);
+    color: var(--primary-foreground, #ffffff);
+    border-color: var(--primary, #0f172a);
+  }
+  .pg-tab-n {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: color-mix(in srgb, currentColor 14%, transparent);
+  }
+
+  .pg-chapters {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .pg-chapter {
+    background: var(--card, #ffffff);
+    color: var(--card-foreground, #171717);
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: var(--radius, 10px);
+    padding: 18px 20px;
+  }
+  .pg-chapter.is-hidden { display: none; }
+
+  .pg-ch-title {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .pg-lead {
+    margin: 0 0 14px;
+    font-size: 13.5px;
+    color: var(--foreground, #1e293b);
+  }
+  .pg-subh {
+    margin: 14px 0 8px;
+    font-size: 13.5px;
+    font-weight: 650;
+  }
+
+  .pg-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .pg-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 820px) {
+    .pg-grid-2, .pg-grid-3 { grid-template-columns: 1fr; }
+  }
+
+  .pg-card {
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: var(--radius, 8px);
+    padding: 13px 15px;
+    background: var(--background, #ffffff);
+  }
+  .pg-card.t-blue { background: var(--pg-soft-blue); border-color: color-mix(in srgb, var(--pg-blue) 26%, var(--border, #e5e7eb)); }
+  .pg-card.t-teal { background: var(--pg-soft-teal); border-color: color-mix(in srgb, var(--pg-teal) 26%, var(--border, #e5e7eb)); }
+  .pg-card.t-amber { background: var(--pg-soft-amber); border-color: color-mix(in srgb, var(--pg-amber) 26%, var(--border, #e5e7eb)); }
+  .pg-card.t-purple { background: var(--pg-soft-purple); border-color: color-mix(in srgb, var(--pg-purple) 26%, var(--border, #e5e7eb)); }
+  .pg-card.t-rose { background: var(--pg-soft-rose); border-color: color-mix(in srgb, var(--pg-rose) 26%, var(--border, #e5e7eb)); }
+
+  .pg-card h4 {
+    margin: 0 0 6px;
+    font-size: 13.5px;
+    font-weight: 650;
+  }
+  .pg-card p {
+    margin: 0 0 6px;
+    font-size: 12.8px;
+    color: var(--muted-foreground, #475569);
+  }
+  .pg-card p:last-child, .pg-card ul:last-child { margin-bottom: 0; }
+  .pg-card ul {
+    margin: 4px 0 0;
+    padding-left: 17px;
+    font-size: 12.8px;
+    color: var(--foreground, #1e293b);
+  }
+  .pg-card li { margin-bottom: 5px; }
+
+  code {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
+    font-size: 12px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--muted, #f1f5f9);
+    color: var(--foreground, #0f172a);
+  }
+  pre.pg-code {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: var(--radius, 8px);
+    background: var(--muted, #f8fafc);
+    border: 1px solid var(--border, #e5e7eb);
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
+    font-size: 11.8px;
+    line-height: 1.55;
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  .pg-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    border: 1px solid var(--border, #e5e7eb);
+    background: var(--card, #ffffff);
+    color: var(--muted-foreground, #475569);
+  }
+  .pg-pill.c-blue { color: var(--pg-blue); border-color: color-mix(in srgb, var(--pg-blue) 35%, transparent); background: var(--pg-soft-blue); }
+  .pg-pill.c-teal { color: var(--pg-teal); border-color: color-mix(in srgb, var(--pg-teal) 35%, transparent); background: var(--pg-soft-teal); }
+  .pg-pill.c-amber { color: var(--pg-amber); border-color: color-mix(in srgb, var(--pg-amber) 35%, transparent); background: var(--pg-soft-amber); }
+  .pg-pill.c-purple { color: var(--pg-purple); border-color: color-mix(in srgb, var(--pg-purple) 35%, transparent); background: var(--pg-soft-purple); }
+
+  .pg-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: var(--radius, 8px);
+    margin-top: 10px;
+  }
+  table.pg-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.4px;
+    text-align: left;
+  }
+  table.pg-table th {
+    background: var(--muted, #f8fafc);
+    color: var(--muted-foreground, #475569);
+    font-weight: 650;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border, #e5e7eb);
+    white-space: nowrap;
+  }
+  table.pg-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border, #e5e7eb);
+    vertical-align: top;
+  }
+  table.pg-table tr:last-child td { border-bottom: 0; }
+  table.pg-table tr:hover td { background: color-mix(in srgb, var(--muted, #f1f5f9) 45%, transparent); }
+
+  .pg-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 12px 0 10px;
+  }
+  .pg-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pg-fbtn {
+    border: 1px solid var(--border, #e5e7eb);
+    background: var(--background, #ffffff);
+    color: var(--foreground, #171717);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 550;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pg-fbtn:hover { background: var(--accent, #f1f5f9); color: var(--accent-foreground, #0f172a); }
+  .pg-fbtn[aria-pressed="true"] {
+    background: var(--primary, #0f172a);
+    color: var(--primary-foreground, #ffffff);
+    border-color: var(--primary, #0f172a);
+  }
+  .pg-search {
+    border: 1px solid var(--input, #d1d5db);
+    background: var(--background, #ffffff);
+    color: var(--foreground, #171717);
+    border-radius: var(--radius, 6px);
+    padding: 5px 10px;
+    font: inherit;
+    font-size: 12.5px;
+    min-width: 220px;
+  }
+  .pg-search:focus { outline: 2px solid var(--ring, #2563eb); outline-offset: 1px; }
+
+  .pg-note {
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-radius: var(--radius, 8px);
+    border-left: 3px solid var(--pg-amber);
+    background: var(--muted, #f8fafc);
+    font-size: 12.6px;
+  }
+
+  .pg-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px solid var(--border, #e5e7eb);
+    gap: 8px;
+  }
+  .pg-step-btn {
+    border: 1px solid var(--border, #e5e7eb);
+    background: var(--background, #ffffff);
+    color: var(--foreground, #171717);
+    padding: 5px 12px;
+    border-radius: var(--radius, 6px);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pg-step-btn:hover { background: var(--accent, #f1f5f9); color: var(--accent-foreground, #0f172a); }
+  .pg-step-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .pg-page-shell, .pg-root { --background:#ffffff; --foreground:#0f172a; --card:#ffffff; --card-foreground:#0f172a; --muted:#f1f5f9; --muted-foreground:#475569; --accent:#f1f5f9; --accent-foreground:#0f172a; --border:#e2e8f0; --input:#cbd5e1; --primary:#0f172a; --primary-foreground:#ffffff; }
+</style>
+</head>
+<body>
+<header class="eng-bar">
+    <div class="brand"><span>Tars 研发参考</span><span class="pill">全链路可视化说明（9 章）</span></div>
+    <nav aria-label="研发参考导航">
+      <a href="lifecycle-guide.html" aria-current="page">全链路可视化说明（9 章）</a><a href="reference.html">研发参考与架构动图</a><a href="index.html#list">3 期 37 项功能清单</a><a href="uml-reading.html">全局 UML 浏览器</a><a href="stage1-navigation.html">7 大导航入口</a><a href="business-guide.html">客户操作流程</a><a href="foundation.html">基础平台架构</a><a href="access-spec.html">访问与权限规范</a>
+      <a href="../index.html" target="_blank" rel="noopener">返回主应用 ↗</a>
+    </nav>
+  </header>
+<main class="pg-page-shell">
+<div class="pg-root">
+  <header class="pg-hero">
+    <div>
+      <h1>Tars 是怎么管理训练数据的？</h1>
+      <p>从一条样本长什么样开始，按实际干活的顺序，把字段类型、浏览查看、导入、预标注与统计、筛选检索、模型评估、难例整理和底层存储讲清楚。</p>
+    </div>
+    <div class="pg-mode" role="group" aria-label="阅读方式">
+      <button type="button" id="m-focus" aria-pressed="true">按章看</button>
+      <button type="button" id="m-all" aria-pressed="false">展开全 9 章</button>
+    </div>
+  </header>
+
+  <!-- Overview Map -->
+  <section class="pg-panel" aria-label="全流程地图">
+    <div class="pg-panel-head">
+      <h2>一份数据在 Tars 里走过的路</h2>
+      <span class="pg-hint">点任意方块跳到对应章节</span>
+    </div>
+    <div class="pg-svg-wrap">
+      <svg class="pg-svg" viewBox="0 0 960 274" role="img" aria-label="Tars 9 个环节流程地图">
+        <defs>
+          <marker id="pa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="currentColor" opacity="0.55"/>
+          </marker>
+        </defs>
+
+        <g class="pg-node is-active" data-goto="c1">
+          <rect class="n-box" x="14" y="14" width="206" height="72" rx="9" fill="var(--pg-soft-blue)" stroke="var(--pg-blue)" stroke-width="1.6"/>
+          <text x="28" y="37" font-size="12.5" font-weight="700" fill="var(--foreground, #171717)">1. 一条数据长什么样</text>
+          <text x="28" y="55" font-size="11" fill="var(--muted-foreground, #475569)">样本字段 + FileRef 引用</text>
+          <text x="28" y="72" font-size="10.5" fill="var(--muted-foreground, #64748b)">版本与划分放在外层管理</text>
+        </g>
+
+        <line x1="220" y1="50" x2="254" y2="50" stroke="var(--muted-foreground, #64748b)" stroke-width="1.5" marker-end="url(#pa)"/>
+
+        <g class="pg-node" data-goto="c2">
+          <rect class="n-box" x="256" y="14" width="206" height="72" rx="9" fill="var(--pg-soft-purple)" stroke="var(--pg-purple)" stroke-width="1.5"/>
+          <text x="270" y="37" font-size="12.5" font-weight="700" fill="var(--foreground, #171717)">2. 支持的 34 种字段类型</text>
+          <text x="270" y="55" font-size="11" fill="var(--muted-foreground, #475569)">核心素材 17 · 属性元信息 8 · 标注 9</text>
+          <text x="270" y="72" font-size="10.5" fill="var(--muted-foreground, #64748b)">全平台共用一套类型口径</text>
+        </g>
+
+        <line x1="462" y1="50" x2="496" y2="50" stroke="var(--muted-foreground, #64748b)" stroke-width="1.5" marker-end="url(#pa)"/>
+
+        <g class="pg-node" data-goto="c4">
+          <rect class="n-box" x="498" y="14" width="206" height="72" rx="9" fill="var(--pg-soft-teal)" stroke="var(--pg-teal)" stroke-width="1.5"/>
+          <text x="512" y="37" font-size="12.5" font-weight="700" fill="var(--foreground, #171717)">4. 两步把数据导进来</text>
+          <text x="512" y="55" font-size="11" fill="var(--muted-foreground, #475569)">本地 / 对象存储 / 只读 SQL</text>
+          <text x="512" y="72" font-size="10.5" fill="var(--muted-foreground, #64748b)">新增样本，或按 ID 补列回流</text>
+        </g>
+
+        <line x1="704" y1="50" x2="738" y2="50" stroke="var(--muted-foreground, #64748b)" stroke-width="1.5" marker-end="url(#pa)"/>
+
+        <g class="pg-node" data-goto="c3">
+          <rect class="n-box" x="740" y="14" width="206" height="72" rx="9" fill="var(--pg-soft-blue)" stroke="var(--pg-blue)" stroke-width="1.5"/>
+          <text x="754" y="37" font-size="12.5" font-weight="700" fill="var(--foreground, #171717)">3. 三种视图看数据</text>
+          <text x="754" y="55" font-size="11" fill="var(--muted-foreground, #475569)">表格扫摘要 / 画廊看图 / 详情精审</text>
+          <text x="754" y="72" font-size="10.5" fill="var(--muted-foreground, #64748b)">原始 JSON 收进详情抽屉</text>
+        </g>
+
+        <path d="M 843 86 L 843 114" fill="none" stroke="var(--muted-foreground, #64748b)" stroke-width="1.5" marker-end="url(#pa)"/>
+
+        <g class="pg-node" data-goto="c6">
+          <rect class="n-box" x="740" y="116" width="206" height="72" rx="9" fill="var(--pg-soft-teal)" stroke="var(--pg-teal)" stroke-width="1.5"/>
+          <text x="754" y="139" font-size="12.5" font-weight="700" fill="var(--foreground, #171717)">6. 筛选与找相似</text>
+          <text x="754" y="157" font-size="11" fill="var(--muted-foreground, #475569)">组合条件 + 语义画布检索</text>
+          <text x="754" y="174" font-size="10.5" fill="var(--muted-foreground, #64748b)">常用条件存成视图直接复用</text>
+        </g>
+
+        <line x1="740" y1="152" x2="706" y2="152" stroke="var(--muted-foreground, #64748b)" stroke-width="1.5" marker-end="url(#pa)"/>
+
+        <g class="pg-node" data-goto="c5">
+          <rect class="n-box" x="498" y="116" width="206" height="72" rx="9" fill="var(--pg-soft-amber)" stroke="var(--pg-amber)" stroke-width="1.5"/>
+          <text x="512" y="139" font-size="12.5" font-weight="700" fill="var(--foreground, #171717)">5. 批量预标注与统计</text>
+          <text x="512" y="157" font-size="11" fill="var(--muted-foreground, #475569)">先试跑 1–3 条，再异步全量跑</text>
+          <text x="512" y="174" font-size="10.5" fill="var(--muted-foreground, #64748b)">点统计分布柱子直接看样本</text>
+        </g>
+
+        <line x1="498" y1="152" x2="464" y2="152" stroke="var(--muted-foreground, #64748b)" stroke-width="1.5" marker-end="url(#pa)"/>
+
+        <g class="pg-node" data-goto="c7">
+          <rect class="n-box" x="256" y="116" width="206" height="72" rx="9" fill="var(--pg-soft-purple)" stroke="var(--pg-purple)" stroke-width="1.5"/>
+          <text x="270" y="139" font-size="12.5" font-weight="700" fill="var(--foreground, #171717)">7. 评估模型与 A/B 对比</text>
+          <text x="270" y="157" font-size="11" fill="var(--muted-foreground, #475569)">mAP / WER / 偏好一致 / MOTA</text>
+          <text x="270" y="174" font-size="10.5" fill="var(--muted-foreground, #64748b)">勾选两次评估比共同样本变化</text>
+        </g>
+
+        <line x1="256" y1="152" x2="222" y2="152" stroke="var(--muted-foreground, #64748b)" stroke-width="1.5" marker-end="url(#pa)"/>
+
+        <g class="pg-node" data-goto="c8">
+          <rect class="n-box" x="14" y="116" width="206" height="72" rx="9" fill="var(--pg-soft-rose)" stroke="var(--pg-rose)" stroke-width="1.5"/>
+          <text x="28" y="139" font-size="12.5" font-weight="700" fill="var(--foreground, #171717)">8. 找难例并送去精标/训练</text>
+          <text x="28" y="157" font-size="11" fill="var(--muted-foreground, #475569)">评估错题 + 低置信/模型分歧</text>
+          <text x="28" y="174" font-size="10.5" fill="var(--muted-foreground, #64748b)">导包精标、发版导出给外部训练</text>
+        </g>
+
+        <path d="M 117 116 L 117 100 L 601 100 L 601 88" fill="none" stroke="var(--pg-rose)" stroke-dasharray="4 3" stroke-width="1.2" opacity="0.75" marker-end="url(#pa)"/>
+        <text x="358" y="97" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--pg-rose)">人工精标回流 / 外部训练完的预测回传，按 item_id 写进新列</text>
+
+        <g class="pg-node" data-goto="c9">
+          <rect class="n-box" x="14" y="208" width="932" height="54" rx="9" fill="var(--muted, #f8fafc)" stroke="var(--border, #cbd5e1)" stroke-width="1.5"/>
+          <text x="30" y="230" font-size="12.8" font-weight="700" fill="var(--foreground, #171717)">9. 底层怎么存</text>
+          <text x="148" y="230" font-size="11.4" font-weight="600" fill="var(--pg-blue)">大文件留对象存储（零拷贝计 0 GB）</text>
+          <text x="412" y="230" font-size="11.4" font-weight="600" fill="var(--pg-teal)">关系库管版本权限 + Lance v2 存样本与向量</text>
+          <text x="30" y="249" font-size="11" fill="var(--muted-foreground, #475569)">读副本随数据规模演进：5000 万以下用嵌入式 LanceDB，5000 万以上切分布式 LanceDB，上亿高并发筛选再挂 ClickHouse + 向量库</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Nav tabs -->
+  <nav class="pg-nav" role="tablist" aria-label="章节切换">
+    <button type="button" class="pg-tab" role="tab" data-goto="c1" aria-selected="true"><span class="pg-tab-n">1</span>一条数据结构</button>
+    <button type="button" class="pg-tab" role="tab" data-goto="c2" aria-selected="false"><span class="pg-tab-n">2</span>34 种字段</button>
+    <button type="button" class="pg-tab" role="tab" data-goto="c3" aria-selected="false"><span class="pg-tab-n">3</span>怎么看数据</button>
+    <button type="button" class="pg-tab" role="tab" data-goto="c4" aria-selected="false"><span class="pg-tab-n">4</span>怎么导入</button>
+    <button type="button" class="pg-tab" role="tab" data-goto="c5" aria-selected="false"><span class="pg-tab-n">5</span>预标注与统计</button>
+    <button type="button" class="pg-tab" role="tab" data-goto="c6" aria-selected="false"><span class="pg-tab-n">6</span>筛选与找相似</button>
+    <button type="button" class="pg-tab" role="tab" data-goto="c7" aria-selected="false"><span class="pg-tab-n">7</span>模型评估</button>
+    <button type="button" class="pg-tab" role="tab" data-goto="c8" aria-selected="false"><span class="pg-tab-n">8</span>难例挖掘</button>
+    <button type="button" class="pg-tab" role="tab" data-goto="c9" aria-selected="false"><span class="pg-tab-n">9</span>底层存储</button>
+  </nav>
+
+  <div class="pg-chapters">
+
+    <!-- 1 -->
+    <section class="pg-chapter" id="c1">
+      <h2 class="pg-ch-title">1. 一条数据在 Tars 里长什么样</h2>
+      <p class="pg-lead">
+        做训练数据时最怕两件事：一是把图片、视频原件搬来搬去占满存储，二是改一次标注或补一列打分，把已经发出去训模型的历史版本弄乱了。为了解决这两个问题，Tars 把<strong>「单条样本的内容」</strong>和<strong>「版本与划分管理」</strong>拆成两层分开存。
+      </p>
+
+      <div class="pg-grid-2">
+        <div class="pg-card t-blue">
+          <h4>样本自身存什么（单条 Record）</h4>
+          <ul>
+            <li><strong>样本主键 <code>item_id</code></strong>：按纯文本精确对齐（<code>"001"</code> 和 <code>"1"</code> 视为两条不同样本），以后补属性或回流外部标注全靠它对号入座。</li>
+            <li><strong>原始字段与媒体引用 <code>FileRef</code></strong>：放业务属性（如天气、提问文本）和文件位置。图片、音频、视频在表里只存 <code>FileRef</code>（文件地址、存储连接 ID、摘要），不把原件塞进数据库。</li>
+            <li><strong>标注字段</strong>：每个标注列都要写明自己标在哪个目标列上（<code>target_field</code>），以及用途（人工真值、待复核预标注还是模型预测）。有两台相机时，前视的框不会错叠到后视画面上。</li>
+            <li><strong>运行派生列</strong>：预标注、打分或去重跑出来的结果会生成独立新列，记录来自哪次运行（<code>run_id</code>）。同一指标重跑新版本时，旧运行记录依然保留。</li>
+          </ul>
+        </div>
+
+        <div class="pg-card t-purple">
+          <h4>外层管理什么（数据集 / 子集 / 版本 / 划分）</h4>
+          <ul>
+            <li><strong>数据集（Dataset）</strong>：对应一个业务主题（如「道路场景图像集」），管理空间权限和敏感数据脱敏规则。</li>
+            <li><strong>子集（Subset）</strong>：规定这一批样本有哪些字段、各自是什么类型。首次确认后已有字段类型锁定，防止后续导入把数据结构写乱。</li>
+            <li><strong>版本（DatasetVersion）</strong>：草稿版可以继续加样本、补字段、写新标注；一旦发布成为快照，成员名单和选定的真值列就彻底只读锁定。</li>
+            <li><strong>划分（<code>split</code>）</strong>：样本在某个版本里属于 <code>train</code>、<code>val</code> 还是 <code>test</code>，记在版本成员表（<code>VersionMembership</code>）里，而不是写死在样本字段里。已锁定的 <code>test</code> 成员禁止补写修改，防止测试集泄漏。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pg-bar">
+        <div class="pg-pills" role="group" aria-label="切换示例样本">
+          <button type="button" class="pg-fbtn s-btn" data-s="vision" aria-pressed="true">示例 1：双目道路图像</button>
+          <button type="button" class="pg-fbtn s-btn" data-s="pref" aria-pressed="false">示例 2：对话与多候选偏好</button>
+          <button type="button" class="pg-fbtn s-btn" data-s="asr" aria-pressed="false">示例 3：客服语音转写</button>
+        </div>
+        <span class="pg-hint">左边是实际保存的 JSON，右边逐项说明</span>
+      </div>
+
+      <div class="pg-grid-2">
+        <pre class="pg-code" id="s-json"></pre>
+        <div class="pg-card" id="s-exp"></div>
+      </div>
+
+      <div class="pg-note">
+        <strong>几个容易踩坑的细节：</strong>① <code>FileRef</code> 目前主力支持独立文件（<code>standalone</code>），二期支持直接读取未压缩 <code>.tar</code> 里的字节片段（<code>tar_range</code>）和 Parquet 单元格（<code>parquet_cell</code>），不支持对 <code>.tar.gz</code> 强做随机偏移读取；② 普通的 <code>category</code> 或 <code>tags</code> 只是业务属性，哪怕列名里带 <code>label</code>，也不会自动被当成评估真值；③ 某条样本没跑到打分时留 <code>null</code>（空值），不会默默填成 <code>0</code>。
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="pg-chapter is-hidden" id="c2">
+      <h2 class="pg-ch-title">2. 平台支持的全部 34 种字段类型</h2>
+      <p class="pg-lead">
+        Tars 全平台只维护<strong>一套统一的 34 种字段类型</strong>，按数据在训练闭环里的真实业务角色分为 <strong>3 大类</strong>：<strong>核心素材与模态内容（17 种）</strong>、<strong>基础属性与元信息（8 种）</strong>、<strong>标注与预测结果（9 种）</strong>。不管建子集字段、导入第 2 步改列类型，还是浏览筛选与预标注落盘，都用这同一套口径。
+      </p>
+
+      <div class="pg-grid-3" style="margin-bottom:12px;">
+        <div class="pg-card t-teal">
+          <h4>① 核心素材与模态内容（17 种）</h4>
+          <p>被查看、被标注、被送去训练的数据本体：包括多轮对话、多候选响应，以及图/音/视/文档/点云/医学体/时序/标定与媒体列表。大文件通过 <code>FileRef</code> 留在对象存储，对话与候选体积小直接存表（配图仍走 <code>FileRef</code>）。</p>
+        </div>
+        <div class="pg-card t-blue">
+          <h4>② 基础属性与元信息（8 种）</h4>
+          <p>普通文本（含单句提问/正文）、单选类别、多标签、整数、数值、布尔、时间与通用 <code>json</code> 扩展属性。主要用于筛选、切片分桶、排序、脱敏标记和存放派生打分。</p>
+        </div>
+        <div class="pg-card t-amber">
+          <h4>③ 标注与预测结果（9 种）</h4>
+          <p>挂在素材或文本列上的判断、定位与答案（框、分割、转写分段、分类、偏好排序、视频轨迹、3D 框等）。每列显式绑定 <code>target_field</code> 并区分真值/预测，驱动叠层、统计与评估。</p>
+        </div>
+      </div>
+
+      <div class="pg-grid-2">
+        <div class="pg-card t-purple">
+          <h4>先分清「字段类型」和「原始字段 / 派生字段 / 标注字段」</h4>
+          <p><strong>字段类型（34 种）</strong>规定这一列存什么格式的值；而「原始 / 派生 / 标注」说的是<strong>这一列数据从哪来、怎么用</strong>，两者自由组合：</p>
+          <ul>
+            <li><strong>原始字段（来源字段）</strong>：随数据导入进来的原始素材、业务属性和随包交来的人工真值（比如 <code>front_cam</code> 图片、<code>weather</code> 天气、<code>gt_boxes</code> 真值框）。</li>
+            <li><strong>派生字段（Derived Field）</strong>：在平台里跑任务<strong>算出来的新列</strong>，例如预标注跑出的 <code>pred_yolo26s</code>（类型仍是 <code>detections</code>）、质检打分跑出的 <code>quality_score</code>（类型仍是 <code>number</code>）、评估算出的单条 <code>cer_score</code>，以及找相似时临时挂出的 <code>similarityScore</code>。派生列自带来源运行 <code>run_id</code> 与生效版本，重跑新版时旧记录保留可回看，不会覆盖原始字段，也不会自动抢占画廊主图。</li>
+            <li><strong>标注字段</strong>：只要类型属于 9 种标注结果之一，就要显式绑定目标列 <code>target_field</code> 并注明用途（真值 / 待复核 / 预测）。人工真值可以是原始列，模型预测可以是派生列，两者共用同一套数据结构。</li>
+          </ul>
+        </div>
+
+        <div class="pg-card t-blue">
+          <h4>导入第 2 步怎么选字段类型？（含 1–3 期取舍）</h4>
+          <p>导入第 2 步预览表头和子集共用这套 34 种字段。点开「新建字段类型」下拉时，系统按<strong>这一列当前数据的实际长相</strong>分组列出所有能合法转换的类型（隐藏明显转不了的行业二进制格式，如普通文字不列 DICOM）：</p>
+          <ul>
+            <li>文本列：可选 <code>string</code>、<code>category</code>、<code>datetime</code> 或路径型媒体；</li>
+            <li>数字/布尔列：可选 <code>integer</code>、<code>number</code>、<code>boolean</code>、<code>string</code>、<code>category</code>；</li>
+            <li>数组/对象列：可选 <code>json</code>、<code>tags</code>、媒体列表、对话、候选、分段、检测框、分割、分类、偏好排序、视频时间段与轨迹；</li>
+            <li>点云、DICOM 医学体、LeRobot 时序、标定走第 2 步「行业专用格式」导入。</li>
+          </ul>
+          <p style="margin-top:6px;">当前 1 期打穿 2D 视觉、对话与多候选偏好、语音转写与单句 TTS（复用 <code>audio + string</code>）；2 期承接视频跟踪、3D 智驾与具身；3 期承接医学 3D 与复杂文档 OCR。单图 OCR 专项、关键点扩展、旋转框 OBB 已收口去掉。</p>
+        </div>
+      </div>
+
+      <div class="pg-bar">
+        <div class="pg-pills" role="group" aria-label="按业务分组筛选字段">
+          <button type="button" class="pg-fbtn f-cat" data-cat="all" aria-pressed="true">全部 34 种</button>
+          <button type="button" class="pg-fbtn f-cat" data-cat="asset" aria-pressed="false">核心素材与模态内容 (17)</button>
+          <button type="button" class="pg-fbtn f-cat" data-cat="attr" aria-pressed="false">基础属性与元信息 (8)</button>
+          <button type="button" class="pg-fbtn f-cat" data-cat="annotation" aria-pressed="false">标注与预测结果 (9)</button>
+        </div>
+        <input type="search" class="pg-search" id="f-q" placeholder="搜索类型名或用途（如 audio / 偏好 / 视频）">
+      </div>
+
+      <div class="pg-table-wrap">
+        <table class="pg-table">
+          <thead>
+            <tr>
+              <th>分组</th>
+              <th>字段类型与中文名</th>
+              <th>适用阶段</th>
+              <th>实际存的值（示例）</th>
+              <th>怎么进来 / 标在哪个目标列</th>
+              <th>表格 · 画廊 · 详情里怎么看</th>
+            </tr>
+          </thead>
+          <tbody id="f-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="pg-chapter is-hidden" id="c3">
+      <h2 class="pg-ch-title">3. 不同数据在页面上怎么看（表格 / 画廊 / 详情）</h2>
+      <p class="pg-lead">
+        团队平时看数据主要有三种动作：快速扫一遍字段有没有缺、成批看图片和叠框效果、点进单条样本仔细核对。Tars 对应提供表格、画廊、详情三种视图，各干各的活，不把原始 JSON 堆进单元格，也不在缺数据时硬画假界面。
+      </p>
+
+      <div class="pg-grid-3">
+        <div class="pg-card t-blue">
+          <h4>表格视图：横向扫一遍所有列</h4>
+          <ul>
+            <li>每一列按字段类型显示人能读懂的摘要：图片出缩略图；2D 检测出 <code>3 框 · car×2, person×1</code>；ASR 出 <code>6 段 · 2 说话人 · 首句台词</code>；偏好排序出 <code>胜者 B</code>；长文本先显 40 字，需要再展开。</li>
+            <li>单元格里不塞音视频播放器，鼠标悬停也不弹整段原始 JSON，避免扫表时界面乱跳。</li>
+            <li>媒体列先检查存储连接和权限是否有效，原件读不到时直接提示无权限或未就绪。</li>
+          </ul>
+        </div>
+
+        <div class="pg-card t-teal">
+          <h4>画廊视图：一卡一样本，成批巡检</h4>
+          <ul>
+            <li>每张卡片选定一个主字段展示。选图像列时，系统按 <code>target_field</code> 只叠加绑在这张图上的检测框或轮廓，并可拖置信度滑块过滤低分预测框；样本有前后两路相机时，卡片角标支持直接切视角。</li>
+            <li>选音频列时显示可试听的波形条；选对话列时取前两轮正文；其他普通标量或 JSON 统一走简洁摘要卡片。</li>
+            <li>运行产出的派生分数列不会自动抢占画廊主图位置。</li>
+          </ul>
+        </div>
+
+        <div class="pg-card t-purple">
+          <h4>详情查看器：统一全宽深审</h4>
+          <ul>
+            <li>所有模态共用一套全宽详情视图，顶部支持键盘和按钮直接切上一条、下一条。</li>
+            <li>打开哪类样本，中间画布就自动切换成对应的专业查看器：2D 图像支持缩放和真值/预测图层开关；ASR 展示全宽音频波形并默认展开全部切分段，点哪句播哪句；多候选偏好并排展示各候选与裁判理由；视频支持时间轴片段与逐帧 <code>track_id</code> 回放；2/3 期专业模态展示真实绑定的 3D 点云、具身时间轴或医学切片。</li>
+            <li>想核对底层原始 JSON，在右侧详情栏点一下即可查看或复制。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pg-note">
+        <strong>把两种「空」严格分开：</strong>字段值是 <code>null</code> 或缺列，代表<strong>「还没标过 / 缺标注」</strong>；字段值是 <code>{"objects": []}</code>，代表<strong>「人工确认这张图里确实没有目标（空真值）」</strong>。如果模型在空真值图上画了框，评估时会如实记成误检（FP）。
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="pg-chapter is-hidden" id="c4">
+      <h2 class="pg-ch-title">4. 数据怎么导进来（两步向导与三种来源）</h2>
+      <p class="pg-lead">
+        导入做成两步走完：<strong>第 1 步选目标草稿、写入方式和来源 → 第 2 步看前 5 行真实预览、核对每一列的字段归属后直接入库</strong>。低频设置默认折叠，不让用户在首屏做一堆复杂配置。
+      </p>
+
+      <div class="pg-svg-wrap" style="margin-bottom:12px;">
+        <svg class="pg-svg" viewBox="0 0 920 124" role="img" aria-label="两步导入流程">
+          <defs>
+            <marker id="pa2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="currentColor" opacity="0.55"/>
+            </marker>
+          </defs>
+          <rect x="8" y="12" width="200" height="98" rx="8" fill="var(--pg-soft-blue)" stroke="var(--pg-blue)" stroke-width="1.4"/>
+          <text x="20" y="34" font-size="12" font-weight="700" fill="var(--foreground, #171717)">第 1 步：选目标与来源</text>
+          <text x="20" y="54" font-size="10.8" fill="var(--muted-foreground, #475569)">• 选草稿版和目标子集</text>
+          <text x="20" y="71" font-size="10.8" fill="var(--muted-foreground, #475569)">• 选「新增样本」或「按 ID 补列」</text>
+          <text x="20" y="88" font-size="10.8" fill="var(--muted-foreground, #475569)">• 本地上传 / 对象存储 / 只读 SQL</text>
+
+          <line x1="208" y1="61" x2="238" y2="61" stroke="var(--muted-foreground, #64748b)" stroke-width="1.4" marker-end="url(#pa2)"/>
+
+          <rect x="240" y="12" width="206" height="98" rx="8" fill="var(--pg-soft-teal)" stroke="var(--pg-teal)" stroke-width="1.4"/>
+          <text x="252" y="34" font-size="12" font-weight="700" fill="var(--foreground, #171717)">自动拆包与格式识别</text>
+          <text x="252" y="54" font-size="10.8" fill="var(--muted-foreground, #475569)">• ZIP/TAR 自动单层拆开</text>
+          <text x="252" y="71" font-size="10.8" fill="var(--muted-foreground, #475569)">• 自动识别表格、纯文件与标准包</text>
+          <text x="252" y="88" font-size="10.8" fill="var(--muted-foreground, #475569)">• 媒体列按路径值识别，不挑列名</text>
+
+          <line x1="446" y1="61" x2="476" y2="61" stroke="var(--muted-foreground, #64748b)" stroke-width="1.4" marker-end="url(#pa2)"/>
+
+          <rect x="478" y="12" width="214" height="98" rx="8" fill="var(--pg-soft-purple)" stroke="var(--pg-purple)" stroke-width="1.4"/>
+          <text x="490" y="34" font-size="12" font-weight="700" fill="var(--foreground, #171717)">第 2 步：前 5 行预览与映射</text>
+          <text x="490" y="54" font-size="10.8" fill="var(--muted-foreground, #475569)">• 表头直接选已有列、新建或跳过</text>
+          <text x="490" y="71" font-size="10.8" fill="var(--muted-foreground, #475569)">• 行业专用格式在这里显式指定</text>
+          <text x="490" y="88" font-size="10.8" fill="var(--muted-foreground, #475569)">• 最右状态列校验整批所有行</text>
+
+          <line x1="692" y1="61" x2="722" y2="61" stroke="var(--muted-foreground, #64748b)" stroke-width="1.4" marker-end="url(#pa2)"/>
+
+          <rect x="724" y="12" width="188" height="98" rx="8" fill="var(--pg-soft-amber)" stroke="var(--pg-amber)" stroke-width="1.4"/>
+          <text x="736" y="34" font-size="12" font-weight="700" fill="var(--foreground, #171717)">入库与错行处理</text>
+          <text x="736" y="54" font-size="10.8" fill="var(--muted-foreground, #475569)">• 可选跳过非法行、下载错行清单</text>
+          <text x="736" y="71" font-size="10.8" fill="var(--muted-foreground, #475569)">• 补列命中已锁 test 集自动拦截</text>
+          <text x="736" y="88" font-size="10.8" fill="var(--muted-foreground, #475569)">• 大批量异步进任务中心可追踪</text>
+        </svg>
+      </div>
+
+      <div class="pg-grid-2">
+        <div class="pg-card">
+          <h4>三种数据来源（全部支持新增样本与按 ID 补列）</h4>
+          <ul>
+            <li><strong>本地上传</strong>：适合中小批量（单批最多 <code>2 GB / 5,000 文件</code>），文件存进平台托管桶。如果清单里写了 <code>s3:// / oss:// / gs://</code> 这类云路径，系统会拦截并引导切到对象存储入口。</li>
+            <li><strong>对象存储接入</strong>：选已授权的 AWS S3、GCS、Azure Blob、阿里云 OSS 或内网 MinIO。支持浏览目录，也可以从本地传一份轻量清单来索引云桶里的百万级媒体，原件留在客户桶里不搬家，后续可增量同步。</li>
+            <li><strong>只读数据库 SQL</strong>：直接查数仓或数据库的只读表/视图，把业务记录建为样本，或者按 <code>item_id</code> 回填离线算好的质量分与特征。</li>
+            <li><strong>大批量与自动化</strong>：提供 Python SDK 和 <code>tars ingest</code> 命令行工具，支持大文件分片直传、<code>dry_run</code> 预检和失败错行续传。</li>
+          </ul>
+        </div>
+
+        <div class="pg-card">
+          <h4>本地上传的「3 + 1」文件组合方式</h4>
+          <ul>
+            <li><strong>表格与清单</strong>（CSV / TSV / JSONL / Parquet / JSON）：每行成一条样本；要关联图片或音频时，在清单里写同批文件的相对路径一起上传。</li>
+            <li><strong>文件与文件夹</strong>（图片 / 音视频 / TXT / MD）：支持单文件成条、按子文件夹名打类别标签，或把平铺同名 / 同一子目录下的配套文件合为一条。</li>
+            <li><strong>标准标注包（自动识别）</strong>：支持 COCO、YOLO、分割掩码、CVAT XML、Label Studio JSON，保留原工具导出的目录结构一起上传即可，解析器自动兼容常见目录名小差异。</li>
+            <li><strong>行业专用格式（第 2 步指定）</strong>：LeRobot、MCAP、nuScenes、OpenLABEL、DICOM、NIfTI、文档 OCR。这类格式结构接近，自动猜测容易认错，统一在上传后由第 2 步「数据格式」显式指定。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pg-note">
+        <strong>两种写入模式怎么防误操作：</strong>选「按 ID 补充字段或标注」时，不会凭空新增样本，而是按文本 <code>item_id</code> 精确对齐。导入外部精标结果时默认写进<strong>独立新标注列</strong>，不会静默覆盖已有真值；如果是从 Tars 导出去精标再回传，可以选填交接单号 <code>handoff_id</code> 做完整回件核对。列名也无需强改：媒体列按路径值识别，用 <code>messages / segments / candidates</code> 这类推荐列名直接走免配识别，用自定义列名在第 2 步表头改一下类型即可。
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="pg-chapter is-hidden" id="c5">
+      <h2 class="pg-ch-title">5. 怎么跑批量预标注与看预标注统计</h2>
+      <p class="pg-lead">
+        点开数据集里的「批量预标注」，看到的首先是<strong>历史运行记录列表</strong>，方便随时回看过去跑过哪些模型、效果怎样。要跑新任务时点「新建任务」，先拿 1–3 条样本试跑看一眼结果，满意再提交全量异步执行。质量打分和 LLM 裁判也合并在这里，按当前数据集类型自动默认最常用的任务。
+      </p>
+
+      <div class="pg-svg-wrap" style="margin-bottom:12px;">
+        <svg class="pg-svg" viewBox="0 0 920 112" role="img" aria-label="预标注与统计流程">
+          <defs>
+            <marker id="pa3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="currentColor" opacity="0.55"/>
+            </marker>
+          </defs>
+          <rect x="6" y="12" width="166" height="88" rx="8" fill="var(--pg-soft-blue)" stroke="var(--pg-blue)" stroke-width="1.4"/>
+          <text x="16" y="34" font-size="11.8" font-weight="700" fill="var(--foreground, #171717)">1. 选任务与模型</text>
+          <text x="16" y="53" font-size="10.5" fill="var(--muted-foreground, #475569)">选任务、目标列与模型</text>
+          <text x="16" y="69" font-size="10.5" fill="var(--muted-foreground, #475569)">配置本体词表映射</text>
+          <text x="16" y="85" font-size="10.5" fill="var(--muted-foreground, #475569)">指定结果写入的新列名</text>
+
+          <line x1="172" y1="56" x2="194" y2="56" stroke="var(--muted-foreground, #64748b)" stroke-width="1.4" marker-end="url(#pa3)"/>
+
+          <rect x="196" y="12" width="160" height="88" rx="8" fill="var(--pg-soft-teal)" stroke="var(--pg-teal)" stroke-width="1.4"/>
+          <text x="206" y="34" font-size="11.8" font-weight="700" fill="var(--foreground, #171717)">2. 1–3 条试跑检查</text>
+          <text x="206" y="53" font-size="10.5" fill="var(--muted-foreground, #475569)">先小样本看实际结果</text>
+          <text x="206" y="69" font-size="10.5" fill="var(--muted-foreground, #475569)">确认词表和 Prompt 无误</text>
+          <text x="206" y="85" font-size="10.5" fill="var(--muted-foreground, #475569)">再提交全量后台跑</text>
+
+          <line x1="356" y1="56" x2="378" y2="56" stroke="var(--muted-foreground, #64748b)" stroke-width="1.4" marker-end="url(#pa3)"/>
+
+          <rect x="380" y="12" width="174" height="88" rx="8" fill="var(--pg-soft-purple)" stroke="var(--pg-purple)" stroke-width="1.4"/>
+          <text x="390" y="34" font-size="11.8" font-weight="700" fill="var(--foreground, #171717)">3. 异步分片调模型</text>
+          <text x="390" y="53" font-size="10.5" fill="var(--muted-foreground, #475569)">短时预签名传媒体不搬家</text>
+          <text x="390" y="69" font-size="10.5" fill="var(--muted-foreground, #475569)">按厂商限流控速防打爆</text>
+          <text x="390" y="85" font-size="10.5" fill="var(--muted-foreground, #475569)">长音频/视频走异步轮询</text>
+
+          <line x1="554" y1="56" x2="576" y2="56" stroke="var(--muted-foreground, #64748b)" stroke-width="1.4" marker-end="url(#pa3)"/>
+
+          <rect x="578" y="12" width="166" height="88" rx="8" fill="var(--pg-soft-amber)" stroke="var(--pg-amber)" stroke-width="1.4"/>
+          <text x="588" y="34" font-size="11.8" font-weight="700" fill="var(--foreground, #171717)">4. 格式转换与容错</text>
+          <text x="588" y="53" font-size="10.5" fill="var(--muted-foreground, #475569)">统一转成对应字段类型</text>
+          <text x="588" y="69" font-size="10.5" fill="var(--muted-foreground, #475569)">大模型脏 JSON 修复与重试</text>
+          <text x="588" y="85" font-size="10.5" fill="var(--muted-foreground, #475569)">单条失败隔离，可单独重跑</text>
+
+          <line x1="744" y1="56" x2="766" y2="56" stroke="var(--muted-foreground, #64748b)" stroke-width="1.4" marker-end="url(#pa3)"/>
+
+          <rect x="768" y="12" width="146" height="88" rx="8" fill="var(--pg-soft-rose)" stroke="var(--pg-rose)" stroke-width="1.4"/>
+          <text x="778" y="34" font-size="11.8" font-weight="700" fill="var(--foreground, #171717)">5. 统计看板与下钻</text>
+          <text x="778" y="53" font-size="10.5" fill="var(--muted-foreground, #475569)">自动生成分布统计图</text>
+          <text x="778" y="69" font-size="10.5" fill="var(--muted-foreground, #475569)">点柱条直接回浏览看图</text>
+          <text x="778" y="85" font-size="10.5" fill="var(--muted-foreground, #475569)">一键发起模型评估</text>
+        </svg>
+      </div>
+
+      <div class="pg-grid-2">
+        <div class="pg-card">
+          <h4>支持的任务与模型结果怎么落盘</h4>
+          <ul>
+            <li><strong>常用任务</strong>：目标检测、实例分割、图像分类、图像描述、语音转写 ASR（含单句 TTS 回译核对）、文本/记录分类、命名实体识别、质量打分/裁判、多候选偏好裁判（支持正反序互换跑两次，防位置偏置）；2 期扩展视频时间段与跨帧跟踪。</li>
+            <li><strong>模型接入方式</strong>：支持客户自有商业 API（BYOK，Key 加密存库不回显）与内网自部署端点（vLLM / Ultralytics / Triton），每次建任务由用户自己选模型，不做暗箱默认。</li>
+            <li><strong>统一转成平台字段存下来</strong>：不同模型接口返回的格式千差万别（有的给像素坐标，有的给归一化坐标，大模型还可能偶发少括号）。平台模型网关先用受限 JSON 输出、坐标归一化、词表映射和最多 1 次轻量重试把结果整理干净，再统一存进第 2 章对应的字段类型列里（例如检测结果存成 <code>detections</code>，转写存成 <code>segments</code>，打分存成 <code>number</code>）。单条出错只记失败明细，整批继续跑完，事后可一键只重跑失败条。</li>
+          </ul>
+        </div>
+
+        <div class="pg-card t-amber">
+          <h4>预标注统计看什么，有什么用？</h4>
+          <p>预标注跑完后，不用逐张翻几万条数据，先在统计页摸清整批结果的健康度：</p>
+          <ul>
+            <li><strong>视觉检测/分割</strong>：看各类别占比（有没有严重偏斜）、置信度分布（低分扎堆往往说明模型吃力）、小目标和框面积分布、以及 0 框空图的比例。</li>
+            <li><strong>语音转写 ASR</strong>：看音频有效时长分布、说话人数量分布、静音空白占比和低置信词段。</li>
+            <li><strong>文本打分与偏好裁判</strong>：看分数直方图、通过率、候选胜出分布和正反序裁判的一致率。</li>
+          </ul>
+          <p><strong>统计图不只是看数字</strong>：点任意一根类别柱子、低置信度区间或「0 框样本」，都会带着筛选条件直接跳到「数据浏览」看具体样本；也能从这条运行记录直接点去跑「模型评估」。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="pg-chapter is-hidden" id="c6">
+      <h2 class="pg-ch-title">6. 怎么筛选数据与按语义找相似</h2>
+      <p class="pg-lead">
+        数据浏览页把「按条件精准过滤」和「按向量语义探索」放在一起用，筛选完可以顺手存成视图下次直接打开，或者把命中的样本批量送去复核、改划分、跑预标注。
+      </p>
+
+      <div class="pg-grid-2">
+        <div class="pg-card">
+          <h4>按字段类型组合筛选（支持 AND / OR 条件组）</h4>
+          <ul>
+            <li><strong>基础属性</strong>：文本包含或正则匹配、单选/多标签枚举、数值区间、布尔真假、时间范围。</li>
+            <li><strong>版本划分</strong>：只看 <code>train</code>、<code>val</code>、<code>test</code> 或尚未划分的样本。</li>
+            <li><strong>标注结果</strong>：按指定标注列找包含/不含某类别、框数大于多少、预测置信度落在 <code>0.25–0.55</code> 区间、区分「未标注」和「空真值」，或者找两个模型预测不一致的样本。</li>
+            <li><strong>派生分数</strong>：拿预标注或评估算出来的分数列直接卡阈值（例如 <code>quality_score &lt; 0.6</code> 或 <code>cer &gt; 0.15</code>）。</li>
+          </ul>
+        </div>
+
+        <div class="pg-card t-teal">
+          <h4>找相似与语义画布（直接收在数据浏览内）</h4>
+          <ul>
+            <li><strong>以图/以文找相似</strong>：看到一张典型雨夜逆光图，点一下「找相似」或直接输入自然语言描述，系统用多模态向量模型（如 <code>gemini-embedding-2</code> / 本地 <code>siglip-2</code>）捞出最像的 Top-K 样本，表格里临时多出一列 <code>similarityScore</code> 方便排序。</li>
+            <li><strong>近似重复清理</strong>：按相似度阈值把几乎一样的图聚成一组，批量删掉冗余帧，省得模型在重复数据上过拟合。</li>
+            <li><strong>语义画布圈选</strong>：把样本向量投影到二维散点图上，鼠标套索直接圈出边缘离群点或某一类集中出现的异常场景，立刻切回列表查看。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pg-note">
+        <strong>已保存视图（Saved Views）：</strong>把常用的一组筛选条件和列布局起个名字存下来（比如「夜间雨天低置信行人」）。它只存查询条件，不复制底层数据；数据集新增样本后，打开同一个视图会自动查出最新命中的记录。
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="pg-chapter is-hidden" id="c7">
+      <h2 class="pg-ch-title">7. 怎么评估模型与做 A/B 对比</h2>
+      <p class="pg-lead">
+        模型评估同样先展示历史评估列表。新建评估时锁死「版本、子集、划分、真值列、预测列和类别对应表」，跑完后生成不可篡改的冻结报告。换新模型迭代时，勾选两条同基线评估就能直接看 A/B 哪里涨了、哪里跌了。
+      </p>
+
+      <div class="pg-grid-2">
+        <div class="pg-card t-purple">
+          <h4>开跑前的四项核对（防止算出假指标）</h4>
+          <ul>
+            <li><strong>同一目标列</strong>：真值列和预测列必须标在同一个媒体或候选列上，防止把前视预测拿去评后视真值。</li>
+            <li><strong>类别只映射一次</strong>：把模型输出的类别名对齐到真值词表时，如果有冲突或漏映射直接阻断并指出问题项，不偷偷丢掉。</li>
+            <li><strong>异常框不静默裁切</strong>：越界或尺寸对不上的预测框，只做可追溯的坐标还原；实在对不齐的单独列出来保留原框。</li>
+            <li><strong>覆盖数交代清楚</strong>：报告里明确写清总样本数、有真值可评数、预测缺失数，不把没跑出结果的样本悄悄跳过。</li>
+          </ul>
+        </div>
+
+        <div class="pg-card">
+          <h4>A/B 对比怎么看才靠谱？</h4>
+          <ul>
+            <li><strong>只比共同可评样本（交集）</strong>：勾选「评估 A（新模型）」和「评估 B（旧基线）」后，系统自动取两边都有有效结果的交集样本来算差值，避免因为样本数差了几条导致指标虚高。</li>
+            <li><strong>双向发散 Delta 图</strong>：直观标出 <code>A − B</code>（向左红条是退步，向右绿条是进步），一眼定位 <code>mAP@0.5:0.95</code>、<code>AP_small</code>、精确率、召回率的变化。</li>
+            <li><strong>按场景切片拆开看</strong>：按天气、时段、语种等业务字段分桶看每组的 <code>ΔF1</code>，表格末尾直接点进「退化样本（旧模型对、新模型错）」。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pg-table-wrap">
+        <table class="pg-table">
+          <thead>
+            <tr>
+              <th>任务类型</th>
+              <th>核心评估指标</th>
+              <th>怎么定位问题样本</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>2D 目标检测</strong></td>
+              <td><code>mAP@0.5</code>、<code>mAP@0.5:0.95</code>、大中小目标 AP、Precision / Recall / F1</td>
+              <td>按类别看指标表、点混淆矩阵格子、调 IoU 阈值，直接下钻漏检（FN）与误检（FP）</td>
+            </tr>
+            <tr>
+              <td><strong>实例 / 语义分割</strong></td>
+              <td><code>mIoU</code>、<code>Mask AP</code>、分类别 Dice / IoU</td>
+              <td>按 IoU 从低到高排序，直接打开叠层对比边界偏移</td>
+            </tr>
+            <tr>
+              <td><strong>语音转写 ASR / 单句 TTS</strong></td>
+              <td><code>WER</code>、<code>CER</code>、<code>DER</code>（说话人分离错误率）及插/删/替拆分</td>
+              <td>看高错率句段排行和红绿字符 Diff（单句 TTS 通过 ASR 回译算单句 CER）</td>
+            </tr>
+            <tr>
+              <td><strong>多候选偏好排序</strong></td>
+              <td>胜出一致率、正反序自洽率、Pairwise 准确率</td>
+              <td>筛出裁判与人工真值不一致、以及换顺序后结论翻转的样本</td>
+            </tr>
+            <tr>
+              <td><strong>视频时序与跟踪（2 期）</strong></td>
+              <td><code>MOTA</code>、<code>IDF1</code>、<code>HOTA</code>、ID Switch 次数、时间段 <code>tIoU</code></td>
+              <td>直接定位频繁换 ID 或丢跟踪的视频片段并打开逐帧回放</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section class="pg-chapter is-hidden" id="c8">
+      <h2 class="pg-ch-title">8. 怎么挖难例，并接上精标和外部训练</h2>
+      <p class="pg-lead">
+        Tars 没有在顶部单开一个孤立的「难例挖掘」菜单——因为找难例本来就发生在两个现成的地方：手里有真值时直接从「模型评估」里捞错题，还没真值时从「数据浏览和预标注统计」里捞模型拿不准的样本。
+      </p>
+
+      <div class="pg-grid-2">
+        <div class="pg-card t-rose">
+          <h4>有真值：直接从「模型评估」下钻</h4>
+          <ul>
+            <li><strong>漏检样本（FN）</strong>：真值有框但模型没检出，比如夜间远处的行人。</li>
+            <li><strong>误检样本（FP）</strong>：模型高置信度画错框，比如把公交车身广告上的人物当成真人。</li>
+            <li><strong>容易搞混的类别</strong>：在混淆矩阵里点一下「真值是卡车、预测成轿车」的格子，一次拉出全部混淆样本。</li>
+            <li><strong>A/B 退步样本</strong>：旧模型本来能答对、新模型反而答错的样本，上线前最需要优先补救。</li>
+          </ul>
+        </div>
+
+        <div class="pg-card t-amber">
+          <h4>无真值：从「浏览、统计、语义画布」里挖</h4>
+          <ul>
+            <li><strong>低置信度扎堆区</strong>：在预标注统计直方图里点选 <code>0.25–0.55</code> 分箱，挑出模型最犹豫的样本。</li>
+            <li><strong>两个模型意见打架</strong>：同一批数据分别跑闭集 YOLO 和开放词表模型（或两个 LLM 裁判），把框数或结论不一致的样本筛出来优先人工看。</li>
+            <li><strong>异常空结果</strong>：按业务经验应该有内容，结果模型输出 0 框或空转写。</li>
+            <li><strong>语义离群簇</strong>：在语义画布上套索圈出远离主流数据分布的罕见场景（如极端天气、少见异形障碍物）。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="pg-subh">挖出难例之后怎么用起来（5 步闭环）</h3>
+      <div class="pg-svg-wrap">
+        <svg class="pg-svg" viewBox="0 0 920 96" role="img" aria-label="难例到外部训练闭环">
+          <defs>
+            <marker id="pa4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="currentColor" opacity="0.55"/>
+            </marker>
+          </defs>
+          <rect x="6" y="12" width="162" height="70" rx="8" fill="var(--pg-soft-rose)" stroke="var(--pg-rose)" stroke-width="1.4"/>
+          <text x="16" y="35" font-size="11.5" font-weight="700" fill="var(--foreground, #171717)">1. 收进待复核集合</text>
+          <text x="16" y="54" font-size="10.3" fill="var(--muted-foreground, #475569)">把捞出来的样本攒成集合</text>
+          <text x="16" y="70" font-size="10.3" fill="var(--muted-foreground, #475569)">记清来自哪次评估或筛选</text>
+
+          <line x1="168" y1="47" x2="190" y2="47" stroke="var(--muted-foreground, #64748b)" stroke-width="1.4" marker-end="url(#pa4)"/>
+
+          <rect x="192" y="12" width="166" height="70" rx="8" fill="var(--pg-soft-amber)" stroke="var(--pg-amber)" stroke-width="1.4"/>
+          <text x="202" y="35" font-size="11.5" font-weight="700" fill="var(--foreground, #171717)">2. 导包送外部精标</text>
+          <text x="202" y="54" font-size="10.3" fill="var(--muted-foreground, #475569)">生成交接单 handoff_id</text>
+          <text x="202" y="70" font-size="10.3" fill="var(--muted-foreground, #475569)">按 COCO/LS/JSONL 交付</text>
+
+          <line x1="358" y1="47" x2="380" y2="47" stroke="var(--muted-foreground, #64748b)" stroke-width="1.4" marker-end="url(#pa4)"/>
+
+          <rect x="382" y="12" width="168" height="70" rx="8" fill="var(--pg-soft-teal)" stroke="var(--pg-teal)" stroke-width="1.4"/>
+          <text x="392" y="35" font-size="11.5" font-weight="700" fill="var(--foreground, #171717)">3. 按 ID 回流新真值</text>
+          <text x="392" y="54" font-size="10.3" fill="var(--muted-foreground, #475569)">不用重传原图，只传标注</text>
+          <text x="392" y="70" font-size="10.3" fill="var(--muted-foreground, #475569)">写进新列，不盖掉旧真值</text>
+
+          <line x1="550" y1="47" x2="572" y2="47" stroke="var(--muted-foreground, #64748b)" stroke-width="1.4" marker-end="url(#pa4)"/>
+
+          <rect x="574" y="12" width="168" height="70" rx="8" fill="var(--pg-soft-blue)" stroke="var(--pg-blue)" stroke-width="1.4"/>
+          <text x="584" y="35" font-size="11.5" font-weight="700" fill="var(--foreground, #171717)">4. 发快照对接外部训练</text>
+          <text x="584" y="54" font-size="10.3" fill="var(--muted-foreground, #475569)">发布只读版本，自动排除</text>
+          <text x="584" y="70" font-size="10.3" fill="var(--muted-foreground, #475569)">test 集导出 SDK/CLI 清单</text>
+
+          <line x1="742" y1="47" x2="764" y2="47" stroke="var(--muted-foreground, #64748b)" stroke-width="1.4" marker-end="url(#pa4)"/>
+
+          <rect x="766" y="12" width="148" height="70" rx="8" fill="var(--pg-soft-purple)" stroke="var(--pg-purple)" stroke-width="1.4"/>
+          <text x="776" y="35" font-size="11.5" font-weight="700" fill="var(--foreground, #171717)">5. 传回预测做 A/B</text>
+          <text x="776" y="54" font-size="10.3" fill="var(--muted-foreground, #475569)">自有集群训完回传预测</text>
+          <text x="776" y="70" font-size="10.3" fill="var(--muted-foreground, #475569)">回 Tars 跑同基线 A/B 验证</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section class="pg-chapter is-hidden" id="c9">
+      <h2 class="pg-ch-title">9. 底层怎么存：同时扛住「在线点选查询」和「大批量扫描」</h2>
+      <p class="pg-lead">
+        多模态数据平台日常要同时承接两类截然相反的读写负载：一类是<strong>在线点选查询</strong>（翻表分页、按 <code>item_id</code> 秒开单条详情、多条件组合筛选、画廊实时过滤和找相似），要求几十毫秒出结果；另一类是<strong>大批量顺序扫描</strong>（导出百万条训练清单、全量跑预标注分片、全量评估算 mAP/WER、批量回填特征），要求高吞吐连续扫列、并且不能把正在看页面的在线用户拖慢。Tars 用三层解耦存储把这两类负载稳稳接住。
+      </p>
+
+      <div class="pg-grid-2" style="margin-bottom:12px;">
+        <div class="pg-card t-purple">
+          <h4>场景 A：在线点选查询（低延迟随机读）</h4>
+          <ul>
+            <li><strong>干什么用</strong>：按 <code>item_id</code> 秒开某一条样本详情、组合条件筛选分页、点击统计直方图下钻、语义画布向量检索。</li>
+            <li><strong>谁来扛</strong>：<strong>关系库 + Tier 2 读副本</strong>（小中规模用嵌入式 LanceDB，大规模用分布式 LanceDB 或 ClickHouse + Qdrant/Milvus）扛索引筛选与分面聚合；<strong>Lance v2 原生随机行读取</strong>按行号直取单条样本宽字段，配合 Tier 0 对象存储预签名直出单张原图/音频片段。</li>
+          </ul>
+        </div>
+
+        <div class="pg-card t-teal">
+          <h4>场景 B：大批量扫描（高吞吐列式流读）</h4>
+          <ul>
+            <li><strong>干什么用</strong>：导出训练 Manifest / Parquet、十万级批量预标注、全量跑模型评估（只需读 <code>item_id + gt + pred</code> 三列）、全量去重与特征回填。</li>
+            <li><strong>谁来扛</strong>：<strong>Tier 1 Lance v2 列存</strong>按列裁剪顺序扫表（跳过无关列与大二进制，吞吐高且内存稳）；<strong>Tier 0 对象存储</strong>直接走预签名并发拉流，大文件不经过业务数据库；批扫流量直走 Tier 1 + Tier 0，和在线点查的 Tier 2 读副本物理隔离，互不抢资源。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pg-svg-wrap" style="margin-bottom:12px;">
+        <svg class="pg-svg" viewBox="0 0 920 220" role="img" aria-label="三层底层存储结构">
+          <rect x="10" y="10" width="900" height="60" rx="9" fill="var(--pg-soft-purple)" stroke="var(--pg-purple)" stroke-width="1.5"/>
+          <text x="26" y="32" font-size="12.8" font-weight="700" fill="var(--foreground, #171717)">Tier 2 · 在线点选与查询加速层（毫秒级筛选 / 统计分面 / 语义画布检索）</text>
+          <text x="26" y="52" font-size="11.2" fill="var(--muted-foreground, #475569)">5000 万条以内或离线私有化：嵌入式 LanceDB（零运维） |  5000 万以上：分布式 LanceDB  |  上亿条高并发复杂筛选：ClickHouse + Qdrant/Milvus</text>
+
+          <rect x="10" y="80" width="900" height="60" rx="9" fill="var(--pg-soft-teal)" stroke="var(--pg-teal)" stroke-width="1.5"/>
+          <text x="26" y="102" font-size="12.8" font-weight="700" fill="var(--foreground, #171717)">Tier 1 · 核心事实库（关系库事务 + Lance v2 列存：兼顾随机点查与高吞吐批量扫描）</text>
+          <text x="26" y="122" font-size="11.2" fill="var(--muted-foreground, #475569)">关系库（Postgres）管账号、权限、子集 Schema、版本与划分  +  Lance v2 存全量样本字段、FileRef 定位、向量与约 10% 稀疏预览帧，支持 Parquet/Iceberg 开放导出</text>
+
+          <rect x="10" y="150" width="900" height="60" rx="9" fill="var(--pg-soft-blue)" stroke="var(--pg-blue)" stroke-width="1.5"/>
+          <text x="26" y="172" font-size="12.8" font-weight="700" fill="var(--foreground, #171717)">Tier 0 · 对象存储原件层（零拷贝大文件直读：单条预签名点看 + 批量并发流式拉取）</text>
+          <text x="26" y="192" font-size="11.2" fill="var(--muted-foreground, #475569)">客户自有 S3 / GCS / Azure Blob / 阿里云 OSS / 内网 MinIO 存大文件（托管空间计 0 GB）；本地小批上传进托管桶；每次读取实时核验桶权限</text>
+        </svg>
+      </div>
+
+      <div class="pg-grid-2">
+        <div class="pg-card">
+          <h4>工程上怎么保安全、防串版？</h4>
+          <ul>
+            <li><strong>改完立刻查得到，不读脏索引</strong>：所有修改先落 Tier 1 核心库，再通过 Outbox 异步同步给 Tier 2 读副本；读请求核对版本代次 <code>G</code>，副本还没追平时自动回源，不会查到错版数据。</li>
+            <li><strong>撤权立刻生效</strong>：客户在云控制台收回某个桶或目录（如后视相机前缀）的只读权限后，Tars 下次预览、预标注或导出立刻拦截并提示权限不足，不靠旧缓存绕过。</li>
+            <li><strong>内网数据不出域</strong>：私有化部署支持服务端流式代理，浏览器不用直连内网 MinIO，存储密钥不下发前端。</li>
+            <li><strong>防训练测试泄漏</strong>：查 <code>train / test</code> 重叠时按内容母体（同一原图、同一会话或同源视频）追溯，不会把 <code>.tar / .parquet</code> 打包文件误当成同一母体。</li>
+          </ul>
+        </div>
+
+        <div class="pg-card t-blue">
+          <h4>存储空间怎么算账（五笔账分得清清楚楚）</h4>
+          <p>在「空间设置 → 存储用量」里，每一类空间占用单独列明：</p>
+          <ul>
+            <li><strong>托管原件</strong>：本地上传或分片传进平台托管桶的原始文件；</li>
+            <li><strong>外部对象存储引用</strong>：客户自有云桶零拷贝接入的文件，托管配额记 <code>0 GB</code>；</li>
+            <li><strong>派生预览与索引</strong>：缩略图、稀疏视频代表帧、向量索引与 Lance 元数据；</li>
+            <li><strong>导出归档</strong>：打包生成的精标交接包和导出文件，到期自动清理；</li>
+            <li><strong>回收站</strong>：删除数据集后保留 7 天供恢复，过期彻底释放空间。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="pg-foot" id="pg-foot">
+    <button type="button" class="pg-step-btn" id="p-prev">← 上一章</button>
+    <span class="pg-hint" id="p-ind">第 1 / 9 章 · 一条数据长什么样</span>
+    <button type="button" class="pg-step-btn" id="p-next">下一章 →</button>
+  </div>
+</div>
+</main>
+<script>
+(function () {
+  const SAMPLES = {
+    vision: {
+      json: `{
+  "item_id": "001",                          // 文本主键（"001" 与 "1" 是两条不同样本）
+  "front_cam": {                             // 图像字段（type: image）
+    "canonical_uri": "s3://road-prod/cam_f/001.jpg",
+    "locator_kind": "standalone",            // 独立文件
+    "connection_id": "conn_s3_road_us",      // 每次读取实时复核该连接权限
+    "sha256": "9f86d081884c..."
+  },
+  "rear_cam": {                              // 另一路相机（type: image）
+    "canonical_uri": "s3://road-prod/cam_r/001.jpg",
+    "locator_kind": "standalone",
+    "connection_id": "conn_s3_road_us"
+  },
+  "weather": "rain",                         // 业务属性（type: category）
+  "gt_boxes": {                              // 标注列（type: detections，标在 front_cam，用途：真值）
+    "objects": [
+      { "label": "car", "bbox": [0.18, 0.42, 0.24, 0.31] },
+      { "label": "pedestrian", "bbox": [0.62, 0.48, 0.08, 0.22] }
+    ]
+  },
+  "pred_yolo26s": {                          // 预标注新列（type: detections，标在 front_cam，run_id: run_81）
+    "objects": [
+      { "label": "car", "bbox": [0.19, 0.41, 0.23, 0.32], "confidence": 0.94 }
+    ]
+  },
+  "blur_score": 0.12                         // 离线算出的清晰度分（type: number）
+}
+// 本条在 V1.1 里的划分 split="train" 存在外层版本成员表，不混在样本字段里`,
+      exp: `
+        <h4>双目道路样本怎么读</h4>
+        <ul>
+          <li><code>item_id</code> 是对齐锚点。外部标注团队改完框后，只传 JSON 回来就能精确写回样本 <code>"001"</code>，不用重传原图。</li>
+          <li><code>front_cam</code> 和 <code>rear_cam</code> 都只存 <code>FileRef</code> 引用，原图留在客户 S3 桶里；画廊浏览时自动出现视角切换按钮。</li>
+          <li><code>gt_boxes</code> 显式绑定 <code>front_cam</code>，坐标统一归一化到 0–1，叠图时不会错叠到后视相机上。</li>
+          <li><code>pred_yolo26s</code> 是预标注跑出的独立预测列，和 <code>gt_boxes</code> 一对比就能立刻发现 <code>pedestrian</code> 漏检。</li>
+        </ul>`
+    },
+    pref: {
+      json: `{
+  "item_id": "chat_2026_088",
+  "messages": [                              // 多轮对话（type: conversation）
+    { "role": "user", "content": "帮我写一条订单超 7 天无理由退货的礼貌拒退话术" }
+  ],
+  "candidates": [                            // 多候选回答（type: candidates，至少 2 项且 ID 唯一）
+    { "candidate_id": "A", "text": "您好，订单已超过 7 天，无法退货。" },
+    { "candidate_id": "B", "text": "非常理解您的顾虑，该订单已超出 7 天无理由时限，不过我可以为您申请换货或维修方案..." }
+  ],
+  "gt_pref": {                               // 人工偏好标注（type: preference_ranking，标在 candidates）
+    "winner_id": "B",
+    "ranking": ["B", "A"],
+    "rationale": "B 语气有共情且给了替代方案"
+  },
+  "judge_gpt6": {                            // 模型裁判列（A-B / B-A 正反序均判 B 胜）
+    "winner_id": "B",
+    "order_consistent": true
+  },
+  "pii_redacted": true                       // 是否已脱敏（type: boolean）
+}`,
+      exp: `
+        <h4>对话与多候选偏好样本怎么读</h4>
+        <ul>
+          <li><code>messages</code> 存对话上下文，详情页按角色逐轮排版展示，干净利落。</li>
+          <li><code>candidates</code> 放 2 个及以上待对比回答（支持纯文本或图文），每个候选的 <code>candidate_id</code> 不能重复。</li>
+          <li><code>gt_pref</code> 绑定在 <code>candidates</code> 列上，写入时自动校验胜者 ID 确实在当前候选里。</li>
+          <li><code>judge_gpt6</code> 是批量偏好裁判跑出的新列，正反序都跑一遍检查位置偏置，确认后可直接导出 DPO 训练对。</li>
+        </ul>`
+    },
+    asr: {
+      json: `{
+  "item_id": "call_cn_042",
+  "recording": {                             // 音频字段（type: audio）
+    "canonical_uri": "oss://cs-audio-sh/2026/042.wav",
+    "locator_kind": "standalone",
+    "connection_id": "conn_oss_sh_ro"
+  },
+  "gt_segments": [                           // 转写分段（type: segments，标在 recording，单位秒）
+    { "start_sec": 0.0, "end_sec": 2.8, "speaker": "agent", "text": "您好，请问有什么可以帮您？" },
+    { "start_sec": 3.1, "end_sec": 6.4, "speaker": "customer", "text": "我昨天买的蓝牙耳机连不上手机。" }
+  ],
+  "pred_paraformer": [                       // ASR 预标注跑出的独立分轨（type: segments）
+    { "start_sec": 0.0, "end_sec": 2.9, "speaker": "spk_0", "text": "您好请问有什么可以帮您" },
+    { "start_sec": 3.1, "end_sec": 6.5, "speaker": "spk_1", "text": "我昨天买的蓝牙耳机连不上手机" }
+  ],
+  "cer_score": 0.032                         // 评估算出的字错率（type: number）
+}`,
+      exp: `
+        <h4>语音转写 ASR 样本怎么读</h4>
+        <ul>
+          <li><code>recording</code> 直接引用客户 OSS 桶里的音频文件，托管空间记 <code>0 GB</code>；表格只显示音频图标和文件名，点进详情才展开全宽波形。</li>
+          <li><code>gt_segments</code> 虽然是自定义列名，导入第 2 步把类型改成 <code>segments</code> 并绑定 <code>recording</code> 就能启用分轨视图。</li>
+          <li><code>pred_paraformer</code> 和真值在详情页分轨并排，点任意一句都能跳到对应秒数播放。</li>
+          <li><code>cer_score</code> 来自评估任务，后续可以直接筛出 <code>cer_score &gt; 0.15</code> 的高错率录音。</li>
+        </ul>`
+    }
+  };
+
+  function showSample(k) {
+    const s = SAMPLES[k] || SAMPLES.vision;
+    document.getElementById('s-json').textContent = s.json;
+    document.getElementById('s-exp').innerHTML = s.exp;
+    document.querySelectorAll('.s-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === k ? 'true' : 'false'));
+  }
+  document.querySelectorAll('.s-btn').forEach(b => b.addEventListener('click', () => showSample(b.dataset.s)));
+  showSample('vision');
+
+  const TYPES = [
+    // 核心素材与模态内容 (17)
+    ['asset', 'conversation', '多轮对话', '1 期通用', '[{"role":"user","content":"…"}]', '推荐名 messages 自动 / 异名表头选 / SFT 包', '表：首末轮与轮数 · 廊：前两轮正文 · 详：按角色逐轮'],
+    ['asset', 'candidates', '多候选响应', '1 期通用', '[{"candidate_id":"A","text":"…"},…]', '推荐名 candidates 自动 / 表头选（≥2项）', '表：候选数 · 廊：配排序时显示胜者 · 详：并排对比'],
+    ['asset', 'image', '图像', '1 期通用', 'FileRef → "images/001.jpg"', '按路径值自动识别 / 表头 / 标注包', '表：缩略图 · 廊：主图叠框与切视角 · 详：缩放叠层'],
+    ['asset', 'audio', '音频', '1 期通用', 'FileRef → "call.wav"', '按路径值自动识别 / 表头 / 音频包', '表：图标与文件名 · 廊：波形试听条 · 详：全宽波形+分轨'],
+    ['asset', 'video', '视频', '1–2 期', 'FileRef → "front.mp4"', '按路径值自动识别 / 表头 / 行业包', '表：封面或播放图标 · 廊：封面与事件数 · 详：播放/轨迹'],
+    ['asset', 'document', '文档', '3 期文档', 'FileRef → "doc/001.pdf"', '表头可选 / 文档 OCR 专包', '表：文档名或解析预览 · 廊：OCR 摘要 · 详：原页/文本'],
+    ['asset', 'point_cloud', '三维点云', '2 期智驾', 'FileRef 或 {kind:"point_cloud",…}', '已有列 / nuScenes / OpenLABEL', '表：点数与标定态 · 廊：摘要 · 详：3D 点云与 BEV'],
+    ['asset', 'medical_volume', '医疗体数据', '3 期医学', '{kind:"dicom_series"|"nifti_3d",…}', 'DICOM / NIfTI 专包（含脱敏核验）', '表：模态/切片/间距 · 廊：报告摘要 · 详：医学切片窗位'],
+    ['asset', 'time_series', '多维时序', '2 期具身', '{kind:"lerobot_timeseries",…}', 'LeRobot / MCAP 行业专包', '表：时长/频率/通道 · 廊：摘要 · 详：具身时间轴曲线'],
+    ['asset', 'calibration', '传感器标定', '2 期智驾', '{kind:"calibration",cameras,…}', '智驾行业包导入', '表：外参路数与同步态 · 廊：摘要 · 详：3D 投影联动'],
+    ['asset', 'other_file', '其他文件', '1 期通用', 'FileRef → "assets/extra.bin"', '表头可选 / 已有附件列', '表：图标与文件名 · 廊：文件名摘要 · 详：文件元信息'],
+    ['asset', 'list<image>', '图像列表', '1 期通用', '["front.jpg","rear.jpg"]', '同类路径数组自动 / 配对 / 表头可选', '表：缩略图标条+数量 · 廊：首图 · 详：按项切换'],
+    ['asset', 'list<audio>', '音频列表', '1 期通用', '["a.wav","b.wav"]', '同类路径数组自动 / 表头可选', '表：图标条+数量 · 廊：首项试听/摘要 · 详：按项切换'],
+    ['asset', 'list<video>', '视频列表', '1–2 期', '["front.mp4","rear.mp4"]', '同类路径数组自动 / 表头可选', '表：图标条+数量 · 廊：首项封面/摘要 · 详：按项切换播放'],
+    ['asset', 'list<document>', '文档列表', '3 期文档', '["a.pdf","b.pdf"]', '已有列 / Schema 明定', '表：项数摘要 · 廊：摘要 · 详：按项预览'],
+    ['asset', 'list<point_cloud>', '点云列表', '2 期智驾', '["f0.pcd","f1.pcd"]', '已有列 / Schema 明定', '表：项数摘要 · 廊：摘要 · 详：3D 查看路由'],
+    ['asset', 'list<other_file>', '附件列表', '1 期通用', '["a.zip","b.bin"]', '已有列 / Schema 明定', '表：项数摘要 · 廊：摘要 · 详：原值列表'],
+
+    // 基础属性与元信息 (8)
+    ['attr', 'string', '文本', '1 期通用', '"夜间道路"', '文本默认识别 / 表头可选', '表：40字截断可展开 · 廊：摘要 · 详：正文与复制'],
+    ['attr', 'category', '单选类别', '1 期通用', '"售后"', '表头可选 / 已有字段 / 目录分类包', '表：可点筛选标签 · 廊：约定列徽章 · 详：属性值'],
+    ['attr', 'tags', '多标签属性', '1 期通用', '["售后","退款"]', '表头可选 / 已有字段（字符串数组）', '表：前 3 个标签+余量 · 廊：摘要 · 详：数组原值'],
+    ['attr', 'integer', '整数', '1 期通用', '42', '表头可选 / 已有整数字段', '表：数字（保留 0）· 廊：摘要 · 详：数值'],
+    ['attr', 'number', '数值', '1 期通用', '0.85', '原生数值自动识别 / 派生评分', '表：数字（非法有错态）· 廊：摘要 · 详：数值'],
+    ['attr', 'boolean', '布尔', '1 期通用', 'true / false', '原生布尔自动识别 / 表头可选', '表：是/否（空不等于否）· 廊：摘要 · 详：是/否'],
+    ['attr', 'datetime', '日期时间', '1 期通用', '"2026-11-30T08:30:00+08:00"', '表头可选 / 已有字段', '表：本地格式化时间 · 廊：摘要 · 详：时间值'],
+    ['attr', 'json', '扩展对象 (JSON)', '1 期通用', '{"weather":"rain"}', '普通对象或数组默认识别 / 表头可选', '表：键数/项数摘要 · 廊：摘要 · 详：格式化 JSON'],
+
+    // 标注与预测结果 (9)
+    ['annotation', 'classification', '单标签分类标注', '1 期通用', '{"label":"通过"}', '标在任意非标注列；表头可选 / LS 回件', '表：类别（可对照真值）· 廊：标注数 · 详：类别与绑定'],
+    ['annotation', 'classifications', '多标签分类标注', '1 期通用', '{"labels":[{"label":"雨天"}]}', '标在任意非标注列；表头可选 / LS 回件', '表：前 3 类+置信度 · 廊：标注数 · 详：标签列表'],
+    ['annotation', 'detections', '2D 目标检测', '1 期通用', '{objects:[{label,bbox:[x,y,w,h]}]}', '标在图/视/图列；COCO/YOLO/CVAT/表头', '表：框数与类别 · 廊：原图叠框 · 详：缩放叠层'],
+    ['annotation', 'segmentation', '图像分割', '1 期通用', '{objects:[{label,polygon}]} / mask', '标在图/图列；掩码包/COCO/表头', '表：区域数或掩码尺寸 · 廊：多边形叠图 · 详：分割核对'],
+    ['annotation', 'segments', '转写分段/字幕', '1 期通用', '[{start_sec,end_sec,speaker,text}]', '标在音/视；推荐名 segments 或表头', '表：段数/说话人/台词预览 · 廊：段数 · 详：波形分轨定位'],
+    ['annotation', 'temporal_detections', '时间事件区间', '2 期视频', '{segments:[{start_sec,end_sec,label}]}', '标在视/音/图列；同名或表头', '表：事件数+起止 · 廊：事件数 · 详：时间轴定位'],
+    ['annotation', 'video_tracks', '跨帧目标跟踪', '2 期视频', '{tracks:[{track_id,label,frames}]}', '标在视频；同名/表头/MOT 包', '表：轨迹数+帧框数 · 廊：轨迹数 · 详：逐帧轨迹回放'],
+    ['annotation', 'preference_ranking', '偏好排序', '1 期通用', '{"winner_id":"B","ranking":["B","A"]}', '标在 candidates；推荐名或表头', '表：胜者/排序/平局 · 廊：卡脚胜者 · 详：并排核对'],
+    ['annotation', 'detections_3d', '三维检测框', '2 期智驾', '{objects:[{label,center,size,yaw}]}', '标在点云；nuScenes / OpenLABEL', '表：3D 框数与类别 · 廊：标注数 · 详：3D/BEV 投影']
+  ];
+
+  const MAP_CAT = {
+    asset: ['核心素材', 'c-teal'],
+    attr: ['属性元信息', 'c-blue'],
+    annotation: ['标注与预测', 'c-amber']
+  };
+
+  let curCat = 'all', curQ = '';
+  function renderTypes() {
+    const q = curQ.trim().toLowerCase();
+    const list = TYPES.filter(r => (curCat === 'all' || r[0] === curCat) && (!q || r.join(' ').toLowerCase().includes(q)));
+    const tb = document.getElementById('f-body');
+    if (!list.length) {
+      tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted-foreground,#64748b);padding:16px;">没有找到匹配的字段类型。</td></tr>';
+      return;
+    }
+    tb.innerHTML = list.map(([cat, k, zh, ph, val, imp, vw]) => {
+      const [cn, cl] = MAP_CAT[cat];
+      const esc = s => s.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      return `<tr>
+        <td><span class="pg-pill ${cl}">${cn}</span></td>
+        <td><code>${esc(k)}</code><div style="font-size:11.5px;color:var(--muted-foreground,#64748b);margin-top:2px;">${zh}</div></td>
+        <td style="white-space:nowrap;">${ph}</td>
+        <td><code style="font-size:11px;word-break:break-all;">${esc(val)}</code></td>
+        <td>${imp}</td>
+        <td>${vw}</td>
+      </tr>`;
+    }).join('');
+  }
+  document.querySelectorAll('.f-cat').forEach(b => b.addEventListener('click', () => {
+    curCat = b.dataset.cat;
+    document.querySelectorAll('.f-cat').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    renderTypes();
+  }));
+  document.getElementById('f-q').addEventListener('input', e => { curQ = e.target.value; renderTypes(); });
+  renderTypes();
+
+  const CHS = [
+    ['c1', '一条数据长什么样'],
+    ['c2', '支持的 34 种字段类型'],
+    ['c3', '怎么看数据（表格/画廊/详情）'],
+    ['c4', '数据怎么导进来'],
+    ['c5', '预标注与统计'],
+    ['c6', '筛选与找相似'],
+    ['c7', '模型评估与 A/B'],
+    ['c8', '难例挖掘与闭环'],
+    ['c9', '底层存储']
+  ];
+  let cur = 'c1', all = false;
+  function sync() {
+    const i = CHS.findIndex(x => x[0] === cur);
+    document.querySelectorAll('.pg-chapter').forEach(el => el.classList.toggle('is-hidden', !all && el.id !== cur));
+    document.querySelectorAll('.pg-tab').forEach(el => el.setAttribute('aria-selected', el.dataset.goto === cur ? 'true' : 'false'));
+    document.querySelectorAll('.pg-node').forEach(el => el.classList.toggle('is-active', el.dataset.goto === cur));
+    document.getElementById('m-focus').setAttribute('aria-pressed', !all ? 'true' : 'false');
+    document.getElementById('m-all').setAttribute('aria-pressed', all ? 'true' : 'false');
+    document.getElementById('pg-foot').style.display = all ? 'none' : 'flex';
+    document.getElementById('p-prev').disabled = i <= 0;
+    document.getElementById('p-next').disabled = i >= CHS.length - 1;
+    document.getElementById('p-ind').textContent = `第 ${i + 1} / ${CHS.length} 章 · ${CHS[i][1]}`;
+  }
+  function go(id, scroll) {
+    cur = id;
+    sync();
+    if (all && scroll) document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  document.querySelectorAll('[data-goto]').forEach(el => el.addEventListener('click', () => go(el.dataset.goto, true)));
+  document.getElementById('m-focus').addEventListener('click', () => { all = false; sync(); });
+  document.getElementById('m-all').addEventListener('click', () => { all = true; sync(); });
+  document.getElementById('p-prev').addEventListener('click', () => { const i = CHS.findIndex(x => x[0] === cur); if (i > 0) go(CHS[i - 1][0], false); });
+  document.getElementById('p-next').addEventListener('click', () => { const i = CHS.findIndex(x => x[0] === cur); if (i < CHS.length - 1) go(CHS[i + 1][0], false); });
+  sync();
+})();
+</script>
+</body>
+</html>

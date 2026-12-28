@@ -633,7 +633,7 @@
           "name": "read_status",
           "group": "REV/STATE",
           "type": "Enum",
-          "constraint": "ready | forbidden | missing | changed | unverified；每次读取按槽位实时校验授权与版本。"
+          "constraint": "ready | forbidden | missing | changed | unverified；每次读取按每个媒体字段实时校验授权与版本。"
         },
         {
           "name": "parent_asset_id",
@@ -6642,14 +6642,14 @@
     },
     {
       "id": "IMP-INLINE-MAP-01",
-      "name": "第 2 步预览表头内联字段映射、媒体按值识别与结构化数组校验",
-      "englishName": "Step 2 Inline Header Mapping, Value-Based Media Detection & Structured Array Checks",
+      "name": "在预览表头按兼容类型选择目标字段",
+      "englishName": "Choose Compatible Field Types & Destinations in Preview Headers",
       "reading": "reference.html#IMP-INLINE-MAP-01"
     },
     {
       "id": "IMP-TREE-PREVIEW",
-      "name": "使用全宽前 5 行实时预览表核对字段与整列校验",
-      "englishName": "Inspect Full-Width 5-Row Live Preview Table and Whole-Column Validation",
+      "name": "核对前 5 行预览与字段归属",
+      "englishName": "Review the first five rows and field mappings",
       "reading": "reference.html#IMP-TREE-PREVIEW"
     },
     {
@@ -7998,20 +7998,20 @@
     },
     {
       "id": "BRW-BOX-01",
-      "name": "主图真值检测框",
-      "englishName": "Reference boxes on the primary image",
+      "name": "数据浏览字段展示规则与主图真值检测框",
+      "englishName": "Browse Field Display Rules & Primary Image Reference Boxes",
       "reading": "reference.html#BRW-BOX-01"
     },
     {
       "id": "BRW-BOX-02",
-      "name": "道路检测模型预测框",
-      "englishName": "Road detector predictions",
+      "name": "模型预测检测框与真值对照规则",
+      "englishName": "Model Predicted Boxes & Comparison Rules",
       "reading": "reference.html#BRW-BOX-02"
     },
     {
       "id": "BRW-BOX-03",
-      "name": "右侧相机真值框",
-      "englishName": "Reference boxes on the right camera",
+      "name": "多视角右侧相机真值框与跨视角隔离",
+      "englishName": "Right-Camera Reference Boxes & Cross-View Isolation",
       "reading": "reference.html#BRW-BOX-03"
     },
     {
@@ -8022,8 +8022,8 @@
     },
     {
       "id": "BRW-ASR-01",
-      "name": "参考说话人与转写分段",
-      "englishName": "Reference speaker and transcript segments",
+      "name": "参考说话人与转写分段展示规则",
+      "englishName": "Reference Speaker & Transcript Segment Display",
       "reading": "reference.html#BRW-ASR-01"
     },
     {
@@ -10128,8 +10128,8 @@
     },
     {
       "id": "IMP-PREF-RANK-01",
-      "name": "多候选偏好排序快车道导入与显式绑定",
-      "englishName": "Preference Ranking Fast-Lane Import & Explicit Binding",
+      "name": "多候选偏好排序推荐列名自动识别导入与显式绑定",
+      "englishName": "Preference Ranking Auto-Detected Import & Explicit Binding",
       "reading": "reference.html#IMP-PREF-RANK-01"
     },
     {
@@ -11058,8 +11058,8 @@
     },
     {
       "id": "MOD-CARD-01",
-      "name": "模型目录卡片信息与能力摘要",
-      "englishName": "Model Catalog Card & Capability Summary",
+      "name": "模型目录卡片信息与能力元数据",
+      "englishName": "Model Catalog Card & Structured Capability Metadata",
       "reading": "reference.html#MOD-CARD-01"
     },
     {
@@ -11394,8 +11394,8 @@
     },
     {
       "id": "MDL-CAPS-01",
-      "name": "声明模型能力元数据（视觉类别表与 ASR 语种标签）",
-      "englishName": "Declare Model Capability Metadata (Vision Classes & ASR Languages)",
+      "name": "模型能力元数据声明与卡片渲染规范",
+      "englishName": "Model Capability Metadata Declaration & Card Rendering",
       "reading": "reference.html#MDL-CAPS-01"
     },
     {

@@ -68,7 +68,7 @@
 <text x="14" y="96" font-size="11.5" fill="#1e293b"><title>指向实际资源列，多资源列不得串用。</title>FK · targetField <tspan fill="#64748b">— 指向实际资源列，多资源列不得串用。</tspan></text>
 <text x="14" y="118" font-size="11.5" fill="#1e293b"><title>可取到时固定版本；外部 URI 未验证不等于内容不可变。</title>REV/STATE · resourceVersion <tspan fill="#64748b">— 可取到时固定版本；外部 URI…</tspan></text>
 <text x="14" y="140" font-size="11.5" fill="#1e293b"><title>可仅引用；能否查看由资源及数据集授权共同决定。</title>DAT · uri <tspan fill="#64748b">— 可仅引用；能否查看由资源及数据集授权共同决定…</tspan></text>
-<text x="14" y="162" font-size="11.5" fill="#1e293b"><title>ready | forbidden | missing | changed | unverified；每次读取按槽位实时校验授权与版本。</title>REV/STATE · read_status <tspan fill="#64748b">— ready | forbidden | missing |…</tspan></text>
+<text x="14" y="162" font-size="11.5" fill="#1e293b"><title>ready | forbidden | missing | changed | unverified；每次读取按每个媒体字段实时校验授权与版本。</title>REV/STATE · read_status <tspan fill="#64748b">— ready | forbidden | missing |…</tspan></text>
 <text x="14" y="184" font-size="11.5" fill="#1e293b"><title>父资产不可变身份键，支撑多模态 Span 复用原件。</title>DAT · parent_asset_id <tspan fill="#64748b">— 父资产不可变身份键，支撑多模态 S…</tspan></text>
 <text x="14" y="206" font-size="11.5" fill="#1e293b"><title>MP4/MCAP/音频偏移侧表引用，物理落于可写索引仓。</title>DAT · seek_map_ref <tspan fill="#64748b">— MP4/MCAP/音频偏移侧表引用，物理落于…</tspan></text>
 <text x="14" y="228" font-size="11.5" fill="#1e293b"><title>记录对象版本与摘要可信级别，防原桶覆盖静默错读。</title>DAT · source_identity_strengt… <tspan fill="#64748b">— 记录对象版本与摘要可信级…</tspan></text>

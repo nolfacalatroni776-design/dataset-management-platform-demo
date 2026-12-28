@@ -530,9 +530,9 @@ Try 1–3 real samples from the selected roster. Use three when available, other
 
 **交互与业务规则 / Interaction & Business Rules**
 
-点击「试跑 1–3 条样本」向真实选定模型发起小样推理，按任务形态渲染高对比叠加框/掩码、分类标签、实体高亮、质量打分理由或可回听转写片段，同时提供原始模型返回与标准解析信封对照。结果清晰区分三态：「正常成功（有对象/有输出）」「有效空结果（服务正常返回 0 个目标）」与「异常失败（超时/鉴权/解析失败）」。
+点击「试跑 1–3 条样本」向真实选定模型发起小样推理，按任务形态渲染高对比叠加框/掩码、分类标签、实体高亮、质量打分理由或可回听转写片段，同时提供原始模型返回与标准解析结果对照。结果清晰区分三态：「正常成功（有对象/有输出）」「有效空结果（服务正常返回 0 个目标）」与「异常失败（超时/鉴权/解析失败）」。
 
-Clicking Trial 1–3 samples invokes the selected model and renders high-contrast vision overlays, classification tags, NER spans, judge rationales, or playable ASR segments alongside raw and normalized envelopes. Results clearly distinguish three states: ok (outputs produced), valid empty (service succeeded with 0 objects), and failed (timeout/auth/parse error).
+Clicking Trial 1–3 samples invokes the selected model and renders high-contrast vision overlays, classification tags, NER spans, judge rationales, or playable ASR segments alongside raw and normalized results. Results clearly distinguish three states: ok (outputs produced), valid empty (service succeeded with 0 objects), and failed (timeout/auth/parse error).
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -542,9 +542,9 @@ Trial previews are strictly transient and never write to dataset layers. Modifyi
 
 **关键数据与流转 / Data & Flow**
 
-试跑通过后返回与当前完整配置哈希绑定的 `trial_receipt_id` 与有效期，供 `PRE-SUBMIT-01` 提交整批作业时在服务端核验配置未发生漂移。
+试跑通过后返回与当前完整配置哈希绑定的 `trial_receipt_id` 与有效期，供整批预标注任务提交时在服务端核验配置未发生漂移。
 
-A successful trial issues a time-bounded trial_receipt_id bound to the exact configuration hash, verified server-side during batch submission to prevent config drift.
+A successful trial issues a time-bounded `trial_receipt_id` bound to the exact configuration hash, verified server-side during batch submission to prevent config drift.
 
 **关联需求 / Related requirements**
 
@@ -1371,14 +1371,14 @@ Count the draft’s subset manifest and full member manifest separately. Resolve
 指标与展示 / Metric
 
 
-访问范围读取数据集当前范围，说明谁可以读取发布版。
+访问范围读取数据集当前可见策略，明确列出哪些工作空间角色可以读取即将发布的快照版本。
 
-Read dataset visibility to identify release readers.
+Reads the dataset’s visibility scope to identify which workspace roles may read the upcoming published snapshot.
 
 
-此行不表示可导出。另按 ACC-MATRIX 检查 forbidExport，公开也不解除禁导。
+可见策略本身不授予导出权限；发布与下载环节始终独立核验角色权限与数据集级禁导锁（`forbidExport`），即便设为公开版本也不会解除禁导约束。
 
-This row does not grant export. Enforce forbidExport per ACC-MATRIX even on public releases.
+Visibility alone never grants export rights; release and download flows independently enforce role permissions and dataset-level `forbidExport`, which stays active even on public releases.
 
 **关联需求 / Related requirements**
 
@@ -1477,14 +1477,14 @@ Evaluate the current user’s version-management grant on this dataset. Recheck 
 指标与展示 / Metric
 
 
-第五项是公开检查。公开数据集须核对许可与来源授权，其他范围显示不适用。
+第五项检查针对公开发布范围：仅当数据集设为公开访问时核对开源许可与来源再分发授权，内部范围显示不适用。
 
-The fifth check covers public access. Review licenses and redistribution rights for public data; otherwise show not applicable.
+The fifth check applies to public releases: verify the dataset license and source redistribution rights for public access, and mark non-public scopes as not applicable.
 
 
-此项不签发医疗核验结论。影像导入与交付另按 PHI-EVIDENCE 检查。
+公开许可核对不替代医疗隐私核验；涉及 DICOM / NIfTI 医学影像时，导入与交付环节仍须独立核验每条序列的布尔脱敏声明与独立核验结论。
 
-This check does not verify medical data. Apply PHI-EVIDENCE on intake and delivery.
+Public license checks never certify medical privacy; DICOM and NIfTI volumes independently require per-series boolean de-identification declarations and verification status checks at intake and export.
 
 **关联需求 / Related requirements**
 
@@ -2881,7 +2881,7 @@ Errors identify record_index, file, line, paths, field and reason. A success rec
 
 **关联需求 / Related requirements**
 
-- IMP-INLINE-MAP-01 · 第 2 步预览表头内联字段映射、媒体按值识别与结构化数组校验 / Step 2 Inline Header Mapping, Value-Based Media Detection & Structured Array Checks [口径联动 / Related behavior]：表头逐列选择目标字段、媒体类型与分段/对话结构的交互规则与此处保持一致。 / Inline header column destination, media type, and structured array checks align with this step.
+- IMP-INLINE-MAP-01 · 在预览表头按兼容类型选择目标字段 / Choose Compatible Field Types & Destinations in Preview Headers [口径联动 / Related behavior]：表头逐列选择目标字段、媒体类型与分段/对话结构的交互规则与此处保持一致。 / Inline header column destination, media type, and structured array checks align with this step.
 - IMP-APPEND-POLICY · 按 ID 补充标注时的写回隔离与交接清单按需校验 / Annotation Backfill Column Isolation & On-Demand Handoff Verification [口径联动 / Related behavior]：补充标注列时的新列隔离与交接清单按需校验见标注补写策略。 / Annotation column isolation and on-demand handoff verification follow the annotation supplement policy.
 
 ### IMP-PEEK-01 · 预览映射前的来源记录 / Preview source records during mapping
@@ -3205,25 +3205,25 @@ Open derived-field management, dismissing display settings when entering from it
 
 **用户故事 / User Story**
 
-当算法工程师在数据浏览页确认了当前数据集版本与子集内容，希望把这批数据直接接入本地 PyTorch / 评估脚本或训练容器反复读取时，点击「代码读取（API / SDK）」一键复制已绑定空间、数据集、版本与子集的代码示例。
+当算法工程师在数据浏览页确认了当前数据集版本与子集内容，希望把这批数据直接接入本地 PyTorch、评估脚本或外部训练容器反复读取时，点击「代码读取（API / SDK）」即可复制已绑定空间、数据集、版本与子集的代码示例。
 
-Once an ML engineer verifies a dataset version and subset in Browse and wants to load it repeatedly in PyTorch, evaluation scripts, or training jobs, they click "Read via API / SDK" to copy code pre-bound to the active workspace, dataset, version, and subset.
+Once an ML engineer verifies a dataset version and subset in Browse and wants to load it repeatedly in PyTorch, evaluation scripts, or external training jobs, clicking "Read via API / SDK" copies code pre-bound to the active workspace, dataset, version, and subset.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-抽屉提供 Python SDK 与 HTTP REST 两种读取代码片段，自动注入 `workspace_id`、`dataset_id`、`version` 与 `subset_id`（及凭据占位符）。当浏览页当前存在筛选条件、搜索词或临时勾选时，页面顶部以醒目提示说明「默认生成的代码读取整个目标子集，不携带浏览器的临时筛选、当前页号或勾选行」；若脚本需要精确复现当前筛选出的固定名单，引导用户先「保存固定名单」或通过固化快照 ID 读取。
+抽屉提供 Python SDK 与 HTTP REST 两种读取代码片段，自动注入 `workspace_id`、`dataset_id`、`version` 与 `subset_id`（凭据仅保留占位符）。当浏览页存在筛选条件、搜索词或临时勾选时，顶部明确提示「默认代码读取整个目标子集，不携带临时筛选、当前页号或勾选行」；需要精确复现筛选切片时引导先保存固定名单。
 
-Provides copyable Python SDK and HTTP REST snippets pre-filled with `workspace_id`, `dataset_id`, `version`, `subset_id`, and credential placeholders. Whenever Browse filters or row selections are active, a clear callout warns that generated code reads the entire subset by default and omits temporary filters, pagination, and checked rows—guiding users to save a fixed roster first if an exact slice is needed.
+Provides copyable Python SDK and HTTP REST snippets pre-filled with `workspace_id`, `dataset_id`, `version`, `subset_id`, and credential placeholders. When Browse filters or row selections are active, a banner notes that generated code reads the full subset by default and guides users to save a fixed roster for an exact slice.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-代码片段严禁硬编码个人 Token 或明文密钥；运行时每次请求均按 `ACC-MATRIX` 实时校验设备/应用授权、工作空间隔离及目标版本读权（Readers 无法读取未发布草稿，撤权或令牌失效立即中止读取且绝不自动切到最新版本）。
+代码片段严禁硬编码个人 Token 或明文密钥；运行时每次请求均按工作空间权限矩阵实时校验设备或应用授权、工作空间隔离及目标版本读权（只读成员无法读取未发布草稿，令牌失效或撤权后立即中止读取且绝不自动切到最新版本）。
 
-Snippets never embed plaintext tokens or secrets. Every runtime call enforces `ACC-MATRIX` device/app auth, workspace isolation, and version read rights (Readers cannot read drafts; revocation stops paging immediately without switching to latest).
+Snippets never embed plaintext tokens or secrets. Every runtime request enforces workspace role permissions, device/app authorization, tenant isolation, and version read rights (Readers cannot read drafts; revocation stops paging immediately without falling back to latest).
 
 **关键数据与接口契约 / Data & Contract**
 
-标准读取端点绑定不可变分页游标 `(workspace_id, dataset_id, version, subset_id, cursor)`，跨版本复用游标直接返回 400 拒绝。
+流式分页端点将游标绑定到 `(workspace_id, dataset_id, version, subset_id, cursor)`，跨版本复用游标直接返回 400 拒绝。
 
 Streaming pagination binds cursors to `(workspace_id, dataset_id, version, subset_id)`, rejecting cross-version cursors with HTTP 400.
 
@@ -5254,7 +5254,7 @@ Changing grouping layout or format immediately recomputes candidate counts, miss
 **关联需求 / Related requirements**
 
 - IMP-WRITE-MODE · 第一步：选择目标子集与写入模式（新增样本 / 按 ID 补充字段或标注） / Step 1: Choose Target Subset and Write Mode (Add Samples vs. Supplement by ID) [口径联动 / Related behavior]：如需更改目标草稿、目标子集或新增/补充模式，可返回第 1 步修改。 / Return to Step 1 whenever target draft, subset, or write mode needs adjustment.
-- IMP-TREE-PREVIEW · 使用全宽前 5 行实时预览表核对字段与整列校验 / Inspect Full-Width 5-Row Live Preview Table and Whole-Column Validation [触发目标 / Opens]：在下方全宽前 5 行预览表中逐列核对样例值与表头映射。 / Inspect sampled values and map columns in the full-width 5-row preview table below.
+- IMP-TREE-PREVIEW · 核对前 5 行预览与字段归属 / Review the first five rows and field mappings [触发目标 / Opens]：在下方全宽前 5 行预览表中逐列核对样例值与表头映射。 / Inspect sampled values and map columns in the full-width 5-row preview table below.
 
 ### IMP-PAIR-01 · 核对第 2 步数据格式与媒体路径自动配对 / Verify Step 2 Format Detection and Media Path Pairing
 
@@ -5282,7 +5282,7 @@ Require a full relative path or explicit mapping for names shared across folders
 
 **关联需求 / Related requirements**
 
-- IMP-INLINE-MAP-01 · 第 2 步预览表头内联字段映射、媒体按值识别与结构化数组校验 / Step 2 Inline Header Mapping, Value-Based Media Detection & Structured Array Checks [触发目标 / Opens]：配对与格式确认无误后，直接在预览表头确认各列去向与字段类型。 / Once format and pairing pass, finalize column destinations and types in the preview header.
+- IMP-INLINE-MAP-01 · 在预览表头按兼容类型选择目标字段 / Choose Compatible Field Types & Destinations in Preview Headers [触发目标 / Opens]：配对与格式确认无误后，直接在预览表头确认各列去向与字段类型。 / Once format and pairing pass, finalize column destinations and types in the preview header.
 - IMP-ORPHAN-01 · 设置清单未引用孤立媒体的互斥处理策略 / Configure Mutually Exclusive Handling for Unreferenced Orphan Media [口径联动 / Related behavior]：未被清单引用的孤立媒体按独立互斥策略选择忽略或另建样本。 / Unreferenced orphan media follow their own explicit keep-or-ignore policy.
 
 ### IMP-CUSTOM-FALLBACK · 本地文件怎么分组，何时改用 SDK / Group local files or switch to the SDK
@@ -5330,7 +5330,7 @@ Auth credentials always render as environment-variable placeholders. During unco
 - IMP-PAIR-01 · 核对第 2 步数据格式与媒体路径自动配对 / Verify Step 2 Format Detection and Media Path Pairing [上游数据 / Data source]：当网页第 2 步标准配对无法表达多表拼接或深层嵌套时提供无损转接路径。 / Provides a clean escape hatch when Step 2 browser pairing cannot express custom joins or deep nesting.
 - IMP-SDK-01 · 按批量规模选用 SDK 直传（units[]）或千万级清单（manifest_uri） / Use Python SDK Direct Units vs. Large-Scale Manifest Ingestion [触发目标 / Opens]：如需了解大批量 `manifest_uri` 与完整五端点协议，可继续查阅 SDK 完整指引。 / Refer to the full SDK guide for large-scale `manifest_uri` and 5-endpoint details.
 
-### IMP-INLINE-MAP-01 · 第 2 步预览表头内联字段映射、媒体按值识别与结构化数组校验 / Step 2 Inline Header Mapping, Value-Based Media Detection & Structured Array Checks
+### IMP-INLINE-MAP-01 · 在预览表头按兼容类型选择目标字段 / Choose Compatible Field Types & Destinations in Preview Headers
 
 表单配置 / Form field
 
@@ -5338,60 +5338,60 @@ Auth credentials always render as environment-variable placeholders. During unco
 
 **用户故事 / User Story**
 
-当数据工程师面对一张含十余列业务字段、任意命名的相机/音频路径列以及转写分段/多轮对话数组的导入表时，希望直接在第 2 步前 5 行真实预览的表头里逐列决定“映射到已有字段、新建字段还是跳过”，并即时看到自动识别的字段类型和潜在结构报错，无需来回跳转多级弹窗。
+第 2 步表头支持把每列映射到已有子集字段、新建字段或跳过不导入。全平台共用一套 34 种字段类型口径并按「核心素材与模态内容 / 基础属性与元信息 / 标注与预测结果」三大业务分组呈现，新建字段下拉按当前列的数据形态兼容度与当前开放行业范围分组展示所有合法可转换类型（文本列可选 string/category/datetime 及路径型媒体；数字与布尔列可选 integer/number/boolean/string/category；数组与对象列可选 json/tags/媒体列表及对话、候选、分段、检测框、分割、分类、偏好排序与已开放的视频时间段/轨迹），仅隐藏无法转换的行业二进制格式。任意编号列或划分列可另存为来源 ID 或来源划分；来源 `split` 列校验合法划分值（`train、val 或 test`），遇非法值明确标出并阻断误写，不静默覆盖平台主键与实际划分。
 
-When a data engineer imports a table containing dozens of business columns, arbitrarily named camera/audio paths, and transcript-segment or conversation arrays, they map each column directly inside the Step 2 live preview header—choosing existing field, new field, or skip—while immediately seeing inferred types and structural errors.
+Step 2 headers map each source column to an existing field, a new field, or Skip. Sharing the single 34-type catalog organized into three business groups (Core Media & Modality Assets, Basic Attributes & Metadata, Annotations & Predictions), the New Field dropdown groups all valid convertible types for each column’s data shape within the active domain scope while hiding impossible binary domain formats. Identifier or partition columns can be stored as source ID/split; source `split` values validate against `train`, `val`, or `test` and flag invalid values without overwriting platform IDs or real splits.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-表头内联映射严格执行四条核心规则：① **媒体按值自动识别**：不依赖列名，无论表头叫 `cam_front_raw`、`call_wav` 还是自定义名，只要列值匹配同批本地媒体文件、对象存储 MIME 或媒体扩展名即自动识别为图片/音频/视频或列表类型；遇到无后缀且无法探测 MIME 的对象链接时，允许用户在表头手动指定为图片、音频或视频。② **`segments` / `messages` 推荐名快车道 + 第 2 步手动映射**：表头恰好为 `segments` 且整列元素满足转写分段结构时自动启用「转写分段」，表头为 `messages` 且整列满足多轮对话结构时自动启用「多轮对话」；其他自定义数组列（如 `utterances`、`gt_segments`、`pred_segments`、`conversations`、`noise_events`）默认保留为普通 `JSON`，用户可在第 2 步表头主动切换为「转写分段」或「多轮对话」。③ **分段独立绑定音视频轨道**：每一列转写分段独立绑定目标音频或视频列，支持将参考转写与模型预测两列同时绑定到同一录音。④ **来源列隔离与批量新增**：任意外部编号列或划分列可另存为来源 ID/来源划分，绝不覆盖平台系统 `item_id` 与实际 `split`；「批量新增未映射列」仅处理尚未做决定的列，不覆盖用户已选跳过或已映射的列。
+自定义命名的数组列默认保留为 JSON；手动切为转写分段、检测框、偏好排序等标注类型时，系统立即对整列结构执行校验并核对目标列绑定（target_field）：仅有一个兼容目标列时自动预选并标明可更改，存在两个及以上兼容目标列时强制手动指定、绝不静默猜测首图；跳过或改类型移除被依赖目标列时立即阻断并提示重绑。
 
-Inline mapping enforces four core rules: (1) **Value-based media auto-detection**: column headers can use any name (`cam_front_raw`, `call_wav`, etc.); types are inferred from bundled files, object MIME types, or extensions, with manual Image/Audio/Video override for extensionless unknown-MIME objects. (2) **`segments`/`messages` fast-track + Step 2 mapping**: columns named `segments` or `messages` auto-enable Transcript Segments or Conversation when whole-column validation passes; custom arrays (`utterances`, `gt_segments`, `pred_segments`, `conversations`, `noise_events`) default to `JSON` and can be promoted manually in Step 2. (3) **Per-track media binding**: each segment column binds independently to an audio or video column (two tracks may share one recording). (4) **System field isolation & safe bulk-add**: source ID/partition columns save as metadata without overwriting platform `item_id` or actual splits; bulk-creating new fields touches only undecided columns.
-
-**前置校验与异常处理 / Validation & Error Handling**
-
-当用户将某列启用为「转写分段（`segments`）」或「多轮对话（`conversation`）」时，立即对**整列所有行（含第 6 行及以后）**执行强结构校验：转写分段每项必须包含有限非负 `start_sec`（或 `start`）；`end_sec`（或 `end` 且严格大于起点）及字符串 `text`；多轮对话每项必须包含非空字符串 `role` 与非空 `content`。任一行不合规立即在表头高亮报错并精确列出 `行号 (line)`、`数组序号 (item)` 与 `缺失/非法字段`，阻断提交直至修正映射、改回 `JSON` 或跳过该列。新建转写分段列未选择绑定音视频列时同样阻断提交。
-
-Enabling "Transcript Segments" or "Conversation" validates the **entire column (including row 6 and beyond)**: segments require finite non-negative `start_sec`/`start`, `end_sec`/`end > start`, and string `text`; conversations require non-empty string `role` and non-null `content`. Any violation highlights the header with exact `line`, `item` index, and missing/invalid key, blocking commit until fixed, reverted to `JSON`, or skipped. Unbound new segment tracks also block commit.
-
-**关键数据与接口契约 / Data & Contract**
-
-第 2 步可将来源 split 列映射到 train、val 或 test；逐行标出非法值，修正后再提交。字段定义保留 name、role、type 和 targetField：segments 绑定标注目标，conversation 保持 row_data，其他数组默认按 JSON 处理。
-
-In Step 2 map a source split column to train, val or test. Mark invalid values per row and require correction. Field definitions retain name, role, type and targetField. Bind segments to their annotation target, keep conversation as row_data and default other arrays to JSON.
+Custom-named arrays default to JSON. Switching a column to an annotation type such as segments, detections, or preference_ranking validates the entire column immediately and checks target_field binding: a sole compatible target auto-selects as changeable, two or more candidates require explicit selection without guessing the first image, and skipping or retyping a referenced target blocks until rebound.
 
 **关联需求 / Related requirements**
 
-- IMP-TREE-PREVIEW · 使用全宽前 5 行实时预览表核对字段与整列校验 / Inspect Full-Width 5-Row Live Preview Table and Whole-Column Validation [上游数据 / Data source]：表头映射控件与全宽前 5 行真实样本值同屏横向滚动核对。 / Header mapping controls sit directly above the scrollable 5-row live sample preview.
+- IMP-TREE-PREVIEW · 核对前 5 行预览与字段归属 / Review the first five rows and field mappings [上游数据 / Data source]：表头映射控件与全宽前 5 行真实样本值同屏横向滚动核对。 / Header mapping controls sit directly above the scrollable 5-row live sample preview.
 - IMP-MAPCOL-01 · 按文本 ID 精确匹配并补充字段或标注列 / Match Literal Sample IDs to Supplement Columns or Annotations [口径联动 / Related behavior]：补充已有样本模式下复用的目标列类型兼容与重名校验规则与此一致。 / Target column compatibility and collision checks align with ID-backfill mode.
 - IMP-MANIFEST-SCHEMA · 上传结构、字段类型与展示对照 / Upload layouts, field types and views [口径联动 / Related behavior]：字段类型与浏览/画廊/详情查看器的对应展示规则详见上传结构对照表。 / See Upload Layouts & Views for how each mapped type renders across Browse and Viewers.
 
-### IMP-TREE-PREVIEW · 使用全宽前 5 行实时预览表核对字段与整列校验 / Inspect Full-Width 5-Row Live Preview Table and Whole-Column Validation
+### IMP-TREE-PREVIEW · 核对前 5 行预览与字段归属 / Review the first five rows and field mappings
 
 指标与展示 / Metric
 
-**用户故事 / User Story**
+**预览范围与摘要 / Preview and counts**
 
-当导入表格拥有二三十列元数据、媒体路径与嵌套数组时，导入人需要一张支持横向平滑滚动的全宽预览表，把前 5 行真实样例值与表头的“源列名 / 推断类型 / 目标字段映射”上下对齐在同一列，逐列快速敲定映射与排查报错。
+摘要显示前 min(5, N) 行预览、候选总数 N 和来源列数。映射到已有子集时，按需显示已匹配、新增字段及类型冲突数。待决定的列提示‘还差 X 列待选择归属’；‘+ 新增剩余 X 列’只新增可新增且尚未决定的列。
 
-When an import table has twenty or more metadata, media-path, and nested-array columns, the importer uses the horizontally scrollable full-width preview table where each header aligns source name, inferred type, and destination picker directly over five live sample rows.
+The summary reports up to five preview rows, N total candidates and the source column count. For existing subsets it shows nonzero matched and new-field counts; conflicts are counted separately. The mapping notice counts undecided columns. Add remaining columns creates only eligible undecided fields.
 
-**交互与业务规则 / Interaction & Business Rules**
+**从左到右核对表头 / Read headers from left to right**
 
-表格首列固定展示来源行号与配对状态，其余每列表头内嵌目标字段选择器（映射已有列 / 新建列 / 跳过）与字段类型徽标；新建字段允许在表头修改类型（如将无后缀对象指定为图片/音频/视频，或将自定义数组切换为转写分段/多轮对话），映射到已有字段则自动锁定沿用目标字段类型。
+左侧 # 仅显示来源行号（如 L1、L2）或从 1 开始的候选序号。中间每个来源列对应一个表头：源列名、类型徽标和映射下拉框。可映射已有字段、新建字段或跳过；已有字段沿用目标类型，新建字段可调整类型。匹配成功显示勾号，类型或绑定有误时就地提示。
 
-Freezes source line number and pairing status on the left while embedding destination pickers (map existing / create new / skip) and type controls in every column header. New fields allow type changes (e.g., extensionless media type or promoting arrays to segments/conversation), whereas mapped existing fields inherit the destination’s locked type.
+The left # column contains only the source line (such as L1 or L2) or a one-based candidate number. Each source column then has its name, type badge and mapping selector. Map to an existing field, create one or skip it. Existing fields retain the target type; new fields allow type changes. A check marks a match and header messages explain type or binding issues.
 
-**前置校验与异常处理 / Validation & Error Handling**
+**图片、文本、音视频与空值 / Images, text, media and empty values**
 
-预览虽然只渲染前 5 行样值以保证流畅，但类型冲突检查与 `segments`/`conversation` 结构校验严格扫描**整批所有行（含第 6 行及以后）**；任一行发现缺失键或非法值立即在对应表头标红定位并阻断提交，修正映射、改回 JSON 或跳过该列后自动重算可写入总数。
+可读的本地图片显示缩略图；图片或帧列表最多展示两张小图及总数。音视频路径和普通文本最多显示前 40 个字符，悬停可看完整长值；非图片 blob 引用显示列名。表格内不播放音视频。空文本、null 和未提供的值以 — 显示，提示区分来源；空数组显示 []。布尔值显示是/否，数值与日期按类型格式化，非法值有错误提示。
 
-Although five sample rows render for responsiveness, type-conflict and `segments`/`conversation` structural checks scan **all rows including row 6 and beyond**. Any error flags the column header and blocks commit until remapped, reverted to JSON, or skipped, recalculating writable counts automatically.
+Local image previews use thumbnails; image and frame lists show up to two thumbnails and the total count. Text and media paths show up to 40 characters with longer values available on hover. Non-image blob references display the column name; audio and video do not play in the grid. Empty text, null and missing values show a dash with a tooltip; empty arrays show []. Booleans show Yes/No, numbers and dates are formatted, and invalid values show an error.
+
+**标注、分段、对话与行业字段 / Annotations, segments, dialogue and industry fields**
+
+检测对象显示框数与最多两个不同标签，例如‘2 框 · car, pedestrian’，掩码显示标记。时间检测显示片段数及可用起止时间，视频轨迹显示轨迹数与帧框数。转写段数组按数组摘要展示；有角色的对话显示轮数，候选响应显示个数，偏好显示胜者、排序或平局。点云、时序、医学体、标定与关系使用专用摘要。其他数组和对象显示结构摘要，单元格不铺开原始 JSON。
+
+Detection objects show the box count and up to two distinct labels, e.g. ‘2 boxes · car, pedestrian’. Masks show a badge; temporal detections show segment count and available time span, while video tracks show track and frame-box counts. Transcript arrays use an array summary. Conversations show turns, candidates show a count, and preferences show winner, rank or tie. Point clouds, time series, medical volumes, calibration and relations have dedicated summaries. Other arrays and objects show structural summaries without expanding raw JSON in the cell.
+
+**最右列状态与整批校验 / Rightmost status and batch validation**
+
+最右列是状态。缺必需文件的行显示‘缺文件’，缺非必需文件显示‘留空’，纳入的未标注文件显示‘无标注’。其余行在映射冲突、批次阻断或医疗脱敏未确认时显示‘不可写入’，否则为‘可写入’；未映射列追加‘将忽略 X 列’。更改映射、类型、绑定或跳过列后重新计算。整列校验包含第 6 行及以后，表头可定位不合规的行与数组元素。
+
+Status is the rightmost column. Rows missing required files show Missing, optional omissions show Partial and included unlabeled files show Unlabeled. Other rows show Blocked for mapping conflicts, blocked batches or missing medical de-identification confirmation, and Ready otherwise. Unmapped columns append an ignored-column count. Mapping, type, binding or skip changes recalculate the result. Validation covers the whole column, including row six and later; header errors identify the row and array element.
 
 **关联需求 / Related requirements**
 
 - IMP-ORGANIZE-01 · 第 2 步确认数据成条组织方式与只读写入摘要 / Step 2: Confirm Sample Grouping Layout and Read-Only Write Summary [口径联动 / Related behavior]：预览表的成行结果实时受当前第 2 步格式与成条组织方式驱动。 / Preview rows update dynamically from the active Step 2 format and grouping layout.
-- IMP-INLINE-MAP-01 · 第 2 步预览表头内联字段映射、媒体按值识别与结构化数组校验 / Step 2 Inline Header Mapping, Value-Based Media Detection & Structured Array Checks [触发目标 / Opens]：表头内联字段去向、媒体按值识别与分段绑定细则见表头映射规格。 / Column destination, value-based media detection, and track binding rules are defined in Inline Header Mapping.
+- IMP-INLINE-MAP-01 · 在预览表头按兼容类型选择目标字段 / Choose Compatible Field Types & Destinations in Preview Headers [触发目标 / Opens]：表头内联字段去向、媒体按值识别与分段绑定细则见表头映射规格。 / Column destination, value-based media detection, and track binding rules are defined in Inline Header Mapping.
 
 ### IMP-ORPHAN-01 · 设置清单未引用孤立媒体的互斥处理策略 / Configure Mutually Exclusive Handling for Unreferenced Orphan Media
 
@@ -5526,7 +5526,7 @@ Count a multi-file row once. Recount after mapping changes and track commits sep
 
 **关联需求 / Related requirements**
 
-- IMP-TREE-PREVIEW · 使用全宽前 5 行实时预览表核对字段与整列校验 / Inspect Full-Width 5-Row Live Preview Table and Whole-Column Validation [口径联动 / Related behavior]：统计口径覆盖整批全部记录而非仅前 5 行预览。 / Always counts the full batch rather than only the 5 preview rows.
+- IMP-TREE-PREVIEW · 核对前 5 行预览与字段归属 / Review the first five rows and field mappings [口径联动 / Related behavior]：统计口径覆盖整批全部记录而非仅前 5 行预览。 / Always counts the full batch rather than only the 5 preview rows.
 
 ### IMP-PARTIAL-01 · 缺引用计数 / Missing reference count
 
@@ -7138,8 +7138,8 @@ Never draw across cameras with ambiguous targets. Visibility affects the gallery
 
 **关联需求 / Related requirements**
 
-- BRW-BOX-01 · 主图真值检测框 / Reference boxes on the primary image [上游数据 / Data source]：主图真值图层读取 Sample.gt_detections 并以实线绘制在 screenshot 上。 / The ground-truth layer reads Sample.gt_detections and draws solid boxes on screenshot.
-- BRW-BOX-02 · 道路检测模型预测框 / Road detector predictions [口径联动 / Related behavior]：核对当前预测来源。 / Check prediction provenance.
+- BRW-BOX-01 · 数据浏览字段展示规则与主图真值检测框 / Browse Field Display Rules & Primary Image Reference Boxes [上游数据 / Data source]：主图真值图层读取 Sample.gt_detections 并以实线绘制在 screenshot 上。 / The ground-truth layer reads Sample.gt_detections and draws solid boxes on screenshot.
+- BRW-BOX-02 · 模型预测检测框与真值对照规则 / Model Predicted Boxes & Comparison Rules [口径联动 / Related behavior]：核对当前预测来源。 / Check prediction provenance.
 - BRW-OVERLAY-03 · 调整叠加对象最低置信度 / Set the minimum overlay confidence [口径联动 / Related behavior]：已选预测图层中的带分对象还需通过最低置信度过滤。 / Scored objects in selected layers are further filtered by Min confidence.
 - BRW-CAM-01 · 画廊全部视角批量切换（前视 / 右侧） / Gallery batch camera view switch (Front / Right) [口径联动 / Related behavior]：切换前视/右侧视角后，仅绘制 targetField 匹配当前相机的图层。 / Switching Front/Right views renders only layers targeting the active camera.
 
@@ -7299,9 +7299,9 @@ Reads channel count strictly from the recording header (never conflating speaker
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-所有分段时间戳统一使用浮点秒左闭右开 `[start_sec, end_sec)`（见 `ASR-TIME`）；当参考或预测层仅有整段全文而无切点时间戳时，明确提示无分段时间戳，绝不按字数比例伪造切点画时间条。
+所有分段时间戳统一遵循浮点秒左闭右开区间 `[start_sec, end_sec)`（上游毫秒仅在接入时换算一次）；当参考或预测层仅有整段全文而无切点时间戳时，明确提示无分段时间戳，绝不按字数比例伪造切点画时间条。
 
-All segment timestamps use floating-point seconds `[start_sec, end_sec)` per `ASR-TIME`. When a transcript contains plain full text without timestamps, clearly notes the absence rather than fabricating artificial split points.
+All segment timestamps standardize on half-open floating-point seconds `[start_sec, end_sec)` (converting vendor milliseconds once at intake). When a transcript holds plain full text without timestamps, the track notes the absence rather than fabricating artificial split points.
 
 **关联需求 / Related requirements**
 
@@ -7883,7 +7883,7 @@ Match multi-resource targets explicitly. Never guess the first field.
 **关联需求 / Related requirements**
 
 - VWR-LAYERS-01 · 在样本查看器画布工具栏打开当前素材的标注叠加控制面板 / Open Annotation Overlay Controls for the Active Media Pane [上游数据 / Data source]：菜单按钮括号内的开启图层数随本开关状态同步更新。 / The parent menu badge reflects the count of enabled layers here.
-- BRW-BOX-01 · 主图真值检测框 / Reference boxes on the primary image [上游数据 / Data source]：主图真值检测框 gt_detections 在此作为独立实线参考层受控。 / Controls solid ground-truth rendering for gt_detections.
+- BRW-BOX-01 · 数据浏览字段展示规则与主图真值检测框 / Browse Field Display Rules & Primary Image Reference Boxes [上游数据 / Data source]：主图真值检测框 gt_detections 在此作为独立实线参考层受控。 / Controls solid ground-truth rendering for gt_detections.
 
 ### VWR-LAYERS-03 · 在叠加标签上显示置信度 / Show confidence on overlay labels
 
@@ -8094,14 +8094,14 @@ Select +1f during playback to pause both cameras on the next frame. At 12 fps, s
 入口动作 / Entry action
 
 
-按 start_sec / end_sec 左闭右开定位分段。相邻段共享边界时归下一段。
+点击时间标注片段时，按浮点秒左闭右开区间 `[start_sec, end_sec)` 将播放头定位到片段起点；相邻两段共享边界时刻时归属后一段。
 
-Locate segments by half-open start_sec / end_sec. A shared boundary belongs to the next segment.
+Clicking a temporal segment seeks playback to `start_sec` using half-open floating-point intervals `[start_sec, end_sec)`, assigning shared boundaries to the next segment.
 
 
-无切点仅显示全文，非法区间标异常。统计换算一次，见 ASR-TIME。
+仅有整段全文而无时间戳时只展示全文，不捏造时间段；终点小于等于起点或越出媒体总时长的非法区间标为异常。上游毫秒只在接入时换算一次为秒，播放与统计共享同一时间基准。
 
-Show full text without timing and flag invalid intervals. Convert once for statistics per ASR-TIME.
+Untimed transcripts display as plain text without fabricated intervals, while invalid ranges (`end <= start` or out of duration) are flagged. Vendor milliseconds convert once to seconds at intake so playback and analytics share one clock.
 
 **关联需求 / Related requirements**
 
@@ -10223,62 +10223,86 @@ Sample.created_at is a zoned row creation timestamp. Export and filtering do not
 
 - BRW-LIST-01 · 当前命中数据量 / Matching sample count [口径联动 / Related behavior]：按时间排序只改变命中行的次序，不增加命中样本数。 / Sorting by creation time rearranges matching rows without increasing their count.
 
-### BRW-BOX-01 · 主图真值检测框 / Reference boxes on the primary image
+### BRW-BOX-01 · 数据浏览字段展示规则与主图真值检测框 / Browse Field Display Rules & Primary Image Reference Boxes
 
 指标与展示 / Metric
 
+**用户故事 / User Story**
 
-主图真值按版本成员、目标字段与资源索引读取。框以原图坐标保存，画廊缩放不得改变坐标。
+数据复核员和算法工程师在数据浏览页排查样本时，需要通过表格快速扫清各类字段摘要、在画廊直观核对图像与叠框、进入详情查看完整媒体与标注层，并在主图上把人工核准的真值框与模型预测框准确对照。
 
-Read main-image truth by member, target field and resource index. Preserve original coordinates through gallery zoom.
+Reviewers and ML engineers browsing a subset need concise per-type summaries in the table, faithful overlays in the gallery, full media and layer inspection in detail view, and accurate comparison of primary-image reference boxes against model predictions.
 
+**按字段类型的三视图展示规则 / Three-View Display Rules by Field Type**
 
-只有同一素材且类别映射明确的预测才可比较。空真值与缺标注分开，匹配规则见 RV80-MATCH。
+不同字段类型在表格、画廊和详情中各自遵循统一展示口径：2D 检测框（detections）与分割（segmentation）在表格显示对象数与类别摘要，在画廊与详情按归一化坐标叠加于所绑定的目标图像（真值实线、预测虚线），画廊缩放不改变底层坐标；转写分段（segments）在表格显示段数、说话人与两行台词预览（不弹原始 JSON），在详情按列分轨点段跳听；多轮对话（conversation）在表格显示首末轮与总轮数、在画廊显示前两轮正文、在详情按角色逐轮排版；偏好排序（preference_ranking）在表格显示胜出者或平局、在详情与 candidates 并排核对；基础属性与元信息（string/category/tags/integer/number/boolean/datetime/json）在表格按原值与胶囊展示、保留合法 0 与 false；多视角媒体与资源列表（image/audio/video 及 list<*>）经可读与授权检查后渲染缩略图或数量条，并在详情支持逐项切换。
 
-Compare only aligned predictions with mapped classes. Distinguish empty truth from missing labels. See RV80-MATCH.
+Each field type follows consistent rendering across table, gallery, and detail: 2D detections and segmentation summarize counts and classes in tables and overlay bound images using normalized coordinates (solid for reference, dashed for predictions) without zoom distortion; transcript segments show counts, speakers, and a two-line preview in tables (never raw JSON hovers) and per-column seekable tracks in detail; conversations show first-to-last turn summaries in tables, two turns in gallery cards, and role-ordered turns in detail; preference rankings show winners or ties in tables and side-by-side candidate cards in detail; scalars preserve valid 0 and false; single and list media verify readability and access before rendering thumbnails, counts, and detail item switchers.
+
+**真值与预测的叠加及对比前提 / Overlay & Comparison Preconditions**
+
+真值框按版本成员、显式绑定的 target_field 与资源序号（list<image> 场景为 resource_index）读取，严格以对应目标图像的原始像素宽高换算。只有绑定同一目标图像、同一资源修订且完成类别映射的预测层，才允许与主图真值并排叠加或按置信度降序执行 IoU 匹配计分；严禁按列顺序猜测或把主图真值画到右侧相机。
+
+Reference boxes load by version member, explicit target_field, and resource_index (for image lists), scaled strictly against the bound image’s native dimensions. Only prediction layers targeting the same image, resource revision, and mapped class dictionary may overlay or run descending-confidence IoU matching against reference truth—never guessing by column order or projecting onto another camera.
+
+**空值与缺标注边界 / Empty Truth vs. Missing Annotation Boundary**
+
+系统严格区分「已标注空真值」与「缺少标注」：人工确认该图无目标时保存空对象数组（objects: []），表格显示 0 框并在评估中把同图预测框如实计为误检；字段值为 null 或尚未标注时标为未标注，不计入真值分母，也不把推理失败或未返回结果伪装成 0 框。
+
+Confirmed empty ground truth (objects: []) is strictly distinct from missing annotations (null/absent): confirmed empties display 0 boxes and count any predicted box on that image as a false positive during evaluation, whereas unlabeled rows remain excluded from truth denominators and never confuse failed inference with zero detections.
 
 **关联需求 / Related requirements**
 
-- BRW-BOX-02 · 道路检测模型预测框 / Road detector predictions [口径联动 / Related behavior]：比较同目标的预测。 / Compare predictions on the same target.
+- BRW-BOX-02 · 模型预测检测框与真值对照规则 / Model Predicted Boxes & Comparison Rules [口径联动 / Related behavior]：比较同目标的预测。 / Compare predictions on the same target.
 - BRW-ROAD-01 · 道路场景主相机图像 / Primary road camera frame [上游数据 / Data source]：主图真值检测框的归一化坐标严格以同条样本 screenshot 的像素尺寸为基准。 / Normalized coordinates scale strictly against the same row’s screenshot pixel dimensions.
 - BRW-OVERLAY-02 · 选择参考或预测图层 / Select reference or prediction layers [口径联动 / Related behavior]：在画廊与查看器中通过图层开关控制主图真值实线框显隐，绝不跨图画到右侧相机。 / Layer toggles control solid overlay visibility and prevent cross-camera drawing onto screenshot_right.
 - EVL-TRUTH-01 · 指定评价参考层 / Choose the reference layer [触发目标 / Opens]：在定量评估中将 gt_detections 设为独立参考层，计算 TP / FP / FN、Precision、Recall 与 mAP。 / Select gt_detections as the independent reference layer in Evaluation to compute TP/FP/FN, Precision, Recall and mAP.
 - EVL-MATRIX-01 · 从混淆矩阵查看对象事件 / Inspect object events from a confusion cell [触发目标 / Opens]：未匹配真值框以 FN 漏检进入混淆矩阵，可按类别下钻去重样本回查。 / Unmatched reference boxes enter the confusion matrix as FN misses with sample-level drill-down.
 - BRW-CAM-01 · 画廊全部视角批量切换（前视 / 右侧） / Gallery batch camera view switch (Front / Right) [口径联动 / Related behavior]：切到画廊「右侧」视角时主图真值框自动隔离，不会误叠在右侧图像上。 / Switching gallery view to Right automatically isolates front gt_detections from the right image.
 
-### BRW-BOX-02 · 道路检测模型预测框 / Road detector predictions
+### BRW-BOX-02 · 模型预测检测框与真值对照规则 / Model Predicted Boxes & Comparison Rules
 
 指标与展示 / Metric
 
+**用户故事 / User Story**
 
-按目标字段与来源运行读取 pred_yolo26 等预测层，保留模型修订和置信度。
+复核员在道路或工业质检数据集中，需要在同一张目标图上查看指定运行产出的模型预测框（如 pred_yolo26），结合单对象置信度筛选快速识别漏检与误检。
 
-Read predictions such as pred_yolo26 by target and run, preserving model revision and confidence.
+Reviewers inspect model-predicted boxes from a specific run (such as pred_yolo26) on the bound target image, adjusting confidence thresholds to triage misses and false positives.
 
+**表格、画廊与详情展示规则 / Table, Gallery & Detail Rendering**
 
-有效空集表示未检出。调用失败或无回件不计漏检。
+预测层按目标字段与来源运行编号读取，保留模型修订与单框置信度。表格显示预测框数与主要类别摘要；画廊和详情以虚线描边与实线真值区分，并受当前置信度滑块和类别显隐开关控制，但不修改底层预测数据，也不会覆盖人工真值列。
 
-Confirmed empties mean no detection. Failed and missing replies cannot count as misses.
+Predictions load by target field and source run ID, preserving model revision and per-box confidence. Tables summarize counts and classes; gallery and detail render dashed outlines distinct from solid reference boxes, honoring confidence cutoffs and class toggles without mutating stored data or overwriting reference truth.
+
+**空结果与失败边界 / Empty Predictions vs. Missing Replies**
+
+模型正常推理且返回空对象集合表示该图确认未检出目标；接口超时、鉴权失败或该样本未包含在该运行名单中时记为无结果，绝不统计为 0 个目标或漏检。
+
+A successful run returning an empty object array represents a valid zero-detection prediction; timeouts, auth errors, or samples outside the run roster remain missing outputs rather than zero objects or false negatives.
 
 **关联需求 / Related requirements**
 
-- BRW-BOX-01 · 主图真值检测框 / Reference boxes on the primary image [口径联动 / Related behavior]：检测框对照必须读取同一行主图（screenshot）的真值集合 gt_detections。 / Compare predictions strictly against gt_detections on the same row’s screenshot.
+- BRW-BOX-01 · 数据浏览字段展示规则与主图真值检测框 / Browse Field Display Rules & Primary Image Reference Boxes [口径联动 / Related behavior]：检测框对照必须读取同一行主图（screenshot）的真值集合 gt_detections。 / Compare predictions strictly against gt_detections on the same row’s screenshot.
 - EVL-PRED-01 · 指定待评价预测层 / Choose predictions to score [触发目标 / Opens]：在定量评估中将该预测层或预标注任务设为待评价预测来源。 / Choose this prediction layer or pre-label run as the prediction source in Evaluation.
 - BRW-OVERLAY-03 · 调整叠加对象最低置信度 / Set the minimum overlay confidence [口径联动 / Related behavior]：画廊与查看器的置信度阈值滑块实时过滤低分预测框而不影响无分真值框。 / Confidence sliders filter low-scoring predictions live without hiding unscored truth boxes.
 
-### BRW-BOX-03 · 右侧相机真值框 / Reference boxes on the right camera
+### BRW-BOX-03 · 多视角右侧相机真值框与跨视角隔离 / Right-Camera Reference Boxes & Cross-View Isolation
 
 指标与展示 / Metric
 
+**用户故事 / User Story**
 
-右侧相机的标注按该资源原始尺寸定位。
+双目或多机位样本同时包含前视与右侧相机画面。复核员核对右侧相机真值框时，必须确保框仅按右侧图像自身尺寸定位，绝不与主图或其他机位混叠。
 
-Locate right-camera labels against its original dimensions.
+Stereo and multi-camera samples contain separate camera streams. Reviewing right-camera reference boxes requires locating them strictly in the right image’s coordinate space without bleeding onto the primary view.
 
+**坐标与视角隔离规则 / Coordinate Space & View Isolation**
 
-无右侧图或目标字段不符时不叠加；主相机真值不可平移复用。
+右侧相机标注显式记录 target_field 指向右侧图像字段。画廊切到主图时自动隐藏右图框，切到右图或进入双视角并排详情时仅在右图叠加；右侧图像缺失或无读取权限时保留标注摘要，但禁止把右图框平移复用到主图。
 
-Hide overlays for missing or mismatched targets. Never shift primary-camera truth onto this view.
+Right-camera annotations explicitly bind target_field to the right image column. Gallery and detail views isolate overlays per bound camera; if the right image is absent or unreadable, the annotation summary remains inspectable without ever projecting onto the primary image.
 
 **关联需求 / Related requirements**
 
@@ -10309,19 +10333,27 @@ Sample.audio is the resource reference for this row’s recording, not a store f
 
 - BRW-AUDIO-01 · 播放与暂停录音 / Play or pause a recording [口径联动 / Related behavior]：播放当前行时必须解析此资源引用。 / Playback of this row must resolve that recording reference.
 
-### BRW-ASR-01 · 参考说话人与转写分段 / Reference speaker and transcript segments
+### BRW-ASR-01 · 参考说话人与转写分段展示规则 / Reference Speaker & Transcript Segment Display
 
 指标与展示 / Metric
 
+**用户故事 / User Story**
 
-按参考层读取 start_sec / end_sec、channel 和选填 speaker。全文转写没有切点时保留全文。
+语音质检员需要浏览每段录音的参考说话人、起止时间与台词，并在播放录音时逐句定位核对识别错误与说话人错分。
 
-Read reference start_sec / end_sec, channel and optional speaker. Preserve untimed transcripts as full text.
+Speech reviewers inspect reference speakers, timestamps, and utterances for each recording and seek directly to individual turns during playback.
 
+**三视图展示与时间单位规则 / Three-View Display & Timing Rules**
 
-播放器以秒定位，统计按 ASR-TIME 转换一次，缺轨不计静音。
+表格单元格顶部展示「N 段 · K 说话人 · 时长」摘要、下方展示两行可读台词预览，不拼接 ×1 计数，悬停也不弹原始 JSON；画廊以绑定的音频为主卡并标注段数；详情工作台按独立轨道渲染所有分段。所有时间戳统一采用浮点秒左闭右开区间 [start_sec, end_sec)，上游毫秒仅在接入适配时除以 1000 转换一次，统计与播放定位共用同一秒级基准。
 
-Seek in seconds. Convert once per ASR-TIME for statistics. Exclude missing tracks from silence.
+Table cells show a compact "N segs · K speakers · duration" header above a two-line readable transcript preview without ×1 suffixes or raw JSON hover tooltips; gallery cards pair audio with segment counts; detail view renders dedicated seekable tracks. All timestamps standardize on floating-point half-open seconds [start_sec, end_sec), converting vendor milliseconds once at intake.
+
+**空轨与纯文本边界 / Untimed Text & Missing Track Boundaries**
+
+若参考层仅有整段纯文本而无分段时间戳，界面保留全文阅读并明确提示无切点，不按字数比例伪造时间条；缺失音轨单独标注未覆盖，不记作静音。
+
+When a reference layer holds plain untimed text, the UI preserves full-text display and notes the absence of timestamps rather than fabricating segment boundaries; missing tracks stay uncovered rather than silent.
 
 **关联需求 / Related requirements**
 
@@ -10348,7 +10380,7 @@ Sample.pred_paraformer_vad is a predicted segment array containing speaker, star
 
 **关联需求 / Related requirements**
 
-- BRW-ASR-01 · 参考说话人与转写分段 / Reference speaker and transcript segments [口径联动 / Related behavior]：两组片段共享录音时间基准，但预测与参考不要求逐段一一对应。 / Both layers use the recording clock without requiring one-to-one alignment of segments.
+- BRW-ASR-01 · 参考说话人与转写分段展示规则 / Reference Speaker & Transcript Segment Display [口径联动 / Related behavior]：两组片段共享录音时间基准，但预测与参考不要求逐段一一对应。 / Both layers use the recording clock without requiring one-to-one alignment of segments.
 
 ### BRW-ASR-03 · 参考语音分段数 / Reference segment count
 
@@ -10371,7 +10403,7 @@ Sample.segment_count is the length of the active reference segment array. Recalc
 
 **关联需求 / Related requirements**
 
-- BRW-ASR-01 · 参考说话人与转写分段 / Reference speaker and transcript segments [口径联动 / Related behavior]：切分段数的唯一输入是当前参考层，不是模型切分结果。 / This count reads the current reference layer, not model-predicted segmentation.
+- BRW-ASR-01 · 参考说话人与转写分段展示规则 / Reference Speaker & Transcript Segment Display [口径联动 / Related behavior]：切分段数的唯一输入是当前参考层，不是模型切分结果。 / This count reads the current reference layer, not model-predicted segmentation.
 
 ### BRW-ASR-04 · 有效语音占录音时长的比例 / Fraction of recording containing speech
 
@@ -10394,7 +10426,7 @@ Sample.speech_ratio is 100 times the union duration of reference speech interval
 
 **关联需求 / Related requirements**
 
-- BRW-ASR-01 · 参考说话人与转写分段 / Reference speaker and transcript segments [口径联动 / Related behavior]：计算有效发言秒数需要读取参考层中的全部时间边界。 / Computing effective speech seconds requires all boundaries in the reference layer.
+- BRW-ASR-01 · 参考说话人与转写分段展示规则 / Reference Speaker & Transcript Segment Display [口径联动 / Related behavior]：计算有效发言秒数需要读取参考层中的全部时间边界。 / Computing effective speech seconds requires all boundaries in the reference layer.
 
 ### BRW-ASR-05 · 录音字符错误率 / Character error rate per recording
 
@@ -10440,7 +10472,7 @@ Sample.has_overlap is true if any reference segment carries a true overlap flag.
 
 **关联需求 / Related requirements**
 
-- BRW-ASR-01 · 参考说话人与转写分段 / Reference speaker and transcript segments [口径联动 / Related behavior]：叠话判断取参考片段的明确标记，不取说话人数量。 / Use explicit overlap flags in reference segments rather than the speaker count.
+- BRW-ASR-01 · 参考说话人与转写分段展示规则 / Reference Speaker & Transcript Segment Display [口径联动 / Related behavior]：叠话判断取参考片段的明确标记，不取说话人数量。 / Use explicit overlap flags in reference segments rather than the speaker count.
 
 ### BRW-ASR-07 · 最低预测分段置信度 / Lowest predicted segment confidence
 
@@ -10874,7 +10906,7 @@ Overlay matching predictions and references only. Recheck binding after changing
 
 **关联需求 / Related requirements**
 
-- BRW-BOX-01 · 主图真值检测框 / Reference boxes on the primary image [口径联动 / Related behavior]：主图真值检测框 gt_detections 的坐标系与叠加目标由本字段决定。 / Defines the coordinate space and overlay target for gt_detections.
+- BRW-BOX-01 · 数据浏览字段展示规则与主图真值检测框 / Browse Field Display Rules & Primary Image Reference Boxes [口径联动 / Related behavior]：主图真值检测框 gt_detections 的坐标系与叠加目标由本字段决定。 / Defines the coordinate space and overlay target for gt_detections.
 - BRW-IMAGE-03 · 右侧相机画面 / Right camera frame [口径联动 / Related behavior]：同条样本的右侧镜头由独立字段 screenshot_right 承载，与主图严格区分。 / The right camera on the same row occupies separate field screenshot_right.
 - BRW-CAM-01 · 画廊全部视角批量切换（前视 / 右侧） / Gallery batch camera view switch (Front / Right) [触发目标 / Opens]：在画廊中可在 screenshot（前视）与 screenshot_right（右侧）间快速切换。 / Switch between screenshot (Front) and screenshot_right (Right) in Gallery.
 
@@ -10940,8 +10972,8 @@ Without truth these are candidates only. Never borrow boxes from another run.
 
 **关联需求 / Related requirements**
 
-- BRW-BOX-01 · 主图真值检测框 / Reference boxes on the primary image [口径联动 / Related behavior]：复核预测层需与同图主图真值检测框 gt_detections 对照判别误检与漏检。 / Compare against gt_detections on the same primary image to inspect errors.
-- BRW-BOX-02 · 道路检测模型预测框 / Road detector predictions [口径联动 / Related behavior]：定位原预测层。 / Locate the original layer.
+- BRW-BOX-01 · 数据浏览字段展示规则与主图真值检测框 / Browse Field Display Rules & Primary Image Reference Boxes [口径联动 / Related behavior]：复核预测层需与同图主图真值检测框 gt_detections 对照判别误检与漏检。 / Compare against gt_detections on the same primary image to inspect errors.
+- BRW-BOX-02 · 模型预测检测框与真值对照规则 / Model Predicted Boxes & Comparison Rules [口径联动 / Related behavior]：定位原预测层。 / Locate the original layer.
 
 ### BRW-ROAD-04 · 行车记录视频 / Dashcam sequence
 
@@ -11327,7 +11359,7 @@ Require a separate target. Simultaneous cameras do not share pixel coordinates.
 
 **关联需求 / Related requirements**
 
-- BRW-BOX-03 · 右侧相机真值框 / Reference boxes on the right camera [口径联动 / Related behavior]：右侧真值框 gt_right 仅绑定并绘制在本字段图像上。 / Right reference boxes gt_right bind and render exclusively on this field.
+- BRW-BOX-03 · 多视角右侧相机真值框与跨视角隔离 / Right-Camera Reference Boxes & Cross-View Isolation [口径联动 / Related behavior]：右侧真值框 gt_right 仅绑定并绘制在本字段图像上。 / Right reference boxes gt_right bind and render exclusively on this field.
 - BRW-CAM-01 · 画廊全部视角批量切换（前视 / 右侧） / Gallery batch camera view switch (Front / Right) [口径联动 / Related behavior]：画廊视角切换器读取本字段作为「右侧」视图来源。 / Gallery camera switchers read this field as the Right view source.
 - BRW-ROAD-01 · 道路场景主相机图像 / Primary road camera frame [口径联动 / Related behavior]：与同条样本的主相机字段 screenshot 严格隔离坐标与标注层。 / Maintains strict coordinate and layer isolation from sibling screenshot.
 
@@ -11352,7 +11384,7 @@ Sample.weather is the environmental category recorded with this road sample, not
 
 **关联需求 / Related requirements**
 
-- BRW-BOX-02 · 道路检测模型预测框 / Road detector predictions [口径联动 / Related behavior]：限定雨天等条件后，可在同一范围核对道路检测预测。 / Restrict the population by weather before reviewing road-model detections.
+- BRW-BOX-02 · 模型预测检测框与真值对照规则 / Model Predicted Boxes & Comparison Rules [口径联动 / Related behavior]：限定雨天等条件后，可在同一范围核对道路检测预测。 / Restrict the population by weather before reviewing road-model detections.
 
 ### BRW-MEET-01 · 会议主题 / Meeting topic
 
@@ -12593,7 +12625,7 @@ When a column is entirely empty in the first 5 rows, flags "Insufficient sample 
 **关联需求 / Related requirements**
 
 - IMP-MANIFEST · 区分输入文件、原件和组织后的样本 / Distinguish source files, originals and organized samples [口径联动 / Related behavior]：每行左侧的行号与来源键用于对照物理文件与组织后的候选样本。 / Source line numbers reconcile raw physical files against grouped candidate samples.
-- IMP-TREE-PREVIEW · 使用全宽前 5 行实时预览表核对字段与整列校验 / Inspect Full-Width 5-Row Live Preview Table and Whole-Column Validation [触发目标 / Opens]：在全宽 5 行预览表内结合表头控件完成字段映射与整列校验。 / Pairs with inline header controls inside the full-width 5-row preview table.
+- IMP-TREE-PREVIEW · 核对前 5 行预览与字段归属 / Review the first five rows and field mappings [触发目标 / Opens]：在全宽 5 行预览表内结合表头控件完成字段映射与整列校验。 / Pairs with inline header controls inside the full-width 5-row preview table.
 
 ### IMP-INTERPRET · 在模糊目录或半命中清单下确认成条解释方式 / Disambiguate Sample Grouping for Ambiguous Folders or Partial Manifests
 
@@ -14492,27 +14524,27 @@ Count committed members from the receipt. Preserve separate reasons for prefligh
 
 **用户故事 / User Story**
 
-当策展人调出一套非常适合排查道路夜间难例的投影组合（如 `front_image + weather` + UMAP `n_neighbors=15, min_dist=0.1` + 聚类 12 组），希望命名存成团队可复用档案；下次新版本数据导入后一键重用同一套投影参数时，点击「保存画布配置」。
+当策展人调出一套适合排查夜间道路难例的投影参数（如 `front_image + weather` + UMAP `n_neighbors=15, min_dist=0.1` + 聚类 12 组），希望命名存成团队可复用档案、供后续新版本数据一键复用时，点击「保存画布配置」。
 
 After dialing in an effective projection recipe (e.g., `front_image + weather`, UMAP `n_neighbors=15, min_dist=0.1`, 12 clusters), a curator clicks "Save Profile" so teammates can reuse the exact same parameters across future batches.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-保存操作为该配置分配唯一 `vis_profile_id` 并按 `(account, workspace_id, dataset_id, subset_id)` 存储名称、有序输入列、表征模型、投影算法及经校验的专属参数（UMAP 的近邻数/最小距离；t-SNE 的困惑度或 PCA 无额外参数）；同名配置通过独立编号区分，互不覆盖。
+保存操作为该配置分配唯一 `vis_profile_id` 并按 `(account, workspace_id, dataset_id, subset_id)` 存储名称、有序输入列、表征模型、投影算法及经校验的超参（UMAP 的近邻数与最小距离、t-SNE 的困惑度或 PCA 无额外参数）；同名配置通过独立编号区分，互不覆盖。
 
 Allocates a unique `vis_profile_id` scoped to `(account, workspace_id, dataset_id, subset_id)`, storing profile name, ordered input fields, embedding model, projection algorithm, and validated hyperparameters without silently overwriting same-name profiles.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-保存前强制校验名称非空且所有投影超参合法（如 UMAP `n_neighbors >= 2`、`min_dist ∈ [0, 1]`、t-SNE `perplexity > 0` 且非空、聚类数为空或 `2–50` 整数）；任一参数非法阻断保存并聚焦报错字段。仅保存配置不会自动触发耗时投影构建。
+保存前强制校验名称非空且所有投影超参合法（UMAP `n_neighbors >= 2`、`min_dist ∈ [0, 1]`、t-SNE `perplexity > 0` 且非空、聚类数为空或 `2–50` 整数）；任一参数非法阻断保存并聚焦报错字段。仅保存配置不会自动触发耗时投影构建。
 
 Validates non-empty name and all algorithm hyperparameters (`n_neighbors >= 2`, `min_dist ∈ [0, 1]`, positive non-empty `perplexity`, optional cluster count `2–50`) before saving, blocking on errors. Saving alone never starts a heavy projection job.
 
 **关键数据与接口契约 / Data & Contract**
 
-持久化 `vis_profile` 对象供画布配置选择器（`R2-CAN-PICK`）与只读参数抽屉（`CAN-PARAMETERS`）直接读取对照。
+持久化后的 `vis_profile` 档案可直接供语义画布配置选择器切换加载，并在只读参数抽屉中核对完整输入列与算法超参。
 
-Persists the `vis_profile` record for selection via `R2-CAN-PICK` and side-by-side read-only inspection in `CAN-PARAMETERS`.
+Persisted `vis_profile` records load directly in the canvas profile selector and open side by side in the read-only projection parameters drawer.
 
 **关联需求 / Related requirements**
 
@@ -15671,7 +15703,7 @@ Evaluation FN counts strictly reflect the run’s frozen `score_threshold` opera
 
 **关联需求 / Related requirements**
 
-- BRW-BOX-02 · 道路检测模型预测框 / Road detector predictions [口径联动 / Related behavior]：道路预测框保留所属运行 ID、模型修订与原始未截断置信度分数。 / Road prediction layers preserve run ID, model revision, and raw unclipped confidence scores.
+- BRW-BOX-02 · 模型预测检测框与真值对照规则 / Model Predicted Boxes & Comparison Rules [口径联动 / Related behavior]：道路预测框保留所属运行 ID、模型修订与原始未截断置信度分数。 / Road prediction layers preserve run ID, model revision, and raw unclipped confidence scores.
 - BRW-OVERLAY-03 · 调整叠加对象最低置信度 / Set the minimum overlay confidence [口径联动 / Related behavior]：画廊与查看器调高最低置信度仅隐藏视觉叠加，不删改底层预测记录。 / Adjusting minimum overlay confidence only filters display without mutating stored predictions.
 
 ### F80-ROUTE · 复核结论怎样改变下一批精标？ / How does review change the next labeling batch?
@@ -17250,8 +17282,8 @@ Recheck truth and prediction targets. Do not substitute the front camera.
 **关联需求 / Related requirements**
 
 - BRW-CAM-01 · 画廊全部视角批量切换（前视 / 右侧） / Gallery batch camera view switch (Front / Right) [口径联动 / Related behavior]：单卡选择可被顶部「全部视角」批量切换统一重置。 / Per-card overrides are reset whenever All views is toggled.
-- BRW-BOX-01 · 主图真值检测框 / Reference boxes on the primary image [口径联动 / Related behavior]：主图真值框 gt_detections 仅在「前视（screenshot）」叠加，切到「右侧」时自动隔离。 / gt_detections renders only on Front (screenshot) and stays isolated when switching to Right.
-- BRW-BOX-03 · 右侧相机真值框 / Reference boxes on the right camera [口径联动 / Related behavior]：若子集包含右侧真值层 gt_right，切到「右侧（screenshot_right）」时自动叠加该层。 / When gt_right exists in the subset, switching to Right overlays it on screenshot_right.
+- BRW-BOX-01 · 数据浏览字段展示规则与主图真值检测框 / Browse Field Display Rules & Primary Image Reference Boxes [口径联动 / Related behavior]：主图真值框 gt_detections 仅在「前视（screenshot）」叠加，切到「右侧」时自动隔离。 / gt_detections renders only on Front (screenshot) and stays isolated when switching to Right.
+- BRW-BOX-03 · 多视角右侧相机真值框与跨视角隔离 / Right-Camera Reference Boxes & Cross-View Isolation [口径联动 / Related behavior]：若子集包含右侧真值层 gt_right，切到「右侧（screenshot_right）」时自动叠加该层。 / When gt_right exists in the subset, switching to Right overlays it on screenshot_right.
 
 ### BRW-DEL-01 · 从当前草稿确认移除已勾选的样本成员 / Confirm Removing Selected Samples from Active Draft
 
@@ -17344,7 +17376,7 @@ Seek the shared timeline for valid timed objects. Flag mismatched targets or hid
 **关联需求 / Related requirements**
 
 - VWR-LAYERS-06 · 详情侧栏按标注图层显隐切换 / Toggle annotation layer visibility in detail inspector [口径联动 / Related behavior]：需保持对应图层可见，高亮效果才会在画布上呈现。 / Keep the layer visible so the highlight appears on canvas.
-- BRW-BOX-01 · 主图真值检测框 / Reference boxes on the primary image [上游数据 / Data source]：真值层对象行读取 Sample.gt_detections 的类别与归一化坐标。 / Ground-truth rows read labels and normalized coordinates from Sample.gt_detections.
+- BRW-BOX-01 · 数据浏览字段展示规则与主图真值检测框 / Browse Field Display Rules & Primary Image Reference Boxes [上游数据 / Data source]：真值层对象行读取 Sample.gt_detections 的类别与归一化坐标。 / Ground-truth rows read labels and normalized coordinates from Sample.gt_detections.
 
 ### VWR-LIST-01 · 多附件列表字段项切换（图 1..N / 音频 1..N） / Switch item within a multi-attachment list field
 
@@ -17745,19 +17777,19 @@ Only members with dataset run permission on an editable draft can submit batch j
 > 关联核心业务流程图：`FLOW-07-PRELABEL` · 图 7 · 批量预标注：试跑 1–3 条，再提交名单 / Fig 7 · Batch pre-labeling: test 1–3 items before submitting the roster
 
 
-入口有 12 类任务（8 基础、4 行业）；附录 A 有 15 种标准输出结构（9 基础、6 行业）。按任务和绑定字段找对应结构，不能用结构数当菜单项数。
+预标注入口提供 12 类任务（8 基础、4 行业），模型网关适配层将各厂商原始返回归一化为 15 种标准输出结构（9 基础、6 行业）后，统一写入对应的标准数据集字段类型列（例如检测结果写入 `detections`，转写写入 `segments`）。
 
-The menu has 12 tasks (8 base, 4 industry). Appendix A has 15 output shapes (9 base, 6 industry). Look up the shape by task and bound field; shapes are not menu entries.
-
-
-ASR 结果含 start_sec、end_sec、channel 和可选 speaker，按 source_run_id 查回来源。上游未完成时查原任务状态。
-
-ASR records start_sec, end_sec, channel and optional speaker. Trace source_run_id and poll the original job while pending.
+The pre-labeling entry exposes 12 tasks (8 core, 4 domain). The Model Gateway Adapter normalizes vendor responses into 15 standard output structures (9 core, 6 domain) before writing directly into standard dataset field types (such as `detections` or `segments`).
 
 
-按字段签名及资源序号读取 PRE-ENVELOPE-01。空框保留类型，越界坐标记 invalid。落盘成功不代表能评分，例如分类没有真值标签就不参评。
+语音转写输出保留 `start_sec`、`end_sec`、`channel`、可选 `speaker` 与 `source_run_id`，方便按运行追踪来源；异步作业尚未完成时从原任务状态轮询，不提前写入残缺结果。
 
-Read PRE-ENVELOPE-01 by field signature and resource index. Preserve typed empty boxes and mark invalid coordinates. A saved result without a class reference cannot be scored.
+ASR outputs preserve `start_sec`, `end_sec`, `channel`, optional `speaker`, and `source_run_id` for run-level traceability; pending asynchronous jobs poll their source task rather than writing partial results early.
+
+
+每条样本的推理回执按 `(workspace, run_id, version_member_id, target_field, resource_index, attempt_no)` 唯一归档在统一结果信封中。确认的空框保留标注类型，越界坐标标为无效；写入成功不等于具备评估条件，例如缺少对应真值标签时仍不可参与指标计分。
+
+Each inference attempt is archived in a unified result envelope keyed by `(workspace, run_id, version_member_id, target_field, resource_index, attempt_no)`. Confirmed empty boxes retain their type while out-of-bounds coordinates are flagged invalid; saving predictions does not imply evaluability if reference truth is absent.
 
 **关联需求 / Related requirements**
 
@@ -18214,13 +18246,13 @@ Requires evaluation creation rights, readable prediction outputs, and a compatib
 
 **用户故事 / User Story**
 
-当医疗影像管理员接收医院或合作机构交付的 DICOM / NIfTI 肺部 CT 序列时，必须逐序列阻断缺少脱敏来源声明或声明相互矛盾的批次，同时明确区分“来源已声称脱敏”与“已通过独立像素/标签核验”，守住 HIPAA / 医疗隐私合规红线。
+当医疗影像管理员接收医院或合作机构交付的 DICOM / NIfTI 肺部 CT 序列时，必须逐序列阻断缺少脱敏来源声明或声明相互矛盾的批次，同时明确区分「来源已声称脱敏」与「已通过独立像素/标签核验」，守住医疗隐私合规红线。
 
 When a medical imaging administrator receives DICOM or NIfTI volumetric series from a hospital or partner, they enforce a strict gate blocking any series lacking a valid de-identification declaration or carrying conflicting declarations, while clearly distinguishing a source assertion from independent verification.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-导入 DICOM 或 NIfTI 序列时，强制要求每条序列在对应资源修订上提供严格布尔值 `phi_declaration === true`（旧字段 `phiDeidentified` 仅在父键缺席时回退读取且同样只认布尔 `true`）；通过后需由具备权限的管理员显式勾选确认导入。管理员勾选确认仅记录确认操作者、时间戳与版本，不会把 `verification_status` 从 `unverified` 自动升级为 `verified`（独立核验须另由专门核验记录赋予）。
+导入 DICOM 或 NIfTI 序列时，强制要求每条序列在对应资源修订上提供严格布尔值 `phi_declaration === true`（旧字段 `phiDeidentified` 仅在父键缺席时回退读取且同样只认布尔 `true`）；通过后需由具备权限的管理员显式勾选确认导入。管理员确认仅记录操作者、时间戳与版本，不会把 `verification_status` 从 `unverified` 自动升级为 `verified`。
 
 Requires strict boolean `phi_declaration === true` per DICOM/NIfTI series revision (falling back to legacy `phiDeidentified === true` only when the primary key is absent) plus explicit administrator acknowledgement. Acknowledgement records actor, timestamp, and revision only—it never promotes `verification_status` from `unverified` to `verified` without an independent verification record.
 
@@ -18232,9 +18264,9 @@ Missing keys, explicit `null`, strings `"true"`/`"false"`, boolean `false`, or p
 
 **关键数据与接口契约 / Data & Contract**
 
-落盘遵循四级证据契约（`PHI-EVIDENCE`）：记录 `phi_declaration`（布尔）、`confirmed_by`/`confirmed_at`、`tag_audit_summary`；`verification_status`（`unverified` | `verified` | `failed`）与原片驻留区域。
+落盘严格遵循四级医学脱敏证据结构：分别记录布尔来源声明 `phi_declaration`、管理员确认人 `confirmed_by` / `confirmed_at`、标签扫描摘要 `tag_audit_summary`，以及独立核验结论 `verification_status`（`unverified` | `verified` | `failed`）与原片驻留区域。
 
-Persists the four-level evidence schema (`PHI-EVIDENCE`): boolean `phi_declaration`, `confirmed_by`/`confirmed_at`, `tag_audit_summary`, `verification_status` (`unverified` | `verified` | `failed`), and source residency.
+Persists the four-level medical de-identification evidence record: boolean `phi_declaration`, administrator confirmation `confirmed_by`/`confirmed_at`, `tag_audit_summary`, independent `verification_status` (`unverified` | `verified` | `failed`), and source residency.
 
 **关联需求 / Related requirements**
 
@@ -18326,14 +18358,14 @@ In a writable draft, Overlay Review lets a reviewer accept, correct or reject th
 
 **关联需求 / Related requirements**
 
-- IMP-PREF-RANK-01 · 多候选偏好排序快车道导入与显式绑定 / Preference Ranking Fast-Lane Import & Explicit Binding [上游数据 / Data source]：由多候选快车道导入或按 ID 补列写入的 candidates 与 preference_ranking 驱动展示。 / Driven by candidates and preference_ranking columns ingested via fast-lane import or by-ID backfill.
+- IMP-PREF-RANK-01 · 多候选偏好排序推荐列名自动识别导入与显式绑定 / Preference Ranking Auto-Detected Import & Explicit Binding [上游数据 / Data source]：由推荐列名自动识别导入或按 ID 补列写入的 candidates 与 preference_ranking 驱动展示。 / Driven by candidates and preference_ranking columns ingested via recommended-name auto-detection or by-ID backfill.
 - EVL-PREF-01 · 多候选偏好裁判定量评估与分歧下钻 / Preference Ranking Judge Evaluation & Divergence Drill-Down [口径联动 / Related behavior]：评估报告点击分歧样本下钻时直达本查看器定位分歧项。 / Evaluation divergence drill-downs open directly in this viewer.
 
-### IMP-PREF-RANK-01 · 多候选偏好排序快车道导入与显式绑定 / Preference Ranking Fast-Lane Import & Explicit Binding
+### IMP-PREF-RANK-01 · 多候选偏好排序推荐列名自动识别导入与显式绑定 / Preference Ranking Auto-Detected Import & Explicit Binding
 
 核心业务流 / Workflow
 
-**用户故事与推荐名快车道 / User Story & Recommended-Name Fast Lane**
+**用户故事与推荐列名自动识别 / User Story & Recommended-Name Auto-Detection**
 
 数据负责人上传包含 prompt、candidates 与 preference_ranking 的 JSONL/CSV 清单时，希望合法列名自动识别并直达预览，同时拦截所有悬空候选 ID 脏数据。
 
@@ -18359,7 +18391,7 @@ Malformed recommended-name columns fall back gracefully to plain json; the rejec
 
 **关联需求 / Related requirements**
 
-- IMP-TREE-PREVIEW · 使用全宽前 5 行实时预览表核对字段与整列校验 / Inspect Full-Width 5-Row Live Preview Table and Whole-Column Validation [口径联动 / Related behavior]：在第 2 步前 5 行实时预览表与表头映射中完成类型与目标列确认。 / Column types and explicit target_field bindings are confirmed in Step 2 inline headers.
+- IMP-TREE-PREVIEW · 核对前 5 行预览与字段归属 / Review the first five rows and field mappings [口径联动 / Related behavior]：在第 2 步前 5 行实时预览表与表头映射中完成类型与目标列确认。 / Column types and explicit target_field bindings are confirmed in Step 2 inline headers.
 - PRE-PREF-JUDGE-01 · 多候选偏好裁判批量预标注（防位置偏置） / Multi-Candidate Preference Judge Pre-Labeling (Swap-Order Guard) [触发目标 / Opens]：入库后的 candidates 子集可直接发起多候选偏好裁判预标注。 / Ingested candidates subsets feed directly into Preference Ranking Judge pre-labeling.
 
 ### PRE-PREF-JUDGE-01 · 多候选偏好裁判批量预标注（防位置偏置） / Multi-Candidate Preference Judge Pre-Labeling (Swap-Order Guard)
@@ -18374,9 +18406,9 @@ Alignment engineers batch-judge thousands of multi-candidate response groups whi
 
 **列绑定、裁判模型与 Rubric 配置 / Column Binding, Judge Model & Rubric Setup**
 
-位于含 candidates 字段的子集点击「新建预标注任务」时智能默认选中「多候选偏好裁判」。表单依次配置 prompt 列、candidates 列（多列强制手选）与裁判模型（GPT-6 Luna / Gemini 3.1 Pro / Claude 4.6 Sonnet）。输出标注列固定为 preference_ranking 并显式记录 target_field，同时支持自定义评分 Rubric。
+位于含 candidates 字段的子集点击「新建预标注任务」时智能默认选中「多候选偏好裁判」。表单依次配置 prompt 列、candidates 列（多列强制手选）与裁判模型（GPT-6 Luna / GPT-6.3 Astra）。输出标注列固定为 preference_ranking 并显式记录 target_field，同时支持自定义评分 Rubric。
 
-Opening New Pre-label Task on a subset with candidates auto-selects Preference Ranking Judge, configuring prompt column, candidates column (explicit when multiple exist), judge model (GPT-6 Luna, Gemini 3.1 Pro, Claude 4.6 Sonnet), output column (preference_ranking with explicit target_field), and rubric.
+Opening New Pre-label Task on a subset with candidates auto-selects Preference Ranking Judge, configuring prompt column, candidates column (explicit when multiple exist), judge model (GPT-6 Luna, GPT-6.3 Astra), output column (preference_ranking with explicit target_field), and rubric.
 
 **防位置偏置：正反序互换校验机制 / Position-Bias Guard: Swap-Order Verification**
 
@@ -18572,9 +18604,9 @@ Video-understanding engineers segment raw clips into timestamped event spans wit
 
 **多模态视频模型与事件指令配置 / Multimodal Video Models & Event Prompting**
 
-支持在原生视频数据集上选用 Gemini 3.1 Pro 或 Qwen3-VL，自定义事件切分指令并显式绑定目标 video 列，输出至独立 temporal_detections 标注列。
+支持在原生视频数据集上选用 GPT-6 Luna 或 Qwen3-VL，自定义事件切分指令并显式绑定目标 video 列，输出至独立 temporal_detections 标注列。
 
-Supports Gemini 3.1 Pro and Qwen3-VL on native video datasets with customizable event instructions and explicit video column binding, writing to an independent temporal_detections column.
+Supports GPT-6 Luna and Qwen3-VL on native video datasets with customizable event instructions and explicit video column binding, writing to an independent temporal_detections column.
 
 **秒级时间窗校验与查看器联动 / Second-Precision Window Validation & Viewer Sync**
 
@@ -18865,7 +18897,7 @@ Wizard state tracks `{ dataset_id, version, draft_revision, subset_id, write_mod
 
 - IMP-MAPCOL-01 · 按文本 ID 精确匹配并补充字段或标注列 / Match Literal Sample IDs to Supplement Columns or Annotations [触发目标 / Opens]：在「按 ID 补充字段或标注」模式下核对 ID 精确匹配、重 ID 拦截与冲突保护规则。 / Defines literal ID matching, duplicate-ID blocking, and conflict protection in Supplement mode.
 - IMP-APPEND-POLICY · 按 ID 补充标注时的写回隔离与交接清单按需校验 / Annotation Backfill Column Isolation & On-Demand Handoff Verification [口径联动 / Related behavior]：补充标注写入新列与外发精标交接清单按需校验细则见标注补写策略。 / Annotation column isolation and on-demand handoff verification are defined in the annotation supplement policy.
-- IMP-INLINE-MAP-01 · 第 2 步预览表头内联字段映射、媒体按值识别与结构化数组校验 / Step 2 Inline Header Mapping, Value-Based Media Detection & Structured Array Checks [触发目标 / Opens]：第 2 步在全宽预览表头完成字段映射、媒体类型指定与结构化分段校验。 / Step 2 maps columns, sets media types, and validates structured arrays inline in the preview header.
+- IMP-INLINE-MAP-01 · 在预览表头按兼容类型选择目标字段 / Choose Compatible Field Types & Destinations in Preview Headers [触发目标 / Opens]：第 2 步在全宽预览表头完成字段映射、媒体类型指定与结构化分段校验。 / Step 2 maps columns, sets media types, and validates structured arrays inline in the preview header.
 
 ### IMP-APPEND-POLICY · 按 ID 补充标注时的写回隔离与交接清单按需校验 / Annotation Backfill Column Isolation & On-Demand Handoff Verification
 
@@ -19007,14 +19039,14 @@ On service change refresh options and clear keyterms. Keep Nova word times in se
 表单配置 / Form field
 
 
-按已验证声道数选择分轨或混合。分轨按资源与 channel 收集回件，保留 source_run_id。
+按已校验的音频文件头真实声道数选择分轨转写或混合转写。分轨模式下按资源与 `channel` 收集各轨回件并保留 `source_run_id`，不把声道号直接假设为固定说话人角色。
 
-Use verified channel counts for separate or mixed processing. Match returns by resource and channel, keeping source_run_id.
+Selects per-channel demux or mixed transcription from verified audio header channel counts. Per-channel returns are collected by resource and `channel` with `source_run_id`, without assuming channel numbers map to fixed speaker roles.
 
 
-缺轨标未覆盖，不补静音。供应商毫秒仅在适配时转 start_sec / end_sec，统计再按 ASR-TIME 转换。
+缺失声道显式标为未覆盖，绝不补造静音段；模型厂商返回的毫秒时间戳只在适配层除以 1000 统一转换为浮点秒 `[start_sec, end_sec)`，后续播放定位与指标统计沿用同一秒级基准。
 
-Flag absent tracks as uncovered. Convert provider milliseconds once to start_sec / end_sec and use ASR-TIME for statistics.
+Absent tracks are flagged uncovered rather than padded with silence. Provider milliseconds convert once in the adapter layer to half-open floating-point seconds `[start_sec, end_sec)` shared by playback and evaluation.
 
 **关联需求 / Related requirements**
 
@@ -19545,9 +19577,9 @@ Computes Diff only when both reference and prediction layers exist for the recor
 
 **关键数据与接口契约 / Data & Contract**
 
-遵循 `ASR-TIME` 统一秒级左闭右开切点 `[start_sec, end_sec)`，每条片段保留 `channel`、可选 `speaker`、`layer` 与 `source_run_id`。
+所有分段统一采用浮点秒左闭右开切点 `[start_sec, end_sec)`，每条片段保留 `channel`、可选 `speaker`、`layer` 与 `source_run_id`。
 
-Enforces `ASR-TIME` floating-point `[start_sec, end_sec)` boundaries preserving `channel`, optional `speaker`, `layer`, and `source_run_id`.
+All segments use half-open floating-point seconds `[start_sec, end_sec)`, preserving `channel`, optional `speaker`, `layer`, and `source_run_id`.
 
 **关联需求 / Related requirements**
 
@@ -19900,14 +19932,14 @@ Pin version, draft revision, subset, split, ordered IDs and allowed fields. Pagi
 核心业务流 / Workflow
 
 
-研发排查跨模块问题时，可从控件的操作和失败条件追到共享约定。数据侧维护交付与时间轴，治理侧复核权限和任务状态，模型结果按信封筛选。身份和资源按工作空间隔离。
+研发排查跨模块问题时，可从任意控件的操作规则和失败条件追溯到共享数据契约。数据侧维护导入导出与时间轴，治理侧复核空间权限和异步任务状态，模型结果按统一推理信封隔离，身份与资源严格按工作空间边界隔离。
 
-Developers tracing a cross-module failure can follow control behavior and error conditions to shared contracts. The data team owns delivery and timelines, governance reviews permissions and job states, and envelopes govern model result filtering. Workspaces isolate identities and resources.
+Developers tracing cross-module issues follow control rules and error conditions directly to shared contracts. Data workflows own intake, export, and timelines; governance enforces workspace permissions and job states; model outputs isolate via result envelopes; tenants strictly isolate identities and assets.
 
 
-概览从 OVW-TAB-04 / OVW-TAB-05 进入评估与预标注。浏览从 BRW-AI-01 交接名单，从 BRW-EVAL-REVIEW 回查。旧方案仅供历史追踪，新任务以运行编号定位。
+数据集概览页直接进入模型评估历史与批量预标注记录；数据浏览页支持把筛选或勾选名单交给批量任务，也支持从评估混淆矩阵或错题清单下钻回查。历史运行方案保留只读追溯，新任务统一以唯一运行编号定位。
 
-Enter evaluation or pre-labeling via OVW-TAB-04 / OVW-TAB-05. Browse hands off members via BRW-AI-01 and returns via BRW-EVAL-REVIEW. Keep legacy schemes for history and locate new work by run ID.
+Dataset Overview opens evaluation history and batch pre-labeling runs directly; Browse hands filtered or checked rosters to batch tasks and receives drill-downs from evaluation matrices and error lists. Legacy schemes remain read-only for history while new runs address by unique run ID.
 
 **关联需求 / Related requirements**
 
@@ -20420,27 +20452,27 @@ Save sample IDs, reference and prediction links, and matching settings. Reopen 2
 
 **用户故事 / User Story**
 
-在 RLHF / DPO / GRPO 后训练质检中，评审人需要同时对照同一 Prompt 下的多个模型候选回复、人工偏好真值（`gt_preference_ranking`）与自动裁判预测（`pred_preference_ranking`）。通过统一对照视图核查胜出者是否一致以及裁判是否存在位置偏置。
+在 RLHF / DPO / GRPO 后训练质检中，评审人需要同时对照同一 Prompt 下的多个模型候选回复、人工偏好真值（`gt_preference_ranking`）与自动裁判预测（`pred_preference_ranking`），核查胜出者是否一致以及裁判是否存在位置偏置。
 
 During RLHF, DPO, and GRPO curation, reviewers compare multiple candidate responses for the same prompt alongside ground-truth preference rankings (`gt_preference_ranking`) and judge predictions (`pred_preference_ranking`) to verify agreement and spot position bias.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-采用统一全幅工作台与右侧可收起属性栏布局。顶栏呈现候选数量徽章、真值 vs 裁判一致/分歧状态、正反序位置一致性标识（`position_consistent`）、并排对照 / 单栏阅读切换及复制原始 JSON；主舞台按顺序高亮胜出候选、完整排序名次与裁判理由。
+采用统一全幅工作台与右侧可收起属性栏布局。顶栏呈现候选数量徽章、真值与裁判一致/分歧状态、正反序位置一致性标识（`position_consistent`）、并排对照 / 单栏阅读切换及复制原始 JSON；主舞台按顺序高亮胜出候选、完整排序名次与裁判理由。
 
 Uses the unified full-bleed viewer shell with a collapsible right inspector. The top toolbar surfaces candidate count, GT-vs-Judge agreement/disagreement, swap-order position consistency (`position_consistent`), side-by-side vs single-column toggle, and raw JSON copy; the main stage displays the prompt, ranked candidate cards, winner badges, and rationale.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-改判获胜者、确认平局或标记待剔除都写入草稿复核记录；待剔除的样本仍在。winner_id 和 ranking[] 只能引用绑定 candidates 列中的候选。没做换序检查就不显示一致性结论；forbidExport 生效时不可复制原始 JSON。
+改判获胜者、确认平局或标记待剔除都写入草稿复核记录，待剔除的样本仍在草稿中保留。`winner_id` 和 `ranking[]` 只能引用绑定 `candidates` 列中的有效候选 ID；未执行正反序复核时不展示一致性结论；数据集启用 `forbidExport` 时禁用复制原始 JSON。
 
-Changing a winner, confirming a tie or flagging for exclusion saves a draft review; the flagged sample remains. Resolve winner_id and ranking[] only against the bound candidates. Omit consistency when no swap check ran. Disable raw JSON copy under forbidExport.
+Changing a winner, confirming a tie, or flagging for exclusion saves a draft review while keeping the sample in the draft. `winner_id` and `ranking[]` resolve strictly against the bound `candidates` column; omit consistency when no swap check ran, and disable raw JSON copy under `forbidExport`.
 
 **关键数据与接口契约 / Data & Contract**
 
-显式消费 `candidates` 与绑定 `target_field="candidates"` 的 `preference_ranking` 标注列，与 `EVL-PREF-01` 偏好评估及 `EXP-DPO-RANK-01` DPO/GRPO 导出共用同一强类型数据契约。
+工作台显式消费 `candidates` 与绑定 `target_field="candidates"` 的 `preference_ranking` 标注列，与下游偏好排序评估及 DPO / GRPO 偏好对导出共用同一强类型数据契约。
 
-Consumes typed `candidates` and `preference_ranking` columns bound via `target_field="candidates"`, sharing the exact schema with `EVL-PREF-01` evaluation and `EXP-DPO-RANK-01` export.
+Explicitly consumes typed `candidates` and `preference_ranking` columns bound via `target_field="candidates"`, sharing the exact schema with downstream preference evaluation and DPO/GRPO export.
 
 **关联需求 / Related requirements**
 
@@ -20882,21 +20914,21 @@ Disables Mode B with explicit compliance reasons when `forbid_export`, strict re
 
 **用户故事 / User Story**
 
-当一段 30 分钟的客服录音或一条长行车视频被切成了 12 个语音/视频片段，其中 2 个片段落进了测试集而另外 10 个片段被策展人选进了微调训练名单时，系统必须基于父资产与 `session_group_id` 自动识别同源重叠；坚决阻断“同一段原录音一边用于训练、一边用于测试”的数据泄漏。
+当一段 30 分钟的客服录音或一条长行车视频被切成了 12 个语音/视频片段，其中 2 个片段落进了测试集而另外 10 个片段被策展人选进了微调训练名单时，系统必须基于父资产与 `session_group_id` 自动识别同源重叠，坚决阻断同一段原录音同时进入训练与测试。
 
 When a 30-minute call or driving video yields 12 clips—with 2 in the holdout test split and 10 picked for fine-tuning—the system detects shared lineage via parent asset and `session_group_id` so the same source recording can never leak across training and test.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-反泄漏检查引擎通过并查集（Union-Find）将共享同一 `parent_asset_id` 或同一 `session_group_id` 的父样本与全部派生切片归入同一同源连通分量；联合检查该分量内所有成员的划分用途（`train` / `validation` / `test`）；一旦发现任一同源组同时跨越拟合训练与独立测试集，立即标红冲突同源组并列出涉及的父样本 ID 与片段清单。
+反泄漏检查引擎通过并查集（Union-Find）将共享同一 `parent_asset_id` 或同一 `session_group_id` 的父样本与全部派生切片归入同一同源连通分量，联合检查该分量内所有成员的划分用途（`train` / `validation` / `test`）；一旦发现任一同源组同时跨越训练与独立测试集，立即标红冲突同源组并列出涉及的父样本 ID 与片段清单。
 
 Runs Union-Find over shared `parent_asset_id` and `session_group_id` links to group parent assets and all derived slices into connected source components, checking split purposes jointly. Any component crossing training and holdout `test` flags exact conflicting parent IDs and slices.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-此处诊断证据仅供复核排查，**绝不在发现冲突时私自把测试片段悄悄移出或自动改写已发布版本**；正确闭环是回到草稿修正冲突样本归属、重新发布新版本，再在外部训练对接（`EXT-TRAIN-01`）中核对非测试集交付范围。
+此处诊断证据仅供复核排查，绝不在发现冲突时私自移出测试片段或自动改写已发布版本；正确闭环是回到草稿修正冲突样本归属、重新发布新版本，再在外部训练对接页面核对排除测试集后的训练交付范围。
 
-Diagnostic evidence is strictly for review—**never auto-mutating test splits or altering published releases**. Users remediate conflicts in a draft, publish a clean version, and verify the non-test scope in `EXT-TRAIN-01`.
+Diagnostic evidence is strictly for review—never auto-mutating test splits or altering published releases. Users remediate conflicts in a draft, publish a clean version, and verify the non-test scope in External Training Handoff.
 
 **关联需求 / Related requirements**
 
@@ -21962,7 +21994,7 @@ All signed-in workspace members can browse visible models; only workspace Owners
 
 **关联需求 / Related requirements**
 
-- MOD-CARD-01 · 模型目录卡片信息与能力摘要 / Model Catalog Card & Capability Summary [触发目标 / Opens]：进入模型广场后点击模型卡片可查看能力规格并进入单条试用台。 / Selecting a model card opens its specifications and single-sample playground.
+- MOD-CARD-01 · 模型目录卡片信息与能力元数据 / Model Catalog Card & Structured Capability Metadata [触发目标 / Opens]：进入模型广场后点击模型卡片可查看能力规格并进入单条试用台。 / Selecting a model card opens its specifications and single-sample playground.
 - MOD-ADD-01 · 发起接入模型或推理端点 / Connect Model or Inference Endpoint [触发目标 / Opens]：空间负责人可从模型广场顶栏直接发起新模型或私有端点接入。 / Workspace Owners can launch model or private endpoint registration from the Model Hub header.
 
 ### MOD-FIND-01 · 在模型目录中搜索 / Search the model catalog
@@ -21986,7 +22018,7 @@ Within the selected industry and general-purpose models, match a case-insensitiv
 
 **关联需求 / Related requirements**
 
-- MOD-CARD-01 · 模型目录卡片信息与能力摘要 / Model Catalog Card & Capability Summary [触发目标 / Opens]：结果中的模型卡按标识进入详情，不以搜索字符串代替模型标识。 / Open a matching card by model ID rather than passing the search string as the model identifier.
+- MOD-CARD-01 · 模型目录卡片信息与能力元数据 / Model Catalog Card & Structured Capability Metadata [触发目标 / Opens]：结果中的模型卡按标识进入详情，不以搜索字符串代替模型标识。 / Open a matching card by model ID rather than passing the search string as the model identifier.
 
 ### MOD-PROV-01 · 按服务提供方筛选模型 / Filter Models by Service Provider
 
@@ -22035,34 +22067,34 @@ Model.on is the current boolean enablement flag. Match true or false exactly. Wi
 
 **关联需求 / Related requirements**
 
-- MOD-CARD-01 · 模型目录卡片信息与能力摘要 / Model Catalog Card & Capability Summary [口径联动 / Related behavior]：用户可打开停用项查看详情；使用权限与目录可见性仍是两件事。 / A disabled card remains inspectable; catalog visibility is distinct from permission to run it.
+- MOD-CARD-01 · 模型目录卡片信息与能力元数据 / Model Catalog Card & Structured Capability Metadata [口径联动 / Related behavior]：用户可打开停用项查看详情；使用权限与目录可见性仍是两件事。 / A disabled card remains inspectable; catalog visibility is distinct from permission to run it.
 
-### MOD-CARD-01 · 模型目录卡片信息与能力摘要 / Model Catalog Card & Capability Summary
+### MOD-CARD-01 · 模型目录卡片信息与能力元数据 / Model Catalog Card & Structured Capability Metadata
 
 入口动作 / Entry action
 
 **用户故事 / User Story**
 
-工程师在模型广场扫视候选列表时，需要一眼分辨每个模型是商业 API 还是内网私有部署、支持哪些标准任务、是闭集固定类别还是开放词表或 ASR 语音模型，而无需逐一点开详情页。
+工程师在模型广场扫视候选列表时，需要一眼分辨每个模型的接入形态、服务提供方与区域、支持的标准任务，以及来自模型实体的确定性能力元数据，而不必逐一点开详情页。
 
-While scanning the catalog, an engineer wants to tell at a glance whether each model is a cloud API or private server, which standard tasks it supports, and whether it uses a closed class set, open vocabulary, or ASR profile—without opening every detail page.
+While scanning the Model Hub, an engineer needs to see each model’s connection mode, provider and region, supported tasks, and deterministic capability metadata at a glance without opening every detail page.
 
-**交互与业务规则 / Interaction & Business Rules**
+**卡片结构化展示规则 / Structured Card Display Rules**
 
-每张模型卡片精简呈现五类核心信息：接入形态徽章与停用/高级标签、服务提供方与区域、模型调用标识、标准任务胶囊标签，以及一行精炼的能力摘要（闭集视觉显示类别来源与数量、开放词表显示开放词表标识、ASR 显示语种与多声道/说话人分离特性）。按最新卡片信息规范，移除多余的重复描述 `note` 文案，避免卡片冗长复读；点击卡片任意位置进入该模型的详情与单条试用页。
+卡片视图与列表视图统一按能力元数据渲染带短字段标签的能力行，不再展示自由备注或主观成本评语：闭集视觉显示「词表」与可交互黄色胶囊（如 COCO 80 类 · 查看类别 ↗，自定义权重显示自定义权重 · N 类）；开放词表视觉显示「词表」与绿色胶囊「开放词表（按类别词识别）」；语音转写 ASR 显示「音频能力」并按真实字段动态拼装语种数、中英混说、说话人分离与多声道特性；向量模型显示「向量维度」（如 768 维 / 1152 维）；通用大模型与重排模型优先展示「输出协议 · 结构化 JSON Schema」或「接口协议」（如 Rerank v1）。
 
-Each card concisely shows five elements: deployment mode badge and status pills, provider and region, model identifier, standard task pills, and one concise capability summary (class-set source for closed vision, open-vocab badge, or ASR language/diarization trait). Redundant secondary note repetitions are omitted to keep cards scannable. Clicking anywhere on a card opens its details and Playground.
+Both card and list views render a labeled capability line driven strictly by structured metadata rather than free-form hints or subjective cost commentary: closed-set vision displays Vocabulary with an amber pill (e.g., COCO 80 · View classes ↗, or Custom weights · N classes); open-vocabulary vision displays Vocabulary with a green pill (Open vocabulary (prompted)); ASR displays Audio dynamically assembled from languages, mixed speech, diarization, and multichannel flags; embedding models display Dimensions (e.g., 768d / 1152d); general and rerank models display Output (Structured JSON Schema) or Protocol (e.g., Rerank v1).
 
-**前置校验与异常处理 / Validation & Error Handling**
+**边界与状态约束 / Status & Layout Constraints**
 
-已停用模型仍在目录中可见但附带醒目的「已停用」标识，允许查看历史规格，但不可用于新建批量预标注或发起单条试用。英文界面下任务标签超过 3 枚时折叠为 `+N` 并在悬停提示中展示完整列表，防止卡片高度错位。
+已停用模型仍在目录中可见并标注「已停用」，可查阅配置详情，但不可用于新建批量预标注或发起单条试用。英文界面下任务标签超过 3 枚时折叠为 +N 并在悬停提示中展示完整列表，确保同行卡片高度对齐、中英文无溢出。
 
-Disabled models remain inspectable in the catalog with a clear Disabled pill, but cannot be used for new batch pre-labeling or trial execution. When more than three task tags exist in English layout, excess tags collapse into a +N pill with a full tooltip to keep card heights uniform.
+Disabled models stay inspectable with a Disabled pill, but cannot start batch pre-labeling or playground runs. In English layout, task tags beyond three collapse into a +N pill with a full tooltip so cards keep uniform height without overflow.
 
 **关联需求 / Related requirements**
 
 - MOD-FIND-01 · 在模型目录中搜索 / Search the model catalog [上游数据 / Data source]：模型卡片集合由当前搜索词与左侧分面筛选实时计算得出。 / Rendered cards come from the live intersection of search keywords and facet filters.
-- MDL-CAPS-01 · 声明模型能力元数据（视觉类别表与 ASR 语种标签） / Declare Model Capability Metadata (Vision Classes & ASR Languages) [口径联动 / Related behavior]：卡片上展示的类别表、开放词表与 ASR 能力摘要来源于模型能力元数据。 / Card capability badges and summaries derive from declared model capability metadata.
+- MDL-CAPS-01 · 模型能力元数据声明与卡片渲染规范 / Model Capability Metadata Declaration & Card Rendering [口径联动 / Related behavior]：卡片上展示的类别表、开放词表与 ASR 能力摘要来源于模型能力元数据。 / Card capability badges and summaries derive from declared model capability metadata.
 
 ### MOD-ADD-01 · 发起接入模型或推理端点 / Connect Model or Inference Endpoint
 
@@ -22182,7 +22214,7 @@ Registration enforces 1–80 character alias rules with automatic workspace-uniq
 
 **关联需求 / Related requirements**
 
-- MOD-CARD-01 · 模型目录卡片信息与能力摘要 / Model Catalog Card & Capability Summary [口径联动 / Related behavior]：模型卡片标题位置默认展示该调用标识，点击进入详情核对完整上游型号。 / Displayed as the primary title on catalog cards and linked to full upstream ID details.
+- MOD-CARD-01 · 模型目录卡片信息与能力元数据 / Model Catalog Card & Structured Capability Metadata [口径联动 / Related behavior]：模型卡片标题位置默认展示该调用标识，点击进入详情核对完整上游型号。 / Displayed as the primary title on catalog cards and linked to full upstream ID details.
 - MDL-RECONFIG-01 · 编辑模型端点配置与凭据轮换 / Edit Model Endpoint & Rotate Credentials [口径联动 / Related behavior]：编辑连接时变更上游 Model ID 会推进配置修订号并要求重新连通测试。 / Updating the upstream Model ID increments the revision and requires re-verification.
 
 ### MOD-ORIGIN-01 · 模型服务提供方与部署区域 / Model Service Provider & Region
@@ -22264,7 +22296,7 @@ Catalog listings are strictly workspace-scoped and respect egress policies. Sele
 **关联需求 / Related requirements**
 
 - MOD-FIND-01 · 在模型目录中搜索 / Search the model catalog [触发目标 / Opens]：在模型目录顶部可叠加关键词检索快速定位别名或能力标签。 / Keyword search narrows the model catalog by alias, provider, or capability.
-- MOD-CARD-01 · 模型目录卡片信息与能力摘要 / Model Catalog Card & Capability Summary [触发目标 / Opens]：目录中的每张模型卡展示核心能力摘要并导向详情与试用台。 / Each catalog card summarizes model capabilities and opens details and Playground.
+- MOD-CARD-01 · 模型目录卡片信息与能力元数据 / Model Catalog Card & Structured Capability Metadata [触发目标 / Opens]：目录中的每张模型卡展示核心能力摘要并导向详情与试用台。 / Each catalog card summarizes model capabilities and opens details and Playground.
 
 ### MOD-TRIAL-01 · 已接入模型服务行级操作 / Connected Model Service Row Actions
 
@@ -22397,7 +22429,7 @@ The Advanced pill is purely informational and does not alter filter counts, exec
 
 **关联需求 / Related requirements**
 
-- MOD-CARD-01 · 模型目录卡片信息与能力摘要 / Model Catalog Card & Capability Summary [口径联动 / Related behavior]：高级能力徽章展示在模型目录卡片顶部徽章区。 / Rendered inside the top badge row of matching model catalog cards.
+- MOD-CARD-01 · 模型目录卡片信息与能力元数据 / Model Catalog Card & Structured Capability Metadata [口径联动 / Related behavior]：高级能力徽章展示在模型目录卡片顶部徽章区。 / Rendered inside the top badge row of matching model catalog cards.
 
 ### MDL-DEFAULT-01 · 本次选模：检测框与分割掩码 / Choose a detector or segmenter for this job
 
@@ -22736,7 +22768,7 @@ Both views bind to the same filtered registry array so clicking any model opens 
 
 **关联需求 / Related requirements**
 
-- MOD-CARD-01 · 模型目录卡片信息与能力摘要 / Model Catalog Card & Capability Summary [口径联动 / Related behavior]：卡片与列表两种视图均以同一模型元数据渲染并导向同一详情页。 / Both layouts render identical model metadata and navigate to the same detail view.
+- MOD-CARD-01 · 模型目录卡片信息与能力元数据 / Model Catalog Card & Structured Capability Metadata [口径联动 / Related behavior]：卡片与列表两种视图均以同一模型元数据渲染并导向同一详情页。 / Both layouts render identical model metadata and navigate to the same detail view.
 
 ### MDL-SECTOR-02 · 模型登记的适用行业 / Registered model industry
 
@@ -23418,33 +23450,33 @@ A truncated response, an acknowledgment ID alone or unfinished work is neither a
 
 - MDL-SAMPLE-02 · 核对最小响应 / Check the minimal response [口径联动 / Related behavior]：收到完整回包后再校验。 / Validate the complete response.
 
-### MDL-CAPS-01 · 声明模型能力元数据（视觉类别表与 ASR 语种标签） / Declare Model Capability Metadata (Vision Classes & ASR Languages)
+### MDL-CAPS-01 · 模型能力元数据声明与卡片渲染规范 / Model Capability Metadata Declaration & Card Rendering
 
 入口动作 / Entry action
 
 **用户故事 / User Story**
 
-算法工程师接入自定义检测权重或语音转写端点时，需要把模型到底能识别哪些类别、语音模型支持哪些语种以及是否具备说话人分离/多声道/热词能力准确登记下来，这样后续在批量预标注页面才能自动生成正确的类别映射表和声学参数面板。
+算法工程师接入自定义检测权重、语音转写服务、向量模型或通用推理端点时，需要把类别词表、语种与声学特性、向量维度或输出协议准确登记在模型实体上，让模型广场卡片、单条试用和批量预标注共用同一份真实元数据。
 
-When connecting custom vision weights or an ASR endpoint, an ML engineer declares recognizable classes or speech capabilities (languages, diarization, multichannel, hotwords) so downstream batch pre-labeling automatically renders the right class-mapping table and acoustic controls.
+When connecting custom vision weights, ASR endpoints, embeddings, or general LLMs, engineers declare class vocabularies, speech capabilities, vector dimensions, or output protocols on the model record so catalog cards, Playground, and batch pre-labeling share one authoritative source.
 
-**交互与业务规则 / Interaction & Business Rules**
+**按模态声明与结构化展示 / Modality-Specific Declaration & Card Display**
 
-能力元数据按任务类型严格按需展示：① 视觉检测/分割模型提供「闭集固定类别（微调权重）」与「开放词表」二选一，闭集模式支持逐行粘贴或上传 `data.yaml / classes.txt` 自动解析类别清单；② 语音识别（ASR）模型默认启用「多语种自动识别」，并提供可搜索、支持自由输入的标准 ISO / BCP-47 语种标签选择器（如 `zh-CN`、`en-US`、`ja-JP`、`yue`），同时配置中英混说、说话人分离、原生多声道与热词上限；③ **非 ASR 模型（视觉、纯文本 LLM、多模态理解、向量与重排）一律不展示语种选择框**，减少无关表单噪音。
+能力声明按任务模态按需展示：视觉检测/分割在「闭集固定类别」与「开放词表」中二选一，闭集支持粘贴或上传 data.yaml / classes.txt 解析；语音转写默认启用多语种自动识别，并提供可搜索的 ISO / BCP-47 语种标签输入以及中英混说、说话人分离、多声道与热词上限开关；非 ASR 模型不展示语种表单。目录卡片与列表行直接按这些真实字段带标签前缀呈现（词表 / 音频能力 / 向量维度 / 输出协议 / 接口协议），彻底停止把自由备注当作能力摘要。
 
-Capability metadata renders strictly by task modality: (1) Vision detection/segmentation chooses Closed-set (fine-tuned weights, supporting pasted lists or data.yaml / classes.txt upload) vs. Open-vocabulary; (2) ASR defaults to automatic multi-language detection with a searchable, free-entry ISO / BCP-47 language tag input (e.g., zh-CN, en-US, ja-JP, yue) plus toggles for code-switching, diarization, native multichannel, and max hotwords; (3) Non-ASR models (vision, text LLM, multimodal, embedding/rerank) never display a language selector.
+Declarations render strictly by modality: vision detection/segmentation chooses closed-set weights (supporting pasted lists or data.yaml / classes.txt) vs. open vocabulary; ASR defaults to auto-detect with searchable ISO/BCP-47 language tags plus code-switching, diarization, multichannel, and hotword toggles; non-ASR models omit language selectors. Catalog cards and list rows render labeled values directly from these fields (Vocabulary, Audio, Dimensions, Output, Protocol) instead of free-form notes.
 
-**前置校验与异常处理 / Validation & Error Handling**
+**校验与保存门禁 / Validation & Save Gates**
 
-目录已识别的标准型号自动填充能力声明并加注「目录已识别」标记；自定义模型须至少勾选一项标准任务。闭集视觉模式未解析出有效类别时阻止通过校验；ASR 自由输入语种标签时校验符合合法 ISO 639 / BCP-47 格式并自动去重，热词上限须为 0–1000 的整数（0 表示不支持热词）。
+目录已识别的标准型号自动带出能力元数据并标注「目录已识别」；自定义端点须至少勾选一项标准任务。闭集视觉未解析出有效类别时阻止保存；ASR 自由输入语种须符合 ISO 639 / BCP-47 语法并去重，热词上限为 0–1000 的整数。修改能力声明后旧连通测试失效，需重测通过再保存。
 
-Catalog-recognized models auto-populate metadata with a "Catalog matched" badge. Custom models must select at least one standard task. Closed-set vision requires at least one parsed class; free-entry ASR tags are validated against ISO 639 / BCP-47 syntax and deduplicated; max hotwords must be an integer in 0–1000 (0 = unsupported).
+Catalog-matched models auto-fill metadata with a Catalog matched badge; custom endpoints require at least one standard task. Closed-set vision requires parsed classes; ASR tags validate against ISO 639 / BCP-47 syntax and deduplicate; max hotwords accepts integers 0–1000. Editing declarations invalidates prior connectivity checks until retested.
 
-**关键数据与流转 / Data & Flow**
+**数据落盘与下游联动 / Persistence & Downstream Consumers**
 
-能力元数据持久化为 `capabilityMeta`（含 `category`、`vision_mode`、`label_set`、`auto_language_detect`、`languages[]`、`diarization`；`multichannel`、`hotwords_max`），直接驱动模型目录卡片摘要、单条试用输入形态以及批量预标注的类别覆盖检查与声道策略。
+能力元数据持久化在模型记录的 capabilityMeta、dimensions、traits 与 protocol 字段中，直接驱动模型广场卡片展示、批量预标注的类别覆盖检查与声道解复用策略，不依赖模型别名猜测。
 
-Persisted as capabilityMeta (category, vision_mode, label_set, auto_language_detect, languages[], diarization, multichannel, hotwords_max), driving catalog card summaries, playground controls, and pre-labeling class-mapping and audio-channel rules.
+Persisted in capabilityMeta, dimensions, traits, and protocol on the model registry record, driving catalog cards, batch pre-labeling ontology coverage checks, and audio-channel policies without guessing from aliases.
 
 **关联需求 / Related requirements**
 
@@ -23879,7 +23911,7 @@ Traits reflect model capability ceilings only; execution still depends on input 
 
 **关联需求 / Related requirements**
 
-- MDL-CAPS-01 · 声明模型能力元数据（视觉类别表与 ASR 语种标签） / Declare Model Capability Metadata (Vision Classes & ASR Languages) [上游数据 / Data source]：特性标签由模型能力元数据及目录能力声明派生展示。 / Derived directly from declared model capability metadata and catalog definitions.
+- MDL-CAPS-01 · 模型能力元数据声明与卡片渲染规范 / Model Capability Metadata Declaration & Card Rendering [上游数据 / Data source]：特性标签由模型能力元数据及目录能力声明派生展示。 / Derived directly from declared model capability metadata and catalog definitions.
 
 ### MDL-WIRE-01 · 外部 API 接口通信协议声明 / External API Wire Protocol Declaration
 
@@ -24010,7 +24042,7 @@ Blank lines, surrounding whitespace, and comments are stripped during parsing. U
 
 **关联需求 / Related requirements**
 
-- MDL-CAPS-01 · 声明模型能力元数据（视觉类别表与 ASR 语种标签） / Declare Model Capability Metadata (Vision Classes & ASR Languages) [口径联动 / Related behavior]：闭集类别表作为视觉模型能力元数据的核心组成部分随连接保存。 / Saved as part of the vision model’s capability metadata record.
+- MDL-CAPS-01 · 模型能力元数据声明与卡片渲染规范 / Model Capability Metadata Declaration & Card Rendering [口径联动 / Related behavior]：闭集类别表作为视觉模型能力元数据的核心组成部分随连接保存。 / Saved as part of the vision model’s capability metadata record.
 - PRE-CLASSMAP-01 · 闭集视觉模型类别覆盖检查与本体映射 / Closed-Set Vision Class Coverage Check & Ontology Mapping [触发目标 / Opens]：在批量预标注中按此处登记的类别表与项目本体逐项建立映射。 / Used during batch pre-labeling to map model output indices to ontology classes.
 
 ## 集成管理（109）
@@ -26859,14 +26891,14 @@ If any media read or serialization check fails mid-pack, the export job fails cl
 表单配置 / Form field
 
 
-从勾选、当前命中或整个子集选择交付范围。钻取的 183 条按原 ID 交接，翻页不缩小名单。
+交付范围可在当前勾选、当前筛选命中或整个子集之间选择。从评估或统计下钻带入的 183 条错题按原始样本 ID 完整交接，翻页不会缩小导出名单。
 
-Select picks, current matches or the subset. A drill-down of 183 items keeps all 183 IDs across pages.
+Choose between checked selections, active filter matches, or the full subset. A drill-down of 183 error items retains all 183 original IDs across pagination without truncation.
 
 
-按 DATA-IDENTITY 固定版本与成员；找不齐成员时回来源重选。医疗影像不论交付格式，都要有来源脱敏声明。缺声明或 forbidExport 生效时不生成交付包。
+导出前按工作空间样本主键固定目标版本、草稿修订与成员归属；名单中存在失效或缺失 ID 时回源重选。医疗影像不论交付格式均须核验每条序列的来源脱敏声明；缺声明或 `forbidExport` 生效时阻止生成交付包。
 
-Pin version and members per DATA-IDENTITY. Return to the source if IDs are missing. Every medical export format needs the source de-identification declaration. A missing declaration or forbidExport blocks packaging.
+Locks the target version, revision, and member roster by workspace item identity before packaging, returning to the source if any ID is missing. Every medical export format enforces source de-identification declarations; missing declarations or active `forbidExport` block packaging.
 
 **关联需求 / Related requirements**
 
@@ -26898,19 +26930,19 @@ Check references and derived copies after removing answers. Explain and block mi
 > 关联核心业务流程图：`FLOW-05-EXPORT` · 图 5 · 导出按模态/行业路由 + 门禁校验 + 双通道投递 + 租约锁重试 / Fig 5 · Modality/Industry Export Router, Gate Checks, Dual Delivery & Lease-Locked Retry
 
 
-表格按列交付，视觉标注需选择标签层与对应素材。送标可用 CVAT XML 1.1 或 Label Studio JSON，保留匹配键。
+表格数据按选定列导出 CSV / JSONL / Parquet；视觉标注须选定标签层与对应媒体字段，外发精标支持 CVAT XML 1.1 与 Label Studio JSON 并保留精确匹配键。
 
-Tables export columns. Visual formats need a label layer and matching media. Preserve match keys for CVAT XML 1.1 or Label Studio JSON.
-
-
-audioManifest 以 start_sec / end_sec 和 source_run_id 追踪切点。声道和说话人分别裁剪，单位矛盾拒绝。
-
-Track audioManifest segments with start_sec / end_sec and source_run_id. Project channel and speaker separately. Reject conflicting units.
+Tabular formats export selected columns as CSV, JSONL, or Parquet; vision formats require choosing an annotation layer and target media, supporting CVAT XML 1.1 and Label Studio JSON with exact match keys for external labeling.
 
 
-行业与 RAG 要求见 HX-INDUSTRY-01。切换格式重新验字段、范围与脱敏覆盖。
+音频清单以浮点秒 `start_sec` / `end_sec` 与 `source_run_id` 追踪切点，声道与说话人分别裁剪，存在单位矛盾时拒绝导出。
 
-See HX-INDUSTRY-01 for industry and RAG output. Recheck projection, scope and masking after a format change.
+Audio manifests track segments by floating-point `start_sec` / `end_sec` and `source_run_id`, projecting channels and speakers separately and rejecting conflicting time units.
+
+
+行业引用清单（智驾、具身、医学）与文档 RAG 切片包按各自必需字段与脱敏覆盖门禁执行校验；切换导出格式后自动重验字段裁剪、范围与脱敏覆盖。
+
+Domain reference manifests (driving, embodied, medical) and document RAG packages enforce their required fields and redaction gates; switching formats automatically revalidates column projection, scope, and masking coverage.
 
 **关联需求 / Related requirements**
 
@@ -27337,7 +27369,7 @@ Select a source when several preference_ranking columns exist. Optionally exclud
 **关联需求 / Related requirements**
 
 - HX-FORMAT · 确定下游可读取的文件格式 / Choose a format the recipient can read [口径联动 / Related behavior]：在导出面板的「偏好对齐导出模板」分组下提供两种工业格式自由切换。 / Exposed under Preference Alignment Templates in the Export format selector.
-- IMP-PREF-RANK-01 · 多候选偏好排序快车道导入与显式绑定 / Preference Ranking Fast-Lane Import & Explicit Binding [上游数据 / Data source]：消费经校验入库的 candidates 与 preference_ranking 字段数据。 / Consumes validated candidates and preference_ranking columns.
+- IMP-PREF-RANK-01 · 多候选偏好排序推荐列名自动识别导入与显式绑定 / Preference Ranking Auto-Detected Import & Explicit Binding [上游数据 / Data source]：消费经校验入库的 candidates 与 preference_ranking 字段数据。 / Consumes validated candidates and preference_ranking columns.
 
 ### EXP-LJSPEECH-01 · LJSpeech / 单句 TTS 训练清单导出 / LJSpeech / Single-Utterance TTS Manifest Export
 
@@ -29296,7 +29328,7 @@ List model ID and service origin in the model group. Activate a row to dismiss s
 
 **关联需求 / Related requirements**
 
-- MOD-CARD-01 · 模型目录卡片信息与能力摘要 / Model Catalog Card & Capability Summary [触发目标 / Opens]：从快速检索与从模型目录卡片应抵达同一模型详情。 / Quick Find and the hub card must resolve to the same model detail.
+- MOD-CARD-01 · 模型目录卡片信息与能力元数据 / Model Catalog Card & Structured Capability Metadata [触发目标 / Opens]：从快速检索与从模型目录卡片应抵达同一模型详情。 / Quick Find and the hub card must resolve to the same model detail.
 
 ### SHL-FIND-05 · 跳转检索到的模块 / Go to a page search result
 
@@ -30441,3 +30473,62 @@ Slash focuses search. J/K cycle through eligible entries and Enter opens one. Vi
 
 **关联需求 / Related requirements**
 
+
+## 全 34 类字段类型与三视图展示总表 / Complete Reference: All 34 Field Types & Three-View Rendering
+
+先区分三个正交概念：① 原始/来源字段（Source Fields）随数据导入或在子集字段规则中声明，承载业务原文、媒体或随源交付的参考标注；② 运行派生字段（Derived Fields）由批量预标注、质量扫描或评估作业按样本 ID 计算并登记版本与生效态，按列合入表格且默认排在派生组，不自动进入画廊主字段选择器；③ 标注字段（Annotation Fields）由字段类型 + target_field 目标绑定 + annotationUse 用途共同定义，决定该列标注属于哪一媒体或候选列、以及是参考真值还是模型预测，绝不凭列名前缀猜测。
+
+Keep three orthogonal concepts distinct: (1) Source Fields arrive with intake or subset schema declarations (raw inputs, media, or delivered reference labels); (2) Derived Fields are computed by batch runs, quality scans, or evaluations, tracked per version/active revision in tables without automatically appearing as gallery primary fields; (3) Annotation Fields combine a typed annotation schema, explicit target_field binding, and annotationUse (ground truth vs. prediction)—never inferred from column name prefixes.
+
+全平台统一维护这一套 34 种数据集字段类型，按业务角色归入三大分组：核心素材与模态内容（17 种）、基础属性与元信息（8 种）、标注与预测结果（9 种）。导入第 2 步预览表头按当前列的数据形态兼容度与当前开放行业范围，按这三大业务分组列出所有可合法转换的类型（隐藏不可能转换的行业二进制如 DICOM / 点云）；批量预标注时，不同模型厂商的原始返回格式由「模型网关适配层」统一归一化后，直接写入对应的字段类型列。
+
+The platform maintains one unified catalog of 34 dataset field types organized into three business groups: Core Media & Modality Assets (17), Basic Attributes & Metadata (8), and Annotations & Predictions (9). Step 2 preview headers present all compatible types for each column’s data shape under these three groups within the active domain scope (hiding incompatible binary formats such as DICOM or point clouds); during batch pre-labeling, vendor-specific payloads are normalized by the Model Gateway Adapter before writing into these standard field types.
+
+### A. 核心素材与模态内容（17 种） / A. Core Media & Modality Assets (17)
+
+| 类型 Key | 名称（中/英） | 存储结构与单位 | 导入路径与目标绑定 | 表格展示 | 画廊卡片 | 详情查看器 |
+|---|---|---|---|---|---|---|
+| `conversation` | 多轮对话 / Conversation | 消息数组 [{"role":"user","content":"..."}]，每项需含非空 role 与 content。 | 推荐列名 messages 且整列校验通过自动启用；自定义列名在第 2 步表头手动指定。 | 显示首尾轮紧凑摘要与总轮数（如「首轮 → 末轮 · 共 4 轮」），杜绝 [object Object]。 | 选为画廊主字段时展示前两轮对话正文与角色标记。 | 按角色顺序逐轮渲染对话气泡，并支持查看/复制原始 JSON 与 PII 脱敏。 |
+| `candidates` | 多候选响应 / Candidates | 长度 ≥ 2 的数组，每项含唯一非空 candidate_id 及 text 或 image（支持字符串路径或 {uri}）。 | 推荐列名 candidates 且整列通过校验自动启用；异名列可在第 2 步表头手动指定。 | 展示候选数量摘要（如「3 个候选」）。 | 常规主卡走故事摘要；存在绑定偏好排序时在卡脚展示候选数与胜出者。 | 进入偏好排序全幅工作台，并排（最多 4 列）或单栏展示全部候选的文本/图片与排序结果。 |
+| `image` | 图像 / Image | 单图路径或 FileRef（canonical_uri + locator），如 "images/001.jpg"。 | 按文件/后缀/MIME 自动识别、表头手选或标准视觉包解析；多机位各占一列。 | 资源可读时渲染缩略图；无原件或撤权时显式提示状态。 | 作为主图封面展示，叠加 target_field 匹配的框/轮廓；双目样本支持视角切换。 | 支持缩放、平移、双视角并排对照、图层显隐与预测置信度筛选。 |
+| `audio` | 音频 / Audio | 单音频路径或 FileRef，如 "audio/call_001.wav"；时长与声道读媒体头。 | 按值识别、第 2 步表头手选或音频清单/LJSpeech 解析。 | 显示波形图标与文件引用摘要，不在窄表格单元格内嵌重型播放器。 | 资源可读时提供轻量波形试听条，否则展示音频文件摘要。 | 进入多声道声学工作台：支持高 DPI 波形、区间循环、点段跳听与逐字 Diff。 |
+| `video` | 视频 / Video | 单视频路径或 FileRef，如 "clips/front_001.mp4"。 | 按值识别、第 2 步表头手选或具身/视频轨迹协议导入。 | 展示已有封面或播放图标与文件引用。 | 优先展示封面图；无封面时显示文件名、可用时长及绑定时间事件/轨迹数。 | 原件可读时支持播放与逐帧步进；绑定时间事件或轨迹时自动接入双轨视频工作台。 |
+| `document` | 文档 / Document | 文档资源引用（PDF / DOCX / MD），复杂文档解析包另附 ocr_blocks 等结构字段。 | 映射已有 document 字段或通过文档 OCR 包导入；普通上传需先整理为文本记录。 | 展示文档名与可用状态（可读原件或「解析预览（无原件）」）。 | 走故事摘要，优先摘取已解析 OCR 正文，不伪造文档首页封面。 | 进入文档对照阅读器：支持原页预览、解析块与切片联动高亮及原文展开。 |
+| `point_cloud` | 三维点云 / Point Cloud | 点云路径或结构对象 {kind:"point_cloud", file, points, calibrated}。 | 映射已有字段、上传点云文件或导入 nuScenes / OpenLABEL 智驾包。 | 展示真实点数、标定状态或文件名，缺失点数绝不硬编码默认值。 | 主卡走故事摘要，不在画廊缩略图实时渲染 3D 点云本体。 | 进入智驾 3D / BEV 查看器，支持旋转、俯视/透视切换及关联相机与三维框联看。 |
+| `medical_volume` | 医疗体数据 / Medical Volume | DICOM 序列或 NIfTI 3D 体数据对象（含模态、层数、间距与 PHI 脱敏声明）。 | 通过 DICOM / NIfTI 专包导入，强制校验 phi_declaration === true 硬门禁。 | 展示模态、真实切片数与体素间距摘要。 | 走故事摘要（可取关联影像报告正文），不做卡片级 3D 体绘制。 | 进入医学影像切片查看器，支持逐层翻阅、窗宽窗位调节与 MPR 视图（标注预览切片来源）。 |
+| `time_series` | 多维时序 / Time Series | LeRobot 或 MCAP 多通道时序对象（帧数、帧率、通道或主题流）。 | 映射已有字段或通过 LeRobot / MCAP 具身与传感包导入。 | 展示时长、频率与通道数摘要，不猜测缺失采样率。 | 选时序为主字段时走故事摘要；具身样本通常以相机列作为画廊封面。 | 进入具身时间轴工作台，同步回放多路相机视频与关节状态/动作曲线。 |
+| `calibration` | 传感器标定 / Calibration | 标定文件引用或对象 {kind:"calibration", cameras, synced, file}。 | 映射已有字段或通过 nuScenes / OpenLABEL 智驾包导入，不从普通 JSON 猜测。 | 展示标定相机路数与时间同步状态。 | 走故事摘要，无独立矩阵预览卡。 | 在智驾 BEV 查看器中提供内外参修订检查与点云-相机投影依据；缺标定时停用投影。 |
+| `other_file` | 其他文件 / Other File | 通用附件路径或 FileRef，如 "assets/receipt.zip"。 | 映射已有字段或由支持附件的路径解析进入。 | 展示附件图标与文件名引用。 | 走故事摘要并显示文件名，无专用媒体预览器。 | 展示文件引用路径与可用元数据，不执行二进制文件。 |
+| `list<image>` | 图像列表 / Image List | 同列有序图像路径数组，如 ["front.jpg", "rear.jpg"]。 | 同类图像路径数组自动识别，或由连续帧/多图子目录合并与已有列映射生成。 | 展示列表图标条与图片数量（全部项通过可读检查后呈现）。 | 默认取首张可读图片作为卡片封面，并标注多图数量。 | 底部提供逐项切换芯片条（图 1 / 图 2…）；绑定列表的标注按 resource_index 精准叠加。 |
+| `list<audio>` | 音频列表 / Audio List | 同列有序音频路径数组，如 ["part1.wav", "part2.wav"]。 | 同类音频路径数组自动识别或映射已有列。 | 展示音频列表图标条与分段附件数量。 | 首项可读时提供试听条，否则展示音频列表摘要。 | 提供「音频 1 / 音频 2…」逐项切换播放，不做自动混音。 |
+| `list<video>` | 视频列表 / Video List | 同列有序视频路径数组，如 ["front.mp4", "rear.mp4"]。 | 同类视频路径数组自动识别或映射已有列。 | 展示视频列表图标条与视频数量。 | 展示首项/列封面或文件名与片段数量摘要。 | 支持通过「视频 1 / 视频 2…」芯片在详情视频窗格中逐项切换播放可用原件。 |
+| `list<document>` | 文档列表 / Document List | 同列有序文档路径数组，如 ["a.pdf", "b.pdf"]。 | 映射已有 list<document> 字段或 Schema 显式声明；普通数组不自动推断为文档列表。 | 展示文档数组项数与摘要，点击进入详情阅读。 | 走故事摘要，不生成逐份文档封面卡。 | 默认打开首份文档，并在文档窗格上方提供「文档 1 / 文档 2…」芯片逐份切换查看。 |
+| `list<point_cloud>` | 点云列表 / Point Cloud List | 同列有序三维点云路径数组，如 ["f01.pcd", "f02.pcd"]。 | 映射已有 list<point_cloud> 字段或由智驾扫帧协议写入。 | 展示点云数组摘要与帧数。 | 走故事摘要，不渲染逐帧点云缩略图。 | 路由识别列表内点云进入 3D/BEV 查看器；按场景时间序核对扫帧。 |
+| `list<other_file>` | 附件列表 / File List | 同列有序通用附件路径数组，如 ["a.zip", "b.bin"]。 | 映射已有 list<other_file> 字段或 Schema 显式声明。 | 展示附件数量与摘要。 | 走故事摘要，无附件墙卡片。 | 在详情中按顺序列出原始文件路径引用，不逐项反序列化内容。 |
+
+### B. 基础属性与元信息（8 种） / B. Basic Attributes & Metadata (8)
+
+| 类型 Key | 名称（中/英） | 存储结构与单位 | 导入路径与目标绑定 | 表格展示 | 画廊卡片 | 详情查看器 |
+|---|---|---|---|---|---|---|
+| `string` | 文本 / Text | UTF-8 字符串，如 "夜间道路"；无内容留空 null/""。 | 普通字符串默认推断，或在第 2 步表头手动选择。 | 直接展示正文，超长内容支持单元格展开与复制。 | 作为故事摘要正文候选（如 caption/question/answer 等）；非 URI 文本可截取摘要。 | 完整原文展示，支持折叠展开、复制及按需 PII 脱敏切换。 |
+| `category` | 单选类别 / Category | 单个枚举字符串，如 "售后"、"rain"。 | 映射到已有 category 字段或由目录分类包生成；普通字符串不会静默猜成类别。 | 显示类别胶囊（已配字典时展示释义与原值），支持点击等值筛选。 | 作为卡片属性标签（如场景、天气）或故事摘要辅助显示。 | 在右侧样本属性栏按原值展示，与标注分类严格区分。 |
+| `tags` | 多标签属性 / Tags | 字符串数组，如 ["售后", "退款"]；空数组 [] 表示明确无标签。 | 映射到已有 tags 字段并校验元素均为字符串；普通字符串数组不自动升级。 | 展示前 3 枚标签胶囊与剩余数量；空数组显式标注无标签。 | 主卡走故事摘要，不自动展开为整卡标签墙。 | 右侧属性栏完整列出所有标签值。 |
+| `integer` | 整数 / Integer | 无小数整数，如 42；保留合法 0，缺失为 null。 | 映射到已有 integer 字段或由标准包产出；接受纯整数字符串转换。 | 右对齐数值展示，支持精确值、区间筛选与数值排序；0 与空值严格区分。 | 主卡走故事摘要，不单独生成数值封面卡。 | 右侧属性栏展示原整数值与单位（如有）。 |
+| `number` | 小数 / 数值 / Number | 有限浮点数，如 0.85 或 0；非法 NaN/Infinity 阻断。 | JSON 数值自动推断，或映射到已有兼容数值列；文本数字自动解析校验。 | 展示数值并支持列头直方图与区间筛选；保留 0，不以 0 填补缺失。 | 常规主卡走故事摘要；语义检索模式下在卡角额外展示相似度分。 | 右侧属性栏或派生结果区展示精确数值。 |
+| `boolean` | 布尔 / Boolean | 严格布尔 true / false；未确认保持 null，不默认 false。 | JSON 布尔自动推断；映射到已有 boolean 列时接受小写 "true"/"false"。 | 显示「是 / 否」胶囊，支持等值筛选；空值明确区别于「否」。 | 主卡走故事摘要，不渲染独立开关控件。 | 右侧属性栏展示布尔值（是 / 否）。 |
+| `datetime` | 日期时间 / Datetime | 带时区的 ISO-8601 时间字符串，如 "2026-11-30T08:30:00+08:00"。 | 映射到已有 datetime 字段并校验可解析时间戳；普通日期字符串不自动升级。 | 按统一时区基准格式化展示，支持时间先后排序与区间筛选。 | 主卡走故事摘要，无独立日历卡片。 | 右侧属性栏保留原始时间与时区信息。 |
+| `json` | 通用 JSON 对象 / JSON | 任意合法 JSON 对象或数组，如 {"weather":"rain"}；无法解析的文本不静默造结构。 | 普通对象或数组列自动推断，或在第 2 步表头手动指定。 | 展示键数/项数摘要并支持单元格展开；overall_score、spans 等约定结构显示紧凑摘要。 | 主卡走故事摘要，不直接渲染整棵 JSON 树。 | 在结构化字段面板提供格式化缩进、折叠展开与一键复制，不抢占音视频轨。 |
+
+### C. 标注与预测结果（9 种） / C. Annotations & Predictions (9)
+
+| 类型 Key | 名称（中/英） | 存储结构与单位 | 导入路径与目标绑定 | 表格展示 | 画廊卡片 | 详情查看器 |
+|---|---|---|---|---|---|---|
+| `classification` | 单标签分类标注 / Classification | 对象 {"label":"通过", "confidence":0.92}（预测含可选置信度）。 | 目标字段可绑定任意非标注列；通过已有字段、Label Studio 单选回件或预标注写入。 | 展示彩色类别胶囊（预测附置信度并在与参考冲突时高亮 ≠ 参考）；空值标未标注。 | 计入卡片标注统计；约定意图列可在卡脚展示类别标签。 | 右侧标注面板并列展示参考真值与各预测运行的类别和置信度。 |
+| `classifications` | 多标签分类标注 / Multi-Label Classification | 对象 {"labels":[{"label":"车辆"},{"label":"雨天"}]}（读端兼容对象数组）。 | 目标字段可绑定任意非标注列；通过已有字段、Label Studio 多选回件或预标注写入。 | 展示前 3 个类别胶囊、可选置信度与余量计数。 | 计入卡片标注数，不作为独立画廊封面主字段。 | 右侧标注面板展开完整多标签列表与各标签分数。 |
+| `detections` | 2D 目标检测 / Object Detection | {"objects":[{"label":"car","bbox":[x,y,w,h],"confidence":0.9}]}，归一化坐标 [0,1] 且正面积不越界。 | 绑定 image / video / list<image>（多图必选 target_field）；由 COCO/YOLO/CVAT/LS 包或预标注写入。 | 展示检测框总数与类别分布摘要（如「2 框 · car, pedestrian」）；区分已标空集与缺标注。 | 仅在 target_field 匹配的图像上叠加实线真值框 / 虚线预测框，支持置信度阈值过滤。 | 在图像/视频舞台叠加框与类别标签，支持图层开关、GT/Pred 差异对比与按对象聚焦。 |
+| `segmentation` | 实例 / 语义分割 / Segmentation | {"objects":[{"label":"car","polygon":[[x,y],...]}]}，亦兼容 mask_rle 或 {mask, class_map}。 | 绑定 image / list<image>；通过 COCO 多边形、分割掩码包或实例分割预标注写入。 | 展示分割区域数与类别；栅格掩码形态展示掩码尺寸与类别数。 | 多边形轮廓可叠加在目标图像上；任意栅格遮罩不承诺在缩略图卡片全量绘制。 | 在关联媒体舞台叠加多边形轮廓或展示掩码元数据与类别统计。 |
+| `segments` | 转写分段 / 字幕 / Audio / Video Segments | 通用清单为秒级数组 [{"start_sec":0,"end_sec":2,"text":"你好","speaker":"S1"}]；外部回件兼容 items[] 毫秒结构并统一折算浮点秒。 | 绑定 audio / video；推荐列名 segments 自动启用，异名列在第 2 步手选并绑定目标音频/视频。 | 顶部显示「N 段 · K 说话人 · 时长」，下方显示 2 行可读台词预览，绝不拼 ×1 或弹原始 JSON。 | 主卡以绑定音视频为主，在卡脚显示可用转写段数。 | 在声学工作台按列独立成轨，支持悬停查看起止秒、点击跳听、逐字 Diff 与展开原始 JSON。 |
+| `temporal_detections` | 时间事件区间 / Temporal Detections | {"segments":[{"start_sec":0,"end_sec":4.5,"label":"变道","caption":"..."}]}（兼容 items/裸数组，end > start ≥ 0）。 | 绑定 video / audio / list<image>；推荐名 temporal_detections 自动启用或在第 2 步表头手选。 | 展示事件段数、时间范围与主要标签摘要。 | 绑定视频时在卡脚展示事件数量摘要。 | 在视频/音频时间轴上以色块区间呈现，支持点击跳转并循环核对事件窗口。 |
+| `video_tracks` | 跨帧目标跟踪 / Video Tracks | {"tracks":[{"track_id":"T01","label":"car","frames":[{"frame_index":0,"bbox":[x,y,w,h]}]}]}，轨迹内 frame_index 严格递增。 | 绑定 video；推荐名 video_tracks 自动启用、第 2 步表头手选或 MOT 跟踪包解析。 | 展示轨迹条数与已记录帧框总数。 | 约定视频样本在卡脚显示轨迹/事件计数；卡片本身不做动态逐帧叠框回放。 | 在视频轨迹工作台逐帧核对真实记录框与轨迹 ID，绝不伪造中间插值框。 |
+| `preference_ranking` | 偏好排序标注 / Preference Ranking | {"winner_id":"B","ranking":["B","A"],"tied":false,"position_consistent":true}；全部 ID 必须来自绑定 candidates 列。 | 绑定 candidates 列；推荐名 preference_ranking / ranking 自动启用或第 2 步手选，悬空 ID 阻断。 | 展示胜出候选 ID、完整排序链或平局标记，以及正反序一致性状态。 | 约定真值偏好列在卡脚展示胜出者或平局状态，不单独生成封面。 | 在偏好排序工作台与 candidates 并排对照，支持改判胜出者、确认平局或标记待剔除。 |
+| `detections_3d` | 三维检测框 / 3D Bounding Boxes | {"objects":[{"label":"Car","center":[x,y,z],"size":[l,w,h],"yaw":0.2}]}，要求 3 维中心、正尺寸与航向角。 | 绑定 point_cloud（兼容旧名 PointCloud）；由 nuScenes / OpenLABEL 包或 3D 预标注写入。 | 展示三维框总数与主要类别摘要。 | 普通卡片不投影三维框，仅在标注统计中计数。 | 在智驾 3D / BEV 查看器中渲染立体线框，具备标定时同步投影到关联相机视图。 |

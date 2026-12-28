@@ -545,7 +545,7 @@
         "name": "read_status",
         "group": "REV/STATE",
         "type": "Enum",
-        "constraint": "ready | forbidden | missing | changed | unverified；每次读取按槽位实时校验授权与版本。"
+        "constraint": "ready | forbidden | missing | changed | unverified；每次读取按每个媒体字段实时校验授权与版本。"
       },
       {
         "name": "parent_asset_id",
