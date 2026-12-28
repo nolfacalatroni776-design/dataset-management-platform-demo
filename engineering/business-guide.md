@@ -1,6 +1,6 @@
 # Tars 产品研发需求审阅稿
 
-本稿收录 1324 条逐点手写的需求，按平台 7 大一级导航模块分组。编号用于定位同一条中英文规格。
+本稿收录 1323 条逐点手写的需求，按平台 7 大一级导航模块分组。编号用于定位同一条中英文规格。
 
 ## 数据集管理（908）
 
@@ -5270,9 +5270,9 @@ When a manifest has multiple filename-like columns (`file_id`, `raw_path`, `thum
 
 **交互与业务规则 / Interaction & Business Rules**
 
-新增样本先用清单里的完整相对路径核对文件；命中率达到 50% 的列列为候选，逐行标出缺件。按 ID 补列另选目标字段：skip_existing 只补空值，overwrite_non_truth 可改非真值，append_annotations 写独立标注列。三种方式都保留锁定真值。
+本地无表时只按同名文件前缀配对，未命中的媒体单文件单条。如需跨目录关联或导入业务标签，使用 CSV、JSONL 或 Parquet 清单。标准标注包按协议读取，行业格式在第 1 步选择。有清单时用完整相对路径核对文件；命中率达到 50% 的列列为候选，逐行标出缺件。按 ID 补列另选目标字段：skip_existing 只补空值，overwrite_non_truth 可改非真值，append_annotations 写独立标注列。三种方式都保留锁定真值。
 
-For new samples match full relative paths against the files. Offer columns with at least 50% hits and identify missing files per row. By-ID backfill uses the selected field: skip_existing fills blanks, overwrite_non_truth may update non-truth fields, and append_annotations writes a separate annotation column. Locked truth stays intact.
+Without a manifest, pair local files only by filename prefix. Unmatched media stay separate. Use a CSV, JSONL or Parquet manifest for cross-folder links or business labels. Read annotation packages by protocol and select industry formats in Step 1. Match manifest entries by full relative path. Offer columns with at least 50% hits and identify missing files per row. By-ID backfill uses the selected field: skip_existing fills blanks, overwrite_non_truth may update non-truth fields, and append_annotations writes a separate annotation column. Locked truth stays intact.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -5285,23 +5285,28 @@ Require a full relative path or explicit mapping for names shared across folders
 - IMP-INLINE-MAP-01 · 在预览表头按兼容类型选择目标字段 / Choose Compatible Field Types & Destinations in Preview Headers [触发目标 / Opens]：配对与格式确认无误后，直接在预览表头确认各列去向与字段类型。 / Once format and pairing pass, finalize column destinations and types in the preview header.
 - IMP-ORPHAN-01 · 设置清单未引用孤立媒体的互斥处理策略 / Configure Mutually Exclusive Handling for Unreferenced Orphan Media [口径联动 / Related behavior]：未被清单引用的孤立媒体按独立互斥策略选择忽略或另建样本。 / Unreferenced orphan media follow their own explicit keep-or-ignore policy.
 
-### IMP-CUSTOM-FALLBACK · 本地文件怎么分组，何时改用 SDK / Group local files or switch to the SDK
+### IMP-CUSTOM-FALLBACK · 同名文件前缀配对 / Pair by filename prefix
 
 表单配置 / Form field
 
 
-采集员把每段连续帧放在单独的文件夹里，第二步可多选子目录分组。本地纯媒体还可按清单组织，或在同一层按同名文件配对，仅支持这三种方式。
+frame_001_left.jpg 和 frame_001_right.jpg 合成一条，预览列出前缀 frame_001 和两个文件名。未配对的 overview.jpg 单独成条。
 
-A collector keeps each frame sequence in its own folder. Step two lets the importer group selected subfolders. The only other options for local media are a manifest and same-stem pairing within a flat directory.
+The preview shows frame_001 with frame_001_left.jpg and frame_001_right.jpg in one sample. The unmatched overview.jpg stays separate.
 
 
-目录嵌套更深、需要拼接多张表或先写程序清洗时，开发者可展开底部的 Python SDK 示例，用 draft.ingest(...) 写入整理好的标准行。
+每条样本至少需要一个有值的目标字段。若一条样本的来源列都被忽略，提示第一条受影响的样本，映射或新增字段后再导入。
 
-For deeper folders, custom joins or programmatic cleanup, developers can expand the Python SDK example at the bottom and write normalized rows with draft.ingest(...).
+Each sample needs at least one mapped value. If all its source columns are excluded, identify the first affected sample and require a mapping or a new field before import.
+
+
+跨目录关联、指定任意组合或带业务标签时，使用 CSV、JSONL 或 Parquet 清单。标准标注包保留原目录，行业格式在第 1 步选择。
+
+Use a CSV, JSONL or Parquet manifest for cross-folder links, custom combinations or business labels. Keep annotation packages intact and choose industry formats in Step 1.
 
 **关联需求 / Related requirements**
 
-- IMP-SDK-ESCAPE · 在导入第 2 步展开复杂自定义结构的 Python SDK 快捷代码 / Expand Custom-Structure Python SDK Escape Hatch in Step 2 [口径联动 / Related behavior]：核对当前目标。 / Check the current destination.
+- IMP-TREE-PREVIEW · 核对前 5 行预览与字段归属 / Review the first five rows and field mappings [口径联动 / Related behavior]：对照预览核实每条样本的文件。 / Check the files in each preview row.
 
 ### IMP-SDK-ESCAPE · 在导入第 2 步展开复杂自定义结构的 Python SDK 快捷代码 / Expand Custom-Structure Python SDK Escape Hatch in Step 2
 
@@ -12333,9 +12338,9 @@ AnnotationFact.instance_id (string) identifies an instance within its sample and
 入口动作 / Entry action
 
 
-交件人拿到一份 COCO 标注包，第一步可直接选单个归档，也能选文件或文件夹。通用样例还包括多相机清单、混有杂项的图片目录和分类目录树。按可用范围可载入 nuScenes、OpenLABEL、LeRobot、MCAP、DICOM、NIfTI 和复杂文档解析包。
+交件人拿到一份 COCO 标注包，第一步可直接选单个归档，也能选文件或文件夹。通用样例还包括多相机清单、混有杂项的图片目录和同名文件前缀配对。按可用范围可载入 nuScenes、OpenLABEL、LeRobot、MCAP、DICOM、NIfTI 和复杂文档解析包。
 
-An importer receiving COCO labels can select a single archive in step one, or choose files or a folder. Other general examples include multi-camera manifests, mixed image directories and class trees. Available scope may also include nuScenes, OpenLABEL, LeRobot, MCAP, DICOM, NIfTI and complex document parsing packages.
+An importer receiving COCO labels can select a single archive in step one, or choose files or a folder. Other general examples include multi-camera manifests, mixed image directories and filename prefix pairing. Available scope may also include nuScenes, OpenLABEL, LeRobot, MCAP, DICOM, NIfTI and complex document parsing packages.
 
 
 同时选择多个独立压缩包时留在来源步骤，改为分批上传。清单指向云端资源时也留在本步，引导改用获授权的对象存储。不在本地读取远端路径。
@@ -12529,15 +12534,15 @@ Local batches allow up to 5,000 files and 2 GB. Check extracted file count and t
 - IMP-FMT-02 · 手动切换导入格式并按所选协议重跑文件校验 / Manually Select Import Format and Revalidate Required Files [口径联动 / Related behavior]：文件读取通过后，可在格式选择器核对或手动调整解析协议。 / After file intake succeeds, verify or override the detected format in the format picker.
 - IMP-LOCAL-FORMATS · 核对本地上传支持的数据格式、体量上限与大批量升级路径 / Verify Local Upload Formats, Batch Limits & Cloud/SDK Escalation [口径联动 / Related behavior]：本地支持格式清单与大批量升级通道见本地上传规则说明。 / Supported local formats and escalation thresholds are detailed in Local Upload Limits.
 
-### IMP-FILE-02 · 选择本地文件夹并保留子目录层级用于配对与分类 / Select a Local Folder Preserving Subdirectory Hierarchy
+### IMP-FILE-02 · 选择本地文件夹并保留相对路径 / Select a folder and preserve relative paths
 
 入口动作 / Entry action
 
 **用户故事 / User Story**
 
-当采集员本地已经整理好 `images/ + labels/` 嵌套目录、按类别分文件夹的图像树或包含 `meta/info.json` 的行业目录时，通过「选择本地文件夹」一次载入整个目录树，完整保留相对路径以供清单配对、YOLO/COCO 路径对齐或子目录分组。
+选择文件夹后保留原始相对路径，供清单和标注包查找原件。普通文件只在同一目录内按同名文件前缀配对。
 
-When a collector already has an `images/ + labels/` tree, class-by-folder dataset, or vertical directory containing `meta/info.json`, they use "Select Folder" to load the entire directory with relative paths intact for manifest pairing, YOLO/COCO matching, or subfolder grouping.
+Keep the original relative paths for manifests and annotation packages. Ordinary files pair by filename prefix within the same folder only.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -12554,7 +12559,7 @@ Enforces the same 5,000-file and 2 GB caps. Empty folders or directories contain
 **关联需求 / Related requirements**
 
 - IMP-FMT-01 · 结合目录树、文件头探针与清单内容自动核验导入格式 / Verify Import Format via Directory Layout, File-Header Probes & Manifests [口径联动 / Related behavior]：目录相对路径树与文件头探针共同决定自动识别的格式与候选样本数。 / Relative folder paths combine with header probes to identify format and candidate counts.
-- IMP-CUSTOM-FALLBACK · 本地文件怎么分组，何时改用 SDK / Group local files or switch to the SDK [口径联动 / Related behavior]：纯媒体目录支持按清单、子目录分组或同层同名文件配对三种成条方式。 / Plain media folders support manifest, subfolder grouping, and flat same-stem pairing.
+- IMP-CUSTOM-FALLBACK · 同名文件前缀配对 / Pair by filename prefix [口径联动 / Related behavior]：跨目录配对或导入业务标签时，在 CSV、JSONL 或 Parquet 清单中逐行写明文件和标签。 / For cross-folder links or business labels, list files and labels together in a CSV, JSONL or Parquet manifest row.
 
 ### IMP-FMT-01 · 结合目录树、文件头探针与清单内容自动核验导入格式 / Verify Import Format via Directory Layout, File-Header Probes & Manifests
 
@@ -12595,9 +12600,9 @@ Common data uses auto-detection by default. In Step 1 of local upload or object 
 
 **交互与业务规则 / Interaction & Business Rules**
 
-选择器按「通用结构（清单表 / 纯媒体 / 分类目录树）」「标准标注协议（COCO / YOLO / CVAT / 像素 Mask）」与「行业专包（`document_ocr` 保留页码与版面块、LeRobot、MCAP、nuScenes、OpenLABEL；DICOM、NIfTI）」分组呈现；选定后立即按新协议重新解析候选样本、清空不兼容的旧表头映射并刷新前 5 行预览。
+切换格式后重新检查必需文件并更新预览。无表普通文件只按同名文件前缀配对，未配对文件独立成条。
 
-Groups choices into General Layouts (Manifest / Plain Media / Class Tree), Annotation Protocols (COCO / YOLO / CVAT / Mask), and Industry Bundles (`document_ocr` preserving pages and blocks, LeRobot, MCAP, nuScenes, OpenLABEL, DICOM, NIfTI). Switching immediately re-parses candidates, clears incompatible column mappings, and refreshes the 5-row preview.
+Changing formats checks required files again and refreshes the preview. Without a table, ordinary files pair by filename prefix only. Unmatched files remain separate.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -12637,21 +12642,21 @@ When a column is entirely empty in the first 5 rows, flags "Insufficient sample 
 - IMP-MANIFEST · 区分输入文件、原件和组织后的样本 / Distinguish source files, originals and organized samples [口径联动 / Related behavior]：每行左侧的行号与来源键用于对照物理文件与组织后的候选样本。 / Source line numbers reconcile raw physical files against grouped candidate samples.
 - IMP-TREE-PREVIEW · 核对前 5 行预览与字段归属 / Review the first five rows and field mappings [触发目标 / Opens]：在全宽 5 行预览表内结合表头控件完成字段映射与整列校验。 / Pairs with inline header controls inside the full-width 5-row preview table.
 
-### IMP-INTERPRET · 在模糊目录或半命中清单下确认成条解释方式 / Disambiguate Sample Grouping for Ambiguous Folders or Partial Manifests
+### IMP-INTERPRET · 清单只引用了部分文件时如何预览 / Preview a partially matched manifest
 
 表单配置 / Form field
 
 **用户故事 / User Story**
 
-当上传的目录既包含若干图片又包含一份仅覆盖部分图片的清单、或子目录既像“按类别分文件夹”又像“按拍摄批次分文件夹”时，导入人通过轻量二选一确认明确告诉系统“按清单成条还是按媒体文件成条 / 按子目录建标签还是按普通图片入库”，避免系统自作主张误成条。
+清单只列了部分图片时，先核对哪些引用缺少原件，哪些图片没有被引用。两种情况分开计数。
 
-When an upload mixes images with a manifest covering only part of them—or subfolders could represent either class labels or collection batches—the importer uses a concise disambiguation choice to explicitly specify how files form records rather than relying on fragile guesses.
+If a manifest covers only some images, review missing references and unreferenced images separately.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-界面并列展示两种候选解释对应的「物理文件数 → 候选样本条数」对比与成条说明（按清单行、按独立媒体、按同名同层配对或按子目录序列成条），选定后即时刷新样本预览与字段列。
+继续使用清单时按行查看样本。忽略清单后，按同名文件前缀配对，其余文件各自成条。
 
-Shows side-by-side "physical files → candidate samples" counts and grouping summaries (by manifest row, standalone media, same-stem pairing, or subfolder sequence), refreshing preview rows and columns immediately upon selection.
+Keep the manifest to preview one sample per row. If you ignore it, files pair by filename prefix and unmatched files stay separate.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -12662,7 +12667,7 @@ Switching interpretation clears incompatible header mappings and reruns pairing 
 **关联需求 / Related requirements**
 
 - IMP-FMT-02 · 手动切换导入格式并按所选协议重跑文件校验 / Manually Select Import Format and Revalidate Required Files [口径联动 / Related behavior]：需要切换到更具体的标注协议或行业专包时，可直接在格式选择器中指定。 / Use the format selector directly when switching to a specific annotation protocol or vertical bundle.
-- IMP-CUSTOM-FALLBACK · 本地文件怎么分组，何时改用 SDK / Group local files or switch to the SDK [口径联动 / Related behavior]：本地纯媒体分组仅支持清单、子目录分组与同层同名配对三种方式，超限可切 SDK。 / Local plain media supports only manifest, subfolder grouping, and flat same-stem pairing; use SDK for deeper structures.
+- IMP-CUSTOM-FALLBACK · 同名文件前缀配对 / Pair by filename prefix [口径联动 / Related behavior]：在第 2 步核对配对前缀和对应的文件名。 / Check each prefix and its files in Step 2.
 
 ### IMP-RESET-AUTO · 恢复自动识别 / Restore Auto-detect
 
@@ -17762,9 +17767,9 @@ The top scope bar keeps subset and split selectors and inherits selected or filt
 
 **使用自有密钥或内网端点 / Use your own key or a private endpoint**
 
-选客户内网端点时核对部署和授权；用企业密钥访问外部服务时先检查数据外发限制，并设置 max_api_calls。达到调用上限后停止后续请求，已完成结果仍可查。
+选客户内网端点时核对地址和授权；用企业密钥访问外部服务时先检查数据外发限制，并设置 max_api_calls。达到调用上限后停止后续请求，已完成结果仍可查。
 
-Check deployment and access for a private endpoint. For an external service using the organization’s key, check egress rules and set max_api_calls. Stop requests at the cap while retaining completed results.
+Check the address and access for a private endpoint. For an external service using the organization’s key, check egress rules and set max_api_calls. Stop requests at the cap while retaining completed results.
 
 **历史批次核对与统计入口 / Historical batch history and statistics**
 
@@ -21988,7 +21993,7 @@ Stop removal if a reference was added and request a refresh without identifying 
 **关联需求 / Related requirements**
 
 
-## 模型广场（82）
+## 模型广场（81）
 
 ### SHL-NAV-03 · 进入模型广场 / Open Model Hub
 
@@ -22032,9 +22037,9 @@ Find models to compare by identifier, provider or task description without knowi
 Start empty and narrow results as the user types. Retain industry and facet selections. Keep the query and offer reset on an empty result. Search does not modify endpoints or job selections.
 
 
-在当前行业及通用模型中，对模型标识、服务方、部署信息、说明、支持任务和能力描述做忽略大小写的包含匹配，然后与选中的分面取交集。
+在当前行业及通用模型中，对模型标识、服务方、服务区域、说明、支持任务和能力描述做忽略大小写的包含匹配，然后与选中的分面取交集。
 
-Within the selected industry and general-purpose models, match a case-insensitive substring across ID, provider, deployment details, description, supported tasks and capabilities. Intersect this with active facets.
+Within the selected industry and general-purpose models, match a case-insensitive substring across ID, provider, endpoint region, description, supported tasks and capabilities. Intersect this with active facets.
 
 **关联需求 / Related requirements**
 
@@ -22058,9 +22063,9 @@ Provider options are dynamically deduplicated and sorted from visible external A
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-由于内网自建推理服务器不归属外部商业服务商，当用户选择任意外部服务提供方时，若当前接入形态锁定为「部署服务器」，系统自动清除接入形态冲突条件，避免目录误变为空。
+由于内网自建推理服务器不归属外部商业服务商，当用户选择任意外部服务提供方时，若当前接入形态锁定为「私有端点」，系统自动清除接入形态冲突条件，避免目录误变为空。
 
-Because self-hosted inference servers are not external commercial vendors, picking a provider automatically clears a conflicting Private Server mode filter so the catalog does not silently turn empty.
+Because private endpoints are not external commercial vendors, picking a provider automatically clears a conflicting Private Server mode filter so the catalog does not silently turn empty.
 
 **关联需求 / Related requirements**
 
@@ -22122,26 +22127,26 @@ Disabled models stay inspectable with a Disabled pill, but cannot start batch pr
 
 **用户故事 / User Story**
 
-当预置目录无法满足团队业务需求，或企业已在内网 GPU 服务器上部署了自研微调权重时，空间负责人需要将自有商业 API 凭据（BYOK）或内网私有推理服务接入模型广场，供团队成员在试用与批量预标注中统一选用。
+团队需要用自己的 API Key 做批量预标注，或通过内网地址调用已有推理服务。空间负责人可以在模型广场登记连接。
 
-When built-in options do not cover a team’s workflow—or when fine-tuned weights are already hosted on internal GPU servers—a workspace Owner connects a BYOK commercial API or private inference server into Model Hub for team-wide trials and batch pre-labeling.
+A team needs its own API key for batch pre-labeling or an internal URL for an existing inference service. The workspace Owner can register either connection in Model Hub.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-点击模型广场右上角「接入模型 / 端点」打开连接配置弹窗，仅提供「商业 / 外部 API 服务接入（BYOK）」与「组织自有部署服务器接入（内网私有端点）」两条真实生产路径（不提供外部托管算力 租用或虚拟点卡计费）。仅打开表单不会创建任何连接记录或发起外部请求，必须完成配置校验并明确点击保存后才正式生效。
+从模型广场打开接入表单，选择商业 API（BYOK）或已有私有端点。打开表单不会发起请求，校验后点击保存才创建连接。
 
-Clicking Connect Model / Endpoint opens the registration dialog offering exactly two production paths: Commercial/External API (BYOK) and Existing Private Inference Server (no hosted compute rental or virtual credit billing). Opening the form creates no record and issues no requests until validation passes and the Owner confirms Save.
+In Model Hub choose a commercial API (BYOK) or an existing private endpoint. Opening the form sends no request. Validate the settings and save to create the connection.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-该按钮仅对具备连接管理权限的空间 Owner 启用；普通 Member 与 Viewer 看到按钮呈禁用态并附提示“请联系空间负责人管理模型连接”。在私有化严格不出域部署模式下，打开表单默认且仅允许「部署服务器接入」，自动隐藏公网商业 API 入口。
+该按钮仅对具备连接管理权限的空间 Owner 启用；普通 Member 与 Viewer 看到按钮呈禁用态并附提示“请联系空间负责人管理模型连接”。在私有化严格不出域部署模式下，打开表单默认且仅允许「私有端点接入」，自动隐藏公网商业 API 入口。
 
 This action is enabled exclusively for workspace Owners with connection management rights; Members and Viewers see it disabled with guidance to contact the Owner. Under strict on-prem no-egress mode, the dialog locks to Private Inference Server and hides public API intake.
 
 **关联需求 / Related requirements**
 
 - MDL-INTAKE-01 · 接入商业与外部 API 模型服务（BYOK） / Connect Commercial / External API Model (BYOK) [触发目标 / Opens]：在接入弹窗中可选择商业 / 外部 API 服务（BYOK）接入路径。 / Opens the commercial/external BYOK API intake flow inside the dialog.
-- MDL-INTAKE-02 · 接入组织自有推理服务器（内网私有端点） / Connect Organization-Hosted Inference Server [触发目标 / Opens]：在接入弹窗中可切换至组织自有内网推理服务器接入路径。 / Opens the organization-hosted private inference server intake flow.
+- MDL-INTAKE-02 · 接入已有私有推理端点 / Connect an existing private inference endpoint [触发目标 / Opens]：在接入弹窗中可切换至组织自有内网推理服务器接入路径。 / Opens the private endpoint intake flow.
 
 ### MOD-INT-01 · 打开模型服务集成管理 / Open model service integrations
 
@@ -22237,13 +22242,13 @@ Registration enforces 1–80 character alias rules with automatic workspace-uniq
 - MOD-CARD-01 · 模型目录卡片信息与能力元数据 / Model Catalog Card & Structured Capability Metadata [口径联动 / Related behavior]：模型卡片标题位置默认展示该调用标识，点击进入详情核对完整上游型号。 / Displayed as the primary title on catalog cards and linked to full upstream ID details.
 - MDL-RECONFIG-01 · 编辑模型端点配置与凭据轮换 / Edit Model Endpoint & Rotate Credentials [口径联动 / Related behavior]：编辑连接时变更上游 Model ID 会推进配置修订号并要求重新连通测试。 / Updating the upstream Model ID increments the revision and requires re-verification.
 
-### MOD-ORIGIN-01 · 模型服务提供方与部署区域 / Model Service Provider & Region
+### MOD-ORIGIN-01 · 模型服务提供方与服务区域 / Model Service Provider & Region
 
 指标与展示 / Metric
 
 **用户故事 / User Story**
 
-跨区域合规或内网项目负责人在筛选模型时，需要一眼识别该推理服务由哪家厂商或内部团队提供、部署在哪个云区域或内网 VPC，从而判断是否满足项目的数据合规要求。
+跨区域合规或内网项目负责人在筛选模型时，需要一眼识别该推理服务由哪家厂商或内部团队提供、位于哪个云区域或内网 VPC，从而判断是否满足项目的数据合规要求。
 
 Compliance reviewers and project leads need to see at a glance which vendor or internal team operates an inference service and which cloud region or private VPC hosts it.
 
@@ -22270,7 +22275,7 @@ Provider and region metadata reflect registered origin only and do not substitut
 
 **用户故事 / User Story**
 
-工程师在模型目录选中候选模型后，希望通过卡片底部的行动指引直达该模型的详情工作区，继续完成单条试用或核对端点部署参数。
+工程师在模型目录选中候选模型后，希望通过卡片底部的行动指引直达该模型的详情工作区，继续完成单条试用或核对端点参数。
 
 After spotting a candidate model in the catalog, an engineer uses the card’s action cue to open its workspace for single-sample trials or endpoint configuration review.
 
@@ -22289,7 +22294,7 @@ If another administrator deleted or revoked the model after the catalog loaded, 
 **关联需求 / Related requirements**
 
 - MOD-DETAIL-01 · 切换至模型单条试用台 / Open Single-Sample Model Playground [触发目标 / Opens]：点击后默认进入模型详情的单条试用页签。 / Opens the model detail view defaulting to the Playground tab.
-- MOD-DETAIL-02 · 查看模型规格与端点配置 / View Model Specs & Endpoint Details [触发目标 / Opens]：进入详情后可一键切换至规格与端点配置页核对部署信息。 / Allows immediate switch to Specs & Endpoint details once opened.
+- MOD-DETAIL-02 · 查看模型规格与端点配置 / View Model Specs & Endpoint Details [触发目标 / Opens]：进入详情后可一键切换至规格与端点配置页核对服务信息。 / Allows immediate switch to Specs & Endpoint details once opened.
 
 ### MOD-TAB-01 · 浏览与筛选可用模型目录 / Browse & Filter Model Catalog
 
@@ -22410,7 +22415,7 @@ Before adopting a model in production data pipelines, an operations lead, securi
 
 **交互与业务规则 / Interaction & Business Rules**
 
-规格页以结构化键值清单只读展示 10 项核心元数据：输入与输出契约、模型别名与上游 Model ID、模型分类、标准任务列表、技术特性、服务提供方与区域、接口协议（外部 API 模式）或授权协议（私有部署模式）、推理端点地址、数据驻留边界以及当前启停状态。切入规格页签不触发任何网络探活或推理请求。
+规格页以结构化键值清单只读展示 10 项核心元数据：输入与输出契约、模型别名与上游 Model ID、模型分类、标准任务列表、技术特性、服务提供方与区域、接口协议（外部 API 模式）或授权协议（私有端点）、推理端点地址、数据驻留边界以及当前启停状态。切入规格页签不触发任何网络探活或推理请求。
 
 The Specs tab renders a read-only 10-row definition list covering input/output contract, alias and upstream Model ID, model family, standard tasks, technical traits, provider and region, API protocol (for external APIs) or license (for private servers), endpoint URL, data residency boundary, and enabled status. Switching to this tab performs no network probes or inference calls.
 
@@ -22422,7 +22427,7 @@ Endpoint URLs are restricted to workspace Owners with connection management righ
 
 **关联需求 / Related requirements**
 
-- MOD-ORIGIN-01 · 模型服务提供方与部署区域 / Model Service Provider & Region [口径联动 / Related behavior]：规格页完整展示卡片可能截断的服务提供方与部署区域信息。 / Displays full provider and deployment region metadata that may be truncated on catalog cards.
+- MOD-ORIGIN-01 · 模型服务提供方与服务区域 / Model Service Provider & Region [口径联动 / Related behavior]：规格页完整展示卡片可能截断的服务提供方与服务区域信息。 / Displays full provider and service region metadata that may be truncated on catalog cards.
 - MDL-ADDRESS-01 · 推理端点地址分级可见与凭据脱敏 / Inference Endpoint Visibility & Credential Redaction [权限约束 / Access policy]：端点地址字段受空间负责人权限与敏感参数脱敏规则保护。 / Endpoint URL display enforces Owner-only visibility and credential redaction rules.
 
 ### MOD-ADVANCED-02 · 高级能力模型全量直出标识 / Direct Full Catalog & Advanced Capability Pill
@@ -22719,13 +22724,13 @@ A live trial records model revision, parameters, request ID and measured latency
 
 安全合规模板要求敏感项目只能调用客户内网自建的私有推理服务，而快速验证项目则倾向直接使用已配好自有密钥（BYOK）的商业云 API。工程师通过接入形态分面一眼筛出符合当前部署要求的模型。
 
-Compliance-sensitive projects need internal self-hosted inference servers while rapid experiments prefer BYOK cloud APIs. Engineers filter by connection mode to isolate models matching their deployment boundary.
+Compliance-sensitive projects need internal private endpoints while rapid experiments prefer BYOK cloud APIs. Engineers filter by connection mode to isolate models matching their deployment boundary.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-分面提供「不限」「商业 API 服务（BYOK）」「自有部署服务器（私有端点）」三项单选（已移除外部托管算力 选项），与任务分类、适用行业、启停状态及关键词实时取交集。选择「自有部署服务器」时自动清除不兼容的外部商业服务商筛选条件；点击筛选不更改任何端点配置。
+接入形态可选不限、商业 API 或私有端点。选择私有端点会清除冲突的商业服务商条件。筛选只更新列表，不修改连接。
 
-Offers single-select options for Any, Commercial API (BYOK), and Private Inference Server (hosted compute retired), intersecting live with task, industry, status, and search. Picking Private Server clears incompatible external provider filters without mutating endpoints.
+Filter by any connection, commercial API or private endpoint. Choosing private endpoints clears incompatible provider filters. Filtering changes the list only.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -22855,48 +22860,22 @@ Help users find models by intended work, such as transcribing audio, generating 
 Expand to reveal task choices and retain selections on collapse. Expansion does not select a model, change a route or start a trial.
 
 
-私有化目录仅展示实际可部署的条目；隐藏全零行业。文本或语音无可用模型时，管理员可接入自有内网端点。英文卡片展示前三个任务，更多任务可悬停查看。
+私有化目录仅展示当前内网可用的端点；隐藏全零行业。文本或语音无可用模型时，管理员可接入自有内网端点。英文卡片展示前三个任务，更多任务可悬停查看。
 
-On-premises catalogs list deployable entries only. Hide empty industry facets. Administrators can connect private endpoints when speech or text has no matches. English cards show three tasks and reveal the rest on hover.
+On-premises catalogs list only endpoints available on the private network. Hide empty industry facets. Administrators can connect private endpoints when speech or text has no matches. English cards show three tasks and reveal the rest on hover.
 
 **关联需求 / Related requirements**
 
 - MDL-FAMILY-01 · 模型技术架构分类标识 / Model Technical Family Classification [口径联动 / Related behavior]：可选任务需与模型登记的能力类别一致。 / Task choices correspond to registered model capabilities.
-
-### MDL-COMMAND-01 · 复制私有推理服务器参考启动命令 / Copy Private Inference Server Launch Command
-
-入口动作 / Entry action
-
-**用户故事 / User Story**
-
-算法工程师准备在自有 GPU 服务器上快速拉起一个 OpenAI 兼容的 vLLM 推理服务来对接 Tars，希望在接入表单内一键复制现成的 Docker 启动命令模板，减少手敲参数出错。
-
-An ML engineer standing up an OpenAI-compatible vLLM container on internal GPUs copies a ready-to-run Docker launch command directly from the registration form to avoid flag typos.
-
-**交互与业务规则 / Interaction & Business Rules**
-
-点击「复制 Docker / vLLM 部署命令」时，按当前填写的上游 Model ID（为空时带入默认开源模型示例）生成单行安全转义命令。例如 `docker run --rm --gpus all -p 127.0.0.1:8000:8000 vllm/vllm-openai --model ...`；写入剪贴板后按钮短暂切换为「✓ 已复制命令」。
-
-Clicking Copy Docker / vLLM command constructs a shell-escaped docker run command using the current upstream Model ID (or a default open-weights example if blank), copies it to the clipboard, and briefly shows "✓ Copied."
-
-**前置校验与异常处理 / Validation & Error Handling**
-
-命令默认仅绑定 `127.0.0.1` 避免裸露公网端口，并对模型参数执行严格单引号转义防止命令注入；若浏览器拒绝剪贴板权限，提示「浏览器未允许复制」而不影响表单其余输入。复制动作不修改任何配置或发起网络请求。
-
-Binds 127.0.0.1 by default to avoid unintentional public exposure and single-quote-escapes the model identifier against shell injection. Clipboard denial shows a non-blocking notice without altering form state.
-
-**关联需求 / Related requirements**
-
-- MDL-SERVER-01 · 定位已有推理服务器与 TLS 证书 / Locate an existing inference server and TLS trust [口径联动 / Related behavior]：服务在自有机器启动后，将可访问的内网地址填回服务器推理地址字段。 / Once launched on internal GPUs, enter its reachable URL into the server endpoint field.
 
 ### MDL-ALIAS-01 · 登记模型名称与上游 Model ID / Name the connection and record the upstream Model ID
 
 表单配置 / Form field
 
 
-为连接指定便于辨认的名称，同时记录服务商或自托管推理服务（如 vLLM/Triton）实际接收的上游 Model ID，并实时同步到 cURL/SDK 调用预览中，杜绝空模型参数。
+为连接指定便于辨认的名称，同时记录服务商或私有端点（如 vLLM/Triton）实际接收的上游 Model ID，并实时同步到 cURL/SDK 调用预览中，杜绝空模型参数。
 
-Give the connection a recognizable display name and record the upstream Model ID expected by the provider or self-hosted runtime (such as vLLM or Triton), syncing it live into the cURL/SDK preview so the model parameter is never blank.
+Give the connection a recognizable display name and record the upstream Model ID expected by the provider or private endpoint (such as vLLM or Triton), syncing it live into the cURL/SDK preview so the model parameter is never blank.
 
 
 模型名称最多 80 个字符；上游 Model ID 必填。已收录于可信目录的模型自动带出支持能力，未知模型可手动勾选声明；编辑已有连接时稳定连接键不可更改。
@@ -22968,9 +22947,9 @@ Store the industry on the model registration for catalog filtering and display.
 Distinguish the model developer from the provider serving this connection when reviewing data transfers.
 
 
-商业接口要求非空服务方；不要用模型别名充当服务方。私有服务器的登记则从部署形态与框架形成来源说明。
+商业接口要求非空服务方；不要用模型别名充当服务方。私有端点按内网地址和推理框架识别服务来源。
 
-Require a nonblank provider for a commercial API; do not use its model alias as provider. Private deployments identify the hosting context and runtime separately.
+Require a nonblank provider for a commercial API; do not use its model alias as provider. For a private endpoint, check the network address and inference runtime.
 
 
 将服务商和具体端点区域一同登记，同一服务方的不同区域端点保留独立身份。
@@ -22981,7 +22960,7 @@ Register provider and endpoint location together. Connections in different regio
 
 - MOD-PROV-01 · 按服务提供方筛选模型 / Filter Models by Service Provider [口径联动 / Related behavior]：目录服务方筛选读取登记时确认的实际提供方。 / Provider filtering uses the serving provider recorded at registration.
 
-### MDL-REGION-01 · 登记端点部署区域（含 On-Prem VPC） / Record the endpoint deployment region (including On-Prem VPC)
+### MDL-REGION-01 · 登记端点服务区域（含 On-Prem VPC） / Record the endpoint service region (including On-Prem VPC)
 
 表单配置 / Form field
 
@@ -23124,9 +23103,9 @@ Persist the deadline on the revision used for invocation. Associate timeout outc
 表单配置 / Form field
 
 
-将客户自托管推理服务（vLLM、Triton、SGLang 等）接入工作空间，支持内网自签 CA 证书与并发/QPS 限流配置，无需复制模型权重或新购算力。
+将客户私有端点（vLLM、Triton、SGLang 等）接入工作空间，支持内网自签 CA 证书与并发/QPS 限流配置，无需复制模型权重或新购算力。
 
-Connect a self-hosted inference service (vLLM, Triton, SGLang, etc.) with optional private CA certificates and concurrency/QPS throttling without copying weights or provisioning compute.
+Connect a private inference endpoint (vLLM, Triton, SGLang, etc.) with optional private CA certificates and concurrency/QPS throttling without copying weights or provisioning compute.
 
 
 接受完整 HTTP 或 HTTPS 地址，禁止内嵌凭证、查询或片段；严格内网部署只接受组织允许的内网端点。填写自定义 CA 证书时校验 PEM 头部格式。
@@ -23147,9 +23126,9 @@ Persist the server address, runtime, optional CA certificate, concurrency limit 
 表单配置 / Form field
 
 
-区分提供端点的推理框架，便于维护人员核对部署能力与协议配置。
+区分提供端点的推理框架，便于维护人员核对端点支持的调用协议。
 
-Identify the inference runtime so maintainers can check deployment capabilities against protocol settings.
+Identify the inference runtime so maintainers can check which protocols the endpoint accepts.
 
 
 从可选框架或自定义 HTTP 服务中选择；切换意味着先前探测不再有效，并不自动在客户服务器安装软件。
@@ -23157,7 +23136,7 @@ Identify the inference runtime so maintainers can check deployment capabilities 
 Choose a supported runtime or custom HTTP. A change invalidates the previous check and does not install software on a customer server.
 
 
-保存部署框架名称，配合服务器地址解释运行环境；实际请求仍以验证通过的协议配置为准。
+保存推理框架名称，配合服务器地址解释运行环境；实际请求仍以验证通过的协议配置为准。
 
 Store the runtime name alongside the server address. Construct actual requests using the validated protocol configuration.
 
@@ -23198,9 +23177,9 @@ Store the relative path and use it with the server address to record health stat
 Provide application credentials if the customer’s internal service requires them. Leave empty if no such credential is needed.
 
 
-遮蔽输入，不放入启动命令或协议草稿。由服务端验证是否满足该部署实际鉴权要求，而非强制所有私有服务共用一把密钥。
+掩码显示内网凭据，调用示例和草稿均不含密钥。是否必填取决于端点的鉴权策略。
 
-Mask input and exclude it from launch commands and drafts. Validate against the actual deployment policy instead of requiring one common secret for all private services.
+Mask private credentials and exclude them from request examples and drafts. The endpoint policy determines whether a key is required.
 
 
 将内网端点与可空的密钥库引用关联；切换接入形态不把内网凭据转发给商业服务方。
@@ -23273,7 +23252,7 @@ When a team wants to call OpenAI, Anthropic, Google Gemini, Deepgram, Alibaba Cl
 
 **交互与业务规则 / Interaction & Business Rules**
 
-选择「API 服务接入」后，依次填写服务提供方、模型名称、上游 Model ID、HTTPS API Endpoint、API Key 或密钥库引用、部署区域及适用行业；标准服务商自动匹配接口协议与已知能力，自定义服务商可手选接口协议（OpenAI 兼容 / Tars 标准协议等）并勾选支持任务。表单同时提供并发 QPS、超时秒数、外发数据边界开关与 cURL 请求预览。
+选择「API 服务接入」后，依次填写服务提供方、模型名称、上游 Model ID、HTTPS API Endpoint、API Key 或密钥库引用、服务区域及适用行业；标准服务商自动匹配接口协议与已知能力，自定义服务商可手选接口协议（OpenAI 兼容 / Tars 标准协议等）并勾选支持任务。表单同时提供并发 QPS、超时秒数、外发数据边界开关与 cURL 请求预览。
 
 Selecting API Service displays fields for Provider, Model Name, Upstream Model ID, HTTPS Endpoint URL, API Key or vault reference, Deploy Region, and Industry. Known providers auto-fill protocol and catalog capabilities; custom providers let the Owner choose a supported wire protocol and declare tasks, alongside QPS, timeout, egress restriction toggle, and cURL preview.
 
@@ -23294,21 +23273,21 @@ Configuration and connectivity validation must pass before saving. On save, the 
 - MDL-PROVIDER-01 · 指明实际推理服务提供方 / Identify the serving provider [触发目标 / Opens]：进入商业 API 接入表单后首先确定推理服务提供方。 / Starts by selecting the external inference service provider.
 - MDL-TEST-01 · 测试商业 API 端点连通与协议握手 / Test Commercial API Connectivity & Protocol Handshake [触发目标 / Opens]：保存前须执行 API 连接与协议连通性验证。 / Requires connection and protocol verification before activation.
 
-### MDL-INTAKE-02 · 接入组织自有推理服务器（内网私有端点） / Connect Organization-Hosted Inference Server
+### MDL-INTAKE-02 · 接入已有私有推理端点 / Connect an existing private inference endpoint
 
 入口动作 / Entry action
 
 **用户故事 / User Story**
 
-对数据隐私有严格不出域要求的客户，或已在自有 GPU 集群上通过 vLLM、NVIDIA Triton、SGLang、TensorRT-LLM、ONNX Runtime 或 Ollama 部署了微调模型的团队；需要将该内网推理端点接入 Tars 统一调度（Tars 不提供外部托管算力 租用）。
+医疗影像只能留在客户内网。空间负责人登记院内已有的推理地址，供获准的预标注任务引用。
 
-Organizations with strict data residency requirements—or teams already serving fine-tuned weights on their own GPUs via vLLM, NVIDIA Triton, SGLang, TensorRT-LLM, ONNX Runtime, or Ollama—connect their existing private server into Tars (hosted compute rental is not offered).
+Medical images must stay on the hospital network. The workspace Owner registers its existing inference URL for authorized pre-labeling jobs.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-切换至「部署服务器接入」后，填写模型名称、上游 Model ID、内网 HTTP/HTTPS 推理地址、推理框架、健康检查路径、可选内网鉴权密钥、并发/QPS 限流、超时秒数、最大批大小及可选自定义 PEM CA 证书；并可一键复制标准 Docker/vLLM 启动参考命令与带 `--cacert` 的 cURL 调用示例。驻留区域自动锁定为 `On-Prem VPC`。
+选择「私有端点接入」，填写模型名称、上游 Model ID、内网地址、推理框架、健康检查路径、限流、超时和批大小。按需提供密钥和 PEM 证书，核对 cURL 调用预览。服务区域固定为 On-Prem VPC。
 
-Switching to Deployment Server exposes Model Name, Upstream Model ID, internal HTTP/HTTPS endpoint URL, runtime framework, health-check path, optional private key/vault ref, QPS limit, timeout, max batch size, and optional PEM custom CA certificate, plus copyable Docker/vLLM launch and cURL snippets. Residency locks automatically to On-Prem VPC.
+Choose Private endpoint and enter a name, upstream Model ID, internal URL, runtime, health path, rate limit, timeout and batch size. Supply a key and PEM certificate if needed and check the cURL preview. The region is On-Prem VPC.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -23959,31 +23938,31 @@ If the protocol driver cannot encode or parse the declared task, validation bloc
 
 - MDL-EXAMPLE-01 · 查看标准 cURL / SDK 协议调用示例 / Inspect Standard cURL / SDK Request Preview [口径联动 / Related behavior]：接入弹窗的 cURL 请求预览严格按此处声明的接口协议动态生成。 / The registration cURL preview generates headers and payloads matching this exact protocol.
 
-### MDL-LICENSE-01 · 自建与私有模型权重授权协议说明 / Self-Hosted Model Weights License Declaration
+### MDL-LICENSE-01 · 核对私有端点的模型许可 / Private Endpoint Model License Declaration
 
 指标与展示 / Metric
 
 **用户故事 / User Story**
 
-企业法务在批准把某个开源微调模型用于商业生产数据标定前，需要核查该权重本身是 Apache-2.0、MIT、AGPL 还是非商业研究许可，避免把禁止商用的模型权重带进企业交付产线。
+使用私有端点做商业标注前，项目负责人要核对当前模型版本的许可是否覆盖本次用途。
 
-Before approving an open-weights private server for commercial production pipelines, legal reviewers inspect whether the weights carry Apache-2.0, MIT, AGPL, or non-commercial licensing.
+Before using a private endpoint for commercial annotation, the project owner checks whether the model version is licensed for that use.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-对私有推理服务器与本地权重模式（非外部商业 API）在规格页展示「授权协议」行，如实呈现当前权重修订登记的许可名称；未填写时显示 `—`（由部署方确认），不擅自推定允许商用、再分发或二次训练。
+在私有端点的规格页查看「授权协议」。未登记许可时，向端点提供方确认，不能据此认定可商用、分发或再训练。商业 API 在同一位置显示调用协议。
 
-Shown for private inference servers, displaying the registered weight license or "—" ("Confirmed by deployer") when unspecified—never assuming commercial or redistribution rights.
+Check License on the private endpoint’s Specs tab. If no license is recorded, ask the provider before commercial use, redistribution or retraining. Commercial APIs show the API protocol here.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-权重模型许可与工作空间私有化软件 License 独立记录、互不混淆；更换上游权重或升级模型修订时须同步复核新权重许可，历史运行快照永久保留当时的许可声明。
+工作空间的软件授权与模型许可分开记录。端点切换模型版本时，重新核对许可，保留原运行记录。
 
-Tracked independently from workspace software licenses. Updating weights requires re-verifying license terms while historical run snapshots keep their original declaration.
+Track workspace software entitlements separately. Recheck the license when the endpoint changes model versions and retain earlier run records.
 
 **关联需求 / Related requirements**
 
-- MOD-DETAIL-02 · 查看模型规格与端点配置 / View Model Specs & Endpoint Details [上游数据 / Data source]：在私有部署模型的规格详情页替代外部 API 协议行展示权重许可。 / Replaces the API Protocol row on Specs for self-hosted/private model endpoints.
+- MOD-DETAIL-02 · 查看模型规格与端点配置 / View Model Specs & Endpoint Details [上游数据 / Data source]：私有端点显示模型许可，商业 API 显示调用协议。 / Replaces the API Protocol row on Specs for private endpoints.
 
 ### MDL-RESIDENCY-01 · 模型端点数据驻留边界判定 / Model Endpoint Data Residency Classification
 
@@ -23997,7 +23976,7 @@ A compliance reviewer approving a model for sensitive datasets must know unambig
 
 **交互与业务规则 / Interaction & Business Rules**
 
-系统结合端点实际网段（私有地址/内网域名 vs. 公网域名）与登记部署区域自动判定三态驻留标签：「内网端点」（内网地址且区域为 On-Prem VPC）、「外部 API 端点」（公网地址且区域为云区域）、「驻留信息待核对」（两者冲突或信息不完整）。
+系统结合端点实际网段（私有地址/内网域名 vs. 公网域名）与登记服务区域自动判定三态驻留标签：「内网端点」（内网地址且区域为 On-Prem VPC）、「外部 API 端点」（公网地址且区域为云区域）、「驻留信息待核对」（两者冲突或信息不完整）。
 
 Automatically derives a three-state residency classification from endpoint network scope and declared region: Private endpoint (internal address + On-Prem VPC), External API endpoint (public address + cloud region), or Check residency details (conflicting or incomplete metadata).
 
@@ -24024,9 +24003,9 @@ Enterprise internal inference gateways frequently use private PKI certificates. 
 
 **交互与业务规则 / Interaction & Business Rules**
 
-在「部署服务器接入」表单提供可选多行 PEM 证书输入框，支持粘贴标准 X.509 CA 证书链。填写有效证书后，底部的 cURL 调用预览会自动追加 `--cacert /etc/tars/certs/custom-ca.pem` 示例参数，且后端探活与推理客户端均使用该证书锚点建立 TLS 连接。
+在「私有端点接入」表单提供可选多行 PEM 证书输入框，支持粘贴标准 X.509 CA 证书链。填写有效证书后，底部的 cURL 调用预览会自动追加 `--cacert /etc/tars/certs/custom-ca.pem` 示例参数，且后端探活与推理客户端均使用该证书锚点建立 TLS 连接。
 
-Deployment Server registration provides an optional multiline PEM textarea for X.509 CA certificates. Providing a valid cert automatically adds --cacert to the cURL preview and instructs backend probes and inference workers to trust that CA anchor.
+Private endpoint registration provides an optional multiline PEM textarea for X.509 CA certificates. Providing a valid cert automatically adds --cacert to the cURL preview and instructs backend probes and inference workers to trust that CA anchor.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -24860,7 +24839,7 @@ Show the action to a connection maintainer when a registration method supports t
 
 **关联需求 / Related requirements**
 
-- INF-SERVICE-01 · 选择推理服务的接入方式 / Choose how to connect for inference [触发目标 / Opens]：先选推理服务；这个入口不会打开数据库或创建 GPU。 / Choose the inference service first. This action opens neither a database connection nor a GPU deployment.
+- INF-SERVICE-01 · 选择推理服务的接入方式 / Choose how to connect for inference [触发目标 / Opens]：选择已有推理服务并核对地址。 / Choose an existing inference service and check its URL.
 
 ### INF-SERVICE-01 · 选择推理服务的接入方式 / Choose how to connect for inference
 
@@ -24886,7 +24865,7 @@ The template selects validation and storage behavior. It neither classifies a st
 - INF-VERIFY-01 · 校验自定义推理服务连接可达与协议握手 / Verify Custom Inference Endpoint Reachability & Handshake [口径联动 / Related behavior]：自定义端点使用本地配置校验。 / Custom endpoints use the local configuration check.
 - INF-HF-ID-01 · 核验 HF 令牌代表的账户 / Verify the HF account behind the token [口径联动 / Related behavior]：HF 分支单独核验令牌身份。 / HF verifies token identity separately.
 
-### INF-URL-01 · 指定已有模型的推理地址 / Identify the deployed inference endpoint
+### INF-URL-01 · 指定已有模型的推理地址 / Identify the existing inference endpoint
 
 表单配置 / Form field
 
@@ -27256,9 +27235,9 @@ Review predictions, ground truth and evaluation scope on arrival. Navigation run
 Workspace managers can open model onboarding from the handoff dialog. They must still select the connection route and supply the service details.
 
 
-没有管理权时入口禁用。没有模型训练、权重上传或自动发布的回执，不得把打开表单记作新模型已可调用。
+没有管理权时入口禁用。打开表单不会登记端点；保存后还需核对连接检查结果，才能判断是否可调用。
 
-The action is disabled without management rights. Opening the form provides no training, weight-upload or publication receipt and does not register a callable model.
+The entry is disabled without management rights. Opening the form does not register an endpoint. After saving, check the connection result before using it.
 
 **关联需求 / Related requirements**
 
@@ -30523,7 +30502,7 @@ The platform maintains one unified catalog of 34 dataset field types organized i
 | `time_series` | 多维时序 / Time Series | LeRobot 或 MCAP 多通道时序对象（帧数、帧率、通道或主题流）。 | 映射已有字段或通过 LeRobot / MCAP 具身与传感包导入。 | 展示时长、频率与通道数摘要，不猜测缺失采样率。 | 选时序为主字段时走故事摘要；具身样本通常以相机列作为画廊封面。 | 进入具身时间轴工作台，同步回放多路相机视频与关节状态/动作曲线。 |
 | `calibration` | 传感器标定 / Calibration | 标定文件引用或对象 {kind:"calibration", cameras, synced, file}。 | 映射已有字段或通过 nuScenes / OpenLABEL / KITTI 智驾包导入，不从普通 JSON 猜测。 | 展示标定相机路数与时间同步状态。 | 走故事摘要，无独立矩阵预览卡。 | 在智驾 BEV 查看器中提供内外参修订检查与点云-相机投影依据；缺标定时停用投影。 |
 | `other_file` | 其他文件 / Other File | 通用附件路径或 FileRef，如 "assets/receipt.zip"。 | 映射已有字段或由支持附件的路径解析进入。 | 展示附件图标与文件名引用。 | 走故事摘要并显示文件名，无专用媒体预览器。 | 展示文件引用路径与可用元数据，不执行二进制文件。 |
-| `list<image>` | 图像列表 / Image List | 同列有序图像路径数组，如 ["front.jpg", "rear.jpg"]。 | 同类图像路径数组自动识别，或由连续帧/多图子目录合并与已有列映射生成。 | 展示列表图标条与图片数量（全部项通过可读检查后呈现）。 | 按序取首图，右下角显示 1/N，点进详情逐张查看。图集内图片不计入独立视角列数。 | 底部提供逐项切换芯片条（图 1 / 图 2…）；绑定列表的标注按 resource_index 精准叠加。 |
+| `list<image>` | 图像列表 / Image List | 同列有序图像路径数组，如 ["front.jpg", "rear.jpg"]。 | 在清单同一行按顺序列出图像路径数组，核对图像列表字段。 | 展示列表图标条与图片数量（全部项通过可读检查后呈现）。 | 按序取首图，右下角显示 1/N，点进详情逐张查看。图集内图片不计入独立视角列数。 | 底部提供逐项切换芯片条（图 1 / 图 2…）；绑定列表的标注按 resource_index 精准叠加。 |
 | `list<audio>` | 音频列表 / Audio List | 同列有序音频路径数组，如 ["part1.wav", "part2.wav"]。 | 同类音频路径数组自动识别或映射已有列。 | 展示音频列表图标条与分段附件数量。 | 首项可读时提供试听条，否则展示音频列表摘要。 | 提供「音频 1 / 音频 2…」逐项切换播放，不做自动混音。 |
 | `list<video>` | 视频列表 / Video List | 同列有序视频路径数组，如 ["front.mp4", "rear.mp4"]。 | 同类视频路径数组自动识别或映射已有列。 | 展示视频列表图标条与视频数量。 | 展示首项/列封面或文件名与片段数量摘要。 | 支持通过「视频 1 / 视频 2…」芯片在详情视频窗格中逐项切换播放可用原件。 |
 | `list<document>` | 文档列表 / Document List | 同列有序文档路径数组，如 ["a.pdf", "b.pdf"]。 | 映射已有 list<document> 字段或 Schema 显式声明；普通数组不自动推断为文档列表。 | 展示文档数组项数与摘要，点击进入详情阅读。 | 走故事摘要，不生成逐份文档封面卡。 | 默认打开首份文档，并在文档窗格上方提供「文档 1 / 文档 2…」芯片逐份切换查看。 |
@@ -30535,7 +30514,7 @@ The platform maintains one unified catalog of 34 dataset field types organized i
 | 类型 Key | 名称（中/英） | 存储结构与单位 | 导入路径与目标绑定 | 表格展示 | 画廊卡片 | 详情查看器 |
 |---|---|---|---|---|---|---|
 | `string` | 文本 / Text | UTF-8 字符串，如 "夜间道路"；无内容留空 null/""。 | 普通字符串默认推断，或在第 2 步表头手动选择。 | 直接展示正文，超长内容支持单元格展开与复制。 | 作为故事摘要正文候选（如 caption/question/answer 等）；非 URI 文本可截取摘要。 | 完整原文展示，支持折叠展开、复制及按需 PII 脱敏切换。 |
-| `category` | 单选类别 / Category | 单个枚举字符串，如 "售后"、"rain"。 | 映射到已有 category 字段或由目录分类包生成；普通字符串不会静默猜成类别。 | 显示类别胶囊（已配字典时展示释义与原值），支持点击等值筛选。 | 作为卡片属性标签（如场景、天气）或故事摘要辅助显示。 | 在右侧样本属性栏按原值展示，与标注分类严格区分。 |
+| `category` | 单选类别 / Category | 单个枚举字符串，如 "售后"、"rain"。 | 在清单中填写业务标签，映射到 category 字段。普通字符串不自动转成类别。 | 显示类别胶囊（已配字典时展示释义与原值），支持点击等值筛选。 | 作为卡片属性标签（如场景、天气）或故事摘要辅助显示。 | 在右侧样本属性栏按原值展示，与标注分类严格区分。 |
 | `tags` | 多标签属性 / Tags | 字符串数组，如 ["售后", "退款"]；空数组 [] 表示明确无标签。 | 映射到已有 tags 字段并校验元素均为字符串；普通字符串数组不自动升级。 | 展示前 3 枚标签胶囊与剩余数量；空数组显式标注无标签。 | 主卡走故事摘要，不自动展开为整卡标签墙。 | 右侧属性栏完整列出所有标签值。 |
 | `integer` | 整数 / Integer | 无小数整数，如 42；保留合法 0，缺失为 null。 | 映射到已有 integer 字段或由标准包产出；接受纯整数字符串转换。 | 右对齐数值展示，支持精确值、区间筛选与数值排序；0 与空值严格区分。 | 主卡走故事摘要，不单独生成数值封面卡。 | 右侧属性栏展示原整数值与单位（如有）。 |
 | `number` | 小数 / 数值 / Number | 有限浮点数，如 0.85 或 0；非法 NaN/Infinity 阻断。 | JSON 数值自动推断，或映射到已有兼容数值列；文本数字自动解析校验。 | 展示数值并支持列头直方图与区间筛选；保留 0，不以 0 填补缺失。 | 常规主卡走故事摘要；语义检索模式下在卡角额外展示相似度分。 | 右侧属性栏或派生结果区展示精确数值。 |

@@ -1447,8 +1447,8 @@
     },
     {
       "id": "IMP-CUSTOM-FALLBACK",
-      "name": "本地文件怎么分组，何时改用 SDK",
-      "englishName": "Group local files or switch to the SDK",
+      "name": "同名文件前缀配对",
+      "englishName": "Pair by filename prefix",
       "reading": "reference.html#IMP-CUSTOM-FALLBACK"
     },
     {
@@ -3421,8 +3421,8 @@
     },
     {
       "id": "IMP-FILE-02",
-      "name": "选择本地文件夹并保留子目录层级用于配对与分类",
-      "englishName": "Select a Local Folder Preserving Subdirectory Hierarchy",
+      "name": "选择本地文件夹并保留相对路径",
+      "englishName": "Select a folder and preserve relative paths",
       "reading": "reference.html#IMP-FILE-02"
     },
     {
@@ -3445,8 +3445,8 @@
     },
     {
       "id": "IMP-INTERPRET",
-      "name": "在模糊目录或半命中清单下确认成条解释方式",
-      "englishName": "Disambiguate Sample Grouping for Ambiguous Folders or Partial Manifests",
+      "name": "清单只引用了部分文件时如何预览",
+      "englishName": "Preview a partially matched manifest",
       "reading": "reference.html#IMP-INTERPRET"
     },
     {
@@ -5911,7 +5911,7 @@
     },
     {
       "id": "MOD-ORIGIN-01",
-      "name": "模型服务提供方与部署区域",
+      "name": "模型服务提供方与服务区域",
       "englishName": "Model Service Provider & Region",
       "reading": "reference.html#MOD-ORIGIN-01"
     },
@@ -6060,12 +6060,6 @@
       "reading": "reference.html#MDL-TASKLIST-01"
     },
     {
-      "id": "MDL-COMMAND-01",
-      "name": "复制私有推理服务器参考启动命令",
-      "englishName": "Copy Private Inference Server Launch Command",
-      "reading": "reference.html#MDL-COMMAND-01"
-    },
-    {
       "id": "MDL-ALIAS-01",
       "name": "登记模型名称与上游 Model ID",
       "englishName": "Name the connection and record the upstream Model ID",
@@ -6091,8 +6085,8 @@
     },
     {
       "id": "MDL-REGION-01",
-      "name": "登记端点部署区域（含 On-Prem VPC）",
-      "englishName": "Record the endpoint deployment region (including On-Prem VPC)",
+      "name": "登记端点服务区域（含 On-Prem VPC）",
+      "englishName": "Record the endpoint service region (including On-Prem VPC)",
       "reading": "reference.html#MDL-REGION-01"
     },
     {
@@ -6169,8 +6163,8 @@
     },
     {
       "id": "MDL-INTAKE-02",
-      "name": "接入组织自有推理服务器（内网私有端点）",
-      "englishName": "Connect Organization-Hosted Inference Server",
+      "name": "接入已有私有推理端点",
+      "englishName": "Connect an existing private inference endpoint",
       "reading": "reference.html#MDL-INTAKE-02"
     },
     {
@@ -6319,8 +6313,8 @@
     },
     {
       "id": "MDL-LICENSE-01",
-      "name": "自建与私有模型权重授权协议说明",
-      "englishName": "Self-Hosted Model Weights License Declaration",
+      "name": "核对私有端点的模型许可",
+      "englishName": "Private Endpoint Model License Declaration",
       "reading": "reference.html#MDL-LICENSE-01"
     },
     {
@@ -6554,7 +6548,7 @@
     {
       "id": "INF-URL-01",
       "name": "指定已有模型的推理地址",
-      "englishName": "Identify the deployed inference endpoint",
+      "englishName": "Identify the existing inference endpoint",
       "reading": "reference.html#INF-URL-01"
     },
     {

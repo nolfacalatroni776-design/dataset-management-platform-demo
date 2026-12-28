@@ -735,6 +735,11 @@
   .pg-page-shell .ft-pv-trigger { --accent:#2563eb; }
   .pg-page-shell pre.pg-code {white-space:pre;overflow-x:auto;overflow-wrap:normal;word-break:normal;min-width:0}
   .sample-notes {font-size:13px;line-height:1.65;padding-left:20px;margin:12px 0;color:#475569}
+  .t4429-ref-banner{margin-top:14px;padding:12px 16px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+  .t4429-ref-banner strong{display:block;font-size:13.5px;color:#0f172a;margin-bottom:2px}
+  .t4429-ref-banner p{margin:0;font-size:12.5px;color:#334155;line-height:1.55;max-width:740px}
+  .t4429-ref-cta{display:inline-flex;align-items:center;gap:4px;padding:7px 14px;border-radius:8px;background:#17478b;color:#ffffff;font-size:12.5px;font-weight:650;white-space:nowrap;text-decoration:none}
+  .t4429-ref-cta:hover{background:#1d4ed8;text-decoration:none}
   #media-record-examples .pg-grid-2 {margin-top:16px}
   #media-record-examples pre.pg-code {margin:6px 0 8px}
   @media(min-width:1120px) {
@@ -1118,7 +1123,7 @@
           <h4>本地上传的「3 + 1」文件组合方式</h4>
           <ul>
             <li><strong>表格与清单</strong>（CSV / TSV / JSONL / Parquet / JSON）：每行成一条样本；要关联图片或音频时，在清单里写同批文件的相对路径一起上传。也直接支持 <strong>Parquet 内嵌二进制图片</strong>（<code>struct&lt;bytes: binary, path: string&gt;</code> 或裸 <code>binary</code> 图像列）：本地小批按图片魔数解出落托管桶预览，云桶海量 Parquet 通过 <code>FileRef</code> 的 <code>parquet_cell</code> 按行列零拷贝解码；兼容规则为 <code>bytes</code> 优先，缺 <code>bytes</code> 退回 <code>path</code> 走路径关联，两者均为空记 <code>null</code>（不阻断整批）。</li>
-            <li><strong>文件与文件夹</strong>（图片 / 音视频 / TXT / MD）：支持单文件成条、按子文件夹名打类别标签，或把平铺同名 / 同一子目录下的配套文件合为一条。</li>
+            <li><strong>文件与文件夹</strong>（图片 / 音视频 / TXT / MD）：本地无表多文件只支持<strong>同名文件前缀配对</strong>。同一目录内，<code>001.jpg + 001.txt</code> 合为一条；<code>frame_001_left.jpg</code> 与 <code>frame_001_right.jpg</code> 共用前缀 <code>frame_001</code>，也合为一条。其余普通文件按单文件单条导入。第 2 步可核对前缀与文件名。跨目录关联、自定义组合或带业务标签，请在 CSV、JSONL 或 Parquet 清单中逐行列明。已有标准标注包可直接上传，行业专用格式在第 1 步选择。</li>
             <li><strong>标准标注包（自动识别）</strong>：支持 COCO、YOLO、<strong>Pascal VOC (XML)</strong>（2D 检测轻量兼容）、分割掩码、CVAT XML、Label Studio JSON，保留原工具导出的目录结构一起上传即可，解析器自动兼容常见目录名小差异。</li>
             <li><strong>行业专用格式（第 1 步先选）</strong>：LeRobot、MCAP、nuScenes、OpenLABEL、<strong>KITTI</strong>、DICOM、NIfTI、文档 OCR。本地上传和对象存储接入都可在第 1 步点选格式，先看所需文件与目录，再上传或选择桶内路径。再次点击取消。选定后，本地上传的「查看示例」只列出该格式的文件示例和试用入口。通用数据默认自动识别。第 2 步直接按选定格式解析首屏，可在「数据格式」改选或切回自动识别。缺件时列出缺项，补齐前不能提交。
             <br>LeRobot：meta/info.json、data/、videos/；MCAP：.mcap；nuScenes：v1.0-*/、samples/、sweeps/；OpenLABEL：.json 标注与关联帧。DICOM：同序列 .dcm 目录或 .zip；NIfTI：.nii 或 .nii.gz；文档 OCR：PDF 或扫描件与 ocr_blocks.json。其中 <strong>KITTI 3D Detection</strong>支持标准 <code>velodyne + image_2 + calib + label_2</code>（可选 <code>image_3</code>），入库统一将左相机坐标系底面中心 + <code>ry</code> 转为平台 LiDAR 系 <code>{center, size, yaw}</code>，<code>DontCare</code> 保留在 2D 忽略态，导入时自动执行首帧 3D-to-2D 投影校验。</li>
@@ -1167,6 +1172,14 @@
           </div>
         </div>
       </section>
+
+      <div class="t4429-ref-banner" id="tars4429-ch3-import-rec-link">
+        <div>
+          <strong>研发工程细则：行业数据导入识别逻辑说明</strong>
+          <p>需要直接编写解析器或核对魔数探针、Stage 0 拆箱与云 URI 拦截、4428 同名文件前缀配对边界、8 大行业格式聚合键与三来源×两写入矩阵，请查阅研发参考一等专题。</p>
+        </div>
+        <a class="t4429-ref-cta" href="reference.html#industry-import-recognition">查阅行业数据导入识别逻辑 →</a>
+      </div>
     </section>
 
     <!-- 4 -->
@@ -1403,7 +1416,7 @@
           <h4>支持的任务与模型结果怎么落盘</h4>
           <ul>
             <li><strong>常用任务</strong>：目标检测、实例分割、图像分类、图像描述、语音转写 ASR（含单句 TTS 回译核对）、文本/记录分类、命名实体识别、质量打分/裁判、多候选偏好裁判（支持正反序互换跑两次，防位置偏置）；2 期扩展视频时间段与跨帧跟踪。</li>
-            <li><strong>模型接入方式</strong>：支持客户自有商业 API（BYOK，Key 加密存库不回显）与内网自部署端点（vLLM / Ultralytics / Triton），每次建任务由用户自己选模型，不做暗箱默认。</li>
+            <li><strong>模型接入方式</strong>：支持客户自有商业 API（BYOK，Key 加密存库不回显）与已有的私有推理端点（vLLM / Ultralytics / Triton），每次建任务由用户自己选模型，不做暗箱默认。</li>
             <li><strong>统一转成平台字段存下来</strong>：不同模型接口返回的格式千差万别（有的给像素坐标，有的给归一化坐标，大模型还可能偶发少括号）。平台模型网关先用受限 JSON 输出、坐标归一化、词表映射和最多 1 次轻量重试把结果整理干净，再统一存进第 2 章对应的字段类型列里（例如检测结果存成 <code>detections</code>，转写存成 <code>segments</code>，打分存成 <code>number</code>）。单条出错只记失败明细，整批继续跑完，事后可一键只重跑失败条。</li>
           </ul>
         </div>
@@ -1418,6 +1431,14 @@
           </ul>
           <p><strong>统计图不只是看数字</strong>：点任意一根类别柱子、低置信度区间或「0 框样本」，都会带着筛选条件直接跳到「数据浏览」看具体样本；也能从这条运行记录直接点去跑「模型评估」。</p>
         </div>
+      </div>
+
+      <div class="t4429-ref-banner" id="tars4429-ch6-prelabel-schema-link">
+        <div>
+          <strong>研发工程细则：预标注结果类型 Schema 定义说明（15 类）</strong>
+          <p>需要落库 Canonical Envelope（<code>tars.prelabel.v1</code>）、核对 15 类原语总览速查表、开放大模型四层不确定性防御与空值 vs 空真值边界，请查阅研发参考一等专题。</p>
+        </div>
+        <a class="t4429-ref-cta" href="reference.html#prelabel-output-schemas">查阅预标注结果 Schema 定义 →</a>
       </div>
     </section>
 
@@ -1953,7 +1974,7 @@
 
     // 基础属性与元信息 (8)
     ['attr', 'string', '文本', '1 期通用', '"夜间道路"', '文本默认识别 / 表头可选', '表：40字截断可展开 · 廊：摘要 · 详：正文与复制'],
-    ['attr', 'category', '单选类别', '1 期通用', '"售后"', '表头可选 / 已有字段 / 目录分类包', '表：可点筛选标签 · 廊：约定列徽章 · 详：属性值'],
+    ['attr', 'category', '单选类别', '1 期通用', '"售后"', '清单标签列 / 已有字段', '表：可点筛选标签 · 廊：约定列徽章 · 详：属性值'],
     ['attr', 'tags', '多标签属性', '1 期通用', '["售后","退款"]', '表头可选 / 已有字段（字符串数组）', '表：前 3 个标签+余量 · 廊：摘要 · 详：数组原值'],
     ['attr', 'integer', '整数', '1 期通用', '42', '表头可选 / 已有整数字段', '表：数字（保留 0）· 廊：摘要 · 详：数值'],
     ['attr', 'number', '数值', '1 期通用', '0.85', '原生数值自动识别 / 派生评分', '表：数字（非法有错态）· 廊：摘要 · 详：数值'],

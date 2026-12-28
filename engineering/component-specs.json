@@ -9422,8 +9422,8 @@
         "When a manifest has multiple filename-like columns (`file_id`, `raw_path`, `thumb_name`) or a folder mixes images and sidecar labels, the importer relies on path-matching evidence to confirm format and pair media while surfacing every unmatched row for inspection."
       ],
       [
-        "新增样本先用清单里的完整相对路径核对文件；命中率达到 50% 的列列为候选，逐行标出缺件。按 ID 补列另选目标字段：skip_existing 只补空值，overwrite_non_truth 可改非真值，append_annotations 写独立标注列。三种方式都保留锁定真值。",
-        "For new samples match full relative paths against the files. Offer columns with at least 50% hits and identify missing files per row. By-ID backfill uses the selected field: skip_existing fills blanks, overwrite_non_truth may update non-truth fields, and append_annotations writes a separate annotation column. Locked truth stays intact."
+        "本地无表时只按同名文件前缀配对，未命中的媒体单文件单条。如需跨目录关联或导入业务标签，使用 CSV、JSONL 或 Parquet 清单。标准标注包按协议读取，行业格式在第 1 步选择。有清单时用完整相对路径核对文件；命中率达到 50% 的列列为候选，逐行标出缺件。按 ID 补列另选目标字段：skip_existing 只补空值，overwrite_non_truth 可改非真值，append_annotations 写独立标注列。三种方式都保留锁定真值。",
+        "Without a manifest, pair local files only by filename prefix. Unmatched media stay separate. Use a CSV, JSONL or Parquet manifest for cross-folder links or business labels. Read annotation packages by protocol and select industry formats in Step 1. Match manifest entries by full relative path. Offer columns with at least 50% hits and identify missing files per row. By-ID backfill uses the selected field: skip_existing fills blanks, overwrite_non_truth may update non-truth fields, and append_annotations writes a separate annotation column. Locked truth stays intact."
       ],
       [
         "不同目录下都有同名文件时，要求完整相对路径或人工确认对应关系。清单缺件和未被引用的文件分别计数，孤立文件不自动补到缺件行。",
@@ -9481,26 +9481,30 @@
     "id": "IMP-CUSTOM-FALLBACK",
     "archetype": "field",
     "title": [
-      "本地文件怎么分组，何时改用 SDK",
-      "Group local files or switch to the SDK"
+      "同名文件前缀配对",
+      "Pair by filename prefix"
     ],
     "sections": [
       [
-        "采集员把每段连续帧放在单独的文件夹里，第二步可多选子目录分组。本地纯媒体还可按清单组织，或在同一层按同名文件配对，仅支持这三种方式。",
-        "A collector keeps each frame sequence in its own folder. Step two lets the importer group selected subfolders. The only other options for local media are a manifest and same-stem pairing within a flat directory."
+        "frame_001_left.jpg 和 frame_001_right.jpg 合成一条，预览列出前缀 frame_001 和两个文件名。未配对的 overview.jpg 单独成条。",
+        "The preview shows frame_001 with frame_001_left.jpg and frame_001_right.jpg in one sample. The unmatched overview.jpg stays separate."
       ],
       [
-        "目录嵌套更深、需要拼接多张表或先写程序清洗时，开发者可展开底部的 Python SDK 示例，用 draft.ingest(...) 写入整理好的标准行。",
-        "For deeper folders, custom joins or programmatic cleanup, developers can expand the Python SDK example at the bottom and write normalized rows with draft.ingest(...)."
+        "每条样本至少需要一个有值的目标字段。若一条样本的来源列都被忽略，提示第一条受影响的样本，映射或新增字段后再导入。",
+        "Each sample needs at least one mapped value. If all its source columns are excluded, identify the first affected sample and require a mapping or a new field before import."
+      ],
+      [
+        "跨目录关联、指定任意组合或带业务标签时，使用 CSV、JSONL 或 Parquet 清单。标准标注包保留原目录，行业格式在第 1 步选择。",
+        "Use a CSV, JSONL or Parquet manifest for cross-folder links, custom combinations or business labels. Keep annotation packages intact and choose industry formats in Step 1."
       ]
     ],
     "links": [
       [
-        "IMP-SDK-ESCAPE",
+        "IMP-TREE-PREVIEW",
         "context",
         [
-          "核对当前目标。",
-          "Check the current destination."
+          "对照预览核实每条样本的文件。",
+          "Check the files in each preview row."
         ]
       ]
     ]
@@ -21640,8 +21644,8 @@
     ],
     "sections": [
       [
-        "交件人拿到一份 COCO 标注包，第一步可直接选单个归档，也能选文件或文件夹。通用样例还包括多相机清单、混有杂项的图片目录和分类目录树。按可用范围可载入 nuScenes、OpenLABEL、LeRobot、MCAP、DICOM、NIfTI 和复杂文档解析包。",
-        "An importer receiving COCO labels can select a single archive in step one, or choose files or a folder. Other general examples include multi-camera manifests, mixed image directories and class trees. Available scope may also include nuScenes, OpenLABEL, LeRobot, MCAP, DICOM, NIfTI and complex document parsing packages."
+        "交件人拿到一份 COCO 标注包，第一步可直接选单个归档，也能选文件或文件夹。通用样例还包括多相机清单、混有杂项的图片目录和同名文件前缀配对。按可用范围可载入 nuScenes、OpenLABEL、LeRobot、MCAP、DICOM、NIfTI 和复杂文档解析包。",
+        "An importer receiving COCO labels can select a single archive in step one, or choose files or a folder. Other general examples include multi-camera manifests, mixed image directories and filename prefix pairing. Available scope may also include nuScenes, OpenLABEL, LeRobot, MCAP, DICOM, NIfTI and complex document parsing packages."
       ],
       [
         "同时选择多个独立压缩包时留在来源步骤，改为分批上传。清单指向云端资源时也留在本步，引导改用获授权的对象存储。不在本地读取远端路径。",
@@ -22111,13 +22115,13 @@
     "id": "IMP-FILE-02",
     "archetype": "entry",
     "title": [
-      "选择本地文件夹并保留子目录层级用于配对与分类",
-      "Select a Local Folder Preserving Subdirectory Hierarchy"
+      "选择本地文件夹并保留相对路径",
+      "Select a folder and preserve relative paths"
     ],
     "sections": [
       [
-        "当采集员本地已经整理好 `images/ + labels/` 嵌套目录、按类别分文件夹的图像树或包含 `meta/info.json` 的行业目录时，通过「选择本地文件夹」一次载入整个目录树，完整保留相对路径以供清单配对、YOLO/COCO 路径对齐或子目录分组。",
-        "When a collector already has an `images/ + labels/` tree, class-by-folder dataset, or vertical directory containing `meta/info.json`, they use \"Select Folder\" to load the entire directory with relative paths intact for manifest pairing, YOLO/COCO matching, or subfolder grouping."
+        "选择文件夹后保留原始相对路径，供清单和标注包查找原件。普通文件只在同一目录内按同名文件前缀配对。",
+        "Keep the original relative paths for manifests and annotation packages. Ordinary files pair by filename prefix within the same folder only."
       ],
       [
         "浏览器获授目录只读权限后遍历全部文件，提取完整相对路径（`webkitRelativePath`）、MIME 类型与字节大小，自动忽略 `__MACOSX`、`.DS_Store`、`Thumbs.db` 等系统垃圾文件，保留真实子目录层级交由 Stage 0 格式识别。",
@@ -22141,8 +22145,8 @@
         "IMP-CUSTOM-FALLBACK",
         "context",
         [
-          "纯媒体目录支持按清单、子目录分组或同层同名文件配对三种成条方式。",
-          "Plain media folders support manifest, subfolder grouping, and flat same-stem pairing."
+          "跨目录配对或导入业务标签时，在 CSV、JSONL 或 Parquet 清单中逐行写明文件和标签。",
+          "For cross-folder links or business labels, list files and labels together in a CSV, JSONL or Parquet manifest row."
         ]
       ]
     ],
@@ -22256,8 +22260,8 @@
         "Common data uses auto-detection by default. In Step 1 of local upload or object storage intake, select an available industry format to see its required files and folders immediately. Select it again to clear. The first Step 2 preview runs the chosen parser. Switching formats or returning to auto-detection recomputes counts from the same files."
       ],
       [
-        "选择器按「通用结构（清单表 / 纯媒体 / 分类目录树）」「标准标注协议（COCO / YOLO / CVAT / 像素 Mask）」与「行业专包（`document_ocr` 保留页码与版面块、LeRobot、MCAP、nuScenes、OpenLABEL；DICOM、NIfTI）」分组呈现；选定后立即按新协议重新解析候选样本、清空不兼容的旧表头映射并刷新前 5 行预览。",
-        "Groups choices into General Layouts (Manifest / Plain Media / Class Tree), Annotation Protocols (COCO / YOLO / CVAT / Mask), and Industry Bundles (`document_ocr` preserving pages and blocks, LeRobot, MCAP, nuScenes, OpenLABEL, DICOM, NIfTI). Switching immediately re-parses candidates, clears incompatible column mappings, and refreshes the 5-row preview."
+        "切换格式后重新检查必需文件并更新预览。无表普通文件只按同名文件前缀配对，未配对文件独立成条。",
+        "Changing formats checks required files again and refreshes the preview. Without a table, ordinary files pair by filename prefix only. Unmatched files remain separate."
       ],
       [
         "选定 LeRobot 后若缺 meta/info.json，保留所选格式，列出待补文件并暂停提交。可以补齐文件重新检查，或自行改选其他格式。",
@@ -22383,17 +22387,17 @@
     "id": "IMP-INTERPRET",
     "archetype": "field",
     "title": [
-      "在模糊目录或半命中清单下确认成条解释方式",
-      "Disambiguate Sample Grouping for Ambiguous Folders or Partial Manifests"
+      "清单只引用了部分文件时如何预览",
+      "Preview a partially matched manifest"
     ],
     "sections": [
       [
-        "当上传的目录既包含若干图片又包含一份仅覆盖部分图片的清单、或子目录既像“按类别分文件夹”又像“按拍摄批次分文件夹”时，导入人通过轻量二选一确认明确告诉系统“按清单成条还是按媒体文件成条 / 按子目录建标签还是按普通图片入库”，避免系统自作主张误成条。",
-        "When an upload mixes images with a manifest covering only part of them—or subfolders could represent either class labels or collection batches—the importer uses a concise disambiguation choice to explicitly specify how files form records rather than relying on fragile guesses."
+        "清单只列了部分图片时，先核对哪些引用缺少原件，哪些图片没有被引用。两种情况分开计数。",
+        "If a manifest covers only some images, review missing references and unreferenced images separately."
       ],
       [
-        "界面并列展示两种候选解释对应的「物理文件数 → 候选样本条数」对比与成条说明（按清单行、按独立媒体、按同名同层配对或按子目录序列成条），选定后即时刷新样本预览与字段列。",
-        "Shows side-by-side \"physical files → candidate samples\" counts and grouping summaries (by manifest row, standalone media, same-stem pairing, or subfolder sequence), refreshing preview rows and columns immediately upon selection."
+        "继续使用清单时按行查看样本。忽略清单后，按同名文件前缀配对，其余文件各自成条。",
+        "Keep the manifest to preview one sample per row. If you ignore it, files pair by filename prefix and unmatched files stay separate."
       ],
       [
         "切换成条解释会立即清空不兼容的旧表头映射并重新执行配对与缺件校验；正式提交严格处理所选解释下的全部候选记录，绝不只提交预览可见的前 5 行。",
@@ -22413,8 +22417,8 @@
         "IMP-CUSTOM-FALLBACK",
         "context",
         [
-          "本地纯媒体分组仅支持清单、子目录分组与同层同名配对三种方式，超限可切 SDK。",
-          "Local plain media supports only manifest, subfolder grouping, and flat same-stem pairing; use SDK for deeper structures."
+          "在第 2 步核对配对前缀和对应的文件名。",
+          "Check each prefix and its files in Step 2."
         ]
       ]
     ],
@@ -32118,8 +32122,8 @@
         "The top scope bar keeps subset and split selectors and inherits selected or filtered sample IDs passed from Browse. Members can reset to the full subset scope with one click before running a trial."
       ],
       [
-        "选客户内网端点时核对部署和授权；用企业密钥访问外部服务时先检查数据外发限制，并设置 max_api_calls。达到调用上限后停止后续请求，已完成结果仍可查。",
-        "Check deployment and access for a private endpoint. For an external service using the organization’s key, check egress rules and set max_api_calls. Stop requests at the cap while retaining completed results."
+        "选客户内网端点时核对地址和授权；用企业密钥访问外部服务时先检查数据外发限制，并设置 max_api_calls。达到调用上限后停止后续请求，已完成结果仍可查。",
+        "Check the address and access for a private endpoint. For an external service using the organization’s key, check egress rules and set max_api_calls. Stop requests at the cap while retaining completed results."
       ],
       [
         "提交后抽屉自动关闭，新批次排在预标注列表最上方。打开详情可抽看结果、复核低分样本，或用本批预测新建模型评估。",
@@ -40666,8 +40670,8 @@
         "Start empty and narrow results as the user types. Retain industry and facet selections. Keep the query and offer reset on an empty result. Search does not modify endpoints or job selections."
       ],
       [
-        "在当前行业及通用模型中，对模型标识、服务方、部署信息、说明、支持任务和能力描述做忽略大小写的包含匹配，然后与选中的分面取交集。",
-        "Within the selected industry and general-purpose models, match a case-insensitive substring across ID, provider, deployment details, description, supported tasks and capabilities. Intersect this with active facets."
+        "在当前行业及通用模型中，对模型标识、服务方、服务区域、说明、支持任务和能力描述做忽略大小写的包含匹配，然后与选中的分面取交集。",
+        "Within the selected industry and general-purpose models, match a case-insensitive substring across ID, provider, endpoint region, description, supported tasks and capabilities. Intersect this with active facets."
       ]
     ],
     "links": [
@@ -40698,8 +40702,8 @@
         "Provider options are dynamically deduplicated and sorted from visible external API models, intersecting with task, status, and search filters. If catalog updates remove all models for the active provider, the filter automatically resets to Any."
       ],
       [
-        "由于内网自建推理服务器不归属外部商业服务商，当用户选择任意外部服务提供方时，若当前接入形态锁定为「部署服务器」，系统自动清除接入形态冲突条件，避免目录误变为空。",
-        "Because self-hosted inference servers are not external commercial vendors, picking a provider automatically clears a conflicting Private Server mode filter so the catalog does not silently turn empty."
+        "由于内网自建推理服务器不归属外部商业服务商，当用户选择任意外部服务提供方时，若当前接入形态锁定为「私有端点」，系统自动清除接入形态冲突条件，避免目录误变为空。",
+        "Because private endpoints are not external commercial vendors, picking a provider automatically clears a conflicting Private Server mode filter so the catalog does not silently turn empty."
       ]
     ],
     "links": [
@@ -40850,15 +40854,15 @@
     ],
     "sections": [
       [
-        "当预置目录无法满足团队业务需求，或企业已在内网 GPU 服务器上部署了自研微调权重时，空间负责人需要将自有商业 API 凭据（BYOK）或内网私有推理服务接入模型广场，供团队成员在试用与批量预标注中统一选用。",
-        "When built-in options do not cover a team’s workflow—or when fine-tuned weights are already hosted on internal GPU servers—a workspace Owner connects a BYOK commercial API or private inference server into Model Hub for team-wide trials and batch pre-labeling."
+        "团队需要用自己的 API Key 做批量预标注，或通过内网地址调用已有推理服务。空间负责人可以在模型广场登记连接。",
+        "A team needs its own API key for batch pre-labeling or an internal URL for an existing inference service. The workspace Owner can register either connection in Model Hub."
       ],
       [
-        "点击模型广场右上角「接入模型 / 端点」打开连接配置弹窗，仅提供「商业 / 外部 API 服务接入（BYOK）」与「组织自有部署服务器接入（内网私有端点）」两条真实生产路径（不提供外部托管算力 租用或虚拟点卡计费）。仅打开表单不会创建任何连接记录或发起外部请求，必须完成配置校验并明确点击保存后才正式生效。",
-        "Clicking Connect Model / Endpoint opens the registration dialog offering exactly two production paths: Commercial/External API (BYOK) and Existing Private Inference Server (no hosted compute rental or virtual credit billing). Opening the form creates no record and issues no requests until validation passes and the Owner confirms Save."
+        "从模型广场打开接入表单，选择商业 API（BYOK）或已有私有端点。打开表单不会发起请求，校验后点击保存才创建连接。",
+        "In Model Hub choose a commercial API (BYOK) or an existing private endpoint. Opening the form sends no request. Validate the settings and save to create the connection."
       ],
       [
-        "该按钮仅对具备连接管理权限的空间 Owner 启用；普通 Member 与 Viewer 看到按钮呈禁用态并附提示“请联系空间负责人管理模型连接”。在私有化严格不出域部署模式下，打开表单默认且仅允许「部署服务器接入」，自动隐藏公网商业 API 入口。",
+        "该按钮仅对具备连接管理权限的空间 Owner 启用；普通 Member 与 Viewer 看到按钮呈禁用态并附提示“请联系空间负责人管理模型连接”。在私有化严格不出域部署模式下，打开表单默认且仅允许「私有端点接入」，自动隐藏公网商业 API 入口。",
         "This action is enabled exclusively for workspace Owners with connection management rights; Members and Viewers see it disabled with guidance to contact the Owner. Under strict on-prem no-egress mode, the dialog locks to Private Inference Server and hides public API intake."
       ]
     ],
@@ -40876,7 +40880,7 @@
         "opens",
         [
           "在接入弹窗中可切换至组织自有内网推理服务器接入路径。",
-          "Opens the organization-hosted private inference server intake flow."
+          "Opens the private endpoint intake flow."
         ]
       ]
     ],
@@ -41101,12 +41105,12 @@
     "id": "MOD-ORIGIN-01",
     "archetype": "metric",
     "title": [
-      "模型服务提供方与部署区域",
+      "模型服务提供方与服务区域",
       "Model Service Provider & Region"
     ],
     "sections": [
       [
-        "跨区域合规或内网项目负责人在筛选模型时，需要一眼识别该推理服务由哪家厂商或内部团队提供、部署在哪个云区域或内网 VPC，从而判断是否满足项目的数据合规要求。",
+        "跨区域合规或内网项目负责人在筛选模型时，需要一眼识别该推理服务由哪家厂商或内部团队提供、位于哪个云区域或内网 VPC，从而判断是否满足项目的数据合规要求。",
         "Compliance reviewers and project leads need to see at a glance which vendor or internal team operates an inference service and which cloud region or private VPC hosts it."
       ],
       [
@@ -41174,7 +41178,7 @@
     ],
     "sections": [
       [
-        "工程师在模型目录选中候选模型后，希望通过卡片底部的行动指引直达该模型的详情工作区，继续完成单条试用或核对端点部署参数。",
+        "工程师在模型目录选中候选模型后，希望通过卡片底部的行动指引直达该模型的详情工作区，继续完成单条试用或核对端点参数。",
         "After spotting a candidate model in the catalog, an engineer uses the card’s action cue to open its workspace for single-sample trials or endpoint configuration review."
       ],
       [
@@ -41199,7 +41203,7 @@
         "MOD-DETAIL-02",
         "opens",
         [
-          "进入详情后可一键切换至规格与端点配置页核对部署信息。",
+          "进入详情后可一键切换至规格与端点配置页核对服务信息。",
           "Allows immediate switch to Specs & Endpoint details once opened."
         ]
       ]
@@ -41510,7 +41514,7 @@
         "Before adopting a model in production data pipelines, an operations lead, security reviewer, or ML engineer inspects its input/output contract, standard tasks, API protocol or license, data residency boundary, and availability status in one place."
       ],
       [
-        "规格页以结构化键值清单只读展示 10 项核心元数据：输入与输出契约、模型别名与上游 Model ID、模型分类、标准任务列表、技术特性、服务提供方与区域、接口协议（外部 API 模式）或授权协议（私有部署模式）、推理端点地址、数据驻留边界以及当前启停状态。切入规格页签不触发任何网络探活或推理请求。",
+        "规格页以结构化键值清单只读展示 10 项核心元数据：输入与输出契约、模型别名与上游 Model ID、模型分类、标准任务列表、技术特性、服务提供方与区域、接口协议（外部 API 模式）或授权协议（私有端点）、推理端点地址、数据驻留边界以及当前启停状态。切入规格页签不触发任何网络探活或推理请求。",
         "The Specs tab renders a read-only 10-row definition list covering input/output contract, alias and upstream Model ID, model family, standard tasks, technical traits, provider and region, API protocol (for external APIs) or license (for private servers), endpoint URL, data residency boundary, and enabled status. Switching to this tab performs no network probes or inference calls."
       ],
       [
@@ -41523,8 +41527,8 @@
         "MOD-ORIGIN-01",
         "context",
         [
-          "规格页完整展示卡片可能截断的服务提供方与部署区域信息。",
-          "Displays full provider and deployment region metadata that may be truncated on catalog cards."
+          "规格页完整展示卡片可能截断的服务提供方与服务区域信息。",
+          "Displays full provider and service region metadata that may be truncated on catalog cards."
         ]
       ],
       [
@@ -42171,11 +42175,11 @@
     "sections": [
       [
         "安全合规模板要求敏感项目只能调用客户内网自建的私有推理服务，而快速验证项目则倾向直接使用已配好自有密钥（BYOK）的商业云 API。工程师通过接入形态分面一眼筛出符合当前部署要求的模型。",
-        "Compliance-sensitive projects need internal self-hosted inference servers while rapid experiments prefer BYOK cloud APIs. Engineers filter by connection mode to isolate models matching their deployment boundary."
+        "Compliance-sensitive projects need internal private endpoints while rapid experiments prefer BYOK cloud APIs. Engineers filter by connection mode to isolate models matching their deployment boundary."
       ],
       [
-        "分面提供「不限」「商业 API 服务（BYOK）」「自有部署服务器（私有端点）」三项单选（已移除外部托管算力 选项），与任务分类、适用行业、启停状态及关键词实时取交集。选择「自有部署服务器」时自动清除不兼容的外部商业服务商筛选条件；点击筛选不更改任何端点配置。",
-        "Offers single-select options for Any, Commercial API (BYOK), and Private Inference Server (hosted compute retired), intersecting live with task, industry, status, and search. Picking Private Server clears incompatible external provider filters without mutating endpoints."
+        "接入形态可选不限、商业 API 或私有端点。选择私有端点会清除冲突的商业服务商条件。筛选只更新列表，不修改连接。",
+        "Filter by any connection, commercial API or private endpoint. Choosing private endpoints clears incompatible provider filters. Filtering changes the list only."
       ],
       [
         "在私有化严格数据不出域模式下，公网商业 API 选项自动隐藏，目录仅保留已放行的内网私有推理服务；无命中时保留筛选条件并提供一键清除。",
@@ -42466,8 +42470,8 @@
         "Expand to reveal task choices and retain selections on collapse. Expansion does not select a model, change a route or start a trial."
       ],
       [
-        "私有化目录仅展示实际可部署的条目；隐藏全零行业。文本或语音无可用模型时，管理员可接入自有内网端点。英文卡片展示前三个任务，更多任务可悬停查看。",
-        "On-premises catalogs list deployable entries only. Hide empty industry facets. Administrators can connect private endpoints when speech or text has no matches. English cards show three tasks and reveal the rest on hover."
+        "私有化目录仅展示当前内网可用的端点；隐藏全零行业。文本或语音无可用模型时，管理员可接入自有内网端点。英文卡片展示前三个任务，更多任务可悬停查看。",
+        "On-premises catalogs list only endpoints available on the private network. Hide empty industry facets. Administrators can connect private endpoints when speech or text has no matches. English cards show three tasks and reveal the rest on hover."
       ]
     ],
     "links": [
@@ -42482,66 +42486,6 @@
     ]
   },
   {
-    "id": "MDL-COMMAND-01",
-    "archetype": "entry",
-    "title": [
-      "复制私有推理服务器参考启动命令",
-      "Copy Private Inference Server Launch Command"
-    ],
-    "sections": [
-      [
-        "算法工程师准备在自有 GPU 服务器上快速拉起一个 OpenAI 兼容的 vLLM 推理服务来对接 Tars，希望在接入表单内一键复制现成的 Docker 启动命令模板，减少手敲参数出错。",
-        "An ML engineer standing up an OpenAI-compatible vLLM container on internal GPUs copies a ready-to-run Docker launch command directly from the registration form to avoid flag typos."
-      ],
-      [
-        "点击「复制 Docker / vLLM 部署命令」时，按当前填写的上游 Model ID（为空时带入默认开源模型示例）生成单行安全转义命令。例如 `docker run --rm --gpus all -p 127.0.0.1:8000:8000 vllm/vllm-openai --model ...`；写入剪贴板后按钮短暂切换为「✓ 已复制命令」。",
-        "Clicking Copy Docker / vLLM command constructs a shell-escaped docker run command using the current upstream Model ID (or a default open-weights example if blank), copies it to the clipboard, and briefly shows \"✓ Copied.\""
-      ],
-      [
-        "命令默认仅绑定 `127.0.0.1` 避免裸露公网端口，并对模型参数执行严格单引号转义防止命令注入；若浏览器拒绝剪贴板权限，提示「浏览器未允许复制」而不影响表单其余输入。复制动作不修改任何配置或发起网络请求。",
-        "Binds 127.0.0.1 by default to avoid unintentional public exposure and single-quote-escapes the model identifier against shell injection. Clipboard denial shows a non-blocking notice without altering form state."
-      ]
-    ],
-    "links": [
-      [
-        "MDL-SERVER-01",
-        "context",
-        [
-          "服务在自有机器启动后，将可访问的内网地址填回服务器推理地址字段。",
-          "Once launched on internal GPUs, enter its reachable URL into the server endpoint field."
-        ]
-      ]
-    ],
-    "sectionTitles": [
-      [
-        "用户故事",
-        "User Story"
-      ],
-      [
-        "交互与业务规则",
-        "Interaction & Business Rules"
-      ],
-      [
-        "前置校验与异常处理",
-        "Validation & Error Handling"
-      ]
-    ],
-    "sectionHeadings": [
-      [
-        "用户故事",
-        "User Story"
-      ],
-      [
-        "交互与业务规则",
-        "Interaction & Business Rules"
-      ],
-      [
-        "前置校验与异常处理",
-        "Validation & Error Handling"
-      ]
-    ]
-  },
-  {
     "id": "MDL-ALIAS-01",
     "archetype": "field",
     "title": [
@@ -42550,8 +42494,8 @@
     ],
     "sections": [
       [
-        "为连接指定便于辨认的名称，同时记录服务商或自托管推理服务（如 vLLM/Triton）实际接收的上游 Model ID，并实时同步到 cURL/SDK 调用预览中，杜绝空模型参数。",
-        "Give the connection a recognizable display name and record the upstream Model ID expected by the provider or self-hosted runtime (such as vLLM or Triton), syncing it live into the cURL/SDK preview so the model parameter is never blank."
+        "为连接指定便于辨认的名称，同时记录服务商或私有端点（如 vLLM/Triton）实际接收的上游 Model ID，并实时同步到 cURL/SDK 调用预览中，杜绝空模型参数。",
+        "Give the connection a recognizable display name and record the upstream Model ID expected by the provider or private endpoint (such as vLLM or Triton), syncing it live into the cURL/SDK preview so the model parameter is never blank."
       ],
       [
         "模型名称最多 80 个字符；上游 Model ID 必填。已收录于可信目录的模型自动带出支持能力，未知模型可手动勾选声明；编辑已有连接时稳定连接键不可更改。",
@@ -42650,8 +42594,8 @@
         "Distinguish the model developer from the provider serving this connection when reviewing data transfers."
       ],
       [
-        "商业接口要求非空服务方；不要用模型别名充当服务方。私有服务器的登记则从部署形态与框架形成来源说明。",
-        "Require a nonblank provider for a commercial API; do not use its model alias as provider. Private deployments identify the hosting context and runtime separately."
+        "商业接口要求非空服务方；不要用模型别名充当服务方。私有端点按内网地址和推理框架识别服务来源。",
+        "Require a nonblank provider for a commercial API; do not use its model alias as provider. For a private endpoint, check the network address and inference runtime."
       ],
       [
         "将服务商和具体端点区域一同登记，同一服务方的不同区域端点保留独立身份。",
@@ -42673,8 +42617,8 @@
     "id": "MDL-REGION-01",
     "archetype": "field",
     "title": [
-      "登记端点部署区域（含 On-Prem VPC）",
-      "Record the endpoint deployment region (including On-Prem VPC)"
+      "登记端点服务区域（含 On-Prem VPC）",
+      "Record the endpoint service region (including On-Prem VPC)"
     ],
     "sections": [
       [
@@ -42870,8 +42814,8 @@
     ],
     "sections": [
       [
-        "将客户自托管推理服务（vLLM、Triton、SGLang 等）接入工作空间，支持内网自签 CA 证书与并发/QPS 限流配置，无需复制模型权重或新购算力。",
-        "Connect a self-hosted inference service (vLLM, Triton, SGLang, etc.) with optional private CA certificates and concurrency/QPS throttling without copying weights or provisioning compute."
+        "将客户私有端点（vLLM、Triton、SGLang 等）接入工作空间，支持内网自签 CA 证书与并发/QPS 限流配置，无需复制模型权重或新购算力。",
+        "Connect a private inference endpoint (vLLM, Triton, SGLang, etc.) with optional private CA certificates and concurrency/QPS throttling without copying weights or provisioning compute."
       ],
       [
         "接受完整 HTTP 或 HTTPS 地址，禁止内嵌凭证、查询或片段；严格内网部署只接受组织允许的内网端点。填写自定义 CA 证书时校验 PEM 头部格式。",
@@ -42902,15 +42846,15 @@
     ],
     "sections": [
       [
-        "区分提供端点的推理框架，便于维护人员核对部署能力与协议配置。",
-        "Identify the inference runtime so maintainers can check deployment capabilities against protocol settings."
+        "区分提供端点的推理框架，便于维护人员核对端点支持的调用协议。",
+        "Identify the inference runtime so maintainers can check which protocols the endpoint accepts."
       ],
       [
         "从可选框架或自定义 HTTP 服务中选择；切换意味着先前探测不再有效，并不自动在客户服务器安装软件。",
         "Choose a supported runtime or custom HTTP. A change invalidates the previous check and does not install software on a customer server."
       ],
       [
-        "保存部署框架名称，配合服务器地址解释运行环境；实际请求仍以验证通过的协议配置为准。",
+        "保存推理框架名称，配合服务器地址解释运行环境；实际请求仍以验证通过的协议配置为准。",
         "Store the runtime name alongside the server address. Construct actual requests using the validated protocol configuration."
       ]
     ],
@@ -42970,8 +42914,8 @@
         "Provide application credentials if the customer’s internal service requires them. Leave empty if no such credential is needed."
       ],
       [
-        "遮蔽输入，不放入启动命令或协议草稿。由服务端验证是否满足该部署实际鉴权要求，而非强制所有私有服务共用一把密钥。",
-        "Mask input and exclude it from launch commands and drafts. Validate against the actual deployment policy instead of requiring one common secret for all private services."
+        "掩码显示内网凭据，调用示例和草稿均不含密钥。是否必填取决于端点的鉴权策略。",
+        "Mask private credentials and exclude them from request examples and drafts. The endpoint policy determines whether a key is required."
       ],
       [
         "将内网端点与可空的密钥库引用关联；切换接入形态不把内网凭据转发给商业服务方。",
@@ -43102,7 +43046,7 @@
         "When a team wants to call OpenAI, Anthropic, Google Gemini, Deepgram, Alibaba Cloud, or a custom OpenAI-compatible gateway, a workspace Owner registers it using the organization’s own API key (BYOK), settling inference billing directly with the provider."
       ],
       [
-        "选择「API 服务接入」后，依次填写服务提供方、模型名称、上游 Model ID、HTTPS API Endpoint、API Key 或密钥库引用、部署区域及适用行业；标准服务商自动匹配接口协议与已知能力，自定义服务商可手选接口协议（OpenAI 兼容 / Tars 标准协议等）并勾选支持任务。表单同时提供并发 QPS、超时秒数、外发数据边界开关与 cURL 请求预览。",
+        "选择「API 服务接入」后，依次填写服务提供方、模型名称、上游 Model ID、HTTPS API Endpoint、API Key 或密钥库引用、服务区域及适用行业；标准服务商自动匹配接口协议与已知能力，自定义服务商可手选接口协议（OpenAI 兼容 / Tars 标准协议等）并勾选支持任务。表单同时提供并发 QPS、超时秒数、外发数据边界开关与 cURL 请求预览。",
         "Selecting API Service displays fields for Provider, Model Name, Upstream Model ID, HTTPS Endpoint URL, API Key or vault reference, Deploy Region, and Industry. Known providers auto-fill protocol and catalog capabilities; custom providers let the Owner choose a supported wire protocol and declare tasks, alongside QPS, timeout, egress restriction toggle, and cURL preview."
       ],
       [
@@ -43173,17 +43117,17 @@
     "id": "MDL-INTAKE-02",
     "archetype": "entry",
     "title": [
-      "接入组织自有推理服务器（内网私有端点）",
-      "Connect Organization-Hosted Inference Server"
+      "接入已有私有推理端点",
+      "Connect an existing private inference endpoint"
     ],
     "sections": [
       [
-        "对数据隐私有严格不出域要求的客户，或已在自有 GPU 集群上通过 vLLM、NVIDIA Triton、SGLang、TensorRT-LLM、ONNX Runtime 或 Ollama 部署了微调模型的团队；需要将该内网推理端点接入 Tars 统一调度（Tars 不提供外部托管算力 租用）。",
-        "Organizations with strict data residency requirements—or teams already serving fine-tuned weights on their own GPUs via vLLM, NVIDIA Triton, SGLang, TensorRT-LLM, ONNX Runtime, or Ollama—connect their existing private server into Tars (hosted compute rental is not offered)."
+        "医疗影像只能留在客户内网。空间负责人登记院内已有的推理地址，供获准的预标注任务引用。",
+        "Medical images must stay on the hospital network. The workspace Owner registers its existing inference URL for authorized pre-labeling jobs."
       ],
       [
-        "切换至「部署服务器接入」后，填写模型名称、上游 Model ID、内网 HTTP/HTTPS 推理地址、推理框架、健康检查路径、可选内网鉴权密钥、并发/QPS 限流、超时秒数、最大批大小及可选自定义 PEM CA 证书；并可一键复制标准 Docker/vLLM 启动参考命令与带 `--cacert` 的 cURL 调用示例。驻留区域自动锁定为 `On-Prem VPC`。",
-        "Switching to Deployment Server exposes Model Name, Upstream Model ID, internal HTTP/HTTPS endpoint URL, runtime framework, health-check path, optional private key/vault ref, QPS limit, timeout, max batch size, and optional PEM custom CA certificate, plus copyable Docker/vLLM launch and cURL snippets. Residency locks automatically to On-Prem VPC."
+        "选择「私有端点接入」，填写模型名称、上游 Model ID、内网地址、推理框架、健康检查路径、限流、超时和批大小。按需提供密钥和 PEM 证书，核对 cURL 调用预览。服务区域固定为 On-Prem VPC。",
+        "Choose Private endpoint and enter a name, upstream Model ID, internal URL, runtime, health path, rate limit, timeout and batch size. Supply a key and PEM certificate if needed and check the cURL preview. The region is On-Prem VPC."
       ],
       [
         "推理地址须为合法 `http://` 或 `https://` URL，禁止包含内嵌账密、查询参数或非法空白；QPS、超时与最大批大小须为正整数；若填写自定义 CA 证书，必须包含标准 `-----BEGIN CERTIFICATE-----` PEM 结构。仅工作空间 Owner 可接入或修改私有端点。",
@@ -44621,21 +44565,21 @@
     "id": "MDL-LICENSE-01",
     "archetype": "metric",
     "title": [
-      "自建与私有模型权重授权协议说明",
-      "Self-Hosted Model Weights License Declaration"
+      "核对私有端点的模型许可",
+      "Private Endpoint Model License Declaration"
     ],
     "sections": [
       [
-        "企业法务在批准把某个开源微调模型用于商业生产数据标定前，需要核查该权重本身是 Apache-2.0、MIT、AGPL 还是非商业研究许可，避免把禁止商用的模型权重带进企业交付产线。",
-        "Before approving an open-weights private server for commercial production pipelines, legal reviewers inspect whether the weights carry Apache-2.0, MIT, AGPL, or non-commercial licensing."
+        "使用私有端点做商业标注前，项目负责人要核对当前模型版本的许可是否覆盖本次用途。",
+        "Before using a private endpoint for commercial annotation, the project owner checks whether the model version is licensed for that use."
       ],
       [
-        "对私有推理服务器与本地权重模式（非外部商业 API）在规格页展示「授权协议」行，如实呈现当前权重修订登记的许可名称；未填写时显示 `—`（由部署方确认），不擅自推定允许商用、再分发或二次训练。",
-        "Shown for private inference servers, displaying the registered weight license or \"—\" (\"Confirmed by deployer\") when unspecified—never assuming commercial or redistribution rights."
+        "在私有端点的规格页查看「授权协议」。未登记许可时，向端点提供方确认，不能据此认定可商用、分发或再训练。商业 API 在同一位置显示调用协议。",
+        "Check License on the private endpoint’s Specs tab. If no license is recorded, ask the provider before commercial use, redistribution or retraining. Commercial APIs show the API protocol here."
       ],
       [
-        "权重模型许可与工作空间私有化软件 License 独立记录、互不混淆；更换上游权重或升级模型修订时须同步复核新权重许可，历史运行快照永久保留当时的许可声明。",
-        "Tracked independently from workspace software licenses. Updating weights requires re-verifying license terms while historical run snapshots keep their original declaration."
+        "工作空间的软件授权与模型许可分开记录。端点切换模型版本时，重新核对许可，保留原运行记录。",
+        "Track workspace software entitlements separately. Recheck the license when the endpoint changes model versions and retain earlier run records."
       ]
     ],
     "links": [
@@ -44643,8 +44587,8 @@
         "MOD-DETAIL-02",
         "source",
         [
-          "在私有部署模型的规格详情页替代外部 API 协议行展示权重许可。",
-          "Replaces the API Protocol row on Specs for self-hosted/private model endpoints."
+          "私有端点显示模型许可，商业 API 显示调用协议。",
+          "Replaces the API Protocol row on Specs for private endpoints."
         ]
       ]
     ],
@@ -44690,7 +44634,7 @@
         "A compliance reviewer approving a model for sensitive datasets must know unambiguously whether requests stay inside the customer’s private VPC, leave to a public cloud API, or contain conflicting residency metadata."
       ],
       [
-        "系统结合端点实际网段（私有地址/内网域名 vs. 公网域名）与登记部署区域自动判定三态驻留标签：「内网端点」（内网地址且区域为 On-Prem VPC）、「外部 API 端点」（公网地址且区域为云区域）、「驻留信息待核对」（两者冲突或信息不完整）。",
+        "系统结合端点实际网段（私有地址/内网域名 vs. 公网域名）与登记服务区域自动判定三态驻留标签：「内网端点」（内网地址且区域为 On-Prem VPC）、「外部 API 端点」（公网地址且区域为云区域）、「驻留信息待核对」（两者冲突或信息不完整）。",
         "Automatically derives a three-state residency classification from endpoint network scope and declared region: Private endpoint (internal address + On-Prem VPC), External API endpoint (public address + cloud region), or Check residency details (conflicting or incomplete metadata)."
       ],
       [
@@ -44758,8 +44702,8 @@
         "Enterprise internal inference gateways frequently use private PKI certificates. An infrastructure engineer supplies the organization’s PEM CA certificate so Tars verifies TLS securely without disabling certificate checks."
       ],
       [
-        "在「部署服务器接入」表单提供可选多行 PEM 证书输入框，支持粘贴标准 X.509 CA 证书链。填写有效证书后，底部的 cURL 调用预览会自动追加 `--cacert /etc/tars/certs/custom-ca.pem` 示例参数，且后端探活与推理客户端均使用该证书锚点建立 TLS 连接。",
-        "Deployment Server registration provides an optional multiline PEM textarea for X.509 CA certificates. Providing a valid cert automatically adds --cacert to the cURL preview and instructs backend probes and inference workers to trust that CA anchor."
+        "在「私有端点接入」表单提供可选多行 PEM 证书输入框，支持粘贴标准 X.509 CA 证书链。填写有效证书后，底部的 cURL 调用预览会自动追加 `--cacert /etc/tars/certs/custom-ca.pem` 示例参数，且后端探活与推理客户端均使用该证书锚点建立 TLS 连接。",
+        "Private endpoint registration provides an optional multiline PEM textarea for X.509 CA certificates. Providing a valid cert automatically adds --cacert to the cURL preview and instructs backend probes and inference workers to trust that CA anchor."
       ],
       [
         "字段可留空（表示使用系统默认公共信任根）；若非空，前后端严格校验必须包含标准 `-----BEGIN CERTIFICATE-----` 与 `-----END CERTIFICATE-----` 块且为合法 X.509 格式，禁止在其中混入私钥（`PRIVATE KEY`）并在格式非法时阻断测试与保存。",
@@ -46319,8 +46263,8 @@
         "INF-SERVICE-01",
         "opens",
         [
-          "先选推理服务；这个入口不会打开数据库或创建 GPU。",
-          "Choose the inference service first. This action opens neither a database connection nor a GPU deployment."
+          "选择已有推理服务并核对地址。",
+          "Choose an existing inference service and check its URL."
         ]
       ]
     ]
@@ -46370,7 +46314,7 @@
     "archetype": "field",
     "title": [
       "指定已有模型的推理地址",
-      "Identify the deployed inference endpoint"
+      "Identify the existing inference endpoint"
     ],
     "sections": [
       [
@@ -50268,8 +50212,8 @@
         "Workspace managers can open model onboarding from the handoff dialog. They must still select the connection route and supply the service details."
       ],
       [
-        "没有管理权时入口禁用。没有模型训练、权重上传或自动发布的回执，不得把打开表单记作新模型已可调用。",
-        "The action is disabled without management rights. Opening the form provides no training, weight-upload or publication receipt and does not register a callable model."
+        "没有管理权时入口禁用。打开表单不会登记端点；保存后还需核对连接检查结果，才能判断是否可调用。",
+        "The entry is disabled without management rights. Opening the form does not register an endpoint. After saving, check the connection result before using it."
       ]
     ],
     "links": [

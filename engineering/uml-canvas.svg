@@ -201,10 +201,10 @@
 <text x="14" y="140" font-size="11.5" fill="#1e293b"><title>自有、客户副本、外部引用、临时文件分别计量。</title>DAT · kind <tspan fill="#64748b">— 自有、客户副本、外部引用、临时文件分别计量。</tspan></text>
 </g></g>
 <g id="MODEL" class="node" transform="translate(18 2232)"><rect width="440" height="210" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#7c3aed"/><g clip-path="url(#clip-uml-MODEL)"><text x="14" y="29" font-size="14.5" font-weight="700" fill="#0f172a">MODEL · 模型服务与修订</text><text x="426" y="28" font-size="10.5" font-weight="650" text-anchor="end" fill="#7c3aed">T1 · 域 C</text>
-<text x="14" y="52" font-size="11.5" fill="#1e293b"><title>服务或部署身份与模型显示名分开。</title>PK · serviceId + revision <tspan fill="#64748b">— 服务或部署身份与模型显示名分…</tspan></text>
+<text x="14" y="52" font-size="11.5" fill="#1e293b"><title>连接标识与模型显示名分开。</title>PK · serviceId + revision <tspan fill="#64748b">— 连接标识与模型显示名分开。</tspan></text>
 <text x="14" y="74" font-size="11.5" fill="#1e293b"><title>运行固定使用的修订；停用限制新任务。</title>REV/STATE · revision <tspan fill="#64748b">— 运行固定使用的修订；停用限制新任务…</tspan></text>
 <text x="14" y="96" font-size="11.5" fill="#1e293b"><title>于模型配置选择与任务匹配的服务。</title>DAT · taskType <tspan fill="#64748b">— 于模型配置选择与任务匹配的服务。</tspan></text>
-<text x="14" y="118" font-size="11.5" fill="#1e293b"><title>Hub 仓库和推理部署不是同一对象。</title>DAT · deployment <tspan fill="#64748b">— Hub 仓库和推理部署不是同一对象。</tspan></text>
+<text x="14" y="118" font-size="11.5" fill="#1e293b"><title>记录商业 API 或已有私有端点的连接标识。Hub 仓库地址不能代替推理地址。</title>DAT · endpointRef <tspan fill="#64748b">— 记录商业 API 或已有私有端点的连接标…</tspan></text>
 <text x="14" y="140" font-size="11.5" fill="#1e293b"><title>生产网关、鉴权和部署协议未验证；不记录密钥。</title>DAT · endpoint <tspan fill="#64748b">— 生产网关、鉴权和部署协议未验证；不记录密…</tspan></text>
 <a id="R-17" href="#PRED"><text x="14" y="166" font-size="11.5" fill="#7c3aed"><title>为预标注任务提供推理</title>R-17 · 1:0..N → PRED (为预标注任务提供推理)</text></a>
 </g></g>

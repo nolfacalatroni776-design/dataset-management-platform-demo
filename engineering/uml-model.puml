@@ -203,7 +203,7 @@ class MODEL {
   +serviceId___revision
   +revision
   +taskType
-  +deployment
+  +endpointRef
   +endpoint
 }
 MODEL "1" --> "0..N" PRED : 为预标注任务提供推理

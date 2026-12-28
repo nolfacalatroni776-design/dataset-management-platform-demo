@@ -121,8 +121,8 @@
           "en": "COCO 80"
         },
         "suitable_for": {
-          "zh": "只识别固定类别，需自行部署权重。",
-          "en": "Fixed labels. Deploy weights locally."
+          "zh": "只识别固定的 COCO 类别。",
+          "en": "Fixed COCO classes."
         }
       },
       "tasks": [
@@ -239,8 +239,8 @@
           "en": "COCO 80"
         },
         "suitable_for": {
-          "zh": "只识别固定类别，需自行部署权重。",
-          "en": "Fixed labels. Deploy weights locally."
+          "zh": "只识别固定的 COCO 类别。",
+          "en": "Fixed COCO classes."
         }
       },
       "tasks": [

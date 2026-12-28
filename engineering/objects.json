@@ -1703,7 +1703,7 @@
     ],
     "boundary": "治理授权",
     "identity": "用服务或部署编号加修订定位可调用配置。例如两个端点都叫 YOLOv8 时仍是不同服务；任务需保存具体连接及版本。",
-    "plainDefinition": "模型服务告诉任务实际调用哪个部署。例如两个服务都显示 YOLOv8，任务仍能区分自己调用的是哪个端点和版本。",
+    "plainDefinition": "模型连接记录任务调用的端点及修订。例如两个服务都显示 YOLOv8，任务仍能区分自己调用的是哪个端点和版本。",
     "crossCutting": false,
     "fieldCount": 5,
     "opCount": 1,
@@ -1714,7 +1714,7 @@
         "name": "serviceId + revision",
         "group": "PK",
         "type": "复合标识（服务 ID × 修订）",
-        "constraint": "服务或部署身份与模型显示名分开。"
+        "constraint": "连接标识与模型显示名分开。"
       },
       {
         "name": "revision",
@@ -1729,10 +1729,10 @@
         "constraint": "于模型配置选择与任务匹配的服务。"
       },
       {
-        "name": "deployment",
+        "name": "endpointRef",
         "group": "DAT",
-        "type": "部署配置或引用",
-        "constraint": "Hub 仓库和推理部署不是同一对象。"
+        "type": "推理端点引用",
+        "constraint": "记录商业 API 或已有私有端点的连接标识。Hub 仓库地址不能代替推理地址。"
       },
       {
         "name": "endpoint",
