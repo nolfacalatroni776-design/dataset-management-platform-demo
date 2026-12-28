@@ -733,7 +733,16 @@
 
   .pg-page-shell, .pg-root { --background:#ffffff; --foreground:#0f172a; --card:#ffffff; --card-foreground:#0f172a; --muted:#f1f5f9; --muted-foreground:#475569; --accent:#f1f5f9; --accent-foreground:#0f172a; --border:#e2e8f0; --input:#cbd5e1; --primary:#0f172a; --primary-foreground:#ffffff; }
   .pg-page-shell .ft-pv-trigger { --accent:#2563eb; }
-  .pg-page-shell .pg-code {white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+  .pg-page-shell pre.pg-code {white-space:pre;overflow-x:auto;overflow-wrap:normal;word-break:normal;min-width:0}
+  .sample-notes {font-size:13px;line-height:1.65;padding-left:20px;margin:12px 0;color:#475569}
+  #media-record-examples .pg-grid-2 {margin-top:16px}
+  #media-record-examples pre.pg-code {margin:6px 0 8px}
+  @media(min-width:1120px) {
+    #media-record-examples .pg-grid-2, #c1 .pg-grid-2:has(#s-json) {grid-template-columns:minmax(630px, 1.6fr) minmax(0,1fr);gap:18px}
+  }
+  @media(max-width:1119px) {
+    #media-record-examples .pg-grid-2, #c1 .pg-grid-2:has(#s-json) {grid-template-columns:minmax(0,1fr)}
+  }
 </style>
 </head>
 <body>
@@ -905,11 +914,11 @@
           <button type="button" class="pg-fbtn s-btn" data-s="pref" aria-pressed="false">示例 2：对话与多候选偏好</button>
           <button type="button" class="pg-fbtn s-btn" data-s="asr" aria-pressed="false">示例 3：客服语音转写</button>
         </div>
-        <span class="pg-hint">平台内部存储记录结构 · 左侧为带注释的示例，右侧说明用途</span>
+        <span class="pg-hint">平台内部存储记录结构 · 示例下方列出字段要点，右侧说明用途</span>
       </div>
 
       <div class="pg-grid-2">
-        <pre class="pg-code" id="s-json"></pre>
+        <div><pre class="pg-code" id="s-json"></pre><div id="s-notes"></div></div>
         <div class="pg-card" id="s-exp"></div>
       </div>
 
@@ -1641,17 +1650,25 @@
     "connection_id": "road_readonly",
     "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
   }
-}</pre></div><div><strong>JSONL 清单 · 原桶直读</strong><pre class="pg-code">{"item_id":"001","left":"s3://road/cam_l/001.jpg"}</pre><p>接收方用自己的读权限，也可按需换发临时签名 URL。标准包则用 images/001.jpg。</p></div></div>
+}</pre></div><div><strong>JSONL 清单 · 原桶直读（展开显示）</strong><pre class="pg-code">{
+  "item_id": "001",
+  "left": "s3://road/cam_l/001.jpg"
+}</pre><p>接收方用自己的读权限，也可按需换发临时签名 URL。标准包则用 images/001.jpg。</p></div></div>
         <div class="pg-grid-2"><div><strong>内部记录 · 分片中的语音</strong><pre class="pg-code">{
   "item_id": "042",
   "recording": {
     "canonical_uri": "oss://voice/part-01.tar",
     "locator_kind": "tar_range",
-    "member": "042.wav", "data_offset": 512, "length": 8192,
+    "member": "042.wav",
+    "data_offset": 512,
+    "length": 8192,
     "connection_id": "voice_ro",
     "sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
   }
-}</pre></div><div><strong>打包交付 · 直接读取音频</strong><pre class="pg-code">{"item_id":"042","recording":"audio/042.wav"}</pre><p>tar_range 和 parquet_cell 都先物化或重打包；需要零拷贝时用 Tars SDK 透明流读。禁止外发 connection_id 和 locator_kind。sha256 默认省略，勾选 Checksum 才单独附列。</p></div></div>
+}</pre></div><div><strong>打包交付 · 直接读取音频</strong><pre class="pg-code">{
+  "item_id": "042",
+  "recording": "audio/042.wav"
+}</pre><p>tar_range 和 parquet_cell 都先物化或重打包；需要零拷贝时用 Tars SDK 透明流读。禁止外发 connection_id 和 locator_kind。sha256 默认省略，勾选 Checksum 才单独附列。</p></div></div>
       </div>
 
       <section class="t4427-section" id="tars4427-three-layer-arch" aria-label="行业大文件三层架构对照表">
@@ -1769,33 +1786,37 @@
   const SAMPLES = {
     vision: {
       json: `{
-  "item_id": "001",                          // 文本主键（"001" 与 "1" 是两条不同样本）
-  "front_cam": {                             // 图像字段（type: image，只存 FileRef 引用）
-    "canonical_uri": "s3://road-prod/cam_f/001.jpg", // 原件留在客户云桶（托管计 0 GB），不搬运省存储迁移费
-    "locator_kind": "standalone",            // 取件方式：standalone 散文件 / tar_range 未压缩.tar截读 / parquet_cell 行列解码
-    "connection_id": "conn_s3_road_us",      // 绑定云桶权限，预览/预标注/导出实时复核，云端撤权立刻停读
-    "sha256": "9f86d081884c..."              // 内容指纹：防同名静默覆盖，支撑去重与向量索引增量复用
+  "item_id": "001",
+  "front_cam": {
+    "canonical_uri": "s3://road-prod/cam_f/001.jpg",
+    "locator_kind": "standalone",
+    "connection_id": "conn_s3_road_us",
+    "sha256": "9f86d081884c..."
   },
-  "rear_cam": {                              // 另一路相机（type: image）
+  "rear_cam": {
     "canonical_uri": "s3://road-prod/cam_r/001.jpg",
     "locator_kind": "standalone",
     "connection_id": "conn_s3_road_us"
   },
-  "weather": "rain",                         // 业务属性（type: category）
-  "gt_boxes": {                              // 标注列（type: detections，标在 front_cam，用途：真值）
+  "weather": "rain",
+  "gt_boxes": {
     "objects": [
       { "label": "car", "bbox": [0.18, 0.42, 0.24, 0.31] },
       { "label": "pedestrian", "bbox": [0.62, 0.48, 0.08, 0.22] }
     ]
   },
-  "pred_yolo26s": {                          // 预标注新列（type: detections，标在 front_cam，run_id: run_81）
+  "pred_yolo26s": {
     "objects": [
-      { "label": "car", "bbox": [0.19, 0.41, 0.23, 0.32], "confidence": 0.94 }
+      {
+        "label": "car",
+        "bbox": [0.19, 0.41, 0.23, 0.32],
+        "confidence": 0.94
+      }
     ]
   },
-  "blur_score": 0.12                         // 离线算出的清晰度分（type: number）
-}
-// 本条在 V1.1 里的划分 split="train" 存在外层版本成员表，不混在样本字段里`,
+  "blur_score": 0.12
+}`,
+      notes: `<ul class="sample-notes"><li>主键按文本比较，"001" 和 "1" 是两条样本。V1.1 的 train 划分记录在版本成员表中。</li><li>weather 是类别属性，blur_score 是离线计算的数值清晰度分。</li><li>gt_boxes 是真值，pred_yolo26s 来自 run_81。两列都是绑定 front_cam 的 detections。</li></ul>`,
       exp: `
         <h4>双目道路样本怎么读</h4>
         <ul>
@@ -1812,24 +1833,34 @@
     pref: {
       json: `{
   "item_id": "chat_2026_088",
-  "messages": [                              // 多轮对话（type: conversation）
-    { "role": "user", "content": "帮我写一条订单超 7 天无理由退货的礼貌拒退话术" }
+  "messages": [
+    {
+      "role": "user",
+      "content": "帮我写一条订单超 7 天无理由退货的礼貌拒退话术"
+    }
   ],
-  "candidates": [                            // 多候选回答（type: candidates，至少 2 项且 ID 唯一）
-    { "candidate_id": "A", "text": "您好，订单已超过 7 天，无法退货。" },
-    { "candidate_id": "B", "text": "非常理解您的顾虑，该订单已超出 7 天无理由时限，不过我可以为您申请换货或维修方案..." }
+  "candidates": [
+    {
+      "candidate_id": "A",
+      "text": "您好，订单已超过 7 天，无法退货。"
+    },
+    {
+      "candidate_id": "B",
+      "text": "非常理解您的顾虑，该订单已超出 7 天无理由时限，不过我可以为您申请换货或维修方案..."
+    }
   ],
-  "gt_pref": {                               // 人工偏好标注（type: preference_ranking，标在 candidates）
+  "gt_pref": {
     "winner_id": "B",
     "ranking": ["B", "A"],
     "rationale": "B 语气有共情且给了替代方案"
   },
-  "judge_gpt6": {                            // 模型裁判列（A-B / B-A 正反序均判 B 胜）
+  "judge_gpt6": {
     "winner_id": "B",
     "order_consistent": true
   },
-  "pii_redacted": true                       // 是否已脱敏（type: boolean）
+  "pii_redacted": true
 }`,
+      notes: `<ul class="sample-notes"><li>messages 的字段类型是 conversation；candidates 至少含两个 ID 不重复的回答。</li><li>gt_pref 是人工 preference_ranking。模型按 A–B 和 B–A 两种顺序比较，都选 B。</li><li>pii_redacted 是布尔值，表示内容是否已脱敏。</li></ul>`,
       exp: `
         <h4>对话与多候选偏好样本怎么读</h4>
         <ul>
@@ -1842,22 +1873,43 @@
     asr: {
       json: `{
   "item_id": "call_cn_042",
-  "recording": {                             // 音频字段（type: audio，FileRef 零拷贝引用）
-    "canonical_uri": "oss://cs-audio-sh/2026/042.wav", // 原件留客户 OSS 桶（托管计 0 GB）
-    "locator_kind": "standalone",            // 散文件直读（另支持 tar_range / parquet_cell 免拆包）
-    "connection_id": "conn_oss_sh_ro",       // 绑 OSS 只读连接，撤权立刻停读
-    "sha256": "4e07408562be..."              // 内容指纹：防静默覆盖与重复转写/编码
+  "recording": {
+    "canonical_uri": "oss://cs-audio-sh/2026/042.wav",
+    "locator_kind": "standalone",
+    "connection_id": "conn_oss_sh_ro",
+    "sha256": "4e07408562be..."
   },
-  "gt_segments": [                           // 转写分段（type: segments，标在 recording，单位秒）
-    { "start_sec": 0.0, "end_sec": 2.8, "speaker": "agent", "text": "您好，请问有什么可以帮您？" },
-    { "start_sec": 3.1, "end_sec": 6.4, "speaker": "customer", "text": "我昨天买的蓝牙耳机连不上手机。" }
+  "gt_segments": [
+    {
+      "start_sec": 0.0,
+      "end_sec": 2.8,
+      "speaker": "agent",
+      "text": "您好，请问有什么可以帮您？"
+    },
+    {
+      "start_sec": 3.1,
+      "end_sec": 6.4,
+      "speaker": "customer",
+      "text": "我昨天买的蓝牙耳机连不上手机。"
+    }
   ],
-  "pred_paraformer": [                       // ASR 预标注跑出的独立分轨（type: segments）
-    { "start_sec": 0.0, "end_sec": 2.9, "speaker": "spk_0", "text": "您好请问有什么可以帮您" },
-    { "start_sec": 3.1, "end_sec": 6.5, "speaker": "spk_1", "text": "我昨天买的蓝牙耳机连不上手机" }
+  "pred_paraformer": [
+    {
+      "start_sec": 0.0,
+      "end_sec": 2.9,
+      "speaker": "spk_0",
+      "text": "您好请问有什么可以帮您"
+    },
+    {
+      "start_sec": 3.1,
+      "end_sec": 6.5,
+      "speaker": "spk_1",
+      "text": "我昨天买的蓝牙耳机连不上手机"
+    }
   ],
-  "cer_score": 0.032                         // 评估算出的字错率（type: number）
+  "cer_score": 0.032
 }`,
+      notes: `<ul class="sample-notes"><li>recording 是 audio 类型的 FileRef。OSS 只读连接撤权即停读，内容指纹可识别覆盖并避免重复转写和编码。</li><li>散文件用 standalone 直读；tar_range 和 parquet_cell 可免拆包读取。</li><li>gt_segments 与 pred_paraformer 都是绑定录音的 segments，起止时间以秒计。cer_score 是数值型字错率。</li></ul>`,
       exp: `
         <h4>语音转写 ASR 样本怎么读</h4>
         <ul>
@@ -1872,6 +1924,7 @@
   function showSample(k) {
     const s = SAMPLES[k] || SAMPLES.vision;
     document.getElementById('s-json').textContent = s.json;
+    document.getElementById('s-notes').innerHTML = s.notes;
     document.getElementById('s-exp').innerHTML = s.exp;
     document.querySelectorAll('.s-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === k ? 'true' : 'false'));
   }
