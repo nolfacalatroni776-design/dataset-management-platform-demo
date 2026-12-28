@@ -758,7 +758,7 @@
   <header class="pg-hero">
     <div>
       <h1>Tars 是怎么管理训练数据的？</h1>
-      <p>从一条样本长什么样开始，按实际干活的顺序，把字段类型、浏览查看、导入、预标注与统计、筛选检索、模型评估、难例整理和底层存储讲清楚。</p>
+      <p>从一条样本长什么样开始，按实际干活的顺序，把字段类型、导入、浏览查看、筛选检索、预标注与统计、模型评估、难例整理和底层存储讲清楚。</p>
     </div>
     <div class="pg-mode" role="group" aria-label="阅读方式">
       <button type="button" id="m-focus" aria-pressed="true">按章看</button>
@@ -798,36 +798,36 @@
 
         <line x1="462" y1="50" x2="496" y2="50" stroke="var(--muted-foreground, #64748b)" stroke-width="1.5" marker-end="url(#pa)"/>
 
-        <g class="pg-node" data-goto="c4">
+        <g class="pg-node" data-goto="c3">
           <rect class="n-box" x="498" y="14" width="206" height="72" rx="9" fill="var(--pg-soft-teal)" stroke="var(--pg-teal)" stroke-width="1.5"/>
-          <text x="512" y="37" font-size="12.5" font-weight="700" fill="var(--foreground, #171717)">4. 两步把数据导进来</text>
+          <text x="512" y="37" font-size="12.5" font-weight="700" fill="var(--foreground, #171717)">3. 两步把数据导进来</text>
           <text x="512" y="55" font-size="11" fill="var(--muted-foreground, #475569)">本地 / 对象存储 / 只读 SQL</text>
           <text x="512" y="72" font-size="10.5" fill="var(--muted-foreground, #64748b)">新增样本，或按 ID 补列回流</text>
         </g>
 
         <line x1="704" y1="50" x2="738" y2="50" stroke="var(--muted-foreground, #64748b)" stroke-width="1.5" marker-end="url(#pa)"/>
 
-        <g class="pg-node" data-goto="c3">
+        <g class="pg-node" data-goto="c4">
           <rect class="n-box" x="740" y="14" width="206" height="72" rx="9" fill="var(--pg-soft-blue)" stroke="var(--pg-blue)" stroke-width="1.5"/>
-          <text x="754" y="37" font-size="12.5" font-weight="700" fill="var(--foreground, #171717)">3. 三种视图看数据</text>
+          <text x="754" y="37" font-size="12.5" font-weight="700" fill="var(--foreground, #171717)">4. 三种视图看数据</text>
           <text x="754" y="55" font-size="11" fill="var(--muted-foreground, #475569)">表格扫摘要 / 画廊看图 / 详情精审</text>
           <text x="754" y="72" font-size="10.5" fill="var(--muted-foreground, #64748b)">原始 JSON 收进详情抽屉</text>
         </g>
 
         <path d="M 843 86 L 843 114" fill="none" stroke="var(--muted-foreground, #64748b)" stroke-width="1.5" marker-end="url(#pa)"/>
 
-        <g class="pg-node" data-goto="c6">
+        <g class="pg-node" data-goto="c5">
           <rect class="n-box" x="740" y="116" width="206" height="72" rx="9" fill="var(--pg-soft-teal)" stroke="var(--pg-teal)" stroke-width="1.5"/>
-          <text x="754" y="139" font-size="12.5" font-weight="700" fill="var(--foreground, #171717)">6. 筛选与找相似</text>
+          <text x="754" y="139" font-size="12.5" font-weight="700" fill="var(--foreground, #171717)">5. 筛选与找相似</text>
           <text x="754" y="157" font-size="11" fill="var(--muted-foreground, #475569)">组合条件 + 语义画布检索</text>
           <text x="754" y="174" font-size="10.5" fill="var(--muted-foreground, #64748b)">常用条件存成视图直接复用</text>
         </g>
 
         <line x1="740" y1="152" x2="706" y2="152" stroke="var(--muted-foreground, #64748b)" stroke-width="1.5" marker-end="url(#pa)"/>
 
-        <g class="pg-node" data-goto="c5">
+        <g class="pg-node" data-goto="c6">
           <rect class="n-box" x="498" y="116" width="206" height="72" rx="9" fill="var(--pg-soft-amber)" stroke="var(--pg-amber)" stroke-width="1.5"/>
-          <text x="512" y="139" font-size="12.5" font-weight="700" fill="var(--foreground, #171717)">5. 批量预标注与统计</text>
+          <text x="512" y="139" font-size="12.5" font-weight="700" fill="var(--foreground, #171717)">6. 批量预标注与统计</text>
           <text x="512" y="157" font-size="11" fill="var(--muted-foreground, #475569)">先试跑 1–3 条，再异步全量跑</text>
           <text x="512" y="174" font-size="10.5" fill="var(--muted-foreground, #64748b)">点统计分布柱子直接看样本</text>
         </g>
@@ -868,10 +868,10 @@
   <nav class="pg-nav" role="tablist" aria-label="章节切换">
     <button type="button" class="pg-tab" role="tab" data-goto="c1" aria-selected="true"><span class="pg-tab-n">1</span>一条数据结构</button>
     <button type="button" class="pg-tab" role="tab" data-goto="c2" aria-selected="false"><span class="pg-tab-n">2</span>34 种字段</button>
-    <button type="button" class="pg-tab" role="tab" data-goto="c3" aria-selected="false"><span class="pg-tab-n">3</span>怎么看数据</button>
-    <button type="button" class="pg-tab" role="tab" data-goto="c4" aria-selected="false"><span class="pg-tab-n">4</span>怎么导入</button>
-    <button type="button" class="pg-tab" role="tab" data-goto="c5" aria-selected="false"><span class="pg-tab-n">5</span>预标注与统计</button>
-    <button type="button" class="pg-tab" role="tab" data-goto="c6" aria-selected="false"><span class="pg-tab-n">6</span>筛选与找相似</button>
+    <button type="button" class="pg-tab" role="tab" data-goto="c3" aria-selected="false"><span class="pg-tab-n">3</span>怎么导入</button>
+    <button type="button" class="pg-tab" role="tab" data-goto="c4" aria-selected="false"><span class="pg-tab-n">4</span>怎么看数据</button>
+    <button type="button" class="pg-tab" role="tab" data-goto="c5" aria-selected="false"><span class="pg-tab-n">5</span>筛选与找相似</button>
+    <button type="button" class="pg-tab" role="tab" data-goto="c6" aria-selected="false"><span class="pg-tab-n">6</span>预标注与统计</button>
     <button type="button" class="pg-tab" role="tab" data-goto="c7" aria-selected="false"><span class="pg-tab-n">7</span>模型评估</button>
     <button type="button" class="pg-tab" role="tab" data-goto="c8" aria-selected="false"><span class="pg-tab-n">8</span>难例挖掘</button>
     <button type="button" class="pg-tab" role="tab" data-goto="c9" aria-selected="false"><span class="pg-tab-n">9</span>底层存储</button>
@@ -1053,59 +1053,7 @@
 
     <!-- 3 -->
     <section class="pg-chapter is-hidden" id="c3">
-      <h2 class="pg-ch-title">3. 不同数据在页面上怎么看（表格 / 画廊 / 详情）</h2>
-      <aside class="pg-story" aria-label="典型业务场景">
-        <header><span>道路感知数据负责人</span>典型业务场景 · 夜里多出来的行人框</header>
-        <p><b>疑点</b>路测回放里，车经过护栏时频繁报出行人。要查清是误检，还是把别的相机的框叠到了前视图上。</p>
-        <p><b>怎么查</b>在表格扫标注摘要列，找出行人框突然增多的帧。切到画廊，对照前视与右前视的叠框，再打开详情抽屉，核对原始 JSON 里的目标列和归一化坐标。</p>
-        <p><b>结果</b>框确实落在反光条上的帧交给算法组复查；相机绑定错误的帧单独退回修正，避免算进误检率。</p>
-      </aside>
-      <p class="pg-lead">
-        团队平时看数据主要有三种动作：快速扫一遍字段有没有缺、成批看图片和叠框效果、点进单条样本仔细核对。Tars 对应提供表格、画廊、详情三种视图，各干各的活，不把原始 JSON 堆进单元格，也不在缺数据时硬画假界面。
-      </p>
-
-      <div class="pg-grid-3">
-        <div class="pg-card t-blue">
-          <h4>表格视图：横向扫一遍所有列</h4>
-          <ul>
-            <li>每一列按字段类型显示人能读懂的摘要：图片出缩略图；2D 检测出 <code>3 框 · car×2, person×1</code>；ASR 出 <code>6 段 · 2 说话人 · 首句台词</code>；偏好排序出 <code>胜者 B</code>；长文本先显 40 字，需要再展开。</li>
-            <li>单元格里不塞音视频播放器，鼠标悬停也不弹整段原始 JSON，避免扫表时界面乱跳。</li>
-            <li>媒体列先检查存储连接和权限是否有效，原件读不到时直接提示无权限或未就绪。</li>
-          </ul>
-        </div>
-
-        <div class="pg-card t-teal">
-          <h4>画廊视图：一卡一样本，成批巡检</h4>
-          <ul>
-            <li>自动布局只数当前子集 Schema 中的原始 <code>image</code> 列。排除带 <code>derived_from</code> 的图、派生运行产物、缩略缓存和 Mask 渲染图。优先按 group 和 slot 排序，没有顺序时按字段定义排列。默认显示主视图；未指定时用首列。</li>
-            <li><strong>1 列</strong>：直接看图，不显示切换按钮。</li>
-            <li><strong>2–3 列</strong>：在卡片内点胶囊切换，例如 left 和 right；其他卡片保持原视角。</li>
-            <li><strong>≥4 列</strong>：在顶栏「当前视角 / Image View」统一切换，清除单卡选择。每张卡只留一个角标，如 front_cam · 1/6，点击切下一路。</li>
-            <li><strong>list&lt;image&gt;</strong>：这是一个有序图集，卡片显示首图和右下角 1/N，详情逐张浏览。</li>
-            <li>切换视角时只叠加 <code>target_field</code> 绑定当前图的框或轮廓，标注数同步变化。缺图显示缺失状态，不拿别的视角补位。</li>
-            <li>选音频列时显示可试听的波形条；选对话列时取前两轮正文；其他普通标量或 JSON 统一走简洁摘要卡片。</li>
-            <li>运行产出的派生分数列不会自动抢占画廊主图位置。</li>
-          </ul>
-        </div>
-
-        <div class="pg-card t-purple">
-          <h4>详情查看器：统一全宽深审</h4>
-          <ul>
-            <li>所有模态共用一套全宽详情视图，顶部支持键盘和按钮直接切上一条、下一条。</li>
-            <li>打开哪类样本，中间画布就自动切换成对应的专业查看器：2D 图像支持缩放和真值/预测图层开关；ASR 展示全宽音频波形并默认展开全部切分段，点哪句播哪句；多候选偏好并排展示各候选与裁判理由；视频支持时间轴片段与逐帧 <code>track_id</code> 回放；2/3 期专业模态展示真实绑定的 3D 点云、具身时间轴或医学切片。</li>
-            <li>想核对底层原始 JSON，在右侧详情栏点一下即可查看或复制。</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="pg-note">
-        <strong>把两种「空」严格分开：</strong>字段值是 <code>null</code> 或缺列，代表<strong>「还没标过 / 缺标注」</strong>；字段值是 <code>{"objects": []}</code>，代表<strong>「人工确认这张图里确实没有目标（空真值）」</strong>。如果模型在空真值图上画了框，评估时会如实记成误检（FP）。
-      </div>
-    </section>
-
-    <!-- 4 -->
-    <section class="pg-chapter is-hidden" id="c4">
-      <h2 class="pg-ch-title">4. 数据怎么导进来（两步向导与三种来源）</h2>
+      <h2 class="pg-ch-title">3. 数据怎么导进来（两步向导与三种来源）</h2>
       <aside class="pg-story" aria-label="典型业务场景">
         <header><span>智驾数据工程师</span>典型业务场景 · 从原桶建库，保留两版标注</header>
         <p><b>需求</b>历史路测数据已在对象存储桶里。团队想零拷贝建库，等精标回件后再对比新旧两版行人框。</p>
@@ -1221,92 +1169,61 @@
       </section>
     </section>
 
-    <!-- 5 -->
-    <section class="pg-chapter is-hidden" id="c5">
-      <h2 class="pg-ch-title">5. 怎么跑批量预标注与看预标注统计</h2>
+    <!-- 4 -->
+    <section class="pg-chapter is-hidden" id="c4">
+      <h2 class="pg-ch-title">4. 不同数据在页面上怎么看（表格 / 画廊 / 详情）</h2>
       <aside class="pg-story" aria-label="典型业务场景">
-        <header><span>多模态后训练团队</span>典型业务场景 · 从 2 万条图文对话中挑出答非所问的样本</header>
-        <p><b>难点</b>有的回答读起来很流畅，却和图片内容对不上。团队希望按 Rubric 分开评估图文一致性和回答完整性。</p>
-        <p><b>试跑</b>先用 1–3 条已核过的对话试跑，确认每项都有数值分和理由，分数方向也正确，再提交全量异步任务。</p>
-        <p><b>复核</b>点击图文一致性分布里的低分柱子，下钻看原图和回答。把确实看错图的样本送去改写，评分有争议的留给人工复审。</p>
+        <header><span>道路感知数据负责人</span>典型业务场景 · 夜里多出来的行人框</header>
+        <p><b>疑点</b>路测回放里，车经过护栏时频繁报出行人。要查清是误检，还是把别的相机的框叠到了前视图上。</p>
+        <p><b>怎么查</b>在表格扫标注摘要列，找出行人框突然增多的帧。切到画廊，对照前视与右前视的叠框，再打开详情抽屉，核对原始 JSON 里的目标列和归一化坐标。</p>
+        <p><b>结果</b>框确实落在反光条上的帧交给算法组复查；相机绑定错误的帧单独退回修正，避免算进误检率。</p>
       </aside>
       <p class="pg-lead">
-        点开数据集里的「批量预标注」，看到的首先是<strong>历史运行记录列表</strong>，方便随时回看过去跑过哪些模型、效果怎样。要跑新任务时点「新建任务」，先拿 1–3 条样本试跑看一眼结果，满意再提交全量异步执行。质量打分和 LLM 裁判也合并在这里，按当前数据集类型自动默认最常用的任务。
+        团队平时看数据主要有三种动作：快速扫一遍字段有没有缺、成批看图片和叠框效果、点进单条样本仔细核对。Tars 对应提供表格、画廊、详情三种视图，各干各的活，不把原始 JSON 堆进单元格，也不在缺数据时硬画假界面。
       </p>
 
-      <div class="pg-svg-wrap" style="margin-bottom:12px;">
-        <svg class="pg-svg" viewBox="0 0 920 112" role="img" aria-label="预标注与统计流程">
-          <defs>
-            <marker id="pa3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 1 1 L 9 5 L 1 9 z" fill="currentColor" opacity="0.55"/>
-            </marker>
-          </defs>
-          <rect x="6" y="12" width="166" height="88" rx="8" fill="var(--pg-soft-blue)" stroke="var(--pg-blue)" stroke-width="1.4"/>
-          <text x="16" y="34" font-size="11.8" font-weight="700" fill="var(--foreground, #171717)">1. 选任务与模型</text>
-          <text x="16" y="53" font-size="10.5" fill="var(--muted-foreground, #475569)">选任务、目标列与模型</text>
-          <text x="16" y="69" font-size="10.5" fill="var(--muted-foreground, #475569)">配置本体词表映射</text>
-          <text x="16" y="85" font-size="10.5" fill="var(--muted-foreground, #475569)">指定结果写入的新列名</text>
+      <div class="pg-grid-3">
+        <div class="pg-card t-blue">
+          <h4>表格视图：横向扫一遍所有列</h4>
+          <ul>
+            <li>每一列按字段类型显示人能读懂的摘要：图片出缩略图；2D 检测出 <code>3 框 · car×2, person×1</code>；ASR 出 <code>6 段 · 2 说话人 · 首句台词</code>；偏好排序出 <code>胜者 B</code>；长文本先显 40 字，需要再展开。</li>
+            <li>单元格里不塞音视频播放器，鼠标悬停也不弹整段原始 JSON，避免扫表时界面乱跳。</li>
+            <li>媒体列先检查存储连接和权限是否有效，原件读不到时直接提示无权限或未就绪。</li>
+          </ul>
+        </div>
 
-          <line x1="172" y1="56" x2="194" y2="56" stroke="var(--muted-foreground, #64748b)" stroke-width="1.4" marker-end="url(#pa3)"/>
+        <div class="pg-card t-teal">
+          <h4>画廊视图：一卡一样本，成批巡检</h4>
+          <ul>
+            <li>自动布局只数当前子集 Schema 中的原始 <code>image</code> 列。排除带 <code>derived_from</code> 的图、派生运行产物、缩略缓存和 Mask 渲染图。优先按 group 和 slot 排序，没有顺序时按字段定义排列。默认显示主视图；未指定时用首列。</li>
+            <li><strong>1 列</strong>：直接看图，不显示切换按钮。</li>
+            <li><strong>2–3 列</strong>：在卡片内点胶囊切换，例如 left 和 right；其他卡片保持原视角。</li>
+            <li><strong>≥4 列</strong>：在顶栏「当前视角 / Image View」统一切换，清除单卡选择。每张卡只留一个角标，如 front_cam · 1/6，点击切下一路。</li>
+            <li><strong>list&lt;image&gt;</strong>：这是一个有序图集，卡片显示首图和右下角 1/N，详情逐张浏览。</li>
+            <li>切换视角时只叠加 <code>target_field</code> 绑定当前图的框或轮廓，标注数同步变化。缺图显示缺失状态，不拿别的视角补位。</li>
+            <li>选音频列时显示可试听的波形条；选对话列时取前两轮正文；其他普通标量或 JSON 统一走简洁摘要卡片。</li>
+            <li>运行产出的派生分数列不会自动抢占画廊主图位置。</li>
+          </ul>
+        </div>
 
-          <rect x="196" y="12" width="160" height="88" rx="8" fill="var(--pg-soft-teal)" stroke="var(--pg-teal)" stroke-width="1.4"/>
-          <text x="206" y="34" font-size="11.8" font-weight="700" fill="var(--foreground, #171717)">2. 1–3 条试跑检查</text>
-          <text x="206" y="53" font-size="10.5" fill="var(--muted-foreground, #475569)">先小样本看实际结果</text>
-          <text x="206" y="69" font-size="10.5" fill="var(--muted-foreground, #475569)">确认词表和 Prompt 无误</text>
-          <text x="206" y="85" font-size="10.5" fill="var(--muted-foreground, #475569)">再提交全量后台跑</text>
-
-          <line x1="356" y1="56" x2="378" y2="56" stroke="var(--muted-foreground, #64748b)" stroke-width="1.4" marker-end="url(#pa3)"/>
-
-          <rect x="380" y="12" width="174" height="88" rx="8" fill="var(--pg-soft-purple)" stroke="var(--pg-purple)" stroke-width="1.4"/>
-          <text x="390" y="34" font-size="11.8" font-weight="700" fill="var(--foreground, #171717)">3. 异步分片调模型</text>
-          <text x="390" y="53" font-size="10.5" fill="var(--muted-foreground, #475569)">短时预签名传媒体不搬家</text>
-          <text x="390" y="69" font-size="10.5" fill="var(--muted-foreground, #475569)">按厂商限流控速防打爆</text>
-          <text x="390" y="85" font-size="10.5" fill="var(--muted-foreground, #475569)">长音频/视频走异步轮询</text>
-
-          <line x1="554" y1="56" x2="576" y2="56" stroke="var(--muted-foreground, #64748b)" stroke-width="1.4" marker-end="url(#pa3)"/>
-
-          <rect x="578" y="12" width="166" height="88" rx="8" fill="var(--pg-soft-amber)" stroke="var(--pg-amber)" stroke-width="1.4"/>
-          <text x="588" y="34" font-size="11.8" font-weight="700" fill="var(--foreground, #171717)">4. 格式转换与容错</text>
-          <text x="588" y="53" font-size="10.5" fill="var(--muted-foreground, #475569)">统一转成对应字段类型</text>
-          <text x="588" y="69" font-size="10.5" fill="var(--muted-foreground, #475569)">大模型脏 JSON 修复与重试</text>
-          <text x="588" y="85" font-size="10.5" fill="var(--muted-foreground, #475569)">单条失败隔离，可单独重跑</text>
-
-          <line x1="744" y1="56" x2="766" y2="56" stroke="var(--muted-foreground, #64748b)" stroke-width="1.4" marker-end="url(#pa3)"/>
-
-          <rect x="768" y="12" width="146" height="88" rx="8" fill="var(--pg-soft-rose)" stroke="var(--pg-rose)" stroke-width="1.4"/>
-          <text x="778" y="34" font-size="11.8" font-weight="700" fill="var(--foreground, #171717)">5. 统计看板与下钻</text>
-          <text x="778" y="53" font-size="10.5" fill="var(--muted-foreground, #475569)">自动生成分布统计图</text>
-          <text x="778" y="69" font-size="10.5" fill="var(--muted-foreground, #475569)">点柱条直接回浏览看图</text>
-          <text x="778" y="85" font-size="10.5" fill="var(--muted-foreground, #475569)">一键发起模型评估</text>
-        </svg>
+        <div class="pg-card t-purple">
+          <h4>详情查看器：统一全宽深审</h4>
+          <ul>
+            <li>所有模态共用一套全宽详情视图，顶部支持键盘和按钮直接切上一条、下一条。</li>
+            <li>打开哪类样本，中间画布就自动切换成对应的专业查看器：2D 图像支持缩放和真值/预测图层开关；ASR 展示全宽音频波形并默认展开全部切分段，点哪句播哪句；多候选偏好并排展示各候选与裁判理由；视频支持时间轴片段与逐帧 <code>track_id</code> 回放；2/3 期专业模态展示真实绑定的 3D 点云、具身时间轴或医学切片。</li>
+            <li>想核对底层原始 JSON，在右侧详情栏点一下即可查看或复制。</li>
+          </ul>
+        </div>
       </div>
 
-      <div class="pg-grid-2">
-        <div class="pg-card">
-          <h4>支持的任务与模型结果怎么落盘</h4>
-          <ul>
-            <li><strong>常用任务</strong>：目标检测、实例分割、图像分类、图像描述、语音转写 ASR（含单句 TTS 回译核对）、文本/记录分类、命名实体识别、质量打分/裁判、多候选偏好裁判（支持正反序互换跑两次，防位置偏置）；2 期扩展视频时间段与跨帧跟踪。</li>
-            <li><strong>模型接入方式</strong>：支持客户自有商业 API（BYOK，Key 加密存库不回显）与内网自部署端点（vLLM / Ultralytics / Triton），每次建任务由用户自己选模型，不做暗箱默认。</li>
-            <li><strong>统一转成平台字段存下来</strong>：不同模型接口返回的格式千差万别（有的给像素坐标，有的给归一化坐标，大模型还可能偶发少括号）。平台模型网关先用受限 JSON 输出、坐标归一化、词表映射和最多 1 次轻量重试把结果整理干净，再统一存进第 2 章对应的字段类型列里（例如检测结果存成 <code>detections</code>，转写存成 <code>segments</code>，打分存成 <code>number</code>）。单条出错只记失败明细，整批继续跑完，事后可一键只重跑失败条。</li>
-          </ul>
-        </div>
-
-        <div class="pg-card t-amber">
-          <h4>预标注统计看什么，有什么用？</h4>
-          <p>预标注跑完后，不用逐张翻几万条数据，先在统计页摸清整批结果的健康度：</p>
-          <ul>
-            <li><strong>视觉检测/分割</strong>：看各类别占比（有没有严重偏斜）、置信度分布（低分扎堆往往说明模型吃力）、小目标和框面积分布、以及 0 框空图的比例。</li>
-            <li><strong>语音转写 ASR</strong>：看音频有效时长分布、说话人数量分布、静音空白占比和低置信词段。</li>
-            <li><strong>文本打分与偏好裁判</strong>：看分数直方图、通过率、候选胜出分布和正反序裁判的一致率。</li>
-          </ul>
-          <p><strong>统计图不只是看数字</strong>：点任意一根类别柱子、低置信度区间或「0 框样本」，都会带着筛选条件直接跳到「数据浏览」看具体样本；也能从这条运行记录直接点去跑「模型评估」。</p>
-        </div>
+      <div class="pg-note">
+        <strong>把两种「空」严格分开：</strong>字段值是 <code>null</code> 或缺列，代表<strong>「还没标过 / 缺标注」</strong>；字段值是 <code>{"objects": []}</code>，代表<strong>「人工确认这张图里确实没有目标（空真值）」</strong>。如果模型在空真值图上画了框，评估时会如实记成误检（FP）。
       </div>
     </section>
 
-    <!-- 6 -->
-    <section class="pg-chapter is-hidden" id="c6">
-      <h2 class="pg-ch-title">6. 怎么筛选数据、无标注搜内容与语义画布</h2>
+    <!-- 5 -->
+    <section class="pg-chapter is-hidden" id="c5">
+      <h2 class="pg-ch-title">5. 怎么筛选、找相似与用语义画布</h2>
       <aside class="pg-story" aria-label="典型业务场景">
         <header><span>ASR 数据工程师</span>典型业务场景 · 在 10 万条未标注通话里找退费投诉</header>
         <p><b>急单</b>客服组明早要复盘退费投诉。录音还没做预标注，客户也不一定会直接说“退费”。</p>
@@ -1418,6 +1335,89 @@
 
       <div class="pg-note">
         <strong>四个落地保障：</strong>① <strong>索引准备计划</strong>按「样本 ID + 字段 + 原件摘要 + 模型版本」算清可复用数、新增编码数和跳过数，确认再算，增量入库不重算旧图；② <strong>覆盖不全透明交代</strong>（如提示「已覆盖 80,000 / 100,000 条」并可一键补建），参考样本缺向量时不乱排；③ <strong>索引级轻量 ASR 与业务标注彻底隔离</strong>，绝不污染真值列；④ <strong>已保存视图（Saved Views）</strong>只存查询条件和列布局、不复制数据，新增样本后自动生效。
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="pg-chapter is-hidden" id="c6">
+      <h2 class="pg-ch-title">6. 怎么跑批量预标注与看预标注统计</h2>
+      <aside class="pg-story" aria-label="典型业务场景">
+        <header><span>多模态后训练团队</span>典型业务场景 · 从 2 万条图文对话中挑出答非所问的样本</header>
+        <p><b>难点</b>有的回答读起来很流畅，却和图片内容对不上。团队希望按 Rubric 分开评估图文一致性和回答完整性。</p>
+        <p><b>试跑</b>先用 1–3 条已核过的对话试跑，确认每项都有数值分和理由，分数方向也正确，再提交全量异步任务。</p>
+        <p><b>复核</b>点击图文一致性分布里的低分柱子，下钻看原图和回答。把确实看错图的样本送去改写，评分有争议的留给人工复审。</p>
+      </aside>
+      <p class="pg-lead">
+        点开数据集里的「批量预标注」，看到的首先是<strong>历史运行记录列表</strong>，方便随时回看过去跑过哪些模型、效果怎样。要跑新任务时点「新建任务」，先拿 1–3 条样本试跑看一眼结果，满意再提交全量异步执行。质量打分和 LLM 裁判也合并在这里，按当前数据集类型自动默认最常用的任务。
+      </p>
+
+      <div class="pg-svg-wrap" style="margin-bottom:12px;">
+        <svg class="pg-svg" viewBox="0 0 920 112" role="img" aria-label="预标注与统计流程">
+          <defs>
+            <marker id="pa3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="currentColor" opacity="0.55"/>
+            </marker>
+          </defs>
+          <rect x="6" y="12" width="166" height="88" rx="8" fill="var(--pg-soft-blue)" stroke="var(--pg-blue)" stroke-width="1.4"/>
+          <text x="16" y="34" font-size="11.8" font-weight="700" fill="var(--foreground, #171717)">1. 选任务与模型</text>
+          <text x="16" y="53" font-size="10.5" fill="var(--muted-foreground, #475569)">选任务、目标列与模型</text>
+          <text x="16" y="69" font-size="10.5" fill="var(--muted-foreground, #475569)">配置本体词表映射</text>
+          <text x="16" y="85" font-size="10.5" fill="var(--muted-foreground, #475569)">指定结果写入的新列名</text>
+
+          <line x1="172" y1="56" x2="194" y2="56" stroke="var(--muted-foreground, #64748b)" stroke-width="1.4" marker-end="url(#pa3)"/>
+
+          <rect x="196" y="12" width="160" height="88" rx="8" fill="var(--pg-soft-teal)" stroke="var(--pg-teal)" stroke-width="1.4"/>
+          <text x="206" y="34" font-size="11.8" font-weight="700" fill="var(--foreground, #171717)">2. 1–3 条试跑检查</text>
+          <text x="206" y="53" font-size="10.5" fill="var(--muted-foreground, #475569)">先小样本看实际结果</text>
+          <text x="206" y="69" font-size="10.5" fill="var(--muted-foreground, #475569)">确认词表和 Prompt 无误</text>
+          <text x="206" y="85" font-size="10.5" fill="var(--muted-foreground, #475569)">再提交全量后台跑</text>
+
+          <line x1="356" y1="56" x2="378" y2="56" stroke="var(--muted-foreground, #64748b)" stroke-width="1.4" marker-end="url(#pa3)"/>
+
+          <rect x="380" y="12" width="174" height="88" rx="8" fill="var(--pg-soft-purple)" stroke="var(--pg-purple)" stroke-width="1.4"/>
+          <text x="390" y="34" font-size="11.8" font-weight="700" fill="var(--foreground, #171717)">3. 异步分片调模型</text>
+          <text x="390" y="53" font-size="10.5" fill="var(--muted-foreground, #475569)">短时预签名传媒体不搬家</text>
+          <text x="390" y="69" font-size="10.5" fill="var(--muted-foreground, #475569)">按厂商限流控速防打爆</text>
+          <text x="390" y="85" font-size="10.5" fill="var(--muted-foreground, #475569)">长音频/视频走异步轮询</text>
+
+          <line x1="554" y1="56" x2="576" y2="56" stroke="var(--muted-foreground, #64748b)" stroke-width="1.4" marker-end="url(#pa3)"/>
+
+          <rect x="578" y="12" width="166" height="88" rx="8" fill="var(--pg-soft-amber)" stroke="var(--pg-amber)" stroke-width="1.4"/>
+          <text x="588" y="34" font-size="11.8" font-weight="700" fill="var(--foreground, #171717)">4. 格式转换与容错</text>
+          <text x="588" y="53" font-size="10.5" fill="var(--muted-foreground, #475569)">统一转成对应字段类型</text>
+          <text x="588" y="69" font-size="10.5" fill="var(--muted-foreground, #475569)">大模型脏 JSON 修复与重试</text>
+          <text x="588" y="85" font-size="10.5" fill="var(--muted-foreground, #475569)">单条失败隔离，可单独重跑</text>
+
+          <line x1="744" y1="56" x2="766" y2="56" stroke="var(--muted-foreground, #64748b)" stroke-width="1.4" marker-end="url(#pa3)"/>
+
+          <rect x="768" y="12" width="146" height="88" rx="8" fill="var(--pg-soft-rose)" stroke="var(--pg-rose)" stroke-width="1.4"/>
+          <text x="778" y="34" font-size="11.8" font-weight="700" fill="var(--foreground, #171717)">5. 统计看板与下钻</text>
+          <text x="778" y="53" font-size="10.5" fill="var(--muted-foreground, #475569)">自动生成分布统计图</text>
+          <text x="778" y="69" font-size="10.5" fill="var(--muted-foreground, #475569)">点柱条直接回浏览看图</text>
+          <text x="778" y="85" font-size="10.5" fill="var(--muted-foreground, #475569)">一键发起模型评估</text>
+        </svg>
+      </div>
+
+      <div class="pg-grid-2">
+        <div class="pg-card">
+          <h4>支持的任务与模型结果怎么落盘</h4>
+          <ul>
+            <li><strong>常用任务</strong>：目标检测、实例分割、图像分类、图像描述、语音转写 ASR（含单句 TTS 回译核对）、文本/记录分类、命名实体识别、质量打分/裁判、多候选偏好裁判（支持正反序互换跑两次，防位置偏置）；2 期扩展视频时间段与跨帧跟踪。</li>
+            <li><strong>模型接入方式</strong>：支持客户自有商业 API（BYOK，Key 加密存库不回显）与内网自部署端点（vLLM / Ultralytics / Triton），每次建任务由用户自己选模型，不做暗箱默认。</li>
+            <li><strong>统一转成平台字段存下来</strong>：不同模型接口返回的格式千差万别（有的给像素坐标，有的给归一化坐标，大模型还可能偶发少括号）。平台模型网关先用受限 JSON 输出、坐标归一化、词表映射和最多 1 次轻量重试把结果整理干净，再统一存进第 2 章对应的字段类型列里（例如检测结果存成 <code>detections</code>，转写存成 <code>segments</code>，打分存成 <code>number</code>）。单条出错只记失败明细，整批继续跑完，事后可一键只重跑失败条。</li>
+          </ul>
+        </div>
+
+        <div class="pg-card t-amber">
+          <h4>预标注统计看什么，有什么用？</h4>
+          <p>预标注跑完后，不用逐张翻几万条数据，先在统计页摸清整批结果的健康度：</p>
+          <ul>
+            <li><strong>视觉检测/分割</strong>：看各类别占比（有没有严重偏斜）、置信度分布（低分扎堆往往说明模型吃力）、小目标和框面积分布、以及 0 框空图的比例。</li>
+            <li><strong>语音转写 ASR</strong>：看音频有效时长分布、说话人数量分布、静音空白占比和低置信词段。</li>
+            <li><strong>文本打分与偏好裁判</strong>：看分数直方图、通过率、候选胜出分布和正反序裁判的一致率。</li>
+          </ul>
+          <p><strong>统计图不只是看数字</strong>：点任意一根类别柱子、低置信度区间或「0 框样本」，都会带着筛选条件直接跳到「数据浏览」看具体样本；也能从这条运行记录直接点去跑「模型评估」。</p>
+        </div>
       </div>
     </section>
 
@@ -2010,17 +2010,9 @@
   document.getElementById('f-q').addEventListener('input', e => { curQ = e.target.value; renderTypes(); });
   renderTypes();
 
-  const CHS = [
-    ['c1', '一条数据长什么样'],
-    ['c2', '支持的 34 种字段类型'],
-    ['c3', '怎么看数据（表格/画廊/详情）'],
-    ['c4', '数据怎么导进来'],
-    ['c5', '预标注与统计'],
-    ['c6', '筛选与找相似'],
-    ['c7', '模型评估与 A/B'],
-    ['c8', '难例挖掘与闭环'],
-    ['c9', '底层存储']
-  ];
+  const CHS = Array.from(document.querySelectorAll('.pg-tab'), tab => [
+    tab.dataset.goto, tab.lastChild.textContent.trim()
+  ]);
   let cur = 'c1', all = false;
   function sync() {
     const i = CHS.findIndex(x => x[0] === cur);
