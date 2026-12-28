@@ -1,8 +1,8 @@
 # Tars 产品研发需求审阅稿
 
-本稿收录 1323 条逐点手写的需求，按平台 7 大一级导航模块分组。编号用于定位同一条中英文规格。
+本稿收录 1324 条逐点手写的需求，按平台 7 大一级导航模块分组。编号用于定位同一条中英文规格。
 
-## 数据集管理（907）
+## 数据集管理（908）
 
 ### SHL-NAV-01 · 进入数据集管理目录 / Open the Dataset Catalog
 
@@ -136,6 +136,7 @@ Non-admins see only storage summaries and health status—never cloud access key
 **关联需求 / Related requirements**
 
 - OVW-MENU-01 · 展开数据集页头「更多」治理操作菜单 / Open Dataset Header "More" Governance Menu [上游数据 / Data source]：从当前数据集「更多」菜单进入，自动绑定当前资产 ID。 / Opened from this dataset’s "More" menu with scope bound to the active dataset ID.
+- OVW-KPI-04 · 查看本版外部对象原位引用样本数（资源引用 KPI） / Inspect External In-Place Reference Count KPI [口径联动 / Related behavior]：外部对象原位引用口径与概览「资源引用」指标保持一致。 / External in-place reference counts align with the Overview "External References" KPI.
 
 ### OVW-REMOVE-01 · 发起数据集软删除检查并进入回收确认 / Initiate Dataset Soft-Delete Review and Confirmation
 
@@ -170,9 +171,9 @@ Shown only to authorized managers of an active dataset. Opening the dialog perfo
 
 **用户故事 / User Story**
 
-切换版本后，先核对本版数据量、子集与划分，再查看数据卡和最近操作。非空版本有本版预标注任务或已导入预标注时，概览还会显示覆盖率。
+当数据负责人或协作者接手某个数据集版本后，希望先在一屏内摸清该版本的样本规模、预标注覆盖率、子集与划分结构、数据卡元信息及最近操作历史，判断是否可继续补录还是需另开新草稿时，点击二级导航「概览」。
 
-After switching versions, check sample counts, subsets and splits, then review the dataset card and recent activity. A nonempty version with a pre-label job or imported pre-labels also shows coverage.
+When a data owner or collaborator inspects a dataset version, they click the "Overview" tab to review sample counts, pre-labeling coverage, subset/split structure, dataset card metadata, and recent activity in one place before deciding whether to import, edit, or branch a new draft.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -6245,6 +6246,33 @@ DatasetVersion.subsets (array) lists the version’s subsets; Subset.splits (arr
 
 - CAT-CARD-05 · 训练、验证与测试划分 / Training, validation and test splits [口径联动 / Related behavior]：空划分算在结构数量里，但不会占据样本分布条的宽度。 / An empty partition counts here but takes no width in the distribution bar.
 
+### OVW-KPI-04 · 查看本版外部对象原位引用样本数（资源引用 KPI） / Inspect External In-Place Reference Count KPI
+
+指标与展示 / Metric
+
+**用户故事 / User Story**
+
+从概览检查这版数据有多少条样本登记了资源地址。要确认文件大小、存放位置或能否读取，可继续查对应对象。
+
+Use Overview to count samples with a registered resource address in this version. Inspect the object separately for size, location or readability.
+
+**交互与业务规则 / Interaction & Business Rules**
+
+按当前版本中有资源地址的样本计数。同一条样本含六路相机和一份点云仍计一条。托管地址也可计入；这个数字不说明原件已能打开，也不能据此计算外部存储用量。
+
+Count samples with a resource address in this version. Six cameras and a point cloud on one sample count once. Managed addresses also qualify. The count establishes neither file readability nor external storage usage.
+
+**前置校验与异常处理 / Validation & Error Handling**
+
+已登记地址后来失权或失效，样本仍计入有地址的条数。打开原件时提示具体读取结果；统计卡不因此改记存储归属。
+
+A registered address still counts if it later expires or loses access. Opening the original reports the read outcome; the count does not change storage ownership.
+
+**关联需求 / Related requirements**
+
+- OVW-KPI-01 · 本版数据 / Version sample count [上游数据 / Data source]：资源引用数必然小于等于「本版数据」有效成员总数。 / External reference count is always a subset of total active version members.
+- OVW-STORAGE-01 · 查看当前数据集的默认写入存储与引用分布 / Inspect Dataset Default Storage & External Reference Summary [触发目标 / Opens]：点击存储设置可进一步核对这些引用所绑定的具体外部连接与授权前缀。 / Open Storage Settings to inspect the exact external connections and authorized prefixes behind these references.
+
 ### OVW-SHARE-01 · 打开数据集分享与访问权限面板 / Open Dataset Sharing & Permissions Panel
 
 入口动作 / Entry action
@@ -6366,9 +6394,9 @@ To plan the next model run, count samples with valid or valid-empty model result
 Count an item once even if multiple sources match. Ground truth, unspecified use, raw-only records, missing labels and failed parses do not establish pre-label coverage.
 
 
-分母是本版未删除的不同样本数。例如原有 46 / 360，新增两条只有真值的样本后是 46 / 362。仅本版有样本且有本版预标注任务或成员有预标注导入记录时显示。保留一位小数，任务尚无有效结果时可显示 0.0%。空版本、只有真值或仅其他版本有任务时隐藏。浏览中的“有标注”还包括真值，不能直接用它计算预标注覆盖。
+分母是本版未删除的不同样本数。例如原有 46 / 360，新增两条只有真值的样本后是 46 / 362。显示一位小数；没有样本显示“—”。浏览中的“有标注”还包括真值，不能直接用它计算预标注覆盖。
 
-Divide by distinct live items in the version. Adding two items with only ground truth changes 46 / 360 to 46 / 362. Show one decimal only for a nonempty version with a pre-label job or a live member with a pre-label import. A job without usable results may show 0.0%. Hide for empty versions, ground truth alone or jobs in other versions. The broader annotation filter also includes ground truth.
+Divide by distinct live items in the version. Adding two items with only ground truth changes 46 / 360 to 46 / 362. Show one decimal place or a dash for an empty version. The broader annotation filter also includes ground truth.
 
 **关联需求 / Related requirements**
 
@@ -6839,8 +6867,10 @@ When a QA reviewer has an exact ticket ID or phrase they use Keyword search; whe
 **交互与业务规则 / Interaction & Business Rules**
 
 支持三种模式：① 关键词检索（精确/包含匹配文本、编号与转写列，不依赖向量索引）；② 语义文本检索（将自然语言意图编码为向量，在选定索引上按余弦相似度排序返回 Top-K）；③ 媒体/样本检索（粘贴或上传参考图片/音频，或以已有样本为锚点检索近邻）。关键词检索可与语义/相似检索组合叠加，各自保留独立清除标签。
+文搜视频画面不要求预标注。按当前版本、子集、视频列和读权限取交集。异步抽帧后，每个逻辑帧同时写入帧级向量索引和视频时间位置索引，按 sample_id、target_field、frame_index、timestamp_ms 关联原片，不增加主表行数。文本与视频帧必须使用同版本的跨模态模型。无索引时说明需先建索引，禁止用文件名、字幕或标注代替画面。
 
 Supports three modes: (1) Keyword (literal match across text, IDs, and transcripts with no vector index required); (2) Semantic Text (encodes natural-language queries against a selected vector index ranked by cosine similarity); (3) Media/Example Search (pasted/uploaded reference image/audio or existing sample anchor). Keyword and semantic/similarity conditions combine and clear independently.
+Text-to-video frame search needs no prelabels. Intersect version, subset, video field and read access. Index each sampled logical frame asynchronously in a frame vector index and a video time index keyed by sample_id, target_field, frame_index and timestamp_ms. Do not add dataset rows. Encode the query with the matching multimodal model version. If the index is absent, explain how to build it; never substitute filenames, captions or labels.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -7003,8 +7033,10 @@ When small targets (distant traffic lights or tiny nodules) are hard to inspect 
 **交互与业务规则 / Interaction & Business Rules**
 
 浮层集中管理四项呈现配置：① 布局模式（自动多机位布局 vs 单字段聚焦卡片）；② 卡片尺寸（小 / 中 / 大，按容器宽度自适应排布）；③ 标注叠层开关与图层选择（仅列出与当前展示媒体字段 `targetField` 一致的真值或预测运行层，同名不同运行按 `run_id` 区分）；④ 叠加对象最低置信度门槛（0–1 闭区间过滤低分框）。所有调整即时生效且不改变当前样本名单与排序。
+自动布局只数当前子集 Schema 的原始 image 列。排除 derived_from、派生运行、缩略图缓存和 Mask 渲染产物。按 group 分组，组内按 slot 顺序，同序或未配置时沿用字段定义顺序。默认选有效主图，否则选首列。1 列直接显示；2–3 列在卡片内切换；≥4 列用顶栏「当前视角 / Image View」统一换图，每卡只显示一个可点的名称和位置，如 front_cam · 1/6。list<image> 按一个图集处理，首图右下角显示 1/N，详情按原顺序浏览。多图只绘制 target_field 明确匹配当前列的标注。
 
 Controls four presentation settings: (1) Layout mode (Auto multi-view vs. Single-field focus); (2) Card size (Small / Medium / Large, responsive grid); (3) Overlay toggle and layer picker (listing only ground-truth or prediction runs whose `targetField` matches the displayed media, disambiguated by `run_id`); and (4) Minimum confidence cutoff (`0–1` inclusive). Changes apply live without altering membership or order.
+Count original image columns in the current subset schema. Exclude derived_from, run outputs, cached thumbnails and rendered masks. Keep group order and use slot order within each group, falling back to schema order. Open the valid primary image or the first column. Show 1 image directly. For 2–3 columns, switch inside each card. For 4 or more, Image View changes all cards; each card has one clickable badge such as front_cam · 1/6. A list<image> uses the first image with 1/N at bottom right. Browse the full sequence in detail. With multiple views, draw only annotations whose target_field explicitly matches the displayed column.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -7014,7 +7046,7 @@ Switching to a media column with no bound annotation layer disables overlays—n
 
 **关联需求 / Related requirements**
 
-- BRW-CAM-01 · 画廊全部视角批量切换（前视 / 右侧） / Gallery batch camera view switch (Front / Right) [触发目标 / Opens]：批量切换全部画廊卡片所展示的相机或媒体字段视角。 / Bulk-switch the camera or media field shown across all gallery cards.
+- BRW-CAM-01 · 为全部画廊卡片选择当前视角 / Change Image View for all gallery cards [触发目标 / Opens]：批量切换全部画廊卡片所展示的相机或媒体字段视角。 / Bulk-switch the camera or media field shown across all gallery cards.
 - BRW-OVERLAY-01 · 显示或隐藏标注叠加 / Show or hide annotation overlays [触发目标 / Opens]：控制单个标注叠层在当前画廊画面上的开启与关闭。 / Toggle annotation overlays on or off for the displayed gallery media.
 - BRW-GALLERY-04 · 调整画廊卡片尺寸 / Adjust gallery card size [触发目标 / Opens]：在小、中、大三档卡片尺寸间切换以平衡扫图密度与细节清晰度。 / Adjust card size across Small, Medium, and Large to trade density for detail.
 
@@ -7024,8 +7056,10 @@ Switching to a media column with no bound annotation layer disables overlays—n
 
 
 自动布局按子集配置排列视角。单字段布局让每张卡片只预览所选字段，便于横向比较同一机位。
+自动布局只数当前子集 Schema 的原始 image 列。排除 derived_from、派生运行、缩略图缓存和 Mask 渲染产物。按 group 分组，组内按 slot 顺序，同序或未配置时沿用字段定义顺序。默认选有效主图，否则选首列。1 列直接显示；2–3 列在卡片内切换；≥4 列用顶栏「当前视角 / Image View」统一换图，每卡只显示一个可点的名称和位置，如 front_cam · 1/6。list<image> 按一个图集处理，首图右下角显示 1/N，详情按原顺序浏览。多图只绘制 target_field 明确匹配当前列的标注。
 
 Automatic layout uses the subset camera arrangement. Single-field cards show one chosen field for consistent camera comparisons.
+Count original image columns in the current subset schema. Exclude derived_from, run outputs, cached thumbnails and rendered masks. Keep group order and use slot order within each group, falling back to schema order. Open the valid primary image or the first column. Show 1 image directly. For 2–3 columns, switch inside each card. For 4 or more, Image View changes all cards; each card has one clickable badge such as front_cam · 1/6. A list<image> uses the first image with 1/N at bottom right. Browse the full sequence in detail. With multiple views, draw only annotations whose target_field explicitly matches the displayed column.
 
 
 没有多视角配置时不补造机位。布局变化只重排卡片，不合并样本或改写字段。
@@ -7035,7 +7069,7 @@ Never invent missing camera views. A layout change rearranges cards without merg
 **关联需求 / Related requirements**
 
 - BRW-GALLERY-03 · 指定画廊的预览字段 / Choose the gallery preview field [触发目标 / Opens]：选择单字段卡片后开放预览字段选择器。 / Single field card mode reveals the Preview field selector.
-- BRW-CAM-01 · 画廊全部视角批量切换（前视 / 右侧） / Gallery batch camera view switch (Front / Right) [口径联动 / Related behavior]：自动布局下多相机子集才展示画廊全部视角与单卡视角切换。 / Multi-camera gallery switches appear only in Auto layout on multi-camera subsets.
+- BRW-CAM-01 · 为全部画廊卡片选择当前视角 / Change Image View for all gallery cards [口径联动 / Related behavior]：自动布局下多相机子集才展示画廊全部视角与单卡视角切换。 / Multi-camera gallery switches appear only in Auto layout on multi-camera subsets.
 
 ### BRW-GALLERY-03 · 指定画廊的预览字段 / Choose the gallery preview field
 
@@ -7113,7 +7147,7 @@ Never draw across cameras with ambiguous targets. Visibility affects the gallery
 - BRW-BOX-01 · 数据浏览字段展示规则与主图真值检测框 / Browse Field Display Rules & Primary Image Reference Boxes [上游数据 / Data source]：主图真值图层读取 Sample.gt_detections 并以实线绘制在 screenshot 上。 / The ground-truth layer reads Sample.gt_detections and draws solid boxes on screenshot.
 - BRW-BOX-02 · 模型预测检测框与真值对照规则 / Model Predicted Boxes & Comparison Rules [口径联动 / Related behavior]：核对当前预测来源。 / Check prediction provenance.
 - BRW-OVERLAY-03 · 调整叠加对象最低置信度 / Set the minimum overlay confidence [口径联动 / Related behavior]：已选预测图层中的带分对象还需通过最低置信度过滤。 / Scored objects in selected layers are further filtered by Min confidence.
-- BRW-CAM-01 · 画廊全部视角批量切换（前视 / 右侧） / Gallery batch camera view switch (Front / Right) [口径联动 / Related behavior]：切换前视/右侧视角后，仅绘制 targetField 匹配当前相机的图层。 / Switching Front/Right views renders only layers targeting the active camera.
+- BRW-CAM-01 · 为全部画廊卡片选择当前视角 / Change Image View for all gallery cards [口径联动 / Related behavior]：切换前视/右侧视角后，仅绘制 targetField 匹配当前相机的图层。 / Switching Front/Right views renders only layers targeting the active camera.
 
 ### BRW-OVERLAY-03 · 调整叠加对象最低置信度 / Set the minimum overlay confidence
 
@@ -7189,7 +7223,7 @@ Inherits all active filters, sort order, and selections. For text-only subsets w
 
 - BRW-VIEW-01 · 从画廊切回「表格视图」逐行核对全量字段 / Switch Browse Back to Table View for Field-by-Field Inspection [口径联动 / Related behavior]：随时可切回表格视图核对完整元数据列，所有筛选与勾选无损保留。 / Switch back to Table view at any time with filters and selections preserved.
 - BRW-GALLERY-01 · 配置画廊卡片布局、尺寸与参考/预测标注叠加层 / Configure Gallery Card Layout, Size & Annotation Overlay Layers [触发目标 / Opens]：在画廊顶栏打开「显示与叠加」调整卡片尺寸、预览字段与标注叠层。 / Open Gallery Display & Overlays to configure card size, preview field, and label layers.
-- BRW-CAM-01 · 画廊全部视角批量切换（前视 / 右侧） / Gallery batch camera view switch (Front / Right) [触发目标 / Opens]：多机位子集可在画廊顶栏一键批量切换全部卡片的默认展示视角。 / Multi-camera subsets can bulk-switch all card camera perspectives from the gallery toolbar.
+- BRW-CAM-01 · 为全部画廊卡片选择当前视角 / Change Image View for all gallery cards [触发目标 / Opens]：多机位子集可在画廊顶栏一键批量切换全部卡片的默认展示视角。 / Multi-camera subsets can bulk-switch all card camera perspectives from the gallery toolbar.
 
 ### BRW-BULK-01 · 确认全选跨页全部命中样本并替换临时选择集 / Confirm Selecting All Matching Samples Across Pages
 
@@ -8928,14 +8962,18 @@ Starting from search results, take matching IDs in the current version, subset a
 **交互与业务规则 / Interaction & Business Rules**
 
 进入画布时冻结传递当前浏览的命中集合与排序上下文，剔除缺少向量索引或原件修订变更导致签名失效的成员后，在二维平面绘制剩余可比较点，并在顶栏清晰并列呈现「浏览命中总数 / 画布可见点数 / 未显示成员数」。
+文搜视频画面不要求预标注。按当前版本、子集、视频列和读权限取交集。异步抽帧后，每个逻辑帧同时写入帧级向量索引和视频时间位置索引，按 sample_id、target_field、frame_index、timestamp_ms 关联原片，不增加主表行数。文本与视频帧必须使用同版本的跨模态模型。无索引时说明需先建索引，禁止用文件名、字幕或标注代替画面。
 
 Carries the active Browse hit roster into Canvas, excludes members lacking vectors or holding stale asset signatures, plots only valid comparable points, and reports "Browse Hits / Plotted / Omitted" in the header.
+Text-to-video frame search needs no prelabels. Intersect version, subset, video field and read access. Index each sampled logical frame asynchronously in a frame vector index and a video time index keyed by sample_id, target_field, frame_index and timestamp_ms. Do not add dataset rows. Encode the query with the matching multimodal model version. If the index is absent, explain how to build it; never substitute filenames, captions or labels.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
 从 200 条检索结果进入画布，若其中 186 条有坐标，就按原检索范围绘制这 186 条。没有交集时保留查询，列出缺失原因并提供建索引入口。
+先应用结构化条件，按帧与查询的余弦相似度筛选。同一样本同一视频列内，间隔不超过 1 秒的连续命中聚合成片段。每条视频保留最高分帧，再按视频排 Top-K。表格和画廊显示命中画面与时间；点开后将 target_field 和 timestamp_ms 传入详情，等播放器可定位后按毫秒除以 1000 跳帧。离线示例只查随包的稀疏画面。
 
 Opening the canvas from 200 search hits plots the 186 with coordinates if that is the overlap. An empty intersection keeps the query, lists missing evidence and offers index preparation.
+Apply structured filters and score frames by cosine similarity. Merge consecutive hits up to one second apart into clips within a single sample and video field. Rank the best frame per video before Top-K. Show its thumbnail and time in table and gallery. Open details with target_field and timestamp_ms, then seek to timestamp_ms / 1000 once metadata is available. The offline demo searches only the bundled sparse frames.
 
 **关联需求 / Related requirements**
 
@@ -10230,7 +10268,7 @@ Confirmed empty ground truth (objects: []) is strictly distinct from missing ann
 - BRW-OVERLAY-02 · 选择参考或预测图层 / Select reference or prediction layers [口径联动 / Related behavior]：在画廊与查看器中通过图层开关控制主图真值实线框显隐，绝不跨图画到右侧相机。 / Layer toggles control solid overlay visibility and prevent cross-camera drawing onto screenshot_right.
 - EVL-TRUTH-01 · 指定评价参考层 / Choose the reference layer [触发目标 / Opens]：在定量评估中将 gt_detections 设为独立参考层，计算 TP / FP / FN、Precision、Recall 与 mAP。 / Select gt_detections as the independent reference layer in Evaluation to compute TP/FP/FN, Precision, Recall and mAP.
 - EVL-MATRIX-01 · 从混淆矩阵查看对象事件 / Inspect object events from a confusion cell [触发目标 / Opens]：未匹配真值框以 FN 漏检进入混淆矩阵，可按类别下钻去重样本回查。 / Unmatched reference boxes enter the confusion matrix as FN misses with sample-level drill-down.
-- BRW-CAM-01 · 画廊全部视角批量切换（前视 / 右侧） / Gallery batch camera view switch (Front / Right) [口径联动 / Related behavior]：切到画廊「右侧」视角时主图真值框自动隔离，不会误叠在右侧图像上。 / Switching gallery view to Right automatically isolates front gt_detections from the right image.
+- BRW-CAM-01 · 为全部画廊卡片选择当前视角 / Change Image View for all gallery cards [口径联动 / Related behavior]：切到画廊「右侧」视角时主图真值框自动隔离，不会误叠在右侧图像上。 / Switching gallery view to Right automatically isolates front gt_detections from the right image.
 
 ### BRW-BOX-02 · 模型预测检测框与真值对照规则 / Model Predicted Boxes & Comparison Rules
 
@@ -10279,7 +10317,7 @@ Right-camera annotations explicitly bind target_field to the right image column.
 **关联需求 / Related requirements**
 
 - BRW-IMAGE-03 · 右侧相机画面 / Right camera frame [上游数据 / Data source]：右侧真值框坐标严格依附于同条样本的 screenshot_right 图像。 / Coordinates bind strictly to the same sample’s screenshot_right image.
-- BRW-CAM-02 · 画廊单张卡片视角切换（前视 / 右侧） / Per-card gallery camera view switch (Front / Right) [口径联动 / Related behavior]：在画廊将卡片切到「右侧」后即可查看右侧真值叠加层。 / Switch a gallery card to Right to inspect right-camera overlays.
+- BRW-CAM-02 · 切换单条样本的图片并核对叠框 / Switch images on one card and check overlays [口径联动 / Related behavior]：在画廊将卡片切到「右侧」后即可查看右侧真值叠加层。 / Switch a gallery card to Right to inspect right-camera overlays.
 - EVL-TARGET-01 · 选择评价目标资源 / Choose the resource being scored [触发目标 / Opens]：在评估中选择 screenshot_right 作为目标资源才可配对右侧标注。 / Select screenshot_right as the evaluation target to score right-camera annotations.
 
 ### BRW-REC-01 · 音频样本原件 / Source recording
@@ -10880,7 +10918,7 @@ Overlay matching predictions and references only. Recheck binding after changing
 
 - BRW-BOX-01 · 数据浏览字段展示规则与主图真值检测框 / Browse Field Display Rules & Primary Image Reference Boxes [口径联动 / Related behavior]：主图真值检测框 gt_detections 的坐标系与叠加目标由本字段决定。 / Defines the coordinate space and overlay target for gt_detections.
 - BRW-IMAGE-03 · 右侧相机画面 / Right camera frame [口径联动 / Related behavior]：同条样本的右侧镜头由独立字段 screenshot_right 承载，与主图严格区分。 / The right camera on the same row occupies separate field screenshot_right.
-- BRW-CAM-01 · 画廊全部视角批量切换（前视 / 右侧） / Gallery batch camera view switch (Front / Right) [触发目标 / Opens]：在画廊中可在 screenshot（前视）与 screenshot_right（右侧）间快速切换。 / Switch between screenshot (Front) and screenshot_right (Right) in Gallery.
+- BRW-CAM-01 · 为全部画廊卡片选择当前视角 / Change Image View for all gallery cards [触发目标 / Opens]：在画廊中可在 screenshot（前视）与 screenshot_right（右侧）间快速切换。 / Switch between screenshot (Front) and screenshot_right (Right) in Gallery.
 
 ### BRW-ROAD-02 · 道路采集场景 / Road collection scene
 
@@ -11332,7 +11370,7 @@ Require a separate target. Simultaneous cameras do not share pixel coordinates.
 **关联需求 / Related requirements**
 
 - BRW-BOX-03 · 多视角右侧相机真值框与跨视角隔离 / Right-Camera Reference Boxes & Cross-View Isolation [口径联动 / Related behavior]：右侧真值框 gt_right 仅绑定并绘制在本字段图像上。 / Right reference boxes gt_right bind and render exclusively on this field.
-- BRW-CAM-01 · 画廊全部视角批量切换（前视 / 右侧） / Gallery batch camera view switch (Front / Right) [口径联动 / Related behavior]：画廊视角切换器读取本字段作为「右侧」视图来源。 / Gallery camera switchers read this field as the Right view source.
+- BRW-CAM-01 · 为全部画廊卡片选择当前视角 / Change Image View for all gallery cards [口径联动 / Related behavior]：画廊视角切换器读取本字段作为「右侧」视图来源。 / Gallery camera switchers read this field as the Right view source.
 - BRW-ROAD-01 · 道路场景主相机图像 / Primary road camera frame [口径联动 / Related behavior]：与同条样本的主相机字段 screenshot 严格隔离坐标与标注层。 / Maintains strict coordinate and layer isolation from sibling screenshot.
 
 ### BRW-WEATHER-01 · 场景天气条件 / Scene weather conditions
@@ -12322,15 +12360,15 @@ A source determines what to read. Report a missing destination, stale region or 
 
 **用户故事 / User Story**
 
-当数据采集员或标注员手里拿到一批打包好的本地文件（CSV / JSONL / Parquet 表、图片文件夹、COCO/YOLO 压缩包或行业数据目录），在发起上传前需要一眼确认哪些格式可直接走浏览器本地上传、哪些体量超限需要改走对象存储原位接入或 Python SDK。
+通用数据默认自动识别。第 1 步在本地上传或对象存储接入中点选已开放的行业格式，立即显示所需文件与目录，再点同一项取消。第 2 步首次预览直接按选定格式解析，可改选其他格式或恢复自动识别。切换格式要用同一批文件重算，不能保留上一种格式的条数。
 
-Before uploading local files—such as CSV/JSONL/Parquet tables, image folders, COCO/YOLO archives, or vertical bundles—a collector or annotator checks this guide to confirm which formats browser upload supports directly and when batch size requires switching to Object Storage or the Python SDK.
+Common data uses auto-detection by default. In Step 1 of local upload or object storage intake, select an available industry format to see its required files and folders immediately. Select it again to clear. The first Step 2 preview runs the chosen parser. Switching formats or returning to auto-detection recomputes counts from the same files.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-本地直传采用「3 + 1」数据组织卡片：① 表格与清单（CSV、TSV、JSON、JSONL、Parquet，Parquet 可脱离媒体单独导入，媒体列名不限，按列值自动识别类型）；② 文件与文件夹（图片/音频/视频目录、TXT/MD 或按子目录分类树）；③ 标准标注包（COCO、YOLO、CVAT XML、Label Studio、像素 Mask 及单层 ZIP/TAR 归档自动安全拆箱并过滤 `__MACOSX`/`.DS_Store` 系统垃圾文件）；以及底部按空间开放范围出现的「行业专用格式」横卡（nuScenes、OpenLABEL、LeRobot、MCAP、DICOM、NIfTI 及已解析的 `document_ocr` 结构包，并排提供「查看示例」与「通过 SDK / API 接入 →」双入口；普通非行业上传不直接接收未解析的 PDF 原件，需先转为文本记录或走复杂文档解析包）。
+按 3 + 1 展示：表格与清单、文件与文件夹、标准标注包可直接上传。行业格式按开放范围只显示一排。点选后，「查看示例」只展示该格式的目录和试用入口；未选时可浏览全部开放示例。KITTI 要核对 velodyne/、image_2/、calib/、label_2/，image_3/ 可选；nuScenes 核对 v1.0-*/、samples/ 和 sweeps/。LeRobot 提供 meta/info.json、data/ 和 videos/；MCAP 选 .mcap。OpenLABEL 保留 .json 和传感器文件。DICOM 上传同序列 .dcm 或 .zip，NIfTI 上传 .nii 或 .nii.gz，文档 OCR 提供 PDF 或扫描件和 ocr_blocks.json。
 
-Local upload uses a 3 + 1 card layout: (1) tables and manifests (CSV, TSV, JSON, JSONL, Parquet—Parquet stands alone and media headers may use any name with value-based detection); (2) files and folders (media folders, TXT/MD, or class directory trees); (3) standard annotation packages (COCO, YOLO, CVAT XML, Label Studio, pixel masks, and single-layer ZIP/TAR archives unpacked safely while filtering `__MACOSX`/`.DS_Store` junk); plus a conditional bottom Industry Formats horizontal card (nuScenes, OpenLABEL, LeRobot, MCAP, DICOM, NIfTI, and parsed `document_ocr` packages with paired "View examples" and "Use SDK / API →" actions; ordinary uploads require converting raw PDFs to text records or using the document OCR bundle).
+The 3 + 1 layout accepts tables and manifests, files and folders, and annotation packages directly. List enabled industry options once. View examples shows the chosen format and its trial action, or all enabled examples if none is selected. KITTI uses velodyne/, image_2/, calib/ and label_2/, with optional image_3/. Check v1.0-*/, samples/ and sweeps/ for nuScenes. LeRobot needs meta/info.json, data/ and videos/. Select .mcap for MCAP. Keep OpenLABEL .json and sensor files together. Use same-series .dcm files or a .zip for DICOM, .nii or .nii.gz for NIfTI, and a PDF or scans plus ocr_blocks.json for document OCR.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -12340,9 +12378,9 @@ Browser upload enforces strict safety caps: **at most 5,000 files and 2 GB total
 
 **关键数据与接口契约 / Data & Contract**
 
-本地文件写入托管桶，登记 SHA-256 和 storage_kind=managed；表中的云路径核对授权后原位引用。一期支持 standalone 对象、temporal_span 片段及 Parquet 表格行；tar_range 和 parquet_cell 的在线按需解码属二期规划。
+上传文件由平台自动生成内部引用。standalone 定位原件，temporal_span 定位时间片段，tar_range 与 parquet_cell 定位分片成员或表中单元。下载默认只给媒体地址或文件本身。
 
-Save uploaded files in managed storage with SHA-256 and storage_kind=managed. Reference authorized cloud paths in place. Phase one supports standalone objects, temporal_span clips and Parquet rows. Online decoding of tar_range and parquet_cell is planned for phase two.
+The platform automatically creates internal references: standalone for originals, temporal_span for intervals, tar_range and parquet_cell for members or cells. Downloads expose media addresses or files by default.
 
 **关联需求 / Related requirements**
 
@@ -12455,9 +12493,9 @@ Lists only enabled connections with at least one readable authorized prefix; pat
 
 **关键数据与接口契约 / Data & Contract**
 
-落库时每个外部文件登记为 `storage_kind = external_ref`，记录 `connection_id`、`location_id`、`canonical_uri`、`object_version`；`digest` 与 `size_bytes`（不拷贝原件字节），供后续查看、预标注与导出按版本校验一致性。
+FileRef 是平台内部存储记录结构。导入或索引时平台自动生成并维护 canonical_uri（定位原件）、locator_kind（读取方式）、connection_id（实时复核授权）和 sha256（校验与去重）。用户无需填写，日常页面隐藏这四项。导出默认脱壳：COCO、YOLO、Parquet、WebDataset 和外部精标包使用相对路径或媒体字节，HF Parquet 可内嵌图片。JSONL、CSV、Parquet 索引中的 standalone 文件只给原桶 URI 或按需签发的临时 HTTPS 地址。tar_range 和 parquet_cell 默认物化或重打包，零拷贝流读由 Tars SDK 透明完成。禁止外发 connection_id、locator_kind 和 canonical_uri 键。只有勾选「附带文件校验和（Checksum）」才单列附带 sha256。
 
-Persists each file with `storage_kind = external_ref`, recording `connection_id`, `location_id`, `canonical_uri`, `object_version`, `digest`, and `size_bytes` without copying bytes, enabling downstream drift verification.
+FileRef is an internal storage record. At import or indexing, the platform automatically maintains canonical_uri for location, locator_kind for reading, connection_id for access checks and sha256 for integrity and deduplication. Users neither enter nor see these fields in daily use. Exports strip FileRef by default. COCO, YOLO, Parquet, WebDataset and labeling packages use relative paths or media bytes. HF Parquet can embed images. JSONL, CSV and Parquet indexes expose only a bucket URI or a freshly signed HTTPS URL for each standalone file. Materialize or repack tar_range and parquet_cell by default. Tars SDK handles zero-copy streaming transparently. Never emit connection_id, locator_kind or canonical_uri keys. Only an explicit Checksum selection adds a separate sha256 column.
 
 **关联需求 / Related requirements**
 
@@ -12551,9 +12589,9 @@ On conflicting signals or missing required components (e.g., YOLO labels without
 
 **用户故事 / User Story**
 
-当上传的目录结构同时符合多种解释（例如图片按子目录存放既可能是普通多图目录也可能是按父目录命名的分类树，或一个 JSON 文件需要按特定复杂文档 OCR 协议而非普通 JSON 表格解析）时，导入人手动指定目标格式以确保成条与解析规则完全准确。
+通用数据默认自动识别。第 1 步在本地上传或对象存储接入中点选已开放的行业格式，立即显示所需文件与目录，再点同一项取消。第 2 步首次预览直接按选定格式解析，可改选其他格式或恢复自动识别。切换格式要用同一批文件重算，不能保留上一种格式的条数。
 
-When an uploaded folder matches multiple interpretations—such as subfolders representing either ordinary groupings or class labels, or a JSON bundle needing `document_ocr` parsing rather than a generic table—the importer manually selects the exact format.
+Common data uses auto-detection by default. In Step 1 of local upload or object storage intake, select an available industry format to see its required files and folders immediately. Select it again to clear. The first Step 2 preview runs the chosen parser. Switching formats or returning to auto-detection recomputes counts from the same files.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -13743,8 +13781,10 @@ The action opens the service and grant form. Cancel creates no connection. A suc
 **用户故事 / User Story**
 
 当数据工程师手头有一份引用了多个云存储前缀（甚至跨 AWS S3 与阿里云 OSS 两个授权桶）的清单，或者清单里写的是相对路径（如 `images/001.jpg`）需要拼到某个已授权基目录下时，在对象存储导入步骤配置清单路径与基目录映射；让系统逐行绑定对应授权连接并按值识别媒体类型。
+通用数据默认自动识别。第 1 步在本地上传或对象存储接入中点选已开放的行业格式，立即显示所需文件与目录，再点同一项取消。第 2 步首次预览直接按选定格式解析，可改选其他格式或恢复自动识别。切换格式要用同一批文件重算，不能保留上一种格式的条数。
 
 When a data engineer has a cloud manifest referencing URIs across authorized buckets—or relative paths like `images/001.jpg` that resolve beneath an authorized base prefix—they configure the manifest source and base directory here so every file binds to its authorized connection and auto-detects media types by value.
+Common data uses auto-detection by default. In Step 1 of local upload or object storage intake, select an available industry format to see its required files and folders immediately. Select it again to clear. The first Step 2 preview runs the chosen parser. Switching formats or returning to auto-detection recomputes counts from the same files.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -17216,44 +17256,44 @@ A disabled connection, out-of-scope path, published target, wrong workspace or d
 
 - IMP-GUIDE-01 · 获取当前导入目标的 Python SDK / CLI / HTTP API 接入指引 / View Programmatic Import Guide (Python SDK / CLI / HTTP API) [上游数据 / Data source]：从导入来源页打开 SDK、CLI、API 帮助。 / Open SDK, CLI and API help from import sources.
 
-### BRW-CAM-01 · 画廊全部视角批量切换（前视 / 右侧） / Gallery batch camera view switch (Front / Right)
+### BRW-CAM-01 · 为全部画廊卡片选择当前视角 / Change Image View for all gallery cards
 
 筛选与视图 / Filter or view
 
 
-选择前视或右侧后，画廊各卡片切到对应字段。缺少所选机位时提示缺失。
+自动布局只数当前子集 Schema 的原始 image 列。排除 derived_from、派生运行、缩略图缓存和 Mask 渲染产物。按 group 分组，组内按 slot 顺序，同序或未配置时沿用字段定义顺序。默认选有效主图，否则选首列。1 列直接显示；2–3 列在卡片内切换；≥4 列用顶栏「当前视角 / Image View」统一换图，每卡只显示一个可点的名称和位置，如 front_cam · 1/6。list<image> 按一个图集处理，首图右下角显示 1/N，详情按原顺序浏览。多图只绘制 target_field 明确匹配当前列的标注。
 
-Select front or right to switch gallery cards to that field. Mark unavailable cameras.
+Count original image columns in the current subset schema. Exclude derived_from, run outputs, cached thumbnails and rendered masks. Keep group order and use slot order within each group, falling back to schema order. Open the valid primary image or the first column. Show 1 image directly. For 2–3 columns, switch inside each card. For 4 or more, Image View changes all cards; each card has one clickable badge such as front_cam · 1/6. A list<image> uses the first image with 1/N at bottom right. Browse the full sequence in detail. With multiple views, draw only annotations whose target_field explicitly matches the displayed column.
 
 
-按目标字段重算叠层，不变更成员、勾选或原始标签。
+在顶栏改选后清空单卡覆盖，同页每条样本都读新列。缺图时保留空位，不用其他列补图。切换子集或版本后恢复新范围的主图。
 
-Recompute overlays by target without changing members, selection or labels.
+Changing Image View clears card overrides and reads the new column on every card. Leave missing views empty. Changing the subset or version restores its primary image.
 
 **关联需求 / Related requirements**
 
-- BRW-CAM-02 · 画廊单张卡片视角切换（前视 / 右侧） / Per-card gallery camera view switch (Front / Right) [口径联动 / Related behavior]：全部视角会重置并统一覆盖单张卡片的局部视角选择。 / Switching All views resets and overrides per-card camera selections.
+- BRW-CAM-02 · 切换单条样本的图片并核对叠框 / Switch images on one card and check overlays [口径联动 / Related behavior]：单卡角标只改变本卡；下次全局选择会清除该覆盖。 / A card badge changes one card until the next global selection.
 - BRW-ROAD-01 · 道路场景主相机图像 / Primary road camera frame [上游数据 / Data source]：前视胶囊读取道路样本的 screenshot 主相机字段。 / The Front pill reads the road sample’s screenshot primary camera field.
 - BRW-IMAGE-03 · 右侧相机画面 / Right camera frame [上游数据 / Data source]：右侧胶囊读取同条样本的 screenshot_right 右侧相机字段。 / The Right pill reads the same sample’s screenshot_right camera field.
 - BRW-OVERLAY-02 · 选择参考或预测图层 / Select reference or prediction layers [口径联动 / Related behavior]：切换视角后仅叠加 targetField 与当前相机一致的标注层，绝不跨镜头错画。 / Only overlays whose targetField matches the active camera render after switching.
 
-### BRW-CAM-02 · 画廊单张卡片视角切换（前视 / 右侧） / Per-card gallery camera view switch (Front / Right)
+### BRW-CAM-02 · 切换单条样本的图片并核对叠框 / Switch images on one card and check overlays
 
 筛选与视图 / Filter or view
 
 
-只切换当前卡片的资源，不改变其他卡片机位。
+自动布局只数当前子集 Schema 的原始 image 列。排除 derived_from、派生运行、缩略图缓存和 Mask 渲染产物。按 group 分组，组内按 slot 顺序，同序或未配置时沿用字段定义顺序。默认选有效主图，否则选首列。1 列直接显示；2–3 列在卡片内切换；≥4 列用顶栏「当前视角 / Image View」统一换图，每卡只显示一个可点的名称和位置，如 front_cam · 1/6。list<image> 按一个图集处理，首图右下角显示 1/N，详情按原顺序浏览。多图只绘制 target_field 明确匹配当前列的标注。
 
-Change the camera on this card only.
+Count original image columns in the current subset schema. Exclude derived_from, run outputs, cached thumbnails and rendered masks. Keep group order and use slot order within each group, falling back to schema order. Open the valid primary image or the first column. Show 1 image directly. For 2–3 columns, switch inside each card. For 4 or more, Image View changes all cards; each card has one clickable badge such as front_cam · 1/6. A list<image> uses the first image with 1/N at bottom right. Browse the full sequence in detail. With multiple views, draw only annotations whose target_field explicitly matches the displayed column.
 
 
-重新核对真值与预测目标，缺图时不得借用前视图。
+left 和 right 只是列名示例。点击胶囊立即切换选中态；点单枚角标依次前进，末张回到首张。框、轮廓、标注计数和详情焦点跟随字段。targetField 与 target_field 冲突时不绘制。
 
-Recheck truth and prediction targets. Do not substitute the front camera.
+left and right are examples, not required names. A pill selects a view immediately. The single badge advances and wraps to the first view. Boxes, outlines, counts and detail focus follow the field. Suppress overlays if targetField conflicts with target_field.
 
 **关联需求 / Related requirements**
 
-- BRW-CAM-01 · 画廊全部视角批量切换（前视 / 右侧） / Gallery batch camera view switch (Front / Right) [口径联动 / Related behavior]：单卡选择可被顶部「全部视角」批量切换统一重置。 / Per-card overrides are reset whenever All views is toggled.
+- BRW-CAM-01 · 为全部画廊卡片选择当前视角 / Change Image View for all gallery cards [口径联动 / Related behavior]：四列起用顶栏「当前视角」统一切图。 / From four columns onward, use Image View to switch all cards.
 - BRW-BOX-01 · 数据浏览字段展示规则与主图真值检测框 / Browse Field Display Rules & Primary Image Reference Boxes [口径联动 / Related behavior]：主图真值框 gt_detections 仅在「前视（screenshot）」叠加，切到「右侧」时自动隔离。 / gt_detections renders only on Front (screenshot) and stays isolated when switching to Right.
 - BRW-BOX-03 · 多视角右侧相机真值框与跨视角隔离 / Right-Camera Reference Boxes & Cross-View Isolation [口径联动 / Related behavior]：若子集包含右侧真值层 gt_right，切到「右侧（screenshot_right）」时自动叠加该层。 / When gt_right exists in the subset, switching to Right overlays it on screenshot_right.
 
@@ -17303,8 +17343,10 @@ Top-K accepts integers `1–10,000`; minimum similarity is optional or any float
 **前置校验与异常处理 / Validation & Error Handling**
 
 输入越界或非法字符时阻断刷新，保持当前已生效列表不变，并提供一键「恢复上次有效值」快捷动作避免用户反复删改。
+先应用结构化条件，按帧与查询的余弦相似度筛选。同一样本同一视频列内，间隔不超过 1 秒的连续命中聚合成片段。每条视频保留最高分帧，再按视频排 Top-K。表格和画廊显示命中画面与时间；点开后将 target_field 和 timestamp_ms 传入详情，等播放器可定位后按毫秒除以 1000 跳帧。离线示例只查随包的稀疏画面。
 
 Out-of-range or invalid input blocks reranking, preserves the active result list, and offers a one-click "Restore last valid value" action.
+Apply structured filters and score frames by cosine similarity. Merge consecutive hits up to one second apart into clips within a single sample and video field. Rank the best frame per video before Top-K. Show its thumbnail and time in table and gallery. Open details with target_field and timestamp_ms, then seek to timestamp_ms / 1000 once metadata is available. The offline demo searches only the bundled sparse frames.
 
 **关联需求 / Related requirements**
 
@@ -19187,8 +19229,10 @@ When a natural-language semantic search returns noisy tail matches, a curator ti
 **交互与业务规则 / Interaction & Business Rules**
 
 参数规则明确：① `Top-K` 必须为 `1` 到 `10,000` 之间的正整数（限制经字段筛选与阈值过滤后最终返回的近邻上限）；② `最低相似度` 为选填项，留空表示不设分数下限，填写时须落在 `[0, 1]` 闭区间（含边界，`score >= threshold` 保留，比较基于未四舍五入的原始浮点余弦分数）。
+先应用结构化条件，按帧与查询的余弦相似度筛选。同一样本同一视频列内，间隔不超过 1 秒的连续命中聚合成片段。每条视频保留最高分帧，再按视频排 Top-K。表格和画廊显示命中画面与时间；点开后将 target_field 和 timestamp_ms 传入详情，等播放器可定位后按毫秒除以 1000 跳帧。离线示例只查随包的稀疏画面。
 
 Parameter bounds: (1) `Top-K` must be an integer from `1` to `10,000` capping results after field filters and thresholding; (2) `Minimum Similarity` is optional—blank disables thresholding, while a number must lie in `[0, 1]` inclusive (`score >= threshold` compared on unrounded cosine scores).
+Apply structured filters and score frames by cosine similarity. Merge consecutive hits up to one second apart into clips within a single sample and video field. Rank the best frame per video before Top-K. Show its thumbnail and time in table and gallery. Open details with target_field and timestamp_ms, then seek to timestamp_ms / 1000 once metadata is available. The offline demo searches only the bundled sparse frames.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -19892,9 +19936,11 @@ Track residency from the source location. The destination bucket only locates th
 Different subsets can both have row one. Identify assets by workspace item_id while keeping item_no for subset display. Sample fields stay strictly separate from dataset version and split governance; target_field and targetField unify at boundaries and reject conflicts. FileRef validates physical locators (standalone, tar_range, parquet_cell, temporal_span), issuing distinct ref_ids per shard member without mistaking container shards for content parents.
 
 
-交接固定版本、草稿修订、子集、划分、有序成员和允许的列。183 条钻取结果翻页仍为 183 条；改选 4 条只交 4 条。空名单、过期或换版要重选。资源定位一期可读 standalone、temporal_span 和 Parquet 表格行；tar_range 与 parquet_cell 在线解码列入二期。
+交接固定版本、修订、子集、划分、列和有序成员，空名单或过期需重选。平台自动生成 standalone、temporal_span、tar_range 或 parquet_cell 定位信息，只用于内部取件。
+FileRef 是平台内部存储记录结构。导入或索引时平台自动生成并维护 canonical_uri（定位原件）、locator_kind（读取方式）、connection_id（实时复核授权）和 sha256（校验与去重）。用户无需填写，日常页面隐藏这四项。导出默认脱壳：COCO、YOLO、Parquet、WebDataset 和外部精标包使用相对路径或媒体字节，HF Parquet 可内嵌图片。JSONL、CSV、Parquet 索引中的 standalone 文件只给原桶 URI 或按需签发的临时 HTTPS 地址。tar_range 和 parquet_cell 默认物化或重打包，零拷贝流读由 Tars SDK 透明完成。禁止外发 connection_id、locator_kind 和 canonical_uri 键。只有勾选「附带文件校验和（Checksum）」才单列附带 sha256。
 
-Pin version, draft revision, subset, split, ordered IDs and allowed fields. Paging keeps 183 drill-down IDs; selecting four hands off four. Reselect empty, stale or changed-version lists. Phase one supports standalone objects, temporal_span and Parquet rows. Online tar_range and parquet_cell decoding is planned for phase two.
+Freeze version, revision, subset, split, columns and ordered members. Reselect empty or stale scopes. The platform automatically generates standalone, temporal_span, tar_range or parquet_cell locators for internal reads.
+FileRef is an internal storage record. At import or indexing, the platform automatically maintains canonical_uri for location, locator_kind for reading, connection_id for access checks and sha256 for integrity and deduplication. Users neither enter nor see these fields in daily use. Exports strip FileRef by default. COCO, YOLO, Parquet, WebDataset and labeling packages use relative paths or media bytes. HF Parquet can embed images. JSONL, CSV and Parquet indexes expose only a bucket URI or a freshly signed HTTPS URL for each standalone file. Materialize or repack tar_range and parquet_cell by default. Tars SDK handles zero-copy streaming transparently. Never emit connection_id, locator_kind or canonical_uri keys. Only an explicit Checksum selection adds a separate sha256 column.
 
 **关联需求 / Related requirements**
 
@@ -20239,8 +20285,10 @@ The operator needs read and export access to this release. If forbidExport is en
 **SDK / CLI 交付契约 / SDK / CLI Delivery Contract**
 
 SDK 与 CLI 示例固定 dataset_id、version、subset、truth_field，并列出入选与排除的划分编号。选择评估切片时还要带上 slice_filter。下载回执记录实际输出条数。
+FileRef 是平台内部存储记录结构。导入或索引时平台自动生成并维护 canonical_uri（定位原件）、locator_kind（读取方式）、connection_id（实时复核授权）和 sha256（校验与去重）。用户无需填写，日常页面隐藏这四项。导出默认脱壳：COCO、YOLO、Parquet、WebDataset 和外部精标包使用相对路径或媒体字节，HF Parquet 可内嵌图片。JSONL、CSV、Parquet 索引中的 standalone 文件只给原桶 URI 或按需签发的临时 HTTPS 地址。tar_range 和 parquet_cell 默认物化或重打包，零拷贝流读由 Tars SDK 透明完成。禁止外发 connection_id、locator_kind 和 canonical_uri 键。只有勾选「附带文件校验和（Checksum）」才单列附带 sha256。
 
 Pin dataset_id, version, subset and truth_field in the SDK and CLI examples. List included and excluded split IDs and pass slice_filter for a selected evaluation slice. Record the actual output count.
+FileRef is an internal storage record. At import or indexing, the platform automatically maintains canonical_uri for location, locator_kind for reading, connection_id for access checks and sha256 for integrity and deduplication. Users neither enter nor see these fields in daily use. Exports strip FileRef by default. COCO, YOLO, Parquet, WebDataset and labeling packages use relative paths or media bytes. HF Parquet can embed images. JSONL, CSV and Parquet indexes expose only a bucket URI or a freshly signed HTTPS URL for each standalone file. Materialize or repack tar_range and parquet_cell by default. Tars SDK handles zero-copy streaming transparently. Never emit connection_id, locator_kind or canonical_uri keys. Only an explicit Checksum selection adds a separate sha256 column.
 
 **关联需求 / Related requirements**
 
@@ -20793,9 +20841,9 @@ When downstream training clusters or annotation tools already have read access t
 
 **交互与业务规则 / Interaction & Business Rules**
 
-交付包按所选格式（JSONL 或 Parquet）输出 `items.jsonl`/`.parquet`、`files.jsonl`/`.parquet` 及 `manifest.json`（标明 `mode: "A"`、`original_bytes: 0`；`scope_digest` 与每个分片文件的 SHA-256 `checksums`）：每条文件记录精确保留 `entry_id`、`item_id`、`field_id`、`slot_key`、`ordinal`、`canonical_uri`；`object_version`、`digest` 及片段定位（`span_id`、`frame_index`、`start_ms`、`end_ms`、`byte_start`、`byte_end_exclusive`）。
+FileRef 是平台内部存储记录结构。导入或索引时平台自动生成并维护 canonical_uri（定位原件）、locator_kind（读取方式）、connection_id（实时复核授权）和 sha256（校验与去重）。用户无需填写，日常页面隐藏这四项。导出默认脱壳：COCO、YOLO、Parquet、WebDataset 和外部精标包使用相对路径或媒体字节，HF Parquet 可内嵌图片。JSONL、CSV、Parquet 索引中的 standalone 文件只给原桶 URI 或按需签发的临时 HTTPS 地址。tar_range 和 parquet_cell 默认物化或重打包，零拷贝流读由 Tars SDK 透明完成。禁止外发 connection_id、locator_kind 和 canonical_uri 键。只有勾选「附带文件校验和（Checksum）」才单列附带 sha256。
 
-Emits `items.jsonl`/`.parquet`, `files.jsonl`/`.parquet`, and `JSONL manifest.json` (`mode: "A"`, `original_bytes: 0`, `scope_digest`, and SHA-256 `checksums`), preserving `entry_id`, `item_id`, `field_id`, `slot_key`, `ordinal`, `canonical_uri`, `object_version`, `digest`, and span coordinates (`span_id`, `frame_index`, `start_ms`, `end_ms`, `byte_start`, `byte_end_exclusive`).
+FileRef is an internal storage record. At import or indexing, the platform automatically maintains canonical_uri for location, locator_kind for reading, connection_id for access checks and sha256 for integrity and deduplication. Users neither enter nor see these fields in daily use. Exports strip FileRef by default. COCO, YOLO, Parquet, WebDataset and labeling packages use relative paths or media bytes. HF Parquet can embed images. JSONL, CSV and Parquet indexes expose only a bucket URI or a freshly signed HTTPS URL for each standalone file. Materialize or repack tar_range and parquet_cell by default. Tars SDK handles zero-copy streaming transparently. Never emit connection_id, locator_kind or canonical_uri keys. Only an explicit Checksum selection adds a separate sha256 column.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -20805,30 +20853,30 @@ Enforces five pre-download gates: (1) export rights & `forbid_export`; (2) no de
 
 **关键数据与接口契约 / Data & Contract**
 
-由 `deliveryPlan` 与 `referencePackage(plan, "JSONL" | "Parquet")` 确定性构建，确保跨次重导出可按 `scope_digest` 与 `checksums` 校验一致。
+逐文件复核读权、版本和选列后再生成 items 与 files。按 entry_id 关联两表，按 field_id 与 ordinal 还原顺序。分片无法解码时停止交付，不能把整片地址当作一张图。
 
-Deterministically assembled by `deliveryPlan` + `referencePackage(plan, "JSONL" | "Parquet")` with verifiable `scope_digest` and file `checksums`.
+Recheck access, versions and column selection before writing items and files. Join by entry_id and restore order by field_id and ordinal. Stop if decoding fails; never substitute the container URI for a single image.
 
 **关联需求 / Related requirements**
 
 - MC-SRC · 多模态多存储原件的逐文件版本校验与失权精准降级 / Per-File Version Verification & Granular Access Degradation Across Stores [触发目标 / Opens]：生成引用清单前逐文件复核原件版本、摘要与连接读权。 / Re-verifies per-file object versions, digests, and read grants prior to export.
 - MC-FILE · 在引用清单（Mode A）与整件物理交付（Mode B）间选择及双表契约 / Choose Reference Manifest (Mode A) vs. Physical Files (Mode B) & Relational Schema [口径联动 / Related behavior]：了解 `items` 与 `files` 双表关联结构及何时需改选整件物理包（Mode B）。 / Explains the `items`/`files` relational schema and when to choose physical Mode B delivery.
 
-### MC-EXPORT · 面向无原件读权接收方的整件物理文件交付（Mode B ZIP） / Deliver Physical Whole-File Bundle (Mode B ZIP) for Recipients Without Source Access
+### MC-EXPORT · 给没有原桶读权的接收方打包原件 / Package originals for recipients without bucket access
 
 入口动作 / Entry action
 
 **用户故事 / User Story**
 
-当外包标注方或合作算法团队没有直连客户内部对象存储的权限，但该数据集的许可与共享策略明确允许受控复制交付时，交付人选用 Mode B「整件物理交付」，把所选样本关联的真实原件文件连同清单与逐文件 SHA-256 校验和一并打包为可离线验包的 ZIP。
+获准复制后，外包标注方解压 ZIP 即可按清单中的相对路径读取文件。涉及断点校验时，交付人可另选文件校验和。
 
-When external labelers or partner teams lack direct access to internal object storage—and dataset policy permits controlled copying—a sender selects Mode B physical delivery to package the real asset files alongside manifests and per-file SHA-256 checksums into a self-verifying ZIP.
+When copying is permitted, labelers can unzip the bundle and use its relative paths. Senders can opt into checksums to verify resumed transfers.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-打包器按 `physicalKey` 合并去重读取每个物理原件，将文件归档至安全规范路径 `objects/{entry_id}/{field_id}/{slot_key}-{i}.{ext}`；并重写包内 `files.jsonl` 指向包内相对路径与实测摘要，同时在 `manifest.json` 记明 `mode: "B"`、实测 `original_bytes`、逐文件 `checksums` 与整包 `package_digest`。
+FileRef 是平台内部存储记录结构。导入或索引时平台自动生成并维护 canonical_uri（定位原件）、locator_kind（读取方式）、connection_id（实时复核授权）和 sha256（校验与去重）。用户无需填写，日常页面隐藏这四项。导出默认脱壳：COCO、YOLO、Parquet、WebDataset 和外部精标包使用相对路径或媒体字节，HF Parquet 可内嵌图片。JSONL、CSV、Parquet 索引中的 standalone 文件只给原桶 URI 或按需签发的临时 HTTPS 地址。tar_range 和 parquet_cell 默认物化或重打包，零拷贝流读由 Tars SDK 透明完成。禁止外发 connection_id、locator_kind 和 canonical_uri 键。只有勾选「附带文件校验和（Checksum）」才单列附带 sha256。
 
-Deduplicates physical reads by `physicalKey`, writes binaries under sanitized paths `objects/{entry_id}/{field_id}/{slot_key}-{i}.{ext}`, rewrites `files.jsonl` to relative paths with measured digests, and records `mode: "B"`, `original_bytes`, per-file `checksums`, and `package_digest` in `manifest.json`.
+FileRef is an internal storage record. At import or indexing, the platform automatically maintains canonical_uri for location, locator_kind for reading, connection_id for access checks and sha256 for integrity and deduplication. Users neither enter nor see these fields in daily use. Exports strip FileRef by default. COCO, YOLO, Parquet, WebDataset and labeling packages use relative paths or media bytes. HF Parquet can embed images. JSONL, CSV and Parquet indexes expose only a bucket URI or a freshly signed HTTPS URL for each standalone file. Materialize or repack tar_range and parquet_cell by default. Tars SDK handles zero-copy streaming transparently. Never emit connection_id, locator_kind or canonical_uri keys. Only an explicit Checksum selection adds a separate sha256 column.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -20838,9 +20886,9 @@ Enforces four strict invariants: (1) verifies copy permission, quota (`OVER_QUOT
 
 **关键数据与接口契约 / Data & Contract**
 
-由 `physicalPackage(plan, access, read)` 执行，路径拼接强制拦截 `..` 路径穿越（`UNSAFE_PATH`），并清零敏感凭据泄露风险。
+同一物理文件只读一次。核对文件版本和字节数后，把每个逻辑成员写到 objects/ 下，清单记录相对路径和实际大小。重试前复核权限，缺一件也不签发完整包。
 
-Executed by `physicalPackage(plan, access, read)` with strict `UNSAFE_PATH` traversal guards and zero secret leakage.
+Read each physical object once. After checking version and size, write logical members under objects/ and record their paths and actual sizes. Recheck access before retrying and withhold incomplete bundles.
 
 **关联需求 / Related requirements**
 
@@ -20859,9 +20907,9 @@ When delivering multi-camera, multi-track, or multi-attachment samples to traini
 
 **交互与业务规则 / Interaction & Business Rules**
 
-两种交付模式共享统一的 `items-files/1` 规范双表结构（支持 JSONL 与 Parquet）：主表 `items` 记录每条逻辑条目元数据与业务值，子表 `files` 记录所有关联物理原件与片段区间；下游通过 `entry_id` 精确关联两表，并按 `(field_id, slot_key, ordinal)` 确定性还原列表附件与多机位顺序。接收方有原件读权时优先选 Mode A 零搬运；无原件读权且策略允许复制时选 Mode B。
+FileRef 是平台内部存储记录结构。导入或索引时平台自动生成并维护 canonical_uri（定位原件）、locator_kind（读取方式）、connection_id（实时复核授权）和 sha256（校验与去重）。用户无需填写，日常页面隐藏这四项。导出默认脱壳：COCO、YOLO、Parquet、WebDataset 和外部精标包使用相对路径或媒体字节，HF Parquet 可内嵌图片。JSONL、CSV、Parquet 索引中的 standalone 文件只给原桶 URI 或按需签发的临时 HTTPS 地址。tar_range 和 parquet_cell 默认物化或重打包，零拷贝流读由 Tars SDK 透明完成。禁止外发 connection_id、locator_kind 和 canonical_uri 键。只有勾选「附带文件校验和（Checksum）」才单列附带 sha256。
 
-Both modes share the unified `items-files/1` two-table schema (JSONL or Parquet): `items` holds logical sample metadata/values and `files` holds every referenced binary and span, joined deterministically by `entry_id` and ordered by `(field_id, slot_key, ordinal)`. Choose Mode A when recipients hold storage read access; choose Mode B when they do not and copying is permitted.
+FileRef is an internal storage record. At import or indexing, the platform automatically maintains canonical_uri for location, locator_kind for reading, connection_id for access checks and sha256 for integrity and deduplication. Users neither enter nor see these fields in daily use. Exports strip FileRef by default. COCO, YOLO, Parquet, WebDataset and labeling packages use relative paths or media bytes. HF Parquet can embed images. JSONL, CSV and Parquet indexes expose only a bucket URI or a freshly signed HTTPS URL for each standalone file. Materialize or repack tar_range and parquet_cell by default. Tars SDK handles zero-copy streaming transparently. Never emit connection_id, locator_kind or canonical_uri keys. Only an explicit Checksum selection adds a separate sha256 column.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -20871,13 +20919,13 @@ Disables Mode B with explicit compliance reasons when `forbid_export`, strict re
 
 **关键数据与接口契约 / Data & Contract**
 
-`manifest.json` 统一声明 `revision: "items-files/1"`、`mode`（`"A"` | `"B"`）、`format`、`item_count`、`file_count`、`routes[]` 与 `checksums`。
+manifest.json 记录交付格式、范围摘要、样本数、文件数与实际复制字节数。items 和 files 用 entry_id 关联；uri 只保存地址字符串。清单支持 JSONL、CSV 与 Parquet。
 
-`manifest.json` declares `revision: "items-files/1"`, `mode` (`"A"` | `"B"`), `format`, `item_count`, `file_count`, `routes[]`, and `checksums`.
+manifest.json records format, scope digest, item and file counts, and bytes copied. Join items and files by entry_id. The uri column holds one address string. Index formats are JSONL, CSV and Parquet.
 
 **关联需求 / Related requirements**
 
-- MC-EXPORT · 面向无原件读权接收方的整件物理文件交付（Mode B ZIP） / Deliver Physical Whole-File Bundle (Mode B ZIP) for Recipients Without Source Access [触发目标 / Opens]：选择 Mode B 整件物理交付时的打包校验与失败件重试契约见整件交付规格。 / See Whole-File Delivery for Mode B packaging integrity and failed-file retry rules.
+- MC-EXPORT · 给没有原桶读权的接收方打包原件 / Package originals for recipients without bucket access [触发目标 / Opens]：选择 Mode B 整件物理交付时的打包校验与失败件重试契约见整件交付规格。 / See Whole-File Delivery for Mode B packaging integrity and failed-file retry rules.
 - MC-REF · 导出多模态片段轻量化引用清单（Mode A：JSONL / Parquet + manifest） / Export Lightweight Multimodal Moment Reference Package (Mode A: JSONL / Parquet) [触发目标 / Opens]：选择 Mode A 零拷贝引用清单（JSONL / Parquet）时的输出结构与五重门禁见引用清单规格。 / See Moment References for Mode A manifest structure and five pre-export gates.
 
 ### MC-TRAIN · 检查多模态切片与父样本的同源防泄漏边界（Union-Find 反泄漏） / Check Parent-Source Anti-Leakage Across Multimodal Slices and Splits
@@ -26903,8 +26951,10 @@ Check references and derived copies after removing answers. Explain and block mi
 
 
 表格数据按选定列导出 CSV / JSONL / Parquet；视觉标注须选定标签层与对应媒体字段，外发精标支持 CVAT XML 1.1 与 Label Studio JSON 并保留精确匹配键。
+FileRef 是平台内部存储记录结构。导入或索引时平台自动生成并维护 canonical_uri（定位原件）、locator_kind（读取方式）、connection_id（实时复核授权）和 sha256（校验与去重）。用户无需填写，日常页面隐藏这四项。导出默认脱壳：COCO、YOLO、Parquet、WebDataset 和外部精标包使用相对路径或媒体字节，HF Parquet 可内嵌图片。JSONL、CSV、Parquet 索引中的 standalone 文件只给原桶 URI 或按需签发的临时 HTTPS 地址。tar_range 和 parquet_cell 默认物化或重打包，零拷贝流读由 Tars SDK 透明完成。禁止外发 connection_id、locator_kind 和 canonical_uri 键。只有勾选「附带文件校验和（Checksum）」才单列附带 sha256。
 
 Tabular formats export selected columns as CSV, JSONL, or Parquet; vision formats require choosing an annotation layer and target media, supporting CVAT XML 1.1 and Label Studio JSON with exact match keys for external labeling.
+FileRef is an internal storage record. At import or indexing, the platform automatically maintains canonical_uri for location, locator_kind for reading, connection_id for access checks and sha256 for integrity and deduplication. Users neither enter nor see these fields in daily use. Exports strip FileRef by default. COCO, YOLO, Parquet, WebDataset and labeling packages use relative paths or media bytes. HF Parquet can embed images. JSONL, CSV and Parquet indexes expose only a bucket URI or a freshly signed HTTPS URL for each standalone file. Materialize or repack tar_range and parquet_cell by default. Tars SDK handles zero-copy streaming transparently. Never emit connection_id, locator_kind or canonical_uri keys. Only an explicit Checksum selection adds a separate sha256 column.
 
 
 音频清单以浮点秒 `start_sec` / `end_sec` 与 `source_run_id` 追踪切点，声道与说话人分别裁剪，存在单位矛盾时拒绝导出。
@@ -26951,8 +27001,10 @@ External labeling includes handoff.json and return-template.jsonl. Supply boxes 
 
 
 普通导出按格式处理媒体。多列偏好排序或视频轨迹须选定源列；DPO 可排除 position_consistent === false 的成员，回执另列跳过数。
+FileRef 是平台内部存储记录结构。导入或索引时平台自动生成并维护 canonical_uri（定位原件）、locator_kind（读取方式）、connection_id（实时复核授权）和 sha256（校验与去重）。用户无需填写，日常页面隐藏这四项。导出默认脱壳：COCO、YOLO、Parquet、WebDataset 和外部精标包使用相对路径或媒体字节，HF Parquet 可内嵌图片。JSONL、CSV、Parquet 索引中的 standalone 文件只给原桶 URI 或按需签发的临时 HTTPS 地址。tar_range 和 parquet_cell 默认物化或重打包，零拷贝流读由 Tars SDK 透明完成。禁止外发 connection_id、locator_kind 和 canonical_uri 键。只有勾选「附带文件校验和（Checksum）」才单列附带 sha256。
 
 Use the selected format for ordinary media exports. Choose a source when several ranking or track columns qualify. DPO can exclude position_consistent === false; record that skip count separately.
+FileRef is an internal storage record. At import or indexing, the platform automatically maintains canonical_uri for location, locator_kind for reading, connection_id for access checks and sha256 for integrity and deduplication. Users neither enter nor see these fields in daily use. Exports strip FileRef by default. COCO, YOLO, Parquet, WebDataset and labeling packages use relative paths or media bytes. HF Parquet can embed images. JSONL, CSV and Parquet indexes expose only a bucket URI or a freshly signed HTTPS URL for each standalone file. Materialize or repack tar_range and parquet_cell by default. Tars SDK handles zero-copy streaming transparently. Never emit connection_id, locator_kind or canonical_uri keys. Only an explicit Checksum selection adds a separate sha256 column.
 
 **关联需求 / Related requirements**
 
@@ -30462,7 +30514,7 @@ The platform maintains one unified catalog of 34 dataset field types organized i
 |---|---|---|---|---|---|---|
 | `conversation` | 多轮对话 / Conversation | 消息数组 [{"role":"user","content":"..."}]，每项需含非空 role 与 content。 | 推荐列名 messages 且整列校验通过自动启用；自定义列名在第 2 步表头手动指定。 | 显示首尾轮紧凑摘要与总轮数（如「首轮 → 末轮 · 共 4 轮」），杜绝 [object Object]。 | 选为画廊主字段时展示前两轮对话正文与角色标记。 | 按角色顺序逐轮渲染对话气泡，并支持查看/复制原始 JSON 与 PII 脱敏。 |
 | `candidates` | 多候选响应 / Candidates | 长度 ≥ 2 的数组，每项含唯一非空 candidate_id 及 text 或 image（支持字符串路径或 {uri}）。 | 推荐列名 candidates 且整列通过校验自动启用；异名列可在第 2 步表头手动指定。 | 展示候选数量摘要（如「3 个候选」）。 | 常规主卡走故事摘要；存在绑定偏好排序时在卡脚展示候选数与胜出者。 | 进入偏好排序全幅工作台，并排（最多 4 列）或单栏展示全部候选的文本/图片与排序结果。 |
-| `image` | 图像 / Image | 单图路径、FileRef（canonical_uri + locator，含 parquet_cell）或 Parquet 内嵌二进制图（struct<bytes: binary, path: string> / binary），如 "images/001.jpg"。 | 按文件/后缀/MIME 或 Parquet 图像魔数自动识别、表头手选或标准视觉包解析；多机位各占一列。Parquet 内嵌图优先解 bytes（本地小批解出落托管桶预览，云桶大表走 FileRef parquet_cell 零拷贝解码），缺 bytes 时退回 path 走路径关联，bytes 与 path 均为空记 null。 | 资源可读时渲染缩略图；无原件或撤权时显式提示状态。 | 作为主图封面展示，叠加 target_field 匹配的框/轮廓；双目样本支持视角切换。 | 支持缩放、平移、双视角并排对照、图层显隐与预测置信度筛选。 |
+| `image` | 图像 / Image | 单图路径、FileRef（canonical_uri + locator，含 parquet_cell）或 Parquet 内嵌二进制图（struct<bytes: binary, path: string> / binary），如 "images/001.jpg"。 | 按文件/后缀/MIME 或 Parquet 图像魔数自动识别、表头手选或标准视觉包解析；多机位各占一列。Parquet 内嵌图优先解 bytes（本地小批解出落托管桶预览，云桶大表走 FileRef parquet_cell 零拷贝解码），缺 bytes 时退回 path 走路径关联，bytes 与 path 均为空记 null。 | 资源可读时渲染缩略图；无原件或撤权时显式提示状态。 | 自动布局只数当前子集 Schema 的原始 image 列。排除 derived_from、派生运行、缩略图缓存和 Mask 渲染产物。按 group 分组，组内按 slot 顺序，同序或未配置时沿用字段定义顺序。默认选有效主图，否则选首列。1 列直接显示；2–3 列在卡片内切换；≥4 列用顶栏「当前视角 / Image View」统一换图，每卡只显示一个可点的名称和位置，如 front_cam · 1/6。list<image> 按一个图集处理，首图右下角显示 1/N，详情按原顺序浏览。多图只绘制 target_field 明确匹配当前列的标注。 | 支持缩放、平移、双视角并排对照、图层显隐与预测置信度筛选。 |
 | `audio` | 音频 / Audio | 单音频路径或 FileRef，如 "audio/call_001.wav"；时长与声道读媒体头。 | 按值识别、第 2 步表头手选或音频清单/LJSpeech 解析。 | 显示波形图标与文件引用摘要，不在窄表格单元格内嵌重型播放器。 | 资源可读时提供轻量波形试听条，否则展示音频文件摘要。 | 进入多声道声学工作台：支持高 DPI 波形、区间循环、点段跳听与逐字 Diff。 |
 | `video` | 视频 / Video | 单视频路径或 FileRef，如 "clips/front_001.mp4"。 | 按值识别、第 2 步表头手选或具身/视频轨迹协议导入。 | 展示已有封面或播放图标与文件引用。 | 优先展示封面图；无封面时显示文件名、可用时长及绑定时间事件/轨迹数。 | 原件可读时支持播放与逐帧步进；绑定时间事件或轨迹时自动接入双轨视频工作台。 |
 | `document` | 文档 / Document | 文档资源引用（PDF / DOCX / MD），复杂文档解析包另附 ocr_blocks 等结构字段。 | 映射已有 document 字段或通过文档 OCR 包导入；普通上传需先整理为文本记录。 | 展示文档名与可用状态（可读原件或「解析预览（无原件）」）。 | 走故事摘要，优先摘取已解析 OCR 正文，不伪造文档首页封面。 | 进入文档对照阅读器：支持原页预览、解析块与切片联动高亮及原文展开。 |
@@ -30471,7 +30523,7 @@ The platform maintains one unified catalog of 34 dataset field types organized i
 | `time_series` | 多维时序 / Time Series | LeRobot 或 MCAP 多通道时序对象（帧数、帧率、通道或主题流）。 | 映射已有字段或通过 LeRobot / MCAP 具身与传感包导入。 | 展示时长、频率与通道数摘要，不猜测缺失采样率。 | 选时序为主字段时走故事摘要；具身样本通常以相机列作为画廊封面。 | 进入具身时间轴工作台，同步回放多路相机视频与关节状态/动作曲线。 |
 | `calibration` | 传感器标定 / Calibration | 标定文件引用或对象 {kind:"calibration", cameras, synced, file}。 | 映射已有字段或通过 nuScenes / OpenLABEL / KITTI 智驾包导入，不从普通 JSON 猜测。 | 展示标定相机路数与时间同步状态。 | 走故事摘要，无独立矩阵预览卡。 | 在智驾 BEV 查看器中提供内外参修订检查与点云-相机投影依据；缺标定时停用投影。 |
 | `other_file` | 其他文件 / Other File | 通用附件路径或 FileRef，如 "assets/receipt.zip"。 | 映射已有字段或由支持附件的路径解析进入。 | 展示附件图标与文件名引用。 | 走故事摘要并显示文件名，无专用媒体预览器。 | 展示文件引用路径与可用元数据，不执行二进制文件。 |
-| `list<image>` | 图像列表 / Image List | 同列有序图像路径数组，如 ["front.jpg", "rear.jpg"]。 | 同类图像路径数组自动识别，或由连续帧/多图子目录合并与已有列映射生成。 | 展示列表图标条与图片数量（全部项通过可读检查后呈现）。 | 默认取首张可读图片作为卡片封面，并标注多图数量。 | 底部提供逐项切换芯片条（图 1 / 图 2…）；绑定列表的标注按 resource_index 精准叠加。 |
+| `list<image>` | 图像列表 / Image List | 同列有序图像路径数组，如 ["front.jpg", "rear.jpg"]。 | 同类图像路径数组自动识别，或由连续帧/多图子目录合并与已有列映射生成。 | 展示列表图标条与图片数量（全部项通过可读检查后呈现）。 | 按序取首图，右下角显示 1/N，点进详情逐张查看。图集内图片不计入独立视角列数。 | 底部提供逐项切换芯片条（图 1 / 图 2…）；绑定列表的标注按 resource_index 精准叠加。 |
 | `list<audio>` | 音频列表 / Audio List | 同列有序音频路径数组，如 ["part1.wav", "part2.wav"]。 | 同类音频路径数组自动识别或映射已有列。 | 展示音频列表图标条与分段附件数量。 | 首项可读时提供试听条，否则展示音频列表摘要。 | 提供「音频 1 / 音频 2…」逐项切换播放，不做自动混音。 |
 | `list<video>` | 视频列表 / Video List | 同列有序视频路径数组，如 ["front.mp4", "rear.mp4"]。 | 同类视频路径数组自动识别或映射已有列。 | 展示视频列表图标条与视频数量。 | 展示首项/列封面或文件名与片段数量摘要。 | 支持通过「视频 1 / 视频 2…」芯片在详情视频窗格中逐项切换播放可用原件。 |
 | `list<document>` | 文档列表 / Document List | 同列有序文档路径数组，如 ["a.pdf", "b.pdf"]。 | 映射已有 list<document> 字段或 Schema 显式声明；普通数组不自动推断为文档列表。 | 展示文档数组项数与摘要，点击进入详情阅读。 | 走故事摘要，不生成逐份文档封面卡。 | 默认打开首份文档，并在文档窗格上方提供「文档 1 / 文档 2…」芯片逐份切换查看。 |

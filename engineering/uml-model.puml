@@ -73,6 +73,9 @@ class RES {
   +source_identity_strength
   +file_snapshot
   +locator
+  +calibration_asset__CalibrationAsset_
+  +time_series_asset__TimeSeriesAsset_
+  +point_cloud_asset__PointCloudAsset_
 }
 RES "N" --> "0..1（每引用）" FILE : 定位实际文件版本
 RES "1" --> "0..1" MedicalVolumeAsset : 绑定序列修订
@@ -521,7 +524,11 @@ class CredentialVersion {
 }
 class MedicalVolumeAsset {
   +series_revision
-  +phi_declaration
+  +asset_kind___modality
+  +dimensions___spacing_mm
+  +default_window
+  +phi_declaration___phi_deidentified
+  +wsi_meta
   +verification_status
   +verification_id
   +residency

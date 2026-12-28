@@ -9,7 +9,7 @@
 - **SUB · 数据集子集** [T1]（7 字段）：用数据集内的 subsetId 定位，版本固定当时的子集结构和字段规则。比如日间 day 和夜间 night 分别查询，切到 night 不会把 day 的记录混入。
 - **SPL · 数据划分** [T1]（5 字段）：用子集编号与 splitId 定位；它在同一结构里给样本分组。例如 train 和 test 共用 night 的字段，「全部划分」只汇总 night。
 - **ITEM · 样本与修订** [T1]（8 字段）：item_id 识别逻辑样本；修订固定一份字段值和来源。列表显示的行号只是排序位置。例如补上 road_000001 的缺失字段会保存修订，原 ID 不变。
-- **RES · 资源引用** [T1]（11 字段）：用样本修订、资源字段和资源版本确定要读哪份文件。例如 screenshot 的外部 URI 指向前视图，既不是样本 ID，也不代表已获读权限。
+- **RES · 资源引用** [T1]（14 字段）：用样本修订、资源字段和资源版本确定要读哪份文件，并承载 3 类行业素材值对象契约（CalibrationAsset / TimeSeriesAsset / PointCloudAsset，原件零拷贝留对象存储）。例如 screenshot 的外部 URI 指向前视图，既不是样本 ID，也不代表已获读权限。
 - **ACL · 访问授权** [T3]（6 字段）：按作用范围、授权主体和允许动作保存记录。例如给同事读取某数据集的权限，不会跟着授予发布和改授权的权限。
 - **TRASH · 回收与清理记录** [T2]（6 字段）：按数据集与删除事件记录。一项删除从可恢复进入最终清理；例如误删后在保留期内可恢复，清理完成仍保留审计记录。
 - **Account · 账号** [T1]（3 字段）：email
@@ -32,7 +32,7 @@
 - **ApiApplication · 应用身份** [T1]（6 字段）：id
 - **ApplicationGrant · 应用授权** [T1]（4 字段）：appId
 - **CredentialVersion · 应用凭据版本** [T3]（3 字段）：appId + version
-- **MedicalVolumeAsset · 医疗体序列** [T4]（6 字段）：按系列与资源修订定位，实际驻留与导出目的地分别追踪。
+- **MedicalVolumeAsset · 医疗体序列与病理 WSI 资产** [T4]（10 字段）：按系列与资源修订定位，统一承载 3D 影像体（volume_3d：CT/MR/US）与三期数字病理全切片（wsi_pyramid_2d：.svs/.ome.tif）元数据（tars.asset.medical_volume.v1），原件零拷贝留对象存储，实际驻留与导出目的地分别追踪。
 - **SPAN · 媒体策展片段** [T4]（14 字段）：按 workspace 与规范边界定位；分离逻辑时间窗 [start_ms, end_ms) 与物理 Seek/GOP/MCAP 字节定位，不替代父样本 ITEM。
 
 ## 域 B · 本体、标注与预标注层（8）

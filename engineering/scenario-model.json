@@ -1722,6 +1722,12 @@
       "reading": "reference.html#OVW-KPI-03"
     },
     {
+      "id": "OVW-KPI-04",
+      "name": "查看本版外部对象原位引用样本数（资源引用 KPI）",
+      "englishName": "Inspect External In-Place Reference Count KPI",
+      "reading": "reference.html#OVW-KPI-04"
+    },
+    {
       "id": "OVW-SHARE-01",
       "name": "打开数据集分享与访问权限面板",
       "englishName": "Open Dataset Sharing & Permissions Panel",
@@ -4687,14 +4693,14 @@
     },
     {
       "id": "BRW-CAM-01",
-      "name": "画廊全部视角批量切换（前视 / 右侧）",
-      "englishName": "Gallery batch camera view switch (Front / Right)",
+      "name": "为全部画廊卡片选择当前视角",
+      "englishName": "Change Image View for all gallery cards",
       "reading": "reference.html#BRW-CAM-01"
     },
     {
       "id": "BRW-CAM-02",
-      "name": "画廊单张卡片视角切换（前视 / 右侧）",
-      "englishName": "Per-card gallery camera view switch (Front / Right)",
+      "name": "切换单条样本的图片并核对叠框",
+      "englishName": "Switch images on one card and check overlays",
       "reading": "reference.html#BRW-CAM-02"
     },
     {
@@ -5539,8 +5545,8 @@
     },
     {
       "id": "MC-EXPORT",
-      "name": "面向无原件读权接收方的整件物理文件交付（Mode B ZIP）",
-      "englishName": "Deliver Physical Whole-File Bundle (Mode B ZIP) for Recipients Without Source Access",
+      "name": "给没有原桶读权的接收方打包原件",
+      "englishName": "Package originals for recipients without bucket access",
       "reading": "reference.html#MC-EXPORT"
     },
     {

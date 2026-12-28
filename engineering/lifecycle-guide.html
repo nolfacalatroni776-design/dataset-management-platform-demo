@@ -28,6 +28,11 @@
   *, *::before, *::after { box-sizing: border-box; }
   .pg-page-shell { max-width: 1200px; margin: 0 auto; padding: 22px 20px 56px; font-size: 13.5px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
 
+  .pg-story { margin: 14px 0 20px; padding: 16px 20px; border-radius: 12px; background: var(--pg-soft-teal); border: 1px solid color-mix(in srgb, var(--pg-teal) 23%, transparent); }
+  .pg-story header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 15px; font-weight: 650; }
+  .pg-story header span { font-size: 12px; border-radius: 6px; padding: 2px 8px; background: var(--card, white); color: var(--foreground, #193843); }
+  .pg-story p { display: grid; grid-template-columns: 4em 1fr; gap: 8px; line-height: 1.7; margin: 4px 0; }
+  .pg-story p b { font-weight: 600; }
   .pg-root {
     --pg-blue: var(--chart-1, #2563eb);
     --pg-teal: var(--chart-2, #0d9488);
@@ -381,6 +386,69 @@
   .pg-boundary-box { margin-top: 9px; padding: 8px 10px; border-radius: 7px; border-left: 3px solid var(--pg-rose); background: color-mix(in srgb, var(--pg-rose) 7%, var(--card, #ffffff)); font-size: 12.3px; color: var(--foreground, #0f172a); }
 
   
+  .t4427-section {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border, #cbd5e1);
+  }
+  .t4427-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .t4427-section-head h3 {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--foreground, #0f172a);
+  }
+  .t4427-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .t4427-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--pg-soft-blue);
+    color: var(--pg-blue);
+    border: 1px solid color-mix(in srgb, var(--pg-blue) 28%, var(--border, #e5e7eb));
+    text-decoration: none;
+  }
+  .t4427-link:hover {
+    text-decoration: underline;
+  }
+  .t4427-wsi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+  @media (max-width: 820px) {
+    .t4427-wsi-grid { grid-template-columns: 1fr; }
+  }
+  .t4427-badge-warn {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: color-mix(in srgb, var(--pg-rose) 12%, #ffffff);
+    color: var(--pg-rose);
+    border: 1px solid color-mix(in srgb, var(--pg-rose) 35%, transparent);
+  }
+
+  
   .ft-pv-cell {
     display: flex;
     flex-direction: column;
@@ -665,6 +733,7 @@
 
   .pg-page-shell, .pg-root { --background:#ffffff; --foreground:#0f172a; --card:#ffffff; --card-foreground:#0f172a; --muted:#f1f5f9; --muted-foreground:#475569; --accent:#f1f5f9; --accent-foreground:#0f172a; --border:#e2e8f0; --input:#cbd5e1; --primary:#0f172a; --primary-foreground:#ffffff; }
   .pg-page-shell .ft-pv-trigger { --accent:#2563eb; }
+  .pg-page-shell .pg-code {white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 </style>
 </head>
 <body>
@@ -813,7 +882,7 @@
           <h4>样本自身存什么（单条 Record）</h4>
           <ul>
             <li><strong>样本主键 <code>item_id</code></strong>：按纯文本精确对齐（<code>"001"</code> 和 <code>"1"</code> 视为两条不同样本），以后补属性或回流外部标注全靠它对号入座。</li>
-            <li><strong>原始字段与媒体引用 <code>FileRef</code></strong>：放业务属性（如天气、提问文本）和文件位置。大文件留在对象存储，表里只记 <code>FileRef</code> 的四个核心字段：<code>canonical_uri</code>（原件地址，托管计 0 GB）、<code>locator_kind</code>（取件方式，兼容散文件、未压缩 <code>.tar</code> 分片与内嵌图 Parquet，免拆包）、<code>connection_id</code>（绑云桶权限，撤权立刻停读）和 <code>sha256</code>（内容指纹，防静默覆盖并支持去重与向量复用）。</li>
+            <li><strong>原始字段与媒体引用 <code>FileRef</code></strong>：放业务属性（如天气、提问文本）和文件位置。平台在导入或索引时自动生成并维护以下四项，用户不用填写，日常页面也不展示。导出默认脱壳，收件人拿到包内相对路径、媒体字节或干净的文件地址。内部记录包括：<code>canonical_uri</code>（原件地址，托管计 0 GB）、<code>locator_kind</code>（取件方式，兼容散文件、未压缩 <code>.tar</code> 分片与内嵌图 Parquet，免拆包）、<code>connection_id</code>（绑云桶权限，撤权立刻停读）和 <code>sha256</code>（内容指纹，防静默覆盖并支持去重与向量复用）。</li>
             <li><strong>标注字段</strong>：9 种标注类型每列都要写明标在哪个目标列上（<code>target_field</code>）以及标注用途（人工真值、预标注待复核或模型预测）。有两台相机时，前视的框不会错叠到后视画面上。</li>
             <li><strong>平台派生列与外部回流列</strong>：预标注、打分、评估算出的平台派生列自带 <code>run_id</code>；外部精标回件和外部训练回传的预测列按 <code>item_id</code> 写入独立新列，绝不原地覆盖旧结果。</li>
           </ul>
@@ -836,7 +905,7 @@
           <button type="button" class="pg-fbtn s-btn" data-s="pref" aria-pressed="false">示例 2：对话与多候选偏好</button>
           <button type="button" class="pg-fbtn s-btn" data-s="asr" aria-pressed="false">示例 3：客服语音转写</button>
         </div>
-        <span class="pg-hint">左边是实际保存的 JSON，右边逐项说明</span>
+        <span class="pg-hint">平台内部存储记录结构 · 左侧为带注释的示例，右侧说明用途</span>
       </div>
 
       <div class="pg-grid-2">
@@ -845,7 +914,7 @@
       </div>
 
       <div class="pg-note">
-        <strong>几个容易踩坑的细节：</strong>① <code>FileRef</code> 通过 <code>locator_kind</code> 兼容三种真实存法——散文件走 <code>standalone</code>，WebDataset 未压缩 <code>.tar</code> 分片走 <code>tar_range</code> 按字节截读，Hugging Face 内嵌图 Parquet 走 <code>parquet_cell</code> 按行列解码，几十 TB 语料不必重拆包；但对 <code>.tar.gz</code> 压缩包不做随机偏移读取；② 普通的 <code>category</code> 或 <code>tags</code> 只是业务属性，哪怕列名里带 <code>label</code>，也不会自动被当成评估真值；③ 某条样本没跑到打分时留 <code>null</code>（空值），不会默默填成 <code>0</code>。
+        <strong>几个容易踩坑的细节：</strong>不要把内部记录当作上传模板。导出时禁止外发连接标识，只有勾选「附带文件校验和（Checksum）」才另加校验列。① <code>FileRef</code> 通过 <code>locator_kind</code> 兼容三种真实存法——散文件走 <code>standalone</code>，WebDataset 未压缩 <code>.tar</code> 分片走 <code>tar_range</code> 按字节截读，Hugging Face 内嵌图 Parquet 走 <code>parquet_cell</code> 按行列解码，几十 TB 语料不必重拆包；但对 <code>.tar.gz</code> 压缩包不做随机偏移读取；② 普通的 <code>category</code> 或 <code>tags</code> 只是业务属性，哪怕列名里带 <code>label</code>，也不会自动被当成评估真值；③ 某条样本没跑到打分时留 <code>null</code>（空值），不会默默填成 <code>0</code>。
       </div>
     </section>
 
@@ -940,7 +1009,7 @@
           <li>文本列：可选 <code>string</code>、<code>category</code>、<code>datetime</code> 或路径型媒体；</li>
           <li>数字/布尔列：可选 <code>integer</code>、<code>number</code>、<code>boolean</code>、<code>string</code>、<code>category</code>；</li>
           <li>数组/对象列：可选 <code>json</code>、<code>tags</code>、媒体列表、对话、候选、分段、检测框、分割、分类、偏好排序、视频时间段与轨迹；</li>
-          <li>点云、DICOM 医学体、LeRobot 时序、标定走第 2 步「行业专用格式」导入（KITTI 3D 复用现有 <code>point_cloud / image / calibration / detections_3d</code>，零新增字段类型）。</li>
+          <li>点云、DICOM 医学体、LeRobot 时序与标定在第 1 步先选行业格式，按提示准备文件，第 2 步核对解析结果（KITTI 3D 复用现有 <code>point_cloud / image / calibration / detections_3d</code>，零新增字段类型）。</li>
         </ul>
         <p style="margin-top:6px;">当前 1 期打穿 2D 视觉、对话与多候选偏好、语音转写与单句 TTS（复用 <code>audio + string</code>）；2 期承接视频跟踪、3D 智驾（nuScenes / OpenLABEL / KITTI）与具身；3 期承接医学 3D 与复杂文档 OCR。单图 OCR 专项、关键点扩展、旋转框 OBB 已收口去掉。</p>
       </div>
@@ -954,7 +1023,7 @@
         </div>
         <input type="search" class="pg-search" id="f-q" placeholder="搜索类型名或用途（如 audio / KITTI / 视频）">
       </div>
-      <div class="pg-hint" style="margin-bottom:4px;">悬停、聚焦或点击最右列「三视图示例」徽标，查看每个字段在表格、画廊与详情查看器里的实际效果（9 类标注均含绿实线真值 + 蓝虚线预测叠层对比）。</div>
+      <div class="pg-hint" style="margin-bottom:4px;">多机位用独立的 image 列，按原始图列数切换视角；同一序列用 list&lt;image&gt;，卡片取首图并标 1/N，点开详情逐张看。悬停、聚焦或点击最右列「三视图示例」徽标，查看每个字段在表格、画廊与详情查看器里的实际效果（9 类标注均含绿实线真值 + 蓝虚线预测叠层对比）。</div>
 
       <div class="pg-table-wrap">
         <table class="pg-table">
@@ -976,6 +1045,12 @@
     <!-- 3 -->
     <section class="pg-chapter is-hidden" id="c3">
       <h2 class="pg-ch-title">3. 不同数据在页面上怎么看（表格 / 画廊 / 详情）</h2>
+      <aside class="pg-story" aria-label="典型业务场景">
+        <header><span>道路感知数据负责人</span>典型业务场景 · 夜里多出来的行人框</header>
+        <p><b>疑点</b>路测回放里，车经过护栏时频繁报出行人。要查清是误检，还是把别的相机的框叠到了前视图上。</p>
+        <p><b>怎么查</b>在表格扫标注摘要列，找出行人框突然增多的帧。切到画廊，对照前视与右前视的叠框，再打开详情抽屉，核对原始 JSON 里的目标列和归一化坐标。</p>
+        <p><b>结果</b>框确实落在反光条上的帧交给算法组复查；相机绑定错误的帧单独退回修正，避免算进误检率。</p>
+      </aside>
       <p class="pg-lead">
         团队平时看数据主要有三种动作：快速扫一遍字段有没有缺、成批看图片和叠框效果、点进单条样本仔细核对。Tars 对应提供表格、画廊、详情三种视图，各干各的活，不把原始 JSON 堆进单元格，也不在缺数据时硬画假界面。
       </p>
@@ -993,7 +1068,12 @@
         <div class="pg-card t-teal">
           <h4>画廊视图：一卡一样本，成批巡检</h4>
           <ul>
-            <li>每张卡片选定一个主字段展示。选图像列时，系统按 <code>target_field</code> 只叠加绑在这张图上的检测框或轮廓，并可拖置信度滑块过滤低分预测框；样本有前后两路相机时，卡片角标支持直接切视角。</li>
+            <li>自动布局只数当前子集 Schema 中的原始 <code>image</code> 列。排除带 <code>derived_from</code> 的图、派生运行产物、缩略缓存和 Mask 渲染图。优先按 group 和 slot 排序，没有顺序时按字段定义排列。默认显示主视图；未指定时用首列。</li>
+            <li><strong>1 列</strong>：直接看图，不显示切换按钮。</li>
+            <li><strong>2–3 列</strong>：在卡片内点胶囊切换，例如 left 和 right；其他卡片保持原视角。</li>
+            <li><strong>≥4 列</strong>：在顶栏「当前视角 / Image View」统一切换，清除单卡选择。每张卡只留一个角标，如 front_cam · 1/6，点击切下一路。</li>
+            <li><strong>list&lt;image&gt;</strong>：这是一个有序图集，卡片显示首图和右下角 1/N，详情逐张浏览。</li>
+            <li>切换视角时只叠加 <code>target_field</code> 绑定当前图的框或轮廓，标注数同步变化。缺图显示缺失状态，不拿别的视角补位。</li>
             <li>选音频列时显示可试听的波形条；选对话列时取前两轮正文；其他普通标量或 JSON 统一走简洁摘要卡片。</li>
             <li>运行产出的派生分数列不会自动抢占画廊主图位置。</li>
           </ul>
@@ -1017,6 +1097,12 @@
     <!-- 4 -->
     <section class="pg-chapter is-hidden" id="c4">
       <h2 class="pg-ch-title">4. 数据怎么导进来（两步向导与三种来源）</h2>
+      <aside class="pg-story" aria-label="典型业务场景">
+        <header><span>智驾数据工程师</span>典型业务场景 · 从原桶建库，保留两版标注</header>
+        <p><b>需求</b>历史路测数据已在对象存储桶里。团队想零拷贝建库，等精标回件后再对比新旧两版行人框。</p>
+        <p><b>建库</b>第 1 步选 nuScenes，按提示核对 v1.0-*/、samples/ 和 sweeps/，选中授权目录。第 2 步直接看按帧组装的预览，抽查相机和点云是否对齐，再确认入库。</p>
+        <p><b>回件</b>选「按 ID 补列」，用 item_id 匹配原样本，把复核框写进新列。两版真值可以对照，原桶文件无需搬动。</p>
+      </aside>
       <p class="pg-lead">
         导入做成两步走完：<strong>第 1 步选目标草稿、写入方式和来源 → 第 2 步看前 5 行真实预览、核对每一列的字段归属后直接入库</strong>。低频设置默认折叠，不让用户在首屏做一堆复杂配置。
       </p>
@@ -1047,7 +1133,7 @@
           <rect x="478" y="12" width="214" height="98" rx="8" fill="var(--pg-soft-purple)" stroke="var(--pg-purple)" stroke-width="1.4"/>
           <text x="490" y="34" font-size="12" font-weight="700" fill="var(--foreground, #171717)">第 2 步：前 5 行预览与映射</text>
           <text x="490" y="54" font-size="10.8" fill="var(--muted-foreground, #475569)">• 表头直接选已有列、新建或跳过</text>
-          <text x="490" y="71" font-size="10.8" fill="var(--muted-foreground, #475569)">• 行业专用格式在这里显式指定</text>
+          <text x="490" y="71" font-size="10.8" fill="var(--muted-foreground, #475569)">• 沿用所选格式，可改选或恢复自动识别</text>
           <text x="490" y="88" font-size="10.8" fill="var(--muted-foreground, #475569)">• 最右状态列校验整批所有行</text>
 
           <line x1="692" y1="61" x2="722" y2="61" stroke="var(--muted-foreground, #64748b)" stroke-width="1.4" marker-end="url(#pa2)"/>
@@ -1077,7 +1163,8 @@
             <li><strong>表格与清单</strong>（CSV / TSV / JSONL / Parquet / JSON）：每行成一条样本；要关联图片或音频时，在清单里写同批文件的相对路径一起上传。也直接支持 <strong>Parquet 内嵌二进制图片</strong>（<code>struct&lt;bytes: binary, path: string&gt;</code> 或裸 <code>binary</code> 图像列）：本地小批按图片魔数解出落托管桶预览，云桶海量 Parquet 通过 <code>FileRef</code> 的 <code>parquet_cell</code> 按行列零拷贝解码；兼容规则为 <code>bytes</code> 优先，缺 <code>bytes</code> 退回 <code>path</code> 走路径关联，两者均为空记 <code>null</code>（不阻断整批）。</li>
             <li><strong>文件与文件夹</strong>（图片 / 音视频 / TXT / MD）：支持单文件成条、按子文件夹名打类别标签，或把平铺同名 / 同一子目录下的配套文件合为一条。</li>
             <li><strong>标准标注包（自动识别）</strong>：支持 COCO、YOLO、<strong>Pascal VOC (XML)</strong>（2D 检测轻量兼容）、分割掩码、CVAT XML、Label Studio JSON，保留原工具导出的目录结构一起上传即可，解析器自动兼容常见目录名小差异。</li>
-            <li><strong>行业专用格式（第 2 步指定）</strong>：LeRobot、MCAP、nuScenes、OpenLABEL、<strong>KITTI</strong>、DICOM、NIfTI、文档 OCR。这类格式结构接近，自动猜测容易认错，统一在上传后由第 2 步「数据格式」显式指定。其中 <strong>KITTI 3D Detection</strong>（2 期智驾，零新增字段类型）支持标准 <code>velodyne + image_2 + calib + label_2</code>（可选 <code>image_3</code>），入库统一将左相机坐标系底面中心 + <code>ry</code> 转为平台 LiDAR 系 <code>{center, size, yaw}</code>，<code>DontCare</code> 保留在 2D 忽略态，导入时自动执行首帧 3D-to-2D 投影校验。</li>
+            <li><strong>行业专用格式（第 1 步先选）</strong>：LeRobot、MCAP、nuScenes、OpenLABEL、<strong>KITTI</strong>、DICOM、NIfTI、文档 OCR。本地上传和对象存储接入都可在第 1 步点选格式，先看所需文件与目录，再上传或选择桶内路径。再次点击取消。选定后，本地上传的「查看示例」只列出该格式的文件示例和试用入口。通用数据默认自动识别。第 2 步直接按选定格式解析首屏，可在「数据格式」改选或切回自动识别。缺件时列出缺项，补齐前不能提交。
+            <br>LeRobot：meta/info.json、data/、videos/；MCAP：.mcap；nuScenes：v1.0-*/、samples/、sweeps/；OpenLABEL：.json 标注与关联帧。DICOM：同序列 .dcm 目录或 .zip；NIfTI：.nii 或 .nii.gz；文档 OCR：PDF 或扫描件与 ocr_blocks.json。其中 <strong>KITTI 3D Detection</strong>支持标准 <code>velodyne + image_2 + calib + label_2</code>（可选 <code>image_3</code>），入库统一将左相机坐标系底面中心 + <code>ry</code> 转为平台 LiDAR 系 <code>{center, size, yaw}</code>，<code>DontCare</code> 保留在 2D 忽略态，导入时自动执行首帧 3D-to-2D 投影校验。</li>
           </ul>
         </div>
       </div>
@@ -1085,11 +1172,55 @@
       <div class="pg-note">
         <strong>两种写入模式怎么防误操作：</strong>选「按 ID 补充字段或标注」时，不会凭空新增样本，而是按文本 <code>item_id</code> 精确对齐。导入外部精标结果时默认写进<strong>独立新标注列</strong>，不会静默覆盖已有真值；如果是从 Tars 导出去精标再回传，可以选填交接单号 <code>handoff_id</code> 做完整回件核对。列名也无需强改：媒体列按路径值识别，用 <code>messages / segments / candidates</code> 这类推荐列名直接走免配识别，用自定义列名在第 2 步表头改一下类型即可。
       </div>
+
+      <section class="t4427-section" id="tars4427-embodied-kitti-boundary" aria-label="具身时序两栖粒度规则与 KITTI Raw 兼容边界">
+        <div class="t4427-section-head">
+          <h3>行业导入边界：具身 / 时序两栖粒度规则 + KITTI Raw 兼容说明</h3>
+          <span class="pg-pill c-teal">2 期智驾 &amp; 具身工程口径</span>
+        </div>
+        <p class="pg-lead" style="margin-bottom:10px;">
+          真实业务桶里的具身数据与智驾数据并不总按单一模板摆放。第 1 步先选行业格式核对所需目录，第 2 步再确认「按帧还是按轨迹建样本」与预览，避免入库后才发现训练切分泄漏或标定对不上。
+        </p>
+
+        <div class="pg-grid-2">
+          <div class="pg-card t-teal">
+            <h4>HF 逐帧 Parquet 直导 vs Episode 轨迹聚合（两栖粒度）</h4>
+            <p>Hugging Face 上常见的具身 Parquet 文件，往往每一行是一帧（包含 <code>image</code>、<code>wrist_image</code>、<code>state</code>、<code>actions</code>、<code>timestamp</code>、<code>episode_index</code>）。导入 Tars 时按用途二选一：</p>
+            <ul>
+              <li><strong>方式 1 · 走「表格与清单」直导（1 帧 = 1 行）</strong>：与 Hugging Face 数据集浏览器保持一致，每行直接对应单个时间步；适合快速抽帧浏览、按单帧图像与动作做切片微调或离线筛选异常帧。</li>
+              <li><strong>方式 2 · 走「具身 LeRobot / 按 <code>episode_index</code> 聚合」（1 条 Episode = 1 行）</strong>：把同一 <code>episode_index</code> 的连续帧归并为 1 条轨迹样本，原始 <code>.parquet</code> 留对象存储零拷贝引用（见 <code>time_series</code> 契约）。支持多路相机同步回放、LTTB 关节曲线联看、按整条轨迹切分 <code>train / val / test</code> 防同轨迹泄漏；且在 Episode 详情内提供<strong>「逐帧明细表」</strong>下钻核对任意一帧原值。</li>
+            </ul>
+            <div class="t4427-links">
+              <a class="t4427-link" href="reference.html#asset-time_series">查看 time_series 标准结构契约 →</a>
+            </div>
+          </div>
+
+          <div class="pg-card t-amber">
+            <h4>KITTI 3D Detection 与 KITTI Raw 兼容边界</h4>
+            <p>除标准评测基准目录外，真实客户对象存储桶常见历史采集目录或混合私有清单，Tars 按三档清晰区分处理边界：</p>
+            <ul>
+              <li><strong>标准 KITTI 3D Detection</strong>（<code>velodyne/ + image_2/ + calib/ + label_2/</code>，可选 <code>image_3/</code>）：全自动解析标定矩阵、将左相机底面中心 + <code>ry</code> 转为平台 LiDAR 系 <code>{center, size, yaw}</code>，保留 <code>DontCare</code> 2D 忽略态，并执行首帧 3D-to-2D 投影自检。</li>
+              <li><strong>KITTI Raw 双目录兼容</strong>（<code>velodyne_points/ + image_00~03/ + oxts/</code>，外参 <code>calib_*.txt</code> 可选）：KITTI 解析器原生兼容该目录布局；若桶内缺失外参文件，仍可正常浏览 3D 点云与多路图像，但详情页自动停用 3D-to-2D 相机投影并标明缺失原因，绝不靠猜外参强画错框。</li>
+              <li><strong>混合私有清单（如自研 <code>manifest.json</code>）</strong>：不强行硬猜私有字段命名，统一建议按通用 JSONL 清单或 Python SDK 转换脚本映射为标准列导入。</li>
+            </ul>
+            <div class="t4427-links">
+              <a class="t4427-link" href="reference.html#asset-calibration">查看 calibration 标定契约 →</a>
+              <a class="t4427-link" href="reference.html#asset-point_cloud">查看 point_cloud 元数据契约 →</a>
+            </div>
+          </div>
+        </div>
+      </section>
     </section>
 
     <!-- 5 -->
     <section class="pg-chapter is-hidden" id="c5">
       <h2 class="pg-ch-title">5. 怎么跑批量预标注与看预标注统计</h2>
+      <aside class="pg-story" aria-label="典型业务场景">
+        <header><span>多模态后训练团队</span>典型业务场景 · 从 2 万条图文对话中挑出答非所问的样本</header>
+        <p><b>难点</b>有的回答读起来很流畅，却和图片内容对不上。团队希望按 Rubric 分开评估图文一致性和回答完整性。</p>
+        <p><b>试跑</b>先用 1–3 条已核过的对话试跑，确认每项都有数值分和理由，分数方向也正确，再提交全量异步任务。</p>
+        <p><b>复核</b>点击图文一致性分布里的低分柱子，下钻看原图和回答。把确实看错图的样本送去改写，评分有争议的留给人工复审。</p>
+      </aside>
       <p class="pg-lead">
         点开数据集里的「批量预标注」，看到的首先是<strong>历史运行记录列表</strong>，方便随时回看过去跑过哪些模型、效果怎样。要跑新任务时点「新建任务」，先拿 1–3 条样本试跑看一眼结果，满意再提交全量异步执行。质量打分和 LLM 裁判也合并在这里，按当前数据集类型自动默认最常用的任务。
       </p>
@@ -1167,8 +1298,14 @@
     <!-- 6 -->
     <section class="pg-chapter is-hidden" id="c6">
       <h2 class="pg-ch-title">6. 怎么筛选数据、无标注搜内容与语义画布</h2>
+      <aside class="pg-story" aria-label="典型业务场景">
+        <header><span>ASR 数据工程师</span>典型业务场景 · 在 10 万条未标注通话里找退费投诉</header>
+        <p><b>急单</b>客服组明早要复盘退费投诉。录音还没做预标注，客户也不一定会直接说“退费”。</p>
+        <p><b>找样本</b>等轻量转写索引就绪，用语义检索搜“钱一直没退回来”。到语义画布圈选离群簇，试听“扣了两次款”等少见说法，剔除坐席宣读退款政策的录音。</p>
+        <p><b>复用</b>把核对过的筛选条件存为视图。下一批录音到齐后，质检同事可以沿用同一口径抽查。</p>
+      </aside>
       <p class="pg-lead">
-        数据浏览页把「按条件精准过滤」和「无预标注语义搜索、找相似、语义画布」放在同一个工作台里。无标注时也能搜「图里有小汽车」或「音频里讲过退货政策」，但两者底层走的不是同一条路，都要先满足对应的轻量索引前置条件。
+        数据浏览页把「按条件精准过滤」和「无预标注语义搜索、找相似、语义画布」放在同一个工作台里。没有预标注也能按画面或语音内容检索。先选要查的字段，确认相应索引已经建好。
       </p>
 
       <div class="pg-grid-2">
@@ -1183,9 +1320,10 @@
         </div>
 
         <div class="pg-card t-teal">
-          <h4>2. 无预标注时，怎么搜「图里有小汽车」和「音频里讲过 XXX」？</h4>
+          <h4>2. 无预标注也能搜：文搜图 + 文搜视频画面 + 搜音频</h4>
           <ul>
             <li><strong>以文搜图（如搜「小汽车」）</strong>：靠<strong>图文跨模态向量模型</strong>（如本地 <code>siglip-2-onprem</code> 或云端 <code>gemini-embedding-2</code>）把图片和查询词映射到同一向量空间。建好图像向量索引后，输入文字实时算余弦相似度返回 Top-K。搜画面主体和场景很准；大图角落极小目标或精确计数仍需目标检测预标注。</li>
+            <li><strong>文搜视频画面</strong>：输入“包含汽车的画面”，找的是镜头里的车，即使字幕里没有“汽车”也能检索。点命中时间直接看原片；想找说话人提到汽车的片段，则要查转写。</li>
             <li><strong>搜音频讲过的内容（如「讲解蓝牙耳机连不上」）</strong>：纯声学向量搜不出具体说话内容，必须走<strong>音频「言语 + 声学」双轨</strong>——
               <br>• <strong>言语轨（讲了什么）</strong>：已有转写列，或无标注时启用一次<strong>索引级轻量 ASR</strong>（如内网 <code>Whisper-large-v3</code> / <code>Paraformer-v2</code>，只进检索索引不污染业务真值列），建 <strong>BM25 全文 + 文本向量</strong>混合检索，直接命中具体时间段（如 <code>01:12–01:28</code>）点一下跳去播放；
               <br>• <strong>声学轨（有什么声音）</strong>：按 5–10 秒滑动窗抽声学向量，搜「警笛声」「哭声」「电流噪音」并自动合并相邻 ≤2 秒片段。
@@ -1193,6 +1331,35 @@
           </ul>
         </div>
       </div>
+
+      <h3 class="pg-subh" id="video-frame-search">文搜视频画面：从一句描述定位到原片的第几秒</h3>
+      <p>先异步构建帧级向量索引与视频时间位置索引。原始 MP4 零拷贝留在对象存储；Lance v2 只存稀疏帧向量、轻量预览帧和定位信息。每帧是可独立检索的逻辑样本，一条视频在主样本表中仍只有一行。</p>
+      <div class="pg-svg-wrap">
+        <svg class="pg-svg" id="video-frame-pipeline" viewBox="0 0 1000 458" role="img" aria-label="视频解析、抽帧、帧级向量索引与视频时间位置索引联合检索流程">
+          <defs><marker id="vf-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#72869e"/></marker></defs>
+          <g fill="none" stroke="#72869e" stroke-width="1.5" marker-end="url(#vf-arrow)">
+            <path d="M190 41H244"/><path d="M635 41H691"/><path d="M841 72V90H245V112"/><path d="M841 72V90H755V112"/>
+            <path d="M245 189V219"/><path d="M755 189V219"/><path d="M482 257H516"/>
+            <path d="M755 294V321H122V347"/><path d="M755 294V321H374V347"/><path d="M755 294V321H626V347"/><path d="M755 294V321H878V347"/>
+          </g>
+          <g fill="var(--pg-soft-blue)" stroke="#96b6e5"><rect x="6" y="10" width="184" height="62" rx="10"/><rect x="246" y="10" width="389" height="62" rx="10"/><rect x="693" y="10" width="301" height="62" rx="10"/></g>
+          <g fill="var(--pg-soft-teal)" stroke="#72b9b0"><rect x="6" y="114" width="476" height="75" rx="10"/><rect x="518" y="114" width="476" height="75" rx="10"/></g>
+          <g fill="var(--pg-soft-purple)" stroke="#b5a4da"><rect x="6" y="221" width="476" height="73" rx="10"/><rect x="518" y="221" width="476" height="73" rx="10"/></g>
+          <g fill="var(--card,#fff)" stroke="#9aaec4"><rect x="6" y="349" width="232" height="91" rx="10"/><rect x="258" y="349" width="232" height="91" rx="10"/><rect x="510" y="349" width="232" height="91" rx="10"/><rect x="762" y="349" width="232" height="91" rx="10"/></g>
+          <g text-anchor="middle" fill="currentColor" font-size="15" font-weight="600">
+            <text x="98" y="46">原始视频 MP4</text><text x="440" y="35">视频解析与抽帧</text><text x="843" y="46">Frame 001、002、003 …</text>
+            <text x="244" y="144">多模态特征提取 → 帧级向量索引</text><text x="756" y="144">视频时间位置索引</text>
+            <text x="244" y="250">“包含汽车的画面” → 文本向量 → ANN 检索</text><text x="756" y="250">命中视频帧 → 关联原片和时间戳</text>
+            <text x="122" y="384">展示命中画面</text><text x="374" y="384">点击跳转原视频</text><text x="626" y="384">聚合连续命中帧</text><text x="878" y="384">保存筛选视图</text>
+            <g font-size="13" font-weight="400"><text x="440" y="57">固定 FPS / 关键帧 / 场景切变</text>
+              <text x="244" y="169">SigLIP / CLIP · 一帧一个向量</text><text x="756" y="169">sample_id + target_field + frame_index + timestamp_ms</text>
+              <text x="244" y="275">同模型编码，联合日期、划分等结构化条件过滤</text><text x="756" y="275">第 63 帧 · 4200 ms · 同一视频按最佳帧排序</text>
+              <text x="122" y="412">缩略图和时间 00:04.2</text><text x="374" y="412">定位到 4.2 秒并暂停</text><text x="626" y="412">生成片段，送交精标</text><text x="878" y="412">或创建训练子集</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <p class="pg-note"><strong>核对命中位置：</strong>同一样本、同一视频列内，相邻命中间隔不超过 1 秒就合并成片段。按原片时间戳跳转，不能把抽帧序号当作秒数。离线示例用随包短片的已核对画面演示检索；其他视频须先建索引。稀疏抽帧可能漏掉一闪而过的目标。</p>
 
       <h3 class="pg-subh">平台支持的 5 种检索方式、前置条件与实现方案</h3>
       <div class="pg-table-wrap">
@@ -1248,6 +1415,12 @@
     <!-- 7 -->
     <section class="pg-chapter is-hidden" id="c7">
       <h2 class="pg-ch-title">7. 怎么评估模型与做 A/B 对比</h2>
+      <aside class="pg-story" aria-label="典型业务场景">
+        <header><span>感知算法工程师</span>典型业务场景 · 总分涨了，远处的行人还看得见吗？</header>
+        <p><b>上线前</b>微调后的 v2.3 总体精度高于线上 v2.1。路测同事却发现，远处的小目标更容易漏掉。</p>
+        <p><b>对照</b>锁定相同的数据版本、子集、划分、真值列和类别映射，分别评估两版预测。勾选两份冻结报告，只对交集样本做 A/B 对比。</p>
+        <p><b>定位</b>从双向 Delta 图找到 AP_small 的负向变化，点开旧版命中、新版漏检的帧，整理出一组远距离行人回归用例。</p>
+      </aside>
       <p class="pg-lead">
         模型评估同样先展示历史评估列表。新建评估时锁死「版本、子集、划分、真值列、预测列和类别对应表」，跑完后生成不可篡改的冻结报告。换新模型迭代时，勾选两条同基线评估就能直接看 A/B 哪里涨了、哪里跌了。
       </p>
@@ -1316,6 +1489,12 @@
     <!-- 8 -->
     <section class="pg-chapter is-hidden" id="c8">
       <h2 class="pg-ch-title">8. 怎么挖难例，并接上精标和外部训练</h2>
+      <aside class="pg-story" aria-label="典型业务场景">
+        <header><span>数据运营负责人</span>典型业务场景 · 把漏检帧送去精标，再交付训练集</header>
+        <p><b>选题</b>把评估退步的错题和没有真值的低置信、多模型分歧样本合并去重，标明哪些要复核、哪些要从头画框。</p>
+        <p><b>交接</b>导出外部精标包时自动脱壳。标注方按相对路径打开图片，拿到样本 ID 和所需标注，无需访问内部存储连接。</p>
+        <p><b>交付</b>精标回件按 item_id 写入新真值列。核对漏回和重复 ID，抽检通过后发布 V1.2，再选新列导出带图片和标注的训练集，交给外部训练团队。</p>
+      </aside>
       <p class="pg-lead">
         Tars 没有在顶部单开一个孤立的「难例挖掘」菜单——因为找难例本来就发生在两个现成的地方：手里有真值时直接从「模型评估」里捞错题，还没真值时从「数据浏览和预标注统计」里捞模型拿不准的样本。
       </p>
@@ -1389,6 +1568,7 @@
     <!-- 9 -->
     <section class="pg-chapter is-hidden" id="c9">
       <h2 class="pg-ch-title">9. 底层怎么存：同时扛住「在线点选查询」和「大批量扫描」</h2>
+      <div class="pg-note" id="export-boundary"><strong>导出默认脱壳</strong>。COCO、YOLO、Parquet、WebDataset 和外部精标包只交付相对路径或媒体本身，如 images/000001.jpg；HF Parquet 可内嵌图片字节。JSONL、CSV、Parquet 索引里的 standalone 文件只写原桶 URI，或按需换发的临时 HTTPS 签名地址。tar_range 与 parquet_cell 默认物化为独立文件或重打包为标准分片；零拷贝流读由 Tars SDK 透明处理。禁止外发 connection_id、locator_kind 或 canonical_uri 键。sha256 默认不导出，勾选「附带文件校验和（Checksum）」才单列提供。</div>
       <p class="pg-lead">
         多模态数据平台日常要同时承接两类截然相反的读写负载：一类是<strong>在线点选查询</strong>（翻表分页、按 <code>item_id</code> 秒开单条详情、多条件组合筛选、画廊实时过滤和找相似），要求几十毫秒出结果；另一类是<strong>大批量顺序扫描</strong>（导出百万条训练清单、全量跑预标注分片、全量评估算 mAP/WER、批量回填特征），要求高吞吐连续扫列、并且不能把正在看页面的在线用户拖慢。Tars 用三层解耦存储把这两类负载稳稳接住。
       </p>
@@ -1450,6 +1630,129 @@
           </ul>
         </div>
       </div>
+      <div id="media-record-examples" class="pg-card">
+        <h4>附录 · 平台内部存储记录结构与导出结果</h4>
+        <p>左列的四项定位信息由平台导入或索引时自动生成。右列展示导出默认脱壳后的同一条样本，接收方无需填写或解析 FileRef。</p>
+        <div class="pg-grid-2"><div><strong>内部记录 · 独立原图</strong><pre class="pg-code">{
+  "item_id": "001",
+  "left": {
+    "canonical_uri": "s3://road/cam_l/001.jpg",
+    "locator_kind": "standalone",
+    "connection_id": "road_readonly",
+    "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+  }
+}</pre></div><div><strong>JSONL 清单 · 原桶直读</strong><pre class="pg-code">{"item_id":"001","left":"s3://road/cam_l/001.jpg"}</pre><p>接收方用自己的读权限，也可按需换发临时签名 URL。标准包则用 images/001.jpg。</p></div></div>
+        <div class="pg-grid-2"><div><strong>内部记录 · 分片中的语音</strong><pre class="pg-code">{
+  "item_id": "042",
+  "recording": {
+    "canonical_uri": "oss://voice/part-01.tar",
+    "locator_kind": "tar_range",
+    "member": "042.wav", "data_offset": 512, "length": 8192,
+    "connection_id": "voice_ro",
+    "sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+  }
+}</pre></div><div><strong>打包交付 · 直接读取音频</strong><pre class="pg-code">{"item_id":"042","recording":"audio/042.wav"}</pre><p>tar_range 和 parquet_cell 都先物化或重打包；需要零拷贝时用 Tars SDK 透明流读。禁止外发 connection_id 和 locator_kind。sha256 默认省略，勾选 Checksum 才单独附列。</p></div></div>
+      </div>
+
+      <section class="t4427-section" id="tars4427-three-layer-arch" aria-label="行业大文件三层架构对照表">
+        <div class="t4427-section-head">
+          <h3>三层架构对照：原件零拷贝不动 + 标注与索引归一 Tars 标准 + 查看器按需直读 / 动态瓦片</h3>
+          <span class="pg-pill c-blue">点云 / 具身 / 医疗统一落地范式</span>
+        </div>
+        <p class="pg-lead" style="margin-bottom:8px;">
+          面对动辄几十 TB 的行业大文件，Tars 坚持「<strong>大文件原件不搬家、不转私有格式；标注、标定与索引归一 Tars 标准；前端查看按视口按需直读或动态切瓦片；导出再无损还原下游格式</strong>」。下表对比三类典型行业数据在各层的真实落法：
+        </p>
+
+        <div class="pg-table-wrap">
+          <table class="pg-table">
+            <thead>
+              <tr>
+                <th style="width:14%">行业数据类型</th>
+                <th style="width:22%">第 1 层 · 原始大文件<br><span style="font-weight:400">是否转 Tars 格式 / 怎么存</span></th>
+                <th style="width:24%">第 2 层 · 标注、标定与索引<br><span style="font-weight:400">归一 Tars 标准结构</span></th>
+                <th style="width:22%">第 3 层 · 前端查看器<br><span style="font-weight:400">按需直读 / 降采样 / 瓦片</span></th>
+                <th style="width:18%">导出交付<br><span style="font-weight:400">如何转回下游格式</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>智驾 3D 点云与标定</strong><br><small>KITTI / nuScenes / OpenLABEL</small></td>
+                <td><strong>不转换、零拷贝留桶</strong>。<br>原始 <code>.bin / .pcd / .las</code> 与相机原图留在客户 S3 / OSS / MinIO，托管空间计 <code>0 GB</code>。</td>
+                <td><strong>归一 Tars 标准</strong>。<br>点云元信息入 <a href="reference.html#asset-point_cloud"><code>point_cloud</code></a>，外参统一归一 <code>lidar → camera</code> 入 <a href="reference.html#asset-calibration"><code>calibration</code></a>，3D 框统一 LiDAR 系入 <code>detections_3d</code>。</td>
+                <td>3D / BEV 查看器按需直读单帧点云；超密点云可先加载可选 <code>lod_preview_ref</code> 降采样预览，具备标定时实时投影 3D 框至相机图。</td>
+                <td>导出清单元件路径（<code>FileRef</code> 脱壳），按需转回 KITTI <code>label_2</code>、nuScenes JSON 或 OpenLABEL 交下游训练/精标。</td>
+              </tr>
+              <tr>
+                <td><strong>具身多通道时序</strong><br><small>LeRobot v3 / MCAP / Parquet</small></td>
+                <td><strong>不转换、零拷贝留桶</strong>。<br>原始 <code>.parquet / .mcap</code> 与多路 <code>.mp4</code> 留在对象存储，不把几十万浮点帧塞进关系表。</td>
+                <td><strong>归一 Tars 标准</strong>。<br>样本表存轻量 <a href="reference.html#asset-time_series"><code>time_series</code></a> 索引（<code>fps / sync_group / channels[]</code>）与阶段标注 <code>temporal_detections</code>（<code>embodied_phase</code>）。</td>
+                <td>时间轴查看器按 <code>sync_group</code> 同步多路视频，后端按 <code>preview_downsample_spec</code> 做 LTTB 降采样画关节曲线，支持展开逐帧明细表核数。</td>
+                <td>默认脱壳 <code>file_ref</code>，保留原 Parquet / MCAP 零拷贝引用或导出标准 LeRobot v3 目录与切分清单供 VLA 训练直接读取。</td>
+              </tr>
+              <tr>
+                <td><strong>医疗 3D 体数据与病理 WSI</strong><br><small>DICOM / NIfTI / <code>.svs</code> / <code>.ome.tif</code></small></td>
+                <td><strong>不转换、原精度留桶</strong>。<br>原始 <code>.dcm / .nii.gz</code> 与 <code>.svs / .ome.tif</code> 原样留对象存储，不破坏临床 HU 像素精度，也不离线预切海量碎瓦片。</td>
+                <td><strong>归一 Tars 标准</strong>。<br>体素维度、<code>spacing_mm</code>、默认窗宽窗位、<code>phi_deidentified</code> 与 <code>wsi_meta</code> 入 <a href="reference.html#asset-medical_volume"><code>medical_volume</code></a>；病灶入 <code>segmentation</code>（<code>medical_3d_mask</code> / Level-0 归一化坐标）。</td>
+                <td>3D 影像按层直读并实时算窗宽窗位与 MPR；病理 WSI 走 OpenSeadragon + OpenSlide/libvips 按视口 HTTP Range 实时切 256×256 瓦片流式渲染。</td>
+                <td>强校验 <code>phi_deidentified === true</code>（WSI 同步剥离 <code>label</code> 条码通道）后，导出 NIfTI 掩码清单或 GeoJSON / QuPath 病理标注。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="t4427-links">
+          <a class="t4427-link" href="reference.html#asset-calibration">#asset-calibration 标定契约 →</a>
+          <a class="t4427-link" href="reference.html#asset-time_series">#asset-time_series 时序契约 →</a>
+          <a class="t4427-link" href="reference.html#asset-point_cloud">#asset-point_cloud 点云契约 →</a>
+          <a class="t4427-link" href="reference.html#asset-medical_volume">#asset-medical_volume 医疗/WSI 契约 →</a>
+        </div>
+      </section>
+
+      <section class="t4427-section" id="tars4427-pathology-wsi" aria-label="三期医疗影像专版：数字病理全切片 WSI 接入与查看方案">
+        <div class="t4427-section-head">
+          <h3>三期医疗影像专版：数字病理全切片 WSI（<code>.svs</code> / <code>.ome.tif</code>）接入与查看方案</h3>
+          <span class="t4427-badge-warn">3 期高专业能力 · 含 PHI 条码剥离红线</span>
+        </div>
+        <p class="pg-lead" style="margin-bottom:8px;">
+          一张 40× 病理全切片动辄 <code>100,000 × 80,000</code> 像素、单文件 1–5 GB，既不能整图拉进浏览器，也不能在入库时离线预切数万张小图把对象存储撑爆。Tars 三期采用「零拷贝头解析 + 按视口实时瓦片 + Level-0 统一坐标 + 条码通道剥离」完整方案：
+        </p>
+
+        <div class="t4427-wsi-grid">
+          <div class="pg-card t-blue">
+            <h4>1. 上传通路：API / SDK 双通路与分片直传</h4>
+            <ul>
+              <li><strong>已在医院/云对象存储桶</strong>：通过清单 API / Python SDK 零拷贝登记 <code>FileRef</code>，<code>0 GB</code> 重复上传，原件留在医院自有 MinIO / S3 桶内不出域。</li>
+              <li><strong>医院本地扫描仪大文件</strong>：通过预签名 <strong>Multipart 分片直传 + 断点续传</strong>直落目标存储桶，不经由应用网关中转，单切片数 GB 传一半断网可续传。</li>
+            </ul>
+          </div>
+
+          <div class="pg-card t-teal">
+            <h4>2. 看图架构：按视口实时 256×256 动态瓦片</h4>
+            <ul>
+              <li><strong>导入期轻扫描</strong>：仅用 <strong>HTTP Range</strong> 读取文件头，提取 <code>width / height / mpp / magnification / pyramid_levels</code>，并生成 <strong>1 张轻量缩略图</strong>进 Tier 1 供表格与画廊秒开；绝不整图下载、绝不离线预切碎图。</li>
+              <li><strong>详情期流式渲染</strong>：前端 <strong>OpenSeadragon</strong> + 后端 <strong>OpenSlide / libvips</strong> 瓦片服务按当前视口缩放层级通过 HTTP Range 实时切 <strong>256×256 瓦片</strong>流式返回，配套宏观导航小地图（Navigator）与基于 <code>mpp</code>（微米/像素）的实时物理比例尺。</li>
+            </ul>
+          </div>
+
+          <div class="pg-card t-purple">
+            <h4>3. 标注与导出：Level-0 归一化坐标与 QuPath 互通</h4>
+            <ul>
+              <li><strong>统一坐标锚点</strong>：无论医生在哪个缩放倍率下画框或勾画肿瘤边界，所有标注统一锚定 <strong>Level-0 全分辨率归一化坐标（<code>0..1</code>）</strong>，彻底消除不同倍率换算误差。</li>
+              <li><strong>Patch 推理与生态导出</strong>：天然支持大视野 Patch 滑窗模型推理并将打分还原成全片热力图（Heatmap）；导出支持标准 <strong>GeoJSON / QuPath</strong> 病理标注格式，方便病理医生无缝回看复核。</li>
+            </ul>
+          </div>
+
+          <div class="pg-card t-rose">
+            <h4>4. PHI 合规红线：默认剥离 <code>label</code> 宏拍条码图</h4>
+            <ul>
+              <li><strong>三重脱敏门禁</strong>：入库先扫描文件名、路径与元数据标签的 PHI 信息，并校验 <code>phi_deidentified === true</code>，未脱敏样本阻断外发与导出。</li>
+              <li><strong>切片条码通道隔离</strong>：<code>.svs</code> 等切片文件常内嵌拍摄玻片标签纸的 <code>label</code> 通道（含医院病理号、条码与患者姓名）。Tars 默认启用 <code>wsi_meta.label_channel_stripped: true</code>，缩略图与瓦片接口一律屏蔽/剥离 <code>label</code> 宏拍条码图，防止隐私从预览入口泄漏。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="t4427-links">
+          <a class="t4427-link" href="reference.html#asset-medical_volume">查看 medical_volume + WSI 完整字段与双样例 JSON →</a>
+        </div>
+      </section>
     </section>
 
   </div>
@@ -1497,7 +1800,7 @@
         <h4>双目道路样本怎么读</h4>
         <ul>
           <li><code>item_id</code> 是对齐锚点。外部标注团队改完框后，只传 JSON 回来就能精确写回样本 <code>"001"</code>，不用重传原图。</li>
-          <li><code>front_cam</code> 和 <code>rear_cam</code> 只存 <code>FileRef</code>，画廊浏览自动出现视角切换；四个核心字段各司其职：
+          <li><code>front_cam</code> 和 <code>rear_cam</code> 是两个原始 image 字段，卡片内可切换。导出清单只给两个地址，标准包用相对路径。四个核心字段各司其职：
             <br>• <code>canonical_uri</code>：大文件留在客户云桶（托管计 0 GB），只记地址不搬运，省去重复存储和迁移成本；
             <br>• <code>locator_kind</code>：兼容散文件（<code>standalone</code>）、WebDataset 未压缩 <code>.tar</code> 字节截读（<code>tar_range</code>）和 Hugging Face 内嵌图 Parquet 行列解码（<code>parquet_cell</code>），几十 TB 语料不必重拆包，上层功能无感；
             <br>• <code>connection_id</code>：权限绑在云桶连接上，每次预览、预标注或导出实时复核授权，云端撤权立刻停读；
@@ -1579,7 +1882,7 @@
     // 核心素材与模态内容 (17)
     ['asset', 'conversation', '多轮对话', '1 期通用', '[{"role":"user","content":"…"}]', '推荐名 messages 自动 / 异名表头选 / SFT 包', '表：首末轮与轮数 · 廊：前两轮正文 · 详：按角色逐轮'],
     ['asset', 'candidates', '多候选响应', '1 期通用', '[{"candidate_id":"A","text":"…"},…]', '推荐名 candidates 自动 / 表头选（≥2项）', '表：候选数 · 廊：配排序时显示胜者 · 详：并排对比'],
-    ['asset', 'image', '图像', '1 期通用', 'FileRef / Parquet struct<bytes,path>', '按路径值/Parquet内嵌图魔数自动识别 / 表头 / 标注包', '表：缩略图 · 廊：主图叠框与切视角 · 详：缩放叠层'],
+    ['asset', 'image', '图像', '1 期通用', 'FileRef / Parquet struct<bytes,path>', '按路径值/Parquet内嵌图魔数自动识别 / 表头 / 标注包', '表：缩略图 · 廊：单图直看，2–3 列卡内切，4 列起顶栏切 · 详：缩放叠层'],
     ['asset', 'audio', '音频', '1 期通用', 'FileRef → "call.wav"', '按路径值自动识别 / 表头 / 音频包', '表：图标与文件名 · 廊：波形试听条 · 详：全宽波形+分轨'],
     ['asset', 'video', '视频', '1–2 期', 'FileRef → "front.mp4"', '按路径值自动识别 / 表头 / 行业包', '表：封面或播放图标 · 廊：封面与事件数 · 详：播放/轨迹'],
     ['asset', 'document', '文档', '3 期文档', 'FileRef → "doc/001.pdf"', '表头可选 / 文档 OCR 专包', '表：文档名或解析预览 · 廊：OCR 摘要 · 详：原页/文本'],
@@ -1689,6 +1992,22 @@
   document.getElementById('p-prev').addEventListener('click', () => { const i = CHS.findIndex(x => x[0] === cur); if (i > 0) go(CHS[i - 1][0], false); });
   document.getElementById('p-next').addEventListener('click', () => { const i = CHS.findIndex(x => x[0] === cur); if (i < CHS.length - 1) go(CHS[i + 1][0], false); });
   sync();
+})();
+(function () {
+  function syncLifecycleHash() {
+    const h = decodeURIComponent(location.hash.replace(/^#/, ''));
+    if (!h) return;
+    const target = document.getElementById(h);
+    if (!target) return;
+    const ch = target.closest('.pg-chapter');
+    if (ch && ch.id) {
+      const tab = document.querySelector('.pg-tab[data-goto="' + ch.id + '"]');
+      if (tab) tab.click();
+    }
+    requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant', block: 'start' }));
+  }
+  window.addEventListener('hashchange', syncLifecycleHash);
+  syncLifecycleHash();
 })();
 </script>
 <script>

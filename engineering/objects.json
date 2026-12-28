@@ -503,10 +503,10 @@
       "W10"
     ],
     "boundary": "版本或修订固定",
-    "identity": "用样本修订、资源字段和资源版本确定要读哪份文件。例如 screenshot 的外部 URI 指向前视图，既不是样本 ID，也不代表已获读权限。",
+    "identity": "用样本修订、资源字段和资源版本确定要读哪份文件，并承载 3 类行业素材值对象契约（CalibrationAsset / TimeSeriesAsset / PointCloudAsset，原件零拷贝留对象存储）。例如 screenshot 的外部 URI 指向前视图，既不是样本 ID，也不代表已获读权限。",
     "plainDefinition": "资源引用是按字段保存的文件地址和定位信息。例如一条记录的右侧道路图可以留在客户桶里，查看器获准后依地址打开。",
     "crossCutting": false,
-    "fieldCount": 11,
+    "fieldCount": 14,
     "opCount": 2,
     "x": 838,
     "y": 307,
@@ -576,6 +576,24 @@
         "group": "DAT",
         "type": "Union",
         "constraint": "standalone | tar_range | parquet_cell | temporal_span；物理定位契约，拒绝 .tar.gz 裸 Range 与伪 Parquet 偏移。"
+      },
+      {
+        "name": "calibration_asset (CalibrationAsset)",
+        "group": "DAT",
+        "type": "JSON?",
+        "constraint": "tars.asset.calibration.v1：coordinate_frame（ego_lidar_rfu/flu）、sensors[]（intrinsic_3x3、distortion_model/coeffs、lidar→camera extrinsic_4x4、rotation_quat[x,y,z,w]、translation_m、image_size）；见 reference.html#asset-calibration。"
+      },
+      {
+        "name": "time_series_asset (TimeSeriesAsset)",
+        "group": "DAT",
+        "type": "JSON?",
+        "constraint": "tars.asset.time_series.v1：source_format（lerobot_v3/mcap/parquet_frame_table/csv）、file_ref（导出脱壳）、clock_unit、fps、duration_sec、frame_count、sync_group、channels[]、preview_downsample_spec（LTTB）、frame_table_drilldown；见 reference.html#asset-time_series。"
+      },
+      {
+        "name": "point_cloud_asset (PointCloudAsset)",
+        "group": "DAT",
+        "type": "JSON?",
+        "constraint": "tars.asset.point_cloud.v1：file_ref（.bin/.pcd/.las 原件零拷贝）、point_format（xyzi/xyzrgb/xyzt/xyzirgb）、point_count、coordinate_frame、bounds_m、sweep_index、sequence_id、timestamp_ms、lod_preview_ref；见 reference.html#asset-point_cloud。"
       }
     ],
     "operations": [
@@ -3946,9 +3964,9 @@
   },
   {
     "id": "MedicalVolumeAsset",
-    "name": "医疗体序列",
+    "name": "医疗体序列与病理 WSI 资产",
     "domain": "A",
-    "identity": "按系列与资源修订定位，实际驻留与导出目的地分别追踪。",
+    "identity": "按系列与资源修订定位，统一承载 3D 影像体（volume_3d：CT/MR/US）与三期数字病理全切片（wsi_pyramid_2d：.svs/.ome.tif）元数据（tars.asset.medical_volume.v1），原件零拷贝留对象存储，实际驻留与导出目的地分别追踪。",
     "type": "实体",
     "stereotype": "«实体»",
     "workPackage": "181",
@@ -3956,7 +3974,7 @@
       "181"
     ],
     "boundary": "按工作空间及版本校验",
-    "plainDefinition": "医疗体序列",
+    "plainDefinition": "医疗 3D 体序列与三期病理全切片 WSI 元数据资产",
     "crossCutting": false,
     "attributes": [
       {
@@ -3966,9 +3984,33 @@
         "group": "PK"
       },
       {
-        "name": "phi_declaration",
-        "type": "Boolean?",
-        "constraint": "严格 true 且无冲突才可通过声明门禁。",
+        "name": "asset_kind / modality",
+        "type": "Enum",
+        "constraint": "volume_3d | wsi_pyramid_2d；模态覆盖 CT | MR | US | WSI（见 reference.html#asset-medical_volume）。",
+        "group": "DAT"
+      },
+      {
+        "name": "dimensions / spacing_mm",
+        "type": "int[3] / float[3]",
+        "constraint": "体素或像素维度 [x,y,z] 与物理间距 [dx,dy,dz]（mm）；原始 .dcm/.nii.gz/.svs 原精度零拷贝留桶。",
+        "group": "DAT"
+      },
+      {
+        "name": "default_window",
+        "type": "JSON?",
+        "constraint": "3D 放射默认窗宽窗位 {width, level}（实时按原始 HU 计算，不转 8-bit 损精度）；WSI 为 null。",
+        "group": "DAT"
+      },
+      {
+        "name": "phi_declaration / phi_deidentified",
+        "type": "Boolean",
+        "constraint": "严格 true 且无冲突才可通过脱敏门禁；未脱敏阻断导出、外发与外部云模型调用。",
+        "group": "DAT"
+      },
+      {
+        "name": "wsi_meta",
+        "type": "JSON?",
+        "constraint": "三期病理 WSI 扩展：width_px、height_px、mpp（微米/像素）、magnification、pyramid_levels、tile_size=256、label_channel_stripped=true（默认剥离含患者条码的 label 通道）。",
         "group": "DAT"
       },
       {
@@ -3999,7 +4041,7 @@
     "operations": [],
     "opCount": 0,
     "ccBadges": [],
-    "fieldCount": 6,
+    "fieldCount": 10,
     "tier": "derived_vo_runtime"
   },
   {
