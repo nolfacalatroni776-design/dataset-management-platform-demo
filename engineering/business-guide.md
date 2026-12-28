@@ -1,8 +1,8 @@
 # Tars 产品研发需求审阅稿
 
-本稿收录 1324 条逐点手写的需求，按平台 7 大一级导航模块分组。编号用于定位同一条中英文规格。
+本稿收录 1323 条逐点手写的需求，按平台 7 大一级导航模块分组。编号用于定位同一条中英文规格。
 
-## 数据集管理（908）
+## 数据集管理（907）
 
 ### SHL-NAV-01 · 进入数据集管理目录 / Open the Dataset Catalog
 
@@ -136,7 +136,6 @@ Non-admins see only storage summaries and health status—never cloud access key
 **关联需求 / Related requirements**
 
 - OVW-MENU-01 · 展开数据集页头「更多」治理操作菜单 / Open Dataset Header "More" Governance Menu [上游数据 / Data source]：从当前数据集「更多」菜单进入，自动绑定当前资产 ID。 / Opened from this dataset’s "More" menu with scope bound to the active dataset ID.
-- OVW-KPI-04 · 查看本版外部对象原位引用样本数（资源引用 KPI） / Inspect External In-Place Reference Count KPI [口径联动 / Related behavior]：外部对象原位引用口径与概览「资源引用」指标保持一致。 / External in-place reference counts align with the Overview "External References" KPI.
 
 ### OVW-REMOVE-01 · 发起数据集软删除检查并进入回收确认 / Initiate Dataset Soft-Delete Review and Confirmation
 
@@ -171,9 +170,9 @@ Shown only to authorized managers of an active dataset. Opening the dialog perfo
 
 **用户故事 / User Story**
 
-当数据负责人或协作者接手某个数据集版本后，希望先在一屏内摸清该版本的样本规模、预标注覆盖率、子集与划分结构、数据卡元信息及最近操作历史，判断是否可继续补录还是需另开新草稿时，点击二级导航「概览」。
+切换版本后，先核对本版数据量、子集与划分，再查看数据卡和最近操作。非空版本有本版预标注任务或已导入预标注时，概览还会显示覆盖率。
 
-When a data owner or collaborator inspects a dataset version, they click the "Overview" tab to review sample counts, pre-labeling coverage, subset/split structure, dataset card metadata, and recent activity in one place before deciding whether to import, edit, or branch a new draft.
+After switching versions, check sample counts, subsets and splits, then review the dataset card and recent activity. A nonempty version with a pre-label job or imported pre-labels also shows coverage.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -6246,33 +6245,6 @@ DatasetVersion.subsets (array) lists the version’s subsets; Subset.splits (arr
 
 - CAT-CARD-05 · 训练、验证与测试划分 / Training, validation and test splits [口径联动 / Related behavior]：空划分算在结构数量里，但不会占据样本分布条的宽度。 / An empty partition counts here but takes no width in the distribution bar.
 
-### OVW-KPI-04 · 查看本版外部对象原位引用样本数（资源引用 KPI） / Inspect External In-Place Reference Count KPI
-
-指标与展示 / Metric
-
-**用户故事 / User Story**
-
-从概览检查这版数据有多少条样本登记了资源地址。要确认文件大小、存放位置或能否读取，可继续查对应对象。
-
-Use Overview to count samples with a registered resource address in this version. Inspect the object separately for size, location or readability.
-
-**交互与业务规则 / Interaction & Business Rules**
-
-按当前版本中有资源地址的样本计数。同一条样本含六路相机和一份点云仍计一条。托管地址也可计入；这个数字不说明原件已能打开，也不能据此计算外部存储用量。
-
-Count samples with a resource address in this version. Six cameras and a point cloud on one sample count once. Managed addresses also qualify. The count establishes neither file readability nor external storage usage.
-
-**前置校验与异常处理 / Validation & Error Handling**
-
-已登记地址后来失权或失效，样本仍计入有地址的条数。打开原件时提示具体读取结果；统计卡不因此改记存储归属。
-
-A registered address still counts if it later expires or loses access. Opening the original reports the read outcome; the count does not change storage ownership.
-
-**关联需求 / Related requirements**
-
-- OVW-KPI-01 · 本版数据 / Version sample count [上游数据 / Data source]：资源引用数必然小于等于「本版数据」有效成员总数。 / External reference count is always a subset of total active version members.
-- OVW-STORAGE-01 · 查看当前数据集的默认写入存储与引用分布 / Inspect Dataset Default Storage & External Reference Summary [触发目标 / Opens]：点击存储设置可进一步核对这些引用所绑定的具体外部连接与授权前缀。 / Open Storage Settings to inspect the exact external connections and authorized prefixes behind these references.
-
 ### OVW-SHARE-01 · 打开数据集分享与访问权限面板 / Open Dataset Sharing & Permissions Panel
 
 入口动作 / Entry action
@@ -6394,9 +6366,9 @@ To plan the next model run, count samples with valid or valid-empty model result
 Count an item once even if multiple sources match. Ground truth, unspecified use, raw-only records, missing labels and failed parses do not establish pre-label coverage.
 
 
-分母是本版未删除的不同样本数。例如原有 46 / 360，新增两条只有真值的样本后是 46 / 362。显示一位小数；没有样本显示“—”。浏览中的“有标注”还包括真值，不能直接用它计算预标注覆盖。
+分母是本版未删除的不同样本数。例如原有 46 / 360，新增两条只有真值的样本后是 46 / 362。仅本版有样本且有本版预标注任务或成员有预标注导入记录时显示。保留一位小数，任务尚无有效结果时可显示 0.0%。空版本、只有真值或仅其他版本有任务时隐藏。浏览中的“有标注”还包括真值，不能直接用它计算预标注覆盖。
 
-Divide by distinct live items in the version. Adding two items with only ground truth changes 46 / 360 to 46 / 362. Show one decimal place or a dash for an empty version. The broader annotation filter also includes ground truth.
+Divide by distinct live items in the version. Adding two items with only ground truth changes 46 / 360 to 46 / 362. Show one decimal only for a nonempty version with a pre-label job or a live member with a pre-label import. A job without usable results may show 0.0%. Hide for empty versions, ground truth alone or jobs in other versions. The broader annotation filter also includes ground truth.
 
 **关联需求 / Related requirements**
 

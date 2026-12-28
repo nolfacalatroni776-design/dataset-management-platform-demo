@@ -6905,12 +6905,6 @@
       "reading": "reference.html#OVW-KPI-03"
     },
     {
-      "id": "OVW-KPI-04",
-      "name": "查看本版外部对象原位引用样本数（资源引用 KPI）",
-      "englishName": "Inspect External In-Place Reference Count KPI",
-      "reading": "reference.html#OVW-KPI-04"
-    },
-    {
       "id": "OVW-SHARE-01",
       "name": "打开数据集分享与访问权限面板",
       "englishName": "Open Dataset Sharing & Permissions Panel",
