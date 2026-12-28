@@ -12356,9 +12356,9 @@ Before uploading local files—such as CSV/JSONL/Parquet tables, image folders, 
 
 **交互与业务规则 / Interaction & Business Rules**
 
-本地直传支持四类数据组织方式：① 独立表格/清单（CSV、TSV、JSON、JSONL、Parquet，Parquet 可脱离媒体单独导入，媒体列名不限，按列值自动识别类型）；② 纯媒体文件夹（图片/音频/视频目录或按子目录分类树）；③ 标准标注协议包（COCO、YOLO、CVAT XML、像素 Mask 及单层 ZIP/TAR 归档自动安全拆箱并过滤 `__MACOSX`/`.DS_Store` 系统垃圾文件）；④ 按空间开放范围支持的行业专包（nuScenes、OpenLABEL、LeRobot、MCAP、DICOM、NIfTI 及已解析的 `document_ocr` 结构包；普通非行业上传不直接接收未解析的 PDF 原件，需先转为文本记录或走复杂文档解析包）。
+本地直传采用「3 + 1」数据组织卡片：① 表格与清单（CSV、TSV、JSON、JSONL、Parquet，Parquet 可脱离媒体单独导入，媒体列名不限，按列值自动识别类型）；② 文件与文件夹（图片/音频/视频目录、TXT/MD 或按子目录分类树）；③ 标准标注包（COCO、YOLO、CVAT XML、Label Studio、像素 Mask 及单层 ZIP/TAR 归档自动安全拆箱并过滤 `__MACOSX`/`.DS_Store` 系统垃圾文件）；以及底部按空间开放范围出现的「行业专用格式」横卡（nuScenes、OpenLABEL、LeRobot、MCAP、DICOM、NIfTI 及已解析的 `document_ocr` 结构包，并排提供「查看示例」与「通过 SDK / API 接入 →」双入口；普通非行业上传不直接接收未解析的 PDF 原件，需先转为文本记录或走复杂文档解析包）。
 
-Local upload supports four layouts: (1) standalone tables/manifests (CSV, TSV, JSON, JSONL, Parquet—Parquet stands alone and media headers may use any name with value-based detection); (2) plain media folders or class directory trees; (3) standard annotation bundles (COCO, YOLO, CVAT XML, pixel masks, and single-layer ZIP/TAR archives unpacked safely while filtering `__MACOSX`/`.DS_Store` junk); and (4) enabled vertical bundles (nuScenes, OpenLABEL, LeRobot, MCAP, DICOM, NIfTI, and parsed `document_ocr` packages; ordinary uploads require converting raw PDFs to text records or using the document OCR bundle).
+Local upload uses a 3 + 1 card layout: (1) tables and manifests (CSV, TSV, JSON, JSONL, Parquet—Parquet stands alone and media headers may use any name with value-based detection); (2) files and folders (media folders, TXT/MD, or class directory trees); (3) standard annotation packages (COCO, YOLO, CVAT XML, Label Studio, pixel masks, and single-layer ZIP/TAR archives unpacked safely while filtering `__MACOSX`/`.DS_Store` junk); plus a conditional bottom Industry Formats horizontal card (nuScenes, OpenLABEL, LeRobot, MCAP, DICOM, NIfTI, and parsed `document_ocr` packages with paired "View examples" and "Use SDK / API →" actions; ordinary uploads require converting raw PDFs to text records or using the document OCR bundle).
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -12738,9 +12738,9 @@ When an ML or data engineer connects an automated multimodal pipeline (images, v
 
 **交互与业务规则 / Interaction & Business Rules**
 
-双通道规模界限明确：① 单批不超过 `1,000` 条记录且载荷不超过 `10 MB` 时，可使用内联 `units[]` 快速提交；② 超出任一阈值（含 `1,001–99,999` 条乃至千万级规模）时，必须将规范 JSONL/Parquet 清单置于授权对象存储并通过 `manifest_uri` 发起流式异步导入（超出服务单作业上限时分批提交）。支持下载接口摘要 JSON 核对动作、字段路径与状态码。
+抽屉顶部先以双卡清晰对照「两种上传路线」（路线 A：云桶原位注册目录清单；路线 B：本地/内网大文件用 `client.stage_file()` 分片直传暂存区），各业务场景在代码框上方展示横排「4 步人话操作流程」并在代码区下方提供「4 个常见参数大白话」（`create_draft`、`dry_run=True`、`idempotency_key`、`job.errors()`）。双通道规模界限明确：① 单批不超过 `1,000` 条记录且载荷不超过 `10 MB` 时，可使用内联 `units[]` 快速提交；② 超出任一阈值（含 `1,001–99,999` 条乃至千万级规模）时，必须将规范 JSONL/Parquet 清单置于授权对象存储并通过 `manifest_uri` 发起流式异步导入（超出服务单作业上限时分批提交）。支持下载接口摘要 JSON 核对动作、字段路径与状态码。
 
-Clear dual-scale thresholds: (1) batches with ≤ `1,000` records AND ≤ `10 MB` payload may submit inline via `units[]`; (2) exceeding either threshold (from `1,001` rows up to 10M+ scale) requires placing a normalized JSONL/Parquet manifest in authorized object storage and submitting via `manifest_uri` (chunked if exceeding per-job caps). Includes downloadable JSON endpoint summary.
+The guide opens with a plain two-route comparison (Route A: register cloud bucket paths in place; Route B: multipart stage local/on-prem files via `client.stage_file()`), displays a 4-step plain-language walkthrough above each scenario's code block, and adds a 4-parameter plain-English glossary (`create_draft`, `dry_run=True`, `idempotency_key`, `job.errors()`) underneath. Dual-scale thresholds remain explicit: (1) batches with ≤ `1,000` records AND ≤ `10 MB` payload may submit inline via `units[]`; (2) exceeding either threshold (from `1,001` rows up to 10M+ scale) requires placing a normalized JSONL/Parquet manifest in authorized object storage and submitting via `manifest_uri` (chunked if exceeding per-job caps). Includes downloadable JSON endpoint summary.
 
 **前置校验与异常处理 / Validation & Error Handling**
 

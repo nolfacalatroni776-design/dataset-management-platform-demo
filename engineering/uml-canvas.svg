@@ -98,7 +98,7 @@
 <text x="14" y="52" font-size="11.5" fill="#1e293b"><title>子集内稳定的字段逻辑标识，与前端展示顺序和列宽配置解耦。</title>PK · fieldId <tspan fill="#64748b">— 子集内稳定的字段逻辑标识，与前端展示顺序和…</tspan></text>
 <text x="14" y="74" font-size="11.5" fill="#1e293b"><title>定义及展示只在目标子集上下文中使用。</title>FK · subsetId <tspan fill="#64748b">— 定义及展示只在目标子集上下文中使用。</tspan></text>
 <text x="14" y="96" font-size="11.5" fill="#1e293b"><title>用于映射及展示；改名和兼容影响按字段规则处理。</title>DAT · name <tspan fill="#64748b">— 用于映射及展示；改名和兼容影响按字段规则处理…</tspan></text>
-<text x="14" y="118" font-size="11.5" fill="#1e293b"><title>普通值与资源类型分开；不能从展示组件反推生产枚举全集。</title>DAT · type <tspan fill="#64748b">— 普通值与资源类型分开；不能从展示组件反推生产…</tspan></text>
+<text x="14" y="118" font-size="11.5" fill="#1e293b"><title>34 种统一字段类型按 3 大业务分组管理：核心素材与模态内容（17）、基础属性与元信息（8）、标注与预测结果（9）；导入第 2 步按列数据形态兼容度分组开放。</title>DAT · type <tspan fill="#64748b">— 34 种统一字段类型按 3 大业务分组管理：核心…</tspan></text>
 <text x="14" y="140" font-size="11.5" fill="#1e293b"><title>原始内容、辅助信息、标注结果等字段用途；与操作身份无关。</title>DAT · role <tspan fill="#64748b">— 原始内容、辅助信息、标注结果等字段用途；与操…</tspan></text>
 <text x="14" y="162" font-size="11.5" fill="#1e293b"><title>需要资源绑定时才填；不能以任意同名字段替代目标。</title>FK · targetField <tspan fill="#64748b">— 需要资源绑定时才填；不能以任意同名字段…</tspan></text>
 <text x="14" y="184" font-size="11.5" fill="#1e293b"><title>文件导入是来源渠道；不自动当作真值或预测。</title>DAT · annotationUse <tspan fill="#64748b">— 文件导入是来源渠道；不自动当作真值…</tspan></text>

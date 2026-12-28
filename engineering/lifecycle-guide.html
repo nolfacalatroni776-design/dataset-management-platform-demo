@@ -822,14 +822,14 @@
 
     <!-- 6 -->
     <section class="pg-chapter is-hidden" id="c6">
-      <h2 class="pg-ch-title">6. 怎么筛选数据与按语义找相似</h2>
+      <h2 class="pg-ch-title">6. 怎么筛选数据、无标注搜内容与语义画布</h2>
       <p class="pg-lead">
-        数据浏览页把「按条件精准过滤」和「按向量语义探索」放在一起用，筛选完可以顺手存成视图下次直接打开，或者把命中的样本批量送去复核、改划分、跑预标注。
+        数据浏览页把「按条件精准过滤」和「无预标注语义搜索、找相似、语义画布」放在同一个工作台里。无标注时也能搜「图里有小汽车」或「音频里讲过退货政策」，但两者底层走的不是同一条路，都要先满足对应的轻量索引前置条件。
       </p>
 
       <div class="pg-grid-2">
         <div class="pg-card">
-          <h4>按字段类型组合筛选（支持 AND / OR 条件组）</h4>
+          <h4>1. 结构化组合筛选（支持 AND / OR 条件组）</h4>
           <ul>
             <li><strong>基础属性</strong>：文本包含或正则匹配、单选/多标签枚举、数值区间、布尔真假、时间范围。</li>
             <li><strong>版本划分</strong>：只看 <code>train</code>、<code>val</code>、<code>test</code> 或尚未划分的样本。</li>
@@ -839,17 +839,65 @@
         </div>
 
         <div class="pg-card t-teal">
-          <h4>找相似与语义画布（直接收在数据浏览内）</h4>
+          <h4>2. 无预标注时，怎么搜「图里有小汽车」和「音频里讲过 XXX」？</h4>
           <ul>
-            <li><strong>以图/以文找相似</strong>：看到一张典型雨夜逆光图，点一下「找相似」或直接输入自然语言描述，系统用多模态向量模型（如 <code>gemini-embedding-2</code> / 本地 <code>siglip-2</code>）捞出最像的 Top-K 样本，表格里临时多出一列 <code>similarityScore</code> 方便排序。</li>
-            <li><strong>近似重复清理</strong>：按相似度阈值把几乎一样的图聚成一组，批量删掉冗余帧，省得模型在重复数据上过拟合。</li>
-            <li><strong>语义画布圈选</strong>：把样本向量投影到二维散点图上，鼠标套索直接圈出边缘离群点或某一类集中出现的异常场景，立刻切回列表查看。</li>
+            <li><strong>以文搜图（如搜「小汽车」）</strong>：靠<strong>图文跨模态向量模型</strong>（如本地 <code>siglip-2-onprem</code> 或云端 <code>gemini-embedding-2</code>）把图片和查询词映射到同一向量空间。建好图像向量索引后，输入文字实时算余弦相似度返回 Top-K。搜画面主体和场景很准；大图角落极小目标或精确计数仍需目标检测预标注。</li>
+            <li><strong>搜音频讲过的内容（如「讲解蓝牙耳机连不上」）</strong>：纯声学向量搜不出具体说话内容，必须走<strong>音频「言语 + 声学」双轨</strong>——
+              <br>• <strong>言语轨（讲了什么）</strong>：已有转写列，或无标注时启用一次<strong>索引级轻量 ASR</strong>（如内网 <code>Whisper-large-v3</code> / <code>Paraformer-v2</code>，只进检索索引不污染业务真值列），建 <strong>BM25 全文 + 文本向量</strong>混合检索，直接命中具体时间段（如 <code>01:12–01:28</code>）点一下跳去播放；
+              <br>• <strong>声学轨（有什么声音）</strong>：按 5–10 秒滑动窗抽声学向量，搜「警笛声」「哭声」「电流噪音」并自动合并相邻 ≤2 秒片段。
+            </li>
           </ul>
         </div>
       </div>
 
+      <h3 class="pg-subh">平台支持的 5 种检索方式、前置条件与实现方案</h3>
+      <div class="pg-table-wrap">
+        <table class="pg-table">
+          <thead>
+            <tr>
+              <th>检索方式</th>
+              <th>典型用法</th>
+              <th>前置条件</th>
+              <th>底层实现方案</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>精确条件与关键词</strong></td>
+              <td>查天气、分数区间、标注类别、已有文本关键词</td>
+              <td>无额外前提，入库即可用</td>
+              <td>Tier 2 列存条件过滤 + BM25 全文倒排</td>
+            </tr>
+            <tr>
+              <td><strong>以文搜图 / 搜视频帧</strong></td>
+              <td>无预标注搜「雨夜小汽车」「货架缺货」</td>
+              <td>图像列已建图文跨模态向量（视频先抽稀疏关键帧再建向量）</td>
+              <td>查询词实时编码进同一向量空间 → ANN 余弦近邻检索</td>
+            </tr>
+            <tr>
+              <td><strong>以样找相似</strong></td>
+              <td>点某张极端错题图「找相似」，捞同类样本</td>
+              <td>参考样本与目标列均已建同版本向量（参考缺向量先提示补编）</td>
+              <td>取参考样本字段向量做 ANN 近邻，表格临时挂载 <code>similarityScore</code></td>
+            </tr>
+            <tr>
+              <td><strong>音频双轨检索</strong></td>
+              <td>搜「讲了退货政策」（言语）或「有警笛声」（声学）</td>
+              <td>言语轨：已有转写或索引级轻量 ASR；声学轨：窗口声学向量</td>
+              <td>BM25 + 文本向量混合检索 / 声学向量检索，返回片段（Moments）</td>
+            </tr>
+            <tr>
+              <td><strong>语义画布与去重</strong></td>
+              <td>看清十万张图有哪些场景簇、圈离群难例或近似重复</td>
+              <td>目标列已建向量 + 跑过降维投影（UMAP/t-SNE，存为 <code>vis_profile</code>）</td>
+              <td>二维散点聚类与套索圈选，可将 <code>cluster_id</code> 与独特性写回派生列</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
       <div class="pg-note">
-        <strong>已保存视图（Saved Views）：</strong>把常用的一组筛选条件和列布局起个名字存下来（比如「夜间雨天低置信行人」）。它只存查询条件，不复制底层数据；数据集新增样本后，打开同一个视图会自动查出最新命中的记录。
+        <strong>四个落地保障：</strong>① <strong>索引准备计划</strong>按「样本 ID + 字段 + 原件摘要 + 模型版本」算清可复用数、新增编码数和跳过数，确认再算，增量入库不重算旧图；② <strong>覆盖不全透明交代</strong>（如提示「已覆盖 80,000 / 100,000 条」并可一键补建），参考样本缺向量时不乱排；③ <strong>索引级轻量 ASR 与业务标注彻底隔离</strong>，绝不污染真值列；④ <strong>已保存视图（Saved Views）</strong>只存查询条件和列布局、不复制数据，新增样本后自动生效。
       </div>
     </section>
 
