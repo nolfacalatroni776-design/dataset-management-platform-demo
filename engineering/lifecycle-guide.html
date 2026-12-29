@@ -457,6 +457,45 @@
     color: var(--pg-rose);
     border: 1px solid color-mix(in srgb, var(--pg-rose) 35%, transparent);
   }
+  #viewer-routing-rules {
+    scroll-margin-top: 52px;
+    font-size: 13px;
+    line-height: 1.5;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+  #viewer-routing-rules p { margin: 0; }
+  #viewer-routing-rules code { white-space: nowrap; font-size: 12px; color: #334e79; }
+  #viewer-routing-rules table { font-size: inherit; }
+  #viewer-routing-rules :is(td, th) { padding: 6px 10px; vertical-align: middle; }
+  #viewer-routing-rules tbody th {
+    background: transparent;
+    color: var(--foreground);
+    white-space: normal;
+    width: 22%;
+  }
+  #viewer-routing-rules tbody th code { display: block; width: fit-content; font-weight: 400; }
+  #viewer-routing-rules td { text-wrap: pretty; }
+  #viewer-routing-rules tbody tr:last-child th { border-bottom: 0; }
+  #viewer-routing-rules td:first-of-type { width: 30%; }
+  #viewer-routing-rules h4 { font-size: 14px; margin: 12px 0 6px; }
+  #viewer-routing-rules dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    margin: 0;
+    border-left: 3px solid var(--pg-teal);
+    background: #f6fafb;
+  }
+  #viewer-routing-rules :is(dt, dd) { margin: 0; padding: 4px 10px; }
+  #viewer-routing-rules dt { color: #115e59; font-weight: 650; }
+  #viewer-routing-rules a { border-radius: 999px; }
+  @media (max-width: 900px) {
+    #viewer-routing-rules dl { grid-template-columns: 1fr; }
+    #viewer-routing-rules :is(table, thead, tbody, tr, td, th) { display: block; width: auto; }
+    #viewer-routing-rules thead { display: none; }
+    #viewer-routing-rules tbody th { background: var(--muted); width: auto; }
+    #viewer-routing-rules td:first-of-type { width: auto; }
+  }
 
   
   .ft-pv-cell {
@@ -1238,6 +1277,67 @@
           </ul>
         </div>
       </div>
+
+
+      <section class="t4427-section" id="viewer-routing-rules" aria-labelledby="viewer-routing-title">
+        <div class="t4427-section-head">
+          <h3 id="viewer-routing-title">详情查看器路由触发与关联文件呈现速查</h3>
+          <span class="pg-pill c-teal">按字段类型确定性触发 · 不靠文件名猜</span>
+        </div>
+        <p>打开任意样本详情时，平台按子集 Schema 字段类型与实值按以下 1→5 优先级路由到专业查看器，未命中则走通用分屏；关联文件按语义固定落在 4 个位置。</p>
+        <div class="pg-table-wrap">
+          <table class="pg-table" aria-label="5 类详情查看器路由触发条件">
+            <thead><tr><th scope="col">优先级与查看器</th><th scope="col">触发条件（Schema 字段与实值）</th><th scope="col">界面与时间轴行为（缺数据降级规则）</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row">1. 医疗影像 3D / 病理 WSI<code>MedicalVolumeViewer</code></th>
+                <td>含 <code>medical_volume</code>。<code>asset_kind</code> 区分 <code>volume_3d</code> 与 <code>wsi_pyramid_2d</code>。</td>
+                <td>3D CT/MR 实时调窗宽窗位，支持 MPR 切片；三期病理 WSI 用 OpenSeadragon 载入 256×256 动态瓦片。<code>phi_deidentified !== true</code> 时标红并阻断外发和导出。</td>
+              </tr>
+              <tr>
+                <th scope="row">2. 具身多通道时序<code>EmbodiedTimelineViewer</code></th>
+                <td>含 <code>time_series</code>（LeRobot v3 Episode 或 MCAP 轨迹包）。</td>
+                <td>顶部多路视频按 <code>sync_group</code> 共用时钟同步回放。下方展示 LTTB 降采样的关节、动作、力传感曲线和 <code>temporal_detections</code> 阶段轨，可展开「逐帧明细表」。</td>
+              </tr>
+              <tr>
+                <th scope="row">3. 智驾 3D 点云与多相机 BEV<code>DrivingMultiCamBevViewer</code></th>
+                <td>含 <code>point_cloud</code>、<code>calibration</code> 或 <code>detections_3d</code>。</td>
+                <td>3D 点云和环视相机按 3D→2D 投影联动。顶部「标定外参」可折叠；缺标定时停用投影，标红原因，不补单位阵。仅真实连续扫帧（<code>sweeps</code> 多帧）显示底部时间条，单帧仅有 <code>sequence_id</code> 也不显示。</td>
+              </tr>
+              <tr>
+                <th scope="row">4. 多候选偏好排序<code>PreferenceRankingViewer</code></th>
+                <td>含 <code>candidates</code> 或 <code>preference_ranking</code>；仅按行值判断时，候选须 ≥ 2 项。</td>
+                <td>并排对比多条候选响应，展示胜者或排序、裁判打分与理由。</td>
+              </tr>
+              <tr>
+                <th scope="row">5. 视频跨帧跟踪 / 通用共享时间轴<code>VideoTrackingViewer</code></th>
+                <td>含 <code>video_tracks</code> 或同时含 <code>video</code> 和 <code>temporal_detections</code> 时进入跟踪器；已有跨帧轨迹也可触发。</td>
+                <td>按 <code>track_id</code> 展示跨帧轨迹。其余样本的 <code>video</code>、<code>audio</code>、<code>segments</code> 或 <code>temporal_detections</code> 有实值时，通用分屏底部显示共享进度条和波形、字幕或事件分段轨。若已设同步组，仅组内字段参与；点句段可直达对应毫秒。</td>
+              </tr>
+              <tr>
+                <th scope="row">兜底 · 通用分屏</th>
+                <td>其余 2D 图像、图集、文档、纯文本或对话。</td>
+                <td>支持 1 / 2 / 4 分屏，<code>list&lt;image&gt;</code> 缩略图条懒加载。纯文本和对话自动切到结构化文本查看器。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h4>关联文件在详情里的 4 处固定呈现位置</h4>
+        <dl>
+          <dt>① 主画布分屏 / 缩略图条</dt>
+          <dd>同一样本的多相机、点云与相机、音视频自动并排分屏；<code>list&lt;image&gt;</code> 点底部缩略图条逐张切换。</dd>
+          <dt>② 专业关联区（标定与附件）</dt>
+          <dd><code>calibration</code> 进入顶部可折叠的「标定外参」抽屉。<code>other_file</code> / <code>list&lt;other_file&gt;</code> 仅用附件卡片展示文件名、类型与可读状态。多路径对象存储配对异常逐槽显示 <code>missing</code> / <code>forbidden</code> / <code>changed</code>。</dd>
+          <dt>③ 右侧「来源（Source）」Tab（全模态常驻）</dt>
+          <dd>列出本条样本全部 <code>FileRef</code> 的存储连接、托管或零拷贝方式、远端路径、导入作业号与物理行号。</dd>
+          <dt>④ 右侧「标注（Annotations）」Tab（全模态常驻）</dt>
+          <dd>每组标注明示绑定的原媒体列 <code>target_field</code>（图集加 <code>media_index</code>）和导入或预标注来源批次。</dd>
+        </dl>
+        <div class="t4427-links">
+          <a class="t4427-link" href="reference.html#industry-asset-contracts">查看 4 份行业素材标准契约 →</a>
+          <a class="t4427-link" href="lifecycle-guide.html#tars4427-three-layer-arch">第 9 章 · 三层架构对照表 →</a>
+        </div>
+      </section>
 
       <div class="pg-note">
         <strong>把两种「空」严格分开：</strong>字段值是 <code>null</code> 或缺列，代表<strong>「还没标过 / 缺标注」</strong>；字段值是 <code>{"objects": []}</code>，代表<strong>「人工确认这张图里确实没有目标（空真值）」</strong>。如果模型在空真值图上画了框，评估时会如实记成误检（FP）。
