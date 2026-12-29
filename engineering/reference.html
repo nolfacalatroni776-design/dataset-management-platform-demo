@@ -171,7 +171,8 @@
   .flow-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:12px}
   .schema-appendix{background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:16px 18px;display:grid;gap:12px}
   .schema-table{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0}
-  .schema-table th,.schema-table td{border:1px solid var(--border2);padding:5px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+  .schema-table th,.schema-table td{border:1px solid var(--border2);padding:6px 9px;text-align:left;vertical-align:top;overflow-wrap:break-word;word-break:normal}
+  .schema-table code{overflow-wrap:break-word;word-break:normal}
   .schema-table th{background:var(--subtle);font-weight:650}
   .schema-table.compact-table{font-size:12px;line-height:1.48}
   .schema-json{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:10px 12px;font:11.8px/1.48 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto;white-space:pre;overflow-wrap:normal;word-break:normal;margin:0}
@@ -230,11 +231,10 @@
   .probe-strip-head strong{font-size:13px;color:var(--ink)}
   .probe-trigger{font-size:11.5px;color:var(--muted);margin-left:auto}
   .probe-strip ul{margin:0;padding-left:16px;display:grid;gap:3px;font-size:12px;line-height:1.48;color:var(--ink)}
-  .matrix-split-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
-  @media(max-width:1080px){.matrix-split-2{grid-template-columns:1fr}}
+  .matrix-split-2{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
   .sdk-code-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
   @media(max-width:1024px){.sdk-code-grid{grid-template-columns:1fr}}
-  #import-rec-upload-guides pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
+  #import-rec-upload-guides pre{white-space:pre-wrap;overflow-wrap:break-word;word-break:normal}
   .upload-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   @media(max-width:1024px){.upload-guide-grid{grid-template-columns:1fr}}
   .upload-guide-card{background:var(--subtle);border:1px solid var(--border2);border-radius:9px;padding:10px 12px;display:grid;gap:6px;align-content:start;min-width:0}
@@ -271,7 +271,9 @@
   .roadmap-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
   .roadmap-links a{font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--surface);border:1px solid var(--border2);color:var(--accent)}
   .roadmap-links a:hover{background:var(--accent-bg);text-decoration:none}
-  .back-top{position:fixed;right:20px;bottom:20px;z-index:50;border:1px solid var(--border);background:#0f172a;color:#fff;border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600;cursor:pointer;box-shadow:0 8px 20px rgba(15,23,42,.22);transition:opacity .18s,transform .18s}
+  .reader-shell{padding-bottom:64px}
+  .back-top{position:fixed;right:12px;bottom:14px;z-index:50;border:1px solid var(--border);background:#0f172a;color:#fff;border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:600;cursor:pointer;opacity:.9;box-shadow:0 6px 16px rgba(15,23,42,.2);transition:opacity .18s,transform .18s}
+  .back-top:hover{opacity:1}
   .back-top.is-hidden{opacity:0;pointer-events:none;transform:translateY(8px)}
 </style>
 </head>
@@ -1306,7 +1308,7 @@
         <strong>容器与载体分流</strong>
         <span class="probe-trigger">触发：CSV / TSV / JSON / JSONL / Parquet 清单</span>
       </div>
-      <ul><li>通用清单：按列值后缀自动识别媒体列，不挑列名。</li><li>Parquet 内嵌图：识别 struct&lt;bytes: binary, path: string&gt; 与裸 binary 魔数（JPEG FF D8 FF / PNG 89 50 4E 47 / WebP / GIF8）；优先级 bytes 优先 → 缺回退 path → 双空置 null。</li><li>强语义列：messages / segments / candidates / 平铺 detections 命中列名且 JSON 合法直通；自定义列名先按 json 导入，第 2 步改选类型即时重验。</li></ul>
+      <ul><li>通用清单：按列值后缀自动识别媒体列，不挑列名。前 500 行推断，整数遇小数升为 number，混入文本改 string，全空待手选。</li><li>多个兼容媒体须选 target_field。框或轮廓默认 norm_xywh；pixel_xyxy / pixel_xywh 按目标图宽高归一。图集按 media_index 从 0 定位。缺尺寸或越界报行号。</li><li>Parquet 内嵌图：识别 struct&lt;bytes: binary, path: string&gt; 与裸 binary 魔数（JPEG FF D8 FF / PNG 89 50 4E 47 / WebP / GIF8）；优先级 bytes 优先 → 缺回退 path → 双空置 null。</li><li>强语义列：messages / segments / candidates / 平铺 detections 命中列名且 JSON 合法直通；自定义列名先按 json 导入，第 2 步改选类型即时重验。</li></ul>
     </div><div class="probe-strip">
       <div class="probe-strip-head">
         <span class="pill p1">Probe L2</span>
@@ -1422,13 +1424,13 @@
       <td>检出 s3:// / oss:// / gs:// 即拦截，引导改走「对象存储」。</td>
       <td>原件落托管桶，计托管用量。</td>
     </tr><tr>
-      <td><strong>对象存储（S3/OSS/MinIO/GCS）</strong></td>
+      <td><strong>对象存储（S3 / OSS / MinIO / GCS）</strong></td>
       <td>用 HTTP Range 读文件头。可递归选择当前目录或子目录，按前缀 / Glob 筛选，格式默认自动识别。</td>
       <td>无 ListBucket 时可用 CSV、JSONL 或 Parquet 清单；越出授权前缀返 403 ERR_STORAGE_UNTRUSTED。浏览器直读单独检查 CORS：允许站点 GET/HEAD，或启用受控签名代理。</td>
       <td>原件零拷贝留客户桶（托管空间 0 GB），仅缓存轻量索引/缩略图。</td>
     </tr><tr>
-      <td><strong>只读 SQL（PG/MySQL/CK）</strong></td>
-      <td>执行只读 SELECT 采样，按列类型与样本值直接映射字段类型。</td>
+      <td><strong>只读 SQL（PG / MySQL / CK）</strong></td>
+      <td>只读 SELECT 采样，按列与值映射。</td>
       <td>绝不写源库；含云路径列时须同时绑定已授权对象存储连接。</td>
       <td>标量/文本写草稿表，外部媒体仍零拷贝引用。</td>
     </tr></tbody>
@@ -1440,14 +1442,14 @@
             <thead><tr><th style="width:22%">模式</th><th style="width:26%">item_id 规则</th><th style="width:28%">真值与并发</th><th style="width:24%">划分与防泄漏</th></tr></thead>
             <tbody><tr>
       <td><strong>新增样本（append_samples）</strong></td>
-      <td>每行建新样本；缺 item_id 自动生成纯文本编号；批内重复 ID 预检指行拦截。</td>
+      <td>每行新建，缺 item_id 自动编号，重复 ID 标行拦截。errors_summary[] 汇总错行，修正重传用 skip_existing。</td>
       <td>可写原始媒体、属性与首轮真值；目标必为 DRAFT 且验 expected_draft_revision 乐观锁。</td>
       <td>split 列严格限定 train / val / test，非法值预检阻断。</td>
     </tr><tr>
       <td><strong>按 ID 补列（enrich_by_id）</strong></td>
       <td>不新增样本，纯文本 item_id 精确匹配（&quot;001&quot; ≠ &quot;1&quot;）；未命中跳过并落错误回执。</td>
-      <td>回流/预测默认写独立新标注列，绝不静默覆盖人工真值；精标回件可选 handoff_id 对账。</td>
-      <td>命中锁定 test 集触发防泄漏只读保护，禁止改划分或污染基准真值。</td>
+      <td>标注默认写新列，回件可选 handoff_id。草稿勾选 overwrite_draft_column 仅覆盖命中行，记列名和行数。</td>
+      <td>锁定 test 只读，禁止改划分或真值。</td>
     </tr></tbody>
           </table>
         </div>
@@ -1882,6 +1884,13 @@ nifti_batch/                            # NIfTI 按同名主干挂可选掩码
         <div class="key-note">样本内检测框唯一标识（如 B01）。</div>
       </div><div class="key-row">
         <div class="key-meta">
+          <code class="key-name">objects[].media_index</code>
+          <span class="key-type">integer ≥ 0</span>
+          <span class="key-req is-req">图集必填</span>
+        </div>
+        <div class="key-note">仅 list&lt;image&gt; 需要。首图为 0，不得超出图集长度。</div>
+      </div><div class="key-row">
+        <div class="key-meta">
           <code class="key-name">objects[].bbox</code>
           <span class="key-type">float[4] [0,1]</span>
           <span class="key-req is-req">必填</span>
@@ -1965,6 +1974,13 @@ nifti_batch/                            # NIfTI 按同名主干挂可选掩码
           <span class="key-req is-req">必填</span>
         </div>
         <div class="key-note">实例标识与本体分割类别名。</div>
+      </div><div class="key-row">
+        <div class="key-meta">
+          <code class="key-name">instances[].media_index</code>
+          <span class="key-type">integer ≥ 0</span>
+          <span class="key-req is-req">图集必填</span>
+        </div>
+        <div class="key-note">轮廓和掩码只画到指定图片；单图可省。</div>
       </div><div class="key-row">
         <div class="key-meta">
           <code class="key-name">instances[].polygons</code>

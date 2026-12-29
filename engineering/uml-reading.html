@@ -58,7 +58,7 @@
   .grp.FK{background:#ede9fe;color:#6d28d9}
   .grp.REV{background:#fef3c7;color:#92400e}
   .attr-name{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;color:var(--ink);min-width:0;white-space:normal;overflow-wrap:break-word;word-break:normal}
-  .attr-note{color:var(--ink2);line-height:1.45;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+  .attr-note{color:var(--ink2);line-height:1.45;min-width:0;white-space:normal;overflow-wrap:break-word;word-break:normal}
   .card-rels{padding:8px 12px;border-top:1px solid var(--border2);background:#fafcff;display:grid;gap:4px}
   .rel-btn{appearance:none;border:0;background:transparent;text-align:left;padding:3px 5px;border-radius:5px;cursor:pointer;font-size:12px;color:var(--accent);display:flex;justify-content:space-between;gap:8px}
   .rel-btn:hover{background:#e0ecff}
@@ -904,7 +904,7 @@
           '</div>' +
         '</div>' +
         '<div class="card-identity">' + esc(o.identity) + '</div>' +
-        '<table class="attr-table"><colgroup><col style="width:82px"><col style="width:168px"><col></colgroup><tbody>' +
+        '<table class="attr-table"><colgroup><col style="width:76px"><col style="width:228px"><col></colgroup><tbody>' +
           o.attributes.map(a => {
             const gCls = a.group === 'PK' ? 'PK' : a.group === 'FK' ? 'FK' : a.group.startsWith('REV') ? 'REV' : '';
             return '<tr><td><span class="grp ' + gCls + '">' + esc(a.group) + '</span></td><td class="attr-name">' + esc(a.name) + '<br><small style="color:var(--muted);font-weight:400">' + esc(a.type) + '</small></td><td class="attr-note">' + esc(a.constraint) + '</td></tr>';

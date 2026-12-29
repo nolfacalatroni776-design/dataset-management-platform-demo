@@ -2879,6 +2879,11 @@ Reject all rows sharing a duplicate source ID. A conflicting nonempty field, unr
 
 Errors identify record_index, file, line, paths, field and reason. A success receipt lists updated member IDs with added_count equal to zero. The original splits and earlier revisions remain unchanged.
 
+
+按 ID 补列默认只补空值，标注另写新列。仅未发布草稿可勾选 overwrite_draft_column，按 item_id 覆盖命中行，记录操作者、列名和行数。锁定 test 和已发布版本只读。
+
+Fill blanks or create a separate annotation column by default. Enable overwrite_draft_column only on an unpublished draft. Match item_id and log the actor, columns and affected rows. Locked test items and published versions stay read-only.
+
 **关联需求 / Related requirements**
 
 - IMP-INLINE-MAP-01 · 在预览表头按兼容类型选择目标字段 / Choose Compatible Field Types & Destinations in Preview Headers [口径联动 / Related behavior]：表头逐列选择目标字段、媒体类型与分段/对话结构的交互规则与此处保持一致。 / Inline header column destination, media type, and structured array checks align with this step.
@@ -5035,6 +5040,11 @@ When some rows already succeeded, submit only failed IDs marked retryable=true o
 
 If writes failed on lines 3 and 8 and preflight excluded line 4, cancelling must leave a single attempt. After confirmation the next receipt must name only the two IDs for lines 3 and 8. On reload each has one member, earlier successes retain their contents, and the original job remains identifiable in the list you came from.
 
+
+PARTIAL_FAILED 按 errors_summary[] 展示错误码、行数与建议。下载 NDJSON，修正 row 后保留 line、item_id 重传；skip_existing 跳过已成功行，原任务可回查。
+
+For PARTIAL_FAILED, errors_summary[] groups counts and fixes by code. Download NDJSON, edit row and keep line and item_id. Upload to the same draft with skip_existing; the original receipt remains available.
+
 **关联需求 / Related requirements**
 
 - IMP-RETRY-REVIEW · 核对本次要补写的成员 / Review the members to retry [上游数据 / Data source]：确认受已核对的原失败名单约束。 / The reviewed failure list limits what confirmation can write.
@@ -5352,6 +5362,12 @@ Step 2 headers map each source column to an existing field, a new field, or Skip
 自定义命名的数组列默认保留为 JSON；手动切为转写分段、检测框、偏好排序等标注类型时，系统立即对整列结构执行校验并核对目标列绑定（target_field）：仅有一个兼容目标列时自动预选并标明可更改，存在两个及以上兼容目标列时强制手动指定、绝不静默猜测首图；跳过或改类型移除被依赖目标列时立即阻断并提示重绑。
 
 Custom-named arrays default to JSON. Switching a column to an annotation type such as segments, detections, or preference_ranking validates the entire column immediately and checks target_field binding: a sole compatible target auto-selects as changeable, two or more candidates require explicit selection without guessing the first image, and skipping or retyping a referenced target blocks until rebound.
+
+**前置校验与异常处理 / Validation & Error Handling**
+
+先看前 500 行：整数遇小数升为 number，数字或布尔混入文本转 string，全空列手选。框与轮廓默认 norm_xywh；pixel_xyxy、pixel_xywh 按 target_field 原图宽高归一，缺尺寸或越界标出行号。图集对象用 media_index，从 0 开始。
+
+Probe up to 500 rows. Decimals promote integers to number; mixed text yields string. Choose a type for blank columns. For boxes and polygons, use norm_xywh or convert pixel_xyxy / pixel_xywh using target_field dimensions. Flag missing sizes or invalid coordinates by line. Album objects use zero-based media_index.
 
 **关联需求 / Related requirements**
 
@@ -6976,9 +6992,9 @@ Column visibility affects table display only—never altering matching rows, act
 筛选与视图 / Filter or view
 
 
-保留核对所需字段，例如只同时查看问题、回答与复核结果。
+12 列以内全显，超过 12 列先看 10 个核心列。列管理按原始列、标注列、派生运行列分组，支持搜索、全显和恢复核心列。
 
-Keep just the fields needed for a review, such as question, answer and review outcome.
+Show every column up to 12, then start with 10 core columns. Search original, annotation or derived run columns, show all or restore the core set.
 
 
 勾选后显示该字段，取消后同时隐藏表头与各行单元格。按字段名记录隐藏集合，不改变行数据、筛选条件或同名值在其他字段的显示。
@@ -7138,9 +7154,9 @@ Hiding preserves objects. Explain missing layers instead of borrowing another ca
 筛选与视图 / Filter or view
 
 
-选择当前素材可用的真值或预测层。相同名称的不同运行按 ID 区分。
+每个视角默认只开 1 层，优先人工真值，否则取最新预测或预标注。最多选 3 层；实线看真值，虚线看预测，拖动阈值过滤低置信度预测。
 
-Choose an available reference or prediction layer. Distinguish identically named runs by ID.
+Each view starts with one layer: human truth first, otherwise the latest prediction or prelabel. Compare up to three. Solid lines show truth; dashed lines show predictions. Drag the confidence threshold to hide weak predictions.
 
 
 目标字段不明时不跨机位绘制。显隐只影响画廊。
@@ -17402,9 +17418,9 @@ Seek the shared timeline for valid timed objects. Flag mismatched targets or hid
 筛选与视图 / Filter or view
 
 
-按源数组顺序列出图像或录音，显示序号与文件名。切换只改变当前窗格选中的资源。
+表格只显示前 3 张缩略图和剩余张数，详情展示一张主图。点击懒加载缩略图或按左右键切图，只画 media_index 与当前图一致的标注。
 
-List images or recordings in source order with item number and filename. Switch the resource in the current pane only.
+Show up to three thumbnails and the remaining count in the table. In detail, show one main image. Click a lazy-loaded thumbnail or press the arrow keys to switch. Only draw annotations matching the current media_index.
 
 
 按原始 resource_index 匹配结果。缺附件保留原位置和失败原因，后续资源不向前补位。
@@ -19826,9 +19842,9 @@ Flag stale upstream revisions and never substitute derived results for source va
 筛选与视图 / Filter or view
 
 
-展开查看完整字段，收起恢复摘要。
+先看 12 轮对话，再按需展开。长提示和大段 JSON 默认折叠，可展开或复制。
 
-Expand the full field or collapse to its summary.
+Read 12 turns at a time. Long prompts and large JSON values start collapsed. Expand or copy on demand.
 
 
 只改变阅读状态，保留字段次序与当前脱敏策略。

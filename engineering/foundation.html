@@ -141,7 +141,7 @@
         <tbody>
           <tr><td>QUEUED → RUNNING</td><td>受理返回 job_id，attempt_no 从 1 开始。运行可细分 VALIDATING、INDEXING、INFERRING、PACKAGING。</td></tr>
           <tr><td>COMPLETED</td><td>全部成功，读取本次产物。</td></tr>
-          <tr><td>PARTIAL_FAILED / FAILED</td><td>部分成功或全部失败。只重试 retryable=true 的失败行，保留成功行。错行 NDJSON：line、item_id、external_key、code、retryable、message。</td></tr>
+          <tr><td>PARTIAL_FAILED / FAILED</td><td>部分成功或全部失败。只重试 retryable=true 的失败行，保留成功行。errors_summary[] 按 code 汇总 count 和修复建议。错行 NDJSON：line、item_id、external_key、code、retryable、message、row（FileRef 脱壳）。修正后仅重传失败行，conflict_policy: skip_existing。</td></tr>
           <tr><td>CANCELLED</td><td>有 dataset:run 权限可请求取消。调度器确认后停止未派发成员，保留已有结果。按原配置重开新尝试。</td></tr>
         </tbody>
       </table>

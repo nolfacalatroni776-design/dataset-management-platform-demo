@@ -1142,7 +1142,7 @@
       </div>
 
       <div class="pg-note">
-        <strong>两种写入模式怎么防误操作：</strong>选「按 ID 补充字段或标注」时，不会凭空新增样本，而是按文本 <code>item_id</code> 精确对齐。导入外部精标结果时默认写进<strong>独立新标注列</strong>，不会静默覆盖已有真值；如果是从 Tars 导出去精标再回传，可以选填交接单号 <code>handoff_id</code> 做完整回件核对。列名也无需强改：媒体列按路径值识别，用 <code>messages / segments / candidates</code> 这类推荐列名直接走免配识别，用自定义列名在第 2 步表头改一下类型即可。
+        <strong>两种写入模式怎么防误操作：</strong>选「按 ID 补充字段或标注」时，不会凭空新增样本，而是按文本 <code>item_id</code> 精确对齐。导入外部精标结果时默认写进<strong>独立新标注列</strong>，仅未发布草稿允许勾选 <code>overwrite_draft_column</code> 覆盖命中的行，审计列名和行数。锁定 test 不写。精标回件可填交接单号 <code>handoff_id</code> 做完整回件核对。按前 500 行推断，整数遇小数升级，混入文本转字符串，全空列手选。媒体按路径识别，用 <code>messages / segments / candidates</code> 这类推荐列名直接走免配识别，用自定义列名在第 2 步表头改一下类型即可。
       </div>
 
       <section class="t4427-section" id="tars4427-embodied-kitti-boundary" aria-label="具身时序两栖粒度规则与 KITTI Raw 兼容边界">
@@ -1207,9 +1207,9 @@
 
       <div class="pg-grid-3">
         <div class="pg-card t-blue">
-          <h4>表格视图：横向扫一遍所有列</h4>
+          <h4>表格视图：先看核心列</h4><p>超过 12 列先看 10 列。列管理按原始、标注、派生运行分组，可搜索、全显或恢复核心列。</p>
           <ul>
-            <li>每一列按字段类型显示人能读懂的摘要：图片出缩略图；2D 检测出 <code>3 框 · car×2, person×1</code>；ASR 出 <code>6 段 · 2 说话人 · 首句台词</code>；偏好排序出 <code>胜者 B</code>；长文本先显 40 字，需要再展开。</li>
+            <li>每一列按字段类型显示人能读懂的摘要：图片出缩略图，图集只列前 3 张，+22 表示另有 22 张；2D 检测出 <code>3 框 · car×2, person×1</code>；ASR 出 <code>6 段 · 2 说话人 · 首句台词</code>；偏好排序出 <code>胜者 B</code>；长文本先显 40 字，需要再展开。</li>
             <li>单元格里不塞音视频播放器，鼠标悬停也不弹整段原始 JSON，避免扫表时界面乱跳。</li>
             <li>媒体列先检查存储连接和权限是否有效，原件读不到时直接提示无权限或未就绪。</li>
           </ul>
@@ -1225,12 +1225,12 @@
             <li><strong>list&lt;image&gt;</strong>：这是一个有序图集，卡片显示首图和右下角 1/N，详情逐张浏览。</li>
             <li>切换视角时只叠加 <code>target_field</code> 绑定当前图的框或轮廓，标注数同步变化。缺图显示缺失状态，不拿别的视角补位。</li>
             <li>选音频列时显示可试听的波形条；选对话列时取前两轮正文；其他普通标量或 JSON 统一走简洁摘要卡片。</li>
-            <li>运行产出的派生分数列不会自动抢占画廊主图位置。</li>
+            <li>每个视角默认只叠 1 层，优先真值，否则选最新预测。最多对比 3 层；实线看真值，虚线看预测，滑块过滤低置信度结果。</li>
           </ul>
         </div>
 
         <div class="pg-card t-purple">
-          <h4>详情查看器：统一全宽深审</h4>
+          <h4>详情查看器：逐条核对</h4><p>对话每次展开 12 轮，长提示词和 JSON 可展开或复制。图集懒加载缩略图，点击或按左右键切图，只画当前 media_index 的标注。</p>
           <ul>
             <li>所有模态共用一套全宽详情视图，顶部支持键盘和按钮直接切上一条、下一条。</li>
             <li>打开哪类样本，中间画布就自动切换成对应的专业查看器：2D 图像支持缩放和真值/预测图层开关；ASR 展示全宽音频波形并默认展开全部切分段，点哪句播哪句；多候选偏好并排展示各候选与裁判理由；视频支持时间轴片段与逐帧 <code>track_id</code> 回放；2/3 期专业模态展示真实绑定的 3D 点云、具身时间轴或医学切片。</li>
@@ -2047,7 +2047,7 @@
         <td><span class="pg-pill ${cl}">${cn}</span></td>
         <td><code>${esc(k)}</code><div style="font-size:11.5px;color:var(--muted-foreground,#64748b);margin-top:2px;">${zh}</div></td>
         <td style="white-space:nowrap;">${ph}</td>
-        <td><code style="font-size:11px;word-break:break-all;">${esc(val)}</code></td>
+        <td><code style="font-size:11px;overflow-wrap:break-word;word-break:normal;">${esc(val).replace(/([,:\/])/g,'$1<wbr>').replace(/_/g,'_<wbr>')}</code></td>
         <td>${imp}</td>
         <td><div class="ft-pv-cell"><span class="ft-pv-summary">${vw}</span><button type="button" class="ft-pv-trigger" data-ft-preview="${esc(k)}" aria-expanded="false" aria-label="预览 ${esc(k)} 表格、画廊与详情三视图示例">${eyeSvg}<span>三视图示例</span></button></div></td>
       </tr>`;
