@@ -5839,8 +5839,8 @@
     },
     {
       "id": "ONT-DEF-EDIT-01",
-      "name": "编辑本体草稿对象、属性、分类题与关系",
-      "englishName": "Edit Ontology Draft Classes, Attributes, Questions & Relations",
+      "name": "编辑本体草稿类别、属性和分类题",
+      "englishName": "Edit Ontology Draft Classes, Attributes and Questions",
       "reading": "reference.html#ONT-DEF-EDIT-01"
     },
     {
@@ -6337,8 +6337,8 @@
     },
     {
       "id": "SHL-NAV-05",
-      "name": "进入集成管理中心（数据源 / 模型服务 / API 访问）",
-      "englishName": "Open Integrations Hub (Data Sources, Model Services & API Access)",
+      "name": "进入集成管理中心（数据源 / API 访问）",
+      "englishName": "Open Integrations (Data Sources and API Access)",
       "reading": "reference.html#SHL-NAV-05"
     },
     {

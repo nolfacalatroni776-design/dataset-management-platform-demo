@@ -41,13 +41,6 @@
   article.doc th{background:var(--subtle);font-weight:700;color:var(--ink)}
   .code-block{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:9px;overflow-x:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
   .code-block code{background:transparent;color:inherit;padding:0}
-  .er-card{margin:16px 0;padding:14px 16px;border:1px solid var(--border);border-radius:10px;background:var(--subtle)}
-  .er-card figcaption{font-weight:700;font-size:13.5px;margin-bottom:10px}
-  .er-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
-  .er-node{background:var(--surface);border:1px solid var(--border2);border-radius:8px;padding:10px 12px;display:grid;gap:4px}
-  .er-node strong{font-size:12.5px;color:var(--accent);font-family:ui-monospace,monospace}
-  .er-node small{font-weight:600;color:var(--ink)}
-  .er-node span{font-size:12px;color:var(--ink2)}
 </style>
 </head>
 <body>
@@ -61,170 +54,53 @@
 <main class="eng-wrap">
   <article class="doc">
     <h1>Tars 个人设备登录、OAuth 应用授权与 API / CLI 访问规范</h1>
+<svg id="access-flow" viewBox="0 0 960 268" width="100%" role="img" aria-labelledby="auth-title" text-anchor="middle" font-size="15" fill="#163461">
+  <title id="auth-title">个人设备与流水线应用经 /v1/ 鉴权后按授权只读或写入草稿</title>
+  <defs><marker id="auth-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#537397"/></marker></defs>
+  <g fill="none" stroke="#537397" stroke-width="2" marker-end="url(#auth-tip)">
+    <path d="M234 65V84H380V102"/><path d="M726 65V84H580V102"/>
+    <path d="M380 165V184H234V202"/><path d="M580 165V184H726V202"/>
+  </g>
+  <rect x="2" y="2" width="464" height="63" rx="10" fill="#eef5ff" stroke="#bad5f9"/>
+  <rect x="494" y="2" width="464" height="63" rx="10" fill="#f4f1ff" stroke="#dcd1fa"/>
+  <text x="234" y="27" font-weight="700">个人开发机 · 设备会话</text>
+  <text x="234" y="50">tars login · 本机 PKCE 或远程设备码</text>
+  <text x="726" y="27" font-weight="700">CI / 训练流水线 · 应用凭证</text>
+  <text x="726" y="50">OAuth Client Credentials → 短期令牌</text>
+  <rect x="160" y="103" width="640" height="62" rx="10" fill="#183e71"/>
+  <g fill="white"><text x="480" y="128" font-weight="700">/v1/ 网关 · 每次请求重新鉴权</text>
+    <text x="480" y="151">Token 校验 → 工作空间角色或应用授权 → 数据集权限与版本状态</text></g>
+  <g fill="#ecfaf6" stroke="#b5e3d8"><rect x="2" y="203" width="464" height="62" rx="10"/><rect x="494" y="203" width="464" height="62" rx="10"/></g>
+  <g fill="#0d6358"><text x="234" y="227" font-weight="700">只读 · 固定发布版</text><text x="234" y="250">清单、标注、原件分别授权</text>
+    <text x="726" y="227" font-weight="700">写入 · 仅可写草稿</text><text x="726" y="250">校验操作权、存储范围与草稿修订</text></g>
+</svg>
 <nav class="doc-toc" aria-label="页内目录">
         <div class="doc-toc-title">页内目录（快速跳转）</div>
-        <div class="doc-toc-links"><a href="#sec-1">1. 访问主体与适用场景</a><a href="#sec-2">2. 个人设备会话与生命周期</a><a href="#sec-3">3. OAuth 应用登记、凭证轮换与生命周期</a><a href="#sec-4">4. 请求权限矩阵与资源隔离</a><a href="#sec-5">5. 领域实体关系与统一 <code>/v1/</code> API / CLI 契约</a><a href="#sec-6">6. 验收场景</a></div>
+        <div class="doc-toc-links"><a href="#sec-1">1. 选择身份</a><a href="#sec-2">2. 个人设备会话</a><a href="#sec-3">3. 应用登记与轮换</a><a href="#sec-4">4. 权限矩阵</a><a href="#sec-5">5. /v1/ 接口与审计</a><a href="#sec-6">6. 验收边界</a></div>
       </nav>
-<p>工程师在本机提交道路图片清单，可以用个人设备会话。定时流水线则使用应用身份，单独授权到数据集。下面分别说明两者如何写入草稿、查询失败行，以及取得交付文件。</p>
-<h2 id="sec-1">1. 访问主体与适用场景</h2>
-<div class="tbl-scroll"><table><thead><tr><th>业务场景</th><th>接入入口与认证方式</th><th>产出身份与权限边界</th></tr></thead><tbody><tr><td>工程师在本机或远程开发机以个人身份运行 CLI / SDK</td><td>终端执行 <code>tars login</code>（本机浏览器 PKCE 确认）或 <code>tars login --device</code>（无头远程设备码确认）；在「个人中心 → 账号安全 → 已授权设备」回看与解除</td><td>仅绑定当前设备的短期用户会话，CLI 与同机 Python SDK 共用；其他设备无法继承</td></tr><tr><td>无人值守定时流水线向数据集草稿批量写入数据</td><td>工作空间 Owner 在「集成管理 → API 访问」创建应用并保存一次可见的 <code>Client Secret</code>；调用方经 <code>POST /v1/oauth/token</code> 换取短期 Bearer Token 后提交 <code>/v1/datasets/{id}/versions/{vid}/ingest-jobs</code></td><td>独立应用身份（<code>actor_type = application</code>）与异步作业 <code>job_id</code>；创建人退出个人设备不影响应用运行</td></tr><tr><td>外部训练/分析服务只读消费已发布版本并导出清单</td><td>Owner 为目标应用仅勾选指定数据集与 <code>manifest</code> / <code>annotations</code> 导出权；调用方固定发布版本，只选择该版本中用途为训练或验证的划分</td><td>数据集禁止导出或所选医疗影像缺少脱敏来源声明时拒绝交付。没有 <code>raw</code> 权限时不签发原件地址</td></tr></tbody></table></div>
-<p>CLI、Python SDK 与 REST API 均为调用渠道，而非独立数据来源；数据来源仍严格区分本地上传、已登记对象存储连接与只读 SQL 数仓。当前 3 期正式范围仅启用 <strong>Owner / Member / Viewer</strong> 三类内置空间角色；应用不是工作空间成员，不占用成员席位，也不通过成员角色表达机器操作集合。</p>
-<h2 id="sec-2">2. 个人设备会话与生命周期</h2>
-<div class="tbl-scroll"><table><thead><tr><th>阶段</th><th>客户端与用户动作</th><th>服务端状态、安全约束与异常处置</th></tr></thead><tbody><tr><td>本机授权（PKCE）</td><td>执行 <code>tars login</code>，CLI 创建短时一次性登录请求并拉起浏览器；用户核对账号、目标工作空间、设备标识与请求权限范围后确认，无需手动复制粘贴 Token</td><td>确认前不创建 <code>DeviceSession</code>；同一请求最多消费一次；本机回调核对 <code>state</code> 与 PKCE <code>code_verifier</code>，不匹配时拒绝登录</td></tr><tr><td>远程设备码授权</td><td>无头终端执行 <code>tars login --device</code>，展示验证地址、一次性用户码与到期时间；用户在可信浏览器输入用户码并核对四要素确认</td><td>终端按服务端下发间隔轮询；验证码错误不签发会话；拒绝、过期或已消费均不可复用，须重新发起</td></tr><tr><td>运行时鉴权</td><td><code>tars auth status</code> 回显当前账号、工作空间与设备状态；同机 Python SDK（<code>from tars import Client</code>）读取本机安全凭据存储复用该会话</td><td>每次请求按「批准时权限上限 ∩ 当前成员实时空间与数据集权限」重检；跨工作空间调用须重新确认，检查状态不自动延展权限</td></tr><tr><td>退出与远程解除</td><td>终端执行 <code>tars logout</code> 结束本机 CLI / SDK 会话；或在「个人中心 → 账号安全 → 已授权设备」按设备、空间、授权时间与最近使用定位并解除单台设备</td><td>被解除设备的新请求立即返回 <code>401 ERR_TOKEN_EXPIRED</code>；其他设备、Web 会话与独立应用不受影响，且不删除历史作业记录</td></tr><tr><td>历史旧凭证兼容</td><td>仅在检测到早期遗留上传记录时展示只读兼容区，列出名称、空间、登记日期与状态</td><td>仅支持本人逐条撤销，禁止新增、复制或明文回显，撤销不会创建新的设备会话或 OAuth 应用</td></tr></tbody></table></div>
-<p>安全落地约束：所有授权凭据在客户端写入操作系统密钥链/安全存储；状态输出、应用日志、URL Query、Shell 历史与导出清单中不记录 Bearer Token、<code>Client Secret</code>、用户码或预签名下载地址。</p>
-<h2 id="sec-3">3. OAuth 应用登记、凭证轮换与生命周期</h2>
-<ol><li><strong>应用目录与详情</strong>：空间「集成管理 → API 访问」展示应用名称、状态、授权范围（指定数据集或全空间）、有效期与最近使用时间；详情呈现公开 <code>client_id</code>、创建人、创建时间、当前授权集合、凭证版本号及近端调用成败审计。未使用显示「尚未使用」，列表与详情永不回显 <code>Client Secret</code>。</li><li><strong>创建与范围校验</strong>：创建须填写唯一名称（去除首尾空白，同空间不可重名）、目标数据集范围（默认显式指定 <code>dataset_id</code> 列表，拒绝空列表；选全空间须显式确认并逐请求实时鉴权）、至少一项操作权与未来到期日。仅空间 <strong>Owner</strong> 可管理应用，且逐数据集与逐操作均不得超出操作人自身可授范围；服务端对每项申请复核，超出范围即拒绝创建。</li><li><strong>一次性密钥与标准协议</strong>：创建成功仅当次返回 <code>client_id</code> 与 <code>client_secret</code>，关闭后不可恢复原文。服务端仅采用标准 <strong>OAuth 2.0 Client Credentials</strong> 换取短期访问令牌，不另设平台私有 AK/SK。</li><li><strong>编辑与即时生效</strong>：可修改名称、授权范围、操作集合与有效期，不可变更 <code>client_id</code>、创建人或迁移至其他空间；缩减权限对下一次 API 请求即时生效，且提交前按操作人实时权限重检。</li></ol>
-<div class="tbl-scroll"><table><thead><tr><th>应用状态 / 事件</th><th>允许的管理操作</th><th>换票（<code>/v1/oauth/token</code>）与业务请求行为</th></tr></thead><tbody><tr><td>启用且未过期</td><td>Owner 可编辑、查看审计活动、轮换密钥、停用或吊销</td><td>先校验应用状态与凭证版本，再按本次目标数据集、版本与操作实时鉴权</td></tr><tr><td>短期令牌到期</td><td>调用方持有效 <code>client_id / client_secret</code> 重新调用 <code>POST /v1/oauth/token</code></td><td>旧令牌返回 <code>401 ERR_TOKEN_EXPIRED</code>；新令牌受当前最新应用授权实时约束</td></tr><tr><td>Secret 轮换</td><td>同一 <code>client_id</code> 生成新凭证版本并一次性展示新 Secret；新旧版重叠 24 小时，重叠期内禁止重复轮换</td><td>重叠期内新旧凭证均可换票，满 24 小时后旧凭证自动失效；已发令牌仍受自身 TTL 与实时应用范围约束</td></tr><tr><td>停用（Disabled）</td><td>可编辑配置与查阅历史审计；未过期时可重新启用（不自动补跑历史失败任务）</td><td>停用后立即拒绝换票，并同步拒绝该应用已签发但未过期的全部短期令牌</td></tr><tr><td>已过期（Expired）</td><td>仅可查看历史或由 Owner 延长到期日（延长后仍检查原停用状态）</td><td>到期即拒绝换票与所有业务请求；轮换凭证无法绕过应用到期时间</td></tr><tr><td>吊销（Revoked）</td><td>进入不可逆只读终态，保留完整审计记录；重新接入须新建应用</td><td>永久拒绝换票与业务请求，不删除已完成的导入、评估与导出产物</td></tr></tbody></table></div>
-<h2 id="sec-4">4. 请求权限矩阵与资源隔离</h2>
-<p>管理应用的权限不等于直接读取或导出数据的权限：管理面动作按操作人实时角色与可授范围校验，机器业务请求按应用授权与资源实时状态校验，且无人值守调用不要求创建人在线。</p>
-<div class="tbl-scroll"><table><thead><tr><th>业务动作 / 目标对象</th><th>个人 CLI / 同机 SDK</th><th>应用：数据入库（<code>import</code>）</th><th>应用：只读交付（<code>manifest</code> + <code>annotations</code>）</th><th>缺少条件时的服务端响应</th></tr></thead><tbody><tr><td>管理空间应用或成员</td><td>须为本空间 Owner 且在可授范围内；设备登录本身不扩权</td><td>拒绝</td><td>拒绝</td><td><code>403 ERR_PERMISSION_DENIED</code>，不产生变更</td></tr><tr><td>向可写草稿提交批量导入（<code>/v1/datasets/{id}/versions/{vid}/ingest-jobs</code>）</td><td>成员具执行权且具目标数据集管理权</td><td>允许：<code>import</code> + 授权数据集 + 可写草稿 + 授权对象存储连接</td><td>拒绝</td><td><code>403</code> / <code>409 ERR_VERSION_IMMUTABLE</code>；失败不创建成功作业</td></tr><tr><td>导出已发布版本数据清单（<code>POST /v1/exports</code>）</td><td>成员具该版本读权与导出权</td><td>拒绝</td><td>允许：<code>manifest</code> + 已发布不可变版本 + 未触发 <code>forbidExport</code></td><td><code>403 ERR_EXPORT_FORBIDDEN</code> 或 <code>403 ERR_PERMISSION_DENIED</code></td></tr><tr><td>导出清单附带标注层</td><td>满足清单条件且目标标注层可读</td><td>拒绝</td><td>允许：<code>manifest</code> + <code>annotations</code>（锁定任务/结果版本）</td><td>缺 <code>annotations</code> 权时明确拒绝，绝不静默丢弃标注列</td></tr><tr><td>下载单条原始媒体文件</td><td>复查文件读权、下载权和来源授权</td><td>拒绝</td><td>无 <code>raw</code> 时拒绝</td><td>即使能查看数据集，请求原件仍返回 <code>403 ERR_PERMISSION_DENIED</code>，不签发文件地址</td></tr><tr><td>查询不可见的作业</td><td>须能查看作业所属空间及数据集</td><td>按当前授权检查</td><td>按当前授权检查</td><td>返回 <code>404 ERR_JOB_NOT_FOUND</code>，响应不披露作业名称</td></tr><tr><td>下载既有导出产物</td><td>复查来源版本和文件权限</td><td><code>job_id</code> 不授予下载权</td><td>核对当前授权</td><td>撤权后立即拒签新地址。已经签发的短期链接可能在到期前仍有效；不能把停止签发解释为立即收回旧链接。</td></tr></tbody></table></div>
-<p>读取外部媒体前，服务端检查连接是否启用、对象路径是否落在获准前缀内，以及该位置是否具备所需的读或写后读能力。超出前缀时拒绝请求；导出清单只保存无签名的受控地址或资源标识。接收方下载原件时再次检查权限。</p>
-<h2 id="sec-5">5. 领域实体关系与统一 <code>/v1/</code> API / CLI 契约</h2>
-<figure class="er-card">
-    <figcaption>核心访问与授权对象关系（Account / Workspace / DeviceSession / ApiApplication / Grant）</figcaption>
-    <div class="er-grid">
-      <div class="er-node"><strong>ACCOUNT</strong><small>账号主体</small><span>1:N → MEMBERSHIP / LOGIN_REQUEST</span></div>
-      <div class="er-node"><strong>LOGIN_REQUEST → DEVICE_SESSION</strong><small>单次审批创建设备会话</small><span>受 WORKSPACE 边界约束，CLI 与本机 SDK 共享</span></div>
-      <div class="er-node"><strong>WORKSPACE → APP</strong><small>空间登记独立应用身份</small><span>创建人仅作审计记录，支持独立生命周期</span></div>
-      <div class="er-node"><strong>CREDENTIAL_VERSION</strong><small>OAuth Client Credentials</small><span>Secret 仅展示一次，轮换重叠 24 小时</span></div>
-      <div class="er-node"><strong>GRANT → DATASET / VERSION</strong><small>分项授权与范围限制</small><span>逐请求重检，支持指定数据集或全空间</span></div>
-      <div class="er-node"><strong>REQUEST_ACTIVITY → JOB → ARTIFACT</strong><small>统一审计与产物归属</small><span>区分个人设备与独立应用调用链路</span></div>
-    </div>
-  </figure>
-<h3 id="sub-1">5.1 请求主体与审计记账规则</h3>
-<p>请求主体严格二选一：<code>actor_type = person</code> 记录 <code>account_id</code> 与 <code>device_session_id</code>；<code>actor_type = application</code> 记录 <code>app_id</code> 且 <code>operator_id = null</code>（应用创建人不会被记作这次无人值守作业的操作人）。管理员创建、修改或吊销应用时另以本人记 <code>operator_id</code> 与受影响 <code>app_id</code>。每次调用生成独立 <code>request_id</code>；仅在实际受理异步长任务后分配 <code>job_id</code>。</p>
-<div class="tbl-scroll"><table><thead><tr><th>领域对象</th><th>持久化字段与记录规则</th><th>状态流转</th></tr></thead><tbody><tr><td><code>LoginRequest</code> / <code>DeviceSession</code></td><td><code>request_id</code>、<code>account_id</code>、<code>workspace_id</code>、<code>mode</code>、设备标识、权限上限、TTL 与单次消费标记；<code>DeviceSession</code> 独立记录授权时间与最近活跃时间</td><td><code>PENDING → APPROVED / REJECTED / EXPIRED</code>；会话 <code>ACTIVE → LOGGED_OUT / REVOKED</code></td></tr><tr><td><code>ApiApplication</code> / <code>CredentialVersion</code> / <code>ApplicationGrant</code></td><td><code>app_id</code>、稳定 <code>client_id</code>、<code>creator_id</code>、<code>workspace_id</code>、<code>scope_mode</code>（<code>selected</code> / <code>workspace</code>）、<code>dataset_ids[]</code>、<code>actions[]</code>、<code>expires_at</code>、状态；凭证仅保存单向哈希校验摘要</td><td><code>ACTIVE ↔ DISABLED</code>；<code>EXPIRED</code>；<code>REVOKED</code>（不可逆终态）</td></tr><tr><td>令牌与预签名下载地址</td><td>短期 Bearer Token 绑定主体、受众与 TTL；每次业务调用重检实时权限，不信任过期快照</td><td>换票、业务鉴权、媒体签发三步解耦，敏感凭据永不入审计日志</td></tr></tbody></table></div>
-<h3 id="sub-2">5.2 提交道路清单、分片上传和导出客服数据</h3>
-<p>全站统一安装包为 <code>pip install tars-sdk</code>，唯一 Python 客户端为 <code>from tars import Client</code>（通过 <code>TARS_API_URL</code> 与 <code>TARS_API_TOKEN</code> 环境变量配置），所有 REST 端点强制使用 <code>/v1/</code> 前缀，所有异步作业统一通过 <code>GET /v1/jobs/{job_id}</code> 与 <code>GET /v1/jobs/{job_id}/errors</code> 追踪状态机（完整 6 类长任务状态机与错误码表见 <a href="foundation.html#async-jobs-contract">foundation.html#async-jobs-contract</a> 与 <a href="reference.html#sdk-openapi-contract">reference.html#sdk-openapi-contract</a>）。</p>
-<pre class="code-block"><code># 1. 个人 CLI 交互登录与状态查询
-tars login                         # 本机浏览器 PKCE 确认
-tars login --device                # 远程终端一次性设备码确认
-tars auth status                   # 核对当前账号、工作空间与设备会话状态
-tars logout                        # 结束当前设备 CLI 与同机 SDK 会话
-
-# 2. 统一 CLI 数据入库、受控导出与测试集回归评估
-tars ingest \
-  --dataset ds_road_202611 \
-  --version V1.1 \
-  --subset day \
-  --mode add \
-  --conflict-policy skip_existing \
-  --file ./manifest.jsonl \
-  --dry-run
-
-tars export \
-  --dataset ds_road_202611 \
-  --version V1.0 \
-  --subset day \
-  --splits train,val \
-  --exclude-splits test \
-  --format coco_yolo_manifest \
-  --out ./tars_ds_road_202611_V1.0_train
-
-tars eval compare \
-  --dataset ds_road_202611 \
-  --subset day \
-  --split test \
-  --truth gt_detections \
-  --candidate pred_ext_v2</code></pre>
-<pre class="code-block"><code># 3. 统一 Python SDK 客户端（pip install tars-sdk）
-import os
-from tars import Client  # 本例使用流水线换取的短期应用令牌；本机个人会话单独使用。
-
-client = Client(
-    base_url=os.environ[&quot;TARS_API_URL&quot;],
-    api_token=os.environ[&quot;TARS_API_TOKEN&quot;],
-)
-
-# 写入草稿（支持 dry_run=True 预检与 Idempotency-Key 幂等提交）
-draft = client.dataset(&quot;ds_road_202611&quot;).draft(&quot;V1.1&quot;)
-check = draft.ingest(
-    subset=&quot;day&quot;,
-    manifest_uri=&quot;s3://fleet-raw/drive_lake/pairs.jsonl&quot;,
-    storage_connection_id=&quot;conn_s3_fleet_prod&quot;,
-    conflict_policy=&quot;skip_existing&quot;,  # skip_existing | overwrite_non_truth | append_annotations
-    dry_run=True,
-)
-assert check.ok, check.summary
-job = draft.ingest(
-    subset=&quot;day&quot;,
-    manifest_uri=&quot;s3://fleet-raw/drive_lake/pairs.jsonl&quot;,
-    storage_connection_id=&quot;conn_s3_fleet_prod&quot;,
-    conflict_policy=&quot;skip_existing&quot;,
-    expected_draft_revision=draft.revision,
-    idempotency_key=&quot;ingest-road-20261227-01&quot;,
-)
-print(job.wait().summary)</code></pre>
-<p>以下道路示例使用独立应用令牌。个人终端示例只使用本机登录态；不要混用两种身份，本文不约定二者同时配置时的优先级。</p>
-<pre class="code-block"><code># 应用换取短期令牌，创建道路草稿，随后提交已授权 S3 清单。
-POST /v1/oauth/token
-Authorization: Basic &lt;base64(client_id:client_secret)&gt;
-Content-Type: application/x-www-form-urlencoded
-
-grant_type=client_credentials
-# → 200 {&quot;token_type&quot;:&quot;Bearer&quot;,&quot;access_token&quot;:&quot;&lt;short-lived&gt;&quot;,&quot;expires_in&quot;:900}
-# → 401 {&quot;code&quot;:&quot;ERR_TOKEN_EXPIRED&quot;,&quot;message&quot;:&quot;invalid_client or expired credential&quot;}
-
-POST /v1/datasets/ds_road_202611/drafts
-Authorization: Bearer $TARS_API_TOKEN
-{&quot;from_version&quot;:&quot;V1.0&quot;,&quot;note&quot;:&quot;nightly-intake&quot;}
-# 示例响应：{&quot;draft_version&quot;:&quot;V1.1&quot;,&quot;draft_revision&quot;:1}
-
-POST /v1/datasets/ds_road_202611/versions/V1.1/ingest-jobs
-Authorization: Bearer $TARS_API_TOKEN
-Idempotency-Key: ingest-road-20261227-01
-{
-  &quot;subset&quot;: &quot;day&quot;,
-  &quot;expected_draft_revision&quot;: 1,
-  &quot;storage_connection_id&quot;: &quot;conn_s3_fleet_prod&quot;,
-  &quot;conflict_policy&quot;: &quot;skip_existing&quot;,
-  &quot;dry_run&quot;: false,
-  &quot;manifest_uri&quot;: &quot;s3://fleet-raw/drive_lake/pairs.jsonl&quot;
-}
-# → 202 {&quot;job_id&quot;:&quot;job_ing_9042&quot;,&quot;status&quot;:&quot;QUEUED&quot;,&quot;idempotency_replayed&quot;:false}
-
-GET /v1/jobs/job_ing_9042
-Authorization: Bearer $TARS_API_TOKEN
-# → 200 {&quot;job_id&quot;:&quot;job_ing_9042&quot;,&quot;type&quot;:&quot;import&quot;,&quot;status&quot;:&quot;PARTIAL_FAILED&quot;,&quot;counts&quot;:{&quot;submitted&quot;:1000,&quot;succeeded&quot;:998,&quot;skipped&quot;:0,&quot;failed&quot;:2}}
-
-GET /v1/jobs/job_ing_9042/errors
-Authorization: Bearer $TARS_API_TOKEN
-Accept: application/x-ndjson
-# 两行示例回执，其余 998 行已成功：
-{&quot;line&quot;:18,&quot;item_id&quot;:&quot;road018&quot;,&quot;external_key&quot;:&quot;018&quot;,&quot;code&quot;:&quot;UPSTREAM_TIMEOUT&quot;,&quot;retryable&quot;:true,&quot;message&quot;:&quot;读取原件超时&quot;}
-{&quot;line&quot;:44,&quot;item_id&quot;:&quot;road044&quot;,&quot;external_key&quot;:&quot;044&quot;,&quot;code&quot;:&quot;ERR_SCHEMA_MISMATCH&quot;,&quot;retryable&quot;:false,&quot;message&quot;:&quot;清单缺少图像引用&quot;}</code></pre>
-<p><strong>本地分片上传（独立示例）。</strong> 本例重新取得可写草稿和当前修订。初始化上传后，把分片发到服务返回的上传地址，再用完成响应里的暂存地址提交入库。</p>
-<pre class="code-block"><code>POST /v1/uploads/init
-Authorization: Bearer $TARS_API_TOKEN
-{&quot;file_name&quot;:&quot;local-manifest.jsonl&quot;,&quot;size_bytes&quot;:1048576,&quot;sha256&quot;:&quot;&lt;file digest&gt;&quot;}
-
-PUT &lt;part upload URL from initialization&gt;
-&lt;part bytes&gt;
-
-POST &lt;completion URL for this upload&gt;
-{&quot;parts&quot;:[{&quot;part_number&quot;:1,&quot;etag&quot;:&quot;&lt;part receipt&gt;&quot;}]}
-# → {&quot;manifest_uri&quot;:&quot;tars://staged/example-upload/local-manifest.jsonl&quot;}
-
-POST /v1/datasets/ds_road_202611/versions/V1.1/ingest-jobs
-Authorization: Bearer $TARS_API_TOKEN
-Idempotency-Key: road-local-example-01
-{&quot;subset&quot;:&quot;day&quot;,&quot;expected_draft_revision&quot;:1,&quot;manifest_uri&quot;:&quot;tars://staged/example-upload/local-manifest.jsonl&quot;}</code></pre>
-<p><strong>客服发布版导出（独立示例）。</strong> 换用对客服数据集具备 <code>manifest</code> 和 <code>annotations</code> 导出权的应用令牌。道路导入权限不适用于这次请求。</p>
-<pre class="code-block"><code>POST /v1/exports
-Authorization: Bearer $TARS_API_TOKEN
-Idempotency-Key: export-cs-20261227-01
-{
-  &quot;dataset_id&quot;: &quot;ds_cs_202610&quot;,
-  &quot;version&quot;: &quot;V1.0&quot;,
-  &quot;subset&quot;: &quot;zh&quot;,
-  &quot;exclude_splits&quot;: [&quot;test&quot;],
-  &quot;format&quot;: &quot;jsonl_manifest&quot;,
-  &quot;include_annotations&quot;: true,
-  &quot;include_assets&quot;: false
-}
-# → 202 {&quot;job_id&quot;:&quot;job_exp_3108&quot;,&quot;status&quot;:&quot;QUEUED&quot;}</code></pre>
-<h2 id="sec-6">6. 验收场景</h2>
-<div class="tbl-scroll"><table><thead><tr><th>验收编号</th><th>触发场景</th><th>预期结果（服务端强约束）</th></tr></thead><tbody><tr><td>A1</td><td>本机 PKCE 确认；远程设备码错码、拒绝、过期后重新确认</td><td>仅有效请求的一次本人确认生成 <code>DeviceSession</code>；已消费/过期码拒绝复用</td></tr><tr><td>A2</td><td>双设备授权后解除单台设备</td><td>仅被解除设备的 CLI / SDK 会话失效返回 <code>401</code>；另一台设备、Web 登录与历史任务不受影响</td></tr><tr><td>A3</td><td>应用以 <code>dry_run=true</code> 预检再携 <code>Idempotency-Key</code> 提交入库；对越界路径、已发布版、跨空间或未授权集重试</td><td><code>dry_run</code> 零写入；重复键同载荷重放原 <code>job_id</code>，同键异载荷返回 <code>409 ERR_IDEMPOTENCY_CONFLICT</code>；越权或直写发布版返回 <code>403</code> / <code>409</code></td></tr><tr><td>A4</td><td>仅获 <code>manifest</code> + <code>annotations</code> 权限的应用请求导出清单与下载原始录音</td><td>清单与授权标注按固定版本交付；请求原始媒体返回 <code>403 ERR_PERMISSION_DENIED</code>，且清单不含预签名 URL</td></tr><tr><td>A5</td><td>短期令牌到期与 <code>Client Secret</code> 轮换（24 小时重叠期）</td><td>令牌过期后用有效凭证换取新票；轮换保持 <code>client_id</code> 稳定，24 小时后旧版凭证自动失效</td></tr><tr><td>A6</td><td>撤权、停用或吊销应用后查询既有导出产物或发起新调用</td><td>立即拒绝新换票、新业务请求与新下载地址签发；吊销进入不可逆只读终态并完整保留审计日志</td></tr></tbody></table></div>
+<h2 id="sec-1">1. 选择身份</h2>
+<p>个人开发机用本人会话，CI、训练和定时任务用独立应用。两种身份分开配置，应用无需创建人在线。每次请求都核对令牌受众、有效期和实时授权，权限不足即拒绝。</p>
+<h2 id="sec-2">2. 个人设备会话</h2>
+<div class="tbl-scroll"><table><thead><tr><th>操作</th><th>确认与失效条件</th></tr></thead><tbody><tr><td><code>tars login</code></td><td>本机浏览器核对账号、工作空间、设备及权限范围；回调校验 state 和 PKCE code_verifier。确认前不建会话，短时请求只能消费一次。</td></tr><tr><td><code>tars login --device</code></td><td>远程终端显示验证地址、一次性码与到期时间，按指定间隔轮询。可信浏览器输入码并核对同样四项。错码不签发；拒绝、过期或已消费须重发。</td></tr><tr><td><code>tars auth status</code></td><td>显示账号、空间、设备，不续权。同机 SDK 从安全存储复用会话。权限取批准上限与当前成员权限的交集，跨空间须重新确认。</td></tr><tr><td><code>tars logout</code></td><td>结束本机 CLI 和 SDK 会话。也可从个人中心 → 账号安全 → 已授权设备按设备、空间、授权及最近使用时间定位并解除。新请求立即返回 401 ERR_TOKEN_EXPIRED，其他设备、网页、独立应用和历史任务不受影响。</td></tr><tr><td>历史上传凭证</td><td>有记录才显示名称、空间、登记日期和状态，仅本人可逐条撤销。禁止新增、复制或回显；撤销不创建会话或应用。</td></tr></tbody></table></div>
+<h2 id="sec-3">3. 应用登记与轮换</h2>
+<p>在「集成管理 → API 访问」查看名称、状态、范围、有效期与最近使用（无记录显示“尚未使用”）。详情另列 client_id、创建人和时间、授权集合、凭证版本及调用成败。</p>
+<p>仅 Owner 可管理。名称去首尾空格后空间内唯一；默认指定非空数据集列表，全空间须明确确认。至少一项操作、未来到期日。修改名称、范围、操作和期限时与创建一样逐集逐项复核可授权限，缩权下次请求生效。创建人、空间、client_id 不可改。</p>
+<div class="tbl-scroll"><table><thead><tr><th>事件</th><th>换票与业务请求</th></tr></thead><tbody><tr><td>创建或换票</td><td>Client Secret 仅当次可见，仅存单向摘要。OAuth 2.0 Client Credentials：POST /v1/oauth/token，Basic base64(client_id:client_secret)，表单 grant_type=client_credentials。先验应用和凭证版本，返回 Bearer access_token 与 expires_in；过期返回 401，用有效凭证重换。</td></tr><tr><td>轮换</td><td>保持 client_id，新 Secret 仅显示一次。新旧版本重叠 24 小时，可同时换票，期间禁止再次轮换。届满旧凭证失效；已发令牌仍受自身 TTL 和当前授权限制。</td></tr><tr><td>停用</td><td>立即拒绝换票和已发令牌。可编辑、查审计；未过期可启用，不补跑。</td></tr><tr><td>过期</td><td>停止换票与业务请求，轮换无效。只可查看历史或由 Owner 延期；延期仍检查停用状态。</td></tr><tr><td>吊销</td><td>永久拒绝，终态只读，保留审计和既有产物。重新接入须新建应用。</td></tr></tbody></table></div>
+<h2 id="sec-4">4. 权限矩阵</h2>
+<p>应用仅限已授权空间、数据集与操作；管理应用不授予数据权。下表对比两种最小授权，额外权限须单独申请。</p>
+<div class="tbl-scroll"><table><thead><tr><th>动作</th><th>个人 CLI / SDK</th><th>入库应用 import</th><th>交付应用 manifest + annotations</th></tr></thead><tbody><tr><td>管理应用或成员</td><td>Owner 且在可授范围</td><td>拒绝</td><td>拒绝</td></tr><tr><td>提交入库</td><td>执行权和目标集管理权</td><td>可写草稿及已授权存储连接</td><td>拒绝</td></tr><tr><td>导出清单</td><td>版本读权和导出权</td><td>拒绝</td><td>固定发布版，限获准划分</td></tr><tr><td>附标注</td><td>另验标注层读权</td><td>拒绝</td><td>锁定任务与结果版本，缺 annotations 拒绝整次请求</td></tr><tr><td>下载原件</td><td>文件读权、下载权和来源授权</td><td>拒绝</td><td>缺 raw 则拒绝，清单不签发原件地址</td></tr><tr><td>查询作业</td><td>可见所属空间和数据集</td><td>重检授权</td><td>重检授权</td></tr><tr><td>下载既有产物</td><td>复查来源版本及文件权</td><td>job_id 不授予下载权</td><td>复查当前授权</td></tr></tbody></table></div>
+<p>越权或存储路径越界返回 403 ERR_PERMISSION_DENIED / ERR_STORAGE_UNTRUSTED；不可见作业返回 404 ERR_JOB_NOT_FOUND，不泄露名称。forbidExport 返回 403 ERR_EXPORT_FORBIDDEN，医疗影像缺脱敏声明拒绝交付。撤权立即停止新签发，既有短链接可能有效至到期。</p>
+<h2 id="sec-5">5. /v1/ 接口与审计</h2>
+<h3 id="sub-1">5.1 身份与记录</h3>
+<p>每次请求独立 request_id。actor_type 为 person 时记 account_id、device_session_id；application 记 app_id、operator_id = null。管理操作另记本人 operator_id 和受影响 app_id。日志不存密钥、令牌或签名地址。</p>
+<p>LoginRequest 记录账号、空间、模式、设备、权限上限、TTL 和消费标记：PENDING → APPROVED / REJECTED / EXPIRED。DeviceSession 记录授权及最近活跃时间：ACTIVE → LOGGED_OUT / REVOKED。</p>
+<p>ApiApplication 记录 app_id、client_id、creator_id、workspace_id、expires_at 和状态（ACTIVE ↔ DISABLED、EXPIRED、REVOKED）。CredentialVersion 按版本校验，ApplicationGrant 记录 scope_mode（selected / workspace）、dataset_ids[] 和 actions[]。</p>
+<h3 id="sub-2">5.2 请求顺序</h3>
+<div class="tbl-scroll"><table><thead><tr><th>步骤</th><th>契约</th></tr></thead><tbody><tr><td>建草稿</td><td>POST /v1/datasets/{id}/drafts，指定 from_version，获取 draft_version 和 draft_revision。</td></tr><tr><td>本地分片</td><td>POST /v1/uploads/init 提交 file_name、size_bytes、sha256；按返回地址 PUT 各片，再 POST parts（part_number、etag）换取暂存 manifest_uri。</td></tr><tr><td>入库</td><td>POST /v1/datasets/{id}/versions/{vid}/ingest-jobs：subset、manifest_uri、storage_connection_id（桶）、expected_draft_revision、conflict_policy（skip_existing / overwrite_non_truth / append_annotations）。dry_run=true 零写入；直写发布版或修订冲突返回 409。</td></tr><tr><td>导出</td><td>POST /v1/exports：dataset_id、version、subset、exclude_splits、format、include_annotations、include_assets。训练只选 train / val，排除 test。</td></tr><tr><td>跟踪</td><td>受理后返回 202、job_id。GET /v1/jobs/{job_id} 查状态和计数，GET /v1/jobs/{job_id}/errors 取 NDJSON 错行。仅重试 retryable=true 的失败行。</td></tr></tbody></table></div>
+<p>异步提交带 Idempotency-Key；24 小时内同键同载荷重放原 job_id，异载荷返回 409 ERR_IDEMPOTENCY_CONFLICT。失败不创建成功作业。<a href="foundation.html#async-jobs-contract">状态与错误码</a></p>
+<p>CLI：tars ingest --dry-run、tars export、tars eval compare。Python：pip install tars-sdk，from tars import Client，应用使用 TARS_API_URL 和 TARS_API_TOKEN。<a href="reference.html#sdk-openapi-contract">SDK 与 CLI 示例</a></p>
+<h2 id="sec-6">6. 验收边界</h2>
+<p>A1 过期码与重复确认不发会话；A2 双设备解除一台，仅该台失效；A3 预检无写入，幂等重放不重复入库；A4 交付授权不可下载原件；A5 轮换满 24 小时旧密钥不可换票；A6 吊销后拒绝新调用与签发，审计可查。</p>
   </article>
 </main>
 </body>

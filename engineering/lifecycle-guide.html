@@ -25,6 +25,16 @@
   .pill.p5{background:#fff1f2;color:#be123c;border-color:#fecdd3}
 
   
+  #prelabel-ontology-io{margin:16px 0;scroll-margin-top:75px}
+  #prelabel-ontology-io h3{font-size:16px;color:#132b46;margin:0 0 10px}
+  #prelabel-ontology-io table{border-collapse:collapse;width:100%;table-layout:fixed;color:#253955;font-size:13.5px;line-height:1.55}
+  #prelabel-ontology-io :is(td,th){padding:10px 12px;border:1px solid #dae4f1;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+  #prelabel-ontology-io thead th{background:#eaf2ff;color:#17478b}
+  #prelabel-ontology-io tbody th{background:#f7faff}
+  #prelabel-ontology-io code{display:block;margin-top:4px;white-space:normal;font:12px/1.55 ui-monospace,monospace;color:#34537f;background:transparent;padding:0}
+  @media(max-width:700px){#prelabel-ontology-io :is(tr,td,th){display:block}#prelabel-ontology-io :is(colgroup,thead){display:none}}
+
+
   *, *::before, *::after { box-sizing: border-box; }
   .pg-page-shell { max-width: 1200px; margin: 0 auto; padding: 22px 20px 56px; font-size: 13.5px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
 
@@ -1066,7 +1076,7 @@
         <p><b>回件</b>选「按 ID 补列」，用 item_id 匹配原样本，把复核框写进新列。两版真值可以对照，原桶文件无需搬动。</p>
       </aside>
       <p class="pg-lead">
-        导入做成两步走完：<strong>第 1 步选目标草稿、写入方式和来源 → 第 2 步看前 5 行真实预览、核对每一列的字段归属后直接入库</strong>。低频设置默认折叠，不让用户在首屏做一堆复杂配置。
+        先选草稿、写入方式和来源，再看前 5 行预览，核对每列的去向后提交。
       </p>
 
       <div class="pg-svg-wrap" style="margin-bottom:12px;">
@@ -1122,7 +1132,7 @@
         <div class="pg-card">
           <h4>本地上传的「3 + 1」文件组合方式</h4>
           <ul>
-            <li><strong>表格与清单</strong>（CSV / TSV / JSONL / Parquet / JSON）：每行成一条样本；要关联图片或音频时，在清单里写同批文件的相对路径一起上传。也直接支持 <strong>Parquet 内嵌二进制图片</strong>（<code>struct&lt;bytes: binary, path: string&gt;</code> 或裸 <code>binary</code> 图像列）：本地小批按图片魔数解出落托管桶预览，云桶海量 Parquet 通过 <code>FileRef</code> 的 <code>parquet_cell</code> 按行列零拷贝解码；兼容规则为 <code>bytes</code> 优先，缺 <code>bytes</code> 退回 <code>path</code> 走路径关联，两者均为空记 <code>null</code>（不阻断整批）。</li>
+            <li><strong>表格与清单</strong>（CSV / TSV / JSONL / Parquet / JSON）：每行一条样本，媒体用同批相对路径关联。<strong>Parquet 内嵌二进制图片</strong>先读 bytes，缺失时读 path，都为空则记 null。</li>
             <li><strong>文件与文件夹</strong>（图片 / 音视频 / TXT / MD）：本地无表多文件只支持<strong>同名文件前缀配对</strong>。同一目录内，<code>001.jpg + 001.txt</code> 合为一条；<code>frame_001_left.jpg</code> 与 <code>frame_001_right.jpg</code> 共用前缀 <code>frame_001</code>，也合为一条。其余普通文件按单文件单条导入。第 2 步可核对前缀与文件名。跨目录关联、自定义组合或带业务标签，请在 CSV、JSONL 或 Parquet 清单中逐行列明。已有标准标注包可直接上传，行业专用格式在第 1 步选择。</li>
             <li><strong>标准标注包（自动识别）</strong>：支持 COCO、YOLO、<strong>Pascal VOC (XML)</strong>（2D 检测轻量兼容）、分割掩码、CVAT XML、Label Studio JSON，保留原工具导出的目录结构一起上传即可，解析器自动兼容常见目录名小差异。</li>
             <li><strong>行业专用格式（第 1 步先选）</strong>：LeRobot、MCAP、nuScenes、OpenLABEL、<strong>KITTI</strong>、DICOM、NIfTI、文档 OCR。本地上传和对象存储接入都可在第 1 步点选格式，先看所需文件与目录，再上传或选择桶内路径。再次点击取消。选定后，本地上传的「查看示例」只列出该格式的文件示例和试用入口。通用数据默认自动识别。第 2 步直接按选定格式解析首屏，可在「数据格式」改选或切回自动识别。缺件时列出缺项，补齐前不能提交。
@@ -1176,7 +1186,7 @@
       <div class="t4429-ref-banner" id="tars4429-ch3-import-rec-link">
         <div>
           <strong>研发工程细则：行业数据导入识别逻辑说明</strong>
-          <p>需要直接编写解析器或核对魔数探针、Stage 0 拆箱与云 URI 拦截、4428 同名文件前缀配对边界、8 大行业格式聚合键与三来源×两写入矩阵，请查阅研发参考一等专题。</p>
+          <p>查阅拆包顺序、前缀配对、行业格式识别与写入限制。</p>
         </div>
         <a class="t4429-ref-cta" href="reference.html#industry-import-recognition">查阅行业数据导入识别逻辑 →</a>
       </div>
@@ -1353,7 +1363,27 @@
 
     <!-- 6 -->
     <section class="pg-chapter is-hidden" id="c6">
-      <h2 class="pg-ch-title">6. 怎么跑批量预标注与看预标注统计</h2>
+      <h2 class="pg-ch-title">6. 怎么跑批量预标注与看预标注统计</h2><article id="prelabel-ontology-io">
+  <h3>预标注任务 × 本体输入输出对照表</h3>
+  <table aria-label="预标注任务 × 本体依赖与输入输出对照表">
+    <colgroup><col style="width:28%"><col style="width:18%"><col style="width:26%"><col></colgroup>
+    <thead><tr><th>任务与结果类型</th><th>本体依赖</th><th>输入 → 模型</th><th>输出与校验</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">检测、分割、3D 框、跟踪、医疗 3D 病灶<code>bbox · polygon_mask · box3d · video_tracks · medical_3d_mask</code></th>
+        <td><b>必填类别词表</b><br>类别属性可选</td><td>输入媒体。开放模型把类别名和简述写进 Prompt；闭集模型推理后按映射表对齐。</td>
+        <td>label 只映射一次到本体 class_id，属性写入 attributes。冲突或漏映射时阻断并指出问题行。</td></tr>
+      <tr><th scope="row">图像分类、文本分类、NER、视频片段、具身阶段<code>category · text_category · span · temporal_detections · embodied_phase</code></th>
+        <td><b>必填类别词表</b><br>用作枚举</td><td>输入样本，把类别写入 response_schema 的枚举约束和 Prompt。</td>
+        <td>输出类别必须在枚举内。越界最多重试 1 次，仍非法则隔离该条并标为失败。</td></tr>
+      <tr><th scope="row">质量打分、多候选偏好裁判<code>score · preference_ranking</code></th>
+        <td>无需对象类别词表</td><td>输入样本或候选答案，以及评分细则（Rubric）的维度和标准。</td>
+        <td>打分返回 overall_score、pass 和 dimensions[]；偏好裁判返回 winner 与理由。</td></tr>
+      <tr><th scope="row">图像描述、语音转写 ASR、文档 OCR<code>caption · transcript · doc_ocr_chunk</code></th>
+        <td>无需本体</td><td>输入原始媒体，可加提示词。ASR 可加热词，OCR 可指定版面块枚举。</td>
+        <td>分别返回自由描述文本、带时间戳和说话人的分段、文档版面块。</td></tr>
+    </tbody>
+  </table>
+</article>
       <aside class="pg-story" aria-label="典型业务场景">
         <header><span>多模态后训练团队</span>典型业务场景 · 从 2 万条图文对话中挑出答非所问的样本</header>
         <p><b>难点</b>有的回答读起来很流畅，却和图片内容对不上。团队希望按 Rubric 分开评估图文一致性和回答完整性。</p>
@@ -1436,7 +1466,7 @@
       <div class="t4429-ref-banner" id="tars4429-ch6-prelabel-schema-link">
         <div>
           <strong>研发工程细则：预标注结果类型 Schema 定义说明（15 类）</strong>
-          <p>需要落库 Canonical Envelope（<code>tars.prelabel.v1</code>）、核对 15 类原语总览速查表、开放大模型四层不确定性防御与空值 vs 空真值边界，请查阅研发参考一等专题。</p>
+          <p>对照 tars.prelabel.v1 的字段、样例及空结果处理规则。</p>
         </div>
         <a class="t4429-ref-cta" href="reference.html#prelabel-output-schemas">查阅预标注结果 Schema 定义 →</a>
       </div>
@@ -1600,7 +1630,7 @@
       <h2 class="pg-ch-title">9. 底层怎么存：同时扛住「在线点选查询」和「大批量扫描」</h2>
       <div class="pg-note" id="export-boundary"><strong>导出默认脱壳</strong>。COCO、YOLO、Parquet、WebDataset 和外部精标包只交付相对路径或媒体本身，如 images/000001.jpg；HF Parquet 可内嵌图片字节。JSONL、CSV、Parquet 索引里的 standalone 文件只写原桶 URI，或按需换发的临时 HTTPS 签名地址。tar_range 与 parquet_cell 默认物化为独立文件或重打包为标准分片；零拷贝流读由 Tars SDK 透明处理。禁止外发 connection_id、locator_kind 或 canonical_uri 键。sha256 默认不导出，勾选「附带文件校验和（Checksum）」才单列提供。</div>
       <p class="pg-lead">
-        多模态数据平台日常要同时承接两类截然相反的读写负载：一类是<strong>在线点选查询</strong>（翻表分页、按 <code>item_id</code> 秒开单条详情、多条件组合筛选、画廊实时过滤和找相似），要求几十毫秒出结果；另一类是<strong>大批量顺序扫描</strong>（导出百万条训练清单、全量跑预标注分片、全量评估算 mAP/WER、批量回填特征），要求高吞吐连续扫列、并且不能把正在看页面的在线用户拖慢。Tars 用三层解耦存储把这两类负载稳稳接住。
+        在线点选按样本查详情，批量任务按列扫描。两条读取路径分开，导出或全量评估时仍能浏览数据。
       </p>
 
       <div class="pg-grid-2" style="margin-bottom:12px;">
@@ -1748,42 +1778,42 @@
       <section class="t4427-section" id="tars4427-pathology-wsi" aria-label="三期医疗影像专版：数字病理全切片 WSI 接入与查看方案">
         <div class="t4427-section-head">
           <h3>三期医疗影像专版：数字病理全切片 WSI（<code>.svs</code> / <code>.ome.tif</code>）接入与查看方案</h3>
-          <span class="t4427-badge-warn">3 期高专业能力 · 含 PHI 条码剥离红线</span>
+          <span class="t4427-badge-warn">三期 · 预览前剥离条码</span>
         </div>
         <p class="pg-lead" style="margin-bottom:8px;">
-          一张 40× 病理全切片动辄 <code>100,000 × 80,000</code> 像素、单文件 1–5 GB，既不能整图拉进浏览器，也不能在入库时离线预切数万张小图把对象存储撑爆。Tars 三期采用「零拷贝头解析 + 按视口实时瓦片 + Level-0 统一坐标 + 条码通道剥离」完整方案：
+          不下载整张切片，不预切全量瓦片。导入时登记索引，查看时只读取当前视口。
         </p>
 
         <div class="t4427-wsi-grid">
           <div class="pg-card t-blue">
             <h4>1. 上传通路：API / SDK 双通路与分片直传</h4>
             <ul>
-              <li><strong>已在医院/云对象存储桶</strong>：通过清单 API / Python SDK 零拷贝登记 <code>FileRef</code>，<code>0 GB</code> 重复上传，原件留在医院自有 MinIO / S3 桶内不出域。</li>
-              <li><strong>医院本地扫描仪大文件</strong>：通过预签名 <strong>Multipart 分片直传 + 断点续传</strong>直落目标存储桶，不经由应用网关中转，单切片数 GB 传一半断网可续传。</li>
+              <li><strong>院内存储桶</strong>：清单 API 或 Python SDK 登记 FileRef，原件留在 MinIO / S3。</li>
+              <li><strong>扫描仪大文件</strong>：用预签名地址做 <strong>Multipart 分片直传 + 断点续传</strong>。</li>
             </ul>
           </div>
 
           <div class="pg-card t-teal">
             <h4>2. 看图架构：按视口实时 256×256 动态瓦片</h4>
             <ul>
-              <li><strong>导入期轻扫描</strong>：仅用 <strong>HTTP Range</strong> 读取文件头，提取 <code>width / height / mpp / magnification / pyramid_levels</code>，并生成 <strong>1 张轻量缩略图</strong>进 Tier 1 供表格与画廊秒开；绝不整图下载、绝不离线预切碎图。</li>
-              <li><strong>详情期流式渲染</strong>：前端 <strong>OpenSeadragon</strong> + 后端 <strong>OpenSlide / libvips</strong> 瓦片服务按当前视口缩放层级通过 HTTP Range 实时切 <strong>256×256 瓦片</strong>流式返回，配套宏观导航小地图（Navigator）与基于 <code>mpp</code>（微米/像素）的实时物理比例尺。</li>
+              <li>导入用 <strong>HTTP Range</strong> 读取文件头，提取尺寸、mpp、倍率与金字塔层数，生成一张缩略图。</li>
+              <li>浏览时 OpenSeadragon 请求当前视口，OpenSlide / libvips 返回 <strong>256×256 瓦片</strong>；导航图和物理比例尺随倍率更新。</li>
             </ul>
           </div>
 
           <div class="pg-card t-purple">
             <h4>3. 标注与导出：Level-0 归一化坐标与 QuPath 互通</h4>
             <ul>
-              <li><strong>统一坐标锚点</strong>：无论医生在哪个缩放倍率下画框或勾画肿瘤边界，所有标注统一锚定 <strong>Level-0 全分辨率归一化坐标（<code>0..1</code>）</strong>，彻底消除不同倍率换算误差。</li>
-              <li><strong>Patch 推理与生态导出</strong>：天然支持大视野 Patch 滑窗模型推理并将打分还原成全片热力图（Heatmap）；导出支持标准 <strong>GeoJSON / QuPath</strong> 病理标注格式，方便病理医生无缝回看复核。</li>
+              <li>各倍率的框和轮廓统一存为 <strong>Level-0 全分辨率归一化坐标（0..1）</strong>。</li>
+              <li>滑窗打分还原全片热力图，标注以 <strong>GeoJSON / QuPath</strong> 导出复核。</li>
             </ul>
           </div>
 
           <div class="pg-card t-rose">
             <h4>4. PHI 合规红线：默认剥离 <code>label</code> 宏拍条码图</h4>
             <ul>
-              <li><strong>三重脱敏门禁</strong>：入库先扫描文件名、路径与元数据标签的 PHI 信息，并校验 <code>phi_deidentified === true</code>，未脱敏样本阻断外发与导出。</li>
-              <li><strong>切片条码通道隔离</strong>：<code>.svs</code> 等切片文件常内嵌拍摄玻片标签纸的 <code>label</code> 通道（含医院病理号、条码与患者姓名）。Tars 默认启用 <code>wsi_meta.label_channel_stripped: true</code>，缩略图与瓦片接口一律屏蔽/剥离 <code>label</code> 宏拍条码图，防止隐私从预览入口泄漏。</li>
+              <li>默认启用 <code>wsi_meta.label_channel_stripped: true</code>，缩略图与瓦片都剥离含病理号或姓名的宏拍条码图。</li>
+              <li>入库扫描文件名、路径和元数据中的 PHI。未通过 <code>phi_deidentified === true</code> 校验时禁止外发与导出。</li>
             </ul>
           </div>
         </div>

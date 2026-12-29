@@ -12325,9 +12325,9 @@ Measure effective annotation volume so sample count is not confused with annotat
 Count instances: two valid transcript segments in one recording count as two. Class filtering changes matched details, not the headline total.
 
 
-AnnotationFact.instance_id (string) 是样本和修订层内的实例标识。累计所选层、当前输入范围下有效标注明细的行数；失败记录、空结果和对象关系边均不构成实例。
+AnnotationFact.instance_id (string) 是样本和修订层内的实例标识。累计所选层、当前输入范围下有效标注明细的行数；失败记录和空结果均不构成实例。
 
-AnnotationFact.instance_id (string) identifies an instance within its sample and revision layer. Count valid annotation facts in scope; failures, empty results and relationship edges contribute no instances.
+AnnotationFact.instance_id (string) identifies an instance within its sample and revision layer. Count valid annotation facts in scope; failures and empty results contribute no instances.
 
 **关联需求 / Related requirements**
 
@@ -13617,7 +13617,7 @@ Selection governs job compute scheduling only—never altering primary dataset f
 **关联需求 / Related requirements**
 
 - VEC-PLAN · 在向量构建计划中核对可复用向量与待新建计算量 / Review Reusable vs. Newly Computed Embeddings in Vector Preparation Plan [口径联动 / Related behavior]：向量准备任务结合可复用数量与此处选定的计算池估算构建规模。 / Vector preparation combines new-vector count with the chosen compute pool before launch.
-- SHL-NAV-05 · 进入集成管理中心（数据源 / 模型服务 / API 访问） / Open Integrations Hub (Data Sources, Model Services & API Access) [上游数据 / Data source]：可选的工作空间数据源与模型服务连接在集成管理统一登记维护。 / Available workspace connections are registered and managed under Integrations.
+- SHL-NAV-05 · 进入集成管理中心（数据源 / API 访问） / Open Integrations (Data Sources and API Access) [上游数据 / Data source]：可选的工作空间数据源与模型服务连接在集成管理统一登记维护。 / Available workspace connections are registered and managed under Integrations.
 
 ### R2-EXPORT-LABEL · 按浏览范围导出待标数据 / Export items for labeling from Browse
 
@@ -13745,9 +13745,9 @@ When one object-storage connection holds multiple authorized prefixes for differ
 
 **交互与业务规则 / Interaction & Business Rules**
 
-选择器从当前启用连接的最新修订中加载获准读取的 `(bucket/container, prefix)` 清单，列举目录（`ListObjects`）与读取对象（`GetObject`）分别独立鉴权；仅有 `GetObject` 无 `ListObjects` 时，允许通过显式清单或完整对象键接入，不展示目录浏览器。
+选择器从当前启用连接的最新修订中加载获准读取的 `(bucket/container, prefix)` 清单，列举目录（`ListObjects`）与读取对象（`GetObject`）分别独立鉴权；仅有 `GetObject` 无 `ListObjects` 时，允许通过显式清单或完整对象键接入，不展示目录浏览器。服务端能读不代表已通过浏览器 CORS 校验。
 
-Loads authorized `(bucket/container, prefix)` entries from the connection’s active revision, enforcing `ListObjects` and `GetObject` separately. When only `GetObject` is granted, directory browsing hides while explicit manifests or full object keys remain usable.
+Loads authorized `(bucket/container, prefix)` entries from the connection’s active revision, enforcing `ListObjects` and `GetObject` separately. When only `GetObject` is granted, directory browsing hides while explicit manifests or full object keys remain usable. Server read access does not establish browser CORS readiness.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -13793,9 +13793,9 @@ Common data uses auto-detection by default. In Step 1 of local upload or object 
 
 **交互与业务规则 / Interaction & Business Rules**
 
-云端清单中的媒体列名完全不限（如 `cam_front_raw`、`lidar_top`、`call_wav`）：完整云地址（`s3://`、`oss://`、`gs://`；`https://`）自动按授权前缀匹配对应存储连接并依据对象 Content-Type 或后缀识别媒体类型；相对路径必须先选定所属授权基目录再拼接校验。同一行可并行保留多轮对话、转写分段与其他业务元数据列。
+浏览文件时可递归导入当前目录或整选子目录。高级筛选默认收起，前缀或 Glob 先过滤再预检。支持本地及桶内 CSV、JSONL、Parquet 清单。云端清单中的媒体列名完全不限（如 `cam_front_raw`、`lidar_top`、`call_wav`）：完整云地址（`s3://`、`oss://`、`gs://`；`https://`）自动按授权前缀匹配对应存储连接并依据对象 Content-Type 或后缀识别媒体类型；相对路径必须先选定所属授权基目录再拼接校验。同一行可并行保留多轮对话、转写分段与其他业务元数据列。
 
-Manifest media headers may use any name (`cam_front_raw`, `lidar_top`, `call_wav`): full URIs (`s3://`, `oss://`, `gs://`, `https://`) match authorized prefixes and detect media type by MIME or extension; relative paths require choosing an authorized base directory first. Chat turns, transcript segments, and business metadata stay intact on the same row.
+Import the current directory recursively or select a whole subfolder. Advanced filters start collapsed. Apply a prefix or glob before preflight. Local and remote manifests support CSV, JSONL and Parquet. Manifest media headers may use any name (`cam_front_raw`, `lidar_top`, `call_wav`): full URIs (`s3://`, `oss://`, `gs://`, `https://`) match authorized prefixes and detect media type by MIME or extension; relative paths require choosing an authorized base directory first. Chat turns, transcript segments, and business metadata stay intact on the same row.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -20968,9 +20968,9 @@ Diagnostic evidence is strictly for review—never auto-mutating test splits or 
 
 **用户故事 / User Story**
 
-多个数据集和标注团队常对同一目标使用不一致的名称（例如有的标“行人”，有的标“pedestrian”）。标注负责人进入本体管理中心统一维护跨项目共享的类别、属性、关系和分类题，并通过语义化版本管理确保历史任务可追溯。
+多个数据集和标注团队常对同一目标使用不一致的名称（例如有的标“行人”，有的标“pedestrian”）。标注负责人进入本体管理中心统一维护跨项目共享的类别词表、可选属性和分类题，并通过语义化版本管理确保历史任务可追溯。
 
-When different projects invent conflicting label names for the same concept, a labeling lead opens Ontology Management to maintain shared classes, attributes, relations, and classification questions under version control.
+When different projects invent conflicting label names for the same concept, a labeling lead opens Ontology Management to maintain shared classes, optional attributes and classification questions under version control.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -20987,7 +20987,7 @@ All workspace members can inspect published ontologies and version schemas; crea
 **关联需求 / Related requirements**
 
 - ONT-NEW-01 · 新建本体定义 / Create New Ontology [触发目标 / Opens]：在本体管理列表右上角可发起新建共享本体定义。 / Launches creation of a new shared ontology from the catalog header.
-- ONT-DEF-EDIT-01 · 编辑本体草稿对象、属性、分类题与关系 / Edit Ontology Draft Classes, Attributes, Questions & Relations [触发目标 / Opens]：打开任意本体草稿可编辑类别、属性、分类题与关系三元组。 / Opens draft editing for classes, attributes, questions, and relations.
+- ONT-DEF-EDIT-01 · 编辑本体草稿类别、属性和分类题 / Edit Ontology Draft Classes, Attributes and Questions [触发目标 / Opens]：打开任意本体草稿可编辑类别、属性和分类题。 / Opens draft editing for classes, optional attributes and questions.
 
 ### ONT-FIND-01 · 搜索本体库 / Search the ontology library
 
@@ -21122,7 +21122,7 @@ Restricted to members with ontology management rights. Empty, oversized, or dupl
 **关联需求 / Related requirements**
 
 - ONT-NEW-02 · 本体名称 / Ontology name [触发目标 / Opens]：在新建弹窗内填写唯一本体名称与业务用途说明。 / Prompts for the unique ontology name and purpose inside the creation modal.
-- ONT-DEF-EDIT-01 · 编辑本体草稿对象、属性、分类题与关系 / Edit Ontology Draft Classes, Attributes, Questions & Relations [触发目标 / Opens]：创建成功后直接进入本体草稿定义编辑器配置类别与题目。 / Navigates directly to the draft definition editor upon creation.
+- ONT-DEF-EDIT-01 · 编辑本体草稿类别、属性和分类题 / Edit Ontology Draft Classes, Attributes and Questions [触发目标 / Opens]：创建成功后直接进入本体草稿定义编辑器配置类别与题目。 / Navigates directly to the draft definition editor upon creation.
 
 ### ONT-NEW-02 · 本体名称 / Ontology name
 
@@ -21193,9 +21193,9 @@ Read the ontology’s modality enumeration. Do not infer it from a name or from 
 指标与展示 / Metric
 
 
-不进入编辑器也能判断一套定义主要包含分类问题、标注对象还是对象关系。
+不进入编辑器也能判断一套定义主要包含分类问题还是标注对象。
 
-See whether a definition set contains classification questions, objects or relationships without opening its editor.
+See whether a definition set contains classification questions or object classes without opening its editor.
 
 
 按类型分别显示非零项；没有有效定义时显示待配置。问题的多个答案选项不应增加分类问题数。
@@ -21343,9 +21343,9 @@ Only immutable published versions may be pinned (never drafts), and ontology dat
 入口动作 / Entry action
 
 
-在详情中切换版本，只展示所选修订的对象、问题、属性和关系。相同本体的已发布修订和草稿可以同时存在；展示列表中“最新版”不能替代运行已固定的版本。
+在详情中切换版本，只展示所选修订的类别、问题和可选属性。相同本体的已发布修订和草稿可以同时存在；展示列表中“最新版”不能替代运行已固定的版本。
 
-Switch revisions in details to inspect the objects, questions, attributes and relations of that revision. A published version and a draft can coexist; the latest listed version must not replace the one pinned by a run.
+Switch revisions in details to inspect the classes, questions and optional attributes of that revision. A published version and a draft can coexist; the latest listed version must not replace the one pinned by a run.
 
 
 发布版本只读；有管理权的人可以编辑草稿。展开使用情况，上表列出当前数据集的默认绑定，下表列出引用该本体的预标注任务、各任务固定的版本与结果数。这里没有独立标注项目清单。
@@ -21403,21 +21403,21 @@ Switching back to the form with edited draft JSON attempts validation and save. 
 
 **用户故事 / User Story**
 
-准备把新版标注规范投入生产前，标注负责人需要全面核对草稿里新增的类别、题目和关系是否完整无遗漏、是否与上一发布版存在破坏性删改，确认无误后再锁定为不可变正式版本。
+准备把新版标注规范投入生产前，标注负责人需要全面核对草稿里新增的类别、题目和属性是否完整无遗漏、是否与上一发布版存在破坏性删改，确认无误后再锁定为不可变正式版本。
 
 Before rolling out updated labeling guidelines, a lead runs pre-publish checks to verify completeness and breaking diffs against the prior version, then freezes the draft as an immutable release.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-「检查并发布」先预览类别、题目、关系和相对上一版的改动。返回继续编辑不生成版本。修正阻断项并确认发布后，才生成供任务绑定的新版本。
+「检查并发布」先预览类别、题目、属性和相对上一版的改动。返回继续编辑不生成版本。修正阻断项并确认发布后，才生成供任务绑定的新版本。
 
-Check and publish previews classes, questions, relations and changes since the previous release. Returning to edit creates no version. Resolve blocking issues and confirm publication to create a version tasks can bind.
+Check and publish previews classes, questions, attributes and changes since the previous release. Returning to edit creates no version. Resolve blocking issues and confirm publication to create a version tasks can bind.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-若草稿为空（零类别且零分类题）、存在孤立关系引用、非法几何原语或重复 ID，检查页逐条列出错误项并禁用确认发布按钮。发布提交携带幂等键与草稿修订号，防止双击生成重复版本号。
+若草稿为空（零类别且零分类题）、非法几何原语或重复 ID，检查页逐条列出错误项并禁用确认发布按钮。发布提交携带幂等键与草稿修订号，防止双击生成重复版本号。
 
-Empty drafts, dangling relation targets, invalid geometries, or duplicate IDs list exact blocking errors and disable Release. Confirmation sends an Idempotency-Key and draft revision to prevent duplicate version minting.
+Empty drafts, invalid geometries, or duplicate IDs list exact blocking errors and disable Release. Confirmation sends an Idempotency-Key and draft revision to prevent duplicate version minting.
 
 **关键数据与流转 / Data & Flow**
 
@@ -21639,9 +21639,9 @@ Create a child question under the option with independent mode, requirement and 
 表单配置 / Form field
 
 
-解释对象、问题或关系的判定标准，特别说明边界例子与容易混淆的情况。
+解释类别、问题或属性的判定标准，特别说明边界例子与容易混淆的情况。
 
-Explain decision criteria for an object, question or relation, including edge cases and commonly confused examples.
+Explain decision criteria for an object, question or attribute, including edge cases and commonly confused examples.
 
 
 接受最长五百字符的说明，发布版只读；未填写不自动生成定义或推断标注规则。
@@ -21669,9 +21669,9 @@ While teams label under the current published version, a lead saves work-in-prog
 
 **交互与业务规则 / Interaction & Business Rules**
 
-点击「保存草稿」将当前通过基础结构校验的类别、属性、分类题和关系写入该本体的待发布草稿修订，并刷新草稿保存时间与修订号。保存草稿不会递增正式发布版本号，也不会自动更新任何数据集子集已固定的本体版本。
+点击「保存草稿」将当前通过基础结构校验的类别、属性和分类题写入该本体的待发布草稿修订，并刷新草稿保存时间与修订号。保存草稿不会递增正式发布版本号，也不会自动更新任何数据集子集已固定的本体版本。
 
-Clicking Save draft persists validated classes, attributes, questions, and relations to the ontology’s draft revision and updates its timestamp. It never mints a published version or alters pinned dataset bindings.
+Clicking Save draft persists validated classes, optional attributes and questions to the ontology’s draft revision and updates its timestamp. It never mints a published version or alters pinned dataset bindings.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -21787,9 +21787,9 @@ On JSON syntax errors (missing commas, unclosed quotes, trailing commas), the in
 入口动作 / Entry action
 
 
-检查 objects、classifications、relationships 三个定义数组及其字段。错误按路径或定义给出；已被任务引用的定义须保留 ID 和类别，要停用应归档。
+检查 objects 和 classifications 两个定义数组及其字段。错误按路径或定义给出；已被任务引用的定义须保留 ID 和类别，要停用应归档。
 
-Check the objects, classifications and relationships arrays and their fields. Identify errors by path or definition. A referenced definition must keep its ID and kind; archive it to retire it.
+Check the objects and classifications arrays and their fields. Identify errors by path or definition. A referenced definition must keep its ID and kind; archive it to retire it.
 
 
 检查通过只标出这份 JSON 可以保存，草稿修订和发布版本都不变。出错则保留原输入和错误位置，修正后可再次检查。
@@ -21943,15 +21943,15 @@ Column bindings may be added or changed only on writable drafts (published datas
 - ONT-INSPECT-01 · 查看本体的指定版本 / Inspect a specific ontology revision [口径联动 / Related behavior]：在本体版本详情中可反向追溯已绑定到该版本的数据集列清单。 / Ontology version details list all dataset columns bound to that version.
 - OVW-BINDONT-01 · 为子集标注列绑定默认本体版本 / Pin a Default Ontology Version to a Subset Annotation Field [口径联动 / Related behavior]：也可从数据集子集概览入口完成同一列级本体绑定操作。 / The same column-level ontology binding can be managed from the dataset subset overview.
 
-### ONT-DEF-EDIT-01 · 编辑本体草稿对象、属性、分类题与关系 / Edit Ontology Draft Classes, Attributes, Questions & Relations
+### ONT-DEF-EDIT-01 · 编辑本体草稿类别、属性和分类题 / Edit Ontology Draft Classes, Attributes and Questions
 
 核心业务流 / Workflow
 
 **用户故事 / User Story**
 
-业务迭代新增了“骑行者”目标及“骑行者-骑行-自行车”关系，标注负责人需要在本体草稿中增删改对象类别、颜色、几何原语、全局单选/多选题、对象级属性和关系三元组，同时既能用可视化表单配置，也能切到 JSON 视图批量微调。
+为街景词表添加骑行者，可用表单设置名称、颜色和对象属性，或在 JSON 中批量维护类别和分类题。
 
-When guidelines add a "Cyclist" class and a "rides" relation, a labeling lead updates object classes, colors, geometry primitives, global single/multi-choice questions, object attributes, and relation triples in the draft using either the visual form or JSON editor.
+Add Cyclist to the street vocabulary. Set names, colors and optional attributes in the form, or edit classes and classification questions in bulk using JSON.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -21961,15 +21961,15 @@ The form and JSON editor share one ontology draft. Mark invalid JSON in place an
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-校验强制要求：对象类别 ID 在同一本体内唯一、几何原语与本体数据类型兼容、关系三元组的源/目标类别必须引用已存在类别、分类题选项非空且无重复选项键。存在语法错误或 Schema 违规时阻断切回可视化表单并精准指出错误字段与行号。
+校验强制要求：对象类别 ID 在同一本体内唯一、几何原语与本体数据类型兼容、分类题选项非空且无重复选项键。存在语法错误或 Schema 违规时阻断切回可视化表单并精准指出错误字段与行号。
 
-Enforces unique class IDs, geometry compatibility with the ontology’s data type, valid source/target references in relation triples, and non-empty deduplicated question options. Syntax or schema violations block switching back to Form with exact field/line errors.
+Enforces unique class IDs, geometry compatibility with the ontology’s data type, and non-empty deduplicated question options. Syntax or schema violations block switching back to Form with exact field/line errors.
 
 **关键数据与流转 / Data & Flow**
 
-草稿保存类别的稳定 class_id 及名称、颜色和几何类型。属性、题目和关系随确认发布的版本保存；预标注映射和混淆矩阵引用这个版本的类别 ID。
+草稿保存类别的稳定 class_id 及名称、颜色和几何类型。属性和题目随确认发布的版本保存；预标注映射和混淆矩阵引用这个版本的类别 ID。
 
-The draft stores stable class_id values with names, colors and geometry. Publish attributes, questions and relations with the confirmed version. Pre-label mappings and confusion matrices refer to class IDs from that version.
+The draft stores stable class_id values with names, colors and geometry. Publish attributes and questions with the confirmed version. Pre-label mappings and confusion matrices refer to class IDs from that version.
 
 **关联需求 / Related requirements**
 
@@ -24046,7 +24046,7 @@ Blank lines, surrounding whitespace, and comments are stripped during parsing. U
 
 ## 集成管理（109）
 
-### SHL-NAV-05 · 进入集成管理中心（数据源 / 模型服务 / API 访问） / Open Integrations Hub (Data Sources, Model Services & API Access)
+### SHL-NAV-05 · 进入集成管理中心（数据源 / API 访问） / Open Integrations (Data Sources and API Access)
 
 入口动作 / Entry action
 
@@ -24058,15 +24058,15 @@ Enterprise raw assets and endpoints live across AWS S3, GCS, Azure Blob, Alibaba
 
 **交互与业务规则 / Interaction & Business Rules**
 
-左侧导航「集成管理」收口企业级连接与程序化访问：数据源（对象存储桶、SQL 数仓与 Hugging Face 数据集仓库，不再另设独立存储导航）、模型服务连接与 OAuth API 访问凭据。支持新增、探活测试、查看详情、编辑、停用与受引用保护的删除。
+管理员在集成管理中登记对象存储、只读数据库与 OAuth 应用凭据，在模型广场配置模型服务连接。
 
-Consolidates enterprise connections and programmatic access under one sidebar entry (retiring the separate Storage nav): Data Sources (object buckets, SQL warehouses, Hugging Face repos), Model Services, and OAuth API credentials, supporting create, probe, inspect, edit, suspend, and reference-protected delete.
+Administrators register object storage, read-only databases and OAuth applications in Integrations. Model connections belong in Model Hub.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-所有空间成员可查看自己有权使用的连接摘要；新增、编辑、轮换凭据、停用与删除连接严格受空间 Owner 权限控制。所有密钥与访问令牌均以只写密文引用托管，界面永不回显明文。
+集成管理支持新增、检查、查看详情、编辑、停用与删除。已有引用的连接不能直接删除。
 
-Members see summaries of connections they can use; creating, editing, rotating secrets, suspending, or deleting requires Owner permissions. Credentials remain strictly write-only.
+Create, inspect, edit, disable or delete connections. A referenced connection cannot be deleted.
 
 **关联需求 / Related requirements**
 
@@ -24292,9 +24292,9 @@ Open the current workspace hub without creating a connection, sending trial mate
 Distinguish multiple sources from the same provider across teams or authorized prefixes.
 
 
-显示连接名与服务名。点击任一行的名称或详情按当前连接标识打开，先清除上次选择的目标数据集。
+显示连接名与服务名。点击任一行的名称或详情按当前连接标识打开，先清除上次选择的目标数据集。对象存储详情单列浏览器直读 CORS 状态，可展开 S3 / OSS 配置。未检测时需配置站点 GET/HEAD 或启用受控签名代理。
 
-Show the connection and service names. Open the selected identifier from its name or Details and clear the previous target dataset choice.
+Show the connection and service names. Open the selected identifier from its name or Details and clear the previous target dataset choice. Object storage details report browser CORS separately and offer S3 and OSS examples. If unverified, allow GET/HEAD for the site or use a controlled signing proxy.
 
 **关联需求 / Related requirements**
 
@@ -26337,7 +26337,7 @@ Enforces active workspace isolation and permissions during redirect so unauthori
 
 **关联需求 / Related requirements**
 
-- SHL-NAV-05 · 进入集成管理中心（数据源 / 模型服务 / API 访问） / Open Integrations Hub (Data Sources, Model Services & API Access) [触发目标 / Opens]：所有对象存储连接统一归口至左侧「集成管理」一级导航。 / All object-storage connections now live under the primary Integrations navigation item.
+- SHL-NAV-05 · 进入集成管理中心（数据源 / API 访问） / Open Integrations (Data Sources and API Access) [触发目标 / Opens]：所有对象存储连接统一归口至左侧「集成管理」一级导航。 / All object-storage connections now live under the primary Integrations navigation item.
 
 ### STG-ADD-01 · 新增对象存储连接与服务端 SSRF / 不出域校验 / Create Object Storage Connection with SSRF & Egress Guards
 

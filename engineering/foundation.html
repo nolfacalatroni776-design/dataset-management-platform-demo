@@ -36,7 +36,7 @@
   .fnd-table th,.fnd-table td{border:1px solid var(--border2);padding:7px 9px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
   .fnd-table th{background:var(--subtle);color:var(--ink);font-weight:700}
   .fnd-table code{background:var(--subtle);padding:1px 5px;border-radius:4px;font:12px ui-monospace,SFMono-Regular,Menlo,monospace}
-  .fsm-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;border-radius:9px;background:#f8fafc;border:1px solid var(--border2);margin:8px 0 12px;font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace}
+  #async-jobs-contract{scroll-margin-top:70px}
 </style>
 </head>
 <body>
@@ -49,8 +49,8 @@
   </header>
 <main class="eng-wrap">
   <h1 style="margin:0 0 6px;font-size:22px">基础平台与模型协议执行架构</h1>
-  <p style="margin:0 0 14px;color:var(--ink2)">对应 3 期 37 项功能清单中的 BYOK 凭据校验、独立修订层落库、工作空间 RBAC、合规审计与 6 类异步长任务统一契约（与 <a href="uml-reading.html">全局 UML 实体模型</a>、<a href="reference.html#sdk-openapi-contract">附录 B 统一 SDK/API/CLI</a> 及 <a href="access-spec.html">访问与权限规范</a> 严格同步）。</p>
-  <section class="eng-card"><h2>媒体读取与交付边界</h2><p>FileRef 是平台内部存储记录结构。导入或索引时平台自动生成并维护 canonical_uri（定位原件）、locator_kind（读取方式）、connection_id（实时复核授权）和 sha256（校验与去重）。用户无需填写，日常页面隐藏这四项。导出默认脱壳：COCO、YOLO、Parquet、WebDataset 和外部精标包使用相对路径或媒体字节，HF Parquet 可内嵌图片。JSONL、CSV、Parquet 索引中的 standalone 文件只给原桶 URI 或按需签发的临时 HTTPS 地址。tar_range 和 parquet_cell 默认物化或重打包，零拷贝流读由 Tars SDK 透明完成。禁止外发 connection_id、locator_kind 和 canonical_uri 键。只有勾选「附带文件校验和（Checksum）」才单列附带 sha256。</p><p>自动布局只数当前子集 Schema 的原始 image 列。排除 derived_from、派生运行、缩略图缓存和 Mask 渲染产物。按 group 分组，组内按 slot 顺序，同序或未配置时沿用字段定义顺序。默认选有效主图，否则选首列。1 列直接显示；2–3 列在卡片内切换；≥4 列用顶栏「当前视角 / Image View」统一换图，每卡只显示一个可点的名称和位置，如 front_cam · 1/6。list&lt;image> 按一个图集处理，首图右下角显示 1/N，详情按原顺序浏览。多图只绘制 target_field 明确匹配当前列的标注。</p><details><summary>English</summary><p>FileRef is an internal storage record. At import or indexing, the platform automatically maintains canonical_uri for location, locator_kind for reading, connection_id for access checks and sha256 for integrity and deduplication. Users neither enter nor see these fields in daily use. Exports strip FileRef by default. COCO, YOLO, Parquet, WebDataset and labeling packages use relative paths or media bytes. HF Parquet can embed images. JSONL, CSV and Parquet indexes expose only a bucket URI or a freshly signed HTTPS URL for each standalone file. Materialize or repack tar_range and parquet_cell by default. Tars SDK handles zero-copy streaming transparently. Never emit connection_id, locator_kind or canonical_uri keys. Only an explicit Checksum selection adds a separate sha256 column.</p><p>Count original image columns in the current subset schema. Exclude derived_from, run outputs, cached thumbnails and rendered masks. Keep group order and use slot order within each group, falling back to schema order. Open the valid primary image or the first column. Show 1 image directly. For 2–3 columns, switch inside each card. For 4 or more, Image View changes all cards; each card has one clickable badge such as front_cam · 1/6. A list&lt;image> uses the first image with 1/N at bottom right. Browse the full sequence in detail. With multiple views, draw only annotations whose target_field explicitly matches the displayed column.</p></details></section>
+  <a href="#async-jobs-contract">跳至 6 类异步任务状态机与错误码 ↓</a>
+  <p>FileRef 记录媒体位置，导出默认脱壳。<a href="lifecycle-guide.html#c1">查看样本结构</a> · <a href="reference.html#industry-asset-contracts">行业素材与标定契约</a></p>
   <div class="arch-imgs">
     <img src="inference-engine.svg" alt="六步异步推理执行与独立修订层落库">
     <img src="canonical-defense.svg" alt="模型方言统一与结构校验架构">
@@ -114,40 +114,40 @@
     </section>
 
     <section id="async-jobs-contract" class="sec-card" style="border-left:4px solid var(--accent)">
-      <h2>§8 · 平台 6 类异步长任务统一状态机、幂等键、并发锁与错误码总契约</h2>
-      <p>覆盖 Tars 全部 6 类大批量异步后台作业：<code>import</code>（数据导入）、<code>quality_dedup</code>（质量与去重分析）、<code>prelabel</code>（批量预标注）、<code>evaluation</code>（模型评估）、<code>vector_index</code>（向量索引构建）与 <code>export</code>（受控导出打包），对外统一暴露 <code>GET /v1/jobs/{job_id}</code> 与 <code>GET /v1/jobs/{job_id}/errors</code>（NDJSON）。</p>
-
-      <h3>8.1 归一化状态机与终态不变量</h3>
-      <div class="fsm-strip">
-        <span class="pill p1">QUEUED</span> →
-        <span class="pill p2">RUNNING [VALIDATING / INDEXING / INFERRING / PACKAGING]</span> →
-        <span class="pill p3">COMPLETED</span> |
-        <span class="pill p4">PARTIAL_FAILED</span> |
-        <span class="pill p5">FAILED</span> |
-        <span class="pill">CANCELLED</span>
-      </div>
+      <h2>§8 · 6 类异步任务统一状态机</h2>
+      <p>导入 import · 质量去重 quality_dedup · 预标注 prelabel · 评估 evaluation · 向量索引 vector_index · 导出 export</p>
+      <svg id="job-flow" viewBox="0 0 1080 232" role="img" width="100%" aria-labelledby="job-title" text-anchor="middle" font-size="16" fill="#14375e">
+  <title id="job-title">6 类异步任务状态机：排队、运行、四种终态及失败重试</title>
+  <defs><marker id="job-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#557393"/></marker></defs>
+  <g fill="none" stroke="#557393" stroke-width="2" marker-end="url(#job-tip)">
+    <path d="M225 99H300"/><path d="M485 99H545V24H606"/><path d="M545 74H606"/>
+    <path d="M545 99V174H606"/><path d="M545 124H606"/>
+    <path d="M1000 74H1040V218H112V126" stroke-dasharray="6 5"/><path d="M1000 124H1040" marker-end="none"/>
+  </g>
+  <rect x="2" y="72" width="223" height="54" fill="#eaf1ff" rx="9"/><text x="113" y="105">queued · 排队</text>
+  <rect x="301" y="72" width="184" height="54" fill="#17478b" rx="9"/><text x="393" y="105" fill="white">running · 运行</text>
+  <g font-weight="600">
+    <rect x="607" y="3" width="393" height="42" rx="8" fill="#e0f7ee"/><text x="803" y="30" fill="#086456">succeeded · 全部成功</text>
+    <rect x="607" y="53" width="393" height="42" rx="8" fill="#fff3d7"/><text x="803" y="80" fill="#86500d">partial_succeeded · 部分成功</text>
+    <rect x="607" y="103" width="393" height="42" rx="8" fill="#ffebeb"/><text x="803" y="130" fill="#a33030">failed · 失败</text>
+    <rect x="607" y="153" width="393" height="42" rx="8" fill="#edf1f6"/><text x="803" y="180" fill="#495b75">cancelled · 已取消</text>
+  </g>
+  <text x="313" y="173">错行回执 · GET /v1/jobs/{job_id}/errors</text>
+  <text x="313" y="199" fill="#475569">仅重试可恢复的失败行 · 新尝试幂等提交</text>
+</svg>
+      <h3>状态速查 · GET /v1/jobs/{job_id}</h3>
       <table class="fnd-table">
-        <thead><tr><th>作业状态</th><th>如何处理</th></tr></thead>
+        <thead><tr><th>接口状态码</th><th>结果与下一步</th></tr></thead>
         <tbody>
-          <tr><td><code>QUEUED → RUNNING</code></td><td>受理后返回 job_id，首次执行的 attempt_no 为 1。开始处理后可查询当前子阶段。</td></tr>
-          <tr><td>尝试终态</td><td>重试沿用 job_id，增加 attempt_no。已取消任务按原配置新建尝试，旧尝试的终态和回执保留；晚到的回调仍属于原尝试。</td></tr>
-          <tr><td><code>PARTIAL_FAILED</code></td><td>例如提交 1,000 行，998 行成功、2 行失败。一次上游超时可标 retryable=true；另一行引用缺失标 retryable=false，需要修正清单。已成功的 998 行不重写。</td></tr>
-          <tr><td><code>CANCELLED</code></td><td>具备 dataset:run 的用户从任务监控或源业务页请求取消；调度器确认后停止尚未派发的成员，保留已有结果。</td></tr>
+          <tr><td>QUEUED → RUNNING</td><td>受理返回 job_id，attempt_no 从 1 开始。运行可细分 VALIDATING、INDEXING、INFERRING、PACKAGING。</td></tr>
+          <tr><td>COMPLETED</td><td>全部成功，读取本次产物。</td></tr>
+          <tr><td>PARTIAL_FAILED / FAILED</td><td>部分成功或全部失败。只重试 retryable=true 的失败行，保留成功行。错行 NDJSON：line、item_id、external_key、code、retryable、message。</td></tr>
+          <tr><td>CANCELLED</td><td>有 dataset:run 权限可请求取消。调度器确认后停止未派发成员，保留已有结果。按原配置重开新尝试。</td></tr>
         </tbody>
       </table>
-
-      <h3>8.2 强制 Idempotency-Key 幂等协议与并发快照锁</h3>
-      <table class="fnd-table">
-        <thead><tr><th style="width:210px">机制维度</th><th>统一平台契约（6 类作业通用）</th></tr></thead>
-        <tbody>
-          <tr><td><code>Idempotency-Key</code>（24h 窗口）</td><td>所有异步提交接口（<code>POST /v1/datasets/{id}/versions/{vid}/ingest-jobs</code>、<code>POST /v1/exports</code>、预标注/评估/质检/向量索引提交）强制携带请求头 <code>Idempotency-Key</code>。24 小时内<strong>同键同载荷指纹</strong>直接重放原 <code>job_id</code>（<code>idempotency_replayed: true</code>）；<strong>同键异载荷指纹</strong>立即拒绝并返回 <code>409 ERR_IDEMPOTENCY_CONFLICT</code>。</td></tr>
-          <tr><td>写草稿乐观锁（CAS）</td><td>写入类作业（<code>import</code>、<code>quality_dedup</code> 写派生列、<code>prelabel</code> 写独立修订层）仅允许面向可写 <code>DRAFT</code>，提交与落库双校验 <code>expected_draft_revision</code>；若并发修订变化立即返回 <code>409 ERR_DRAFT_REVISION_CONFLICT</code>，直写已发布版本返回 <code>409 ERR_VERSION_IMMUTABLE</code>。</td></tr>
-          <tr><td>只读消费快照隔离</td><td>消费类作业（<code>evaluation</code>、<code>export</code>、<code>vector_index</code> 及外部训练对接）在受理瞬间冻结成员集合、版本/<code>draft_revision</code> 与真值/本体指针，后续草稿增删改不污染运行中作业。</td></tr>
-          <tr><td>下载失败明细</td><td>GET /v1/jobs/{job_id}/errors 返回 NDJSON：line、item_id、external_key、code、retryable、message。写入类任务需可写草稿，仅重试 retryable=true 的失败成员；只读评估与导出按冻结快照重建。</td></tr>
-        </tbody>
-      </table>
-
-      <h3>8.3 平台标准 HTTP 错误码总表</h3>
+      <p><b>重放和重试：</b>提交必带 Idempotency-Key。24 小时内同键同载荷返回原 job_id（idempotency_replayed: true）。重试沿用 job_id，增加 attempt_no，原回执和晚到回调归原尝试。</p>
+      <p><b>版本边界：</b>写入仅限可写草稿，提交和落库都校验 expected_draft_revision。只读任务受理时固定成员、版本或 draft_revision、真值与本体，重建沿用快照。</p>
+      <h3>常见错误码</h3>
       <table class="fnd-table">
         <thead><tr><th style="width:84px">HTTP</th><th style="width:290px">标准错误码（code）</th><th>触发场景与客户端处理建议</th></tr></thead>
         <tbody>

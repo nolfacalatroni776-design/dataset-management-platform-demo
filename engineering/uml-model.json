@@ -986,7 +986,7 @@
       ],
       "boundary": "版本或修订固定",
       "identity": "用 ontologyId 与 versionId 识别一份标签词典及其版本。已发布版本固定类别、属性和选项，例如「车辆」和「行人」；跨版本怎样保持类别稳定身份仍需设计。",
-      "plainDefinition": "本体是给标注员和模型共用的标签说明书。例如道路模板列出车辆和行人可选值，并以发布版本保留当时的约定。",
+      "plainDefinition": "本体由类别词表和可选属性组成。例如街景词表包含车辆和行人，车辆可记录车身颜色。发布后按版本引用。",
       "crossCutting": false,
       "fieldCount": 6,
       "opCount": 2,
@@ -1009,7 +1009,7 @@
           "name": "categories",
           "group": "DAT",
           "type": "类别定义列表",
-          "constraint": "维护名称、类别和显示属性；生产稳定类别身份待细化。"
+          "constraint": "维护类别名称、颜色及可选属性；跨版本类别身份待细化。"
         },
         {
           "name": "options",
@@ -11065,8 +11065,8 @@
     },
     {
       "id": "ONT-DEF-EDIT-01",
-      "name": "编辑本体草稿对象、属性、分类题与关系",
-      "englishName": "Edit Ontology Draft Classes, Attributes, Questions & Relations",
+      "name": "编辑本体草稿类别、属性和分类题",
+      "englishName": "Edit Ontology Draft Classes, Attributes and Questions",
       "reading": "reference.html#ONT-DEF-EDIT-01"
     },
     {
@@ -11563,8 +11563,8 @@
     },
     {
       "id": "SHL-NAV-05",
-      "name": "进入集成管理中心（数据源 / 模型服务 / API 访问）",
-      "englishName": "Open Integrations Hub (Data Sources, Model Services & API Access)",
+      "name": "进入集成管理中心（数据源 / API 访问）",
+      "englishName": "Open Integrations (Data Sources and API Access)",
       "reading": "reference.html#SHL-NAV-05"
     },
     {

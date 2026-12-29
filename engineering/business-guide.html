@@ -3,126 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tars 六个典型客户操作流程（SC-01 ～ SC-06）</title>
-<style>
-  
-  :root{--bg:#f8fafc;--surface:#ffffff;--subtle:#f1f5f9;--wash:#e2e8f0;--ink:#0f172a;--ink2:#334155;--muted:#64748b;--border:#cbd5e1;--border2:#e2e8f0;--accent:#17478b;--accent-bg:#eff6ff;--err-bg:#fef2f2;--err-fg:#b91c1c;--err-border:#fca5a5}
-  *{box-sizing:border-box}
-  body{margin:0;font:14.5px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-  header.eng-bar{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-  header.eng-bar .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15.5px;color:var(--ink)}
-  header.eng-bar nav{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:550}
-  header.eng-bar nav a[aria-current="page"]{color:#0f172a;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:2px}
-  .eng-wrap{max-width:1280px;margin:0 auto;padding:22px 20px 56px;scroll-margin-top:64px}
-  .eng-card{background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:18px 20px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
-  .pill{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:650;background:var(--subtle);color:var(--ink2);border:1px solid var(--border2);white-space:nowrap}
-  .pill.p1{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
-  .pill.p2{background:#f0fdfa;color:#0f766e;border-color:#99f6e4}
-  .pill.p3{background:#faf5ff;color:#7e22ce;border-color:#e9d5ff}
-  .pill.p4{background:#fffbeb;color:#b45309;border-color:#fde68a}
-  .pill.p5{background:#fff1f2;color:#be123c;border-color:#fecdd3}
+<title>Tars · 全链路说明</title>
 
-  .sc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px;margin-top:18px}
-  .sc-card{background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:18px 20px;display:grid;gap:10px;align-content:start}
-  .sc-card h2{margin:0;font-size:16px}
-  .sc-card p{margin:0;color:var(--ink2);font-size:13.5px}
-  .sc-ents{display:flex;flex-wrap:wrap;gap:6px}
-  .sc-actions{display:flex;flex-wrap:wrap;gap:10px;padding-top:8px;border-top:1px dashed var(--border2);font-size:13px;font-weight:600}
-</style>
+<script>
+(() => {
+  const MAP = {};
+  const target = new URL("lifecycle-guide.html", location.href);
+  const h = location.hash.slice(1);
+  if (Object.hasOwn(MAP, h)) target.pathname = new URL(MAP[h], location.href).pathname;
+  target.search = location.search;
+  if (target.pathname.endsWith('/reference.html') || (target.pathname.endsWith('/lifecycle-guide.html') && /^c[1-9]$/.test(h))) target.hash = location.hash;
+  location.replace(target.href);
+})();
+</script>
 </head>
 <body>
-<header class="eng-bar">
-    <div class="brand"><span>Tars 研发参考</span><span class="pill">客户操作流程</span></div>
-    <nav aria-label="研发参考导航">
-      <a href="lifecycle-guide.html">全链路可视化说明（9 章）</a><a href="reference.html">研发参考与架构动图</a><a href="index.html#list">3 期 37 项功能清单</a><a href="uml-reading.html">全局 UML 浏览器</a><a href="stage1-navigation.html">7 大导航入口</a><a href="access-spec.html">访问与权限规范</a>
-      <a href="../index.html" target="_blank" rel="noopener">返回主应用 ↗</a>
-    </nav>
-  </header>
+
 <main class="eng-wrap">
-  <h1>Tars 六个典型客户操作流程（SC-01 ～ SC-06）</h1>
-  <p>每个示例列出客户提供的材料、平台中的操作和交给下一位同事的结果。</p>
-  <div style="margin:16px 0"><img src="scenario-canvas.svg" alt="六个客户操作流程总览" style="width:100%;height:auto"></div>
-  <div class="sc-grid">
-    <article class="sc-card" id="SC-01">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span class="pill p1">SC-01</span>
-        <small style="color:var(--muted)">Import road photos and returned labels</small>
-      </div>
-      <h2>把道路照片和标注交到同一份草稿</h2>
-      <p>采集团队先交道路照片和清单，标注方稍后再交框文件。</p><p>在草稿选择「新增样本」。收到框文件后，改选「按 ID 补充字段或标注」，按同一个编号核对原图。</p><p>数据负责人从回执检查漏件，确认后发布版本，供标注或评估团队读取。</p>
-      <div class="sc-ents"><a class="pill" href="uml-reading.html#DS">DS</a><a class="pill" href="uml-reading.html#VER">VER</a><a class="pill" href="uml-reading.html#SUB">SUB</a><a class="pill" href="uml-reading.html#SPL">SPL</a><a class="pill" href="uml-reading.html#IMP">IMP</a><a class="pill" href="uml-reading.html#ITEM">ITEM</a><a class="pill" href="uml-reading.html#RES">RES</a></div>
-      <div class="sc-actions">
-        <a href="reference.html#IMP-WRITE-MODE">阅读核心规格 →</a>
-        <a href="../index.html#importFlow" target="_blank" rel="noopener">体验业务工作台 ↗</a>
-      </div>
-    </article>
-<article class="sc-card" id="SC-02">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span class="pill p1">SC-02</span>
-        <small style="color:var(--muted)">Grant access to two camera sources</small>
-      </div>
-      <h2>分别授权前视和后视相机</h2>
-      <p>前视图在 A 桶，后视图在 B 桶。原件都由客户保管。</p><p>在集成管理分别设置读取范围。撤销 B 的授权后，后视图和后视框不可查看，前视仍可打开。</p><p>数据管理员将可用连接交给审核员；托管缓存另计，原件不占平台托管容量。</p>
-      <div class="sc-ents"><a class="pill" href="uml-reading.html#SRC">SRC</a><a class="pill" href="uml-reading.html#LOC">LOC</a><a class="pill" href="uml-reading.html#STORE">STORE</a><a class="pill" href="uml-reading.html#FILE">FILE</a><a class="pill" href="uml-reading.html#RES">RES</a><a class="pill" href="uml-reading.html#Entitlement">Entitlement</a></div>
-      <div class="sc-actions">
-        <a href="reference.html#STG-PAGE-01">阅读核心规格 →</a>
-        <a href="../index.html#integrations?screen=datasources&amp;group=object" target="_blank" rel="noopener">体验业务工作台 ↗</a>
-      </div>
-    </article>
-<article class="sc-card" id="SC-03">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span class="pill p1">SC-03</span>
-        <small style="color:var(--muted)">Select support calls for review</small>
-      </div>
-      <h2>从客服录音中选出需要复核的对话</h2>
-      <p>质检员拿到一批录音和带时间的转写，想确认客户实际说了什么。</p><p>打开样本，点击有疑问的句子回听。筛出需要人工核对的录音，保存当前样本名单。</p><p>复核员按固定名单打开同一批录音和转写，逐条检查。</p>
-      <div class="sc-ents"><a class="pill" href="uml-reading.html#ITEM">ITEM</a><a class="pill" href="uml-reading.html#FIELD">FIELD</a><a class="pill" href="uml-reading.html#IDX">IDX</a><a class="pill" href="uml-reading.html#VIEW">VIEW</a><a class="pill" href="uml-reading.html#CandidateSet">CandidateSet</a><a class="pill" href="uml-reading.html#VideoTrack">VideoTrack</a><a class="pill" href="uml-reading.html#MedicalVolumeAsset">MedicalVolumeAsset</a></div>
-      <div class="sc-actions">
-        <a href="reference.html#BRW-QUERY-01">阅读核心规格 →</a>
-        <a href="../index.html#browse" target="_blank" rel="noopener">体验业务工作台 ↗</a>
-      </div>
-    </article>
-<article class="sc-card" id="SC-04">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span class="pill p1">SC-04</span>
-        <small style="color:var(--muted)">Send model boxes for review</small>
-      </div>
-      <h2>把模型预测框交给审核员</h2>
-      <p>算法同事先在模型广场用一张道路图片查看预测框。</p><p>到草稿选图像列、核对类别映射。试跑默认取 3 条真实有效样本，不足 3 条按实际 1–2 条；确认结果再提交批量任务。</p><p>审核员在预标注记录查看新的预测结果，原人工框仍保留。</p>
-      <div class="sc-ents"><a class="pill" href="uml-reading.html#ONT">ONT</a><a class="pill" href="uml-reading.html#MODEL">MODEL</a><a class="pill" href="uml-reading.html#ModelRevision">ModelRevision</a><a class="pill" href="uml-reading.html#PRED">PRED</a><a class="pill" href="uml-reading.html#CanonicalEnvelope">CanonicalEnvelope</a><a class="pill" href="uml-reading.html#RevisionLayer">RevisionLayer</a></div>
-      <div class="sc-actions">
-        <a href="reference.html#MDL-TRY-05">阅读核心规格 →</a>
-        <a href="../index.html#studio" target="_blank" rel="noopener">体验业务工作台 ↗</a>
-      </div>
-    </article>
-<article class="sc-card" id="SC-05">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span class="pill p1">SC-05</span>
-        <small style="color:var(--muted)">Export training data and compare returned predictions</small>
-      </div>
-      <h2>导出训练范围，比较回传预测</h2>
-      <p>算法团队要用自己的集群训练，需要可复用的发布版数据范围。</p><p>在评估报告打开外部训练对接，下载训练清单；独立测试用途的样本不进入清单。客户在自有集群训练，把预测按样本编号写到获授权的可写目标。</p><p>Tars 固定数据范围并比较回传预测。评估员选择同数据集、版本、子集和真值列，在两侧共同可评的样本上重算差值。</p>
-      <div class="sc-ents"><a class="pill" href="uml-reading.html#EVAL">EVAL</a><a class="pill" href="uml-reading.html#EvaluationRun">EvaluationRun</a><a class="pill" href="uml-reading.html#ExternalTrainingHandoff">ExternalTrainingHandoff</a><a class="pill" href="uml-reading.html#VER">VER</a><a class="pill" href="uml-reading.html#SUB">SUB</a><a class="pill" href="uml-reading.html#MODEL">MODEL</a></div>
-      <div class="sc-actions">
-        <a href="reference.html#EXT-TRAIN-01">阅读核心规格 →</a>
-        <a href="../index.html#e_eval?dataset=ds_road_202611" target="_blank" rel="noopener">体验业务工作台 ↗</a>
-      </div>
-    </article>
-<article class="sc-card" id="SC-06">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span class="pill p1">SC-06</span>
-        <small style="color:var(--muted)">Deliver selected audio clips</small>
-      </div>
-      <h2>交付一批选定的录音片段</h2>
-      <p>业务方需要核对几段录音。先在浏览中选片段，保存要交付的名单。</p><p>接收方有原件读权时可以交引用清单；需要文件时，先核对导出权限和数据集策略，再提交打包。</p><p>在任务监控查看打包结果，将清单或可下载文件交给接收方。清单本身不授予读取原件的权限。</p>
-      <div class="sc-ents"><a class="pill" href="uml-reading.html#SPAN">SPAN</a><a class="pill" href="uml-reading.html#EXP">EXP</a><a class="pill" href="uml-reading.html#ExportFile">ExportFile</a><a class="pill" href="uml-reading.html#JOB">JOB</a><a class="pill" href="uml-reading.html#AUD">AUD</a><a class="pill" href="uml-reading.html#ACL">ACL</a></div>
-      <div class="sc-actions">
-        <a href="reference.html#MC-QRY">阅读核心规格 →</a>
-        <a href="../index.html#browse" target="_blank" rel="noopener">体验业务工作台 ↗</a>
-      </div>
-    </article>
+  <div class="eng-card">
+    <h1 style="margin:0 0 8px;font-size:18px">Tars · 全链路说明</h1>
+    <p>正在跳转，如未自动跳转请点击下方链接：</p>
+    <a href="lifecycle-guide.html">Tars · 全链路说明 →</a>
   </div>
 </main>
 </body>

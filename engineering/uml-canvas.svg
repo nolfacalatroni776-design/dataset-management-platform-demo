@@ -113,7 +113,7 @@
 <g id="ONT" class="node" transform="translate(18 1268)"><rect width="440" height="232" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#0f766e"/><g clip-path="url(#clip-uml-ONT)"><text x="14" y="29" font-size="14.5" font-weight="700" fill="#0f172a">ONT · 标注本体及版本</text><text x="426" y="28" font-size="10.5" font-weight="650" text-anchor="end" fill="#0f766e">T1 · 域 B</text>
 <text x="14" y="52" font-size="11.5" fill="#1e293b"><title>本体编辑与已发布版本分离。</title>PK · ontologyId + versionId <tspan fill="#64748b">— 本体编辑与已发布版本分离。</tspan></text>
 <text x="14" y="74" font-size="11.5" fill="#1e293b"><title>标注配置和结果应追溯具体版本。</title>REV/STATE · versionId <tspan fill="#64748b">— 标注配置和结果应追溯具体版本。</tspan></text>
-<text x="14" y="96" font-size="11.5" fill="#1e293b"><title>维护名称、类别和显示属性；生产稳定类别身份待细化。</title>DAT · categories <tspan fill="#64748b">— 维护名称、类别和显示属性；生产稳定类别…</tspan></text>
+<text x="14" y="96" font-size="11.5" fill="#1e293b"><title>维护类别名称、颜色及可选属性；跨版本类别身份待细化。</title>DAT · categories <tspan fill="#64748b">— 维护类别名称、颜色及可选属性；跨版本类…</tspan></text>
 <text x="14" y="118" font-size="11.5" fill="#1e293b"><title>选项属于本体定义，不是某个样本上的标注实例。</title>DAT · options <tspan fill="#64748b">— 选项属于本体定义，不是某个样本上的标注实…</tspan></text>
 <text x="14" y="140" font-size="11.5" fill="#1e293b"><title>标识草稿与已发布状态；仅已发布本体版本允许绑定至批量预标注与评估方案。</title>REV/STATE · published <tspan fill="#64748b">— 标识草稿与已发布状态；仅已发布本…</tspan></text>
 <text x="14" y="162" font-size="11.5" fill="#1e293b"><title>按空间和部署域隔离，本体版本独立发布。</title>FK · workspace <tspan fill="#64748b">— 按空间和部署域隔离，本体版本独立发布。</tspan></text>
