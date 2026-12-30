@@ -595,11 +595,17 @@
       "identity": "用样本修订、资源字段和资源版本确定要读哪份文件，并承载 3 类行业素材值对象契约（CalibrationAsset / TimeSeriesAsset / PointCloudAsset，原件零拷贝留对象存储）。例如 screenshot 的外部 URI 指向前视图，既不是样本 ID，也不代表已获读权限。",
       "plainDefinition": "资源引用是按字段保存的文件地址和定位信息。例如一条记录的右侧道路图可以留在客户桶里，查看器获准后依地址打开。",
       "crossCutting": false,
-      "fieldCount": 14,
+      "fieldCount": 15,
       "opCount": 2,
       "x": 838,
       "y": 307,
       "attributes": [
+        {
+          "name": "timeMap",
+          "group": "DAT",
+          "type": "可选",
+          "constraint": "逐帧回映原时钟"
+        },
         {
           "name": "itemRev + targetField + resourceVersion",
           "group": "PK",
@@ -1380,11 +1386,17 @@
       "identity": "用数据源或连接编号与修订定位一次登记。仓库按固定版本、数据库按模板、对象存储按位置读取；例如更新一个客户桶的授权会留下不同修订。",
       "plainDefinition": "数据源是团队登记的一个外部读取入口。例如保存某个数据表连接后，导入员可重复使用，不用每次重新录入地址。",
       "crossCutting": false,
-      "fieldCount": 7,
+      "fieldCount": 8,
       "opCount": 2,
       "x": 38,
       "y": 55,
       "attributes": [
+        {
+          "name": "profileRef",
+          "group": "DAT",
+          "type": "可选",
+          "constraint": "机台或连接固定修订"
+        },
         {
           "name": "sourceId + revision",
           "group": "PK",
@@ -1870,11 +1882,17 @@
       "identity": "一个任务编号对应一次导入。它固定来源、范围、映射和保存目标，并保留实际输出与失败明细。例如首批成功导入两条，在回执中能按 ID 找回两条。",
       "plainDefinition": "导入任务是一次搬数据或登记外部引用的执行记录。比如从本地交来四个视频，回执说明最终写了几条、每条 ID 和跳过或失败原因。",
       "crossCutting": false,
-      "fieldCount": 10,
+      "fieldCount": 11,
       "opCount": 5,
       "x": 38,
       "y": 511,
       "attributes": [
+        {
+          "name": "receiptKey",
+          "group": "DAT",
+          "type": "可选",
+          "constraint": "按交付修订去重"
+        },
         {
           "name": "taskId",
           "group": "PK",
@@ -2015,11 +2033,17 @@
       "identity": "一个任务编号对应一次导出。记录固定名单、格式及布局，并生成交接文件；例如将已发布的日间样本导出为 COCO 包，后续训练由下游发起。",
       "plainDefinition": "导出任务是一次把确定范围的数据交给其他人的操作。比如选定雨夜测试名单后生成 COCO ZIP，收件人可核对成员和缺失原件。",
       "crossCutting": false,
-      "fieldCount": 11,
+      "fieldCount": 12,
       "opCount": 2,
       "x": 38,
       "y": 637,
       "attributes": [
+        {
+          "name": "batchNum",
+          "group": "DAT",
+          "type": "可选",
+          "constraint": "批号与交接号成对"
+        },
         {
           "name": "taskId",
           "group": "PK",
@@ -2130,11 +2154,17 @@
       "identity": "用任务编号识别请求，用尝试编号区分每次执行。例如首次部分失败后只重试失败项，新尝试仍挂原任务；各类任务各自保存细节。",
       "plainDefinition": "处理任务管理一件耗时的工作及每次尝试。例如 图片预标注部分失败，运营可查看失败步骤及是否支持继续。",
       "crossCutting": true,
-      "fieldCount": 6,
+      "fieldCount": 7,
       "opCount": 2,
       "x": 288,
       "y": 511,
       "attributes": [
+        {
+          "name": "attemptNo",
+          "group": "DAT",
+          "type": "可选",
+          "constraint": "只重试可恢复失败"
+        },
         {
           "name": "taskId + attempt",
           "group": "PK",
@@ -2217,11 +2247,17 @@
       "identity": "记录谁在什么范围做了什么，以及来源或关联任务。例如记录某人导出已发布版；操作日志不能替代任务的进行中或完成状态。",
       "plainDefinition": "这是回答「谁在何时做了什么」的记录。比如有人误分享，管理员可回查发布、授权或导出动作，而无需从任务进度猜测。",
       "crossCutting": true,
-      "fieldCount": 6,
+      "fieldCount": 7,
       "opCount": 1,
       "x": 288,
       "y": 637,
       "attributes": [
+        {
+          "name": "assignConsent",
+          "group": "DAT",
+          "type": "可选",
+          "constraint": "派单前留存确认"
+        },
         {
           "name": "auditId",
           "group": "PK",
@@ -5336,8 +5372,8 @@
       "type": "业务关联"
     }
   ],
-  "mermaid": "classDiagram\n  class DS {\n    +datasetId\n    +name\n    +owner\n    +access\n    +license\n    +version\n    +forbidExport\n    +workspaceId\n  }\n  DS \"1\" --> \"0..N\" VER : 管理版本\n  DS \"1\" --> \"0..N\" ACL : 记录数据集访问授权\n  DS \"1\" --> \"0..N（生命周期）\" TRASH : 进入回收清理\n  DS \"1\" --> \"1（当前）\" STORE : 声明默认存储策略\n  class VER {\n    +datasetId___version\n    +datasetVersionId\n    +state\n    +publishedAt\n    +publishedBy\n    +subsetSnapshot\n    +fieldRevision\n    +membersAndContent\n    +cardSnapshot\n    +versionInfo\n  }\n  VER \"N\" --> \"M（逻辑子集跨版本）\" SUB : 冻结子集结构\n  VER \"N\" --> \"M\" ITEM : 固定成员及修订\n  VER \"N\" --> \"M\" FIELD : 固定字段修订\n  class SUB {\n    +subsetId\n    +datasetId\n    +name\n    +schema\n    +splits\n    +fieldRules\n    +data_use\n  }\n  SUB \"1\" --> \"1..N\" SPL : 包含划分\n  SUB \"1\" --> \"0..N（含修订）\" FIELD : 定义字段和展示布局\n  class SPL {\n    +subsetId___splitId\n    +subsetId\n    +ratio\n    +seed\n    +members\n  }\n  SPL \"1\" --> \"0..N（每版）\" ITEM : 将样本归入划分\n  class ITEM {\n    +item_id\n    +subsetId\n    +splitId\n    +revision\n    +fieldValues\n    +source\n    +deleted\n    +file_refs\n  }\n  ITEM \"1\" --> \"0..N\" RES : 引用字段对应的资源\n  ITEM \"1\" --> \"0..N\" ANN : 保存样本的标注层\n  ITEM \"1\" --> \"0..N\" CandidateSet : 承载多候选响应列\n  class RES {\n    +itemRev___targetField___resourceVersion\n    +item_id\n    +targetField\n    +resourceVersion\n    +uri\n    +read_status\n    +parent_asset_id\n    +seek_map_ref\n    +source_identity_strength\n    +file_snapshot\n    +locator\n    +calibration_asset__CalibrationAsset_\n    +time_series_asset__TimeSeriesAsset_\n    +point_cloud_asset__PointCloudAsset_\n  }\n  RES \"N\" --> \"0..1（每引用）\" FILE : 定位实际文件版本\n  RES \"1\" --> \"0..1\" MedicalVolumeAsset : 绑定序列修订\n  RES \"1\" --> \"0..N\" SPAN : 定位派生片段\n  class ACL {\n    +aclId\n    +scope\n    +principal\n    +action\n    +level\n    +grantedAt\n  }\n  class TRASH {\n    +trashId\n    +datasetId\n    +deletedAt\n    +retention\n    +state\n    +auditRef\n  }\n  class FIELD {\n    +fieldId\n    +subsetId\n    +name\n    +type\n    +role\n    +targetField\n    +annotationUse\n    +revision\n    +render_hint\n  }\n  FIELD \"N\" --> \"0..1（每标注字段修订）\" ONT : 绑定标注本体版本\n  FIELD \"1\" --> \"0..N\" ANN : 声明标注目标与类型\n  class ONT {\n    +ontologyId___versionId\n    +versionId\n    +categories\n    +options\n    +published\n    +workspace\n  }\n  ONT \"1\" --> \"0..N\" PRED : 限定预标注的输出格式\n  class ANN {\n    +layerId\n    +item_id\n    +targetField\n    +source\n    +ontologyId\n    +revision\n    +start_ms___end_ms\n    +external_return_id\n    +batch_id\n    +resource_revision\n    +span_ref\n  }\n  ANN \"N\" --> \"1\" RES : 绑定目标资源并核对回件修订\n  ANN \"N\" --> \"0..1\" SPAN : 锚定片段级标注或预测\n  class PRED {\n    +predictionId\n    +taskId\n    +item_id\n    +modelId\n    +resultVersion\n    +state\n  }\n  PRED \"1\" --> \"0..N\" ANN : 提供可查看或评估的预测层\n  class DER {\n    +scope___resultVersion___runId\n    +scope\n    +runId\n    +schema\n    +values\n  }\n  DER \"N\" --> \"M\" ITEM : 按样本关联分析结果\n  class SRC {\n    +sourceId___revision\n    +revision\n    +type\n    +provider\n    +protocol\n    +connection\n    +owner\n  }\n  SRC \"1\" --> \"1..N（对象存储型）\" LOC : 管理授权位置\n  SRC \"1\" --> \"0..N（SQL 型）\" QUERY : 提供查询所用的连接及修订\n  SRC \"N\" --> \"M\" ACL : 按数据集提供使用授权\n  class LOC {\n    +sourceId___locationId___revision\n    +sourceId\n    +revision\n    +resource\n    +prefix\n    +permissions\n    +range_capable\n    +source_revision___access_epoch\n  }\n  LOC \"1\" --> \"0..N\" RES : 仅授权外部原件读取\n  LOC \"1\" --> \"0..N\" STORE : 限定客户自有存储的写入范围\n  class QUERY {\n    +queryId\n    +sourceId\n    +template\n    +params\n    +snapshot\n  }\n  QUERY \"N\" --> \"0..1\" LOC : 可选核验媒体读取位置\n  class STORE {\n    +storeTargetId\n    +datasetId\n    +bucket\n    +path\n    +mode\n    +index_bucket_role\n    +write_owner\n  }\n  STORE \"1\" --> \"0..N（每具体位置）\" FILE : 保存写入的文件\n  class FILE {\n    +fileId\n    +locationId\n    +version\n    +bytes\n    +kind\n  }\n  class MODEL {\n    +serviceId___revision\n    +revision\n    +taskType\n    +endpointRef\n    +endpoint\n  }\n  MODEL \"1\" --> \"0..N\" PRED : 为预标注任务提供推理\n  class IMP {\n    +taskId\n    +sourceId\n    +queryId\n    +draftVersion\n    +targetSubset\n    +state\n    +source_revision\n    +draft_revision\n    +probe_plan\n    +routes___bindings\n  }\n  IMP \"N\" --> \"0..M\" SRC : 锁定来源修订\n  IMP \"N\" --> \"0..1\" QUERY : 保存提交时的查询配置\n  IMP \"N\" --> \"1\" VER : 固定导入所用的草稿版本\n  IMP \"1\" --> \"0..N\" ITEM : 新增样本或样本修订\n  IMP \"N\" --> \"0..M\" LOC : 记录来源的读取位置\n  IMP \"1\" --> \"0..N\" AUD : 在操作记录中关联导入任务\n  IMP \"N\" --> \"0..1（新任务固定 1）\" STORE : 固定副本和产物的保存目标\n  class EXP {\n    +taskId\n    +itemScope\n    +format\n    +layout\n    +state\n    +export_id\n    +field_allowlist\n    +destination_revision\n    +export_mode\n    +source_transform\n    +delivery_digest\n  }\n  EXP \"N\" --> \"M\" ITEM : 固定导出的样本名单\n  EXP \"N\" --> \"M\" RES : 打包可读原件\n  EXP \"1\" --> \"0..N\" ExportFile : 交付产物\n  EXP \"N\" --> \"M\" SPAN : 导出片段引用\n  EXP \"N\" --> \"M\" PreferenceRanking : 导出 DPO 偏好对与完整排序清单\n  EXP \"N\" --> \"M\" VideoTrack : 导出 Video Tracks JSON 与 MOT 轨迹\n  class JOB {\n    +taskId___attempt\n    +attempt_no\n    +family\n    +state\n    +outputs\n    +updated_at\n  }\n  JOB \"1\" --> \"0..N\" DER : 生成分析结果版本\n  JOB \"1\" --> \"0..N\" AUD : 记录处理任务的状态变化\n  JOB \"1\" --> \"0..N\" IDX : 产生向量与投影\n  class AUD {\n    +auditId\n    +principal\n    +scope\n    +action\n    +source\n    +taskId\n  }\n  class VIEW {\n    +viewId\n    +subsetId\n    +resultVersion\n    +conditions\n    +members\n    +seedIndexAndSimilarity\n    +span_members_ref\n  }\n  VIEW \"N\" --> \"1\" SUB : 记录视图所属的子集\n  VIEW \"N\" --> \"M\" DER : 固定视图使用的结果版本\n  VIEW \"N\" --> \"M\" ITEM : 保存名单中的样本\n  VIEW \"N\" --> \"M\" SPAN : 固定命中名单\n  class IDX {\n    +indexId\n    +subsetId\n    +inputFields\n    +modelId\n    +resultVersion\n    +coverage\n    +generation\n    +coverage_by_kind\n  }\n  IDX \"N\" --> \"M\" FIELD : 绑定索引字段版本\n  IDX \"N\" --> \"M\" ITEM : 覆盖已有可用向量的样本\n  IDX \"N\" --> \"M\" SPAN : 覆盖可搜单元\n  class EVAL {\n    +taskId\n    +inputScope\n    +evidenceSource\n    +gtLayer\n    +predLayer\n    +predictionSourceA___predictionSourceB\n    +qualityGate___semiHard\n    +config\n  }\n  EVAL \"N\" --> \"M（取决于评估模式）\" ANN : 固定评估使用的标注依据\n  EVAL \"1\" --> \"0..N\" HARD : 提供可复核的候选信号与证据\n  EVAL \"1\" --> \"N\" EvaluationRun : 冻结评估\n  EVAL \"N\" --> \"M\" PreferenceRanking : 计算首选一致率与正反序一致率\n  EVAL \"N\" --> \"M\" VideoTrack : 逐帧匹配计算 MOTA / IDF1 / IDSW\n  class HARD {\n    +candidateId\n    +runId\n    +item_id\n    +reasons\n    +signals___nullableScore\n    +reviewDecision___destination\n    +repairGate\n    +seedSimilarity___diversityRepresentative\n  }\n  HARD \"N\" --> \"1（每候选）\" ITEM : 关联原样本及修订\n  class Account {\n    +email\n    +name\n    +passwordDigest\n  }\n  Account \"1\" --> \"N\" Session : 建立\n  Account \"1\" --> \"N\" Membership : 持有\n  Account \"1\" --> \"N\" LoginRequest : 确认或拒绝\n  Account \"1\" --> \"N\" ApiApplication : 创建但不代替调用\n  class Session {\n    +session_id\n    +email\n    +space\n    +expiresAt\n  }\n  class Space {\n    +name\n    +seatLimit\n    +membership\n  }\n  Space \"1\" --> \"N\" Membership : 管理\n  Space \"1\" --> \"N\" Entitlement : 使用\n  Space \"1\" --> \"N\" ApiApplication : 登记\n  Space \"1\" --> \"N\" ONT : 管理本体\n  class Membership {\n    +membership_id\n    +account\n    +role\n  }\n  Membership \"1\" --> \"N\" Role : 授予\n  class Invitation {\n    +code\n    +email\n    +expires\n    +status\n  }\n  Invitation \"1\" --> \"N\" Membership : 接受后建立\n  class Role {\n    +name\n    +permission\n    +dependency\n  }\n  class Entitlement {\n    +license_id\n    +seat_limit\n    +storage_quota_bytes\n    +residency_mode\n    +expiry\n  }\n  class Notification {\n    +id\n    +type\n    +readKey\n  }\n  Notification \"1\" --> \"N\" Account : 送达\n  class ExportFile {\n    +id\n    +dataset_version\n    +run_id\n    +export_id\n    +attempt_no\n  }\n  ExportFile \"1\" --> \"N\" RunRecord : 来源于\n  class AuditEntry {\n    +id\n    +actor\n    +event\n  }\n  AuditEntry \"1\" --> \"N\" ExportFile : 记录下载\n  class RunRecord {\n    +run_id\n    +model_version\n    +status\n    +input_revision\n  }\n  RunRecord \"1\" --> \"N\" CanonicalEnvelope : 固定逐条回执\n  class CanonicalEnvelope {\n    +run_id\n    +item_id\n    +dataset_version\n    +model_id\n    +model_version\n    +ontology_version\n    +adapter_id\n    +parse_status\n    +usage\n    +raw_output_ref\n    +envelope_id\n    +workspace\n    +version_member_id\n    +target_field\n    +input_sig\n    +resource_index\n    +attempt_no\n    +source_run_id\n    +channel\n    +speaker\n    +start_sec___end_sec\n  }\n  CanonicalEnvelope \"1\" --> \"0..N\" AtomicPrimitive : 组合\n  class AtomicPrimitive {\n    +atom_id\n    +kind\n    +payload\n  }\n  class OntologyMappingRule {\n    +rule_id\n    +ontology_version\n    +label_map\n  }\n  class ModelAlias {\n    +id\n    +supported_tasks\n    +input_modalities\n    +output_primitives\n    +region\n    +tier\n  }\n  ModelAlias \"1\" --> \"N\" ModelRevision : 启用校验通过的修订\n  class ProtocolDriver {\n    +driver\n    +request_template\n    +response_map\n  }\n  class CredentialRef {\n    +id\n    +cipher\n    +iv\n  }\n  class ModelRevision {\n    +revision\n    +driver\n    +credentialRef\n    +field_type\n    +schema_version\n    +capabilityMeta\n  }\n  ModelRevision \"1\" --> \"N\" CredentialRef : 引用加密密钥\n  ModelRevision \"N\" --> \"1\" ProtocolDriver : 指定协议\n  class ExecutionSnapshot {\n    +run_id\n    +dataset_version\n    +model_revision\n    +adapter_id\n  }\n  ExecutionSnapshot \"1\" --> \"N\" ModelRevision : 冻结已生效版本\n  ExecutionSnapshot \"1\" --> \"N\" InferenceShard : 仅分派授权输入\n  class InferenceShard {\n    +shard_id\n    +item_ids\n    +status\n  }\n  InferenceShard \"1\" --> \"N\" GatewayCall : 按并发限额调度\n  class GatewayCall {\n    +item_id\n    +attempts\n    +latency\n    +raw_output_ref\n  }\n  GatewayCall \"1\" --> \"N\" RevisionLayer : 按幂等键写入\n  class RevisionLayer {\n    +key\n    +run_id\n    +item_id\n    +adapter_id\n  }\n  class LoginRequest {\n    +id\n    +account\n    +workspace\n    +mode\n    +expiresAt\n  }\n  LoginRequest \"1\" --> \"0..1\" DeviceSession : 一次批准建立\n  class DeviceSession {\n    +id\n    +account\n    +workspace\n    +grants\n    +status\n    +lastUsedAt\n  }\n  DeviceSession \"1\" --> \"N\" AuditEntry : 记录本人请求\n  class ApiApplication {\n    +id\n    +clientId\n    +creator\n    +workspace\n    +status\n    +expiresOn\n  }\n  ApiApplication \"1\" --> \"1\" ApplicationGrant : 受限于\n  ApiApplication \"1\" --> \"N\" CredentialVersion : 轮换\n  ApiApplication \"1\" --> \"N\" AuditEntry : 记录请求结果\n  class ApplicationGrant {\n    +appId\n    +all\n    +datasetIds\n    +ops\n  }\n  ApplicationGrant \"N\" --> \"M\" DS : 指定或覆盖全空间\n  class CredentialVersion {\n    +appId\n    +version\n    +overlapUntil\n  }\n  class MedicalVolumeAsset {\n    +series_revision\n    +asset_kind___modality\n    +dimensions___spacing_mm\n    +default_window\n    +phi_declaration___phi_deidentified\n    +wsi_meta\n    +verification_status\n    +verification_id\n    +residency\n    +report_key\n  }\n  class EvaluationRun {\n    +evaluation_id\n    +source_run_id\n    +scorer_method\n    +scorer_version\n    +threshold\n    +paired_members\n    +locked_layers\n  }\n  EvaluationRun \"N\" --> \"M\" RunRecord : 引用预测\n  class ExternalTrainingHandoff {\n    +workspace\n    +handoff_id\n    +dataset_id\n    +version_ref\n    +subset_id\n    +excluded_splits\n    +delivery_format\n    +truth_field\n    +source_eval_id\n    +return_endpoint_ref\n    +return_prediction_column\n  }\n  ExternalTrainingHandoff \"N\" --> \"1\" VER : 锁定不可变发布快照\n  ExternalTrainingHandoff \"N\" --> \"1\" SUB : 排除test导出子集\n  ExternalTrainingHandoff \"N\" --> \"0..1\" EVAL : 对接记录关联来源评估报告\n  ExternalTrainingHandoff \"N\" --> \"0..1\" MODEL : 可选接入私有端点\n  class SPAN {\n    +workspace\n    +created_by\n    +created_at\n    +span_id\n    +parent_asset_id\n    +unit_kind\n    +start_ms___end_ms\n    +byte_range\n    +session_group_id\n    +object_version\n    +asset_digest\n    +source_identity_strength\n    +segmenter_rev\n    +alignment_rev\n  }\n  class CandidateSet {\n    +candidate_id\n    +model\n    +text\n    +image\n  }\n  class PreferenceRanking {\n    +target_field\n    +winner_id\n    +ranking\n    +tied\n    +scores\n    +rationale\n    +position_consistent\n  }\n  PreferenceRanking \"N\" --> \"1\" CandidateSet : 显式 target_field 绑定候选列\n  class VideoTrack {\n    +target_field\n    +track_id\n    +label\n    +frame_index\n    +bbox\n    +occluded\n  }\n  VideoTrack \"N\" --> \"1\" RES : 显式 target_field 绑定原生视频",
-  "plantuml": "@startuml\nhide empty members\nclass DS {\n  +datasetId\n  +name\n  +owner\n  +access\n  +license\n  +version\n  +forbidExport\n  +workspaceId\n}\nDS \"1\" --> \"0..N\" VER : 管理版本\nDS \"1\" --> \"0..N\" ACL : 记录数据集访问授权\nDS \"1\" --> \"0..N（生命周期）\" TRASH : 进入回收清理\nDS \"1\" --> \"1（当前）\" STORE : 声明默认存储策略\nclass VER {\n  +datasetId___version\n  +datasetVersionId\n  +state\n  +publishedAt\n  +publishedBy\n  +subsetSnapshot\n  +fieldRevision\n  +membersAndContent\n  +cardSnapshot\n  +versionInfo\n}\nVER \"N\" --> \"M（逻辑子集跨版本）\" SUB : 冻结子集结构\nVER \"N\" --> \"M\" ITEM : 固定成员及修订\nVER \"N\" --> \"M\" FIELD : 固定字段修订\nclass SUB {\n  +subsetId\n  +datasetId\n  +name\n  +schema\n  +splits\n  +fieldRules\n  +data_use\n}\nSUB \"1\" --> \"1..N\" SPL : 包含划分\nSUB \"1\" --> \"0..N（含修订）\" FIELD : 定义字段和展示布局\nclass SPL {\n  +subsetId___splitId\n  +subsetId\n  +ratio\n  +seed\n  +members\n}\nSPL \"1\" --> \"0..N（每版）\" ITEM : 将样本归入划分\nclass ITEM {\n  +item_id\n  +subsetId\n  +splitId\n  +revision\n  +fieldValues\n  +source\n  +deleted\n  +file_refs\n}\nITEM \"1\" --> \"0..N\" RES : 引用字段对应的资源\nITEM \"1\" --> \"0..N\" ANN : 保存样本的标注层\nITEM \"1\" --> \"0..N\" CandidateSet : 承载多候选响应列\nclass RES {\n  +itemRev___targetField___resourceVersion\n  +item_id\n  +targetField\n  +resourceVersion\n  +uri\n  +read_status\n  +parent_asset_id\n  +seek_map_ref\n  +source_identity_strength\n  +file_snapshot\n  +locator\n  +calibration_asset__CalibrationAsset_\n  +time_series_asset__TimeSeriesAsset_\n  +point_cloud_asset__PointCloudAsset_\n}\nRES \"N\" --> \"0..1（每引用）\" FILE : 定位实际文件版本\nRES \"1\" --> \"0..1\" MedicalVolumeAsset : 绑定序列修订\nRES \"1\" --> \"0..N\" SPAN : 定位派生片段\nclass ACL {\n  +aclId\n  +scope\n  +principal\n  +action\n  +level\n  +grantedAt\n}\nclass TRASH {\n  +trashId\n  +datasetId\n  +deletedAt\n  +retention\n  +state\n  +auditRef\n}\nclass FIELD {\n  +fieldId\n  +subsetId\n  +name\n  +type\n  +role\n  +targetField\n  +annotationUse\n  +revision\n  +render_hint\n}\nFIELD \"N\" --> \"0..1（每标注字段修订）\" ONT : 绑定标注本体版本\nFIELD \"1\" --> \"0..N\" ANN : 声明标注目标与类型\nclass ONT {\n  +ontologyId___versionId\n  +versionId\n  +categories\n  +options\n  +published\n  +workspace\n}\nONT \"1\" --> \"0..N\" PRED : 限定预标注的输出格式\nclass ANN {\n  +layerId\n  +item_id\n  +targetField\n  +source\n  +ontologyId\n  +revision\n  +start_ms___end_ms\n  +external_return_id\n  +batch_id\n  +resource_revision\n  +span_ref\n}\nANN \"N\" --> \"1\" RES : 绑定目标资源并核对回件修订\nANN \"N\" --> \"0..1\" SPAN : 锚定片段级标注或预测\nclass PRED {\n  +predictionId\n  +taskId\n  +item_id\n  +modelId\n  +resultVersion\n  +state\n}\nPRED \"1\" --> \"0..N\" ANN : 提供可查看或评估的预测层\nclass DER {\n  +scope___resultVersion___runId\n  +scope\n  +runId\n  +schema\n  +values\n}\nDER \"N\" --> \"M\" ITEM : 按样本关联分析结果\nclass SRC {\n  +sourceId___revision\n  +revision\n  +type\n  +provider\n  +protocol\n  +connection\n  +owner\n}\nSRC \"1\" --> \"1..N（对象存储型）\" LOC : 管理授权位置\nSRC \"1\" --> \"0..N（SQL 型）\" QUERY : 提供查询所用的连接及修订\nSRC \"N\" --> \"M\" ACL : 按数据集提供使用授权\nclass LOC {\n  +sourceId___locationId___revision\n  +sourceId\n  +revision\n  +resource\n  +prefix\n  +permissions\n  +range_capable\n  +source_revision___access_epoch\n}\nLOC \"1\" --> \"0..N\" RES : 仅授权外部原件读取\nLOC \"1\" --> \"0..N\" STORE : 限定客户自有存储的写入范围\nclass QUERY {\n  +queryId\n  +sourceId\n  +template\n  +params\n  +snapshot\n}\nQUERY \"N\" --> \"0..1\" LOC : 可选核验媒体读取位置\nclass STORE {\n  +storeTargetId\n  +datasetId\n  +bucket\n  +path\n  +mode\n  +index_bucket_role\n  +write_owner\n}\nSTORE \"1\" --> \"0..N（每具体位置）\" FILE : 保存写入的文件\nclass FILE {\n  +fileId\n  +locationId\n  +version\n  +bytes\n  +kind\n}\nclass MODEL {\n  +serviceId___revision\n  +revision\n  +taskType\n  +endpointRef\n  +endpoint\n}\nMODEL \"1\" --> \"0..N\" PRED : 为预标注任务提供推理\nclass IMP {\n  +taskId\n  +sourceId\n  +queryId\n  +draftVersion\n  +targetSubset\n  +state\n  +source_revision\n  +draft_revision\n  +probe_plan\n  +routes___bindings\n}\nIMP \"N\" --> \"0..M\" SRC : 锁定来源修订\nIMP \"N\" --> \"0..1\" QUERY : 保存提交时的查询配置\nIMP \"N\" --> \"1\" VER : 固定导入所用的草稿版本\nIMP \"1\" --> \"0..N\" ITEM : 新增样本或样本修订\nIMP \"N\" --> \"0..M\" LOC : 记录来源的读取位置\nIMP \"1\" --> \"0..N\" AUD : 在操作记录中关联导入任务\nIMP \"N\" --> \"0..1（新任务固定 1）\" STORE : 固定副本和产物的保存目标\nclass EXP {\n  +taskId\n  +itemScope\n  +format\n  +layout\n  +state\n  +export_id\n  +field_allowlist\n  +destination_revision\n  +export_mode\n  +source_transform\n  +delivery_digest\n}\nEXP \"N\" --> \"M\" ITEM : 固定导出的样本名单\nEXP \"N\" --> \"M\" RES : 打包可读原件\nEXP \"1\" --> \"0..N\" ExportFile : 交付产物\nEXP \"N\" --> \"M\" SPAN : 导出片段引用\nEXP \"N\" --> \"M\" PreferenceRanking : 导出 DPO 偏好对与完整排序清单\nEXP \"N\" --> \"M\" VideoTrack : 导出 Video Tracks JSON 与 MOT 轨迹\nclass JOB {\n  +taskId___attempt\n  +attempt_no\n  +family\n  +state\n  +outputs\n  +updated_at\n}\nJOB \"1\" --> \"0..N\" DER : 生成分析结果版本\nJOB \"1\" --> \"0..N\" AUD : 记录处理任务的状态变化\nJOB \"1\" --> \"0..N\" IDX : 产生向量与投影\nclass AUD {\n  +auditId\n  +principal\n  +scope\n  +action\n  +source\n  +taskId\n}\nclass VIEW {\n  +viewId\n  +subsetId\n  +resultVersion\n  +conditions\n  +members\n  +seedIndexAndSimilarity\n  +span_members_ref\n}\nVIEW \"N\" --> \"1\" SUB : 记录视图所属的子集\nVIEW \"N\" --> \"M\" DER : 固定视图使用的结果版本\nVIEW \"N\" --> \"M\" ITEM : 保存名单中的样本\nVIEW \"N\" --> \"M\" SPAN : 固定命中名单\nclass IDX {\n  +indexId\n  +subsetId\n  +inputFields\n  +modelId\n  +resultVersion\n  +coverage\n  +generation\n  +coverage_by_kind\n}\nIDX \"N\" --> \"M\" FIELD : 绑定索引字段版本\nIDX \"N\" --> \"M\" ITEM : 覆盖已有可用向量的样本\nIDX \"N\" --> \"M\" SPAN : 覆盖可搜单元\nclass EVAL {\n  +taskId\n  +inputScope\n  +evidenceSource\n  +gtLayer\n  +predLayer\n  +predictionSourceA___predictionSourceB\n  +qualityGate___semiHard\n  +config\n}\nEVAL \"N\" --> \"M（取决于评估模式）\" ANN : 固定评估使用的标注依据\nEVAL \"1\" --> \"0..N\" HARD : 提供可复核的候选信号与证据\nEVAL \"1\" --> \"N\" EvaluationRun : 冻结评估\nEVAL \"N\" --> \"M\" PreferenceRanking : 计算首选一致率与正反序一致率\nEVAL \"N\" --> \"M\" VideoTrack : 逐帧匹配计算 MOTA / IDF1 / IDSW\nclass HARD {\n  +candidateId\n  +runId\n  +item_id\n  +reasons\n  +signals___nullableScore\n  +reviewDecision___destination\n  +repairGate\n  +seedSimilarity___diversityRepresentative\n}\nHARD \"N\" --> \"1（每候选）\" ITEM : 关联原样本及修订\nclass Account {\n  +email\n  +name\n  +passwordDigest\n}\nAccount \"1\" --> \"N\" Session : 建立\nAccount \"1\" --> \"N\" Membership : 持有\nAccount \"1\" --> \"N\" LoginRequest : 确认或拒绝\nAccount \"1\" --> \"N\" ApiApplication : 创建但不代替调用\nclass Session {\n  +session_id\n  +email\n  +space\n  +expiresAt\n}\nclass Space {\n  +name\n  +seatLimit\n  +membership\n}\nSpace \"1\" --> \"N\" Membership : 管理\nSpace \"1\" --> \"N\" Entitlement : 使用\nSpace \"1\" --> \"N\" ApiApplication : 登记\nSpace \"1\" --> \"N\" ONT : 管理本体\nclass Membership {\n  +membership_id\n  +account\n  +role\n}\nMembership \"1\" --> \"N\" Role : 授予\nclass Invitation {\n  +code\n  +email\n  +expires\n  +status\n}\nInvitation \"1\" --> \"N\" Membership : 接受后建立\nclass Role {\n  +name\n  +permission\n  +dependency\n}\nclass Entitlement {\n  +license_id\n  +seat_limit\n  +storage_quota_bytes\n  +residency_mode\n  +expiry\n}\nclass Notification {\n  +id\n  +type\n  +readKey\n}\nNotification \"1\" --> \"N\" Account : 送达\nclass ExportFile {\n  +id\n  +dataset_version\n  +run_id\n  +export_id\n  +attempt_no\n}\nExportFile \"1\" --> \"N\" RunRecord : 来源于\nclass AuditEntry {\n  +id\n  +actor\n  +event\n}\nAuditEntry \"1\" --> \"N\" ExportFile : 记录下载\nclass RunRecord {\n  +run_id\n  +model_version\n  +status\n  +input_revision\n}\nRunRecord \"1\" --> \"N\" CanonicalEnvelope : 固定逐条回执\nclass CanonicalEnvelope {\n  +run_id\n  +item_id\n  +dataset_version\n  +model_id\n  +model_version\n  +ontology_version\n  +adapter_id\n  +parse_status\n  +usage\n  +raw_output_ref\n  +envelope_id\n  +workspace\n  +version_member_id\n  +target_field\n  +input_sig\n  +resource_index\n  +attempt_no\n  +source_run_id\n  +channel\n  +speaker\n  +start_sec___end_sec\n}\nCanonicalEnvelope \"1\" --> \"0..N\" AtomicPrimitive : 组合\nclass AtomicPrimitive {\n  +atom_id\n  +kind\n  +payload\n}\nclass OntologyMappingRule {\n  +rule_id\n  +ontology_version\n  +label_map\n}\nclass ModelAlias {\n  +id\n  +supported_tasks\n  +input_modalities\n  +output_primitives\n  +region\n  +tier\n}\nModelAlias \"1\" --> \"N\" ModelRevision : 启用校验通过的修订\nclass ProtocolDriver {\n  +driver\n  +request_template\n  +response_map\n}\nclass CredentialRef {\n  +id\n  +cipher\n  +iv\n}\nclass ModelRevision {\n  +revision\n  +driver\n  +credentialRef\n  +field_type\n  +schema_version\n  +capabilityMeta\n}\nModelRevision \"1\" --> \"N\" CredentialRef : 引用加密密钥\nModelRevision \"N\" --> \"1\" ProtocolDriver : 指定协议\nclass ExecutionSnapshot {\n  +run_id\n  +dataset_version\n  +model_revision\n  +adapter_id\n}\nExecutionSnapshot \"1\" --> \"N\" ModelRevision : 冻结已生效版本\nExecutionSnapshot \"1\" --> \"N\" InferenceShard : 仅分派授权输入\nclass InferenceShard {\n  +shard_id\n  +item_ids\n  +status\n}\nInferenceShard \"1\" --> \"N\" GatewayCall : 按并发限额调度\nclass GatewayCall {\n  +item_id\n  +attempts\n  +latency\n  +raw_output_ref\n}\nGatewayCall \"1\" --> \"N\" RevisionLayer : 按幂等键写入\nclass RevisionLayer {\n  +key\n  +run_id\n  +item_id\n  +adapter_id\n}\nclass LoginRequest {\n  +id\n  +account\n  +workspace\n  +mode\n  +expiresAt\n}\nLoginRequest \"1\" --> \"0..1\" DeviceSession : 一次批准建立\nclass DeviceSession {\n  +id\n  +account\n  +workspace\n  +grants\n  +status\n  +lastUsedAt\n}\nDeviceSession \"1\" --> \"N\" AuditEntry : 记录本人请求\nclass ApiApplication {\n  +id\n  +clientId\n  +creator\n  +workspace\n  +status\n  +expiresOn\n}\nApiApplication \"1\" --> \"1\" ApplicationGrant : 受限于\nApiApplication \"1\" --> \"N\" CredentialVersion : 轮换\nApiApplication \"1\" --> \"N\" AuditEntry : 记录请求结果\nclass ApplicationGrant {\n  +appId\n  +all\n  +datasetIds\n  +ops\n}\nApplicationGrant \"N\" --> \"M\" DS : 指定或覆盖全空间\nclass CredentialVersion {\n  +appId\n  +version\n  +overlapUntil\n}\nclass MedicalVolumeAsset {\n  +series_revision\n  +asset_kind___modality\n  +dimensions___spacing_mm\n  +default_window\n  +phi_declaration___phi_deidentified\n  +wsi_meta\n  +verification_status\n  +verification_id\n  +residency\n  +report_key\n}\nclass EvaluationRun {\n  +evaluation_id\n  +source_run_id\n  +scorer_method\n  +scorer_version\n  +threshold\n  +paired_members\n  +locked_layers\n}\nEvaluationRun \"N\" --> \"M\" RunRecord : 引用预测\nclass ExternalTrainingHandoff {\n  +workspace\n  +handoff_id\n  +dataset_id\n  +version_ref\n  +subset_id\n  +excluded_splits\n  +delivery_format\n  +truth_field\n  +source_eval_id\n  +return_endpoint_ref\n  +return_prediction_column\n}\nExternalTrainingHandoff \"N\" --> \"1\" VER : 锁定不可变发布快照\nExternalTrainingHandoff \"N\" --> \"1\" SUB : 排除test导出子集\nExternalTrainingHandoff \"N\" --> \"0..1\" EVAL : 对接记录关联来源评估报告\nExternalTrainingHandoff \"N\" --> \"0..1\" MODEL : 可选接入私有端点\nclass SPAN {\n  +workspace\n  +created_by\n  +created_at\n  +span_id\n  +parent_asset_id\n  +unit_kind\n  +start_ms___end_ms\n  +byte_range\n  +session_group_id\n  +object_version\n  +asset_digest\n  +source_identity_strength\n  +segmenter_rev\n  +alignment_rev\n}\nclass CandidateSet {\n  +candidate_id\n  +model\n  +text\n  +image\n}\nclass PreferenceRanking {\n  +target_field\n  +winner_id\n  +ranking\n  +tied\n  +scores\n  +rationale\n  +position_consistent\n}\nPreferenceRanking \"N\" --> \"1\" CandidateSet : 显式 target_field 绑定候选列\nclass VideoTrack {\n  +target_field\n  +track_id\n  +label\n  +frame_index\n  +bbox\n  +occluded\n}\nVideoTrack \"N\" --> \"1\" RES : 显式 target_field 绑定原生视频\n@enduml",
+  "mermaid": "classDiagram\n  class DS {\n    +datasetId\n    +name\n    +owner\n    +access\n    +license\n    +version\n    +forbidExport\n    +workspaceId\n  }\n  DS \"1\" --> \"0..N\" VER : 管理版本\n  DS \"1\" --> \"0..N\" ACL : 记录数据集访问授权\n  DS \"1\" --> \"0..N（生命周期）\" TRASH : 进入回收清理\n  DS \"1\" --> \"1（当前）\" STORE : 声明默认存储策略\n  class VER {\n    +datasetId___version\n    +datasetVersionId\n    +state\n    +publishedAt\n    +publishedBy\n    +subsetSnapshot\n    +fieldRevision\n    +membersAndContent\n    +cardSnapshot\n    +versionInfo\n  }\n  VER \"N\" --> \"M（逻辑子集跨版本）\" SUB : 冻结子集结构\n  VER \"N\" --> \"M\" ITEM : 固定成员及修订\n  VER \"N\" --> \"M\" FIELD : 固定字段修订\n  class SUB {\n    +subsetId\n    +datasetId\n    +name\n    +schema\n    +splits\n    +fieldRules\n    +data_use\n  }\n  SUB \"1\" --> \"1..N\" SPL : 包含划分\n  SUB \"1\" --> \"0..N（含修订）\" FIELD : 定义字段和展示布局\n  class SPL {\n    +subsetId___splitId\n    +subsetId\n    +ratio\n    +seed\n    +members\n  }\n  SPL \"1\" --> \"0..N（每版）\" ITEM : 将样本归入划分\n  class ITEM {\n    +item_id\n    +subsetId\n    +splitId\n    +revision\n    +fieldValues\n    +source\n    +deleted\n    +file_refs\n  }\n  ITEM \"1\" --> \"0..N\" RES : 引用字段对应的资源\n  ITEM \"1\" --> \"0..N\" ANN : 保存样本的标注层\n  ITEM \"1\" --> \"0..N\" CandidateSet : 承载多候选响应列\n  class RES {\n    +timeMap\n    +itemRev___targetField___resourceVersion\n    +item_id\n    +targetField\n    +resourceVersion\n    +uri\n    +read_status\n    +parent_asset_id\n    +seek_map_ref\n    +source_identity_strength\n    +file_snapshot\n    +locator\n    +calibration_asset__CalibrationAsset_\n    +time_series_asset__TimeSeriesAsset_\n    +point_cloud_asset__PointCloudAsset_\n  }\n  RES \"N\" --> \"0..1（每引用）\" FILE : 定位实际文件版本\n  RES \"1\" --> \"0..1\" MedicalVolumeAsset : 绑定序列修订\n  RES \"1\" --> \"0..N\" SPAN : 定位派生片段\n  class ACL {\n    +aclId\n    +scope\n    +principal\n    +action\n    +level\n    +grantedAt\n  }\n  class TRASH {\n    +trashId\n    +datasetId\n    +deletedAt\n    +retention\n    +state\n    +auditRef\n  }\n  class FIELD {\n    +fieldId\n    +subsetId\n    +name\n    +type\n    +role\n    +targetField\n    +annotationUse\n    +revision\n    +render_hint\n  }\n  FIELD \"N\" --> \"0..1（每标注字段修订）\" ONT : 绑定标注本体版本\n  FIELD \"1\" --> \"0..N\" ANN : 声明标注目标与类型\n  class ONT {\n    +ontologyId___versionId\n    +versionId\n    +categories\n    +options\n    +published\n    +workspace\n  }\n  ONT \"1\" --> \"0..N\" PRED : 限定预标注的输出格式\n  class ANN {\n    +layerId\n    +item_id\n    +targetField\n    +source\n    +ontologyId\n    +revision\n    +start_ms___end_ms\n    +external_return_id\n    +batch_id\n    +resource_revision\n    +span_ref\n  }\n  ANN \"N\" --> \"1\" RES : 绑定目标资源并核对回件修订\n  ANN \"N\" --> \"0..1\" SPAN : 锚定片段级标注或预测\n  class PRED {\n    +predictionId\n    +taskId\n    +item_id\n    +modelId\n    +resultVersion\n    +state\n  }\n  PRED \"1\" --> \"0..N\" ANN : 提供可查看或评估的预测层\n  class DER {\n    +scope___resultVersion___runId\n    +scope\n    +runId\n    +schema\n    +values\n  }\n  DER \"N\" --> \"M\" ITEM : 按样本关联分析结果\n  class SRC {\n    +profileRef\n    +sourceId___revision\n    +revision\n    +type\n    +provider\n    +protocol\n    +connection\n    +owner\n  }\n  SRC \"1\" --> \"1..N（对象存储型）\" LOC : 管理授权位置\n  SRC \"1\" --> \"0..N（SQL 型）\" QUERY : 提供查询所用的连接及修订\n  SRC \"N\" --> \"M\" ACL : 按数据集提供使用授权\n  class LOC {\n    +sourceId___locationId___revision\n    +sourceId\n    +revision\n    +resource\n    +prefix\n    +permissions\n    +range_capable\n    +source_revision___access_epoch\n  }\n  LOC \"1\" --> \"0..N\" RES : 仅授权外部原件读取\n  LOC \"1\" --> \"0..N\" STORE : 限定客户自有存储的写入范围\n  class QUERY {\n    +queryId\n    +sourceId\n    +template\n    +params\n    +snapshot\n  }\n  QUERY \"N\" --> \"0..1\" LOC : 可选核验媒体读取位置\n  class STORE {\n    +storeTargetId\n    +datasetId\n    +bucket\n    +path\n    +mode\n    +index_bucket_role\n    +write_owner\n  }\n  STORE \"1\" --> \"0..N（每具体位置）\" FILE : 保存写入的文件\n  class FILE {\n    +fileId\n    +locationId\n    +version\n    +bytes\n    +kind\n  }\n  class MODEL {\n    +serviceId___revision\n    +revision\n    +taskType\n    +endpointRef\n    +endpoint\n  }\n  MODEL \"1\" --> \"0..N\" PRED : 为预标注任务提供推理\n  class IMP {\n    +receiptKey\n    +taskId\n    +sourceId\n    +queryId\n    +draftVersion\n    +targetSubset\n    +state\n    +source_revision\n    +draft_revision\n    +probe_plan\n    +routes___bindings\n  }\n  IMP \"N\" --> \"0..M\" SRC : 锁定来源修订\n  IMP \"N\" --> \"0..1\" QUERY : 保存提交时的查询配置\n  IMP \"N\" --> \"1\" VER : 固定导入所用的草稿版本\n  IMP \"1\" --> \"0..N\" ITEM : 新增样本或样本修订\n  IMP \"N\" --> \"0..M\" LOC : 记录来源的读取位置\n  IMP \"1\" --> \"0..N\" AUD : 在操作记录中关联导入任务\n  IMP \"N\" --> \"0..1（新任务固定 1）\" STORE : 固定副本和产物的保存目标\n  class EXP {\n    +batchNum\n    +taskId\n    +itemScope\n    +format\n    +layout\n    +state\n    +export_id\n    +field_allowlist\n    +destination_revision\n    +export_mode\n    +source_transform\n    +delivery_digest\n  }\n  EXP \"N\" --> \"M\" ITEM : 固定导出的样本名单\n  EXP \"N\" --> \"M\" RES : 打包可读原件\n  EXP \"1\" --> \"0..N\" ExportFile : 交付产物\n  EXP \"N\" --> \"M\" SPAN : 导出片段引用\n  EXP \"N\" --> \"M\" PreferenceRanking : 导出 DPO 偏好对与完整排序清单\n  EXP \"N\" --> \"M\" VideoTrack : 导出 Video Tracks JSON 与 MOT 轨迹\n  class JOB {\n    +attemptNo\n    +taskId___attempt\n    +attempt_no\n    +family\n    +state\n    +outputs\n    +updated_at\n  }\n  JOB \"1\" --> \"0..N\" DER : 生成分析结果版本\n  JOB \"1\" --> \"0..N\" AUD : 记录处理任务的状态变化\n  JOB \"1\" --> \"0..N\" IDX : 产生向量与投影\n  class AUD {\n    +assignConsent\n    +auditId\n    +principal\n    +scope\n    +action\n    +source\n    +taskId\n  }\n  class VIEW {\n    +viewId\n    +subsetId\n    +resultVersion\n    +conditions\n    +members\n    +seedIndexAndSimilarity\n    +span_members_ref\n  }\n  VIEW \"N\" --> \"1\" SUB : 记录视图所属的子集\n  VIEW \"N\" --> \"M\" DER : 固定视图使用的结果版本\n  VIEW \"N\" --> \"M\" ITEM : 保存名单中的样本\n  VIEW \"N\" --> \"M\" SPAN : 固定命中名单\n  class IDX {\n    +indexId\n    +subsetId\n    +inputFields\n    +modelId\n    +resultVersion\n    +coverage\n    +generation\n    +coverage_by_kind\n  }\n  IDX \"N\" --> \"M\" FIELD : 绑定索引字段版本\n  IDX \"N\" --> \"M\" ITEM : 覆盖已有可用向量的样本\n  IDX \"N\" --> \"M\" SPAN : 覆盖可搜单元\n  class EVAL {\n    +taskId\n    +inputScope\n    +evidenceSource\n    +gtLayer\n    +predLayer\n    +predictionSourceA___predictionSourceB\n    +qualityGate___semiHard\n    +config\n  }\n  EVAL \"N\" --> \"M（取决于评估模式）\" ANN : 固定评估使用的标注依据\n  EVAL \"1\" --> \"0..N\" HARD : 提供可复核的候选信号与证据\n  EVAL \"1\" --> \"N\" EvaluationRun : 冻结评估\n  EVAL \"N\" --> \"M\" PreferenceRanking : 计算首选一致率与正反序一致率\n  EVAL \"N\" --> \"M\" VideoTrack : 逐帧匹配计算 MOTA / IDF1 / IDSW\n  class HARD {\n    +candidateId\n    +runId\n    +item_id\n    +reasons\n    +signals___nullableScore\n    +reviewDecision___destination\n    +repairGate\n    +seedSimilarity___diversityRepresentative\n  }\n  HARD \"N\" --> \"1（每候选）\" ITEM : 关联原样本及修订\n  class Account {\n    +email\n    +name\n    +passwordDigest\n  }\n  Account \"1\" --> \"N\" Session : 建立\n  Account \"1\" --> \"N\" Membership : 持有\n  Account \"1\" --> \"N\" LoginRequest : 确认或拒绝\n  Account \"1\" --> \"N\" ApiApplication : 创建但不代替调用\n  class Session {\n    +session_id\n    +email\n    +space\n    +expiresAt\n  }\n  class Space {\n    +name\n    +seatLimit\n    +membership\n  }\n  Space \"1\" --> \"N\" Membership : 管理\n  Space \"1\" --> \"N\" Entitlement : 使用\n  Space \"1\" --> \"N\" ApiApplication : 登记\n  Space \"1\" --> \"N\" ONT : 管理本体\n  class Membership {\n    +membership_id\n    +account\n    +role\n  }\n  Membership \"1\" --> \"N\" Role : 授予\n  class Invitation {\n    +code\n    +email\n    +expires\n    +status\n  }\n  Invitation \"1\" --> \"N\" Membership : 接受后建立\n  class Role {\n    +name\n    +permission\n    +dependency\n  }\n  class Entitlement {\n    +license_id\n    +seat_limit\n    +storage_quota_bytes\n    +residency_mode\n    +expiry\n  }\n  class Notification {\n    +id\n    +type\n    +readKey\n  }\n  Notification \"1\" --> \"N\" Account : 送达\n  class ExportFile {\n    +id\n    +dataset_version\n    +run_id\n    +export_id\n    +attempt_no\n  }\n  ExportFile \"1\" --> \"N\" RunRecord : 来源于\n  class AuditEntry {\n    +id\n    +actor\n    +event\n  }\n  AuditEntry \"1\" --> \"N\" ExportFile : 记录下载\n  class RunRecord {\n    +run_id\n    +model_version\n    +status\n    +input_revision\n  }\n  RunRecord \"1\" --> \"N\" CanonicalEnvelope : 固定逐条回执\n  class CanonicalEnvelope {\n    +run_id\n    +item_id\n    +dataset_version\n    +model_id\n    +model_version\n    +ontology_version\n    +adapter_id\n    +parse_status\n    +usage\n    +raw_output_ref\n    +envelope_id\n    +workspace\n    +version_member_id\n    +target_field\n    +input_sig\n    +resource_index\n    +attempt_no\n    +source_run_id\n    +channel\n    +speaker\n    +start_sec___end_sec\n  }\n  CanonicalEnvelope \"1\" --> \"0..N\" AtomicPrimitive : 组合\n  class AtomicPrimitive {\n    +atom_id\n    +kind\n    +payload\n  }\n  class OntologyMappingRule {\n    +rule_id\n    +ontology_version\n    +label_map\n  }\n  class ModelAlias {\n    +id\n    +supported_tasks\n    +input_modalities\n    +output_primitives\n    +region\n    +tier\n  }\n  ModelAlias \"1\" --> \"N\" ModelRevision : 启用校验通过的修订\n  class ProtocolDriver {\n    +driver\n    +request_template\n    +response_map\n  }\n  class CredentialRef {\n    +id\n    +cipher\n    +iv\n  }\n  class ModelRevision {\n    +revision\n    +driver\n    +credentialRef\n    +field_type\n    +schema_version\n    +capabilityMeta\n  }\n  ModelRevision \"1\" --> \"N\" CredentialRef : 引用加密密钥\n  ModelRevision \"N\" --> \"1\" ProtocolDriver : 指定协议\n  class ExecutionSnapshot {\n    +run_id\n    +dataset_version\n    +model_revision\n    +adapter_id\n  }\n  ExecutionSnapshot \"1\" --> \"N\" ModelRevision : 冻结已生效版本\n  ExecutionSnapshot \"1\" --> \"N\" InferenceShard : 仅分派授权输入\n  class InferenceShard {\n    +shard_id\n    +item_ids\n    +status\n  }\n  InferenceShard \"1\" --> \"N\" GatewayCall : 按并发限额调度\n  class GatewayCall {\n    +item_id\n    +attempts\n    +latency\n    +raw_output_ref\n  }\n  GatewayCall \"1\" --> \"N\" RevisionLayer : 按幂等键写入\n  class RevisionLayer {\n    +key\n    +run_id\n    +item_id\n    +adapter_id\n  }\n  class LoginRequest {\n    +id\n    +account\n    +workspace\n    +mode\n    +expiresAt\n  }\n  LoginRequest \"1\" --> \"0..1\" DeviceSession : 一次批准建立\n  class DeviceSession {\n    +id\n    +account\n    +workspace\n    +grants\n    +status\n    +lastUsedAt\n  }\n  DeviceSession \"1\" --> \"N\" AuditEntry : 记录本人请求\n  class ApiApplication {\n    +id\n    +clientId\n    +creator\n    +workspace\n    +status\n    +expiresOn\n  }\n  ApiApplication \"1\" --> \"1\" ApplicationGrant : 受限于\n  ApiApplication \"1\" --> \"N\" CredentialVersion : 轮换\n  ApiApplication \"1\" --> \"N\" AuditEntry : 记录请求结果\n  class ApplicationGrant {\n    +appId\n    +all\n    +datasetIds\n    +ops\n  }\n  ApplicationGrant \"N\" --> \"M\" DS : 指定或覆盖全空间\n  class CredentialVersion {\n    +appId\n    +version\n    +overlapUntil\n  }\n  class MedicalVolumeAsset {\n    +series_revision\n    +asset_kind___modality\n    +dimensions___spacing_mm\n    +default_window\n    +phi_declaration___phi_deidentified\n    +wsi_meta\n    +verification_status\n    +verification_id\n    +residency\n    +report_key\n  }\n  class EvaluationRun {\n    +evaluation_id\n    +source_run_id\n    +scorer_method\n    +scorer_version\n    +threshold\n    +paired_members\n    +locked_layers\n  }\n  EvaluationRun \"N\" --> \"M\" RunRecord : 引用预测\n  class ExternalTrainingHandoff {\n    +workspace\n    +handoff_id\n    +dataset_id\n    +version_ref\n    +subset_id\n    +excluded_splits\n    +delivery_format\n    +truth_field\n    +source_eval_id\n    +return_endpoint_ref\n    +return_prediction_column\n  }\n  ExternalTrainingHandoff \"N\" --> \"1\" VER : 锁定不可变发布快照\n  ExternalTrainingHandoff \"N\" --> \"1\" SUB : 排除test导出子集\n  ExternalTrainingHandoff \"N\" --> \"0..1\" EVAL : 对接记录关联来源评估报告\n  ExternalTrainingHandoff \"N\" --> \"0..1\" MODEL : 可选接入私有端点\n  class SPAN {\n    +workspace\n    +created_by\n    +created_at\n    +span_id\n    +parent_asset_id\n    +unit_kind\n    +start_ms___end_ms\n    +byte_range\n    +session_group_id\n    +object_version\n    +asset_digest\n    +source_identity_strength\n    +segmenter_rev\n    +alignment_rev\n  }\n  class CandidateSet {\n    +candidate_id\n    +model\n    +text\n    +image\n  }\n  class PreferenceRanking {\n    +target_field\n    +winner_id\n    +ranking\n    +tied\n    +scores\n    +rationale\n    +position_consistent\n  }\n  PreferenceRanking \"N\" --> \"1\" CandidateSet : 显式 target_field 绑定候选列\n  class VideoTrack {\n    +target_field\n    +track_id\n    +label\n    +frame_index\n    +bbox\n    +occluded\n  }\n  VideoTrack \"N\" --> \"1\" RES : 显式 target_field 绑定原生视频",
+  "plantuml": "@startuml\nhide empty members\nclass DS {\n  +datasetId\n  +name\n  +owner\n  +access\n  +license\n  +version\n  +forbidExport\n  +workspaceId\n}\nDS \"1\" --> \"0..N\" VER : 管理版本\nDS \"1\" --> \"0..N\" ACL : 记录数据集访问授权\nDS \"1\" --> \"0..N（生命周期）\" TRASH : 进入回收清理\nDS \"1\" --> \"1（当前）\" STORE : 声明默认存储策略\nclass VER {\n  +datasetId___version\n  +datasetVersionId\n  +state\n  +publishedAt\n  +publishedBy\n  +subsetSnapshot\n  +fieldRevision\n  +membersAndContent\n  +cardSnapshot\n  +versionInfo\n}\nVER \"N\" --> \"M（逻辑子集跨版本）\" SUB : 冻结子集结构\nVER \"N\" --> \"M\" ITEM : 固定成员及修订\nVER \"N\" --> \"M\" FIELD : 固定字段修订\nclass SUB {\n  +subsetId\n  +datasetId\n  +name\n  +schema\n  +splits\n  +fieldRules\n  +data_use\n}\nSUB \"1\" --> \"1..N\" SPL : 包含划分\nSUB \"1\" --> \"0..N（含修订）\" FIELD : 定义字段和展示布局\nclass SPL {\n  +subsetId___splitId\n  +subsetId\n  +ratio\n  +seed\n  +members\n}\nSPL \"1\" --> \"0..N（每版）\" ITEM : 将样本归入划分\nclass ITEM {\n  +item_id\n  +subsetId\n  +splitId\n  +revision\n  +fieldValues\n  +source\n  +deleted\n  +file_refs\n}\nITEM \"1\" --> \"0..N\" RES : 引用字段对应的资源\nITEM \"1\" --> \"0..N\" ANN : 保存样本的标注层\nITEM \"1\" --> \"0..N\" CandidateSet : 承载多候选响应列\nclass RES {\n  +timeMap\n  +itemRev___targetField___resourceVersion\n  +item_id\n  +targetField\n  +resourceVersion\n  +uri\n  +read_status\n  +parent_asset_id\n  +seek_map_ref\n  +source_identity_strength\n  +file_snapshot\n  +locator\n  +calibration_asset__CalibrationAsset_\n  +time_series_asset__TimeSeriesAsset_\n  +point_cloud_asset__PointCloudAsset_\n}\nRES \"N\" --> \"0..1（每引用）\" FILE : 定位实际文件版本\nRES \"1\" --> \"0..1\" MedicalVolumeAsset : 绑定序列修订\nRES \"1\" --> \"0..N\" SPAN : 定位派生片段\nclass ACL {\n  +aclId\n  +scope\n  +principal\n  +action\n  +level\n  +grantedAt\n}\nclass TRASH {\n  +trashId\n  +datasetId\n  +deletedAt\n  +retention\n  +state\n  +auditRef\n}\nclass FIELD {\n  +fieldId\n  +subsetId\n  +name\n  +type\n  +role\n  +targetField\n  +annotationUse\n  +revision\n  +render_hint\n}\nFIELD \"N\" --> \"0..1（每标注字段修订）\" ONT : 绑定标注本体版本\nFIELD \"1\" --> \"0..N\" ANN : 声明标注目标与类型\nclass ONT {\n  +ontologyId___versionId\n  +versionId\n  +categories\n  +options\n  +published\n  +workspace\n}\nONT \"1\" --> \"0..N\" PRED : 限定预标注的输出格式\nclass ANN {\n  +layerId\n  +item_id\n  +targetField\n  +source\n  +ontologyId\n  +revision\n  +start_ms___end_ms\n  +external_return_id\n  +batch_id\n  +resource_revision\n  +span_ref\n}\nANN \"N\" --> \"1\" RES : 绑定目标资源并核对回件修订\nANN \"N\" --> \"0..1\" SPAN : 锚定片段级标注或预测\nclass PRED {\n  +predictionId\n  +taskId\n  +item_id\n  +modelId\n  +resultVersion\n  +state\n}\nPRED \"1\" --> \"0..N\" ANN : 提供可查看或评估的预测层\nclass DER {\n  +scope___resultVersion___runId\n  +scope\n  +runId\n  +schema\n  +values\n}\nDER \"N\" --> \"M\" ITEM : 按样本关联分析结果\nclass SRC {\n  +profileRef\n  +sourceId___revision\n  +revision\n  +type\n  +provider\n  +protocol\n  +connection\n  +owner\n}\nSRC \"1\" --> \"1..N（对象存储型）\" LOC : 管理授权位置\nSRC \"1\" --> \"0..N（SQL 型）\" QUERY : 提供查询所用的连接及修订\nSRC \"N\" --> \"M\" ACL : 按数据集提供使用授权\nclass LOC {\n  +sourceId___locationId___revision\n  +sourceId\n  +revision\n  +resource\n  +prefix\n  +permissions\n  +range_capable\n  +source_revision___access_epoch\n}\nLOC \"1\" --> \"0..N\" RES : 仅授权外部原件读取\nLOC \"1\" --> \"0..N\" STORE : 限定客户自有存储的写入范围\nclass QUERY {\n  +queryId\n  +sourceId\n  +template\n  +params\n  +snapshot\n}\nQUERY \"N\" --> \"0..1\" LOC : 可选核验媒体读取位置\nclass STORE {\n  +storeTargetId\n  +datasetId\n  +bucket\n  +path\n  +mode\n  +index_bucket_role\n  +write_owner\n}\nSTORE \"1\" --> \"0..N（每具体位置）\" FILE : 保存写入的文件\nclass FILE {\n  +fileId\n  +locationId\n  +version\n  +bytes\n  +kind\n}\nclass MODEL {\n  +serviceId___revision\n  +revision\n  +taskType\n  +endpointRef\n  +endpoint\n}\nMODEL \"1\" --> \"0..N\" PRED : 为预标注任务提供推理\nclass IMP {\n  +receiptKey\n  +taskId\n  +sourceId\n  +queryId\n  +draftVersion\n  +targetSubset\n  +state\n  +source_revision\n  +draft_revision\n  +probe_plan\n  +routes___bindings\n}\nIMP \"N\" --> \"0..M\" SRC : 锁定来源修订\nIMP \"N\" --> \"0..1\" QUERY : 保存提交时的查询配置\nIMP \"N\" --> \"1\" VER : 固定导入所用的草稿版本\nIMP \"1\" --> \"0..N\" ITEM : 新增样本或样本修订\nIMP \"N\" --> \"0..M\" LOC : 记录来源的读取位置\nIMP \"1\" --> \"0..N\" AUD : 在操作记录中关联导入任务\nIMP \"N\" --> \"0..1（新任务固定 1）\" STORE : 固定副本和产物的保存目标\nclass EXP {\n  +batchNum\n  +taskId\n  +itemScope\n  +format\n  +layout\n  +state\n  +export_id\n  +field_allowlist\n  +destination_revision\n  +export_mode\n  +source_transform\n  +delivery_digest\n}\nEXP \"N\" --> \"M\" ITEM : 固定导出的样本名单\nEXP \"N\" --> \"M\" RES : 打包可读原件\nEXP \"1\" --> \"0..N\" ExportFile : 交付产物\nEXP \"N\" --> \"M\" SPAN : 导出片段引用\nEXP \"N\" --> \"M\" PreferenceRanking : 导出 DPO 偏好对与完整排序清单\nEXP \"N\" --> \"M\" VideoTrack : 导出 Video Tracks JSON 与 MOT 轨迹\nclass JOB {\n  +attemptNo\n  +taskId___attempt\n  +attempt_no\n  +family\n  +state\n  +outputs\n  +updated_at\n}\nJOB \"1\" --> \"0..N\" DER : 生成分析结果版本\nJOB \"1\" --> \"0..N\" AUD : 记录处理任务的状态变化\nJOB \"1\" --> \"0..N\" IDX : 产生向量与投影\nclass AUD {\n  +assignConsent\n  +auditId\n  +principal\n  +scope\n  +action\n  +source\n  +taskId\n}\nclass VIEW {\n  +viewId\n  +subsetId\n  +resultVersion\n  +conditions\n  +members\n  +seedIndexAndSimilarity\n  +span_members_ref\n}\nVIEW \"N\" --> \"1\" SUB : 记录视图所属的子集\nVIEW \"N\" --> \"M\" DER : 固定视图使用的结果版本\nVIEW \"N\" --> \"M\" ITEM : 保存名单中的样本\nVIEW \"N\" --> \"M\" SPAN : 固定命中名单\nclass IDX {\n  +indexId\n  +subsetId\n  +inputFields\n  +modelId\n  +resultVersion\n  +coverage\n  +generation\n  +coverage_by_kind\n}\nIDX \"N\" --> \"M\" FIELD : 绑定索引字段版本\nIDX \"N\" --> \"M\" ITEM : 覆盖已有可用向量的样本\nIDX \"N\" --> \"M\" SPAN : 覆盖可搜单元\nclass EVAL {\n  +taskId\n  +inputScope\n  +evidenceSource\n  +gtLayer\n  +predLayer\n  +predictionSourceA___predictionSourceB\n  +qualityGate___semiHard\n  +config\n}\nEVAL \"N\" --> \"M（取决于评估模式）\" ANN : 固定评估使用的标注依据\nEVAL \"1\" --> \"0..N\" HARD : 提供可复核的候选信号与证据\nEVAL \"1\" --> \"N\" EvaluationRun : 冻结评估\nEVAL \"N\" --> \"M\" PreferenceRanking : 计算首选一致率与正反序一致率\nEVAL \"N\" --> \"M\" VideoTrack : 逐帧匹配计算 MOTA / IDF1 / IDSW\nclass HARD {\n  +candidateId\n  +runId\n  +item_id\n  +reasons\n  +signals___nullableScore\n  +reviewDecision___destination\n  +repairGate\n  +seedSimilarity___diversityRepresentative\n}\nHARD \"N\" --> \"1（每候选）\" ITEM : 关联原样本及修订\nclass Account {\n  +email\n  +name\n  +passwordDigest\n}\nAccount \"1\" --> \"N\" Session : 建立\nAccount \"1\" --> \"N\" Membership : 持有\nAccount \"1\" --> \"N\" LoginRequest : 确认或拒绝\nAccount \"1\" --> \"N\" ApiApplication : 创建但不代替调用\nclass Session {\n  +session_id\n  +email\n  +space\n  +expiresAt\n}\nclass Space {\n  +name\n  +seatLimit\n  +membership\n}\nSpace \"1\" --> \"N\" Membership : 管理\nSpace \"1\" --> \"N\" Entitlement : 使用\nSpace \"1\" --> \"N\" ApiApplication : 登记\nSpace \"1\" --> \"N\" ONT : 管理本体\nclass Membership {\n  +membership_id\n  +account\n  +role\n}\nMembership \"1\" --> \"N\" Role : 授予\nclass Invitation {\n  +code\n  +email\n  +expires\n  +status\n}\nInvitation \"1\" --> \"N\" Membership : 接受后建立\nclass Role {\n  +name\n  +permission\n  +dependency\n}\nclass Entitlement {\n  +license_id\n  +seat_limit\n  +storage_quota_bytes\n  +residency_mode\n  +expiry\n}\nclass Notification {\n  +id\n  +type\n  +readKey\n}\nNotification \"1\" --> \"N\" Account : 送达\nclass ExportFile {\n  +id\n  +dataset_version\n  +run_id\n  +export_id\n  +attempt_no\n}\nExportFile \"1\" --> \"N\" RunRecord : 来源于\nclass AuditEntry {\n  +id\n  +actor\n  +event\n}\nAuditEntry \"1\" --> \"N\" ExportFile : 记录下载\nclass RunRecord {\n  +run_id\n  +model_version\n  +status\n  +input_revision\n}\nRunRecord \"1\" --> \"N\" CanonicalEnvelope : 固定逐条回执\nclass CanonicalEnvelope {\n  +run_id\n  +item_id\n  +dataset_version\n  +model_id\n  +model_version\n  +ontology_version\n  +adapter_id\n  +parse_status\n  +usage\n  +raw_output_ref\n  +envelope_id\n  +workspace\n  +version_member_id\n  +target_field\n  +input_sig\n  +resource_index\n  +attempt_no\n  +source_run_id\n  +channel\n  +speaker\n  +start_sec___end_sec\n}\nCanonicalEnvelope \"1\" --> \"0..N\" AtomicPrimitive : 组合\nclass AtomicPrimitive {\n  +atom_id\n  +kind\n  +payload\n}\nclass OntologyMappingRule {\n  +rule_id\n  +ontology_version\n  +label_map\n}\nclass ModelAlias {\n  +id\n  +supported_tasks\n  +input_modalities\n  +output_primitives\n  +region\n  +tier\n}\nModelAlias \"1\" --> \"N\" ModelRevision : 启用校验通过的修订\nclass ProtocolDriver {\n  +driver\n  +request_template\n  +response_map\n}\nclass CredentialRef {\n  +id\n  +cipher\n  +iv\n}\nclass ModelRevision {\n  +revision\n  +driver\n  +credentialRef\n  +field_type\n  +schema_version\n  +capabilityMeta\n}\nModelRevision \"1\" --> \"N\" CredentialRef : 引用加密密钥\nModelRevision \"N\" --> \"1\" ProtocolDriver : 指定协议\nclass ExecutionSnapshot {\n  +run_id\n  +dataset_version\n  +model_revision\n  +adapter_id\n}\nExecutionSnapshot \"1\" --> \"N\" ModelRevision : 冻结已生效版本\nExecutionSnapshot \"1\" --> \"N\" InferenceShard : 仅分派授权输入\nclass InferenceShard {\n  +shard_id\n  +item_ids\n  +status\n}\nInferenceShard \"1\" --> \"N\" GatewayCall : 按并发限额调度\nclass GatewayCall {\n  +item_id\n  +attempts\n  +latency\n  +raw_output_ref\n}\nGatewayCall \"1\" --> \"N\" RevisionLayer : 按幂等键写入\nclass RevisionLayer {\n  +key\n  +run_id\n  +item_id\n  +adapter_id\n}\nclass LoginRequest {\n  +id\n  +account\n  +workspace\n  +mode\n  +expiresAt\n}\nLoginRequest \"1\" --> \"0..1\" DeviceSession : 一次批准建立\nclass DeviceSession {\n  +id\n  +account\n  +workspace\n  +grants\n  +status\n  +lastUsedAt\n}\nDeviceSession \"1\" --> \"N\" AuditEntry : 记录本人请求\nclass ApiApplication {\n  +id\n  +clientId\n  +creator\n  +workspace\n  +status\n  +expiresOn\n}\nApiApplication \"1\" --> \"1\" ApplicationGrant : 受限于\nApiApplication \"1\" --> \"N\" CredentialVersion : 轮换\nApiApplication \"1\" --> \"N\" AuditEntry : 记录请求结果\nclass ApplicationGrant {\n  +appId\n  +all\n  +datasetIds\n  +ops\n}\nApplicationGrant \"N\" --> \"M\" DS : 指定或覆盖全空间\nclass CredentialVersion {\n  +appId\n  +version\n  +overlapUntil\n}\nclass MedicalVolumeAsset {\n  +series_revision\n  +asset_kind___modality\n  +dimensions___spacing_mm\n  +default_window\n  +phi_declaration___phi_deidentified\n  +wsi_meta\n  +verification_status\n  +verification_id\n  +residency\n  +report_key\n}\nclass EvaluationRun {\n  +evaluation_id\n  +source_run_id\n  +scorer_method\n  +scorer_version\n  +threshold\n  +paired_members\n  +locked_layers\n}\nEvaluationRun \"N\" --> \"M\" RunRecord : 引用预测\nclass ExternalTrainingHandoff {\n  +workspace\n  +handoff_id\n  +dataset_id\n  +version_ref\n  +subset_id\n  +excluded_splits\n  +delivery_format\n  +truth_field\n  +source_eval_id\n  +return_endpoint_ref\n  +return_prediction_column\n}\nExternalTrainingHandoff \"N\" --> \"1\" VER : 锁定不可变发布快照\nExternalTrainingHandoff \"N\" --> \"1\" SUB : 排除test导出子集\nExternalTrainingHandoff \"N\" --> \"0..1\" EVAL : 对接记录关联来源评估报告\nExternalTrainingHandoff \"N\" --> \"0..1\" MODEL : 可选接入私有端点\nclass SPAN {\n  +workspace\n  +created_by\n  +created_at\n  +span_id\n  +parent_asset_id\n  +unit_kind\n  +start_ms___end_ms\n  +byte_range\n  +session_group_id\n  +object_version\n  +asset_digest\n  +source_identity_strength\n  +segmenter_rev\n  +alignment_rev\n}\nclass CandidateSet {\n  +candidate_id\n  +model\n  +text\n  +image\n}\nclass PreferenceRanking {\n  +target_field\n  +winner_id\n  +ranking\n  +tied\n  +scores\n  +rationale\n  +position_consistent\n}\nPreferenceRanking \"N\" --> \"1\" CandidateSet : 显式 target_field 绑定候选列\nclass VideoTrack {\n  +target_field\n  +track_id\n  +label\n  +frame_index\n  +bbox\n  +occluded\n}\nVideoTrack \"N\" --> \"1\" RES : 显式 target_field 绑定原生视频\n@enduml",
   "componentRequirements": [
     {
       "id": "SHL-NAV-01",
@@ -10524,6 +10560,54 @@
       "reading": "reference.html#VWR-TEXT-FOLD"
     },
     {
+      "id": "VWR-ASR-PRED",
+      "name": "当前预测层",
+      "englishName": "Current prediction layer",
+      "reading": "reference.html#VWR-ASR-PRED"
+    },
+    {
+      "id": "VWR-ASR-WER",
+      "name": "单条录音的词错误率 WER",
+      "englishName": "Word error rate for this recording",
+      "reading": "reference.html#VWR-ASR-WER"
+    },
+    {
+      "id": "VWR-ASR-CER",
+      "name": "单条录音的字符错误率 CER",
+      "englishName": "Character error rate for this recording",
+      "reading": "reference.html#VWR-ASR-CER"
+    },
+    {
+      "id": "VWR-ASR-DER",
+      "name": "单条录音的说话人分离错误率 DER",
+      "englishName": "Diarization error rate for this recording",
+      "reading": "reference.html#VWR-ASR-DER"
+    },
+    {
+      "id": "VWR-TTS-MODE",
+      "name": "单句原文核对模式",
+      "englishName": "Single-utterance verification",
+      "reading": "reference.html#VWR-TTS-MODE"
+    },
+    {
+      "id": "VWR-TTS-SPEAKER",
+      "name": "单句说话人标识",
+      "englishName": "Utterance speaker ID",
+      "reading": "reference.html#VWR-TTS-SPEAKER"
+    },
+    {
+      "id": "VWR-TTS-EMOTION",
+      "name": "单句情感风格",
+      "englishName": "Utterance emotion",
+      "reading": "reference.html#VWR-TTS-EMOTION"
+    },
+    {
+      "id": "VWR-TTS-MOS",
+      "name": "单句主观听感评分 MOS",
+      "englishName": "Mean opinion score for this utterance",
+      "reading": "reference.html#VWR-TTS-MOS"
+    },
+    {
       "id": "PRE-ENVELOPE-01",
       "name": "结果信封与尝试键",
       "englishName": "CanonicalEnvelope and attempts",
@@ -11680,6 +11764,42 @@
       "name": "A/B 对比交换、退化/改善样本下钻与切片 Δ 分析",
       "englishName": "A/B Swap, Regressed/Improved Drill-Down & Slice Delta",
       "reading": "reference.html#EVL-AB-ACTIONS-01"
+    },
+    {
+      "id": "IMP-EMB-FORMAT",
+      "name": "识别录制包与轨迹边界",
+      "englishName": "Identify recordings and episode boundaries",
+      "reading": "reference.html#IMP-EMB-FORMAT"
+    },
+    {
+      "id": "IMP-EMB-PROFILE",
+      "name": "核对机台映射",
+      "englishName": "Review station mapping",
+      "reading": "reference.html#IMP-EMB-PROFILE"
+    },
+    {
+      "id": "IMP-EMB-EDGE",
+      "name": "封口后同步录制包",
+      "englishName": "Sync sealed recordings",
+      "reading": "reference.html#IMP-EMB-EDGE"
+    },
+    {
+      "id": "BRW-EMB-CLEAN",
+      "name": "清洗与格式转换",
+      "englishName": "Clean and convert episodes",
+      "reading": "reference.html#BRW-EMB-CLEAN"
+    },
+    {
+      "id": "BRW-EMB-STATUS",
+      "name": "按轨迹质量筛选",
+      "englishName": "Filter episodes by quality",
+      "reading": "reference.html#BRW-EMB-STATUS"
+    },
+    {
+      "id": "VWR-EMB-RETURN",
+      "name": "验收分段与原始时间",
+      "englishName": "Accepted segments and source time",
+      "reading": "reference.html#VWR-EMB-RETURN"
     },
     {
       "id": "SHL-NAV-02",
@@ -13206,6 +13326,12 @@
       "reading": "reference.html#ACC-LIST-COLS-01"
     },
     {
+      "id": "INT-A9-CONN",
+      "name": "标注项目与媒体授权",
+      "englishName": "Labeling project and media access",
+      "reading": "reference.html#INT-A9-CONN"
+    },
+    {
       "id": "SHL-NAV-06",
       "name": "进入文件与导出交付中心",
       "englishName": "Open Files & Exports Delivery Center",
@@ -13524,6 +13650,30 @@
       "reading": "reference.html#HX-RETURN-REVIEW"
     },
     {
+      "id": "EXP-A9-PUSH",
+      "name": "推送至 A9 精标",
+      "englishName": "Send episodes to A9",
+      "reading": "reference.html#EXP-A9-PUSH"
+    },
+    {
+      "id": "EXP-A9-RETURN",
+      "name": "验收回流写入新列",
+      "englishName": "Add accepted results as new columns",
+      "reading": "reference.html#EXP-A9-RETURN"
+    },
+    {
+      "id": "EXP-EMB-FORMAT",
+      "name": "选择训练格式",
+      "englishName": "Choose a training format",
+      "reading": "reference.html#EXP-EMB-FORMAT"
+    },
+    {
+      "id": "EXP-EMB-PREVIEW",
+      "name": "核对快照和交付清单",
+      "englishName": "Verify the snapshot and manifest",
+      "reading": "reference.html#EXP-EMB-PREVIEW"
+    },
+    {
       "id": "JOB-PAGE-01",
       "name": "全局任务监控台与作业进度实时追踪",
       "englishName": "Global Jobs Monitor Page & Live Progress Tracking",
@@ -13612,6 +13762,12 @@
       "name": "任务详情抽屉跳转数据集任务页与关闭",
       "englishName": "Job Drawer Navigate to Dataset Run & Close",
       "reading": "reference.html#JOB-DRAWER-NAV-01"
+    },
+    {
+      "id": "JOB-EMB-RUN",
+      "name": "轨迹作业与诊断",
+      "englishName": "Episode jobs and diagnostics",
+      "reading": "reference.html#JOB-EMB-RUN"
     },
     {
       "id": "SET-SPACE-01",
@@ -14266,6 +14422,18 @@
       "name": "精准解除单台遗失或交还设备的登录授权",
       "englishName": "Revoke Authorization for One Lost or Returned Device",
       "reading": "reference.html#ACC-DEVICE"
+    },
+    {
+      "id": "SET-EDITION-01",
+      "name": "开源社区版与企业版",
+      "englishName": "Community and Enterprise editions",
+      "reading": "reference.html#SET-EDITION-01"
+    },
+    {
+      "id": "ENT-GATE-01",
+      "name": "企业功能的只读提示",
+      "englishName": "Enterprise access notices",
+      "reading": "reference.html#ENT-GATE-01"
     },
     {
       "id": "STG-USAGE-01",

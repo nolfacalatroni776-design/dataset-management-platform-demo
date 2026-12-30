@@ -36258,6 +36258,262 @@
     "links": []
   },
   {
+    "id": "VWR-ASR-PRED",
+    "archetype": "field",
+    "title": [
+      "当前预测层",
+      "Current prediction layer"
+    ],
+    "sections": [
+      [
+        "质检员在样本详情核对模型来源，避免把两个运行的转写和分数放在一起。",
+        "Check the model source before comparing transcripts and scores from different runs."
+      ],
+      [
+        "【操作速查】显示 predLayer 列名，未指定时用 pred_paraformer_vad。从评估报告下钻沿用该运行的预测列；切换来源后重新打开样本。此处只读。",
+        "Quick ref: Show predLayer, defaulting to pred_paraformer_vad. Drill-down uses the report run’s prediction column. Reopen the sample after changing the source. The label is read-only."
+      ],
+      [
+        "缺少预测段时按空列表展示，置信度覆盖为 0/0，最低分为 —。不借用其他运行的预测或分数。",
+        "With no segments, show 0/0 confidence coverage and — for the minimum. Never reuse predictions or scores from another run."
+      ]
+    ],
+    "links": [
+      [
+        "BRW-ASR-07",
+        "context",
+        [
+          "查看分段置信度",
+          "Inspect segment confidence"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "VWR-ASR-WER",
+    "archetype": "metric",
+    "title": [
+      "单条录音的词错误率 WER",
+      "Word error rate for this recording"
+    ],
+    "sections": [
+      [
+        "听到漏词时，先核对这条录音的参考转写与当前预测层。wer_pct 是单条百分比，不是整批平均值。",
+        "Compare the reference transcript and active prediction for this recording. The wer_pct percentage is not a batch average."
+      ],
+      [
+        "【操作速查】分别拼接参考段和预测段，按空白切词。WER =（替换词数 + 删除词数 + 插入词数）÷ 参考词数 × 100%。例如参考 10 词、漏 1 词，显示 10%。",
+        "Quick ref: Join each side’s segments and split on whitespace. WER = (substitutions + deletions + insertions) / reference words × 100%. One deletion in ten words gives 10%."
+      ],
+      [
+        "参考词数为 0、指标缺失或含不支持的非拉丁文字时显示 —。无词界中文优先看 CER。插入较多时 WER 可超过 100%。单句仅在原文与 pred_transcript 均有值且可分词时显示 WER。",
+        "Show — for zero reference words, a missing score or unsupported non-Latin letters. Use CER for unsegmented Chinese. Many insertions can push WER above 100%. Utterance WER appears only if both the source and pred_transcript exist and can be tokenized."
+      ]
+    ],
+    "links": [
+      [
+        "EVL-WORD-01",
+        "context",
+        [
+          "核对批量评估的词数分母",
+          "Check the evaluation denominator"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "VWR-ASR-CER",
+    "archetype": "metric",
+    "title": [
+      "单条录音的字符错误率 CER",
+      "Character error rate for this recording"
+    ],
+    "sections": [
+      [
+        "中文等没有空格分词的转写优先核对 cer_pct。查看器用当前录音的参考文本作分母。",
+        "Use cer_pct for transcripts without word separators, such as Chinese. The denominator comes from this recording alone."
+      ],
+      [
+        "【操作速查】拼接两侧文本，转小写并只保留字母和数字。CER =（字符替换、删除和插入次数之和）÷ 参考字符数 × 100%。",
+        "Quick ref: Join each transcript, lowercase it and retain only letters and numbers. CER is character substitutions, deletions and insertions divided by reference characters, as a percentage."
+      ],
+      [
+        "参考字符数为 0 或无有效值时显示 —。单句回译用原文与 pred_transcript，任一为空时隐藏单句指标。批量报告需另核对标点与大小写规则。",
+        "Show — when the reference count is zero or the value is unavailable. Single-utterance checks compare the source with pred_transcript and hide metrics when either is empty. Check punctuation and case rules separately in reports."
+      ]
+    ],
+    "links": [
+      [
+        "EVL-CHAR-01",
+        "context",
+        [
+          "对照评估字符归一化规则",
+          "Compare evaluation normalization"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "VWR-ASR-DER",
+    "archetype": "metric",
+    "title": [
+      "单条录音的说话人分离错误率 DER",
+      "Diarization error rate for this recording"
+    ],
+    "sections": [
+      [
+        "两人同时说话时，der_pct 衡量说话人归属错误，参考时长按活跃说话人分别累计。",
+        "During overlap, der_pct measures attribution errors and counts reference time separately for each active speaker."
+      ],
+      [
+        "【操作速查】合并参考与预测所有起止边界，逐段按固定说话人 ID 计算漏报、多报与错配秒数。错误说话人秒数之和除以参考说话人秒数，显示百分比。",
+        "Quick ref: Merge reference and predicted boundaries. Count missed, extra and confused speaker-seconds per interval using fixed speaker IDs. Divide by reference speaker-seconds and show a percentage."
+      ],
+      [
+        "两人重叠 1 秒贡献 2 个参考说话人秒。无参考说话人、参考时长为零或分段缺少身份时显示 —，不以声道推断身份。",
+        "One second of two-speaker overlap contributes two reference speaker-seconds. Show — for absent speakers, zero reference duration or missing identities. Channels do not imply identity."
+      ]
+    ],
+    "links": [
+      [
+        "EVL-DER-01",
+        "context",
+        [
+          "核对说话人秒数",
+          "Review speaker-seconds"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "VWR-TTS-MODE",
+    "archetype": "field",
+    "title": [
+      "单句原文核对模式",
+      "Single-utterance verification"
+    ],
+    "sections": [
+      [
+        "审核人对照一句合成语音和原文，无需按多人会话拆段。",
+        "Review a synthesized utterance against its source without splitting it into turns."
+      ],
+      [
+        "【操作速查】singleUtterance 为真，或没有参考分段但有原文时，显示“单句原文核对”。原文依次取 text、transcript_text，显式单句还可取 transcript。",
+        "Quick ref: Show single-utterance mode when singleUtterance is true or reference segments are absent and source text exists. Read text, then transcript_text, then transcript for explicitly flagged utterances."
+      ],
+      [
+        "未标记且无原文时用分段视图。单句缺 pred_transcript 时不展示回译差异与错误率。",
+        "Without a flag or source text use the segmented view. Missing pred_transcript suppresses back-transcription differences and rates."
+      ]
+    ],
+    "links": [
+      [
+        "VWR-TTS-REVIEW",
+        "context",
+        [
+          "查看单句复核操作",
+          "Review this utterance"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "VWR-TTS-SPEAKER",
+    "archetype": "field",
+    "title": [
+      "单句说话人标识",
+      "Utterance speaker ID"
+    ],
+    "sections": [
+      [
+        "用样本附带的音色标识核对同一说话人的多条录音。",
+        "Match recordings by the voice identifier supplied with the sample."
+      ],
+      [
+        "【操作速查】从当前样本读取 speaker_id，以等宽文本原样展示，保留前导零和大小写。",
+        "Quick ref: Read speaker_id from the current sample. Render it verbatim in monospace, preserving leading zeros and case."
+      ],
+      [
+        "未提供或为空时隐藏该项，不用文件名、声道号或上条样本补齐。",
+        "Hide a missing or empty ID. Never infer one from filenames, channels or prior samples."
+      ]
+    ],
+    "links": [
+      [
+        "VWR-TTS-MODE",
+        "context",
+        [
+          "确认当前核对模式",
+          "Check the current mode"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "VWR-TTS-EMOTION",
+    "archetype": "field",
+    "title": [
+      "单句情感风格",
+      "Utterance emotion"
+    ],
+    "sections": [
+      [
+        "按样本登记的风格试听，核对语气是否符合采集要求。",
+        "Listen for the requested tone using the sample’s recorded style."
+      ],
+      [
+        "【操作速查】读取 emotion，按当前界面语言显示已知风格名称，未收录的标签保留原文。",
+        "Quick ref: Read emotion. Show known style labels in the interface language and preserve unknown labels verbatim."
+      ],
+      [
+        "缺失或为空时隐藏，不将未标注解释为中性，也不根据音频自动推断。",
+        "Hide empty or missing values. Do not assume a neutral tone or infer a style from audio."
+      ]
+    ],
+    "links": [
+      [
+        "VWR-TTS-REVIEW",
+        "context",
+        [
+          "复核音色和风格",
+          "Review voice and style"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "VWR-TTS-MOS",
+    "archetype": "metric",
+    "title": [
+      "单句主观听感评分 MOS",
+      "Mean opinion score for this utterance"
+    ],
+    "sections": [
+      [
+        "MOS 用来核对这条语音已有的听感评分，与回译 CER、WER 分开阅读。",
+        "Review this utterance’s listening score separately from transcription error rates."
+      ],
+      [
+        "【操作速查】读取样本的 mos_score，有限数值固定显示两位小数。例如 4.2 显示 4.20，不附百分号。",
+        "Quick ref: Read mos_score. Format finite numbers with two decimal places, so 4.2 appears as 4.20 without a percent sign."
+      ],
+      [
+        "缺失、非数值或非有限值时隐藏。不用模型置信度代替，也不在播放时重算。",
+        "Hide missing, nonnumeric or nonfinite scores. Do not substitute model confidence or recalculate during playback."
+      ]
+    ],
+    "links": [
+      [
+        "VWR-TTS-REVIEW",
+        "context",
+        [
+          "对照人工复核记录",
+          "Compare the human review"
+        ]
+      ]
+    ]
+  },
+  {
     "id": "PRE-ENVELOPE-01",
     "archetype": "workflow",
     "title": [
@@ -43282,6 +43538,198 @@
         [
           "细化 A/B 对比视图内部的交换、覆盖折叠与下钻动作。",
           "Details swap, coverage disclosure, and drill-down actions in A/B Compare."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "IMP-EMB-FORMAT",
+    "archetype": "field",
+    "title": [
+      "识别录制包与轨迹边界",
+      "Identify recordings and episode boundaries"
+    ],
+    "sections": [
+      [
+        "导入者在具身草稿中选择采集格式。一次录制可跨卷，一个视频文件也可能包含多条轨迹。",
+        "Contributors select the recording format in an episode draft. A recording may span volumes and a file may hold several episodes."
+      ],
+      [
+        "【操作速查】先验索引再数轨迹。MCAP 按主题与录制分组，HDF5 核对图像、关节和动作，LeRobot 按版本读取逐轨文件或共享分片窗口。缺少解析结果时不提交。",
+        "Quick ref: Validate indexes before counting episodes. Group MCAP topics by recording, check HDF5 images, joints and actions, and resolve per-episode files or shared windows by LeRobot version. Require decoded metadata."
+      ],
+      [
+        "三个窗口共用一个视频仍应登记三行。起止时间与帧数不符时，更正索引后再试。",
+        "Three windows in one video still yield three rows. Correct the index if times and frame counts disagree."
+      ]
+    ],
+    "links": [
+      [
+        "IMP-EMB-PROFILE",
+        "opens",
+        [
+          "核对信号含义",
+          "Check signal meanings"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "IMP-EMB-PROFILE",
+    "archetype": "field",
+    "title": [
+      "核对机台映射",
+      "Review station mapping"
+    ],
+    "sections": [
+      [
+        "采集负责人把主相机、腕部相机、状态和动作绑定到本次识别出的键。",
+        "The capture lead maps front and wrist views, state and action to the detected keys."
+      ],
+      [
+        "【操作速查】空间、机台、前缀和结构指纹唯一匹配时展示修订。首单建议须核实单位、轴序和时钟；管理员可保存为机台模板。改源后重新核对。",
+        "Quick ref: A unique workspace, station, prefix and schema match shows the revision. Verify units, joint order and clock on first use. Managers may save a profile. Confirm again when inputs change."
+      ],
+      [
+        "主腕不能选同一路。缺关节速度时保留头尾，未声明仿真属性时隐藏依赖它的导出选项。",
+        "The two views must differ. Retain idle edges without velocity and hide exports that require an unspecified simulation flag."
+      ]
+    ],
+    "links": [
+      [
+        "IMP-EMB-FORMAT",
+        "source",
+        [
+          "识别采集结构",
+          "Inspect recording structure"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "IMP-EMB-EDGE",
+    "archetype": "entry",
+    "title": [
+      "封口后同步录制包",
+      "Sync sealed recordings"
+    ],
+    "sections": [
+      [
+        "采集端维护者为固定机台授权一个模板修订，避免把仍在录制的片段当作完整轨迹。",
+        "Station operators authorize a fixed profile revision so unfinished clips never enter the dataset as complete episodes."
+      ],
+      [
+        "【操作速查】只同步已封口的包。断点续传缺片，逐件验证版本和摘要，最后登记就绪清单。订阅端对重复事件返回原回执。",
+        "Quick ref: Sync sealed packages only. Resume missing parts, verify object versions and digests, then register the ready manifest last. Subscribers reuse receipts for duplicate events."
+      ],
+      [
+        "同名重传且内容不同需暂停核对；检查录制编号和源摘要后再继续。",
+        "Pause when a retransmission changes the content under an existing name. Verify recording identity and digest first."
+      ]
+    ],
+    "links": [
+      [
+        "IMP-EMB-PROFILE",
+        "source",
+        [
+          "锁定机台修订",
+          "Pin a station revision"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "BRW-EMB-CLEAN",
+    "archetype": "entry",
+    "title": [
+      "清洗与格式转换",
+      "Clean and convert episodes"
+    ],
+    "sections": [
+      [
+        "有运行权的草稿管理者可处理已选轨迹，未选时使用当前筛选范围。测试组、已删除和未解析的轨迹不参与。",
+        "Draft managers with run access process selected episodes or the filtered scope. Test groups, deleted rows and undecoded recordings are excluded."
+      ],
+      [
+        "【操作速查】标准清洗容许 33 ms 同步差，裁去首尾静止段，另存从零开始的单轨视频和时序表。体检只记问题；严格模式要求实测时钟且偏移不超过 16 ms。",
+        "Quick ref: Standard cleaning allows 33 ms skew, trims idle edges and saves separate zero-based video and telemetry. Inspection records issues only. Strict mode requires measured clocks within 16 ms."
+      ],
+      [
+        "12 秒录制保留第 2 到第 11 秒，不含终点，按每秒 30 帧输出 270 帧。阈值无效时先修正高级参数。",
+        "Keeping seconds 2 through 11, excluding the endpoint, gives 270 frames at 30 Hz. Fix invalid thresholds in advanced settings."
+      ]
+    ],
+    "links": [
+      [
+        "JOB-EMB-RUN",
+        "opens",
+        [
+          "检查作业结果",
+          "Inspect the run"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "BRW-EMB-STATUS",
+    "archetype": "filter",
+    "title": [
+      "按轨迹质量筛选",
+      "Filter episodes by quality"
+    ],
+    "sections": [
+      [
+        "数据审核员在浏览表中检查通过、裁切和隔离的原因，空值表示尚无清洗结论。",
+        "Reviewers inspect passed, trimmed and rejected episodes in Browse. A blank status means no cleaning verdict yet."
+      ],
+      [
+        "【操作速查】可用轨迹包含通过和已裁切两类。按同步偏移可定位超限记录；筛选只改变当前范围，不删除也不修改原件。",
+        "Quick ref: Ready episodes include passed and trimmed rows. Filter by clock skew to locate excessive offsets. Filtering changes the visible scope and preserves source recordings."
+      ],
+      [
+        "腕部偏移 48 ms 时查诊断中的时间点，修正时钟再发起清洗。",
+        "For a 48 ms wrist offset, locate the reported timestamp and correct the clock before starting a new run."
+      ]
+    ],
+    "links": [
+      [
+        "BRW-EMB-CLEAN",
+        "source",
+        [
+          "复核清洗参数",
+          "Review cleaning settings"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "VWR-EMB-RETURN",
+    "archetype": "metric",
+    "title": [
+      "验收分段与原始时间",
+      "Accepted segments and source time"
+    ],
+    "sections": [
+      [
+        "查看者按来源区分原始记录、模型预标和 A9 验收层。打开验收件时聚焦对应修订。",
+        "Viewers can distinguish original records, predictions and accepted A9 layers. Opening a receipt focuses its revision."
+      ],
+      [
+        "【操作速查】选择动作分段同步两路视频和曲线，按回映查看原始时刻。切换图层只改变当前查看内容，不更换真值或训练选择。",
+        "Quick ref: Select a segment to synchronize both views and the plot. Use the time map for source time. Changing layers affects the view only, leaving ground truth and training choices intact."
+      ],
+      [
+        "裁去开头两秒后，夹住工件从第 60 帧开始，对应轨内 2 秒、原录制 4 秒。没有验收件时仍显示原时间轴。",
+        "After a two-second trim, grasp starts at frame 60: second two locally and second four in the recording. Without a return the original timeline remains."
+      ]
+    ],
+    "links": [
+      [
+        "EXP-A9-RETURN",
+        "source",
+        [
+          "核对验收修订",
+          "Check the delivery revision"
         ]
       ]
     ]
@@ -53894,6 +54342,38 @@
     ]
   },
   {
+    "id": "INT-A9-CONN",
+    "archetype": "permissions",
+    "title": [
+      "标注项目与媒体授权",
+      "Labeling project and media access"
+    ],
+    "sections": [
+      [
+        "空间管理员核对标注平台连接的租户、项目和运行流。可查看连接不代表可向外部项目写入。",
+        "Workspace administrators check the tenant, project and workflow. Viewing a connection does not confer project write access."
+      ],
+      [
+        "【操作速查】向 A9 交接须具备数据导出、运行及目标项目写权限。只授权模板所需机位，媒体可用期覆盖作业窗口。禁止外发时停止。",
+        "Quick ref: An A9 handoff requires export, run and destination write access. Grant only required views for the full job window. Stop when outbound access is blocked."
+      ],
+      [
+        "若媒体过期，先核对已入池记录和授权，恢复可播放性后再分配。",
+        "If media expires, reconcile pooled records and renew access. Assign work only after playback succeeds."
+      ]
+    ],
+    "links": [
+      [
+        "EXP-A9-PUSH",
+        "opens",
+        [
+          "检查推送范围",
+          "Check the handoff scope"
+        ]
+      ]
+    ]
+  },
+  {
     "id": "SHL-NAV-06",
     "archetype": "entry",
     "title": [
@@ -55950,6 +56430,142 @@
     ]
   },
   {
+    "id": "EXP-A9-PUSH",
+    "archetype": "entry",
+    "title": [
+      "推送至 A9 精标",
+      "Send episodes to A9"
+    ],
+    "sections": [
+      [
+        "交付人从草稿勾选可用轨迹，根据目标模板逐列确认视频和指令。只传 CSV，播放时读取已授权媒体。",
+        "Senders select ready draft episodes and map video and instructions to the project template. Only CSV travels with the handoff. Playback reads authorized media."
+      ],
+      [
+        "【操作速查】主列必须是映射的视频地址。默认仅入池；立即分配需运行中的工作流和费用确认，分配后不可撤回。共享分片先生成独立代理。",
+        "Quick ref: Choose a mapped video URL as the primary column. Pool only by default. Immediate assignment requires a running workflow and charge consent and cannot be undone. Isolate shared clips offline first."
+      ],
+      [
+        "未知占位符需手动选择。上传超时先查历史，按双键与流向对账，只补已证实缺失的记录。",
+        "Map unknown placeholders manually. After a timeout check upload history, both keys and workflow routing before filling confirmed gaps."
+      ]
+    ],
+    "links": [
+      [
+        "INT-A9-CONN",
+        "access",
+        [
+          "核验连接权限",
+          "Verify access"
+        ]
+      ],
+      [
+        "EXP-A9-RETURN",
+        "opens",
+        [
+          "追踪验收",
+          "Track acceptance"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "EXP-A9-RETURN",
+    "archetype": "entry",
+    "title": [
+      "验收回流写入新列",
+      "Add accepted results as new columns"
+    ],
+    "sections": [
+      [
+        "有草稿写入和列管理权的成员从交接台账核对批号、记录号和本轮交付件。",
+        "Draft writers with column management rights reconcile the batch, record IDs and delivery revision against the ledger."
+      ],
+      [
+        "【操作速查】验收单和每条记录均须验收通过。逐字匹配交接号与样本号，核齐整单后一次新增分段、指令、成败和评分列。测试集禁止写入。",
+        "Quick ref: Require acceptance for the report and every record. Match handoff and sample IDs as text. Add segments, instructions, outcomes and scores atomically for the complete set. Test rows are locked."
+      ],
+      [
+        "两条只回一条时整单不写，补齐后重验。重复提交相同交付修订不得覆盖已有列。",
+        "One result for two records blocks the whole write. Recheck after the missing result arrives. Replaying a delivery must preserve existing columns."
+      ]
+    ],
+    "links": [
+      [
+        "VWR-EMB-RETURN",
+        "opens",
+        [
+          "核对动作时间",
+          "Check action timing"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "EXP-EMB-FORMAT",
+    "archetype": "field",
+    "title": [
+      "选择训练格式",
+      "Choose a training format"
+    ],
+    "sections": [
+      [
+        "训练工程师从同一轨迹范围比较三种交付结构，仅可选择输入支持的格式。",
+        "Training engineers compare layouts for the same episodes. Available formats depend on the input capabilities."
+      ],
+      [
+        "【操作速查】默认 LeRobot v3.0 在导出时拼共享分片。HDF5 需要速度和仿真声明，变长轨迹使用掩码。RLDS 需要末观测，末步动作和奖励无效。",
+        "Quick ref: LeRobot v3.0 assembles shared shards on export. HDF5 requires velocity and a simulation flag; mask variable lengths. RLDS needs a final observation with invalid final action and reward."
+      ],
+      [
+        "270 个动作对应 271 个观测步。缺末观测时请改用其他格式或补齐录制。",
+        "270 actions require 271 observation steps. Supply the last observation or choose another format."
+      ]
+    ],
+    "links": [
+      [
+        "EXP-EMB-PREVIEW",
+        "opens",
+        [
+          "核对文件结构",
+          "Review the layout"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "EXP-EMB-PREVIEW",
+    "archetype": "metric",
+    "title": [
+      "核对快照和交付清单",
+      "Verify the snapshot and manifest"
+    ],
+    "sections": [
+      [
+        "导出者核对发布版本、轨迹数、帧数、标注修订、目录与预估大小。草稿只提供训练预览。",
+        "Exporters review release, episode count, frames, label revision, paths and estimated size. Draft training plans are preview only."
+      ],
+      [
+        "【操作速查】发布后按快照下载结构清单。保留同源组，排除测试数据。选定的精标修订须覆盖全部轨迹，缺失时不得用预标替代。",
+        "Quick ref: Download a structure manifest from a release. Keep related recordings together and exclude test data. Selected accepted labels must cover every episode; never substitute predictions."
+      ],
+      [
+        "两条共 630 帧，切换格式保留同一修订。清单说明字段和目录，不含媒体凭据或训练二进制文件。",
+        "For 630 frames across two episodes, switching format keeps the same revision. The manifest describes fields and paths without credentials or training binaries."
+      ]
+    ],
+    "links": [
+      [
+        "EXP-EMB-FORMAT",
+        "context",
+        [
+          "比较格式要求",
+          "Compare format requirements"
+        ]
+      ]
+    ]
+  },
+  {
     "id": "JOB-PAGE-01",
     "archetype": "workflow",
     "title": [
@@ -56825,6 +57441,38 @@
         [
           "与抽屉内的幂等重试/取消操作并列于底栏。",
           "Sits alongside retry and cancel actions in the job detail drawer footer."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "JOB-EMB-RUN",
+    "archetype": "metric",
+    "title": [
+      "轨迹作业与诊断",
+      "Episode jobs and diagnostics"
+    ],
+    "sections": [
+      [
+        "运行者在任务详情跟踪校验、清洗、转码和封装。成功数只计已提交结果。",
+        "Operators follow validation, cleaning, transcoding and packaging in job details. Only committed results count as successes."
+      ],
+      [
+        "【操作速查】按轨迹查看诊断并下载逐行记录。取消保留已提交项；仅可恢复的执行失败允许重试，草稿修订变化后须重新选取范围。",
+        "Quick ref: Inspect individual diagnostics or download line-delimited records. Cancellation preserves commits. Retry recoverable execution failures only. Select the scope again if the draft changes."
+      ],
+      [
+        "两条完成、一条隔离属于部分失败。质量超限需修正源数据，重试不会代替修复。",
+        "Two completions and one rejection mean partial failure. Correct the source before addressing a quality rejection."
+      ]
+    ],
+    "links": [
+      [
+        "BRW-EMB-STATUS",
+        "opens",
+        [
+          "筛出隔离项",
+          "Filter rejected rows"
         ]
       ]
     ]
@@ -60994,6 +61642,380 @@
       [
         "前置校验与异常处理",
         "Validation & Error Handling"
+      ]
+    ]
+  },
+  {
+    "id": "SET-EDITION-01",
+    "archetype": "entry",
+    "title": [
+      "开源社区版与企业版",
+      "Community and Enterprise editions"
+    ],
+    "sections": [
+      [
+        "演示者在同一数据集核对版本能力。默认企业云版，企业私有化使用隔离环境，开源社区版使用标准环境。",
+        "Compare editions on one dataset. Enterprise Cloud is the default. On-Prem uses an isolated environment and Community uses the standard environment."
+      ],
+      [
+        "【操作速查】在顶栏选择版本，刷新后沿用。切入私有化自动使用企业版；从私有化选择 OSS 则回到标准环境。功能范围独立保留。",
+        "Quick ref: Select an edition in the top bar. It persists across reloads. On-Prem selects Enterprise; selecting OSS leaves On-Prem. Feature scope is independent."
+      ],
+      [
+        "单仓按功能与增强操作分别授权。清单中 28 项社区能力也可在企业版使用，另有 9 项企业专属。切换不改变成员角色，不能解除禁导。",
+        "The shared codebase checks features and enhancements separately. Enterprise includes the 28 community features plus 9 exclusive features. Switching neither changes roles nor lifts export restrictions."
+      ]
+    ],
+    "links": [
+      [
+        "ENT-GATE-01",
+        "context",
+        [
+          "查看企业功能的只读状态",
+          "Review restricted actions"
+        ]
+      ]
+    ],
+    "features": [
+      {
+        "id": "F01",
+        "name": "浏览器分片直传",
+        "englishName": "Multipart browser upload",
+        "phase": 1,
+        "edition": "oss",
+        "route": "importFlow"
+      },
+      {
+        "id": "F02",
+        "name": "Tars CLI / SDK / OpenAPI 批量上传",
+        "englishName": "Batch upload with the CLI, SDK or API",
+        "phase": 1,
+        "edition": "oss",
+        "route": "importFlow?screen=program"
+      },
+      {
+        "id": "F03",
+        "name": "对象存储：登记授权位置，按引用导入",
+        "englishName": "Register an object storage location and import by reference",
+        "phase": 1,
+        "edition": "oss",
+        "enterpriseNote": "多桶授权与权限修订",
+        "enterpriseNoteEn": "Multi-bucket grants and revisions",
+        "route": "importFlow?screen=storage"
+      },
+      {
+        "id": "F04",
+        "name": "多机位视觉与客服多文件配对及标注回流",
+        "englishName": "Multi-camera visual, support file pairing and label import",
+        "phase": 1,
+        "edition": "oss",
+        "route": "importFlow"
+      },
+      {
+        "id": "F06",
+        "name": "SQL 数据库与数仓只读查询导入",
+        "englishName": "Import read-only SQL query results",
+        "phase": 1,
+        "edition": "enterprise",
+        "route": "importFlow?screen=datalake"
+      },
+      {
+        "id": "F07",
+        "name": "行业专用格式直选接入（DICOM/NIfTI/LeRobot/MCAP/nuScenes/OpenLABEL）",
+        "englishName": "Explicit industry format intake (DICOM, NIfTI, LeRobot, MCAP, nuScenes, OpenLABEL)",
+        "phase": 2,
+        "edition": "oss",
+        "enterpriseNote": "具身清洗、转码与 A9 回流",
+        "enterpriseNoteEn": "Episode cleanup, transcoding and A9 returns",
+        "route": "importFlow?dataset=ds_embodied_episodes"
+      },
+      {
+        "id": "F08",
+        "name": "读取 MCAP / ROS2 数据流，按存储变更增量同步",
+        "englishName": "Read MCAP / ROS2 streams and synchronize storage changes",
+        "phase": 2,
+        "edition": "enterprise",
+        "route": "importFlow"
+      },
+      {
+        "id": "F09",
+        "name": "数据集目录、场景导览与数据集卡",
+        "englishName": "Dataset catalog, industry guides and dataset cards",
+        "phase": 1,
+        "edition": "oss",
+        "route": "catalog"
+      },
+      {
+        "id": "F10",
+        "name": "子集独立 Schema 管理",
+        "englishName": "Subset schema management",
+        "phase": 1,
+        "edition": "oss",
+        "route": "overview?panel=editSubset"
+      },
+      {
+        "id": "F11",
+        "name": "标准 train / val / test 比例切分与防泄漏分组",
+        "englishName": "Standard train / val / test ratio splitting and anti-leakage grouping",
+        "phase": 1,
+        "edition": "oss",
+        "route": "allocation?dataset=ds_road_202611&version=V1.1&subset=day&split=all"
+      },
+      {
+        "id": "F12",
+        "name": "不可变发布版本与版本 Diff",
+        "englishName": "Immutable releases and version comparisons",
+        "phase": 1,
+        "edition": "oss",
+        "route": "overview?panel=versionDiff"
+      },
+      {
+        "id": "F13",
+        "name": "空间成员权限、受控分享与回收站",
+        "englishName": "Workspace permissions, controlled sharing and recycle bin",
+        "phase": 1,
+        "edition": "enterprise",
+        "route": "overview?panel=share"
+      },
+      {
+        "id": "F14",
+        "name": "多场景受控导出（CVAT / Label Studio / DPO 偏好对 / LJSpeech / MOT 轨迹）",
+        "englishName": "Controlled exports (CVAT, Label Studio, DPO preference pairs, LJSpeech, MOT video tracks)",
+        "phase": 1,
+        "edition": "oss",
+        "enterpriseNote": "HDF5 / RLDS 生产打包、禁导策略与 A9 推送",
+        "enterpriseNoteEn": "HDF5 / RLDS packaging, export policies and A9 delivery",
+        "route": "export"
+      },
+      {
+        "id": "F15",
+        "name": "合规操作审计日志（5 列精简）与 CSV / JSONL 导出",
+        "englishName": "5-column compliance audit log and CSV / JSONL export",
+        "phase": 1,
+        "edition": "enterprise",
+        "route": "settings?tab=audit"
+      },
+      {
+        "id": "F16",
+        "name": "自适应表格、画廊与派生列",
+        "englishName": "Adaptive table, gallery and derived columns",
+        "phase": 1,
+        "edition": "oss",
+        "route": "browse"
+      },
+      {
+        "id": "F17",
+        "name": "组合筛选、排序、随机抽样与已保存视图",
+        "englishName": "Filter, sort, sample and saved views",
+        "phase": 1,
+        "edition": "oss",
+        "route": "browse?panel=filter"
+      },
+      {
+        "id": "F18",
+        "name": "模态自适应样本查看器（2D 视觉 / 多候选偏好对比 / 语音波形与单句 TTS / 原生视频双轨跟踪）",
+        "englishName": "Modality-adaptive sample viewer (2D Vision, Preference Ranking, Audio/Single-Utterance TTS, Native Video Dual-Track)",
+        "phase": 1,
+        "edition": "oss",
+        "route": "browse?dataset=ds_road_202611&subset=day&panel=detail&sample=road_000001"
+      },
+      {
+        "id": "F19",
+        "name": "自选规则数据质量检测与文本 PII 脱敏",
+        "englishName": "Quality checks and text PII redaction",
+        "phase": 1,
+        "edition": "oss",
+        "enterpriseNote": "文本 PII 自动脱敏",
+        "enterpriseNoteEn": "Automatic text PII redaction",
+        "route": "e_analysis?section=quality"
+      },
+      {
+        "id": "F20",
+        "name": "医学影像三视图、具身动作片段、连续帧点云追踪（链接仅示例具身动作片段）",
+        "englishName": "Medical MPR, episode segments and point-cloud tracking (link demonstrates episode segments only)",
+        "phase": 3,
+        "edition": "oss",
+        "enterpriseNote": "WSI 动态瓦片与 PHI 合规核验",
+        "enterpriseNoteEn": "WSI tiling and PHI verification",
+        "route": "browse?dataset=ds_embodied_episodes&subset=episodes&panel=detail&sample=episodes_0001"
+      },
+      {
+        "id": "F21",
+        "name": "精确哈希与图像/文本近似去重",
+        "englishName": "Exact hash and visual/text near-duplicate detection",
+        "phase": 1,
+        "edition": "oss",
+        "route": "e_analysis?section=duplicate"
+      },
+      {
+        "id": "F22",
+        "name": "Embedding 向量索引与二维投影",
+        "englishName": "Embedding indexes and 2D projections",
+        "phase": 1,
+        "edition": "oss",
+        "route": "material"
+      },
+      {
+        "id": "F23",
+        "name": "跨模态语义检索与找相似",
+        "englishName": "Cross-modal semantic search and similarity",
+        "phase": 1,
+        "edition": "oss",
+        "route": "browse"
+      },
+      {
+        "id": "F24",
+        "name": "二维语义画布与框选复核",
+        "englishName": "Embedded 2D semantic canvas and box-select review in Browse",
+        "phase": 1,
+        "edition": "oss",
+        "route": "e_canvas"
+      },
+      {
+        "id": "F25",
+        "name": "本体版本与子集默认绑定",
+        "englishName": "Bind a subset to an ontology version",
+        "phase": 1,
+        "edition": "oss",
+        "route": "ontology"
+      },
+      {
+        "id": "F26",
+        "name": "模型广场、已接入服务管理与单条试用 Playground（含偏好裁判与 SAM 2.1 Video 跟踪）",
+        "englishName": "Model Hub, connected endpoints management and single-sample Playground (incl. Preference Judge & SAM 2.1 Video)",
+        "phase": 1,
+        "edition": "oss",
+        "route": "studio"
+      },
+      {
+        "id": "F27",
+        "name": "外部 API Key（BYOK）与内网私有推理端点接入",
+        "englishName": "External BYOK API keys and private intranet inference endpoints",
+        "phase": 1,
+        "edition": "oss",
+        "route": "studio"
+      },
+      {
+        "id": "F28",
+        "name": "批量预标注与并发配置（含单句 TTS 回译质检与视频片段/跨帧跟踪）",
+        "englishName": "Batch pre-labeling with concurrency (incl. single-utterance TTS QC & video temporal/tracking)",
+        "phase": 1,
+        "edition": "oss",
+        "enterpriseNote": "多机调度",
+        "enterpriseNoteEn": "Distributed scheduling",
+        "route": "preannotations"
+      },
+      {
+        "id": "F29",
+        "name": "LLM 裁判打分 / 多候选偏好裁判（正反序防偏置校验）",
+        "englishName": "LLM Judge & Multi-Candidate Preference Ranking (swap-order bias guard)",
+        "phase": 1,
+        "edition": "oss",
+        "route": "preannotations?dataset=ds_cs_202610"
+      },
+      {
+        "id": "F30",
+        "name": "标注统计与属性下钻",
+        "englishName": "Annotation statistics and attribute breakdowns",
+        "phase": 1,
+        "edition": "oss",
+        "route": "e_annotations?dataset=ds_road_202611&subset=day"
+      },
+      {
+        "id": "F31",
+        "name": "工作空间级全局任务监控与数据集筛选",
+        "englishName": "Workspace-wide job monitoring with dataset filter",
+        "phase": 1,
+        "edition": "enterprise",
+        "route": "jobs"
+      },
+      {
+        "id": "F32",
+        "name": "定量评估（2D 检测 / 偏好裁判 / ASR·单句 TTS / 跨帧跟踪 MOTA·IDF1）与错题下钻",
+        "englishName": "Quantitative evaluation (2D detection, preference judge, ASR/TTS, video tracking MOTA/IDF1) and drill-down",
+        "phase": 1,
+        "edition": "oss",
+        "route": "e_eval?dataset=ds_road_202611"
+      },
+      {
+        "id": "F33",
+        "name": "数据浏览预测难例（低置信度 / 多模型预测分歧）",
+        "englishName": "Unlabeled hard-case filter in Browse (low confidence / multi-model disagreement)",
+        "phase": 1,
+        "edition": "oss",
+        "route": "browse?dataset=ds_road_202611"
+      },
+      {
+        "id": "F34",
+        "name": "子集合并与子集复制",
+        "englishName": "Subset merge and subset copy",
+        "phase": 3,
+        "edition": "enterprise",
+        "route": "overview"
+      },
+      {
+        "id": "F35",
+        "name": "对象存储桶授权连通性配置（S3/GCS/OSS/MinIO）与空间只读用量",
+        "englishName": "Object storage bucket authorization (S3/GCS/OSS/MinIO) and read-only usage",
+        "phase": 1,
+        "edition": "enterprise",
+        "route": "integrations?screen=datasources&group=object"
+      },
+      {
+        "id": "F36",
+        "name": "数据不出域公网熔断与内网隔离",
+        "englishName": "Data residency circuit-breaker and network isolation",
+        "phase": 1,
+        "edition": "enterprise",
+        "route": "settings?tab=general"
+      },
+      {
+        "id": "F41",
+        "name": "空间用量配额（BYOK）、角色权限与只读 License 状态",
+        "englishName": "Workspace usage & quotas (BYOK), role RBAC and read-only license status",
+        "phase": 1,
+        "edition": "enterprise",
+        "route": "settings?tab=billing"
+      },
+      {
+        "id": "F51",
+        "name": "外部训练：导出清单，在自有集群训练后回传预测并评估",
+        "englishName": "Export a training manifest, train on your cluster and return predictions for evaluation",
+        "phase": 1,
+        "edition": "oss",
+        "route": "e_eval?dataset=ds_road_202611"
+      }
+    ]
+  },
+  {
+    "id": "ENT-GATE-01",
+    "archetype": "permissions",
+    "title": [
+      "企业功能的只读提示",
+      "Enterprise access notices"
+    ],
+    "sections": [
+      [
+        "社区版用户仍可定位带 Enterprise 标记的入口。提示说明受限操作和可用的基础路径。",
+        "Community users can find entries marked Enterprise. The notice identifies the restricted operation and available alternatives."
+      ],
+      [
+        "【操作速查】可查看说明，不能提交企业任务。单桶引用、基础质检与 LeRobot 导出可用；机台同步、清洗转码、A9 交接及 HDF5 / RLDS 生产打包需企业版。",
+        "Quick ref: Read the notice without submitting a job. Single-bucket import, basic checks and LeRobot remain available. Edge sync, transcoding, A9 and HDF5 / RLDS production packages require Enterprise."
+      ],
+      [
+        "切回企业版后仍按工作空间角色、数据集授权和版本状态检查。只读成员不能修改权限，历史禁导策略始终有效。",
+        "Enterprise still checks workspace role, dataset grants and version state. Viewers cannot edit grants. Existing export restrictions remain effective."
+      ]
+    ],
+    "links": [
+      [
+        "SET-EDITION-01",
+        "context",
+        [
+          "版本与部署的关系",
+          "Edition and deployment"
+        ]
       ]
     ]
   },

@@ -4,6 +4,7 @@
     "name": "浏览器分片直传",
     "englishName": "Multipart browser upload",
     "phase": 1,
+    "edition": "oss",
     "route": "importFlow"
   },
   {
@@ -11,6 +12,7 @@
     "name": "Tars CLI / SDK / OpenAPI 批量上传",
     "englishName": "Batch upload with the CLI, SDK or API",
     "phase": 1,
+    "edition": "oss",
     "route": "importFlow?screen=program"
   },
   {
@@ -18,6 +20,9 @@
     "name": "对象存储：登记授权位置，按引用导入",
     "englishName": "Register an object storage location and import by reference",
     "phase": 1,
+    "edition": "oss",
+    "enterpriseNote": "多桶授权与权限修订",
+    "enterpriseNoteEn": "Multi-bucket grants and revisions",
     "route": "importFlow?screen=storage"
   },
   {
@@ -25,6 +30,7 @@
     "name": "多机位视觉与客服多文件配对及标注回流",
     "englishName": "Multi-camera visual, support file pairing and label import",
     "phase": 1,
+    "edition": "oss",
     "route": "importFlow"
   },
   {
@@ -32,6 +38,7 @@
     "name": "SQL 数据库与数仓只读查询导入",
     "englishName": "Import read-only SQL query results",
     "phase": 1,
+    "edition": "enterprise",
     "route": "importFlow?screen=datalake"
   },
   {
@@ -39,6 +46,9 @@
     "name": "行业专用格式直选接入（DICOM/NIfTI/LeRobot/MCAP/nuScenes/OpenLABEL）",
     "englishName": "Explicit industry format intake (DICOM, NIfTI, LeRobot, MCAP, nuScenes, OpenLABEL)",
     "phase": 2,
+    "edition": "oss",
+    "enterpriseNote": "具身清洗、转码与 A9 回流",
+    "enterpriseNoteEn": "Episode cleanup, transcoding and A9 returns",
     "route": "importFlow?dataset=ds_embodied_episodes"
   },
   {
@@ -46,6 +56,7 @@
     "name": "读取 MCAP / ROS2 数据流，按存储变更增量同步",
     "englishName": "Read MCAP / ROS2 streams and synchronize storage changes",
     "phase": 2,
+    "edition": "enterprise",
     "route": "importFlow"
   },
   {
@@ -53,6 +64,7 @@
     "name": "数据集目录、场景导览与数据集卡",
     "englishName": "Dataset catalog, industry guides and dataset cards",
     "phase": 1,
+    "edition": "oss",
     "route": "catalog"
   },
   {
@@ -60,6 +72,7 @@
     "name": "子集独立 Schema 管理",
     "englishName": "Subset schema management",
     "phase": 1,
+    "edition": "oss",
     "route": "overview?panel=editSubset"
   },
   {
@@ -67,6 +80,7 @@
     "name": "标准 train / val / test 比例切分与防泄漏分组",
     "englishName": "Standard train / val / test ratio splitting and anti-leakage grouping",
     "phase": 1,
+    "edition": "oss",
     "route": "allocation?dataset=ds_road_202611&version=V1.1&subset=day&split=all"
   },
   {
@@ -74,6 +88,7 @@
     "name": "不可变发布版本与版本 Diff",
     "englishName": "Immutable releases and version comparisons",
     "phase": 1,
+    "edition": "oss",
     "route": "overview?panel=versionDiff"
   },
   {
@@ -81,6 +96,7 @@
     "name": "空间成员权限、受控分享与回收站",
     "englishName": "Workspace permissions, controlled sharing and recycle bin",
     "phase": 1,
+    "edition": "enterprise",
     "route": "overview?panel=share"
   },
   {
@@ -88,6 +104,9 @@
     "name": "多场景受控导出（CVAT / Label Studio / DPO 偏好对 / LJSpeech / MOT 轨迹）",
     "englishName": "Controlled exports (CVAT, Label Studio, DPO preference pairs, LJSpeech, MOT video tracks)",
     "phase": 1,
+    "edition": "oss",
+    "enterpriseNote": "HDF5 / RLDS 生产打包、禁导策略与 A9 推送",
+    "enterpriseNoteEn": "HDF5 / RLDS packaging, export policies and A9 delivery",
     "route": "export"
   },
   {
@@ -95,6 +114,7 @@
     "name": "合规操作审计日志（5 列精简）与 CSV / JSONL 导出",
     "englishName": "5-column compliance audit log and CSV / JSONL export",
     "phase": 1,
+    "edition": "enterprise",
     "route": "settings?tab=audit"
   },
   {
@@ -102,6 +122,7 @@
     "name": "自适应表格、画廊与派生列",
     "englishName": "Adaptive table, gallery and derived columns",
     "phase": 1,
+    "edition": "oss",
     "route": "browse"
   },
   {
@@ -109,6 +130,7 @@
     "name": "组合筛选、排序、随机抽样与已保存视图",
     "englishName": "Filter, sort, sample and saved views",
     "phase": 1,
+    "edition": "oss",
     "route": "browse?panel=filter"
   },
   {
@@ -116,6 +138,7 @@
     "name": "模态自适应样本查看器（2D 视觉 / 多候选偏好对比 / 语音波形与单句 TTS / 原生视频双轨跟踪）",
     "englishName": "Modality-adaptive sample viewer (2D Vision, Preference Ranking, Audio/Single-Utterance TTS, Native Video Dual-Track)",
     "phase": 1,
+    "edition": "oss",
     "route": "browse?dataset=ds_road_202611&subset=day&panel=detail&sample=road_000001"
   },
   {
@@ -123,6 +146,9 @@
     "name": "自选规则数据质量检测与文本 PII 脱敏",
     "englishName": "Quality checks and text PII redaction",
     "phase": 1,
+    "edition": "oss",
+    "enterpriseNote": "文本 PII 自动脱敏",
+    "enterpriseNoteEn": "Automatic text PII redaction",
     "route": "e_analysis?section=quality"
   },
   {
@@ -130,6 +156,9 @@
     "name": "医学影像三视图、具身动作片段、连续帧点云追踪（链接仅示例具身动作片段）",
     "englishName": "Medical MPR, episode segments and point-cloud tracking (link demonstrates episode segments only)",
     "phase": 3,
+    "edition": "oss",
+    "enterpriseNote": "WSI 动态瓦片与 PHI 合规核验",
+    "enterpriseNoteEn": "WSI tiling and PHI verification",
     "route": "browse?dataset=ds_embodied_episodes&subset=episodes&panel=detail&sample=episodes_0001"
   },
   {
@@ -137,6 +166,7 @@
     "name": "精确哈希与图像/文本近似去重",
     "englishName": "Exact hash and visual/text near-duplicate detection",
     "phase": 1,
+    "edition": "oss",
     "route": "e_analysis?section=duplicate"
   },
   {
@@ -144,6 +174,7 @@
     "name": "Embedding 向量索引与二维投影",
     "englishName": "Embedding indexes and 2D projections",
     "phase": 1,
+    "edition": "oss",
     "route": "material"
   },
   {
@@ -151,6 +182,7 @@
     "name": "跨模态语义检索与找相似",
     "englishName": "Cross-modal semantic search and similarity",
     "phase": 1,
+    "edition": "oss",
     "route": "browse"
   },
   {
@@ -158,6 +190,7 @@
     "name": "二维语义画布与框选复核",
     "englishName": "Embedded 2D semantic canvas and box-select review in Browse",
     "phase": 1,
+    "edition": "oss",
     "route": "e_canvas"
   },
   {
@@ -165,6 +198,7 @@
     "name": "本体版本与子集默认绑定",
     "englishName": "Bind a subset to an ontology version",
     "phase": 1,
+    "edition": "oss",
     "route": "ontology"
   },
   {
@@ -172,6 +206,7 @@
     "name": "模型广场、已接入服务管理与单条试用 Playground（含偏好裁判与 SAM 2.1 Video 跟踪）",
     "englishName": "Model Hub, connected endpoints management and single-sample Playground (incl. Preference Judge & SAM 2.1 Video)",
     "phase": 1,
+    "edition": "oss",
     "route": "studio"
   },
   {
@@ -179,6 +214,7 @@
     "name": "外部 API Key（BYOK）与内网私有推理端点接入",
     "englishName": "External BYOK API keys and private intranet inference endpoints",
     "phase": 1,
+    "edition": "oss",
     "route": "studio"
   },
   {
@@ -186,6 +222,9 @@
     "name": "批量预标注与并发配置（含单句 TTS 回译质检与视频片段/跨帧跟踪）",
     "englishName": "Batch pre-labeling with concurrency (incl. single-utterance TTS QC & video temporal/tracking)",
     "phase": 1,
+    "edition": "oss",
+    "enterpriseNote": "多机调度",
+    "enterpriseNoteEn": "Distributed scheduling",
     "route": "preannotations"
   },
   {
@@ -193,6 +232,7 @@
     "name": "LLM 裁判打分 / 多候选偏好裁判（正反序防偏置校验）",
     "englishName": "LLM Judge & Multi-Candidate Preference Ranking (swap-order bias guard)",
     "phase": 1,
+    "edition": "oss",
     "route": "preannotations?dataset=ds_cs_202610"
   },
   {
@@ -200,6 +240,7 @@
     "name": "标注统计与属性下钻",
     "englishName": "Annotation statistics and attribute breakdowns",
     "phase": 1,
+    "edition": "oss",
     "route": "e_annotations?dataset=ds_road_202611&subset=day"
   },
   {
@@ -207,6 +248,7 @@
     "name": "工作空间级全局任务监控与数据集筛选",
     "englishName": "Workspace-wide job monitoring with dataset filter",
     "phase": 1,
+    "edition": "enterprise",
     "route": "jobs"
   },
   {
@@ -214,6 +256,7 @@
     "name": "定量评估（2D 检测 / 偏好裁判 / ASR·单句 TTS / 跨帧跟踪 MOTA·IDF1）与错题下钻",
     "englishName": "Quantitative evaluation (2D detection, preference judge, ASR/TTS, video tracking MOTA/IDF1) and drill-down",
     "phase": 1,
+    "edition": "oss",
     "route": "e_eval?dataset=ds_road_202611"
   },
   {
@@ -221,6 +264,7 @@
     "name": "数据浏览预测难例（低置信度 / 多模型预测分歧）",
     "englishName": "Unlabeled hard-case filter in Browse (low confidence / multi-model disagreement)",
     "phase": 1,
+    "edition": "oss",
     "route": "browse?dataset=ds_road_202611"
   },
   {
@@ -228,6 +272,7 @@
     "name": "子集合并与子集复制",
     "englishName": "Subset merge and subset copy",
     "phase": 3,
+    "edition": "enterprise",
     "route": "overview"
   },
   {
@@ -235,6 +280,7 @@
     "name": "对象存储桶授权连通性配置（S3/GCS/OSS/MinIO）与空间只读用量",
     "englishName": "Object storage bucket authorization (S3/GCS/OSS/MinIO) and read-only usage",
     "phase": 1,
+    "edition": "enterprise",
     "route": "integrations?screen=datasources&group=object"
   },
   {
@@ -242,6 +288,7 @@
     "name": "数据不出域公网熔断与内网隔离",
     "englishName": "Data residency circuit-breaker and network isolation",
     "phase": 1,
+    "edition": "enterprise",
     "route": "settings?tab=general"
   },
   {
@@ -249,6 +296,7 @@
     "name": "空间用量配额（BYOK）、角色权限与只读 License 状态",
     "englishName": "Workspace usage & quotas (BYOK), role RBAC and read-only license status",
     "phase": 1,
+    "edition": "enterprise",
     "route": "settings?tab=billing"
   },
   {
@@ -256,6 +304,7 @@
     "name": "外部训练：导出清单，在自有集群训练后回传预测并评估",
     "englishName": "Export a training manifest, train on your cluster and return predictions for evaluation",
     "phase": 1,
+    "edition": "oss",
     "route": "e_eval?dataset=ds_road_202611"
   }
 ]

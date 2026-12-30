@@ -1,8 +1,8 @@
 # Tars 产品研发需求审阅稿
 
-本稿收录 1501 条逐点手写的需求，按平台 7 大一级导航模块分组。编号用于定位同一条中英文规格。
+本稿收录 1523 条逐点手写的需求，按平台 7 大一级导航模块分组。编号用于定位同一条中英文规格。
 
-## 数据集管理（1057）
+## 数据集管理（1071）
 
 ### SHL-NAV-01 · 进入数据集管理目录 / Open the Dataset Catalog
 
@@ -19817,6 +19817,190 @@ Preserve order and masking policy across both states.
 **关联需求 / Related requirements**
 
 
+### VWR-ASR-PRED · 当前预测层 / Current prediction layer
+
+表单配置 / Form field
+
+
+质检员在样本详情核对模型来源，避免把两个运行的转写和分数放在一起。
+
+Check the model source before comparing transcripts and scores from different runs.
+
+
+【操作速查】显示 predLayer 列名，未指定时用 pred_paraformer_vad。从评估报告下钻沿用该运行的预测列；切换来源后重新打开样本。此处只读。
+
+Quick ref: Show predLayer, defaulting to pred_paraformer_vad. Drill-down uses the report run’s prediction column. Reopen the sample after changing the source. The label is read-only.
+
+
+缺少预测段时按空列表展示，置信度覆盖为 0/0，最低分为 —。不借用其他运行的预测或分数。
+
+With no segments, show 0/0 confidence coverage and — for the minimum. Never reuse predictions or scores from another run.
+
+**关联需求 / Related requirements**
+
+- BRW-ASR-07 · 最低预测分段置信度 / Lowest predicted segment confidence [口径联动 / Related behavior]：查看分段置信度 / Inspect segment confidence
+
+### VWR-ASR-WER · 单条录音的词错误率 WER / Word error rate for this recording
+
+指标与展示 / Metric
+
+
+听到漏词时，先核对这条录音的参考转写与当前预测层。wer_pct 是单条百分比，不是整批平均值。
+
+Compare the reference transcript and active prediction for this recording. The wer_pct percentage is not a batch average.
+
+
+【操作速查】分别拼接参考段和预测段，按空白切词。WER =（替换词数 + 删除词数 + 插入词数）÷ 参考词数 × 100%。例如参考 10 词、漏 1 词，显示 10%。
+
+Quick ref: Join each side’s segments and split on whitespace. WER = (substitutions + deletions + insertions) / reference words × 100%. One deletion in ten words gives 10%.
+
+
+参考词数为 0、指标缺失或含不支持的非拉丁文字时显示 —。无词界中文优先看 CER。插入较多时 WER 可超过 100%。单句仅在原文与 pred_transcript 均有值且可分词时显示 WER。
+
+Show — for zero reference words, a missing score or unsupported non-Latin letters. Use CER for unsegmented Chinese. Many insertions can push WER above 100%. Utterance WER appears only if both the source and pred_transcript exist and can be tokenized.
+
+**关联需求 / Related requirements**
+
+- EVL-WORD-01 · 语音转写词错误率（WER）与端到端 ASR 口径 / Speech Word Error Rate (WER) & ASR chain contract [口径联动 / Related behavior]：核对批量评估的词数分母 / Check the evaluation denominator
+
+### VWR-ASR-CER · 单条录音的字符错误率 CER / Character error rate for this recording
+
+指标与展示 / Metric
+
+
+中文等没有空格分词的转写优先核对 cer_pct。查看器用当前录音的参考文本作分母。
+
+Use cer_pct for transcripts without word separators, such as Chinese. The denominator comes from this recording alone.
+
+
+【操作速查】拼接两侧文本，转小写并只保留字母和数字。CER =（字符替换、删除和插入次数之和）÷ 参考字符数 × 100%。
+
+Quick ref: Join each transcript, lowercase it and retain only letters and numbers. CER is character substitutions, deletions and insertions divided by reference characters, as a percentage.
+
+
+参考字符数为 0 或无有效值时显示 —。单句回译用原文与 pred_transcript，任一为空时隐藏单句指标。批量报告需另核对标点与大小写规则。
+
+Show — when the reference count is zero or the value is unavailable. Single-utterance checks compare the source with pred_transcript and hide metrics when either is empty. Check punctuation and case rules separately in reports.
+
+**关联需求 / Related requirements**
+
+- EVL-CHAR-01 · 语音转写字符错误率（CER） / Speech Character Error Rate (CER) [口径联动 / Related behavior]：对照评估字符归一化规则 / Compare evaluation normalization
+
+### VWR-ASR-DER · 单条录音的说话人分离错误率 DER / Diarization error rate for this recording
+
+指标与展示 / Metric
+
+
+两人同时说话时，der_pct 衡量说话人归属错误，参考时长按活跃说话人分别累计。
+
+During overlap, der_pct measures attribution errors and counts reference time separately for each active speaker.
+
+
+【操作速查】合并参考与预测所有起止边界，逐段按固定说话人 ID 计算漏报、多报与错配秒数。错误说话人秒数之和除以参考说话人秒数，显示百分比。
+
+Quick ref: Merge reference and predicted boundaries. Count missed, extra and confused speaker-seconds per interval using fixed speaker IDs. Divide by reference speaker-seconds and show a percentage.
+
+
+两人重叠 1 秒贡献 2 个参考说话人秒。无参考说话人、参考时长为零或分段缺少身份时显示 —，不以声道推断身份。
+
+One second of two-speaker overlap contributes two reference speaker-seconds. Show — for absent speakers, zero reference duration or missing identities. Channels do not imply identity.
+
+**关联需求 / Related requirements**
+
+- EVL-DER-01 · 说话人分离错误率（DER）与声学切片下钻 / Diarization Error Rate (DER) & acoustic slice drill-down [口径联动 / Related behavior]：核对说话人秒数 / Review speaker-seconds
+
+### VWR-TTS-MODE · 单句原文核对模式 / Single-utterance verification
+
+表单配置 / Form field
+
+
+审核人对照一句合成语音和原文，无需按多人会话拆段。
+
+Review a synthesized utterance against its source without splitting it into turns.
+
+
+【操作速查】singleUtterance 为真，或没有参考分段但有原文时，显示“单句原文核对”。原文依次取 text、transcript_text，显式单句还可取 transcript。
+
+Quick ref: Show single-utterance mode when singleUtterance is true or reference segments are absent and source text exists. Read text, then transcript_text, then transcript for explicitly flagged utterances.
+
+
+未标记且无原文时用分段视图。单句缺 pred_transcript 时不展示回译差异与错误率。
+
+Without a flag or source text use the segmented view. Missing pred_transcript suppresses back-transcription differences and rates.
+
+**关联需求 / Related requirements**
+
+- VWR-TTS-REVIEW · 单句 TTS 原文/回译对照与就地人工复核 / Single-Utterance TTS Transcript Alignment & Inline Review [口径联动 / Related behavior]：查看单句复核操作 / Review this utterance
+
+### VWR-TTS-SPEAKER · 单句说话人标识 / Utterance speaker ID
+
+表单配置 / Form field
+
+
+用样本附带的音色标识核对同一说话人的多条录音。
+
+Match recordings by the voice identifier supplied with the sample.
+
+
+【操作速查】从当前样本读取 speaker_id，以等宽文本原样展示，保留前导零和大小写。
+
+Quick ref: Read speaker_id from the current sample. Render it verbatim in monospace, preserving leading zeros and case.
+
+
+未提供或为空时隐藏该项，不用文件名、声道号或上条样本补齐。
+
+Hide a missing or empty ID. Never infer one from filenames, channels or prior samples.
+
+**关联需求 / Related requirements**
+
+- VWR-TTS-MODE · 单句原文核对模式 / Single-utterance verification [口径联动 / Related behavior]：确认当前核对模式 / Check the current mode
+
+### VWR-TTS-EMOTION · 单句情感风格 / Utterance emotion
+
+表单配置 / Form field
+
+
+按样本登记的风格试听，核对语气是否符合采集要求。
+
+Listen for the requested tone using the sample’s recorded style.
+
+
+【操作速查】读取 emotion，按当前界面语言显示已知风格名称，未收录的标签保留原文。
+
+Quick ref: Read emotion. Show known style labels in the interface language and preserve unknown labels verbatim.
+
+
+缺失或为空时隐藏，不将未标注解释为中性，也不根据音频自动推断。
+
+Hide empty or missing values. Do not assume a neutral tone or infer a style from audio.
+
+**关联需求 / Related requirements**
+
+- VWR-TTS-REVIEW · 单句 TTS 原文/回译对照与就地人工复核 / Single-Utterance TTS Transcript Alignment & Inline Review [口径联动 / Related behavior]：复核音色和风格 / Review voice and style
+
+### VWR-TTS-MOS · 单句主观听感评分 MOS / Mean opinion score for this utterance
+
+指标与展示 / Metric
+
+
+MOS 用来核对这条语音已有的听感评分，与回译 CER、WER 分开阅读。
+
+Review this utterance’s listening score separately from transcription error rates.
+
+
+【操作速查】读取样本的 mos_score，有限数值固定显示两位小数。例如 4.2 显示 4.20，不附百分号。
+
+Quick ref: Read mos_score. Format finite numbers with two decimal places, so 4.2 appears as 4.20 without a percent sign.
+
+
+缺失、非数值或非有限值时隐藏。不用模型置信度代替，也不在播放时重算。
+
+Hide missing, nonnumeric or nonfinite scores. Do not substitute model confidence or recalculate during playback.
+
+**关联需求 / Related requirements**
+
+- VWR-TTS-REVIEW · 单句 TTS 原文/回译对照与就地人工复核 / Single-Utterance TTS Transcript Alignment & Inline Review [口径联动 / Related behavior]：对照人工复核记录 / Compare the human review
+
 ### PRE-ENVELOPE-01 · 结果信封与尝试键 / CanonicalEnvelope and attempts
 
 核心业务流 / Workflow
@@ -24261,6 +24445,144 @@ Quick ref: Swap A/B reverses baseline vs candidate and flips delta signs and reg
 
 - EVL-AB-COMPARE-01 · 模型评估 A/B 同口径对比与胜负切片分析 / Model Evaluation A/B Comparison & Win/Loss Slice Analysis [口径联动 / Related behavior]：细化 A/B 对比视图内部的交换、覆盖折叠与下钻动作。 / Details swap, coverage disclosure, and drill-down actions in A/B Compare.
 
+### IMP-EMB-FORMAT · 识别录制包与轨迹边界 / Identify recordings and episode boundaries
+
+表单配置 / Form field
+
+
+导入者在具身草稿中选择采集格式。一次录制可跨卷，一个视频文件也可能包含多条轨迹。
+
+Contributors select the recording format in an episode draft. A recording may span volumes and a file may hold several episodes.
+
+
+【操作速查】先验索引再数轨迹。MCAP 按主题与录制分组，HDF5 核对图像、关节和动作，LeRobot 按版本读取逐轨文件或共享分片窗口。缺少解析结果时不提交。
+
+Quick ref: Validate indexes before counting episodes. Group MCAP topics by recording, check HDF5 images, joints and actions, and resolve per-episode files or shared windows by LeRobot version. Require decoded metadata.
+
+
+三个窗口共用一个视频仍应登记三行。起止时间与帧数不符时，更正索引后再试。
+
+Three windows in one video still yield three rows. Correct the index if times and frame counts disagree.
+
+**关联需求 / Related requirements**
+
+- IMP-EMB-PROFILE · 核对机台映射 / Review station mapping [触发目标 / Opens]：核对信号含义 / Check signal meanings
+
+### IMP-EMB-PROFILE · 核对机台映射 / Review station mapping
+
+表单配置 / Form field
+
+
+采集负责人把主相机、腕部相机、状态和动作绑定到本次识别出的键。
+
+The capture lead maps front and wrist views, state and action to the detected keys.
+
+
+【操作速查】空间、机台、前缀和结构指纹唯一匹配时展示修订。首单建议须核实单位、轴序和时钟；管理员可保存为机台模板。改源后重新核对。
+
+Quick ref: A unique workspace, station, prefix and schema match shows the revision. Verify units, joint order and clock on first use. Managers may save a profile. Confirm again when inputs change.
+
+
+主腕不能选同一路。缺关节速度时保留头尾，未声明仿真属性时隐藏依赖它的导出选项。
+
+The two views must differ. Retain idle edges without velocity and hide exports that require an unspecified simulation flag.
+
+**关联需求 / Related requirements**
+
+- IMP-EMB-FORMAT · 识别录制包与轨迹边界 / Identify recordings and episode boundaries [上游数据 / Data source]：识别采集结构 / Inspect recording structure
+
+### IMP-EMB-EDGE · 封口后同步录制包 / Sync sealed recordings
+
+入口动作 / Entry action
+
+
+采集端维护者为固定机台授权一个模板修订，避免把仍在录制的片段当作完整轨迹。
+
+Station operators authorize a fixed profile revision so unfinished clips never enter the dataset as complete episodes.
+
+
+【操作速查】只同步已封口的包。断点续传缺片，逐件验证版本和摘要，最后登记就绪清单。订阅端对重复事件返回原回执。
+
+Quick ref: Sync sealed packages only. Resume missing parts, verify object versions and digests, then register the ready manifest last. Subscribers reuse receipts for duplicate events.
+
+
+同名重传且内容不同需暂停核对；检查录制编号和源摘要后再继续。
+
+Pause when a retransmission changes the content under an existing name. Verify recording identity and digest first.
+
+**关联需求 / Related requirements**
+
+- IMP-EMB-PROFILE · 核对机台映射 / Review station mapping [上游数据 / Data source]：锁定机台修订 / Pin a station revision
+
+### BRW-EMB-CLEAN · 清洗与格式转换 / Clean and convert episodes
+
+入口动作 / Entry action
+
+
+有运行权的草稿管理者可处理已选轨迹，未选时使用当前筛选范围。测试组、已删除和未解析的轨迹不参与。
+
+Draft managers with run access process selected episodes or the filtered scope. Test groups, deleted rows and undecoded recordings are excluded.
+
+
+【操作速查】标准清洗容许 33 ms 同步差，裁去首尾静止段，另存从零开始的单轨视频和时序表。体检只记问题；严格模式要求实测时钟且偏移不超过 16 ms。
+
+Quick ref: Standard cleaning allows 33 ms skew, trims idle edges and saves separate zero-based video and telemetry. Inspection records issues only. Strict mode requires measured clocks within 16 ms.
+
+
+12 秒录制保留第 2 到第 11 秒，不含终点，按每秒 30 帧输出 270 帧。阈值无效时先修正高级参数。
+
+Keeping seconds 2 through 11, excluding the endpoint, gives 270 frames at 30 Hz. Fix invalid thresholds in advanced settings.
+
+**关联需求 / Related requirements**
+
+- JOB-EMB-RUN · 轨迹作业与诊断 / Episode jobs and diagnostics [触发目标 / Opens]：检查作业结果 / Inspect the run
+
+### BRW-EMB-STATUS · 按轨迹质量筛选 / Filter episodes by quality
+
+筛选与视图 / Filter or view
+
+
+数据审核员在浏览表中检查通过、裁切和隔离的原因，空值表示尚无清洗结论。
+
+Reviewers inspect passed, trimmed and rejected episodes in Browse. A blank status means no cleaning verdict yet.
+
+
+【操作速查】可用轨迹包含通过和已裁切两类。按同步偏移可定位超限记录；筛选只改变当前范围，不删除也不修改原件。
+
+Quick ref: Ready episodes include passed and trimmed rows. Filter by clock skew to locate excessive offsets. Filtering changes the visible scope and preserves source recordings.
+
+
+腕部偏移 48 ms 时查诊断中的时间点，修正时钟再发起清洗。
+
+For a 48 ms wrist offset, locate the reported timestamp and correct the clock before starting a new run.
+
+**关联需求 / Related requirements**
+
+- BRW-EMB-CLEAN · 清洗与格式转换 / Clean and convert episodes [上游数据 / Data source]：复核清洗参数 / Review cleaning settings
+
+### VWR-EMB-RETURN · 验收分段与原始时间 / Accepted segments and source time
+
+指标与展示 / Metric
+
+
+查看者按来源区分原始记录、模型预标和 A9 验收层。打开验收件时聚焦对应修订。
+
+Viewers can distinguish original records, predictions and accepted A9 layers. Opening a receipt focuses its revision.
+
+
+【操作速查】选择动作分段同步两路视频和曲线，按回映查看原始时刻。切换图层只改变当前查看内容，不更换真值或训练选择。
+
+Quick ref: Select a segment to synchronize both views and the plot. Use the time map for source time. Changing layers affects the view only, leaving ground truth and training choices intact.
+
+
+裁去开头两秒后，夹住工件从第 60 帧开始，对应轨内 2 秒、原录制 4 秒。没有验收件时仍显示原时间轴。
+
+After a two-second trim, grasp starts at frame 60: second two locally and second four in the recording. Without a return the original timeline remains.
+
+**关联需求 / Related requirements**
+
+- EXP-A9-RETURN · 验收回流写入新列 / Add accepted results as new columns [上游数据 / Data source]：核对验收修订 / Check the delivery revision
+
 ## 本体管理（54）
 
 ### SHL-NAV-02 · 进入本体管理中心 / Open Ontology Management
@@ -27574,7 +27896,7 @@ Quick ref: Use Example fills standard template values into the current form draf
 
 - MDL-CAPS-01 · 模型能力元数据声明与卡片渲染规范 / Model Capability Metadata Declaration & Card Rendering [口径联动 / Related behavior]：补充模型能力元数据声明中的视觉词表与 ASR 细项约束。 / Extends capability metadata declaration with vision vocabulary and ASR details.
 
-## 集成管理（114）
+## 集成管理（115）
 
 ### SHL-NAV-05 · 进入集成管理中心（数据源 / API 访问） / Open Integrations (Data Sources and API Access)
 
@@ -30123,7 +30445,30 @@ Quick ref: Columns show App Name/ID, Dataset Scope (workspace or specific datase
 
 - ACC-APPS · 夜间作业在用谁的身份？ / Whose identity runs the overnight job? [口径联动 / Related behavior]：细化 API 访问应用列表各列定义与弹窗取消行为。 / Details table columns and cancel safety for API Access apps.
 
-## 文件与导出（53）
+### INT-A9-CONN · 标注项目与媒体授权 / Labeling project and media access
+
+角色与权限 / Roles and permissions
+
+
+空间管理员核对标注平台连接的租户、项目和运行流。可查看连接不代表可向外部项目写入。
+
+Workspace administrators check the tenant, project and workflow. Viewing a connection does not confer project write access.
+
+
+【操作速查】向 A9 交接须具备数据导出、运行及目标项目写权限。只授权模板所需机位，媒体可用期覆盖作业窗口。禁止外发时停止。
+
+Quick ref: An A9 handoff requires export, run and destination write access. Grant only required views for the full job window. Stop when outbound access is blocked.
+
+
+若媒体过期，先核对已入池记录和授权，恢复可播放性后再分配。
+
+If media expires, reconcile pooled records and renew access. Assign work only after playback succeeds.
+
+**关联需求 / Related requirements**
+
+- EXP-A9-PUSH · 推送至 A9 精标 / Send episodes to A9 [触发目标 / Opens]：检查推送范围 / Check the handoff scope
+
+## 文件与导出（57）
 
 ### SHL-NAV-06 · 进入文件与导出交付中心 / Open Files & Exports Delivery Center
 
@@ -31310,7 +31655,100 @@ Rejects commits on revision drift or missing rights so unverified returns never 
 
 - HX-RETURN · 外包精标分批回流逐条校验与异常隔离 / Per-Record Validation & Isolation for External Labeling Returns [口径联动 / Related behavior]：外部精标回件验收总规则 / External labeling return acceptance policy
 
-## 任务监控（15）
+### EXP-A9-PUSH · 推送至 A9 精标 / Send episodes to A9
+
+入口动作 / Entry action
+
+
+交付人从草稿勾选可用轨迹，根据目标模板逐列确认视频和指令。只传 CSV，播放时读取已授权媒体。
+
+Senders select ready draft episodes and map video and instructions to the project template. Only CSV travels with the handoff. Playback reads authorized media.
+
+
+【操作速查】主列必须是映射的视频地址。默认仅入池；立即分配需运行中的工作流和费用确认，分配后不可撤回。共享分片先生成独立代理。
+
+Quick ref: Choose a mapped video URL as the primary column. Pool only by default. Immediate assignment requires a running workflow and charge consent and cannot be undone. Isolate shared clips offline first.
+
+
+未知占位符需手动选择。上传超时先查历史，按双键与流向对账，只补已证实缺失的记录。
+
+Map unknown placeholders manually. After a timeout check upload history, both keys and workflow routing before filling confirmed gaps.
+
+**关联需求 / Related requirements**
+
+- INT-A9-CONN · 标注项目与媒体授权 / Labeling project and media access [权限约束 / Access policy]：核验连接权限 / Verify access
+- EXP-A9-RETURN · 验收回流写入新列 / Add accepted results as new columns [触发目标 / Opens]：追踪验收 / Track acceptance
+
+### EXP-A9-RETURN · 验收回流写入新列 / Add accepted results as new columns
+
+入口动作 / Entry action
+
+
+有草稿写入和列管理权的成员从交接台账核对批号、记录号和本轮交付件。
+
+Draft writers with column management rights reconcile the batch, record IDs and delivery revision against the ledger.
+
+
+【操作速查】验收单和每条记录均须验收通过。逐字匹配交接号与样本号，核齐整单后一次新增分段、指令、成败和评分列。测试集禁止写入。
+
+Quick ref: Require acceptance for the report and every record. Match handoff and sample IDs as text. Add segments, instructions, outcomes and scores atomically for the complete set. Test rows are locked.
+
+
+两条只回一条时整单不写，补齐后重验。重复提交相同交付修订不得覆盖已有列。
+
+One result for two records blocks the whole write. Recheck after the missing result arrives. Replaying a delivery must preserve existing columns.
+
+**关联需求 / Related requirements**
+
+- VWR-EMB-RETURN · 验收分段与原始时间 / Accepted segments and source time [触发目标 / Opens]：核对动作时间 / Check action timing
+
+### EXP-EMB-FORMAT · 选择训练格式 / Choose a training format
+
+表单配置 / Form field
+
+
+训练工程师从同一轨迹范围比较三种交付结构，仅可选择输入支持的格式。
+
+Training engineers compare layouts for the same episodes. Available formats depend on the input capabilities.
+
+
+【操作速查】默认 LeRobot v3.0 在导出时拼共享分片。HDF5 需要速度和仿真声明，变长轨迹使用掩码。RLDS 需要末观测，末步动作和奖励无效。
+
+Quick ref: LeRobot v3.0 assembles shared shards on export. HDF5 requires velocity and a simulation flag; mask variable lengths. RLDS needs a final observation with invalid final action and reward.
+
+
+270 个动作对应 271 个观测步。缺末观测时请改用其他格式或补齐录制。
+
+270 actions require 271 observation steps. Supply the last observation or choose another format.
+
+**关联需求 / Related requirements**
+
+- EXP-EMB-PREVIEW · 核对快照和交付清单 / Verify the snapshot and manifest [触发目标 / Opens]：核对文件结构 / Review the layout
+
+### EXP-EMB-PREVIEW · 核对快照和交付清单 / Verify the snapshot and manifest
+
+指标与展示 / Metric
+
+
+导出者核对发布版本、轨迹数、帧数、标注修订、目录与预估大小。草稿只提供训练预览。
+
+Exporters review release, episode count, frames, label revision, paths and estimated size. Draft training plans are preview only.
+
+
+【操作速查】发布后按快照下载结构清单。保留同源组，排除测试数据。选定的精标修订须覆盖全部轨迹，缺失时不得用预标替代。
+
+Quick ref: Download a structure manifest from a release. Keep related recordings together and exclude test data. Selected accepted labels must cover every episode; never substitute predictions.
+
+
+两条共 630 帧，切换格式保留同一修订。清单说明字段和目录，不含媒体凭据或训练二进制文件。
+
+For 630 frames across two episodes, switching format keeps the same revision. The manifest describes fields and paths without credentials or training binaries.
+
+**关联需求 / Related requirements**
+
+- EXP-EMB-FORMAT · 选择训练格式 / Choose a training format [口径联动 / Related behavior]：比较格式要求 / Compare format requirements
+
+## 任务监控（16）
 
 ### JOB-PAGE-01 · 全局任务监控台与作业进度实时追踪 / Global Jobs Monitor Page & Live Progress Tracking
 
@@ -31702,7 +32140,30 @@ Quick ref: Open Dataset Run routes by job type—pre-labeling to run detail, eva
 
 - JOB-RETRY-01 · 核验可重试瞬时失败成员与幂等重试 / Verify Retryable Transient Failures & Idempotent Retry [口径联动 / Related behavior]：与抽屉内的幂等重试/取消操作并列于底栏。 / Sits alongside retry and cancel actions in the job detail drawer footer.
 
-## 空间设置（122）
+### JOB-EMB-RUN · 轨迹作业与诊断 / Episode jobs and diagnostics
+
+指标与展示 / Metric
+
+
+运行者在任务详情跟踪校验、清洗、转码和封装。成功数只计已提交结果。
+
+Operators follow validation, cleaning, transcoding and packaging in job details. Only committed results count as successes.
+
+
+【操作速查】按轨迹查看诊断并下载逐行记录。取消保留已提交项；仅可恢复的执行失败允许重试，草稿修订变化后须重新选取范围。
+
+Quick ref: Inspect individual diagnostics or download line-delimited records. Cancellation preserves commits. Retry recoverable execution failures only. Select the scope again if the draft changes.
+
+
+两条完成、一条隔离属于部分失败。质量超限需修正源数据，重试不会代替修复。
+
+Two completions and one rejection mean partial failure. Correct the source before addressing a quality rejection.
+
+**关联需求 / Related requirements**
+
+- BRW-EMB-STATUS · 按轨迹质量筛选 / Filter episodes by quality [触发目标 / Opens]：筛出隔离项 / Filter rejected rows
+
+## 空间设置（124）
 
 ### SET-SPACE-01 · 当前空间名称 / Active workspace name
 
@@ -34058,6 +34519,52 @@ Clearly badges "Current device" to prevent accidental self-revocation and writes
 **关联需求 / Related requirements**
 
 - PRF-TAB-02 · 账号安全中心：登录设备管理与密码修改 / Account Security: Active Devices & Password Management [上游数据 / Data source]：在个人中心「账号安全」页签查看活跃设备清单并执行单台解绑。 / Managed inside the active devices section of Profile → Account Security.
+
+### SET-EDITION-01 · 开源社区版与企业版 / Community and Enterprise editions
+
+入口动作 / Entry action
+
+
+演示者在同一数据集核对版本能力。默认企业云版，企业私有化使用隔离环境，开源社区版使用标准环境。
+
+Compare editions on one dataset. Enterprise Cloud is the default. On-Prem uses an isolated environment and Community uses the standard environment.
+
+
+【操作速查】在顶栏选择版本，刷新后沿用。切入私有化自动使用企业版；从私有化选择 OSS 则回到标准环境。功能范围独立保留。
+
+Quick ref: Select an edition in the top bar. It persists across reloads. On-Prem selects Enterprise; selecting OSS leaves On-Prem. Feature scope is independent.
+
+
+单仓按功能与增强操作分别授权。清单中 28 项社区能力也可在企业版使用，另有 9 项企业专属。切换不改变成员角色，不能解除禁导。
+
+The shared codebase checks features and enhancements separately. Enterprise includes the 28 community features plus 9 exclusive features. Switching neither changes roles nor lifts export restrictions.
+
+**关联需求 / Related requirements**
+
+- ENT-GATE-01 · 企业功能的只读提示 / Enterprise access notices [口径联动 / Related behavior]：查看企业功能的只读状态 / Review restricted actions
+
+### ENT-GATE-01 · 企业功能的只读提示 / Enterprise access notices
+
+角色与权限 / Roles and permissions
+
+
+社区版用户仍可定位带 Enterprise 标记的入口。提示说明受限操作和可用的基础路径。
+
+Community users can find entries marked Enterprise. The notice identifies the restricted operation and available alternatives.
+
+
+【操作速查】可查看说明，不能提交企业任务。单桶引用、基础质检与 LeRobot 导出可用；机台同步、清洗转码、A9 交接及 HDF5 / RLDS 生产打包需企业版。
+
+Quick ref: Read the notice without submitting a job. Single-bucket import, basic checks and LeRobot remain available. Edge sync, transcoding, A9 and HDF5 / RLDS production packages require Enterprise.
+
+
+切回企业版后仍按工作空间角色、数据集授权和版本状态检查。只读成员不能修改权限，历史禁导策略始终有效。
+
+Enterprise still checks workspace role, dataset grants and version state. Viewers cannot edit grants. Existing export restrictions remain effective.
+
+**关联需求 / Related requirements**
+
+- SET-EDITION-01 · 开源社区版与企业版 / Community and Enterprise editions [口径联动 / Related behavior]：版本与部署的关系 / Edition and deployment
 
 ### STG-USAGE-01 · 托管存储用量与外部原位引用计量边界 / Managed Storage vs. External Zero-Copy Reference Accounting
 

@@ -506,11 +506,17 @@
     "identity": "用样本修订、资源字段和资源版本确定要读哪份文件，并承载 3 类行业素材值对象契约（CalibrationAsset / TimeSeriesAsset / PointCloudAsset，原件零拷贝留对象存储）。例如 screenshot 的外部 URI 指向前视图，既不是样本 ID，也不代表已获读权限。",
     "plainDefinition": "资源引用是按字段保存的文件地址和定位信息。例如一条记录的右侧道路图可以留在客户桶里，查看器获准后依地址打开。",
     "crossCutting": false,
-    "fieldCount": 14,
+    "fieldCount": 15,
     "opCount": 2,
     "x": 838,
     "y": 307,
     "attributes": [
+      {
+        "name": "timeMap",
+        "group": "DAT",
+        "type": "可选",
+        "constraint": "逐帧回映原时钟"
+      },
       {
         "name": "itemRev + targetField + resourceVersion",
         "group": "PK",
@@ -1291,11 +1297,17 @@
     "identity": "用数据源或连接编号与修订定位一次登记。仓库按固定版本、数据库按模板、对象存储按位置读取；例如更新一个客户桶的授权会留下不同修订。",
     "plainDefinition": "数据源是团队登记的一个外部读取入口。例如保存某个数据表连接后，导入员可重复使用，不用每次重新录入地址。",
     "crossCutting": false,
-    "fieldCount": 7,
+    "fieldCount": 8,
     "opCount": 2,
     "x": 38,
     "y": 55,
     "attributes": [
+      {
+        "name": "profileRef",
+        "group": "DAT",
+        "type": "可选",
+        "constraint": "机台或连接固定修订"
+      },
       {
         "name": "sourceId + revision",
         "group": "PK",
@@ -1781,11 +1793,17 @@
     "identity": "一个任务编号对应一次导入。它固定来源、范围、映射和保存目标，并保留实际输出与失败明细。例如首批成功导入两条，在回执中能按 ID 找回两条。",
     "plainDefinition": "导入任务是一次搬数据或登记外部引用的执行记录。比如从本地交来四个视频，回执说明最终写了几条、每条 ID 和跳过或失败原因。",
     "crossCutting": false,
-    "fieldCount": 10,
+    "fieldCount": 11,
     "opCount": 5,
     "x": 38,
     "y": 511,
     "attributes": [
+      {
+        "name": "receiptKey",
+        "group": "DAT",
+        "type": "可选",
+        "constraint": "按交付修订去重"
+      },
       {
         "name": "taskId",
         "group": "PK",
@@ -1926,11 +1944,17 @@
     "identity": "一个任务编号对应一次导出。记录固定名单、格式及布局，并生成交接文件；例如将已发布的日间样本导出为 COCO 包，后续训练由下游发起。",
     "plainDefinition": "导出任务是一次把确定范围的数据交给其他人的操作。比如选定雨夜测试名单后生成 COCO ZIP，收件人可核对成员和缺失原件。",
     "crossCutting": false,
-    "fieldCount": 11,
+    "fieldCount": 12,
     "opCount": 2,
     "x": 38,
     "y": 637,
     "attributes": [
+      {
+        "name": "batchNum",
+        "group": "DAT",
+        "type": "可选",
+        "constraint": "批号与交接号成对"
+      },
       {
         "name": "taskId",
         "group": "PK",
@@ -2041,11 +2065,17 @@
     "identity": "用任务编号识别请求，用尝试编号区分每次执行。例如首次部分失败后只重试失败项，新尝试仍挂原任务；各类任务各自保存细节。",
     "plainDefinition": "处理任务管理一件耗时的工作及每次尝试。例如 图片预标注部分失败，运营可查看失败步骤及是否支持继续。",
     "crossCutting": true,
-    "fieldCount": 6,
+    "fieldCount": 7,
     "opCount": 2,
     "x": 288,
     "y": 511,
     "attributes": [
+      {
+        "name": "attemptNo",
+        "group": "DAT",
+        "type": "可选",
+        "constraint": "只重试可恢复失败"
+      },
       {
         "name": "taskId + attempt",
         "group": "PK",
@@ -2128,11 +2158,17 @@
     "identity": "记录谁在什么范围做了什么，以及来源或关联任务。例如记录某人导出已发布版；操作日志不能替代任务的进行中或完成状态。",
     "plainDefinition": "这是回答「谁在何时做了什么」的记录。比如有人误分享，管理员可回查发布、授权或导出动作，而无需从任务进度猜测。",
     "crossCutting": true,
-    "fieldCount": 6,
+    "fieldCount": 7,
     "opCount": 1,
     "x": 288,
     "y": 637,
     "attributes": [
+      {
+        "name": "assignConsent",
+        "group": "DAT",
+        "type": "可选",
+        "constraint": "派单前留存确认"
+      },
       {
         "name": "auditId",
         "group": "PK",

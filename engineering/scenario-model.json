@@ -5298,6 +5298,54 @@
       "reading": "reference.html#VWR-TEXT-FOLD"
     },
     {
+      "id": "VWR-ASR-PRED",
+      "name": "当前预测层",
+      "englishName": "Current prediction layer",
+      "reading": "reference.html#VWR-ASR-PRED"
+    },
+    {
+      "id": "VWR-ASR-WER",
+      "name": "单条录音的词错误率 WER",
+      "englishName": "Word error rate for this recording",
+      "reading": "reference.html#VWR-ASR-WER"
+    },
+    {
+      "id": "VWR-ASR-CER",
+      "name": "单条录音的字符错误率 CER",
+      "englishName": "Character error rate for this recording",
+      "reading": "reference.html#VWR-ASR-CER"
+    },
+    {
+      "id": "VWR-ASR-DER",
+      "name": "单条录音的说话人分离错误率 DER",
+      "englishName": "Diarization error rate for this recording",
+      "reading": "reference.html#VWR-ASR-DER"
+    },
+    {
+      "id": "VWR-TTS-MODE",
+      "name": "单句原文核对模式",
+      "englishName": "Single-utterance verification",
+      "reading": "reference.html#VWR-TTS-MODE"
+    },
+    {
+      "id": "VWR-TTS-SPEAKER",
+      "name": "单句说话人标识",
+      "englishName": "Utterance speaker ID",
+      "reading": "reference.html#VWR-TTS-SPEAKER"
+    },
+    {
+      "id": "VWR-TTS-EMOTION",
+      "name": "单句情感风格",
+      "englishName": "Utterance emotion",
+      "reading": "reference.html#VWR-TTS-EMOTION"
+    },
+    {
+      "id": "VWR-TTS-MOS",
+      "name": "单句主观听感评分 MOS",
+      "englishName": "Mean opinion score for this utterance",
+      "reading": "reference.html#VWR-TTS-MOS"
+    },
+    {
       "id": "PRE-ENVELOPE-01",
       "name": "结果信封与尝试键",
       "englishName": "CanonicalEnvelope and attempts",
@@ -6454,6 +6502,42 @@
       "name": "A/B 对比交换、退化/改善样本下钻与切片 Δ 分析",
       "englishName": "A/B Swap, Regressed/Improved Drill-Down & Slice Delta",
       "reading": "reference.html#EVL-AB-ACTIONS-01"
+    },
+    {
+      "id": "IMP-EMB-FORMAT",
+      "name": "识别录制包与轨迹边界",
+      "englishName": "Identify recordings and episode boundaries",
+      "reading": "reference.html#IMP-EMB-FORMAT"
+    },
+    {
+      "id": "IMP-EMB-PROFILE",
+      "name": "核对机台映射",
+      "englishName": "Review station mapping",
+      "reading": "reference.html#IMP-EMB-PROFILE"
+    },
+    {
+      "id": "IMP-EMB-EDGE",
+      "name": "封口后同步录制包",
+      "englishName": "Sync sealed recordings",
+      "reading": "reference.html#IMP-EMB-EDGE"
+    },
+    {
+      "id": "BRW-EMB-CLEAN",
+      "name": "清洗与格式转换",
+      "englishName": "Clean and convert episodes",
+      "reading": "reference.html#BRW-EMB-CLEAN"
+    },
+    {
+      "id": "BRW-EMB-STATUS",
+      "name": "按轨迹质量筛选",
+      "englishName": "Filter episodes by quality",
+      "reading": "reference.html#BRW-EMB-STATUS"
+    },
+    {
+      "id": "VWR-EMB-RETURN",
+      "name": "验收分段与原始时间",
+      "englishName": "Accepted segments and source time",
+      "reading": "reference.html#VWR-EMB-RETURN"
     },
     {
       "id": "SHL-NAV-02",
@@ -7980,6 +8064,12 @@
       "reading": "reference.html#ACC-LIST-COLS-01"
     },
     {
+      "id": "INT-A9-CONN",
+      "name": "标注项目与媒体授权",
+      "englishName": "Labeling project and media access",
+      "reading": "reference.html#INT-A9-CONN"
+    },
+    {
       "id": "SHL-NAV-06",
       "name": "进入文件与导出交付中心",
       "englishName": "Open Files & Exports Delivery Center",
@@ -8298,6 +8388,30 @@
       "reading": "reference.html#HX-RETURN-REVIEW"
     },
     {
+      "id": "EXP-A9-PUSH",
+      "name": "推送至 A9 精标",
+      "englishName": "Send episodes to A9",
+      "reading": "reference.html#EXP-A9-PUSH"
+    },
+    {
+      "id": "EXP-A9-RETURN",
+      "name": "验收回流写入新列",
+      "englishName": "Add accepted results as new columns",
+      "reading": "reference.html#EXP-A9-RETURN"
+    },
+    {
+      "id": "EXP-EMB-FORMAT",
+      "name": "选择训练格式",
+      "englishName": "Choose a training format",
+      "reading": "reference.html#EXP-EMB-FORMAT"
+    },
+    {
+      "id": "EXP-EMB-PREVIEW",
+      "name": "核对快照和交付清单",
+      "englishName": "Verify the snapshot and manifest",
+      "reading": "reference.html#EXP-EMB-PREVIEW"
+    },
+    {
       "id": "JOB-PAGE-01",
       "name": "全局任务监控台与作业进度实时追踪",
       "englishName": "Global Jobs Monitor Page & Live Progress Tracking",
@@ -8386,6 +8500,12 @@
       "name": "任务详情抽屉跳转数据集任务页与关闭",
       "englishName": "Job Drawer Navigate to Dataset Run & Close",
       "reading": "reference.html#JOB-DRAWER-NAV-01"
+    },
+    {
+      "id": "JOB-EMB-RUN",
+      "name": "轨迹作业与诊断",
+      "englishName": "Episode jobs and diagnostics",
+      "reading": "reference.html#JOB-EMB-RUN"
     },
     {
       "id": "SET-SPACE-01",
@@ -9040,6 +9160,18 @@
       "name": "精准解除单台遗失或交还设备的登录授权",
       "englishName": "Revoke Authorization for One Lost or Returned Device",
       "reading": "reference.html#ACC-DEVICE"
+    },
+    {
+      "id": "SET-EDITION-01",
+      "name": "开源社区版与企业版",
+      "englishName": "Community and Enterprise editions",
+      "reading": "reference.html#SET-EDITION-01"
+    },
+    {
+      "id": "ENT-GATE-01",
+      "name": "企业功能的只读提示",
+      "englishName": "Enterprise access notices",
+      "reading": "reference.html#ENT-GATE-01"
     },
     {
       "id": "STG-USAGE-01",

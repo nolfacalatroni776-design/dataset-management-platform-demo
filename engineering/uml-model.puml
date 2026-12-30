@@ -62,6 +62,7 @@ ITEM "1" --> "0..N" RES : 引用字段对应的资源
 ITEM "1" --> "0..N" ANN : 保存样本的标注层
 ITEM "1" --> "0..N" CandidateSet : 承载多候选响应列
 class RES {
+  +timeMap
   +itemRev___targetField___resourceVersion
   +item_id
   +targetField
@@ -151,6 +152,7 @@ class DER {
 }
 DER "N" --> "M" ITEM : 按样本关联分析结果
 class SRC {
+  +profileRef
   +sourceId___revision
   +revision
   +type
@@ -208,6 +210,7 @@ class MODEL {
 }
 MODEL "1" --> "0..N" PRED : 为预标注任务提供推理
 class IMP {
+  +receiptKey
   +taskId
   +sourceId
   +queryId
@@ -227,6 +230,7 @@ IMP "N" --> "0..M" LOC : 记录来源的读取位置
 IMP "1" --> "0..N" AUD : 在操作记录中关联导入任务
 IMP "N" --> "0..1（新任务固定 1）" STORE : 固定副本和产物的保存目标
 class EXP {
+  +batchNum
   +taskId
   +itemScope
   +format
@@ -246,6 +250,7 @@ EXP "N" --> "M" SPAN : 导出片段引用
 EXP "N" --> "M" PreferenceRanking : 导出 DPO 偏好对与完整排序清单
 EXP "N" --> "M" VideoTrack : 导出 Video Tracks JSON 与 MOT 轨迹
 class JOB {
+  +attemptNo
   +taskId___attempt
   +attempt_no
   +family
@@ -257,6 +262,7 @@ JOB "1" --> "0..N" DER : 生成分析结果版本
 JOB "1" --> "0..N" AUD : 记录处理任务的状态变化
 JOB "1" --> "0..N" IDX : 产生向量与投影
 class AUD {
+  +assignConsent
   +auditId
   +principal
   +scope

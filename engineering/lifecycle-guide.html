@@ -1107,7 +1107,7 @@
 
     <!-- 3 -->
     <section class="pg-chapter is-hidden" id="c3">
-      <h2 class="pg-ch-title">3. 数据怎么导进来（两步向导与三种来源）</h2>
+      <h2 class="pg-ch-title">3. 数据怎么导进来（两步向导与三种来源）</h2><aside class="pg-note" id="episode-note-3"><strong>具身轨迹 · </strong>录制封口后按摘要续传缺片，最后提交就绪清单。MCAP 先合卷，HDF5 核键，LeRobot 按轨迹索引读窗口。首次绑定机台须确认时钟、轴序和单位。 <a href="reference.html#import-rec-embodied-4437">查看交付契约 →</a></aside>
       <aside class="pg-story" aria-label="典型业务场景">
         <header><span>智驾数据工程师</span>典型业务场景 · 从原桶建库，保留两版标注</header>
         <p><b>需求</b>历史路测数据已在对象存储桶里。团队想零拷贝建库，等精标回件后再对比新旧两版行人框。</p>
@@ -1463,7 +1463,7 @@
 
     <!-- 6 -->
     <section class="pg-chapter is-hidden" id="c6">
-      <h2 class="pg-ch-title">6. 怎么跑批量预标注与看预标注统计</h2><article id="prelabel-ontology-io">
+      <h2 class="pg-ch-title">6. 怎么跑批量预标注与看预标注统计</h2><aside class="pg-note" id="episode-note-6"><strong>具身轨迹 · </strong>清洗先测断流、同步和曝光。腕部偏移 48 ms 超过 33 ms 时隔离；通过项按轨迹保存零起点视频、时序表和原始时间映射。只做体检不产生可交接资产。 <a href="reference.html#import-rec-embodied-4437">查看交付契约 →</a></aside><article id="prelabel-ontology-io">
   <h3>预标注任务 × 本体输入输出对照表</h3>
   <table aria-label="预标注任务 × 本体依赖与输入输出对照表">
     <colgroup><col style="width:28%"><col style="width:18%"><col style="width:26%"><col></colgroup>
@@ -1648,7 +1648,18 @@
 
     <!-- 8 -->
     <section class="pg-chapter is-hidden" id="c8">
-      <h2 class="pg-ch-title">8. 怎么挖难例，并接上精标和外部训练</h2>
+      <h2 class="pg-ch-title">8. 怎么挖难例，并接上精标和外部训练</h2><aside class="pg-note" id="episode-note-8"><strong>具身轨迹 · </strong>模板决定 CSV 列。入池后核记录，确认费用才派单。整单双验收后新增列，预标保持不变。裁去开头两秒，轨内第 60 帧回看原录制第 4 秒。发布同一快照后选择 LeRobot、HDF5 或 RLDS。 <a href="reference.html#import-rec-embodied-4437">查看交付契约 →</a><svg id="embodied-cycle-4437" viewBox="0 0 880 218" width="100%" role="img" aria-labelledby="cycle-title cycle-desc" style="display:block;max-width:920px;margin:14px auto 4px">
+<title id="cycle-title">具身轨迹交付闭环</title><desc id="cycle-desc">从原桶登记到清洗、验收和新列发布。超限隔离，缺件待补，新列回看时间轴。</desc>
+<defs>
+ <filter id="ep-card-shadow" x="-6%" y="-10%" width="112%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/></filter>
+ <marker id="ep-tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0.5 0.5L6.5 3.5L0.5 6.5z" fill="context-stroke"/></marker>
+</defs>
+<g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ep-tip)">
+ <path stroke="#6482ad" d="M200 43h30"/><path stroke="#6482ad" d="M420 43h30"/><path stroke="#6482ad" d="M640 43h30"/>
+ <path stroke="#c44549" d="M326 75v33"/><path stroke="#c44549" d="M546 75v33"/>
+ <path stroke="#0f8a69" d="M766 75v111q0 10-10 10H116q-10 0-10-10v-17"/>
+</g>
+<g transform="translate(16 14)" filter="url(#ep-card-shadow)"><rect width="180" height="58" rx="11" fill="#f5f9ff" stroke="#99b6e6" stroke-width="1.25"/><circle cx="34" cy="29" r="11" fill="#dbe8fe"/><text x="34" y="33.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1d447f">1</text><text x="108" y="34.5" text-anchor="middle" font-size="15" font-weight="600" fill="#1d447f">原桶登记</text></g><g transform="translate(236 14)" filter="url(#ep-card-shadow)"><rect width="180" height="58" rx="11" fill="#f5f9ff" stroke="#99b6e6" stroke-width="1.25"/><circle cx="34" cy="29" r="11" fill="#dbe8fe"/><text x="34" y="33.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1d447f">2</text><text x="108" y="34.5" text-anchor="middle" font-size="15" font-weight="600" fill="#1d447f">清洗单轨</text></g><g transform="translate(456 14)" filter="url(#ep-card-shadow)"><rect width="180" height="58" rx="11" fill="#f5f9ff" stroke="#99b6e6" stroke-width="1.25"/><circle cx="34" cy="29" r="11" fill="#dbe8fe"/><text x="34" y="33.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1d447f">3</text><text x="108" y="34.5" text-anchor="middle" font-size="15" font-weight="600" fill="#1d447f">A9 验收</text></g><g transform="translate(676 14)" filter="url(#ep-card-shadow)"><rect width="180" height="58" rx="11" fill="#edfbf4" stroke="#6ec9a9" stroke-width="1.25"/><circle cx="34" cy="29" r="11" fill="#d1f4e5"/><text x="34" y="33.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0c5e46">4</text><text x="108" y="34.5" text-anchor="middle" font-size="15" font-weight="600" fill="#0c5e46">新列发布</text></g><g transform="translate(16 114)" filter="url(#ep-card-shadow)"><rect width="180" height="50" rx="11" fill="#edfbf4" stroke="#6ec9a9" stroke-width="1.25"/><text x="90" y="30.5" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0c5e46">新列 → 时间轴</text></g><g transform="translate(236 114)" filter="url(#ep-card-shadow)"><rect width="180" height="50" rx="11" fill="#fff5f5" stroke="#ebb0b3" stroke-width="1.25"/><text x="90" y="30.5" text-anchor="middle" font-size="14.5" font-weight="600" fill="#a12b30">偏移超限 → 隔离</text></g><g transform="translate(456 114)" filter="url(#ep-card-shadow)"><rect width="180" height="50" rx="11" fill="#fff5f5" stroke="#ebb0b3" stroke-width="1.25"/><text x="90" y="30.5" text-anchor="middle" font-size="14.5" font-weight="600" fill="#a12b30">缺件 → 待补</text></g></svg></aside>
       <aside class="pg-story" aria-label="典型业务场景">
         <header><span>数据运营负责人</span>典型业务场景 · 把漏检帧送去精标，再交付训练集</header>
         <p><b>选题</b>把评估退步的错题和没有真值的低置信、多模型分歧样本合并去重，标明哪些要复核、哪些要从头画框。</p>
@@ -1727,7 +1738,7 @@
 
     <!-- 9 -->
     <section class="pg-chapter is-hidden" id="c9">
-      <h2 class="pg-ch-title">9. 底层怎么存：同时扛住「在线点选查询」和「大批量扫描」</h2>
+      <h2 class="pg-ch-title">9. 底层怎么存：同时扛住「在线点选查询」和「大批量扫描」</h2><aside class="pg-note" id="episode-note-9"><strong>具身轨迹 · </strong>原桶只读，托管原件依授权转冷，衍生视频和索引留热层。私网节点就地运行，控制面只接收获准摘要和回执。禁止外发、配额不足或节点不可用时停止。 <a href="reference.html#import-rec-embodied-4437">查看交付契约 →</a></aside>
       <div class="pg-note" id="export-boundary"><strong>导出默认脱壳</strong>。COCO、YOLO、Parquet、WebDataset 和外部精标包只交付相对路径或媒体本身，如 images/000001.jpg；HF Parquet 可内嵌图片字节。JSONL、CSV、Parquet 索引里的 standalone 文件只写原桶 URI，或按需换发的临时 HTTPS 签名地址。tar_range 与 parquet_cell 默认物化为独立文件或重打包为标准分片；零拷贝流读由 Tars SDK 透明处理。禁止外发 connection_id、locator_kind 或 canonical_uri 键。sha256 默认不导出，勾选「附带文件校验和（Checksum）」才单列提供。</div>
       <p class="pg-lead">
         在线点选按样本查详情，批量任务按列扫描。两条读取路径分开，导出或全量评估时仍能浏览数据。

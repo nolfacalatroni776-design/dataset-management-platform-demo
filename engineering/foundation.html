@@ -36,7 +36,10 @@
   .fnd-table th,.fnd-table td{border:1px solid var(--border2);padding:7px 9px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
   .fnd-table th{background:var(--subtle);color:var(--ink);font-weight:700}
   .fnd-table code{background:var(--subtle);padding:1px 5px;border-radius:4px;font:12px ui-monospace,SFMono-Regular,Menlo,monospace}
-  #async-jobs-contract{scroll-margin-top:70px}
+  .ep-ops-pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
+  .ep-ops-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:7px;background:var(--subtle);border:1px solid var(--border2);font-size:12.5px}
+  .ep-ops-pill code{background:transparent;padding:0;font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent)}
+  #async-jobs-contract,#episode-operations{scroll-margin-top:70px}
 </style>
 </head>
 <body>
@@ -49,8 +52,23 @@
   </header>
 <main class="eng-wrap">
   <h1 style="margin:0 0 6px;font-size:22px">基础平台与模型协议执行架构</h1>
-  <a href="#async-jobs-contract">跳至 6 类异步任务状态机与错误码 ↓</a>
+  <a href="#edition-boundary">版本边界 ↓</a> · <a href="#async-jobs-contract">跳至 6 类异步任务状态机与错误码 ↓</a>
   <p>FileRef 记录媒体位置，导出默认脱壳。<a href="lifecycle-guide.html#c1">查看样本结构</a> · <a href="reference.html#industry-asset-contracts">行业素材与标定契约</a></p>
+  <section class="sec-card" id="edition-boundary" style="scroll-margin-top:76px;margin:16px 0;overflow:auto;word-break:normal">
+    <h2>开源社区版 OSS vs 企业版 Enterprise 单仓架构边界</h2>
+    <table style="text-align:left;width:100%;min-width:700px;line-height:1.95;font-size:13px">
+      <thead><tr><th>维度</th><th>开源社区版 OSS · 28 项</th><th>企业版 Enterprise · 9 项专属及增强</th></tr></thead>
+      <tbody>
+        <tr><td>接入与存储</td><td>本地、单桶、行业格式</td><td>SQL、跨区授权、机台与桶事件同步</td></tr>
+        <tr><td>组织协作</td><td>单空间、发布与比较</td><td>角色、分享、回收站、合并与复制</td></tr>
+        <tr><td>合规与隔离</td><td>质检、脱敏数据预览</td><td>审计、禁导、PII 脱敏、PHI 核验与内网隔离</td></tr>
+        <tr><td>计算与调度</td><td>单机预标注、评估</td><td>全局队列、多机调度、配额</td></tr>
+        <tr><td>行业处理</td><td>多模态预览、关节联动</td><td>WSI 瓦片、清洗转码</td></tr>
+        <tr><td>生态与交付</td><td>LeRobot、训练回传</td><td>A9 交接、HDF5 / RLDS 打包</td></tr>
+      </tbody>
+    </table>
+    <p>单仓共享契约。前端 EditionGate 控制入口与提交；后端须按许可、角色和资源策略复核请求与任务。演示开关不解除禁导。</p>
+  </section>
   <div class="arch-imgs">
     <img src="inference-engine.svg" alt="六步异步推理执行与独立修订层落库">
     <img src="canonical-defense.svg" alt="模型方言统一与结构校验架构">
@@ -167,6 +185,20 @@
         <code>JOB → ExecutionSnapshot → RevisionLayer → AuditEntry</code>
         <span><a href="reference.html#sdk-openapi-contract">互链：附录 B · SDK / OpenAPI / CLI 契约 →</a> · <a href="access-spec.html">访问与权限规范 →</a></span>
       </div>
+    </section>
+
+    <section id="episode-operations" class="sec-card" style="border-left:4px solid var(--accent)">
+      <h2>具身任务 · operation</h2>
+      <div class="ep-ops-pills">
+        <span class="ep-ops-pill"><code>quality_dedup</code> → <code>embodied_pipeline</code></span>
+        <span class="ep-ops-pill"><code>export</code> → <code>a9_push / embodied_training</code></span>
+        <span class="ep-ops-pill"><code>import</code> → <code>a9_return</code></span>
+      </div>
+      <p>A9 写入超时记 <code>UNKNOWN</code>：查上传历史 → 核对交接号、样本号及流向 → 仅补已证实缺失项。未知结果保留台账，禁止重发。</p>
+      <table class="fnd-table">
+        <thead><tr><th>400</th><th>403</th><th>409</th><th>429</th><th>503</th></tr></thead>
+        <tbody><tr><td>修正输入</td><td>停止并核权</td><td>复核修订</td><td>查询额度</td><td>限次重试</td></tr></tbody>
+      </table>
     </section>
   </div>
   <div class="eng-card" style="margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center">
