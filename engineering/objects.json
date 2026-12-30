@@ -1342,7 +1342,7 @@
         "name": "connection",
         "group": "DAT",
         "type": "类型化连接配置",
-        "constraint": "只保留可追溯配置，不把真实凭证写进回执。"
+        "constraint": "委托只记主体、用途、范围和失效时间；回执不存明文凭证。"
       },
       {
         "name": "owner",

@@ -912,7 +912,7 @@
           <text x="30" y="230" font-size="12.8" font-weight="700" fill="var(--foreground, #171717)">9. 底层怎么存</text>
           <text x="148" y="230" font-size="11.4" font-weight="600" fill="var(--pg-blue)">大文件留对象存储（零拷贝计 0 GB）</text>
           <text x="412" y="230" font-size="11.4" font-weight="600" fill="var(--pg-teal)">关系库管版本权限 + Lance v2 存样本与向量</text>
-          <text x="30" y="249" font-size="11" fill="var(--muted-foreground, #475569)">读副本随数据规模演进：5000 万以下用嵌入式 LanceDB，5000 万以上切分布式 LanceDB，上亿高并发筛选再挂 ClickHouse + 向量库</text>
+          <text x="30" y="249" font-size="11" fill="var(--muted-foreground, #475569)">源对象留版本，Lance 表承接清单与索引；规模只触发压测，按实测 SLO 升档</text>
         </g>
       </svg>
     </div>
@@ -1408,7 +1408,7 @@
           </g>
         </svg>
       </div>
-      <p class="pg-note"><strong>核对命中位置：</strong>同一样本、同一视频列内，相邻命中间隔不超过 1 秒就合并成片段。按原片时间戳跳转，不能把抽帧序号当作秒数。离线示例用随包短片的已核对画面演示检索；其他视频须先建索引。稀疏抽帧可能漏掉一闪而过的目标。</p>
+      <p class="pg-note"><strong>核对命中位置：</strong>同一样本、同一视频列内，相邻命中间隔不超过 1 秒就合并成片段。按原片时间戳跳转，不能把抽帧序号当作秒数。视频画面只查关键帧，不混字幕；事件需时序索引，授权后融合 ASR/OCR，返回 evidence_source。</p>
 
       <h3 class="pg-subh">平台支持的 5 种检索方式、前置条件与实现方案</h3>
       <div class="pg-table-wrap">
@@ -1749,7 +1749,7 @@
           <h4>场景 A：在线点选查询（低延迟随机读）</h4>
           <ul>
             <li><strong>干什么用</strong>：按 <code>item_id</code> 秒开某一条样本详情、组合条件筛选分页、点击统计直方图下钻、语义画布向量检索。</li>
-            <li><strong>谁来扛</strong>：<strong>关系库 + Tier 2 读副本</strong>（小中规模用嵌入式 LanceDB，大规模用分布式 LanceDB 或 ClickHouse + Qdrant/Milvus）扛索引筛选与分面聚合；<strong>Lance v2 原生随机行读取</strong>按行号直取单条样本宽字段，配合 Tier 0 对象存储预签名直出单张原图/音频片段。</li>
+            <li><strong>谁来扛</strong>：<strong>关系库 + Tier 2 读副本</strong>（Lance 表统一清单、向量、标量与全文索引；Blob V2 需验证 2.2+ 读写器）扛索引筛选与分面聚合；<strong>Lance v2 原生随机行读取</strong>按行号直取单条样本宽字段，配合 Tier 0 对象存储预签名直出单张原图/音频片段。</li>
           </ul>
         </div>
 
@@ -1766,7 +1766,7 @@
         <svg class="pg-svg" viewBox="0 0 920 220" role="img" aria-label="三层底层存储结构">
           <rect x="10" y="10" width="900" height="60" rx="9" fill="var(--pg-soft-purple)" stroke="var(--pg-purple)" stroke-width="1.5"/>
           <text x="26" y="32" font-size="12.8" font-weight="700" fill="var(--foreground, #171717)">Tier 2 · 在线点选与查询加速层（毫秒级筛选 / 统计分面 / 语义画布检索）</text>
-          <text x="26" y="52" font-size="11.2" fill="var(--muted-foreground, #475569)">5000 万条以内或离线私有化：嵌入式 LanceDB（零运维） |  5000 万以上：分布式 LanceDB  |  上亿条高并发复杂筛选：ClickHouse + Qdrant/Milvus</text>
+          <text x="26" y="52" font-size="11.2" fill="var(--muted-foreground, #475569)">仅分面慢：加只读 ClickHouse；分布式 LanceDB 实测超 SLO 且 2B 达标才切 ClickHouse + Qdrant/Milvus</text>
 
           <rect x="10" y="80" width="900" height="60" rx="9" fill="var(--pg-soft-teal)" stroke="var(--pg-teal)" stroke-width="1.5"/>
           <text x="26" y="102" font-size="12.8" font-weight="700" fill="var(--foreground, #171717)">Tier 1 · 核心事实库（关系库事务 + Lance v2 列存：兼顾随机点查与高吞吐批量扫描）</text>
@@ -1872,7 +1872,7 @@
                 <td><strong>医疗 3D 体数据与病理 WSI</strong><br><small>DICOM / NIfTI / <code>.svs</code> / <code>.ome.tif</code></small></td>
                 <td><strong>不转换、原精度留桶</strong>。<br>原始 <code>.dcm / .nii.gz</code> 与 <code>.svs / .ome.tif</code> 原样留对象存储，不破坏临床 HU 像素精度，也不离线预切海量碎瓦片。</td>
                 <td><strong>归一 Tars 标准</strong>。<br>体素维度、<code>spacing_mm</code>、默认窗宽窗位、<code>phi_deidentified</code> 与 <code>wsi_meta</code> 入 <a href="reference.html#asset-medical_volume"><code>medical_volume</code></a>；病灶入 <code>segmentation</code>（<code>medical_3d_mask</code> / Level-0 归一化坐标）。</td>
-                <td>3D 影像按层直读并实时算窗宽窗位与 MPR；病理 WSI 走 OpenSeadragon + OpenSlide/libvips 按视口 HTTP Range 实时切 256×256 瓦片流式渲染。</td>
+                <td>3D 影像按层直读并实时算窗宽窗位与 MPR；WSI 按 source_kind 选 SVS/TIFF、OME-Zarr 块或 DICOMweb 帧。</td>
                 <td>强校验 <code>phi_deidentified === true</code>（WSI 同步剥离 <code>label</code> 条码通道）后，导出 NIfTI 掩码清单或 GeoJSON / QuPath 病理标注。</td>
               </tr>
             </tbody>
@@ -1908,7 +1908,7 @@
             <h4>2. 看图架构：按视口实时 256×256 动态瓦片</h4>
             <ul>
               <li>导入用 <strong>HTTP Range</strong> 读取文件头，提取尺寸、mpp、倍率与金字塔层数，生成一张缩略图。</li>
-              <li>浏览时 OpenSeadragon 请求当前视口，OpenSlide / libvips 返回 <strong>256×256 瓦片</strong>；导航图和物理比例尺随倍率更新。</li>
+              <li>按 level_transforms 对齐视口：SVS/TIFF 用 OpenSlide / libvips 返回 <strong>256×256 瓦片</strong>；OME-Zarr 读块，DICOMweb 用 WADO-RS 取帧。</li>
             </ul>
           </div>
 

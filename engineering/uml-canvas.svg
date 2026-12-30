@@ -159,7 +159,7 @@
 <text x="14" y="118" font-size="11.5" fill="#1e293b"><title>区分对象存储、Hugging Face 仓库与只读 SQL 数仓等独立连接器类型。</title>DAT · type <tspan fill="#64748b">— 区分对象存储、Hugging Face 仓库与只读 SQL…</tspan></text>
 <text x="14" y="140" font-size="11.5" fill="#1e293b"><title>五家厂商与其他 S3 兼容适配器分别登记；未知厂商保留。</title>DAT · provider <tspan fill="#64748b">— 五家厂商与其他 S3 兼容适配器分别登记；…</tspan></text>
 <text x="14" y="162" font-size="11.5" fill="#1e293b"><title>S3 兼容是 API 协议能力，必须独立配置和验证；其他协议不因名称相似继承权限。</title>DAT · protocol <tspan fill="#64748b">— S3 兼容是 API 协议能力，必须独立配置和…</tspan></text>
-<text x="14" y="184" font-size="11.5" fill="#1e293b"><title>只保留可追溯配置，不把真实凭证写进回执。</title>DAT · connection <tspan fill="#64748b">— 只保留可追溯配置，不把真实凭证写进回执…</tspan></text>
+<text x="14" y="184" font-size="11.5" fill="#1e293b"><title>委托只记主体、用途、范围和失效时间；回执不存明文凭证。</title>DAT · connection <tspan fill="#64748b">— 委托只记主体、用途、范围和失效时间；回…</tspan></text>
 <text x="14" y="206" font-size="11.5" fill="#1e293b"><title>管理主体与数据集使用授权不是同一概念。</title>FK · owner <tspan fill="#64748b">— 管理主体与数据集使用授权不是同一概念。</tspan></text>
 <a id="R-21" href="#LOC"><text x="14" y="232" font-size="11.5" fill="#7c3aed"><title>管理授权位置</title>R-21 · 1:1..N（对象存储型） → LOC (管理授权位置)</text></a>
 <a id="R-22" href="#QUERY"><text x="14" y="254" font-size="11.5" fill="#7c3aed"><title>提供查询所用的连接及修订</title>R-22 · 1:0..N（SQL 型） → QUERY (提供查询所用的连…</text></a>

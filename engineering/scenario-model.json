@@ -5346,6 +5346,12 @@
       "reading": "reference.html#VWR-TTS-MOS"
     },
     {
+      "id": "PRE-BATCH-01",
+      "name": "原厂异步批处理模式",
+      "englishName": "Native async batch execution",
+      "reading": "reference.html#PRE-BATCH-01"
+    },
+    {
       "id": "PRE-ENVELOPE-01",
       "name": "结果信封与尝试键",
       "englishName": "CanonicalEnvelope and attempts",
@@ -8344,6 +8350,18 @@
       "name": "删除历史导出交付包与权限隔离",
       "englishName": "Delete Historical Export Package with Separate Grant",
       "reading": "reference.html#EXP-DELETE-01"
+    },
+    {
+      "id": "EXP-RLVR-01",
+      "name": "可验证奖励导出预设",
+      "englishName": "Verifiable reward export preset",
+      "reading": "reference.html#EXP-RLVR-01"
+    },
+    {
+      "id": "EXP-LOSSY-01",
+      "name": "对话结构化有损预检",
+      "englishName": "Lossy conversation export guard",
+      "reading": "reference.html#EXP-LOSSY-01"
     },
     {
       "id": "HX-POLICY-JUMP",

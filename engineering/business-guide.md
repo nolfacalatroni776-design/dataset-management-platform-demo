@@ -1,8 +1,8 @@
 # Tars 产品研发需求审阅稿
 
-本稿收录 1523 条逐点手写的需求，按平台 7 大一级导航模块分组。编号用于定位同一条中英文规格。
+本稿收录 1526 条逐点手写的需求，按平台 7 大一级导航模块分组。编号用于定位同一条中英文规格。
 
-## 数据集管理（1071）
+## 数据集管理（1072）
 
 ### SHL-NAV-01 · 进入数据集管理目录 / Open the Dataset Catalog
 
@@ -2826,14 +2826,14 @@ An empty reference permits insertions without adding to the denominator. Show �
 指标与展示 / Metric
 
 
-转写文字没错，发言人却标反了。质检员按合并后的时间边界和固定说话人 ID 逐段查漏报、多报与错配秒数。身份不重排，不加宽限。错误说话人秒之和除以参考说话人秒数得到 DER。
+DER 将漏报、多报与错配秒数之和除以参考说话人秒数。默认固定角色；匿名分离在整段录音上求一次最优一对一映射。
 
-The words are correct but the speakers are reversed. Reviewers check missed, extra and misassigned seconds over merged time boundaries using fixed speaker IDs, without remapping or tolerance. DER divides total erroneous speaker-seconds by reference speaker-seconds.
+DER divides missed, extra and confused speaker-seconds by reference speaker-seconds. Fixed roles are the default. Anonymous diarization uses one optimal assignment per recording.
 
 
-语料和切片分别合计错误秒数与参考说话人秒数，再相除。1 秒全错、99 秒全对时为 1%。读取所选回执的分段和置信度。缺轨道无法计算，空参考的插入仍保留。
+【操作速查】核对角色选固定，比较匿名聚类选匿名分离。保留 speakerMap、collarSec 与 skipOverlap；默认无宽限，重叠按人数累计。
 
-Pool error seconds and reference speaker-seconds separately within each corpus or slice. One wrong second plus 99 correct seconds yields 1%. Use the selected receipt. Missing tracks have no rate. Keep insertions on empty references.
+Quick ref: Use fixed mode for roles or anonymous mode for clusters. Keep speakerMap, collarSec and skipOverlap. The default counts overlap per speaker without a collar.
 
 **关联需求 / Related requirements**
 
@@ -19896,9 +19896,9 @@ Show — when the reference count is zero or the value is unavailable. Single-ut
 During overlap, der_pct measures attribution errors and counts reference time separately for each active speaker.
 
 
-【操作速查】合并参考与预测所有起止边界，逐段按固定说话人 ID 计算漏报、多报与错配秒数。错误说话人秒数之和除以参考说话人秒数，显示百分比。
+【操作速查】合并参考与预测所有起止边界，默认按固定角色、匿名评估按全录音一对一映射计算漏报、多报与错配秒数。错误说话人秒数之和除以参考说话人秒数，显示百分比。
 
-Quick ref: Merge reference and predicted boundaries. Count missed, extra and confused speaker-seconds per interval using fixed speaker IDs. Divide by reference speaker-seconds and show a percentage.
+Quick ref: Merge reference and predicted boundaries. Count missed, extra and confused speaker-seconds using fixed IDs by default or a global 1:1 map for anonymous evaluation. Divide by reference speaker-seconds and show a percentage.
 
 
 两人重叠 1 秒贡献 2 个参考说话人秒。无参考说话人、参考时长为零或分段缺少身份时显示 —，不以声道推断身份。
@@ -20000,6 +20000,30 @@ Hide missing, nonnumeric or nonfinite scores. Do not substitute model confidence
 **关联需求 / Related requirements**
 
 - VWR-TTS-REVIEW · 单句 TTS 原文/回译对照与就地人工复核 / Single-Utterance TTS Transcript Alignment & Inline Review [口径联动 / Related behavior]：对照人工复核记录 / Compare the human review
+
+### PRE-BATCH-01 · 原厂异步批处理模式 / Native async batch execution
+
+核心业务流 / Workflow
+
+
+试跑始终在线。整批提交可在受支持的端点选择原厂异步处理。
+
+Trials always run online. Choose native asynchronous processing for supported endpoints.
+
+
+【操作速查】先核对外发权限和签名有效期。禁外发、授权失效或签名无法覆盖排队时间时，不开放原厂批处理。
+
+Quick ref: Check egress permission and signature lifetime. Native batches require valid authorization and signatures covering the queue window.
+
+
+按分片内的非敏感关联键回收，乱序和重复结果不覆盖成功项。取消先对账，部分过期只重提未成功项。
+
+Reconcile opaque request keys per shard. Reordered or repeated responses never replace successes. Reconcile cancellations first and retry only unsuccessful items.
+
+**关联需求 / Related requirements**
+
+- PRE-MODEL-01 · 选择预标注模型、能力元数据声明与轻量确定性 Adapter / Choose Pre-label Model, Capability Metadata Declarations & Deterministic Adapter [口径联动 / Related behavior]：检查端点 / Check endpoint
+- PRE-ENVELOPE-01 · 结果信封与尝试键 / CanonicalEnvelope and attempts [口径联动 / Related behavior]：核对尝试记录 / Review attempts
 
 ### PRE-ENVELOPE-01 · 结果信封与尝试键 / CanonicalEnvelope and attempts
 
@@ -20663,9 +20687,9 @@ Changing a winner, confirming a tie, or flagging for exclusion saves a draft rev
 
 **关键数据与接口契约 / Data & Contract**
 
-工作台显式消费 `candidates` 与绑定 `target_field="candidates"` 的 `preference_ranking` 标注列，与下游偏好排序评估及 DPO / GRPO 偏好对导出共用同一强类型数据契约。
+工作台显式消费 `candidates` 与绑定 `target_field="candidates"` 的 `preference_ranking` 标注列，与下游偏好排序评估及 DPO 偏好对导出共用同一强类型数据契约。
 
-Explicitly consumes typed `candidates` and `preference_ranking` columns bound via `target_field="candidates"`, sharing the exact schema with downstream preference evaluation and DPO/GRPO export.
+Explicitly consumes typed `candidates` and `preference_ranking` columns bound via `target_field="candidates"`, sharing the exact schema with downstream preference evaluation and DPO export.
 
 **关联需求 / Related requirements**
 
@@ -30468,7 +30492,7 @@ If media expires, reconcile pooled records and renew access. Assign work only af
 
 - EXP-A9-PUSH · 推送至 A9 精标 / Send episodes to A9 [触发目标 / Opens]：检查推送范围 / Check the handoff scope
 
-## 文件与导出（57）
+## 文件与导出（59）
 
 ### SHL-NAV-06 · 进入文件与导出交付中心 / Open Files & Exports Delivery Center
 
@@ -31325,9 +31349,9 @@ Standard DPO Pairs JSONL extracts ranking[0] as chosen and ranking[last] as reje
 
 **完整候选排序 JSONL 交付结构 / Full Candidate Ranking JSONL Payload**
 
-选择「完整候选排序 JSONL」时完整保留 prompt、prompt_image（如有）与 candidates[]。同时输出完整 preference_ranking 对象（含 winner_id、ranking、tied、scores、rationale 与 position_consistent），供 GRPO 与奖励模型训练直读。
+完整候选排序保留 prompt、候选与偏好真值。可验证奖励须另提供标准答案和校验器版本，不能直接使用胜者或裁判分。
 
-Full Candidate Ranking JSONL retains prompt, optional prompt_image, candidates[], and the full preference_ranking object for GRPO and reward-model training.
+Full ranking keeps the prompt, candidates and reviewed preference. Verifiable rewards require a ground truth and verifier version. Winners and judge scores cannot substitute for them.
 
 **权限、脱敏与清单留痕 / Permissions, Redaction & Manifest Provenance**
 
@@ -31493,6 +31517,54 @@ Download access does not grant package deletion. Block deletion without the dele
 **关联需求 / Related requirements**
 
 - SET-USAGE-KPI-01 · 云端版资源用量与托管存储分类指标卡（BYOK） / Cloud BYOK Resource Usage & Managed Storage KPI Cards [口径联动 / Related behavior]：删除托管导出包后可在空间用量 KPI 中核实已释放的临时包空间。 / Reclaimed temporary bundle storage reflects immediately in workspace usage KPIs.
+
+### EXP-RLVR-01 · 可验证奖励导出预设 / Verifiable reward export preset
+
+核心业务流 / Workflow
+
+
+选择可验证奖励 JSONL，逐条输出 prompt、data_source、ability、reward_model、extra_info 和 tools。
+
+Choose verifiable rewards JSONL for prompt, data_source, ability, reward_model, extra_info and tools.
+
+
+【操作速查】提供 reward_model.ground_truth 和受控、带版本的 extra_info.verifier_ref。可选评分细则的权重须非负、有限且合计为 1。
+
+Quick ref: Supply reward_model.ground_truth and an approved, versioned extra_info.verifier_ref. Optional rubric weights must be finite, nonnegative and sum to one.
+
+
+测试集、偏好胜者和平均裁判分均阻断导出。按样本和字段修正后重试；按需映射到 veRL 或 TRL。
+
+Test rows, preference winners and mean judge scores block export. Correct the indicated fields before mapping to veRL or TRL.
+
+**关联需求 / Related requirements**
+
+- EXP-DPO-RANK-01 · DPO 偏好对与完整候选排序 JSONL 导出 / DPO Preference Pairs & Full Candidate Ranking JSONL Export [口径联动 / Related behavior]：核对偏好对 / Review preference pairs
+- HX-FORMAT · 确定下游可读取的文件格式 / Choose a format the recipient can read [口径联动 / Related behavior]：选择格式 / Select a format
+
+### EXP-LOSSY-01 · 对话结构化有损预检 / Lossy conversation export guard
+
+核心业务流 / Workflow
+
+
+目标模板会丢失轮次内容时，停止导出并列出样本编号和字段路径。
+
+Stop export and list item IDs and paths when a template would lose turn content.
+
+
+【操作速查】检查 tools、tool_calls、tool_call_id、reasoning_content 和数组 content。切换无损结构化 JSONL 可保留这些字段。
+
+Quick ref: Inspect tools, tool_calls, tool_call_id, reasoning_content and content arrays. Switch to lossless structured JSONL to keep these fields.
+
+
+同轮多个调用可逆序回包。缺配对时按轮次修复后重试；启用脱敏时同时检查嵌套参数。
+
+Replies may arrive out of order for parallel calls. Fix unmatched IDs at the indicated turn. Redaction includes nested arguments.
+
+**关联需求 / Related requirements**
+
+- VWR-TEXT-TURNS · 多轮对话单轮复制、长内容展开与分批加载 / Conversation Turn Copy, Long Content Expand & Load More [口径联动 / Related behavior]：检查原始轮次 / Inspect turns
+- HX-FORMAT · 确定下游可读取的文件格式 / Choose a format the recipient can read [口径联动 / Related behavior]：选择格式 / Select a format
 
 ### HX-POLICY-JUMP · 导出受阻时跳转分享策略或集成管理连接 / Jump to Share & Permissions or Integrations when export is blocked
 
