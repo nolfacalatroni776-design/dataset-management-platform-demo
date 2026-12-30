@@ -1,8 +1,8 @@
 # Tars 产品研发需求审阅稿
 
-本稿收录 1323 条逐点手写的需求，按平台 7 大一级导航模块分组。编号用于定位同一条中英文规格。
+本稿收录 1501 条逐点手写的需求，按平台 7 大一级导航模块分组。编号用于定位同一条中英文规格。
 
-## 数据集管理（908）
+## 数据集管理（1057）
 
 ### SHL-NAV-01 · 进入数据集管理目录 / Open the Dataset Catalog
 
@@ -34,7 +34,7 @@ Catalog queries pass `workspace_id`, `scope` (`all` | `managed`), `q`, and pagin
 
 **关联需求 / Related requirements**
 
-- CAT-CARD-03 · 数据集标识 / Dataset identifier [触发目标 / Opens]：目录按稳定资产标识区分同名数据集，避免重名误入。 / The catalog distinguishes same-name datasets by stable asset ID to prevent opening the wrong one.
+- CAT-CARD-03 · 数据集标识 / Dataset ID [触发目标 / Opens]：目录按稳定资产标识区分同名数据集，避免重名误入。 / The catalog distinguishes same-name datasets by stable asset ID to prevent opening the wrong one.
 - CAT-FIND-01 · 搜索目录 / Search the catalog [触发目标 / Opens]：进入目录后可按名称或数据集 ID 快速检索可读资产。 / Once in the catalog, members can search readable assets by name or dataset ID.
 
 ### OVW-IMPORT-01 · 向当前数据集导入数据 / Start an import into this dataset
@@ -42,14 +42,19 @@ Catalog queries pass `workspace_id`, `scope` (`all` | `managed`), `q`, and pagin
 入口动作 / Entry action
 
 
-采集团队又交来一批夜间照片。负责人在原数据集里导入新样本，后到的附件也能从这里补到已有记录上。
+采集团队交付新批次素材或补充离线特征时，数据集管理员可从页头直接进入导入向导写入当前草稿。
 
-A new batch of night photos arrives. The data owner imports it into the existing dataset and can return here to attach files that arrive later.
+Dataset managers use the header Import button to load new batches or backfill fields into the active draft.
 
 
-从页头打开导入流程，带入当前数据集并记住返回页。无管理权限时禁用并提示账号不在管理范围；打开流程不会立即写入样本。在已发布的道路 V1.1 上点击导入，仍能查历史；选文件前须明确选择已有草稿，或打开版本设置并确认新建。取消保持 V1.1 只读。
+仅在当前查看可写草稿且具备数据集管理权限时启用；查看已发布版本时按钮置灰并提示「已发布版本为只读快照，请切换到草稿版本操作」，无管理权时置灰并提示联系数据集管理员。
 
-Open the import flow from the header with the dataset and return page retained. Disable it outside the account’s management scope and explain why. Opening the flow adds no samples. From published road V1.1, history remains available. Before choosing files, select an existing draft or confirm a new one in version setup. Cancelling leaves V1.1 read-only.
+Enabled only when viewing a writable draft with dataset management rights. Disabled on published versions with a read-only snapshot hint, and disabled for non-managers with a permission hint.
+
+
+点击后进入两步导入向导（选来源 → 确认预览与导入），可新增样本或按 ID 补充字段与标注。
+
+Opens the two-step Import flow (Choose Source → Preview & Import) for adding items or updating fields/annotations by ID.
 
 **关联需求 / Related requirements**
 
@@ -62,21 +67,21 @@ Open the import flow from the header with the dataset and return page retained. 
 
 **用户故事 / User Story**
 
-当数据负责人或管理员需要执行低频但高影响的资产治理操作（查看存储位置、转移负责人、将整个数据集移入回收站）时，点击数据集页头右侧「更多（⋯）」菜单集中进入，避免在日常高频浏览区误触治理动作。
+项目交接、核对存储位置或回收数据集时，用户可从数据集页头右上角「更多」打开「数据集设置」弹窗。
 
-When a data owner or administrator needs infrequent, high-impact governance actions—inspecting storage, transferring ownership, or moving the dataset to Trash—they open the "More (⋯)" menu in the dataset header so destructive actions stay away from daily browsing controls.
+Opens the Dataset Settings modal from the dataset header More button for ownership transfer, storage inspection, and dataset deletion.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-菜单按角色动态裁剪选项：具备读权的成员可查看存储配置摘要；现任负责人与空间管理员额外可见「转移负责人」；具备数据集管理权的成员可见「移入回收站」。所有菜单项仅打开对应的只读抽屉或二次确认弹窗，绝不一步直接执行变更。
+所有角色均可见「更多」按钮并打开包含「转移负责人」「存储设置」「删除数据集」3 项的弹窗；无权操作项保持可见但置灰禁用，并附带具体禁用原因提示（存储设置始终可查看）。
 
-Menu items adapt dynamically by role: readers may view storage details; the current owner and workspace admins see "Transfer Ownership"; managers see "Move to Trash". Every item opens a read-only panel or confirmation dialog and never mutates state in one click.
+Visible to all roles and opens a 3-item modal (Transfer Ownership, Storage Settings, Delete Dataset). Unauthorized actions stay visible but disabled with explicit reasons; Storage Settings is always viewable.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-支持键盘方向键切换与 `Escape` 关闭并还原焦点至触发按钮；当当前角色没有任何可用治理动作时自动隐藏「更多」按钮，不渲染空下拉框。
+点击具体条目后直接切换至对应二级弹窗执行只读查看或受控治理操作。
 
-Supports arrow-key navigation and `Escape` dismissal returning focus to the trigger. When the caller has no permitted governance actions, the button is hidden rather than showing an empty dropdown.
+Selecting an enabled item switches directly to the corresponding sub-modal.
 
 **关联需求 / Related requirements**
 
@@ -117,21 +122,21 @@ Only the current dataset owner or a workspace Owner/Admin can open this form; re
 
 **用户故事 / User Story**
 
-当数据负责人发现新导入的文件没有落入预期区域存储桶、或需要向基础设施管理员确认当前数据集托管了多少原件以及引用了哪些客户外部存储连接时，从数据集「更多」菜单打开「存储设置」进行核对。
+数据负责人与成员可从概览数据集卡或「更多」菜单核对本数据集创建时绑定的存储模式与目录位置。
 
-When a data owner notices newly uploaded files did not land in the expected regional bucket—or needs to tell an infrastructure admin which managed bucket and external storage connections a dataset relies on—they open "Storage Settings" from the dataset "More" menu.
+Owners and members can inspect the storage mode and directory bound at dataset creation from Overview or the More menu.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-弹窗清晰区分两类存储边界：一是数据集默认托管写入位置（存储桶名称、区域、连接标识，承接本地上传副本与派生缓存），二是当前版本通过零拷贝原位引用的外部对象存储连接与授权前缀清单（外部原件不计入平台托管用量）。页面为只读核对视图，需要新增或修改底层存储连接时提供跳转至「集成管理」的入口。
+弹窗以只读键值对展示保存方式（平台托管 / 内网主存储 / 客户自有存储 BYOS）、存储区域、存储桶与数据集目录（或目标连接与目标路径），创建后不可更改，底部提供「关闭」按钮。
 
-Clearly separates two storage planes: the dataset’s default managed write target (bucket, region, connection ID for local uploads and derived caches) and the list of external object-storage connections/prefixes referenced in place (which consume zero managed quota). Displays read-only details with a link to Integrations for admins who need to manage connections.
+Opens a read-only modal listing Storage Mode (Managed, On-Prem Primary, or BYOS), Region, Bucket, and Dataset Path (or Connection and Target Path). Immutable after creation with a Close button.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-非空间管理员仅可查看存储位置摘要与健康状态，绝不回显任何云端 Access Key、Secret 或预签名凭据；若某条外部引用连接已被停用或撤权，在对应行以告警状态标示受影响范围并提示联系空间管理员恢复授权。
+外部零拷贝引用连接的启停与授权配置统一在「集成管理 → 数据源」维护。
 
-Non-admins see only storage summaries and health status—never cloud access keys, secrets, or presigned credentials. Suspended or revoked external connections display warning badges indicating impacted scope and prompt contacting a workspace admin.
+Manage external zero-copy object connections and grants under Integrations → Data Sources.
 
 **关联需求 / Related requirements**
 
@@ -281,27 +286,21 @@ Creating a new pre-labeling batch requires an active writable draft plus dataset
 
 **用户故事 / User Story**
 
-当同事已在最新草稿中补充了新样本，而复核人或算法工程师需要精确复现上次交付给客户的 `V1.1` 发布版数量与标注状态时，通过页头版本选择器自由切换至目标发布快照或回到活跃草稿。
+同一数据集存在多个可读版本时，用户可在页头版本下拉器或概览右侧版本列表中随时切换查看不同快照或草稿。
 
-When teammates have already added new samples to the active draft, yet a reviewer or ML engineer must reproduce the exact sample count and labels delivered in release `V1.1`, they use the header version switcher to toggle between published snapshots and the active draft.
+Switch between readable releases and the active draft from the header version dropdown or the Overview Versions list.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-可读草稿置顶，发布版按版本倒序。选择发布版后重载字段、权限和成员并清空勾选；原子集不存在时进入该版默认子集。要补列或复核请回可写草稿。切换工作空间后只读取该空间的草稿和运行记录。
+仅列出当前账号可读版本。草稿仅管理者可见，依次取草稿更新时间、数据集更新时间或最近操作时间，均缺失显示 —。发布版显示发布时间和已记录的发布人，无时间显示“发布时间未记录”。切换版本会重置浏览筛选和临时勾选。
 
-The readable draft comes first, then releases newest first. Switching reloads fields, grants and members, clears picks and selects the destination’s default subset if the old one is absent. Use a writable draft for backfill or review. Switching workspace loads its drafts and runs only.
+List only readable versions. Only managers see drafts. Show the draft update time, then the dataset update time or latest action time, or — if all are missing. Show the release time and recorded publisher, or “Publish time unrecorded” if undated. Switching clears temporary filters and selections.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-选项按当前用户权限裁剪：仅拥有发布版读权的 Readers 看不到任何草稿选项，即使手动拼接草稿 URL 也会被服务端拦截并重定向或返回 403。若切至新版本后原选中的子集在该版本不存在，自动安全回退至新版本的默认子集并给出温和提示。
+可读草稿置顶，发布版按版本倒序。切换后重新读取字段、权限和成员；原子集或划分失效时回退到新版默认范围。切换工作空间后只读取该空间的草稿和运行记录。
 
-Options are permission-filtered: Readers never see draft entries and receive 403 if accessing a draft URL directly. If the previously selected subset does not exist in the target version, the UI falls back cleanly to the target version’s default subset with a brief notice.
-
-**关键数据与接口契约 / Data & Contract**
-
-版本切换同步更新 URL 查询参数 `?version={version_id}`，确保复制链接与浏览器前进/后退可准确恢复对应快照上下文。
-
-Version selection stays synchronized with the URL query parameter `?version={version_id}` so copied links and browser history restore the exact snapshot context.
+Show the readable draft first, then releases newest first. Reload fields, permissions and members on switch. Fall back to the new default scope if the previous subset or split is unavailable. Load drafts and run history only from the selected workspace.
 
 **关联需求 / Related requirements**
 
@@ -313,183 +312,219 @@ Version selection stays synchronized with the URL query parameter `?version={ver
 入口动作 / Entry action
 
 
-按名称打开数据集，查看版本、成员规模与子集。目录里名称可以相同，进入的是所点卡片的那一份数据集。
+通过名称找到要查看的数据集；历史数据可能重名。
 
-Open a dataset to inspect its versions, sample count and subsets. Datasets with the same display name remain separate destinations.
+Find a dataset by name. Older datasets may share a name.
 
 
-有读取权限才能看到卡片。标题显示 Dataset.name；点击封面、标题、卡片正文或“查看”，也可以在标题上按 Enter，均按数据集 ID 打开同一份概览。打开概览无需复制全部样本或历史版本。浏览者只进入可读版本；此动作不会创建草稿。
+画廊标题显示当前数据集名称，过长时单行省略。点击标题或在标题上按 Enter，按数据集 ID 打开概览。
 
-Only readable datasets appear. The title shows Dataset.name. Click the cover, title, body or Open, or press Enter on the title. All open the same overview by dataset ID without copying samples or historical versions. Readers land on an accessible version; opening the card does not create a draft.
+Gallery titles show the current dataset name on one line with an ellipsis if needed. Click the title or press Enter on it to open Overview by dataset ID.
+
+
+名称取自 Dataset.name。列表名称下同时显示 ID、可读版本的模态及行业字段摘要；没有的项不显示。
+
+Use Dataset.name. The list shows the ID, readable modalities and specialized fields below the name. Omit missing details.
 
 **关联需求 / Related requirements**
 
-- OVW-KPI-01 · 本版数据 / Version sample count [触发目标 / Opens]：概览用打开的数据集和所选版本统计成员，不能沿用上一个数据集的数量。 / The overview counts members of the dataset just opened and its selected version.
+- CAT-ACTIONS-01 · 从卡片或列表行打开概览 / Open Overview from a card or row [触发目标 / Opens]：打开时重新确认可读版本。 / Recheck version access on open.
 
 ### CAT-CARD-02 · 数据集简介 / Dataset description
 
 指标与展示 / Metric
 
 
-让团队在打开数据前知道这批样本记录了什么，以及可用于什么任务。
+打开前先确认数据内容和用途。
 
-Explain what the collection contains and which tasks it supports before someone opens it.
-
-
-在名称下显示业务简介。未填写时显示“暂无数据集描述。”；不把标识或负责人当作简介。该段文字没有独立操作。
-
-Show the description under the name. Display “No dataset description yet.” when empty. Neither the identifier nor the owner substitutes for a description. The paragraph has no action.
+Check the collection’s contents and purpose before opening it.
 
 
-Dataset.description (string，可空)：团队维护的自由文本简介。目录读取当前有权查看的数据卡；元信息保存成功后刷新。
+画廊显示当前简介的前两行，超出部分省略。未填写时显示“暂无数据集描述。”。点击正文进入概览查看完整信息。
 
-Dataset.description (nullable string) contains the team’s free-text description. Read it from the accessible dataset card and refresh after a metadata edit.
+The gallery shows up to two lines, or “No dataset description yet.” when empty. Click the body to open Overview for details.
+
+
+读取数据集的 desc，不拼接名称、负责人或任务标签。紧凑列表不单列简介。
+
+Read the dataset’s desc without substituting the name, owner or task. The list omits descriptions.
 
 **关联需求 / Related requirements**
 
-- CAT-CARD-01 · 数据集名称 / Dataset name [口径联动 / Related behavior]：名称和简介描述同一份资产；从名称进入查看完整信息。 / The name opens the asset described by this paragraph.
+- CAT-CARD-01 · 数据集名称 / Dataset name [口径联动 / Related behavior]：与标题属于同一数据集。 / The title identifies this dataset.
 
-### CAT-CARD-03 · 数据集标识 / Dataset identifier
+### CAT-CARD-03 · 数据集标识 / Dataset ID
 
 指标与展示 / Metric
 
 
-区分名称相同的资产，供成员在目录中按标识找回同一份数据集。
+用唯一 ID 区分同名数据集。
 
-Distinguish collections with identical names and find the same dataset again by its identifier.
-
-
-原样显示完整标识，切换界面语言时保持不变。它是只读文本；要打开资产，点击卡片标题。
-
-Display the identifier verbatim in either language. It is read-only; the card title opens the asset.
+Distinguish matching names by unique ID.
 
 
-Dataset.dataset_id (string)：创建时分配的唯一标识，不能为空。修改名称或负责人不改变该值，删除后不得重新分配给其他资产。
+画廊在负责人前、列表在名称下原样显示 datasetId。可用完整 ID 或其中一段搜索。
 
-Dataset.dataset_id (string) is assigned on creation and must be unique and nonempty. A rename or ownership transfer preserves it, and deletion does not release it for reuse.
+The gallery shows datasetId before the owner; the list shows it below the name. Search by the full ID or a substring.
+
+
+ID 只读，不随语言、名称、负责人或版本变化。点击所在卡片或行打开原数据集。
+
+The read-only ID survives language, name, owner and version changes. Clicking the card or row opens that dataset.
 
 **关联需求 / Related requirements**
 
-- CAT-CARD-01 · 数据集名称 / Dataset name [口径联动 / Related behavior]：标题跳转使用此标识定位目标，不能用可能重复的名称作键。 / Title navigation uses this identifier, never the potentially duplicated name.
+- CAT-FIND-01 · 搜索目录 / Search the catalog [口径联动 / Related behavior]：重命名后仍可按 ID 查找。 / The ID still works after a rename.
 
 ### CAT-CARD-06 · 数据集负责人 / Dataset owner
 
 指标与展示 / Metric
 
 
-告诉使用者有数据维护或访问问题时该联系谁。负责人属于数据集，不随查看的版本改变。
+需要维护数据或申请访问时，先确认当前负责人。
 
-Identify the person to contact about dataset maintenance or access. Ownership belongs to the dataset across all its versions.
-
-
-在数据集标识后显示一位当前负责人的姓名。此字段只读，点击不会转移所有权，也不会更改分享范围。
-
-Show the current owner’s display name after the dataset identifier. Reading this field neither transfers ownership nor changes sharing.
+Find the current contact for maintenance or access requests.
 
 
-Dataset.owner_id (string) 引用负责维护该资产的账户；用账号资料中的展示姓名显示。移交完成后刷新负责人，不改写历史操作人的姓名。
+画廊 ID 后和列表负责人列显示当前 owner 姓名。交接后显示接管人，不固定为创建人。
 
-Dataset.owner_id (string) references the account responsible for the collection. Resolve its display name from the account profile. Refresh after transfer without changing the attribution of past actions.
+The owner field after the gallery ID and in the list shows the current owner’s name. After transfer it shows the recipient, not necessarily the creator.
+
+
+负责人属于数据集，不随统计版本变化。目录不提供交接操作，交接也不重写历史操作人。
+
+Ownership applies across versions. Transfer is unavailable in the catalog and preserves historical attribution.
 
 **关联需求 / Related requirements**
 
-- OVW-SHARE-02 · 保存数据集共享权限与导出限制策略 / Save Dataset Sharing Scope and Export Restrictions [权限约束 / Access policy]：读者需要访问权限时，可联系卡片上的负责人检查分享范围；显示姓名本身不会授权。 / A reader requesting access can ask the named owner to review the sharing policy. Displaying the name grants no access.
+- OVW-OWNER-01 · 打开数据集负责人交接弹窗 / Open Dataset Ownership Transfer Dialog [触发目标 / Opens]：从概览管理交接。 / Manage transfers from Overview.
 
-### CAT-CARD-04 · 发布与草稿标记 / Release and draft labels
+### CAT-CARD-04 · 发布、草稿与统计版本 / Releases, drafts and counted version
 
 指标与展示 / Metric
 
 
-在不进入详情的情况下区分已有正式版本的资产与仍在准备首版的资产。
+同时有发布版和草稿时，先确认数字对应哪一版。
 
-Distinguish an asset with a release from one still preparing its first version.
-
-
-展示最近一次成功发布的版本；没有发布记录时显示“未发布”。只有具有管理权且存在草稿时，才在发布标签后另列草稿号。
-
-Show the latest successful release or “Unpublished” if none exists. Add a separate draft label only when a draft exists and the reader can manage the dataset.
+Identify the counted version when a draft and a release coexist.
 
 
-DatasetVersion.published_version (string|null)：最新发布版本的展示号。草稿号独立读取；创建草稿不改变最新发布号，发布成功才替换。
+管理者有草稿时统计草稿，否则统计最新发布版。画廊列出最新发布号，仅管理者可见草稿号；悬停规模角标可核对统计版本。两版不相加。
 
-DatasetVersion.published_version (string|null) is the most recent released version label. Read the draft separately. Creating one does not replace the release label; successful publication does.
+Count the draft for managers when present, otherwise the latest release. Gallery cards show the latest release and, for managers only, the draft. Hover over the size badge to check the counted version. Never sum versions.
+
+
+最新发布取 published 末项。未发布时画廊显示“未发布”，列表显示“尚未发布”。列表样本列标明版本，草稿列对无草稿的管理者显示“无草稿”，对其他读者显示 —。无可读版本不列出。
+
+Use the last published entry. Both layouts mark an unreleased dataset as Unpublished. The list identifies the counted version and shows None for managers without a draft or — for other readers. Omit datasets without a readable version.
 
 **关联需求 / Related requirements**
 
-- CAT-CARD-05 · 训练、验证与测试划分 / Training, validation and test splits [口径联动 / Related behavior]：同一张卡的划分统计来自读者有权访问的版本。 / The split bar on the same card describes the version visible to this reader.
+- CAT-SIZE-01 · 有效成员数与子集数 / Active members and subsets [口径联动 / Related behavior]：条数与子集数共用此版本。 / Both counts use this version.
+- CAT-CARD-05 · 按划分用途汇总全部子集 / Split purposes across all subsets [口径联动 / Related behavior]：划分条也只统计该版。 / The distribution covers the same version.
 
-### CAT-CARD-05 · 训练、验证与测试划分 / Training, validation and test splits
+### CAT-CARD-05 · 按划分用途汇总全部子集 / Split purposes across all subsets
 
 指标与展示 / Metric
 
 
-比较当前可读版本中各划分的规模，检查是否缺少验证或测试数据。
+核对训练、验证和测试规模。客服对话质量集 V1.1 草稿的 7 个子集共 1,545 条：Train 303、Val 2、Test 1,240。
 
-Compare split sizes in the visible version to spot a missing validation or test set.
-
-
-条段宽度表示占比；图例显示非空组的整数条数。总数为零时仅显示“暂无样本”。这是只读分布，不会重新分配样本。
-
-Segment width represents share; the legend shows integer counts for nonempty groups. Show “No samples” at zero. The bar does not reassign samples.
+Check training, validation and test sizes. The seven subsets in the Customer Support QA V1.1 draft total 1,545 items: Train 303, Val 2 and Test 1,240.
 
 
-DatasetVersion.split_counts (map<string, integer>)：管理者优先取草稿，其他人取最新发布快照。排除已删除成员，每条按所属划分计一次；val 与 validation 合并，未知值计入其他。条宽 = 该组数 / 四组总数。
+汇总单个可读版本下所有子集的有效成员。管理者有草稿取草稿，否则取最新发布版；不跨版本，不受浏览筛选影响。每条先按所属子集的划分用途归组，未设用途才看划分键。其余统一归入『其他』。
 
-DatasetVersion.split_counts (map<string, integer>) counts live members once by assigned split. Use the draft for managers when available, otherwise the latest release. Merge val and validation; place other values in Other. Width = group count / sum of all four counts.
+Count active members across all subsets of one readable version. Use the draft for managers if present, otherwise the latest release. Never combine versions or apply Browse filters. Use the purpose in each member’s subset first, then the split key only if no purpose is set. All remaining items count as Other.
+
+
+排除已删除和不属于该版可见子集的行。按子集和原始 split 键查 splitPurposes：train → Train，val 或 validation → Val，test → Test；analysis 等其他明确用途一律归“其他”，即使键叫 train。city_holdout 在一个子集设为 test 计入 Test，在另一个设为 analysis 计入其他。
+
+Exclude deleted rows and rows outside this version’s visible subsets. Look up splitPurposes by subset and exact split key: train → Train, val or validation → Val, test → Test. Every other explicit purpose, including analysis on a key named train, counts as Other. A city_holdout assigned test in one subset and analysis in another counts under Test and Other respectively.
+
+
+用途缺省、空或 unset 时，划分键去首尾空格、转小写后按上述标准键精确匹配。无用途的自定义键、unassigned 和空键归其他，不看展示名。每行只计一次；按 Train、Val、Test、其他顺序显示非零组及条数，段宽为该组数除以四组总数。总数为 0 时显示“暂无样本”。仅作统计，不改变划分或导出资格。
+
+If purpose is missing, empty or unset, trim and lowercase the key and match the standard keys exactly. Unmapped custom keys, unassigned and blank keys count as Other. Ignore display names. Count each row once. Show only nonzero groups in Train, Val, Test, Other order, with counts and widths proportional to the four-group total. Show “No samples” at zero. Counts do not change assignment or export eligibility.
 
 **关联需求 / Related requirements**
 
-- CAT-CARD-04 · 发布与草稿标记 / Release and draft labels [上游数据 / Data source]：草稿与发布快照成员可能不同，必须先确定统计的版本。 / Resolve the visible version before counting: draft membership can differ from the released snapshot.
+- CAT-SIZE-01 · 有效成员数与子集数 / Active members and subsets [上游数据 / Data source]：四组之和等于规模角标条数。 / The four counts sum to the size badge.
+- OVW-SUBEDIT-03 · 管理子集划分列表与用途配置 / Manage Subset Splits and Split Purposes [上游数据 / Data source]：各子集独立配置用途。 / Configure purposes separately for each subset.
 
 ### CAT-FIND-01 · 搜索目录 / Search the catalog
 
 筛选与视图 / Filter or view
 
 
-同事发来一个数据集编号，项目成员可以直接在可读目录里查；只记得名称也能找。
+只记得名称片段或数据集 ID 时，在当前范围查找。
 
-A teammate sends a dataset ID. A member can look it up in the accessible catalog or search by name if the ID is missing.
-
-
-在默认空间键入 ds_caption_pairs，目录只显示图文对策展数据集；输入不存在的标识显示无匹配。上方“全部数据集 10 / 我管理的 9”是页签范围，不是关键词命中数。清空后恢复当前页签的可见资产。历史数据的显示名称可能相同。两张匹配卡各显示自己的 ID；从其中一张打开、返回再搜该 ID，应仍能进入该对象的可读版本。
-
-In the default workspace, typing ds_caption_pairs leaves only the paired image–caption dataset. An unknown ID returns no matches. The tab labels All 10 / Managed by me 9 describe the tab populations, not keyword hits. Clear the text to restore the current tab’s accessible assets. Older cards may share a name. Show the ID of each match; opening a card and searching its ID again after returning must lead to a readable version of that same asset.
+Find a name fragment or ID within the selected scope.
 
 
-名称或稳定标识任一个包含关键词即命中，不区分大小写；先按工作空间、读取权和未回收状态限制候选，再匹配文本。计数不得泄露不可读数据集。
+输入即筛选。去掉首尾空白后，在名称和 ID 中做不区分大小写的包含匹配。重名项分别显示 ID。页签总数不随关键词变化。
 
-Match a case-insensitive substring in the name or stable identifier. Apply workspace, read-access and trash constraints before matching; counts must not reveal inaccessible collections.
+Filter as you type. Trim surrounding whitespace and match substrings of the name or ID without regard to case. Show each matching ID separately. Tab totals ignore the query.
+
+
+先排除无权查看、无可读版本和已回收的资产。没有匹配时可清除搜索，恢复当前页签的结果。
+
+Exclude inaccessible, unreadable and trashed datasets before matching. Clear an unmatched search to return to the selected tab.
 
 **关联需求 / Related requirements**
 
-- CAT-CARD-03 · 数据集标识 / Dataset identifier [上游数据 / Data source]：标识是名称之外的搜索键，重命名后仍可找到原资产。 / The identifier remains searchable after a rename.
+- CAT-RANGE-01 · 全部数据集 / All datasets [上游数据 / Data source]：搜索不能扩大可见范围。 / Search cannot widen access.
 
-### CAT-VIEW-01 · 切换目录画廊卡片与紧凑列表视图 / Switch Catalog Between Gallery and List Views
+### CAT-VIEW-01 · 画廊与紧凑列表 / Gallery and compact list
 
 筛选与视图 / Filter or view
 
-**用户故事 / User Story**
 
-当项目成员只记得数据集的封面画面或视觉模态时，希望用画廊卡片快速浏览识别；当多个候选数据集名称或封面相似、需要逐行比对数据集 ID、发布状态、样本规模与更新时间时，可一键切换到紧凑列表视图。
+看封面和划分分布用画廊，逐列比较多个数据集用列表。
 
-When a member recognizes a dataset by its cover preview or modality, they browse in Gallery cards; when several candidates look similar and require side-by-side comparison of dataset IDs, release status, sample counts, and update times, they switch to the compact List view.
+Use the gallery for covers and split distributions or the list for comparisons.
 
-**交互与业务规则 / Interaction & Business Rules**
 
-切换视图仅改变当前目录的排版呈现，严格保留已输入的搜索关键词、范围页签（全部可读 / 我管理的）、行业与模态筛选及排序顺序；画廊卡片展示预览封面、名称、稳定 ID、模态/任务徽标与版本摘要，列表行对齐呈现名称/ID、版本状态、样本与子集数、负责人、访问范围与更新时间。
+切换保留范围、搜索和结果顺序。列表列出名称与 ID、最新发布、当前草稿、样本与子集、访问范围、负责人和更新时间，不显示封面、简介和划分条。
 
-Toggling layouts changes presentation only while preserving active search keywords, scope tabs (All Readable / Managed by Me), industry/modality filters, and sort order. Gallery cards show cover artwork, name, stable ID, modality/task badges, and version status; List rows align name/ID, status, sample/subset counts, owner, visibility, and updated time.
+Switching retains the tab, query and order. The list shows name and ID, latest release, draft, sample and subset counts, access, owner and update time. It omits covers, descriptions and split bars.
 
-**前置校验与异常处理 / Validation & Error Handling**
 
-视图偏好按当前账号与工作空间持久化保存，刷新或重新进入目录时自动恢复。画廊卡片若封面媒体加载失败，自动降级为稳定的资产类型占位图，绝不阻塞卡片点击或触发报错。
+按当前账号和工作空间在此浏览器保存布局；无记录、记录无效或不可读时默认画廊。存储不可用仍可切换。
 
-The preferred layout persists per user and workspace across reloads. If a card cover image fails to load, it gracefully falls back to a deterministic modality cover without blocking navigation or throwing errors.
+Save the layout in this browser per account and workspace. Default to Gallery when the preference is absent, invalid or unreadable. Switching still works without storage.
 
 **关联需求 / Related requirements**
 
-- CAT-FIND-01 · 搜索目录 / Search the catalog [口径联动 / Related behavior]：切换画廊与列表时保留当前目录搜索词，不重置筛选结果。 / Switching layouts retains active catalog search keywords and filtered results.
-- CAT-COVER-01 · 从目录预览封面打开数据集详情 / Open a Dataset from Its Catalog Cover [口径联动 / Related behavior]：画廊封面与列表行标题指向同一个稳定资产 ID。 / Gallery covers and list row titles both navigate by the same stable dataset ID.
+- CAT-CARD-04 · 发布、草稿与统计版本 / Releases, drafts and counted version [口径联动 / Related behavior]：两种布局的统计版本一致。 / Both layouts count the same version.
+
+### CAT-ACTIONS-01 · 从卡片或列表行打开概览 / Open Overview from a card or row
+
+入口动作 / Entry action
+
+
+从目录进入目标数据集，核对后再操作。
+
+Open the intended dataset before taking any action.
+
+
+点击卡片、标题或列表行，按 ID 打开概览。管理者优先进入草稿，无草稿或仅有读权时进入最新发布版。不会新建草稿。
+
+Click a card, title or row to open Overview by ID. Managers enter the draft if one exists. Otherwise open the latest release, including for readers. Opening does not create a draft.
+
+
+保留目标版本中仍有效的子集和划分。多个子集时可保留“全部子集”；子集失效时依次回退到默认子集、首个子集或 default。子集或划分失效时重置为全部划分。清空浏览筛选、勾选和已选视图。
+
+Keep a valid subset and split in the target version. All Subsets needs multiple subsets. For a missing subset use the default, then the first, then default as a placeholder. Reset invalid scopes to all splits. Clear Browse filters, selection and active view.
+
+
+后续浏览按范围恢复偏好，图像或视频默认网格，其他默认表格。打开前复查访问权和回收状态；若已回收、失去读权或无可读版本，提示并刷新目录，不跳转。
+
+Browse can restore preferences for the scope. Images and videos default to grid, other data to table. Recheck access and Trash before opening. If trashed, revoked or no longer readable, notify the user and refresh the catalog without navigating.
+
+**关联需求 / Related requirements**
+
+- OVW-TAB-01 · 切换至当前版本的「概览」工作台 / Switch to Dataset Version Overview Tab [触发目标 / Opens]：进入该版本的概览。 / Open Overview for the selected version.
 
 ### PRE-ONTOLOGY-MAP · 本体映射：把模型输出类别对应到项目标注定义 / Ontology mapping: map model classes to project labels
 
@@ -563,9 +598,9 @@ Reviewing a support conversation often requires intent, sentiment, and a ticket 
 
 **交互与业务规则 / Interaction & Business Rules**
 
-当输入为文本或多轮对话列且选用支持 Structured Outputs 的文本/多模态 LLM 时，输出定义区允许从同一已发布本体版本中勾选多个分类题与文本抽取维度。系统自动将所选维度编译为一份强类型 JSON Schema，随单次推理请求发给模型并把返回的各维度值分别映射展示与落库。
+【操作速查】当前单页批量预标注工作台支持在一次 LLM 质量打分运行中配置多维 Rubric 评分项并统一返回结构化结果；原旧版 4 步向导独立联合多维度 JSON Schema 表单已精简收口，多维度分类/抽取请通过提示词与绑定本体分步或 Rubric 维度配置完成。
 
-For text or multi-turn dialogue inputs paired with a Structured-Output-capable LLM, the user checks multiple classification questions and text fields from one published ontology version. The platform compiles them into a strict JSON Schema for a single inference request and unpacks each field cleanly.
+Quick ref: The streamlined batch workbench supports multi-dimension rubric scoring within a single LLM run; the legacy 4-step standalone joint JSON Schema form has been retired—configure multi-dimension criteria via rubric dimensions or ontology-backed runs.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -582,21 +617,26 @@ Freezes the compiled JSON Schema hash in the run snapshot and writes each unpack
 **关联需求 / Related requirements**
 
 - PRE-MODEL-01 · 选择预标注模型、能力元数据声明与轻量确定性 Adapter / Choose Pre-label Model, Capability Metadata Declarations & Deterministic Adapter [口径联动 / Related behavior]：依赖模型端点的原生 Structured Outputs 能力或受控 JSON 解析适配器。 / Relies on endpoint native Structured Outputs or the deterministic JSON adapter.
-- PRE-LLM-PROMPT-01 · System Prompt、Few-shot 与外部 LLM 送审 PII 合规切换 / System Prompt, Few-shot, and outbound PII compliance switch [口径联动 / Related behavior]：联合多维度任务可叠加自定义 System Prompt、示例及外发脱敏策略。 / Supports custom System Prompts, few-shot examples, and PII egress controls.
+- PRE-LLM-PROMPT-01 · LLM 提示词配置与外部送审 PII 脱敏切换 / LLM Prompt & Outbound PII Redaction Switch [口径联动 / Related behavior]：联合多维度任务可叠加自定义 System Prompt、示例及外发脱敏策略。 / Supports custom System Prompts, few-shot examples, and PII egress controls.
 
-### PRE-LLM-PROMPT-01 · System Prompt、Few-shot 与外部 LLM 送审 PII 合规切换 / System Prompt, Few-shot, and outbound PII compliance switch
+### PRE-LLM-PROMPT-01 · LLM 提示词配置与外部送审 PII 脱敏切换 / LLM Prompt & Outbound PII Redaction Switch
 
 表单配置 / Form field
 
 
-在模型与参数步骤提供折叠式 System Prompt 与判别口径编辑区、最多 5 条 Few-shot 示例编辑，并自动抽检目标文本列是否含未脱敏敏感信息（PII）。
+在单页批量预标注工作台中，操作者为大模型质量打分或开放理解编写明确提示词，并在数据集存在脱敏衍生列时一键切换为脱敏输入，避免明文敏感信息发往外部模型。
 
-Provide collapsible System Prompt criteria, up to 5 Few-shot examples, and automatic PII sampling on the target text column during model configuration.
+In the single-page batch pre-labeling workbench, operators author clear prompts for LLM scoring or VLM understanding and toggle redacted derived columns before sending payloads to external models.
 
 
-文本含 PII 时，外部商业模型默认取 *_redacted；改发原文须有 pii:view_raw 并确认。端点只收脱敏输入时不可切原文。严格不出域的空间拒绝外部端点和公网存储，医疗缺来源脱敏声明时不能使用外部预标注或以任何格式导出。
+【操作速查】提示词须为非空文本，随运行配置冻结至回执（变更后须重新执行 1–3 条小样试跑）；当数据集存在生效的 *_redacted 派生列时，可直接点击脱敏切换按钮改用脱敏列送审。旧版 4 步向导中的独立 Few-shot 编辑器已精简，如需示例约束可直接写入提示词正文。
 
-For PII text a commercial model defaults to *_redacted. Raw input requires pii:view_raw and confirmation; a redacted-only endpoint rejects it. Strict residency blocks external endpoints and public storage. A missing medical source de-identification declaration blocks external pre-labeling and every export format.
+Quick ref: Prompt must be non-empty and freezes into the run receipt (edits require a fresh 1–3 sample trial). When an active *_redacted column exists, toggle it ON to send redacted text externally. The legacy 4-step Few-shot widget has been retired; include inline examples directly in the prompt when needed.
+
+
+含个人信息时，外部商业模型默认使用 *_redacted。发送原文须有 pii:view_raw 权限并确认；仅接收脱敏输入的端点不可切原文。严格不出域的空间拒绝外部端点和公网存储。医疗数据缺少来源脱敏声明时，禁止外部预标注和任何格式导出。
+
+For personal information, external commercial models default to *_redacted. Sending raw text requires pii:view_raw and confirmation. Redacted-only endpoints never accept raw text. Strict residency blocks external endpoints and public storage. Medical data without a source de-identification declaration cannot use external pre-labeling or be exported in any format.
 
 **关联需求 / Related requirements**
 
@@ -660,301 +700,259 @@ Pin service_id, vendor model_id, service and parser revisions. Read capabilityMe
 - PRE-ASR-CFG-01 · 语音 ASR 动态参数配置（语种 / 热词 / 说话人分离 / 声道） / Dynamic ASR Transcription Parameters (Language / Hotwords / Diarization / Channels) [触发目标 / Opens]：ASR 模型在 Step 02 按能力元数据动态显示语种、热词与说话人分离。 / ASR models dynamically show language, hotwords, and diarization controls in Step 02.
 - PRE-TRIAL-01 · 预标注提交前 1–3 条小样试跑预览 / Pre-Submit 1–3 Sample Trial Preview [触发目标 / Opens]：通过试跑 3 条样本验证模型输出与 Adapter 转换是否可用。 / Use the 3-item trial to verify real output and Adapter conversion before full submission.
 
-### CAT-TRASH-01 · 打开数据集回收站并核对保留期 / Open Dataset Trash and Inspect Retention
+### CAT-TRASH-01 · 打开数据集回收站 / Open dataset trash
 
 入口动作 / Entry action
 
-**用户故事 / User Story**
 
-当管理员发现某个常用数据集从活动目录中消失、或需要核查近期被软删除的数据资产是否仍在可恢复窗口内时，从目录页顶栏打开「回收站」，逐条核对删除人、原因与剩余保留期限。
+查找从活动目录移除的数据集，核对恢复期限。
 
-When an administrator notices a dataset is missing from the active catalog or needs to check whether recently soft-deleted assets are still recoverable, they open "Trash" from the catalog header to inspect the actor, deletion reason, and remaining retention window.
+Find datasets removed from the active catalog and check restoration deadlines.
 
-**交互与业务规则 / Interaction & Business Rules**
 
-进入回收站属于纯只读排查操作，不触发任何恢复或物理清理。列表展示当前工作空间内当前操作者具备管理权的已回收数据集，每行呈现数据集名称与稳定 ID、删除人及删除时间、删除原因、恢复截止绝对时间、保留状态（保留中 / 已到期）以及「检查并恢复」操作。
+空间 Owner 或在当前空间有数据集管理权和执行权的成员可进入。只列本人有权管理、尚未清理且恢复期未提前结束的回收项，显示名称、ID、删除人、时间、原因和截止时间。
 
-Opening Trash is strictly read-only and triggers neither restoration nor purging. The table lists soft-deleted datasets in the active workspace that the user is authorized to manage, showing dataset name and stable ID, actor and timestamp, reason, exact restore deadline, status (Retained / Expired), and a "Check and Restore" action.
+Workspace Owners and members with management and run rights on a dataset can enter. List only manageable items not purged or closed early. Show name, ID, actor, deletion time, reason and deadline.
 
-**前置校验与异常处理 / Validation & Error Handling**
 
-仅具备对应数据集管理权或空间管理权的成员可查看对应回收记录；普通活动目录搜索、计数与筛选严格排除已回收资产。当某条记录到达截止时刻（默认 7 天）后，状态即时切换为「已到期」并禁用恢复入口，禁止提交过期的恢复请求。
+进入不执行恢复或清理。移入后 7 天内可检查并恢复；到达截止时间后禁用恢复。外部存储原件不随回收标记删除。
 
-Only users with dataset management or workspace admin rights see matching trash records. Active catalog search, counts, and filters strictly exclude trashed assets. Once an item passes its retention deadline (default 7 days), its status flips to "Expired" and restoration is blocked.
-
-**关键数据与接口契约 / Data & Contract**
-
-列表读取 `trashed_at`、`expires_at`（ISO-8601 绝对时间）、`deleted_by`、`delete_reason` 与 `retention_state`；移入回收站后不自动删除客户外部对象存储原件，仅对平台托管资产执行到期清理调度。
-
-Rows read `trashed_at`, `expires_at` (absolute ISO-8601 timestamp), `deleted_by`, `delete_reason`, and `retention_state`. Soft-deleting never deletes files in customer-owned external object storage; expiry cleanup only applies to platform-managed storage.
+Opening neither restores nor purges. Check and restore within seven days. Disable restoration at the deadline. Trashing does not delete external originals.
 
 **关联需求 / Related requirements**
 
-- CAT-RESTORE-01 · 检查数据集能否原位恢复 / Inspect dataset restore eligibility [触发目标 / Opens]：选中保留期内的回收项后先进入原位恢复预检，再决定是否提交恢复。 / Selecting a retained item opens in-place restore preflight before any write occurs.
-- CAT-RETENTION-01 · 回收站保留期限与到期清理语义说明 / Understand Trash Retention Window and Expiry Semantics [口径联动 / Related behavior]：回收站截止时刻的业务含义与清理边界见保留期说明。 / Retention deadline semantics and cleanup boundaries are defined in the retention policy spec.
+- CAT-RESTORE-01 · 检查数据集能否原位恢复 / Check in-place recovery [触发目标 / Opens]：逐项检查能否恢复。 / Check eligibility for each item.
+- ACC-MATRIX · 工作空间、资产与版本权限表 / Workspace, asset and version policy [权限约束 / Access policy]：按数据集核验管理权。 / Verify management per dataset.
 
-### CAT-RESTORE-01 · 检查数据集能否原位恢复 / Inspect dataset restore eligibility
+### CAT-RESTORE-01 · 检查数据集能否原位恢复 / Check in-place recovery
 
 入口动作 / Entry action
 
 > 关联核心业务流程图：`FLOW-04-VERSION` · 图 4 · 版本草稿 → 发布预检 → 不可变快照 (rowsSha256) → 划分隔离与回收站状态机 / Fig 4 · Version Draft, Release Preflight, Immutable Snapshot (rowsSha256) & Recycle Bin FSM
 
 
-在承诺恢复前核对原数据集标识、版本和子集关系、文件可读性及恢复后的访问范围。
+恢复前核对原数据集、截止时间和文件可读性。
 
-Verify the original dataset identity, version relationships, readable files and post-restore access before committing a restore.
+Check the original dataset, deadline and file access before recovery.
 
 
-保留中仅说明对象未过恢复截止。只有仍具管理权者可预检和确认；只读者重开原恢复链接时，不打开预检，原行说明缺少管理权限。已过期时有管理权也不能恢复。恢复沿用原标识与工作空间内授权策略，并同步写入空间审计日志。检查时展示回收项原 ID。若另一个 ID 占用了相同空间内的保留名，暂不提交、不替换现有对象；解除冲突后，重新预检原回收项才可恢复。
+确认时复查管理权、保留状态和重名冲突。恢复保留原 ID 和版本关系；原公开数据集收紧为工作空间内可见。检查时展示回收项原 ID。若另一个 ID 占用了相同空间内的保留名，暂不提交、不替换现有对象；解除冲突后，重新预检原回收项才可恢复。
 
-Retained describes the dataset, not a grant of access. Only a current manager may inspect and confirm a restore. A reader reopening the original restore link stays outside preflight; the row explains that management permission is required. Expiry blocks even a manager. Restore preserves the ID and workspace access policy while recording an audit log entry. Show the retained ID during preflight. If another ID holds the reserved name in this workspace, stop without replacing either object. Once the conflict is resolved, reopen preflight for the original retained ID.
+Recheck management rights, retention and name conflicts at confirmation. Keep the original ID and versions. Previously public datasets return with workspace-only access. Show the retained ID during preflight. If another ID holds the reserved name in this workspace, stop without replacing either object. Once the conflict is resolved, reopen preflight for the original retained ID.
 
 **关联需求 / Related requirements**
 
-- CAT-ACCESS-01 · 查看目录中的数据集可见范围与权限标签 / Inspect Dataset Visibility Scope in the Catalog [口径联动 / Related behavior]：恢复后目录必须展示实际生效的访问范围。 / After restore, the catalog must reflect the access policy actually in force.
+- CAT-ACCESS-01 · 数据集访问范围 / Dataset access scope [口径联动 / Related behavior]：恢复后显示新的访问范围。 / Show the resulting access scope.
 - CAT-RECYCLED-01 · 回收项名称与数据集标识 / Identity of a retained dataset [上游数据 / Data source]：回收项 ID 确定恢复对象。 / The retained ID identifies the restore target.
 
-### CAT-NEW-01 · 新建数据集并初始化首版草稿 / Create a Dataset and Initialize V1.0 Draft
+### CAT-NEW-01 · 新建数据集与首版草稿 / Create a dataset and its first draft
 
 入口动作 / Entry action
 
-**用户故事 / User Story**
 
-当数据负责人承接新项目（如新一轮路采图像、客服录音或文档语料）需要独立管理版本、权限与存储策略时，在目录页点击「新建数据集」，完成基础信息登记并可选接入首批数据。
+为一批独立维护的数据登记名称、存储位置和初始授权。
 
-When a data owner starts a new project (such as road-scene imagery, support calls, or document corpora) that needs independent versioning, permissions, and storage settings, they click "Create Dataset" in the catalog to register metadata and optionally launch the first import.
+Register a separate collection with a name, storage destination and initial grants.
 
-**交互与业务规则 / Interaction & Business Rules**
 
-名称去除首尾空格后须有 1–64 个字符，否则在名称旁提示并停用提交。可选填简介、默认写入桶和初始成员。空建后打开 V1.0 草稿；选择首批导入时先建数据集，再显示导入进度。导入失败仍可用原数据集 ID 打开草稿。
+仅空间 Owner 可新建。名称去首尾空白后为 1–64 个字符，不能与空间内活动数据集或保留期内的回收项重名。通过校验后选择创建空集或首批导入。
 
-Trim the name and require 1–64 characters; show the error beside the field and disable submission. Description, default bucket and initial grants are optional. Empty creation opens the V1.0 draft. A first import starts after creation; an import failure leaves the draft accessible under the same dataset ID.
+Only a workspace Owner can create a dataset. Trim the name to 1–64 characters. Reject names in use or reserved in Trash in this workspace. After validation, create an empty dataset or import the first batch.
 
-**前置校验与异常处理 / Validation & Error Handling**
 
-仅当前工作空间具备 `dataset:create` 权限的 Owner / Member 可见并触发入口；Viewer 访问受阻返回 403。名称必填且同空间活动数据集内须满足命名校验，取消、表单校验失败或连续双击提交按钮均通过幂等令牌防止产生重复数据集或孤立空任务。
+Member 的单集管理权不含空间新建权，Viewer 也无入口。下一步暂存配置；取消不登记，正式提交前复查权限和名称。空集从 V1.0 草稿、default 子集和 0 条成员开始。
 
-Only workspace Owners and Members with `dataset:create` permission see and trigger this action; Viewers receive 403. Dataset names are required and checked against active workspace assets. Canceling, validation failures, or double-clicks never create duplicate datasets or orphan jobs thanks to an idempotency token.
-
-**关键数据与接口契约 / Data & Contract**
-
-服务端在单一事务内创建 `dataset_id`（不可变稳定标识）、初始版本 `V1.0`（状态 `draft`、`revision = 1`）、默认子集占位及初始 ACL 记录；创建人自动成为初始 `owner_id` 且包含于 `managers`。
-
-The server atomically creates an immutable `dataset_id`, initial version `V1.0` (`status = draft`, `revision = 1`), default subset metadata, and initial ACLs in one transaction. The creator becomes the initial `owner_id` and is automatically included in `managers`.
+A Member’s dataset rights do not grant creation. Viewers also have no entry. Next stages the setup; cancellation registers nothing. Recheck access and name before submission. Empty datasets start at draft V1.0 with the default subset and zero members.
 
 **关联需求 / Related requirements**
 
-- OVW-IMPORT-01 · 向当前数据集导入数据 / Start an import into this dataset [触发目标 / Opens]：可在最终确认时同步发起首批导入，或先建空草稿后再进入导入向导。 / Users can launch the first import upon confirmation or create an empty draft and import later.
-- CAT-NEW-02 · 为新数据集命名 / Name a new dataset [口径联动 / Related behavior]：新建表单的命名唯一性与字符规则由名称字段校验约束。 / Name uniqueness and character rules are enforced by the dataset name field specification.
+- CAT-NEW-02 · 为新数据集命名 / Name a new dataset [上游数据 / Data source]：名称有效且未被保留后才可继续。 / Require a valid, unreserved name.
+- ACC-MATRIX · 工作空间、资产与版本权限表 / Workspace, asset and version policy [权限约束 / Access policy]：区分空间创建与单集管理。 / Distinguish creation from dataset management.
 
-### CAT-RANGE-01 · 切换至「全部可读数据集」目录范围 / Filter Catalog to All Readable Datasets
+### CAT-RANGE-01 · 全部数据集 / All datasets
 
 筛选与视图 / Filter or view
 
-**用户故事 / User Story**
 
-当算法工程师或质检复核员需要跨项目查找同事维护、且已向自己授予只读或管理权限的数据集时，点击目录顶部「全部数据集」页签，查看当前工作空间内本人有权访问的全部活动资产。
+查找当前空间中自己维护或获准查看的数据集。
 
-When an ML engineer or QA reviewer needs to locate a dataset maintained by another team to which they have read or management access, they select the "All Datasets" tab to view every active workspace asset they are authorized to read.
+Find datasets you manage or may read in this workspace.
 
-**交互与业务规则 / Interaction & Business Rules**
 
-选中后展示当前工作空间内满足可读权限（负责人、Managers、Readers、工作空间全员可见或公开）且未移入回收站的数据集；页签括号数字表示该范围下的可读资产总数，切换至该页签时保留当前关键词与模态筛选并重新计算命中列表。
+默认选中“全部数据集”。先限定当前空间、可用功能和行业范围，再按读取授权和可读版本过滤。页签数是搜索前的可见数据集数，不含已回收项。
 
-Displays all non-trashed datasets in the active workspace where the caller holds read eligibility (owner, Manager, Reader, workspace-wide, or public). The tab badge shows total readable assets in scope while preserving active search keywords and modality filters.
+All Datasets is selected initially. Restrict by workspace, available features and industry scope, then by read grants and readable versions. The tab total excludes Trash and precedes search.
 
-**前置校验与异常处理 / Validation & Error Handling**
 
-括号总数严格按服务端鉴权结果实时返回，绝不包含无权限的私有数据集或已回收资产；若在只读状态下点击某条资产，仅能打开其已发布版本且不显示写入或删除操作。
+只有草稿时仅管理者可见；没有可读版本时不计数。切换保留关键词和布局。无可读数据时，Owner 可新建，其他人联系负责人申请访问。
 
-The badge count reflects server-authorized assets only, excluding unauthorized private datasets and trashed items. Opening a read-only dataset loads its published snapshot without write or delete controls.
+Only managers see draft-only datasets. Exclude assets without a readable version. Retain the query and layout. With no results, Owners can create a dataset; others can request access from its owner.
 
 **关联需求 / Related requirements**
 
-- CAT-FIND-01 · 搜索目录 / Search the catalog [口径联动 / Related behavior]：目录搜索框仅在当前范围页签限定的可见集合内执行二次匹配。 / Catalog search narrows results within the visible set defined by the active scope tab.
-- CAT-RANGE-02 · 切换至「我管理的数据集」目录范围 / Filter Catalog to Datasets Managed by Me [口径联动 / Related behavior]：需要聚焦自己负责和维护的数据集时可切至「我管理的」页签。 / Switch to "Managed by Me" when focusing exclusively on datasets you maintain.
+- CAT-RANGE-02 · 我管理的 / Managed by me [口径联动 / Related behavior]：只看可管理资产时切换范围。 / Narrow to manageable datasets.
 
-### CAT-RANGE-02 · 切换至「我管理的数据集」目录范围 / Filter Catalog to Datasets Managed by Me
+### CAT-RANGE-02 · 我管理的 / Managed by me
 
 筛选与视图 / Filter or view
 
-**用户故事 / User Story**
 
-当数据负责人每天需要集中推进草稿导入、子集维护、版本发布与权限变更时，点击「我管理的」页签过滤掉纯只读参考数据集，只保留本人具备管理写权的资产。
+集中查看可以维护草稿的数据集。
 
-When a data owner wants to focus on daily imports, subset maintenance, version releases, and permission updates without clutter from read-only reference datasets, they select the "Managed by Me" tab.
+Find datasets whose drafts you can maintain.
 
-**交互与业务规则 / Interaction & Business Rules**
 
-仅列出当前用户在当前工作空间下担任数据集负责人（Owner）、被列入数据集 `managers` 名单，或凭借空间管理员角色具备管理权限的活动数据集；切换后保留关键词与布局偏好。
+在全部可读数据集中，保留本人是负责人或属于管理范围、且角色有执行权的数据集。页签数不受关键词影响。
 
-Lists active workspace datasets where the user is the dataset owner, listed in `managers`, or holds workspace-level management authority, while preserving active search text and layout preference.
+Within readable datasets, include those you own or are authorized to manage, provided your role permits execution. Search does not change the tab count.
 
-**前置校验与异常处理 / Validation & Error Handling**
 
-当用户为纯 Viewer 角色且未被授予任何数据集管理权时，该页签显示计数为 0 并展示明确空态提示，而非回退显示「全部可读数据集」造成权限误解。
+空间 Owner 不自动管理每个数据集；Viewer 即使在管理名单中也不能写。无结果时保留当前范围，可主动切回全部数据集。
 
-If a Viewer holds management rights on zero datasets, the tab displays a count of 0 with an explicit empty state rather than silently falling back to "All Datasets".
+Workspace ownership alone does not grant management of every dataset. Even a listed Viewer cannot write. Keep an empty tab selected until the user switches back.
 
 **关联需求 / Related requirements**
 
-- CAT-RANGE-01 · 切换至「全部可读数据集」目录范围 / Filter Catalog to All Readable Datasets [口径联动 / Related behavior]：需要查找他人维护但本人可读的协作数据集时可切回「全部数据集」。 / Switch back to "All Datasets" to find collaborative assets maintained by other owners.
-- CAT-MANAGE-01 · 配置新建数据集的管理成员范围（Managers） / Configure Managers Scope for a New Dataset [上游数据 / Data source]：新建或编辑数据集时配置的 Managers 范围直接决定此页签的命中结果。 / The Managers list configured at creation or sharing directly determines membership in this tab.
+- ACC-MATRIX · 工作空间、资产与版本权限表 / Workspace, asset and version policy [权限约束 / Access policy]：管理授权和角色能力同时生效。 / Both dataset grants and role capabilities apply.
 
-### CAT-RANGE-03 · 查看目录可见范围与权限差异说明 / Explain Catalog Visibility and Scope Differences
+### CAT-RANGE-03 · 查看目录范围说明 / Check catalog scope
 
 入口动作 / Entry action
 
-**用户故事 / User Story**
 
-当同一工作空间的两位同事发现彼此在目录中看到的数据集数量不一致、或搜不到昨天刚删除的数据集时，点击范围提示说明快速厘清工作空间角色、数据集 ACL 与回收站隔离规则。
+解释为什么同事看到的数据集数不同。
 
-When two teammates in the same workspace notice different catalog counts or cannot find a dataset deleted yesterday, they open the visibility helper to understand workspace roles, dataset ACLs, and Trash exclusion.
+Explain why counts differ between colleagues.
 
-**交互与业务规则 / Interaction & Business Rules**
 
-说明清晰区分三项口径：「全部数据集」受本人可读 ACL 与空间隔离限制；「我管理的」仅统计具备版本发布与编辑权限的资产；已移入回收站的数据集不会出现在任何活动目录页签或搜索结果中，需由管理员在回收站查看。
+点击信息图标查看“全部数据集”和“我管理的”的区别。两者均排除回收项，名称或 ID 搜索只在当前范围生效。
 
-Clarifies three rules: "All Datasets" is bounded by personal read ACLs and the active workspace; "Managed by Me" counts only assets with edit/publish rights; and trashed datasets never appear in active catalog tabs or search and must be checked in Trash by managers.
+Click the info icon to compare All Datasets and Managed by Me. Both exclude Trash. Search by name or ID within the selected scope.
 
-**前置校验与异常处理 / Validation & Error Handling**
 
-该说明为只读规则提示，不暴露其他成员拥有的不可见数据集名称、数量或所属人，且说明中的管理权限判定与「我管理的」后端实际过滤条件保持 100% 一致。
+再次点击、按 Escape 或移开焦点收起。查看说明不改变权限、页签和关键词。
 
-This read-only helper never reveals names, counts, or owners of hidden datasets and stays strictly aligned with the backend filter used by "Managed by Me".
+Click again, press Escape or move focus away to dismiss. Access, tab and query stay unchanged.
 
 **关联需求 / Related requirements**
 
-- CAT-RANGE-02 · 切换至「我管理的数据集」目录范围 / Filter Catalog to Datasets Managed by Me [口径联动 / Related behavior]：说明中的管理资格定义与「我管理的」页签筛选口径完全一致。 / The management criteria explained here match the exact filter of "Managed by Me".
-- ACC-MATRIX · 工作空间、资产与版本权限表 / Workspace, asset and version policy [权限约束 / Access policy]：如需核对完整角色与版本操作权限，可跳转工作空间权限总表。 / Consult the access policy matrix for complete role and version action rules.
+- CAT-RANGE-02 · 我管理的 / Managed by me [口径联动 / Related behavior]：核对管理资格。 / Check who can manage datasets.
 
-### CAT-SIZE-01 · 可读版本的记录与子集数 / Rows and subsets in the readable version
+### CAT-SIZE-01 · 有效成员数与子集数 / Active members and subsets
 
 指标与展示 / Metric
 
 
-在打开资产前对比样本量和组织规模，同时避免通过计数泄露未发布草稿。
+在画廊角标或列表样本列比较数据集的规模。
 
-Compare collection size and organization before opening an asset without exposing unreleased membership through counts.
-
-
-显示非负的记录数和子集数，已建立但尚无成员的子集仍计入子集数。切换卡片或列表不改变口径。
-
-Show nonnegative row and subset counts. An existing empty subset counts as a subset. Use the same population in gallery and list views.
+Compare sizes in gallery badges and the list’s sample column.
 
 
-管理者优先读取当前草稿；其他读者使用可读发布快照。按该版本排除已删除行，再分别统计成员数和已定义的子集数。
+汇总单个可读版本下所有子集的有效成员。管理者有草稿取草稿，否则取最新发布版；不跨版本，不受浏览筛选影响。已定义的空子集计入子集数。
 
-Use the current draft for managers when available; otherwise use the readable release snapshot. Exclude deleted members, then count rows and defined subsets independently.
+Count active members across all subsets of one readable version. Use the draft for managers if present, otherwise the latest release. Never combine versions or apply Browse filters. Defined empty subsets count toward the subset total.
+
+
+草稿取当前子集与行，发布版只取该版快照。可见子集按有效 ID 去重；每条未删除且能匹配该集合的成员计一次。无子集定义时两数均为 0；没有行时保留子集数。画廊悬停显示统计版本，列表直接显示。
+
+Read current subsets and rows for a draft, or only the release snapshot. Count distinct valid visible subset IDs and each undeleted row matching one of them. No definitions means both counts are zero; no rows leaves the subset count intact. Hover for the version in Gallery or read it directly in List.
 
 **关联需求 / Related requirements**
 
-- CAT-CARD-05 · 训练、验证与测试划分 / Training, validation and test splits [上游数据 / Data source]：划分条与规模徽标必须来自同一份可读版本。 / The split bar and size badge must use the same readable version.
+- CAT-CARD-05 · 按划分用途汇总全部子集 / Split purposes across all subsets [口径联动 / Related behavior]：四组成员之和等于记录数。 / The four groups sum to the member count.
+- CAT-CARD-04 · 发布、草稿与统计版本 / Releases, drafts and counted version [上游数据 / Data source]：先确定可读版本。 / Resolve the readable version first.
 
-### CAT-COVER-01 · 从目录预览封面打开数据集详情 / Open a Dataset from Its Catalog Cover
+### CAT-COVER-01 · 从封面打开数据集 / Open a dataset from its cover
 
 入口动作 / Entry action
 
-**用户故事 / User Story**
 
-当成员在画廊视图浏览大量多模态资产时，通过直观的缩略图封面快速辨认目标数据集，直接点击封面即可进入该数据集的默认可读版本概览页。
+通过封面辨认画廊里的数据集。
 
-When browsing many multimodal assets in Gallery view, a member identifies the target dataset visually from its cover preview and clicks the cover directly to open the dataset’s default readable version overview.
+Recognize a dataset by its gallery cover.
 
-**交互与业务规则 / Interaction & Business Rules**
 
-点击封面与点击数据集名称执行完全一致的路由跳转（按稳定 `dataset_id` 进入）；含视觉媒体的资产优先抽取当前可读版本中具备读权的首条可用样本缩略图作为封面，纯文本或对话类资产按 `dataset_id` 哈希确定性匹配主题封面图，不会随页面刷新随机变化，也不会把封面图混入样本数据。
+点击封面和点击标题打开同一概览。封面是识别图，不代表第一条样本，不参与计数。
 
-Clicking the cover triggers the exact same navigation by stable `dataset_id` as clicking the title. Visual datasets pick a readable sample thumbnail from the user’s accessible version; text or dialogue datasets deterministically map a cover visual by `dataset_id` hash so it never reshuffles on reload or enters the sample table.
+Clicking the cover or title opens the same Overview. Artwork identifies the dataset; it is not the first sample and contributes no members.
 
-**前置校验与异常处理 / Validation & Error Handling**
 
-封面抽帧严格受当前用户版本可读权限约束：Readers 仅能看到已发布版本中的样本封面，绝不从草稿未发布样本生成预览图。若原件存储连接失效或无可读缩略图，回退至确定性默认封面且保持点击跳转可用。
+有专属素材时使用固定图片或拼图；客服对话集及无媒体素材的普通数据集按 ID 稳定选图，其余使用通用拼图。图片加载失败保留底色和入口。
 
-Cover selection enforces version read permissions: Readers only ever see thumbnails from published versions, never from unpublished drafts. If external storage access expires or no thumbnail is readable, the card falls back to the deterministic cover while keeping navigation active.
+Use dedicated artwork or a fixed montage when available. The support collection and generic datasets without media use stable ID-based artwork. Others use a generic montage. Image failures leave the background and navigation available.
 
 **关联需求 / Related requirements**
 
-- CAT-CARD-01 · 数据集名称 / Dataset name [口径联动 / Related behavior]：封面与标题共用稳定资产标识跳转，不以图片地址区分数据集。 / Both cover and title navigate via the stable dataset ID rather than the image URL.
+- CAT-ACTIONS-01 · 从卡片或列表行打开概览 / Open Overview from a card or row [触发目标 / Opens]：按数据集 ID 打开。 / Open by dataset ID.
 
-### CAT-TASK-01 · 主要任务与模态徽标 / Primary task and modality badge
+### CAT-TASK-01 · 任务与模态标签 / Task and modality label
 
 指标与展示 / Metric
 
 
-帮助用户区分画面相似但用途不同的资产，例如影像检测和图文配对。
+快速区分用途不同的数据集。
 
-Distinguish collections with similar previews but different uses, such as detection and image–text pairing.
-
-
-名称旁用一个简短的任务标签说明用途。无专属业务标签时显示已有模态，不猜测业务类型。
-
-Show one concise task label next to the name. Fall back to registered modalities without guessing a use case.
+Distinguish datasets with different uses.
 
 
-优先读取数据卡已登记的主要任务描述；无任务时取最多两种模态。该摘要不是对每条样本重新分类得到的统计。
+画廊优先按数据集 ID 显示已登记标签，如“多轮对话 · 质检”。无对应标签时按顺序展示可读版本的前两种模态；两者都没有则隐藏。
 
-Prefer the primary task description registered on the dataset card; otherwise use up to two modalities. This is metadata, not a fresh classification of every sample.
+Gallery uses a label mapped to the dataset ID first. Otherwise show the first two modalities in readable version order. Hide the label when neither exists.
+
+
+标签单行省略，最多占标题行的 48%。列表显示可读版本全部已登记模态，不推断每条样本的任务。
+
+Truncate to one line at 48% of the title row. List all registered modalities for the readable version in the table. Do not infer tasks from individual samples.
 
 **关联需求 / Related requirements**
 
-- CAT-CARD-02 · 数据集简介 / Dataset description [口径联动 / Related behavior]：简介可补充任务背景，但不能改变模态字段的实际类型。 / The description adds task context without changing the actual field types.
+- FLD-SCHEMA-INDUSTRY · 行业字段徽章与查看器 / Industry field badges and viewers [口径联动 / Related behavior]：行业字段另按子集结构汇总。 / Specialized fields are summarized separately.
 
-### CAT-ACCESS-01 · 查看目录中的数据集可见范围与权限标签 / Inspect Dataset Visibility Scope in the Catalog
+### CAT-ACCESS-01 · 数据集访问范围 / Dataset access scope
 
 指标与展示 / Metric
 
-**用户故事 / User Story**
 
-当数据负责人或合规审阅者在目录中核对哪些数据集仅限项目小组、哪些对全空间成员开放、哪些已配置对外公开时，通过每张卡片或列表行的访问范围标签快速识别共享边界。
+核对当前共享范围。
 
-When a data owner or compliance reviewer audits which datasets are restricted to a project group, open to all workspace members, or published externally, they check the visibility badge on each catalog card or list row.
+Check who the dataset is shared with.
 
-**交互与业务规则 / Interaction & Business Rules**
 
-标签准确反映当前数据集在所属工作空间下的生效 ACL 策略，区分为「仅指定成员」「工作空间全体成员」与「公开（受空间开关允许）」，并与「禁止导出原件」等保护策略联动呈现。
+画廊和列表显示数据集 access，如“指定用户”“租户内所有用户”或“公开”。“指定用户”表示限定访问名单，不在目录展开姓名。缺失显示 —。
 
-The badge reflects the dataset’s active workspace ACL policy—distinguishing "Specific Members", "All Workspace Members", and "Public" (when enabled by workspace policy)—alongside active protection cues such as export restriction.
+Gallery and List show the dataset access value, such as Assigned Users, Workspace Members or Public. Assigned Users means a restricted roster. Do not list names here. Show — when absent.
 
-**前置校验与异常处理 / Validation & Error Handling**
 
-目录接口在服务端完成鉴权过滤：无权读取的数据集既不会出现在列表与搜索结果中，也不会计入页签总数，防止未授权成员通过搜索关键词探测私有资产存在。仅拥有发布版读权的 Readers 只看到已发布版本摘要，不暴露草稿存在。
+标签不会授权，也不表示可以编辑或导出。访问还须核对当前空间、角色和数据集授权；导出限制另见分享设置。
 
-Catalog filtering executes server-side: unreadable datasets are excluded from both listings and tab counts so unauthorized users cannot probe private asset names via search. Readers with published-only access see published summaries without revealing unpublished drafts.
-
-**关键数据与接口契约 / Data & Contract**
-
-可见性状态源自数据集 `acl.read_scope`（`specific` | `workspace` | `public`）、`acl.readers[]`；`acl.managers[]` 与工作空间策略 `workspace.allow_public` 的交集求值结果。
-
-Visibility is evaluated from the intersection of `acl.read_scope` (`specific` | `workspace` | `public`), `acl.readers[]`, `acl.managers[]`, and workspace policy `workspace.allow_public`.
+The label grants no access and does not imply edit or export rights. Check workspace, role and dataset grants. See sharing settings for export restrictions.
 
 **关联需求 / Related requirements**
 
-- OVW-SHARE-02 · 保存数据集共享权限与导出限制策略 / Save Dataset Sharing Scope and Export Restrictions [上游数据 / Data source]：标签所展示的可见边界与导出限制由数据集分享与权限配置保存决定。 / The displayed visibility scope and export restrictions come from saved dataset sharing settings.
-- ACC-MATRIX · 工作空间、资产与版本权限表 / Workspace, asset and version policy [权限约束 / Access policy]：工作空间角色与数据集 ACL 的完整求值矩阵见权限总表。 / Full workspace-role and dataset-ACL evaluation rules are defined in the access policy matrix.
+- OVW-SHARE-02 · 保存数据集共享权限与导出限制策略 / Save Dataset Sharing Scope and Export Restrictions [上游数据 / Data source]：核对分享名单和导出限制。 / Review sharing and export restrictions.
 
 ### CAT-TIME-01 · 目录更新时间 / Last catalog update
 
 指标与展示 / Metric
 
 
-定位近期发生变更的数据集，与数据产生时间、首次创建时间分别展示。
+比较数据集最近的登记变更。
 
-Identify recently changed collections independently of sample capture time or the original creation date.
-
-
-在目录显示最近一次登记的更新时间；没有具体时刻时不得编造精确到分钟的时间。
-
-Show the most recently recorded update. Without an exact timestamp, do not invent minute-level precision.
+Compare recorded dataset changes.
 
 
-以数据集元信息中的更新时间为准，不取当前浏览时间、样本中最大的拍摄时间或最近一次下载时间。
+画廊底部和列表更新时间列都取数据集 updatedAt。缺失、空串或只有空白时显示 —，不使用当前时间。
 
-Use the collection metadata update timestamp, not the current browse time, latest image capture or most recent download.
+Both layouts use the dataset updatedAt field. Show — for missing or blank values. Never substitute the current time.
+
+
+列表对 ISO 时间按统一格式显示。此字段不取发布时间、最新样本时间或访问时间。
+
+The list formats ISO timestamps consistently. Do not use release, sample or access times.
 
 **关联需求 / Related requirements**
 
-- CAT-CARD-03 · 数据集标识 / Dataset identifier [口径联动 / Related behavior]：更新时间随资产变化，稳定标识不因更新而改变。 / An update may change this time but preserves the stable dataset identifier.
+- CAT-CARD-04 · 发布、草稿与统计版本 / Releases, drafts and counted version [口径联动 / Related behavior]：版本标记与更新时间独立。 / Version labels are independent of the update time.
 
 ### CAT-NEW-02 · 为新数据集命名 / Name a new dataset
 
@@ -966,9 +964,9 @@ Use the collection metadata update timestamp, not the current browse time, lates
 Enter the name teammates will recognize in the catalog, breadcrumbs and import targets.
 
 
-去掉首尾空白后要求 4–20 个字符，同一空间不可重名，回收站保留期内的名称也不能占用；失败时保留已填字段。
+去掉首尾空白后要求 1–64 个字符，同一空间不可重名，回收站保留期内的名称也不能占用；失败时保留已填字段。
 
-Trim surrounding whitespace and require 4–20 characters. Names must be unique within the workspace, including trash reservations. Preserve the form on failure.
+Trim surrounding whitespace and require 1–64 characters. Names must be unique within the workspace, including trash reservations. Preserve the form on failure.
 
 
 保存为 Dataset.name，独立分配稳定的数据集标识。正式创建时再次检查唯一性，防止两个成员同时占用同名。
@@ -1086,7 +1084,7 @@ Canceling or closing clears this pending setup and returns to the catalog. A lat
 
 **关联需求 / Related requirements**
 
-- CAT-NEW-01 · 新建数据集并初始化首版草稿 / Create a Dataset and Initialize V1.0 Draft [口径联动 / Related behavior]：目录新建入口可开始一份独立的创建配置。 / The catalog action starts a separate setup after cancellation.
+- CAT-NEW-01 · 新建数据集与首版草稿 / Create a dataset and its first draft [口径联动 / Related behavior]：目录新建入口可开始一份独立的创建配置。 / The catalog action starts a separate setup after cancellation.
 
 ### CAT-MANAGE-01 · 配置新建数据集的管理成员范围（Managers） / Configure Managers Scope for a New Dataset
 
@@ -1118,7 +1116,7 @@ Persisted on creation as `acl.manage_scope` (`workspace` | `specific`) and `acl.
 
 **关联需求 / Related requirements**
 
-- CAT-RANGE-02 · 切换至「我管理的数据集」目录范围 / Filter Catalog to Datasets Managed by Me [口径联动 / Related behavior]：管理成员配置生效后决定哪些成员能在「我管理的」中看到该数据集。 / Saved Managers configuration determines who sees the dataset under "Managed by Me".
+- CAT-RANGE-02 · 我管理的 / Managed by me [口径联动 / Related behavior]：管理成员配置生效后决定哪些成员能在「我管理的」中看到该数据集。 / Saved Managers configuration determines who sees the dataset under "Managed by Me".
 - CAT-READ-01 · 配置新建数据集的读取范围（Readers） / Configure Read Scope for a New Dataset [口径联动 / Related behavior]：管理范围与发布版读者范围独立配置，Managers 默认包含读权。 / Managers scope is configured independently of published-version Readers and implies read access.
 
 ### CAT-READ-01 · 配置新建数据集的读取范围（Readers） / Configure Read Scope for a New Dataset
@@ -1151,7 +1149,7 @@ Persisted to `acl.read_scope` and `acl.reader_ids[]`, directly driving catalog v
 
 **关联需求 / Related requirements**
 
-- CAT-ACCESS-01 · 查看目录中的数据集可见范围与权限标签 / Inspect Dataset Visibility Scope in the Catalog [口径联动 / Related behavior]：创建生效后目录卡片展示的可见性标签即从此读取范围计算。 / Catalog visibility badges read directly from this configured read scope.
+- CAT-ACCESS-01 · 数据集访问范围 / Dataset access scope [口径联动 / Related behavior]：创建生效后目录卡片展示的可见性标签即从此读取范围计算。 / Catalog visibility badges read directly from this configured read scope.
 - OVW-SHARE-02 · 保存数据集共享权限与导出限制策略 / Save Dataset Sharing Scope and Export Restrictions [口径联动 / Related behavior]：创建完成后仍可在数据集详情的「分享与权限」中随时调整读取范围。 / Read scope can be updated later from the dataset’s Sharing & Permissions panel.
 
 ### OVW-MERGE-11 · 给合并后的子集命名 / Name the merged subset
@@ -1371,14 +1369,19 @@ Count the draft’s subset manifest and full member manifest separately. Resolve
 指标与展示 / Metric
 
 
-访问范围读取数据集当前可见策略，明确列出哪些工作空间角色可以读取即将发布的快照版本。
+发布预检核对当前数据集的访问范围（空间内所有成员或指定成员），确保发版可见边界符合预期。
 
-Reads the dataset’s visibility scope to identify which workspace roles may read the upcoming published snapshot.
+Displays the dataset’s current access scope (Workspace Members or Assigned Members) during release preflight.
 
 
-可见策略本身不授予导出权限；发布与下载环节始终独立核验角色权限与数据集级禁导锁（`forbidExport`），即便设为公开版本也不会解除禁导约束。
+展示当前访问范围策略值；平台仅支持空间内授权访问，无外部公开访问选项。
 
-Visibility alone never grants export rights; release and download flows independently enforce role permissions and dataset-level `forbidExport`, which stays active even on public releases.
+Shows the active workspace access policy; public anonymous access is not supported.
+
+
+如需调整访问范围或禁导出策略，请先取消预检并在「分享与权限」中更新后再发布。
+
+To adjust access scope or export restrictions, close preflight and update Share & Permissions first.
 
 **关联需求 / Related requirements**
 
@@ -1477,14 +1480,19 @@ Evaluate the current user’s version-management grant on this dataset. Recheck 
 指标与展示 / Metric
 
 
-第五项检查针对公开发布范围：仅当数据集设为公开访问时核对开源许可与来源再分发授权，内部范围显示不适用。
+发布预检最后一项核验权限与发布前治理合规状态，确保仅具备管理权的成员才能封存不可变版本。
 
-The fifth check applies to public releases: verify the dataset license and source redistribution rights for public access, and mark non-public scopes as not applicable.
+Verifies management authorization and governance readiness before sealing an immutable snapshot.
 
 
-公开许可核对不替代医疗隐私核验；涉及 DICOM / NIfTI 医学影像时，导入与交付环节仍须独立核验每条序列的布尔脱敏声明与独立核验结论。
+当账号具备数据集版本管理权时通过，否则阻断发布并提示联系版本管理员；平台已下线公开访问，不再触发公开许可检查行。
 
-Public license checks never certify medical privacy; DICOM and NIfTI volumes independently require per-series boolean de-identification declarations and verification status checks at intake and export.
+Passes when the current account holds version management rights and blocks otherwise; public-access checks are retired and no longer rendered.
+
+
+发布成功将固化成员、字段规则、划分用途与派生目录，并记录发布时间与发布人。
+
+Publication freezes members, schema, split purposes, and derived catalog along with timestamp and publisher.
 
 **关联需求 / Related requirements**
 
@@ -1651,19 +1659,19 @@ Read the declared tasks from dataset metadata rather than inferring them from a 
 指标与展示 / Metric
 
 
-让使用者识别数据集登记的许可条件，在分发原件前核对适用权利。
+数据集卡展示当前数据集的许可或来源备注，便于团队判断内部使用边界与下游交付要求。
 
-Identify the dataset’s declared license so recipients can check applicable rights before distributing originals.
-
-
-显示已登记的许可名称；未设置时保持未设置，不据此推断公共领域或允许下载。
-
-Show the registered license name. An unset license means neither public domain nor permission to download.
+Displays the dataset’s license or provenance note on the Overview dataset card.
 
 
-读取对应数据卡的许可值。存储桶的访问权限和数据许可证是不同的信息。
+草稿态读取实时元数据（在编辑信息留空保存时回退为「内部数据」），已发布版本读取该版封存的数据卡快照。
 
-Read the license value on the applicable dataset card, independently of bucket access permissions.
+Reads live metadata on drafts (defaulting to Internal data when saved blank) and the sealed snapshot card on published releases.
+
+
+如需更新来源或协议备注，具备管理权的成员可点击数据集卡右上角「编辑信息」。
+
+Managers can update the note via Edit Info on the dataset card.
 
 **关联需求 / Related requirements**
 
@@ -1976,7 +1984,7 @@ Leave retained items untouched. Navigation neither restores items nor starts cle
 
 **关联需求 / Related requirements**
 
-- CAT-TRASH-01 · 打开数据集回收站并核对保留期 / Open Dataset Trash and Inspect Retention [口径联动 / Related behavior]：需要继续检查保留项时可以从目录再次进入回收站。 / The catalog provides the return path to retained items.
+- CAT-TRASH-01 · 打开数据集回收站 / Open dataset trash [口径联动 / Related behavior]：需要继续检查保留项时可以从目录再次进入回收站。 / The catalog provides the return path to retained items.
 
 ### CAT-DELETE-01 · 待移入回收站的数据集 / Dataset identified for recycling
 
@@ -2129,7 +2137,7 @@ Look up the tombstone and sequence by environment, workspace and original datase
 
 **关联需求 / Related requirements**
 
-- CAT-RESTORE-01 · 检查数据集能否原位恢复 / Inspect dataset restore eligibility [触发目标 / Opens]：保留期内可从回收项发起原位恢复预检。 / Retained items can enter restore preflight before expiry.
+- CAT-RESTORE-01 · 检查数据集能否原位恢复 / Check in-place recovery [触发目标 / Opens]：保留期内可从回收项发起原位恢复预检。 / Retained items can enter restore preflight before expiry.
 
 ### CAT-RECOVER-01 · 恢复沿用的身份与版本关系 / Identity and relationships preserved on restore
 
@@ -2295,7 +2303,7 @@ Atomically clears `trashed_at`/`expires_at`, appends a `dataset.restored` audit 
 **关联需求 / Related requirements**
 
 - CAT-RECOVER-05 · 恢复后的数据访问范围 / Readership after restoration [口径联动 / Related behavior]：恢复写入必须严格执行预检阶段计算出的收紧访问策略。 / Restore commits must enforce the tightened access policy computed during preflight.
-- CAT-RESTORE-01 · 检查数据集能否原位恢复 / Inspect dataset restore eligibility [上游数据 / Data source]：正式提交恢复前必须先完成原身份、文件与权限四项恢复预检。 / All four identity, retention, file, and access preflight checks must precede submission.
+- CAT-RESTORE-01 · 检查数据集能否原位恢复 / Check in-place recovery [上游数据 / Data source]：正式提交恢复前必须先完成原身份、文件与权限四项恢复预检。 / All four identity, retention, file, and access preflight checks must precede submission.
 
 ### CAT-CHECK-01 · 恢复预检检查项 / Restore preflight criterion
 
@@ -2318,7 +2326,7 @@ Derive required criteria from the restore policy rather than listing only succes
 
 **关联需求 / Related requirements**
 
-- CAT-RESTORE-01 · 检查数据集能否原位恢复 / Inspect dataset restore eligibility [触发目标 / Opens]：检查项列表是从回收记录进入预检后的核对内容。 / The criteria are reviewed when a retained item enters preflight.
+- CAT-RESTORE-01 · 检查数据集能否原位恢复 / Check in-place recovery [触发目标 / Opens]：检查项列表是从回收记录进入预检后的核对内容。 / The criteria are reviewed when a retained item enters preflight.
 
 ### CAT-CHECK-02 · 恢复预检的逐项结果 / Finding for each restore check
 
@@ -2857,28 +2865,23 @@ Show the total number of scored rows and preview at most the first hundred. The 
 
 **用户故事 / User Story**
 
-当数据工程师从本地 CSV/Parquet、对象存储清单或数仓 SQL 查出一批已整理好的音频路径、客服质检评分或标注结果，需要精准回填到目标子集的已有样本时，在第 2 步指定样本 ID 列与一个或多个待补充目标列，核对覆盖率与异常明细后安全写入。
+本地表、对象清单和 SQL 结果均可按精确文本 ID（001 与 1 不同）补充业务属性、离线特征或新增独立标注列，绝不新增样本或静默覆盖已有真值列。
 
-When a data engineer brings a local CSV/Parquet, object-storage manifest, or SQL query containing newly arrived audio paths, QA scores, or label columns for existing records, they pick the ID column and one or more columns to supplement in Step 2, inspect match coverage and exceptions, and commit safely.
+Local tables, object manifests, and SQL queries update existing items by exact text ID (001 differs from 1) for attributes, offline features, or new annotation columns without adding items or overwriting ground truth.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-从本地表、授权对象清单或 SQL 结果中选择来源 ID 列，按文本匹配，001 与 1 不同。普通字段默认只补空值，保留 0、false、已确认的空集和已有文件。需另存音轨或标注时选新列，预览中分别看可写、无变化、拒绝和覆盖率。
+精确文本 ID 匹配，普通列默认只填空值并保留 0 与 false；仅未发布草稿可勾选 `overwrite_draft_column` 覆盖命中行并记审计日志，锁定 test 划分与已发布版本始终只读；重复 ID 整组拒绝，冲突整行跳过；衍生媒体支持 FileRef 与 `derived_from`，向量/张量仅存路径或结构声明，新标注列须显式绑定兼容 `target_field`。
 
-Choose the ID column in a local table, authorized manifest or SQL result. Match as text so 001 differs from 1. Fill ordinary blanks by default, retaining 0, false, confirmed empty sets and existing files. Select a new column for a separate track or annotation. Preview writable, unchanged and rejected rows and coverage.
+Matches exact text IDs; regular fields fill blanks only while preserving 0 and false. Only unpublished drafts may enable `overwrite_draft_column` (audited), while locked test items and releases remain read-only. Duplicate ID groups reject, conflicts skip the row, derived media uses FileRef/`derived_from`, vectors/tensors stay declaration-only, and new annotation columns require an explicit compatible `target_field`.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-同一来源 ID 重复，拒绝这个 ID 的全部行。已有非空字段与输入冲突、引用不可读或类型不符，跳过该行并在错误清单标出 ID 和原因。可写行为零时不建列，草稿修订不变。
+提交前实时统计有效、无变化、拒绝条数与各列覆盖进度，支持下载错误行清单并仅写入有效行。
 
-Reject all rows sharing a duplicate source ID. A conflicting nonempty field, unreadable reference or type mismatch skips that row; include its ID and reason in the error list. If no rows qualify, create no column and keep the draft revision.
+Shows live valid, unchanged, rejected counts and column coverage before commit, with rejected-row download and Apply valid rows submission.
 
 **关键数据与接口契约 / Data & Contract**
-
-错误文件给出 record_index、file、line、paths、field、reason。成功回执只列更新成员的 ID，added_count 为 0；原划分和历史修订保留。
-
-Errors identify record_index, file, line, paths, field and reason. A success receipt lists updated member IDs with added_count equal to zero. The original splits and earlier revisions remain unchanged.
-
 
 按 ID 补列默认只补空值，标注另写新列。仅未发布草稿可勾选 overwrite_draft_column，按 item_id 覆盖命中行，记录操作者、列名和行数。锁定 test 和已发布版本只读。
 
@@ -2913,21 +2916,21 @@ Show at most the first five input records with the actual preview count. Collaps
 
 **用户故事 / User Story**
 
-当一个数据集下同时存在多个不同结构的子集（如 `day`、`night`、`audio_calls`）时，数据导入人在第 1 步明确指定本批数据写入哪一个可写草稿和哪一个目标子集（或新建子集），确保结构校验与冲突统计始终对准正确的目标。
+第 2 步顶部只读汇总本次导入的写入模式、目标草稿版本与子集，防止大批量误写入错误位置。
 
-When a dataset contains multiple subsets with distinct schemas (e.g., `day`, `night`, `audio_calls`), the importer picks the target writable draft and subset (or creates a new one) in Step 1 so schema compatibility and conflict checks target the exact right destination.
+Displays a read-only summary of write mode, draft version, and target subset at the top of Step 2 to prevent misdirected writes.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-在「新增样本」模式下，既可选已有子集（系统立即加载该子集已确认字段列表供第 2 步对齐），也可选择「新建子集」输入唯一名称；在「按 ID 补充字段或标注」模式下，仅列出当前草稿中至少含 1 条有效成员的已有子集，支持本地、对象存储与 SQL 三端来源。划分比例分配不在导入向导混入，需导入落库后在概览「数据划分」独立完成。
+标明当前为「新增样本」「按 ID 补充字段或标注」或「按交接清单核对外部精标回件」及目标「版本 / 子集」，右侧提供「返回修改」按钮；当源数据自带 `split` 列时可在下方勾选直接映射来源划分，比例切分则导入后在概览「数据划分」完成。
 
-In "Add Samples" mode, users can pick an existing subset (loading its confirmed schema for Step 2) or create a new subset with a unique name. In "Supplement by ID" mode, only existing populated subsets appear across Local, Object Storage, and SQL sources. Proportional split ratios are configured separately in Split Allocation after commit.
+Shows Add new items, Update by ID, or Verify external handoff with target version/subset and Edit source button. Source `split` columns can optionally map directly in Step 2, while proportional splitting is performed after import in Overview → Split data.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-切换目标子集后会触发确认提示并重算字段映射、ID 命中率与冲突预览，绝不沿用上一子集的旧校验结论；若目标草稿在导入途中已被发布或删除，提交时服务端返回 409 阻断写入。
+确认导入前若目标存储变为不可写，页面顶部会弹出告警并阻断提交。
 
-Changing the target subset prompts confirmation and recomputes column mappings, ID match rates, and conflict counts—never reusing stale validation from another subset. If the draft is published or trashed mid-flow, commit fails with HTTP 409.
+If target storage becomes unwritable before commit, an alert blocks submission until resolved.
 
 **关联需求 / Related requirements**
 
@@ -3308,9 +3311,9 @@ When a QA lead worries Page 1 clusters photos from a single camera or day and fa
 
 **交互与业务规则 / Interaction & Business Rules**
 
-抽样以当前版本、子集、划分及已应用筛选条件下的**全部命中样本**为总体（绝不局限于当前可见页），按不放回算法确保同一 `item_id` 绝不被重复抽中两次；执行后在浏览页临时呈现抽样结果并附带「退出随机抽样 / 固化此抽样名单」快捷控制，不改写原始数据集或排序配置。
+速查规则：从当前筛选命中全集不放回随机抽取指定条数并替换为当前批量勾选名单（不改变列表视图过滤条件），同时在批量操作条提供「撤销抽取」一键恢复抽样前的勾选集合；抽取数须为不超过当前命中数的正整数。
 
-Samples without replacement across the **entire filtered hit population** (never limited to the visible page), guaranteeing no `item_id` appears twice. Displays the temporary sample in Browse with controls to clear sampling or freeze the drawn IDs into a saved list without modifying the dataset.
+Quick rules: draws the requested count without replacement from all active filtered hits and replaces the active batch checkbox selection (without altering list filters), exposing Undo Sample in the batch bar to restore the prior selection; count must be a positive integer within current hits.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -3562,19 +3565,19 @@ Construct draft relationships from source sample, subset and split IDs and conti
 表单配置 / Form field
 
 
-给目录和数据集页头设置可识别的业务名称，已有链接继续按原数据集标识定位。
+数据负责人可在「编辑数据集信息」抽屉更新数据集的展示名称，方便业务线按最新规范检索识别。
 
-Set a recognizable name for the catalog and dataset header. Existing links continue resolving by dataset identifier.
-
-
-去掉首尾空白后应有四至二十个字符；不合格时保留输入，让管理者修正后再次保存。
-
-Require four to twenty characters after trimming. Keep an invalid edit visible so the manager can correct it and save again.
+Dataset managers can update the dataset display name in Edit Dataset Info to reflect current naming conventions.
 
 
-只写当前数据集的显示名称；已发布数据卡仍展示发布时封存的标题。
+必填，去掉首尾空白后须为 1–64 个字符（与新建数据集一致）；超界或为空时阻止保存并内联提示长度要求。
 
-Write the display name on the dataset. Previously published cards retain their captured titles.
+Required; 1–64 characters after trimming (matching Create Dataset). Blocks saving with an inline error when empty or over 64 characters.
+
+
+更新名称仅影响当前数据集展示信息，历史已发布版本的数据卡保留发布时的原始名称。
+
+Updates the live display name only; historical published dataset cards retain their original sealed name.
 
 **关联需求 / Related requirements**
 
@@ -3608,19 +3611,19 @@ Store the dataset description separately from version notes. Editing current met
 表单配置 / Form field
 
 
-标明语料、对话或转写中使用的语言，便于使用者判断语言覆盖范围。
+语种备注用于在数据集卡标注覆盖的主要语言，便于跨语种团队快速筛选和了解语料分布。
 
-Identify languages used in text, conversations or transcripts so consumers can assess language coverage.
-
-
-接受逗号分隔的语言标签，按 BCP 47 规范化；含非法标签或超过十项时指出问题并阻止保存。
-
-Accept comma-separated tags and canonicalize them under BCP 47. Block saving invalid tags or more than ten languages.
+Language notes summarize covered languages on the dataset card for multilingual teams.
 
 
-保存规范化后的语言清单；空清单表示未声明，不推断为界面语言。
+选填自由文本，使用中英文逗号分隔多项（如「中文, English」），最多 10 项；不做强制 BCP 47 格式阻断，超过 10 项时阻止保存并提示。
 
-Persist the canonical language list. An empty list means undeclared and must not inherit the interface language.
+Optional free-text tags separated by commas (e.g., Chinese, English), up to 10 entries. No strict BCP 47 rejection; exceeding 10 entries blocks saving with an error.
+
+
+保存后逐项以徽标形式展示在数据集卡上；纯文本数据集的第四张 KPI 卡直接统计样本 language 字段而非此备注。
+
+Saved entries render as dataset card badges; the text-only Languages KPI counts actual sample language fields rather than this note.
 
 **关联需求 / Related requirements**
 
@@ -3655,27 +3658,21 @@ Persist task names in the supplied order. Declaring a task does not launch proce
 
 **用户故事 / User Story**
 
-当法务或合规负责人补签了某批外采数据的商业使用许可，或需要为早期已发布的版本补录开源许可证（如 Apache-2.0、CC-BY-4.0、内部专有）以解除对外导出限制时，数据负责人在数据集资料中维护许可证与来源说明。
+负责人可在数据来源 / 协议备注栏记录内部采集来源或开源协议说明，供下游使用与合规复核查阅。
 
-When legal or compliance teams finalize commercial licensing for acquired data—or need to assign a license (such as Apache-2.0, CC-BY-4.0, or Proprietary Internal) so downstream teams can export an earlier release—the data owner updates the license and attribution fields in Dataset Info.
+Managers record internal provenance or license notes here for downstream teams and compliance reviews.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-许可证与来源声明属于数据集级持续维护元数据：保存后立即同步到当前草稿、目录数据卡以及后续基于任意历史发布版发起的新导出校验，同时严格保持历史发布版自身冻结的数据卡快照不被篡改（导出清单同时记录本次导出时刻的现行许可与该历史版本封存时的原始声明）。
+选填自由文本，最多 120 字符，随时可编辑修改（无发布后锁定限制）；留空保存时默认写入「内部数据」。
 
-License and attribution are dataset-level maintained metadata: saving updates the active dataset card and governs future export eligibility across releases while preserving each published snapshot’s frozen historical card untouched (export manifests record both current license and historical card provenance).
+Optional free text up to 120 characters, editable at any time with no post-release lock; saving blank defaults to Internal data.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-仅具备数据集管理权的成员可编辑并保存；提交时校验编辑权与数据集元数据乐观锁修订号，冲突返回 409。若数据集已配置为公开访问，禁止将许可证清空为未声明状态。
+新导出清单与数据卡使用当前备注，历史已发布版本的数据卡保留发布当时的记录。
 
-Only dataset managers may edit and save; submissions verify management rights and optimistic metadata revision (409 on conflict). Public datasets cannot clear their license to an unspecified state.
-
-**关键数据与接口契约 / Data & Contract**
-
-写入 `dataset.license_spdx`、`dataset.source_attribution` 与 `metadata_revision + 1`，同步记入审计日志 `dataset.license.updated`（记录修改人、时间与前后值）供合规抽检。
-
-Persists `dataset.license_spdx`, `dataset.source_attribution`, and `metadata_revision + 1`, logging a `dataset.license.updated` audit entry with actor, timestamp, and before/after values.
+New exports use the current note while historical release cards retain the note captured at publication.
 
 **关联需求 / Related requirements**
 
@@ -3754,27 +3751,21 @@ Open the selected dataset/version pair with its current metadata. Require manage
 
 **用户故事 / User Story**
 
-当数据负责人完成草稿的数据导入、字段对齐与划分整理，准备固化一个不可变的正式版本交付给训练或评测团队时，点击概览顶栏「发布版本」，打开结构化发布预检清单逐项排查阻断风险。
+草稿完成导入、字段确认与质量检查后，有管理权的负责人点击「检查并发布」进入发布预检弹窗。
 
-When a data owner finishes imports, schema alignment, and split setup in a draft and is ready to freeze an immutable release for training or evaluation teams, they click "Publish Version" in Overview to run the structured release preflight checklist.
+Once a draft finishes imports and checks, a manager clicks Review & Publish to open the release preflight modal.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-发布前核对草稿修订、成员变化和随版保存的派生结果。缺必填字段或仍有任务写入本草稿时，先处理阻断项。公开交付另需确认许可，监督训练还需核对真值。确认后修订变化，要按新修订重新预检。
+仅当前查看草稿时显示，无管理权时置灰禁用；打开后展示版本号与修订号、发布范围、访问范围、相对上一版的差异摘要、各子集划分用途、待封存派生结果清单及 5 项预检结果表。
 
-Review the draft revision, membership changes and derived results to be sealed. Resolve missing required fields and active writes first. Check licensing for public delivery and truth fields for supervised training. A revision change after confirmation requires a new preflight.
+Shown on drafts and disabled without management rights. Opens preflight showing version/revision, scope, access scope, diff summary against previous release, split purposes, derived catalog, and the 5-row preflight check table.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-从活动草稿发起预检。若缺必填值或有冲突任务，列出相关行或任务号，确认框和发布按钮不可用。修完后重新预检；已发布的版本不能再次发布。
+打开预检不立即发布，须全部 5 项检查通过并勾选确认声明后才启用「确认发布」。
 
-Start preflight on the active draft. Missing values or conflicting jobs show their rows or job IDs and disable confirmation and publication. Check again after correction. A release cannot be published a second time.
-
-**关键数据与接口契约 / Data & Contract**
-
-预检接口 `POST /v1/datasets/{dataset_id}/versions/{version}/preflight` 绑定当前 `draft_revision`；返回 `{ passed, checks[], diff_summary, derived_catalog_to_seal[], preflight_token }`；打开预检不修改草稿状态或修订号。
-
-The preflight endpoint `POST /v1/datasets/{dataset_id}/versions/{version}/preflight` binds the current `draft_revision` and returns `{ passed, checks[], diff_summary, derived_catalog_to_seal[], preflight_token }` without mutating draft state or revision.
+Opening preflight does not publish; all 5 checks must pass and the acknowledgment box must be checked before Confirm publication enables.
 
 **关联需求 / Related requirements**
 
@@ -3821,19 +3812,19 @@ Request sends `dataset_id`, `version`, `expected_draft_revision`, `preflight_tok
 > 关联核心业务流程图：`FLOW-04-VERSION` · 图 4 · 版本草稿 → 发布预检 → 不可变快照 (rowsSha256) → 划分隔离与回收站状态机 / Fig 4 · Version Draft, Release Preflight, Immutable Snapshot (rowsSha256) & Recycle Bin FSM
 
 
-发布后又收到补件，负责人从导入回执重开继承的草稿，应看到实际建稿修订和原操作记录。修订不能退回示例初值，查历史也不新增建稿记录。
+已发布快照只读不可修改，需要增补样本、改字段或调划分时需创建或继续版本草稿。
 
-After a release, more files arrive. Reopening the inherited draft from its import receipt must show the saved revision and original creation event. Never reset the revision to a sample default or log a new creation on a history read.
-
-
-从已发布资产准备下一轮修改，同时保持交付出去的版本可重现。
-
-Prepare the next round of work from published assets while keeping previously delivered versions reproducible.
+Published releases are immutable; create or continue a draft to add items, update schema, or change splits.
 
 
-管理者可选继承已发布版本或使用空草稿；已有草稿时只允许继续该草稿，不能创建第二份并行草稿。确认时保存实际继承的成员、子集与名称；重新打开后先恢复这份草稿，再按原任务回执恢复新增成员。取消不会创建版本，不得从任务号推测继承内容。
+同数据集同时仅允许存在 1 个活跃草稿（已有草稿时弹窗仅提示「继续草稿」不另建）；新建草稿可选「从已发布版本继承选定子集」或「不继承数据建空草稿」，可填 0–64 字符版本名；无管理权限时按钮置灰禁用。
 
-Managers may inherit a release or start empty. If a draft already exists, resume it instead of creating a second concurrent draft. Save the confirmed membership, subsets and name. On reopen restore that draft before applying its import receipts. Cancellation creates nothing; a job ID cannot establish what was inherited.
+Allows at most 1 active draft per dataset (continuing the existing draft instead of creating a second). New drafts inherit selected subsets from a release or start empty, with an optional 0–64 char name; disabled without management rights.
+
+
+继承草稿沿用原样本 ID 与文件引用，发布后才会生成下一不可变版本。
+
+Inherited drafts preserve item IDs and file references until sealed by publication.
 
 **关联需求 / Related requirements**
 
@@ -4048,21 +4039,21 @@ Anchor the menu to the row within the viewport. Published versions prohibit both
 
 **用户故事 / User Story**
 
-当同一数据集陆续汇入不同采集形态的数据（例如已有道路图像子集，新到语音对讲或激光雷达子集，字段与用途互不相同）时，负责人在概览子集区点击「新建子集」为新形态素材建立独立组织单元。
+同一版本内不同模态或用途的数据可拆分到独立子集管理，具备各自字段规则与划分。
 
-When a dataset accumulates distinct collection modalities with different schemas (such as adding call audio or LiDAR scans alongside road images), the data owner clicks "New Subset" in Overview to create a dedicated container.
+Creates an additional subset in the active draft when data requires separate schemas or splits.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-打开新建子集弹窗，录入同版本唯一的子集名称、用途说明及子集保护用途（普通语料 / 监督训练 / 仅评估），确认后创建空子集，其字段 Schema 留待首次数据导入时自动推断并确认。
+仅可写草稿可用（发布版置灰提示切换草稿）；填写 1–64 字符唯一子集名与 0–1000 字符说明，并可通过「仅评估（禁止用于训练）」二态复选框声明评估专用保护（默认普通子集）；新子集自动附带一个空 default 划分，待导入数据或字段定义抽屉首次锁表。
 
-Opens the creation dialog to specify a version-unique name, description, and data-use policy (Ordinary / Supervised / Evaluation-Only). Submitting creates an empty subset whose schema is confirmed during its first import.
+Requires a writable draft. Takes a unique 1–64 char name, optional 0–1000 char description, and a binary Evaluation only (no training) checkbox (default ordinary). Starts with an empty default split pending schema confirmation.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-仅当前处于可写草稿且操作者拥有管理写权时展示并启用；已发布快照与 Readers 隐藏该按钮，避免在只读版本上产生无效入口。
+新建子集不复制其他子集数据；如需复用现有字段或样本请使用「复制子集」。
 
-Visible and enabled only for Managers on an active writable draft; hidden on published snapshots and for Readers.
+Creates an empty subset; use Duplicate Subset to copy schema or rows from an existing subset.
 
 **关联需求 / Related requirements**
 
@@ -4122,27 +4113,21 @@ Read the default flag in the version’s subset configuration, never infer it fr
 
 **用户故事 / User Story**
 
-当数据负责人需要修订子集名称、用途说明或确认某子集属于普通语料子集（可不标注、不划分）还是独立评估保护子集时，在子集配置抽屉切换到「基本信息」页签维护元数据。
+在子集配置弹窗的「基本信息」页签维护子集展示名称、说明与默认预标注本体入口。
 
-When a data owner needs to update a subset’s name, description, or verify whether it is an ordinary corpus subset (requiring neither annotations nor splits) or an evaluation-only protected subset, they switch to the "Basic Info" tab of the subset settings drawer.
+Manages a subset’s display name, description, and default pre-labeling ontology link on the Basic Info tab.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-新建子集时可选择数据用途：普通子集（允许无标签、默认单划分直接发布与导出）、监督训练子集（支持标准训练/验证/测试划分管理）或「仅评估」子集（强制隔离保护，禁止送入训练拟合）。已有子集创建后其保护用途持续生效，禁止降级或与不同保护规则的子集合并。
+支持编辑 1–64 字符唯一名称与 0–1000 字符说明，并展示默认本体绑定摘要与「配置」按钮；切换配置页签或关闭弹窗前若存在未保存修改会弹窗确认。
 
-At creation, a subset can be designated Ordinary/Corpus (publishable and exportable without labels or splits), Supervised (managed train/val/test splits), or Evaluation-Only (protected from training fitting). Once set, protection policies persist and subsets with incompatible protection policies cannot be merged.
+Edits the unique 1–64 char name and 0–1000 char description, and shows the pre-label ontology defaults summary with Configure button. Prompts before discarding unsaved edits when switching tabs or closing.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-仅可写草稿且具备数据集管理权的成员允许保存更改；已发布快照下全部字段只读展示。子集名称同版本内须唯一且非空，提交携带草稿修订号校验防并发冲突。
+子集用途保护在新建时确定（普通或仅评估），基本信息页签不提供画廊默认布局配置。
 
-Edits save only in a writable draft for authorized dataset managers; published snapshots display all fields read-only. Subset names must be non-empty and unique within the version, guarded by draft revision CAS.
-
-**关键数据与接口契约 / Data & Contract**
-
-持久化字段包括 `subset.name`、`subset.description`、`subset.data_use`（`corpus` | `supervised` | `evaluation`）与 `draft_revision + 1`；不改动该子集现有样本成员与划分归属。
-
-Persists `subset.name`, `subset.description`, `subset.data_use` (`corpus` | `supervised` | `evaluation`), and `draft_revision + 1` without altering existing members or split assignments.
+Subset data-use protection is set at creation; gallery layout is configured directly inside Browse Gallery settings.
 
 **关联需求 / Related requirements**
 
@@ -4155,21 +4140,21 @@ Persists `subset.name`, `subset.description`, `subset.data_use` (`corpus` | `sup
 
 **用户故事 / User Story**
 
-当上游团队补交的新清单多出一列语音转写或新相机路径，数据导入人需要先确认当前子集已经锁定了哪些字段类型、必填约束与标注绑定目标，判断哪些列可直接复用、哪些列需新建字段，因此在子集配置抽屉切换到「字段规则」页签。
+切换到「字段规则」页签或点击子集行规则状态，查看已锁定字段结构或在未锁表草稿中首次确认规则。
 
-When a new delivery adds an extra transcript column or camera path, the importer switches to the "Field Schema" tab in subset settings to inspect locked field types, required flags, and annotation target bindings before deciding which columns to reuse or create.
+Opens the Schema tab to inspect locked column definitions or perform initial schema confirmation on an unconfirmed draft subset.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-表格逐列展示字段键名（`field_id`）、展示名、字段用途（原始内容 `row_data` / 元数据 `metadata` / 标注 `annotation`）、数据类型、必填标记、标注绑定的资源列与关联本体版本；派生列单独分组标注来源运行 ID 与生效状态。
+已确认子集以 4 列表格展示「字段名称」「字段类型」「字段用途」「标注对象字段 / 用途」；可切换「派生字段管理」子页签查看本子集生效派生列；草稿管理员还可见待复核回件与「新增字段并按 ID 补值」入口。
 
-Lists each column’s `field_id`, display name, role (`row_data` | `metadata` | `annotation`), data type, required flag, bound media target, and pinned ontology version; derived fields appear in a separate section with source run ID and active status.
+Locked subsets display a 4-column table (Field Name, Type, Role, Annotation Target / Use) alongside a Derived Fields sub-tab; draft managers also access pending return reviews and Add fields and backfill by ID.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-已存在成员数据的字段严禁破坏性静默改类型（如将图像引用改为数值）；未导入过数据的空子集显示「待首次导入确认结构」。已发布版本下字段规则永久只读。
+未锁表草稿可在当前页签增删字段、绑定标注对象并勾选确认后锁定规则。
 
-Columns populated with existing member values cannot undergo destructive silent type changes (such as switching image to number). Empty subsets display "Pending schema confirmation on first import". Published versions are permanently read-only.
+Unconfirmed draft subsets can add/remove fields, bind annotation targets, and lock the schema here.
 
 **关联需求 / Related requirements**
 
@@ -4182,21 +4167,21 @@ Columns populated with existing member values cannot undergo destructive silent 
 
 **用户故事 / User Story**
 
-当评测组需要在一个子集内规范维护训练（`train`）、验证（`validation`）、独立测试（`test`）以及自定义划分（如 `hard_cases`）并明确各自用途时，在子集配置抽屉切换到「划分配置」页签进行管理。
+在「划分」页签集中查看本子集各划分的样本数，新增空划分、重命名展示名、移除合并划分或进入比例切分。
 
-When an evaluation team wants to maintain `train`, `validation`, `test`, and custom splits (such as `hard_cases`) with explicit training vs. holdout roles inside a subset, they switch to the "Splits" tab of subset settings.
+Manages splits in the subset: view live counts, add empty splits, rename display labels, remove/merge splits, or open ratio/manual allocation.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-列表展示该子集全部划分（包括 0 条成员的空划分）、稳定划分键、展示名、划分用途（训练 / 验证 / 独立测试 / 未指定）及当前有效成员数；草稿态下支持新增空划分、更名划分、修改用途或移除划分（非空划分须先迁移全部成员）。
+展示「Split 名称」「本版样本数」「操作」3 列表格，支持「重命名」（更新展示名）与「移除 / 合并」（至少保留 1 个划分，非空时须选同子集承接划分）；下方提供「新增空 Split」与底部「按比例切分 / 划入样本」主按钮；Owner 在含测试样本的草稿上还可见「测试集脏样本受控移除」折叠区。
 
-Displays every split in the subset (including empty 0-member splits), stable split key, display label, purpose (Train / Validation / Test / Unspecified), and active member count. Drafts support adding empty splits, renaming, updating purposes, or removing splits (migrating members first if non-empty).
+Renders a 3-column table (Split, Items in Version, Actions) with Rename and Remove / Merge (keeping >=1 split; non-empty requires a destination), plus Add Empty Split, Split by Ratio / Assign, and the Owner-only dirty test removal disclosure.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-测试集保护规则生效时，禁止将已锁定的测试划分改标为训练用途或静默删除；修改划分用途仅更新草稿元数据，不自动移动样本成员，也不改动任何历史发布版本。
+普通子集可以不划分；已发布版本仅支持只读查看划分数与管理员重命名展示名，禁止增删划分或重新分配成员。
 
-When test-set lock is active, locked test splits cannot be relabeled for training or silently deleted. Updating split purpose modifies draft metadata only—never moving members or altering historical releases.
+Splits are optional for ordinary subsets; published versions block structural split changes and member reallocation.
 
 **关联需求 / Related requirements**
 
@@ -4288,21 +4273,21 @@ Persists `field.ontology_id` and `field.ontology_version_id` on the subset field
 
 **用户故事 / User Story**
 
-当数据负责人在子集设置抽屉修改了子集展示名称、用途说明或画廊默认布局后，点击「保存更改」，原子写回当前草稿并同步刷新概览子集列表与数据浏览范围选择器。
+点击「保存」提交对当前子集名称与说明的修改，写入当前可写草稿并更新修订号。
 
-After updating a subset’s display name, description, or default gallery layout in the subset drawer, the data owner clicks "Save Changes" to atomically persist edits to the draft and refresh both Overview and Browse selectors.
+Saves changes to the subset’s name and description into the active writable draft and increments revision.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-仅当表单内容相对已保存状态发生实际改动时启用保存按钮；保存后保留该子集的稳定 `subset_id`、全部样本成员与划分映射，并立即在概览与浏览下拉框呈现新名称与默认布局。
+要求名称为 1–64 字符且不与本版其他子集重名，说明不超过 1000 字符；非可写草稿或无管理权时拒绝保存。
 
-Enabled only when dirty edits exist. Preserves the subset’s stable `subset_id`, member roster, and split assignments while immediately updating labels and default gallery layouts across Overview and Browse.
+Validates a unique 1–64 char name and description up to 1,000 chars; rejects writes on published releases or without manage rights.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-提交前校验操作者管理写权、目标版本仍为可写草稿、`expected_draft_revision` 无并发冲突以及新名称在当前版本内唯一非空；校验不通过或发生 409 冲突时保留用户输入并定位报错项。
+保存后仅更新子集名称与说明，不影响已有样本 ID、字段规则与划分配置。
 
-Validates manager write access, active writable draft status, `expected_draft_revision` CAS match, and unique non-empty name within the version. Validation failures or 409 conflicts preserve user input and focus the error.
+Updates metadata only without altering item IDs, locked schema, or splits.
 
 **关联需求 / Related requirements**
 
@@ -4420,21 +4405,21 @@ Resolve the name from the dataset identity passed into transfer and recheck exis
 
 **用户故事 / User Story**
 
-当现任负责人或空间管理员在交接弹窗中指定接班人时，面对工作空间内可能存在重名成员的情况，需要准确核对账号邮箱与成员 ID，选出真正具备管理资格的接管者。
+移交数据集负责人时，从候选下拉框选择一名具备本数据集管理权的有效工作空间成员接管。
 
-When selecting a successor in the transfer dialog—especially in large workspaces with duplicate display names—the owner or administrator verifies email and account ID to choose the exact eligible colleague.
+Selects an eligible workspace member who already manages this dataset to take over ownership.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-下拉列表仅枚举当前工作空间内状态活跃、具备数据集管理资格（Owner / Admin / Member，排除纯 Viewer 与已停用账号）且不同于现任负责人的成员，每项同时展示姓名、邮箱与唯一账号 ID 尾号，支持关键词即时过滤。
+下拉框展示姓名与邮箱，自动排除当前负责人、纯 Viewer、已停用账号以及当前尚未具备本数据集管理权的成员；若无可选候选人，下方显示空态引导并禁用「确认转移」。
 
-The picker enumerates only active workspace members eligible to manage datasets (Owner / Admin / Member, excluding Viewers and deactivated accounts) other than the current owner. Each option displays display name, email, and unique account ID suffix with instant filtering.
+Displays active candidates as Name · Email, excluding the current owner, Viewers, disabled accounts, and members without dataset management rights. Shows empty-state guidance and disables Confirm Transfer when none qualify.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-若当前工作空间没有其他符合资格的成员，显示明确空态引导管理员先在空间设置中邀请成员或调整角色，禁止将负责人设为自己、外部非空间账号或只读 Viewer。
+如需将负责人移交给尚无管理权的成员，请先在「分享与权限」将其加入管理范围。
 
-If no other eligible member exists in the workspace, displays guidance to invite a collaborator or upgrade a role in Workspace Settings. Selecting oneself, an outside account, or a Viewer is blocked.
+Grant the target member management rights in Share & Permissions first if they do not appear in the list.
 
 **关联需求 / Related requirements**
 
@@ -4469,27 +4454,21 @@ Record it with the target, previous and new owners and event time without overwr
 
 **用户故事 / User Story**
 
-当操作者核对好数据集标识、原负责人、接管人账号与交接原因后，点击「确认变更负责人」，正式完成该数据集的单一负责人交接并留下可回溯的审计凭证。
+确认转移负责人后立即更新数据集归属并写入交接审计记录，确保管理权平稳过渡不断档。
 
-Once the dataset ID, outgoing owner, successor account, and optional reason are verified, the actor clicks "Confirm Ownership Transfer" to atomically reassign single-owner accountability with a permanent audit trail.
+Commits ownership transfer with an audit trail while keeping management access continuous.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-交接成功后，新负责人立即成为唯一 `owner_id` 并自动纳入 `managers` 名单，原负责人默认保留在 `managers` 中避免交接瞬间断档（后续如需撤权由新负责人或空间管理员在「分享与权限」中调整）；界面即刻刷新目录卡片、概览页头负责人展示及最近操作记录。
+仅当前数据集负责人或具备读取权的空间 Owner 可执行；提交后更新负责人姓名、邮箱与交接日志，若当前管理范围为「指定用户」会自动将原负责人保留在指定管理用户列表中，避免移交瞬间丧失管理权。
 
-Upon commit, the successor becomes the sole `owner_id` and is added to `managers`. The outgoing owner stays in `managers` by default to prevent sudden operational lockouts (and can later be removed via Sharing & Permissions). Catalog cards, overview headers, and activity logs refresh immediately.
+Allowed only for the current owner or a workspace Owner with read access. Updates owner identity and transfer history; when Management Scope is Assigned Users, automatically retains the previous owner in managerUsers to prevent an immediate lockout.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-服务端在事务内复验三项条件：操作者仍具备交接权、接管人仍为当前空间活跃非 Viewer 成员、当前 `owner_id` 与页面打开时一致（防两位管理员并发交接给不同人导致 409 冲突）。失败时保留表单原态并明确提示原因。
+提交前重检账号、空间与原负责人是否并发变更，发生冲突时中止提交并提示刷新。
 
-Inside a transaction, the server re-checks caller authority, successor eligibility, and CAS equality on `expected_owner_id` (returning 409 if another admin transferred concurrently). Errors keep the form intact with clear guidance.
-
-**关键数据与接口契约 / Data & Contract**
-
-更新 `dataset.owner_id` 与 `acl.manager_ids[]`，写入审计事件 `dataset.ownership.transferred`（记录 `previous_owner_id`、`new_owner_id`；`actor_id`、`reason`、`transferred_at`），不修改任何版本快照、样本内容或外部存储凭据。
-
-Updates `dataset.owner_id` and `acl.manager_ids[]`, writes audit event `dataset.ownership.transferred` (`previous_owner_id`, `new_owner_id`, `actor_id`, `reason`, `transferred_at`), and leaves all version snapshots, samples, and external storage credentials untouched.
+Rechecks workspace, actor, and prior owner before committing to prevent concurrent transfer conflicts.
 
 **关联需求 / Related requirements**
 
@@ -4610,34 +4589,7 @@ Retention processing checks references before removing managed copies. Preserve 
 
 **关联需求 / Related requirements**
 
-- CAT-RESTORE-01 · 检查数据集能否原位恢复 / Inspect dataset restore eligibility [触发目标 / Opens]：选择恢复会先进入保留内容预检。 / Selecting restore opens the retained-content checks first.
-
-### CAT-ACTIONS-01 · 从目录行或卡片打开数据集详情 / Open Dataset Details from Catalog Row or Card
-
-入口动作 / Entry action
-
-**用户故事 / User Story**
-
-当成员在目录的画廊卡片或紧凑列表中确认目标数据集后，点击卡片主区域、列表行或「查看」按钮进入数据集详情，避免在目录列表直接误触高危删除或变更操作。
-
-After locating the right dataset in Gallery or List view, a member clicks the card body, table row, or "View" action to enter dataset details without risking accidental destructive actions directly inside the catalog list.
-
-**交互与业务规则 / Interaction & Business Rules**
-
-目录仅保留无破坏性的「查看」主操作，不提供一键删除按钮；进入后默认打开该用户可读的最新版本概览页（Managers 优先进入活跃草稿或最新发布版，Readers 自动定位至最新已发布版本）。删除、转移负责人与存储检查统一收敛在数据集详情的「更多」菜单中完成完整二次确认。
-
-The catalog exposes only the non-destructive "View" action with no one-click delete. Opening navigates to the caller’s default readable version overview (active draft or latest release for Managers; latest published version for Readers). Deletion, ownership transfer, and storage inspection live behind confirmation flows in the dataset "More" menu.
-
-**前置校验与异常处理 / Validation & Error Handling**
-
-若点击瞬间该数据集已被其他管理员移入回收站或当前用户读权被撤销，服务端返回 404/403，前端弹出明确状态提示并自动刷新目录列表，不进入残缺空白页。
-
-If another administrator trashed the dataset or revoked access just before clicking, the server returns 404/403, the UI shows an explicit notice, and the catalog refreshes rather than rendering a broken page.
-
-**关联需求 / Related requirements**
-
-- OVW-REMOVE-01 · 发起数据集软删除检查并进入回收确认 / Initiate Dataset Soft-Delete Review and Confirmation [口径联动 / Related behavior]：高危删除操作需进入数据集详情核对版本影响与保留期后再确认。 / Destructive deletion requires entering dataset details to review version impact and retention first.
-- OVW-TAB-01 · 切换至当前版本的「概览」工作台 / Switch to Dataset Version Overview Tab [触发目标 / Opens]：点击查看后默认进入目标数据集当前可读版本的概览页。 / Clicking View opens the Overview tab of the dataset’s default readable version.
+- CAT-RESTORE-01 · 检查数据集能否原位恢复 / Check in-place recovery [触发目标 / Opens]：选择恢复会先进入保留内容预检。 / Selecting restore opens the retained-content checks first.
 
 ### CAT-STEP-02 · 了解建立数据集后的可选导入步骤 / Inspect the optional import step
 
@@ -4984,9 +4936,9 @@ Resolve actions against the view identity and show no fictitious row actions for
 Details opens the overview. When issues exist, Failures & retry opens and focuses the diagnostics for that run.
 
 
-只读角色可查看异常明细。草稿管理者还需具备执行权限与原始输入才能重试。瞬时超时可重试；结构或映射错误须修正配置。
+【操作速查】每条预标注记录提供「查看详情」入口；当存在失败成员时显示「查看失败（N）」按钮，点击直达本次运行详情页的失败诊断与类别映射快照区，并在详情内对瞬时失败发起幂等重试。仅草稿版且具运行权限的成员可执行重试。
 
-Readers can inspect failures. Retrying requires draft management and execution rights plus the original inputs. Timeouts may be retried; fix mapping or structure errors first.
+Quick ref: Each run row opens Run Details; when failures exist, View Failures (N) jumps directly to failure diagnostics and the class mapping snapshot inside Run Details, where transient failures can be retried idempotently by draft managers with run permission.
 
 
 按运行标识关联输入快照、处理状态和对应结果集，不能混入同名的其他运行。
@@ -5318,27 +5270,27 @@ Use a CSV, JSONL or Parquet manifest for cross-folder links, custom combinations
 
 - IMP-TREE-PREVIEW · 核对前 5 行预览与字段归属 / Review the first five rows and field mappings [口径联动 / Related behavior]：对照预览核实每条样本的文件。 / Check the files in each preview row.
 
-### IMP-SDK-ESCAPE · 在导入第 2 步展开复杂自定义结构的 Python SDK 快捷代码 / Expand Custom-Structure Python SDK Escape Hatch in Step 2
+### IMP-SDK-ESCAPE · 通过第 1 步 SDK / API 指南接入复杂自定义结构 / Ingest custom structures via Step 1 SDK / API guide
 
 入口动作 / Entry action
 
 **用户故事 / User Story**
 
-当数据工程师在第 2 步检查上传文件时发现目录嵌套过深、需要跨多张业务表做自定义 Join 或先写脚本清洗复杂嵌套结构，超出网页表单标准配对能力时，无需退出向导；直接在第 2 步底部展开「复杂自定义结构请用 Python SDK」获取一键可复制的 `draft.ingest(...)` 示例。
+当本地表或标准标注包无法表达复杂嵌套结构或大体积分片时，开发者可从第 1 步打开 Python SDK 与 REST OpenAPI 指南获取完整接入代码。
 
-When a data engineer discovers in Step 2 that nested directories, multi-table joins, or programmatic preprocessing exceed standard browser form pairing, they expand the collapsed "Use Python SDK for complex custom structures" panel at the bottom of Step 2 to copy a ready-to-run `draft.ingest(...)` script.
+When custom nested schemas or large shards exceed form-based upload, developers open the Python SDK & REST OpenAPI guide from Step 1.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-面板默认收起以免干扰普通表单用户；展开后自动注入当前工作空间、数据集 ID、草稿版本、目标子集与当前写入模式（新增样本或按 ID 补充），呈现完整的 `from tars import Client` + `draft.ingest(...)` 调用片段与一键复制按钮。
+第 1 步「选择来源」右上角「代码示例」及格式说明中的「通过 SDK / API 接入 →」可打开抽屉，提供 `from tars import Client`、`draft.ingest(...)` 模板、4 步流程与底层 1:1 REST 端点参考（旧版第 2 步底部折叠面板已统一收口至第 1 步）。
 
-Collapsed by default to keep the standard UI clean. Expanding injects the active workspace, dataset ID, draft version, target subset, and write mode (`add` or `supplement`) into a complete copyable `from tars import Client` + `draft.ingest(...)` snippet.
+Code examples in Step 1 Choose Source and Use SDK / API → in format help open the guide drawer with `from tars import Client`, `draft.ingest(...)` templates, and 1:1 REST endpoints (replacing the retired Step 2 bottom disclosure).
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-认证凭据固定以环境变量占位符输出；若当前处于尚未创建落库的新数据集流程，提示用户在确认建集后再替换 `<dataset_id>` 与 `<subset_id>` 占位符。复制操作不会自动触发任务或退出当前导入页面。
+指南仅提供复制与下载 `.py` / 接口摘要 JSON 模板，不直接执行导入任务。
 
-Auth credentials always render as environment-variable placeholders. During uncommitted dataset creation, reminds the user to replace `<dataset_id>` and `<subset_id>` once created. Copying never triggers a job or leaves the page.
+Provides copyable code and downloadable `.py` / endpoint summary JSON without executing imports directly.
 
 **关联需求 / Related requirements**
 
@@ -5353,17 +5305,23 @@ Auth credentials always render as environment-variable placeholders. During unco
 
 **用户故事 / User Story**
 
-第 2 步表头支持把每列映射到已有子集字段、新建字段或跳过不导入。全平台共用一套 34 种字段类型口径并按「核心素材与模态内容 / 基础属性与元信息 / 标注与预测结果」三大业务分组呈现，新建字段下拉按当前列的数据形态兼容度与当前开放行业范围分组展示所有合法可转换类型（文本列可选 string/category/datetime 及路径型媒体；数字与布尔列可选 integer/number/boolean/string/category；数组与对象列可选 json/tags/媒体列表及对话、候选、分段、检测框、分割、分类、偏好排序与已开放的视频时间段/轨迹），仅隐藏无法转换的行业二进制格式。Parquet 内嵌二进制图片列（struct<bytes: binary, path: string> 或裸 binary 图像）按 JPEG/PNG/WebP/GIF 魔数自动识别为 image：bytes 非空优先解出预览，bytes 为空则退回 path 走常规路径关联，bytes 与 path 均为空时记为 null 不阻断整批。任意编号列或划分列可另存为来源 ID 或来源划分；来源 `split` 列校验合法划分值（`train、val 或 test`），遇非法值明确标出并阻断误写，不静默覆盖平台主键与实际划分。
+第 2 步预览表头支持逐列映射已有字段、新建字段、标记来源 ID/划分或跳过不导入，并在表头内联完成类型与标注绑定校验。
 
-Step 2 headers map each source column to an existing field, a new field, or Skip. Sharing the single 34-type catalog organized into three business groups (Core Media & Modality Assets, Basic Attributes & Metadata, Annotations & Predictions), the New Field dropdown groups all valid convertible types for each column’s data shape within the active domain scope while hiding impossible binary domain formats. Parquet embedded binary image columns (struct<bytes: binary, path: string> or raw binary images) auto-detect as image via JPEG/PNG/WebP/GIF magic bytes: non-empty bytes takes priority for preview, empty bytes falls back to path matching, and cells empty in both normalize to null without blocking the batch. Identifier or partition columns can be stored as source ID/split; source `split` values validate against `train`, `val`, or `test` and flag invalid values without overwriting platform IDs or real splits.
+Step 2 preview headers let you map each source column to an existing field, create a new column, assign source ID/split role, or skip it with inline validation.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-自定义命名的数组列默认保留为 JSON；手动切为转写分段、检测框、偏好排序等标注类型时，系统立即对整列结构执行校验并核对目标列绑定（target_field）：仅有一个兼容目标列时自动预选并标明可更改，存在两个及以上兼容目标列时强制手动指定、绝不静默猜测首图；跳过或改类型移除被依赖目标列时立即阻断并提示重绑。
+扫描前 500 行推断类型（全空列需手选，结构校验覆盖全表含第 6 行及以后）；勾选「将来源 split 列映射为系统划分」时自动将 `val`/`validation` 归一化为 `validation` 并保留 `train`/`test`；标注列单兼容媒体自动预选可更改，多兼容媒体强制显式选择 `target_field`，跳过或改类型导致依赖失效时阻断并提示重绑。
 
-Custom-named arrays default to JSON. Switching a column to an annotation type such as segments, detections, or preference_ranking validates the entire column immediately and checks target_field binding: a sole compatible target auto-selects as changeable, two or more candidates require explicit selection without guessing the first image, and skipping or retyping a referenced target blocks until rebound.
+Probes up to 500 rows for type inference while validating every row including row 6+. Mapping source `split` normalizes `val`/`validation` to `validation` and keeps `train`/`test`. Annotations auto-select a single compatible media column as changeable, require explicit `target_field` among multiple candidates, and block if a referenced media column is skipped or changed.
 
 **前置校验与异常处理 / Validation & Error Handling**
+
+来源 split 可填 train、val 或 test，也接受 validation。标出非法值并阻止误写。Parquet 内嵌图片按文件头识别 JPEG、PNG、WebP 或 GIF；支持裸二进制或 bytes 与 path 组合。优先解码 bytes，空时按 path 关联，两者都空记为 null。
+
+Source split accepts train, val, test or validation. Flag invalid values and block incorrect writes. Identify JPEG, PNG, WebP or GIF by signature in Parquet binary images. Accept raw binary or a bytes/path pair. Decode bytes first, fall back to path, and record null if both are empty.
+
+**关键数据与接口契约 / Data & Contract**
 
 先看前 500 行：整数遇小数升为 number，数字或布尔混入文本转 string，全空列手选。框与轮廓默认 norm_xywh；pixel_xyxy、pixel_xywh 按 target_field 原图宽高归一，缺尺寸或越界标出行号。图集对象用 media_index，从 0 开始。
 
@@ -6265,7 +6223,7 @@ DatasetVersion.subsets (array) lists the version’s subsets; Subset.splits (arr
 
 **关联需求 / Related requirements**
 
-- CAT-CARD-05 · 训练、验证与测试划分 / Training, validation and test splits [口径联动 / Related behavior]：空划分算在结构数量里，但不会占据样本分布条的宽度。 / An empty partition counts here but takes no width in the distribution bar.
+- CAT-CARD-05 · 按划分用途汇总全部子集 / Split purposes across all subsets [口径联动 / Related behavior]：空划分算在结构数量里，但不会占据样本分布条的宽度。 / An empty partition counts here but takes no width in the distribution bar.
 
 ### OVW-KPI-04 · 查看本版外部对象原位引用样本数（资源引用 KPI） / Inspect External In-Place Reference Count KPI
 
@@ -6273,21 +6231,21 @@ DatasetVersion.subsets (array) lists the version’s subsets; Subset.splits (arr
 
 **用户故事 / User Story**
 
-从概览检查这版数据有多少条样本登记了资源地址。要确认文件大小、存放位置或能否读取，可继续查对应对象。
+媒体类数据集在概览第四张 KPI 卡展示带主资源地址的样本数，纯文本数据集则自动切换展示覆盖语种与脱敏状态。
 
-Use Overview to count samples with a registered resource address in this version. Inspect the object separately for size, location or readability.
+For media datasets, the fourth KPI card shows how many live samples carry a primary resource address; text-only datasets display the separate Languages / PII card instead.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-按当前版本中有资源地址的样本计数。同一条样本含六路相机和一份点云仍计一条。托管地址也可计入；这个数字不说明原件已能打开，也不能据此计算外部存储用量。
+对本版未删除且按 sample_id 去重后的样本，统计主 uri 字段非空的条数；同一地址被多条样本引用时分别计入；不扫描其他多机位/点云列，也不发起文件可达性探测。
 
-Count samples with a resource address in this version. Six cameras and a point cloud on one sample count once. Managed addresses also qualify. The count establishes neither file readability nor external storage usage.
+Counts deduplicated live samples in this version whose primary uri field is truthy. Shared addresses count once per sample; other media columns and file reachability are not probed.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-已登记地址后来失权或失效，样本仍计入有地址的条数。打开原件时提示具体读取结果；统计卡不因此改记存储归属。
+若需核查各多模态列的完整引用与缺失状态，请进入数据浏览查看明细或在导入/导出阶段执行完整性检查。
 
-A registered address still counts if it later expires or loses access. Opening the original reports the read outcome; the count does not change storage ownership.
+Inspect individual media columns in Browse or run full reference validation during Import and Export.
 
 **关联需求 / Related requirements**
 
@@ -6327,27 +6285,21 @@ No unauthenticated public URLs or QR codes are issued; opening the panel or copy
 
 **用户故事 / User Story**
 
-当数据负责人或空间管理员调整协作团队名单（例如新增算法评测团队为只读成员，或限制外协团队禁止导出原始素材）时，在「分享与权限」面板确认新策略并保存，使权限规则立即对整个工作空间生效。
+数据集管理员在「权限设置」页签完成管理范围、访问范围与禁导出保护调整后，点击底部「保存」立即写入生效。
 
-When a data owner or workspace administrator updates collaborator access—such as granting an evaluation team read-only access or restricting external reviewers from exporting raw media—they save the updated policy in "Sharing & Permissions" so it takes immediate effect across the workspace.
+Dataset managers click Save on the Permissions tab to commit management scope, access scope, and export protection policy.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-支持分别维护 Managers（可编辑草稿与发布版本）、Readers（仅读已发布版本）以及 `forbid_export`（禁止被分享成员导出原件）开关。所有变更仅在显式点击「保存」后原子生效；未保存关闭弹窗时提示放弃更改，不影响现有授权。
+管理范围与访问范围仅支持「指定用户」或「空间内所有成员」（已彻底移除外部公开选项）；开启「禁止导出原件」后将阻断包括管理员与负责人在内的全员导出，如需导出须先关闭此保护；存在未保存更改时关闭弹窗会弹出二次确认防止误丢配置。
 
-Maintains Managers (draft editing and release rights), Readers (published-version read-only access), and the `forbid_export` switch independently. Changes take effect atomically only upon clicking "Save"; closing with unsaved edits prompts confirmation without mutating active grants.
+Management and Access scopes support Assigned Users or Workspace Members only (public access removed). Enabling forbid_export blocks exports for all members including managers and owners until disabled. Closing with unsaved edits prompts before discarding.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-服务端严格校验操作者必须为数据集负责人或空间管理员，校验所有指定成员属于当前工作空间且未停用，确保负责人始终保留在 Managers 中；若工作空间关闭 `allowPublic`，禁止保存公开可见策略。提交携带 `expected_policy_revision` 防并发覆盖，冲突返回 409 提示刷新重核。
+保存前实时重检管理权，权限变更会作用于数据集全部版本与子集并写入操作日志。
 
-The server verifies the caller is the dataset owner or workspace admin, confirms every selected user is an active workspace member, ensures the owner stays in Managers, and blocks public scope when `workspace.allowPublic` is false. Submissions pass `expected_policy_revision` for optimistic concurrency, returning 409 on conflict.
-
-**关键数据与接口契约 / Data & Contract**
-
-写入 `dataset_sharing_policy`（含 `manage_scope`、`manager_ids[]`、`read_scope`、`reader_ids[]`、`forbid_export`、`policy_revision + 1`）；记录审计日志 `dataset.sharing.updated`（前后差异快照），并即时刷新所有关联下载、导出与链接访问的权限判定。
-
-Writes `dataset_sharing_policy` (`manage_scope`, `manager_ids[]`, `read_scope`, `reader_ids[]`, `forbid_export`, `policy_revision + 1`), records a `dataset.sharing.updated` audit diff, and immediately enforces the new policy on all exports, downloads, and link visits.
+Rechecks management rights on submit; changes apply across all versions and subsets and write an activity log entry.
 
 **关联需求 / Related requirements**
 
@@ -6382,19 +6334,19 @@ Share preserves the current route and run ID. Managers can switch to Permissions
 指标与展示 / Metric
 
 
-回答当前版本实际包含多少条未删除样本，不受浏览页分页影响。
+概览第一张 KPI 卡与页头副标题展示本版实际有效样本规模，以及草稿态下最近编辑协作者，帮助团队快速判断资产体量与协作进展。
 
-Count live samples in the selected version regardless of the browser page size.
-
-
-显示非负整数并使用千分位。页头与本版卡片取同一版；草稿显示该版最近更新时间，发布版显示快照发布时间。初始道路 V1.0 为 240 条、1 个子集；V1.1 发布后为 360/2，下一草稿新子集加一条才为 361/3。切换中也不能出现小数。
-
-Display a nonnegative integer with thousands separators. Use the same version for the heading and card. Show the latest draft update or the selected release’s publication time. Road V1.0 has 240 members in one subset; released V1.1 has 360 in two. Only the next draft reaches 361 in three after an import. Counts remain integers while switching.
+The first KPI card and dataset header subtitle show the live sample count for this version and the latest draft editor so teams can assess scale and collaboration status at a glance.
 
 
-Sample.id (string) 是成员的稳定标识，Sample.deleted (boolean) 标记删除。对当前版本的成员先排除已删除，再按 id 去重计数；草稿增删或切换版本后重算。
+本版样本数合并全部可读子集与划分，剔除软删记录（Sample.deleted）并按唯一 sample_id 去重，不受浏览筛选影响；页头副标题在草稿态同步拼接「草稿协作 · 最后编辑 <操作者>」（取最新操作日志 actor，缺失时回退数据集负责人）。
 
-Sample.id (string) identifies a member; Sample.deleted (boolean) marks removal. Within the selected version discard deleted rows and count distinct IDs. Recompute after draft membership changes or switching versions.
+Counts distinct nondeleted sample IDs across all readable subsets and splits, ignoring Browse filters. In draft mode, the header subtitle appends Draft · Last edited by <actor> (from the latest activity entry, falling back to the dataset owner).
+
+
+草稿读取当前工作行，已发布版本读取不可变快照；子集数与更新时间/发布时间同列展示在页头副标题中。
+
+Drafts read live rows while published versions read immutable snapshots; subset count and draft-update or release timestamps appear alongside in the header subtitle.
 
 **关联需求 / Related requirements**
 
@@ -6405,19 +6357,19 @@ Sample.id (string) identifies a member; Sample.deleted (boolean) marks removal. 
 指标与展示 / Metric
 
 
-项目负责人要知道还剩多少样本需要跑模型。当前版本中，模型已返回有效或合法空结果，或导入时明确用作预标注且解析成功的样本，都算已覆盖。
+概览第三张 KPI 卡汇报当前版本的预标注覆盖进度，辅助标注负责人决定是否发起补标或全量预标注。
 
-To plan the next model run, count samples with valid or valid-empty model results or successfully parsed imports explicitly designated as pre-labels in this version.
-
-
-同一样本即使有多个结果也只算一次。只导入真值或未指定用途的标注不会提高覆盖条数。仅原文、未提供和解析失败都不算预标注完成。
-
-Count an item once even if multiple sources match. Ground truth, unspecified use, raw-only records, missing labels and failed parses do not establish pre-label coverage.
+The third KPI card reports pre-labeling coverage for the active version to help leads decide whether to run additional batches.
 
 
-分母是本版未删除的不同样本数。例如原有 46 / 360，新增两条只有真值的样本后是 46 / 362。显示一位小数；没有样本显示“—”。浏览中的“有标注”还包括真值，不能直接用它计算预标注覆盖。
+分子为本版已有有效预标注结果（含确认空结果）的未删除样本数，分母为本版全部有效样本数，百分比保留 1 位小数并在下方显示「分子 / 分母 条」；本版样本数为 0 时显示「—」。
 
-Divide by distinct live items in the version. Adding two items with only ground truth changes 46 / 360 to 46 / 362. Show one decimal place or a dash for an empty version. The broader annotation filter also includes ground truth.
+Numerator is live items with valid pre-label results (including confirmed empty results); denominator is all live items in this version. Displays one decimal place with numerator/denominator below, or — when item count is 0.
+
+
+涵盖任务写回的预标注结果及标注用途为 preannotation 的导入预测列，不受浏览页临时筛选影响。
+
+Includes batch pre-labeling runs and imported annotation columns marked as preannotation, unaffected by Browse filters.
 
 **关联需求 / Related requirements**
 
@@ -6522,9 +6474,9 @@ After scrolling far right across a wide table to inspect prediction or derived s
 
 **交互与业务规则 / Interaction & Business Rules**
 
-样本编号列（`item_no`）与勾选列在宽表横向滚动时始终锁定在视口最左侧；点击任意行编号按该行稳定的 `item_id` 打开样本详情查看器，自动按当前子集模态路由至对应的专业查看器（图像/视频/音频/3D BEV/具身/医学 CT/复杂 PDF/结构化文本），并保持当前浏览列表顺序供在详情内按 `J / K` 连续翻阅。
+速查规则：点击左侧固定样本编号或媒体卡片打开样本详情，路由严格按字段 Schema 与模态优先级自动分发：文件解析视图（PDF/文档）→ 纯结构化文本/对话 → 医学影像（medical_volume）→ 具身轨迹（time_series）→ 自动驾驶 6 路环视+3D BEV（point_cloud + calibration）→ 多候选偏好排序（candidates / preference_ranking）→ 视频跨帧跟踪（video_tracks / temporal_detections）→ 音频/单句 TTS 工作台（纯音频无外部标注导入时）→ 通用多窗格全模态查看器。
 
-The sample number (`item_no`) and checkbox columns remain sticky-pinned on the left during horizontal scrolling. Clicking any row number opens the Sample Viewer by stable `item_id`, routing automatically to the matching modality viewer while preserving list order for `J / K` sequential review.
+Quick rules: clicking the pinned sample number or media card opens Sample Detail routed strictly by schema and modality priority: Document/PDF → pure structured text/conversation → Medical Volume → Embodied TimeSeries → Driving 6-cam + 3D BEV → Preference Ranking → Video Tracking → Audio/TTS workbench (for pure audio without imported overlays) → generic multi-pane Multimodal Viewer.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -6547,9 +6499,9 @@ Opening and closing preserves table filters, selection, and context. If a collab
 Open the relevant image, recording, video or attachment collection without finding the field again in the sample viewer.
 
 
-只有字段存在可预览资源时才显示可点击缩略图。点击携带样本标识和字段名进入详情；音视频显示播放提示。未上传与暂不可预览分别显示文字，不提供失效按钮。
+速查规则：媒体或行业素材可读时点击单元格缩略图/入口卡直接打开样本详情并聚焦该列；不可预览时按三态如实展示且不提供点击入口——文档仅有解析产物显示「解析预览（无原件）」、字段空值显示「未上传」、存在引用但文件未就绪显示「无附件」。
 
-Render a clickable thumbnail only for a previewable resource. Open the sample with its field name in focus; audio and video use a play cue. Distinguish missing uploads from unavailable previews and offer neither as a dead button.
+Quick rules: clicking a readable media or domain cell opens Sample Detail focused on that field; unpreviewable cells disable click-through and show one of three explicit states: Parsed preview (no original) for parsed-only docs, Missing for null/empty values, or No File when assets are unreadable.
 
 **关联需求 / Related requirements**
 
@@ -6680,9 +6632,9 @@ Searching from the image field requires an image-only index. If only a joint ima
 Slow down unclear syllables or accelerate familiar passages without changing recording or transcript timestamps.
 
 
-详情播放器默认 1×，单选 0.75×、1×、1.25× 或 1.5×。立即改变播放速度，不将当前位置换算成另一秒数。
+速查规则：音频播放倍速支持 0.75×、1×、1.25×、1.5×、2× 共 5 档切换，实时同步波形指针与当前高亮转写分段；不改写原音频采样率。
 
-Default to 1× in the detail player. Offer 0.75×, 1×, 1.25× and 1.5×. Apply the selected rate immediately without rescaling the current position.
+Quick rules: supports five playback rates—0.75×, 1×, 1.25×, 1.5× and 2×—keeping the waveform playhead and active transcript segment synced without altering source audio.
 
 
 Playback.rate（小数）是本次播放的时间倍率，只接受下拉选项。样本时长和段落起止秒数不随之更新。
@@ -6794,9 +6746,9 @@ Pressing `Escape` closes the panel and restores focus to the trigger. Unapplied 
 Show how many samples match before acting on a batch.
 
 
-结果列表上方显示整数、版本、草稿或发布状态与修订号；草稿使用实际保存的修订；发布版本读取封存时的修订，历史缺失时写明未记录。刷新、另开标签或从回执查看不会修改修订。未应用条件另作提示，翻页不改变命中数。
+速查规则：结果列表上方展示「命中条数 / 范围内有效总条数」、当前版本、草稿或发布状态与修订号；存在多模态片段策展或帧命中时追加展示「· N 段/块」片段计数（样本行数不因片段数重复膨胀）；未应用筛选草稿时附「条件草稿待应用」提示，翻页不改变命中总数。
 
-Show the integer count above the list with version, draft/release status and revision. Show the saved draft revision or the revision captured at publication. Identify missing historical revisions explicitly. Refreshing, opening a tab or following a receipt does not change the revision. Flag unapplied filters separately; paging does not change the count.
+Quick rules: displays matched vs total live rows, version, draft/published state and revision above the list; appends "· N moments" when multimodal spans are active without inflating row count; flags pending filter drafts and keeps match totals stable across pagination.
 
 
 对所选版本、子集、划分中满足已应用字段条件及检索范围的成员计数。未提交的筛选草稿、每页大小和复选框勾选数均不参与。
@@ -6887,17 +6839,17 @@ When a QA reviewer has an exact ticket ID or phrase they use Keyword search; whe
 
 **交互与业务规则 / Interaction & Business Rules**
 
-支持三种模式：① 关键词检索（精确/包含匹配文本、编号与转写列，不依赖向量索引）；② 语义文本检索（将自然语言意图编码为向量，在选定索引上按余弦相似度排序返回 Top-K）；③ 媒体/样本检索（粘贴或上传参考图片/音频，或以已有样本为锚点检索近邻）。关键词检索可与语义/相似检索组合叠加，各自保留独立清除标签。
-文搜视频画面不要求预标注。按当前版本、子集、视频列和读权限取交集。异步抽帧后，每个逻辑帧同时写入帧级向量索引和视频时间位置索引，按 sample_id、target_field、frame_index、timestamp_ms 关联原片，不增加主表行数。文本与视频帧必须使用同版本的跨模态模型。无索引时说明需先建索引，禁止用文件名、字幕或标注代替画面。
+速查规则：支持关键词检索、无预标注跨模态检索（当前开放「以文搜图」「以文搜视频画面」「以文搜文」）及参考样本找相似；「按引用文字查找」仅比较外部媒体引用中的文字，不下载原件或提取外部图片/音频特征；跨模态音频检索尚未在本版开放。文搜视频画面按版本、子集、视频列与读权交集查询帧级索引，无索引时提示先建索引，绝不用文件名或字幕冒充画面。
 
-Supports three modes: (1) Keyword (literal match across text, IDs, and transcripts with no vector index required); (2) Semantic Text (encodes natural-language queries against a selected vector index ranked by cosine similarity); (3) Media/Example Search (pasted/uploaded reference image/audio or existing sample anchor). Keyword and semantic/similarity conditions combine and clear independently.
-Text-to-video frame search needs no prelabels. Intersect version, subset, video field and read access. Index each sampled logical frame asynchronously in a frame vector index and a video time index keyed by sample_id, target_field, frame_index and timestamp_ms. Do not add dataset rows. Encode the query with the matching multimodal model version. If the index is absent, explain how to build it; never substitute filenames, captions or labels.
+Quick rules: supports keyword search, zero-prelabel cross-modal search (currently Text-to-Image, Text-to-Video Frame, Text-to-Text) and sample similarity; Reference Text Match compares only reference text without fetching external media or extracting audio/image embeddings; audio cross-modal search is not enabled in this release. Text-to-video frame search intersects version, subset, video column and read access against frame indexes and never substitutes filenames or captions.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
 语义文本检索与参考媒体检索严格要求当前版本与子集范围已存在可用的兼容向量索引；无可用索引时清晰提示“当前范围尚无向量索引”并提供一键跳转「构建向量索引」的入口，绝不伪造随机排序充当语义召回。
+先应用结构化条件，按帧与查询的余弦相似度筛选。同一样本同一视频列内，间隔不超过 1 秒的连续命中聚合成片段。每条视频保留最高分帧，再按视频排 Top-K。表格和画廊显示命中画面与时间；点开后将 target_field 和 timestamp_ms 传入详情，等播放器可定位后按毫秒除以 1000 跳帧。离线示例只查随包的稀疏画面。
 
 Semantic and media-example queries strictly require an available compatible vector index for the active version and subset. Without one, the UI explains the gap and offers a direct "Build Vector Index" shortcut—never faking random results.
+Apply structured filters and score frames by cosine similarity. Merge consecutive hits up to one second apart into clips within a single sample and video field. Rank the best frame per video before Top-K. Show its thumbnail and time in table and gallery. Open details with target_field and timestamp_ms, then seek to timestamp_ms / 1000 once metadata is available. The offline demo searches only the bundled sparse frames.
 
 **关联需求 / Related requirements**
 
@@ -6912,15 +6864,15 @@ Semantic and media-example queries strictly require an available compatible vect
 
 **用户故事 / User Story**
 
-当策展人从聊天工具复制了一张疑难场景截图或需要输入一段较长的语义描述、同时精细选择目标检索索引字段与相似度参数时，点击数据浏览搜索框展开宽幅搜索浮层，粘贴预览参考图并核对参数后执行检索。
+展开跨模态搜索浮层后，用户可输入查询词并选择受支持的检索方向与目标字段，或输入外部媒体引用文字进行文本比对；当前范围可用索引决定哪些跨模态方向可提交。
 
-When a curator copies a reference screenshot from chat—or types a detailed semantic query while selecting a target indexed field and tuning Top-K/min-score—they click the Browse search bar to open the expanded search popover, preview the pasted image, and submit.
+Inside the expanded search overlay, users enter query text and choose a supported direction and target column, or enter reference text for external media matching; available indexes in scope govern which cross-modal directions can submit.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-浮层内提供模式切换、目标字段/向量索引选择器、文本输入或参考图片拖拽/剪贴板粘贴预览区、Top-K 与最低相似度参数配置及主提交按钮；可用索引的模态决定允许输入的参考素材类型（例如图文多模态索引同时接受文本与图像，纯文本索引仅接受文本）。
+速查规则：当前可提交的语义方向严格以范围可用索引与开放列表为准（「以文搜图」「以文搜视频画面」「以文搜文」及引用文字查找）；缺索引时在浮层内提供新建、构建或载入本地索引入口。
 
-Provides mode tabs, target indexed-field/index selector, text box or drag/paste image preview, Top-K and minimum similarity controls, and Submit. Available index modalities govern valid query inputs (e.g., multimodal CLIP indexes accept both text and image; text-only indexes accept text).
+Quick rules: submittable semantic directions follow available scope indexes and enabled modes (Text-to-Image, Text-to-Video Frame, Text-to-Text, and Reference Text Match); when indexes are absent, the overlay offers index build and load actions.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -6945,9 +6897,9 @@ After entering a new semantic query or reference image in the search popover, th
 
 **交互与业务规则 / Interaction & Business Rules**
 
-已有关键词时提交相似搜索，关键词继续生效；再次提交相似搜索，只替换上次的相似条件。提交成功后关闭浮层并回第 1 页，可分别移除条件。输入无效则保留浮层，列表继续显示上次的结果。
+速查规则：提交有效语义或相似检索后自动关闭搜索浮层、重置回第 1 页，并清空替换旧关键词条件（保留子集、划分与已应用的结构化字段条件）；默认按相似度降序排列，默认 Top-K = 50、最低相似度 0.50。
 
-Adding a similarity search keeps the current keyword. Another similarity search replaces only the earlier similarity condition. On success close the overlay and return to page one; each condition can be removed separately. Invalid input leaves the overlay open and the previous results intact.
+Quick rules: submitting a valid semantic or similarity query closes the search overlay, resets to page 1, and replaces any prior keyword query while preserving subset, split and structured field filters; defaults to similarity descending with Top-K = 50 and minScore = 0.50.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -6972,9 +6924,9 @@ When a wide subset accumulates a dozen source columns plus multiple derived qual
 
 **交互与业务规则 / Interaction & Business Rules**
 
-面板分组展示当前子集的「原始字段」与「派生字段」，支持逐列开关显隐、快捷「只显示原始字段」一键屏蔽所有派生列、以及「恢复全部字段」一键重置；系统主键列（固定在左侧的样本编号与勾选列）始终保持锁定不可隐藏，确保随时可勾选和点开详情。
+速查规则：面板按「原始列 / 标注列 / 派生运行列」三大分组展示当前子集字段；12 列以内默认全显，超过 12 列默认展开 10 个核心列并提供「搜索列名」「显示全部」「恢复核心列」及隐藏全部派生列开关，切换仅影响前端列显隐，不改变样本名单。
 
-Groups fields into "Source Fields" and "Derived Fields" with per-column toggles plus one-click "Source Fields Only" and "Show All Columns" presets. Pinned system columns (selection checkbox and sample number) stay locked visible so rows can always be picked and opened.
+Quick rules: organizes columns into three groups (Original, Annotation, Derived Run); shows all columns up to 12 and defaults to 10 core columns beyond 12 with column search, Show All, Restore Core Columns and hide-derived toggles without changing sample membership.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -7047,9 +6999,9 @@ Restore all columns clears the hidden set and brings back both source and derive
 
 **用户故事 / User Story**
 
-当审核人发现小目标（如远处交通灯或微小肺结节）的检测框在默认中等卡片里看不清，或者想同时叠加真值框与某次预标注运行的预测框做快速肉眼对照时，点击画廊工具栏「显示与叠加」进行调整。
+在画廊视图顶栏展开「显示与叠加」，统一配置卡片布局、叠加层开关、最低置信度阈值与卡片尺寸（小/中/大）；卡片右下角按 9 类标注真实类型显示可读单位（如 N 框、N 掩码、N 片段、N 轨迹），不使用笼统「N 处标注」。
 
-When small targets (distant traffic lights or tiny nodules) are hard to inspect on medium cards—or a reviewer wants to overlay ground truth alongside a specific pre-labeling run across all gallery cards—they open "Display & Overlays" in the gallery toolbar.
+Open Display & Overlays in Gallery to configure card layout, overlay layers, confidence threshold and card size (Small/Medium/Large); bottom-right badges display typed annotation units (boxes, masks, intervals, tracks) rather than generic annotations.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -7165,7 +7117,7 @@ Never draw across cameras with ambiguous targets. Visibility affects the gallery
 
 **关联需求 / Related requirements**
 
-- BRW-BOX-01 · 数据浏览字段展示规则与主图真值检测框 / Browse Field Display Rules & Primary Image Reference Boxes [上游数据 / Data source]：主图真值图层读取 Sample.gt_detections 并以实线绘制在 screenshot 上。 / The ground-truth layer reads Sample.gt_detections and draws solid boxes on screenshot.
+- BRW-BOX-01 · 主图真值检测框（gt_detections） / Primary Image Ground-Truth Boxes (gt_detections) [上游数据 / Data source]：主图真值图层读取 Sample.gt_detections 并以实线绘制在 screenshot 上。 / The ground-truth layer reads Sample.gt_detections and draws solid boxes on screenshot.
 - BRW-BOX-02 · 模型预测检测框与真值对照规则 / Model Predicted Boxes & Comparison Rules [口径联动 / Related behavior]：核对当前预测来源。 / Check prediction provenance.
 - BRW-OVERLAY-03 · 调整叠加对象最低置信度 / Set the minimum overlay confidence [口径联动 / Related behavior]：已选预测图层中的带分对象还需通过最低置信度过滤。 / Scored objects in selected layers are further filtered by Min confidence.
 - BRW-CAM-01 · 为全部画廊卡片选择当前视角 / Change Image View for all gallery cards [口径联动 / Related behavior]：切换前视/右侧视角后，仅绘制 targetField 匹配当前相机的图层。 / Switching Front/Right views renders only layers targeting the active camera.
@@ -7498,9 +7450,9 @@ Use the close control at top right or Escape when no child dialog or input owns 
 Review the preceding record in the current list order rather than subtracting one from the item number.
 
 
-首条置灰并提示已经是第一项；其他位置打开前一个样本标识，沿用当前窗格配置。按 K 查看上一条，驾驶和录音的方向键留给帧与波形。
+速查规则：在当前筛选与排序结果内切换至上一条样本并保持原聚焦字段；全局安全快捷键为 K（单图与纯文本查看器亦支持 ←；在视频、文档、医学切片、具身轨迹及智驾扫帧查看器中 ← 让位给帧/页/层步进）；首条样本时禁用。
 
-Press K for the previous item. Driving and audio reserve arrow keys for frames and playback.
+Quick rules: steps to the previous sample in active browse order while keeping field focus; global safe shortcut is K (← also works in single-image/text views, but yields to frame/page/slice stepping in video, document, medical, embodied and driving viewers); disabled on the first row.
 
 **关联需求 / Related requirements**
 
@@ -7516,9 +7468,9 @@ J 查看下一条，K 返回上一条，到首尾停下。静图可用左右键�
 J and K navigate samples and stop at the boundaries. On still images, use the arrows as well.
 
 
-在驾驶查看器中左右键切步，文档中翻页，波形上定位一秒，聚焦 CT 时切层。输入框和弹窗优先处理键盘。
+速查规则：在当前筛选与排序结果内切换至下一条样本并保持原聚焦字段；全局安全快捷键为 J（单图与纯文本查看器亦支持 →；在视频、文档、医学切片、具身轨迹及智驾扫帧查看器中 → 让位给帧/页/层步进）；末条样本时禁用。
 
-Arrows step through driving playback, turn document pages, seek one second on a waveform or change the focused CT slice. Inputs and dialogs take priority.
+Quick rules: steps to the next sample in active browse order while keeping field focus; global safe shortcut is J (→ also works in single-image/text views, but yields to frame/page/slice stepping in video, document, medical, embodied and driving viewers); disabled on the last row.
 
 **关联需求 / Related requirements**
 
@@ -7659,9 +7611,9 @@ After a support ticket or road sample accumulates quality metrics, PII flags, Ru
 
 **交互与业务规则 / Interaction & Business Rules**
 
-页签仅列当前版本下对该样本有效的派生字段，每项显示字段名、当前生效值（含单位或评分区间与理由）、产生该值的 `source_run_id`、规则/模型版本与生成时间，并与原始导入字段保持只读分栏对照。
+速查规则：列出当前样本在当前版本与子集下的派生列写入结果（展示字段名、运行编号 runId、结果值及来源任务，带模型版本/生成时间或无法测量状态时一并呈现）；无派生结果时引导用户从工具栏「质量与去重」或「语义画布」发起分析。
 
-Lists only derived fields valid for this sample in the active version, displaying field name, active value (with units, score range, or rubric rationale), `source_run_id`, rule/model version, and timestamp cleanly separated from imported raw fields.
+Quick rules: lists derived outputs for this sample in the active version and subset (field name, runId, value and source task, plus model version, timestamp or unmeasurable status when recorded); empty states guide users to Quality & Dedup or Semantic Canvas.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -7686,9 +7638,9 @@ When 6 cameras of a driving sample play normally while its LiDAR point cloud fai
 
 **交互与业务规则 / Interaction & Business Rules**
 
-面板展示两条血缘信息：① 样本身份与版本成员关系（稳定 `item_id`、首次导入 `job_id`、所在版本与修订号、以及历史版本归属链）；② 逐字段物理原件清单（每个媒体列的 `storage_kind`、`connection_id`、授权前缀、规范路径、`object_version`、`digest` 与实时可读状态）。当多文件样本中仅某个外部连接被撤权或过期（如点云权限失效）时，其余仍具读权的相机视图继续正常展示，面板精准定位失效文件的连接与位置并引导联系管理员恢复授权。
+速查规则：核对样本归属数据集、版本/修订、子集/划分、来源连接与文件可读态；日常视图隐藏内部 FileRef 定位键（canonical_uri/locator_kind/connection_id/sha256），需要原件交付请走受控导出脱壳；底部「从当前草稿删除」仅在可写草稿且具备管理权时可点击，无权限置灰并提示原因。
 
-Displays two lineage blocks: (1) sample identity and version history (stable `item_id`, originating import `job_id`, active version/revision); and (2) per-field physical file table (`storage_kind`, `connection_id`, authorized prefix, canonical path, `object_version`, `digest`, and live readability). When one external connection expires (e.g., LiDAR access revoked), remaining permitted camera views stay operational while Lineage pinpoints the affected connection and prompts admin recovery.
+Quick rules: inspects dataset, version/revision, subset/split, storage connection and file readability; hides internal FileRef keys in daily UI (originals are delivered via controlled export); the bottom Delete from current draft button requires writable draft and manager permission and disables with reason otherwise.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -7713,9 +7665,9 @@ When a curator suspects the sample they are inspecting duplicates an earlier bat
 
 **交互与业务规则 / Interaction & Business Rules**
 
-面板展示当前样本所属的历史去重分组（若已运行过精确/近似去重，展示 `dup.group_id`、组内成员数与是否默认代表）以及「以整条样本查找相似」和按字段发起「查找相似」入口；点击后自动关闭或收起查看器，把当前样本 `item_id` 与目标字段带入浏览页的参考相似检索条件并排序呈现近邻。
+速查规则：在通用多模态查看器与音频查看器右侧栏均提供以当前样本发起「查找相似样本」与「返回数据浏览」快捷入口；当存在历史重复组派生列（dup.group_id）时同步展示所属重复组与成员数，缺失时明确提示尚未运行重复检测。
 
-Shows any existing duplicate group membership (`dup.group_id`, group size, representative badge) alongside "Find Similar by Whole Sample" and per-field similarity buttons. Clicking returns to Browse with this `item_id` and target field pre-loaded as the similarity anchor.
+Quick rules: both Multimodal Viewer and Audio Workbench provide Find Similar Samples and Back to Browse actions from this tab; displays historical duplicate group membership (dup.group_id and group size) when present and notes when deduplication has not been run.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -7903,14 +7855,14 @@ Disabled with "No overlays bound to this field" when no annotations target the p
 Switch to the bound annotation layer and preserve class, score and coordinates.
 
 
-多资源须精确匹配，缺少目标时不按第一列猜测。
+速查规则：按标注字段独立开关当前窗格的 2D 检测框或分割掩码（真值实线/实线轮廓、预测虚线/虚线轮廓）；检测框与分割掩码同屏叠加时，掩码半透明填充居底层、边界框居上层，悬停与点击优先命中顶层对象并受置信度阈值过滤。
 
-Match multi-resource targets explicitly. Never guess the first field.
+Quick rules: toggles 2D detection boxes and segmentation masks per layer (solid truth vs dashed predictions); when co-layered, translucent masks sit beneath bounding boxes with top-layer hit priority and confidence cutoff filtering.
 
 **关联需求 / Related requirements**
 
 - VWR-LAYERS-01 · 在样本查看器画布工具栏打开当前素材的标注叠加控制面板 / Open Annotation Overlay Controls for the Active Media Pane [上游数据 / Data source]：菜单按钮括号内的开启图层数随本开关状态同步更新。 / The parent menu badge reflects the count of enabled layers here.
-- BRW-BOX-01 · 数据浏览字段展示规则与主图真值检测框 / Browse Field Display Rules & Primary Image Reference Boxes [上游数据 / Data source]：主图真值检测框 gt_detections 在此作为独立实线参考层受控。 / Controls solid ground-truth rendering for gt_detections.
+- BRW-BOX-01 · 主图真值检测框（gt_detections） / Primary Image Ground-Truth Boxes (gt_detections) [上游数据 / Data source]：主图真值检测框 gt_detections 在此作为独立实线参考层受控。 / Controls solid ground-truth rendering for gt_detections.
 
 ### VWR-LAYERS-03 · 在叠加标签上显示置信度 / Show confidence on overlay labels
 
@@ -7976,9 +7928,9 @@ Toggle visibility only for the selected class; click again to restore it. Preser
 When auditing a dual-arm demonstration, cam_overhead tracks workpiece-to-tray alignment while cam_wrist_left and cam_wrist_right inspect gripper contact and slip. All camera views and the joint telemetry chart share one transport for play, pause and stepping.
 
 
-支持 0.5× / 1× / 2× 倍速、单帧步进（[ / ]）与进度条拖动；暂停时严格锁死当前帧位姿与通道读数，不改变源视频或时序轨迹文件。
+速查规则：三机位视频与多通道关节曲线共用秒级主时钟，支持播放/暂停（Space）、4 档倍速（0.25× / 0.5× / 1× / 2×）、±1s 与 ±1 帧步进（← / → 按 1/fps 秒定位）及异常区间循环；全局切轨迹请按 K / J。
 
-Supports 0.5× / 1× / 2× speed, single-frame stepping ([ / ]) and timeline scrubbing; pausing locks the exact pose and channel readout without altering source media or telemetry.
+Quick rules: synchronizes multi-camera video and joint traces on one second-based clock with Play/Pause (Space), four speeds (0.25× / 0.5× / 1× / 2×), ±1s and ±1f stepping (←/→ by 1/fps), and anomaly looping; use K/J to switch episodes.
 
 **关联需求 / Related requirements**
 
@@ -8054,9 +8006,9 @@ In failed episode episodes_0003, selecting the 00:06.4 Gripper Slip marker jumps
 Slow down fast-changing scenes or skim long clips while preserving timing relationships between media.
 
 
-在 0.5、1、1.5、2 倍间选择；不改变当前位置、素材时长或已标注的起止时间。
+速查规则：在 0.25×、0.5×、1×、2× 四档倍速间切换，所有机位视频与时序曲线指针保持同一倍速同步推进，不改变原始采集帧率或时间戳。
 
-Choose 0.5×, 1×, 1.5× or 2× without changing the current position, media duration or recorded annotation times.
+Quick rules: switches playback speed across 0.25×, 0.5×, 1× and 2× in lockstep across all camera streams and time-series cursors without altering source frame rates or timestamps.
 
 **关联需求 / Related requirements**
 
@@ -8325,9 +8277,9 @@ Never place serialized raw JSON inside native HTML title attributes on table cel
 Choose a page length suited to close inspection or scanning a larger set of rows.
 
 
-仅接受 20、50 或 100 条；更改后回到第一页，沿用原查询、排序和勾选。末页不足时只展示实际命中行。
+速查规则：提供每页 20 / 50 / 100 条三档切换；改选每页条数自动重置回第 1 页并保持当前筛选条件、排序与已勾选样本集合不变；位于首页禁用「上一页」，位于末页禁用「下一页」并附禁用说明。
 
-Offer 20, 50 and 100 rows. Return to page one without changing the query, sort or selection. A short final page contains only actual matches.
+Quick rules: switches page size across 20, 50 and 100 rows; changing page size resets to page 1 while keeping active filters, sort and selection intact; Prev disables on page 1 and Next disables on the last page with tooltips.
 
 **关联需求 / Related requirements**
 
@@ -8381,9 +8333,9 @@ When a radiologist or medical AI reviewer inspects volumetric CT or MRI series s
 
 **交互与业务规则 / Interaction & Business Rules**
 
-查看器基于真实的 DICOM 序列或 NIfTI 体数据读取 16-bit HU 体素矩阵、层数、体素间距 `(sx, sy, sz mm)`、空间方向与 `RescaleSlope/Intercept` 灰度映射；支持轴位精阅与 MPR（轴位/冠状位/矢状位）三平面联动、窗宽窗位（WW/WL）预设与鼠标拖拽调窗、切片滚轮/Cine 连续播放及病灶 ROI 卡尺联动。所有窗宽窗位与缩放操作仅改变前端显示映射，绝不改写原始体素数据。
+速查规则：面向 DICOM/NIfTI 3D 体积（CT / MRI）提供逐层切片阅片、窗宽窗位调节、病灶 ROI 核查与报告联动；当 PHI 核验状态为 failed 时强制阻断影像画布渲染并锁定 UID 复制，unverified 时显示醒目脱敏告警并禁用 UID 复制；三期数字病理 WSI 属独立医疗专版规划，不在本查看器范围。
 
-Loads 16-bit HU volumetric data from DICOM series or NIfTI files—reading slice count, voxel spacing `(sx, sy, sz mm)`, orientation, and `RescaleSlope/Intercept`—supporting axial review, deterministic 3-plane MPR (axial/coronal/sagittal), WW/WL presets and drag windowing, scroll/Cine playback, and lesion ROI calipers. Windowing and zoom never mutate original voxel bytes.
+Quick rules: provides slice review, window/level adjustment, lesion ROI inspection and report linking for CT/MRI volumes; blocks viewport rendering and locks UID copy when PHI verification_status is failed, warns and disables UID copy when unverified; Phase-3 digital pathology WSI is a separate roadmap module.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -8983,18 +8935,14 @@ Starting from search results, take matching IDs in the current version, subset a
 **交互与业务规则 / Interaction & Business Rules**
 
 进入画布时冻结传递当前浏览的命中集合与排序上下文，剔除缺少向量索引或原件修订变更导致签名失效的成员后，在二维平面绘制剩余可比较点，并在顶栏清晰并列呈现「浏览命中总数 / 画布可见点数 / 未显示成员数」。
-文搜视频画面不要求预标注。按当前版本、子集、视频列和读权限取交集。异步抽帧后，每个逻辑帧同时写入帧级向量索引和视频时间位置索引，按 sample_id、target_field、frame_index、timestamp_ms 关联原片，不增加主表行数。文本与视频帧必须使用同版本的跨模态模型。无索引时说明需先建索引，禁止用文件名、字幕或标注代替画面。
 
 Carries the active Browse hit roster into Canvas, excludes members lacking vectors or holding stale asset signatures, plots only valid comparable points, and reports "Browse Hits / Plotted / Omitted" in the header.
-Text-to-video frame search needs no prelabels. Intersect version, subset, video field and read access. Index each sampled logical frame asynchronously in a frame vector index and a video time index keyed by sample_id, target_field, frame_index and timestamp_ms. Do not add dataset rows. Encode the query with the matching multimodal model version. If the index is absent, explain how to build it; never substitute filenames, captions or labels.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
 从 200 条检索结果进入画布，若其中 186 条有坐标，就按原检索范围绘制这 186 条。没有交集时保留查询，列出缺失原因并提供建索引入口。
-先应用结构化条件，按帧与查询的余弦相似度筛选。同一样本同一视频列内，间隔不超过 1 秒的连续命中聚合成片段。每条视频保留最高分帧，再按视频排 Top-K。表格和画廊显示命中画面与时间；点开后将 target_field 和 timestamp_ms 传入详情，等播放器可定位后按毫秒除以 1000 跳帧。离线示例只查随包的稀疏画面。
 
 Opening the canvas from 200 search hits plots the 186 with coordinates if that is the overlap. An empty intersection keeps the query, lists missing evidence and offers index preparation.
-Apply structured filters and score frames by cosine similarity. Merge consecutive hits up to one second apart into clips within a single sample and video field. Rank the best frame per video before Top-K. Show its thumbnail and time in table and gallery. Open details with target_field and timestamp_ms, then seek to timestamp_ms / 1000 once metadata is available. The offline demo searches only the bundled sparse frames.
 
 **关联需求 / Related requirements**
 
@@ -10254,21 +10202,21 @@ Sample.created_at is a zoned row creation timestamp. Export and filtering do not
 
 - BRW-LIST-01 · 当前命中数据量 / Matching sample count [口径联动 / Related behavior]：按时间排序只改变命中行的次序，不增加命中样本数。 / Sorting by creation time rearranges matching rows without increasing their count.
 
-### BRW-BOX-01 · 数据浏览字段展示规则与主图真值检测框 / Browse Field Display Rules & Primary Image Reference Boxes
+### BRW-BOX-01 · 主图真值检测框（gt_detections） / Primary Image Ground-Truth Boxes (gt_detections)
 
 指标与展示 / Metric
 
 **用户故事 / User Story**
 
-数据复核员和算法工程师在数据浏览页排查样本时，需要通过表格快速扫清各类字段摘要、在画廊直观核对图像与叠框、进入详情查看完整媒体与标注层，并在主图上把人工核准的真值框与模型预测框准确对照。
+展示当前主图已经人工核准的 2D 真值检测框集合（gt_detections），用于与绑定同一主图（screenshot）的预测框逐对象对照与定量评估。
 
-Reviewers and ML engineers browsing a subset need concise per-type summaries in the table, faithful overlays in the gallery, full media and layer inspection in detail view, and accurate comparison of primary-image reference boxes against model predictions.
+Displays human-confirmed 2D ground-truth bounding boxes (gt_detections) bound to the primary image (screenshot) for side-by-side prediction comparison and evaluation.
 
 **按字段类型的三视图展示规则 / Three-View Display Rules by Field Type**
 
-不同字段类型在表格、画廊和详情中各自遵循统一展示口径：2D 检测框（detections）与分割（segmentation）在表格显示对象数与类别摘要，在画廊与详情按归一化坐标叠加于所绑定的目标图像（真值实线、预测虚线），画廊缩放不改变底层坐标；转写分段（segments）在表格显示段数、说话人与两行台词预览（不弹原始 JSON），在详情按列分轨点段跳听；多轮对话（conversation）在表格显示首末轮与总轮数、在画廊显示前两轮正文、在详情按角色逐轮排版；偏好排序（preference_ranking）在表格显示胜出者或平局、在详情与 candidates 并排核对；基础属性与元信息（string/category/tags/integer/number/boolean/datetime/json）在表格按原值与胶囊展示、保留合法 0 与 false；多视角媒体与资源列表（image/audio/video 及 list<*>）经可读与授权检查后渲染缩略图或数量条，并在详情支持逐项切换。
+速查规则：表格按「N 框 · 类别摘要」展示（零原始 JSON 悬停），画廊与详情以实线描边叠加在主图上，切到其他相机视角时自动隔离；合法空集合计 0 框，缺层标未标注，绝不混淆。
 
-Each field type follows consistent rendering across table, gallery, and detail: 2D detections and segmentation summarize counts and classes in tables and overlay bound images using normalized coordinates (solid for reference, dashed for predictions) without zoom distortion; transcript segments show counts, speakers, and a two-line preview in tables (never raw JSON hovers) and per-column seekable tracks in detail; conversations show first-to-last turn summaries in tables, two turns in gallery cards, and role-ordered turns in detail; preference rankings show winners or ties in tables and side-by-side candidate cards in detail; scalars preserve valid 0 and false; single and list media verify readability and access before rendering thumbnails, counts, and detail item switchers.
+Quick rules: summarizes as N boxes + classes in table cells (zero raw JSON hover), draws solid outlines exclusively on the primary image (isolated on other cameras), and distinguishes an annotated empty set (0 boxes) from a missing layer.
 
 **真值与预测的叠加及对比前提 / Overlay & Comparison Preconditions**
 
@@ -10315,7 +10263,7 @@ A successful run returning an empty object array represents a valid zero-detecti
 
 **关联需求 / Related requirements**
 
-- BRW-BOX-01 · 数据浏览字段展示规则与主图真值检测框 / Browse Field Display Rules & Primary Image Reference Boxes [口径联动 / Related behavior]：检测框对照必须读取同一行主图（screenshot）的真值集合 gt_detections。 / Compare predictions strictly against gt_detections on the same row’s screenshot.
+- BRW-BOX-01 · 主图真值检测框（gt_detections） / Primary Image Ground-Truth Boxes (gt_detections) [口径联动 / Related behavior]：检测框对照必须读取同一行主图（screenshot）的真值集合 gt_detections。 / Compare predictions strictly against gt_detections on the same row’s screenshot.
 - EVL-PRED-01 · 指定待评价预测层 / Choose predictions to score [触发目标 / Opens]：在定量评估中将该预测层或预标注任务设为待评价预测来源。 / Choose this prediction layer or pre-label run as the prediction source in Evaluation.
 - BRW-OVERLAY-03 · 调整叠加对象最低置信度 / Set the minimum overlay confidence [口径联动 / Related behavior]：画廊与查看器的置信度阈值滑块实时过滤低分预测框而不影响无分真值框。 / Confidence sliders filter low-scoring predictions live without hiding unscored truth boxes.
 
@@ -10551,19 +10499,24 @@ Sample.ct_slice is the image reference for the row. Both nodule layers use its c
 
 - BRW-CT-03 · 结节参考框 / Reference nodule boxes [口径联动 / Related behavior]：参考结节框只能叠加到其引用的切片。 / Render reference nodules only on their associated slice.
 
-### BRW-CT-02 · 影像报告原文 / Imaging report text
+### BRW-CT-02 · 影像报告原文与病灶段落联动 / Radiology Report Text & Lesion Link
 
 指标与展示 / Metric
 
 
-按影像资源修订展示序列、空间信息、报告关联与来源声明。标签不存在时留空，不猜检查部位或患者身份。
+将与当前医学影像序列关联的放射科叙述性报告与切片同屏审阅，避免跨病例误配检查记录，并支持与画面病灶 ROI 双向定位。
 
-Show series, geometry, report links and source declaration for the image revision. Never guess anatomy or identity from missing tags.
+Review the narrative radiology report alongside its paired imaging volume without mixing examinations, supporting bidirectional navigation with lesion ROIs.
 
 
-phi_declaration 为 true 只证明来源声明，独立核验缺失时显示 unverified。
+速查规则：保留报告原文、计量单位与标点，长文本可展开；点击报告中的病灶/层号引用立即跳至对应切片，反向点击画面上的病灶 ROI 同步高亮并滚动定位关联报告段落；报告未提供时显示缺失，绝不依据预测框自动补写结论。
 
-A true phi_declaration establishes a source assertion only. Show unverified without independent evidence.
+Quick rules: preserves original text, units and punctuation; clicking lesion/slice citations seeks to that slice, and clicking an ROI on canvas highlights and scrolls to the linked report passage; missing reports stay blank without auto-generating findings from predictions.
+
+
+Sample.report（字符串）按同一样本标识与体数据配对；PHI 脱敏核验状态由医学查看器安全门禁独立展示，不借用报告字段承担脱敏核验结论。
+
+Sample.report pairs strictly by sample ID; PHI scrubbing verification is governed separately by the medical viewer compliance gate rather than the report column.
 
 **关联需求 / Related requirements**
 
@@ -10674,7 +10627,7 @@ Sample.calcification is the nullable recorded pattern enum. Aggregate by its val
 
 **关联需求 / Related requirements**
 
-- BRW-CT-02 · 影像报告原文 / Imaging report text [口径联动 / Related behavior]：叙述性报告与结构化钙化标记可对照，但必须保留不同来源。 / Review the narrative report alongside the structured pattern while preserving their distinct sources.
+- BRW-CT-02 · 影像报告原文与病灶段落联动 / Radiology Report Text & Lesion Link [口径联动 / Related behavior]：叙述性报告与结构化钙化标记可对照，但必须保留不同来源。 / Review the narrative report alongside the structured pattern while preserving their distinct sources.
 
 ### BRW-CT-08 · 已登记的结节评估意见 / Recorded nodule assessment
 
@@ -10937,7 +10890,7 @@ Overlay matching predictions and references only. Recheck binding after changing
 
 **关联需求 / Related requirements**
 
-- BRW-BOX-01 · 数据浏览字段展示规则与主图真值检测框 / Browse Field Display Rules & Primary Image Reference Boxes [口径联动 / Related behavior]：主图真值检测框 gt_detections 的坐标系与叠加目标由本字段决定。 / Defines the coordinate space and overlay target for gt_detections.
+- BRW-BOX-01 · 主图真值检测框（gt_detections） / Primary Image Ground-Truth Boxes (gt_detections) [口径联动 / Related behavior]：主图真值检测框 gt_detections 的坐标系与叠加目标由本字段决定。 / Defines the coordinate space and overlay target for gt_detections.
 - BRW-IMAGE-03 · 右侧相机画面 / Right camera frame [口径联动 / Related behavior]：同条样本的右侧镜头由独立字段 screenshot_right 承载，与主图严格区分。 / The right camera on the same row occupies separate field screenshot_right.
 - BRW-CAM-01 · 为全部画廊卡片选择当前视角 / Change Image View for all gallery cards [触发目标 / Opens]：在画廊中可在 screenshot（前视）与 screenshot_right（右侧）间快速切换。 / Switch between screenshot (Front) and screenshot_right (Right) in Gallery.
 
@@ -11003,7 +10956,7 @@ Without truth these are candidates only. Never borrow boxes from another run.
 
 **关联需求 / Related requirements**
 
-- BRW-BOX-01 · 数据浏览字段展示规则与主图真值检测框 / Browse Field Display Rules & Primary Image Reference Boxes [口径联动 / Related behavior]：复核预测层需与同图主图真值检测框 gt_detections 对照判别误检与漏检。 / Compare against gt_detections on the same primary image to inspect errors.
+- BRW-BOX-01 · 主图真值检测框（gt_detections） / Primary Image Ground-Truth Boxes (gt_detections) [口径联动 / Related behavior]：复核预测层需与同图主图真值检测框 gt_detections 对照判别误检与漏检。 / Compare against gt_detections on the same primary image to inspect errors.
 - BRW-BOX-02 · 模型预测检测框与真值对照规则 / Model Predicted Boxes & Comparison Rules [口径联动 / Related behavior]：定位原预测层。 / Locate the original layer.
 
 ### BRW-ROAD-04 · 行车记录视频 / Dashcam sequence
@@ -11628,9 +11581,9 @@ Freeze normalization with the evaluation. Missing references cannot score; missi
 Seek from the utterance being read to the corresponding audio to verify what was spoken.
 
 
-点起止时间戳只定位到该句起点并选中，不自动开始播放。需要试听时使用播放器的播放键。分段起止时间不变。
+速查规则：点击转写行左侧时间戳仅将播放头静默定位到该段 start_sec（不自动起播），便于对照波形边界；如需立即回听该句，请点击紧邻的「从该句开始试听」按钮。
 
-A timestamp selects the utterance and seeks to its start without starting playback. Use Play to listen. Segment boundaries are unchanged.
+Quick rules: clicking a segment timestamp seeks the playhead silently to start_sec without autoplaying; click the adjacent Play-from-segment button to start immediate playback.
 
 **关联需求 / Related requirements**
 
@@ -11648,9 +11601,9 @@ After filtering Browse to "120 unlabeled night road images" or checking 30 hard 
 
 **交互与业务规则 / Interaction & Business Rules**
 
-范围传递遵循清晰优先级：从底部勾选操作条发起时严格只传入已勾选的样本 ID 列表；从顶栏发起时，若存在有效勾选则优先传勾选名单，否则传入当前筛选条件下的完整跨页命中名单（而非仅当前可见页），并自动带入当前草稿版本与目标子集打开右侧预标注配置抽屉。
+速查规则：位于勾选样本后切换显示的顶部批量操作条（单一浏览入口）；仅可写草稿且具备管理权限时可用，已发布版本或只读成员置灰禁用并提示原因；点击携带已勾选样本 ID 名单进入批量预标注创建流。
 
-Clear scope priority: launching from the selection bar passes strictly checked IDs; launching from the toolbar prefers active picks when present, otherwise passing the complete cross-page filtered hit roster (never just the visible page), pre-filling the active draft version and subset in the pre-labeling drawer.
+Quick rules: single Browse entry located in the top batch action toolbar when rows are selected; enabled only for managers on writable drafts (disabled with reason otherwise); launches batch pre-labeling pre-filled with the selected sample IDs.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -12798,14 +12751,19 @@ Supports both `write_mode: "add" | "supplement"`. Local large binaries stream vi
 > 关联核心业务流程图：`FLOW-12-SDK-INGEST` · 图 12 · 行业三级接入漏斗 → 统一 DataUnit 归一与 SDK / OpenAPI 异步入库链路 / Fig 12 · 3-Tier Industry Intake Funnel → Canonical DataUnit & SDK / OpenAPI Ingest Pipeline
 
 
-驾驶数据上传被拒，开发者可按回执复查帧序和标定。同一 sequence_id 可含多帧，时间必须严格递增。焦距为正、内参矩阵可逆，旋转部分须正交；不能要求整个内参矩阵正定。
+开发者使用 REST OpenAPI 自动化导入或排查驾驶帧序/标定报错时，可依据 5 个核心端点契约核对请求与错误回执。
 
-After a driving upload is rejected, a developer can check frame order and calibration against the receipt. Multiple frames per sequence_id require strictly increasing times. Focal lengths must be positive, intrinsics invertible and rotation orthogonal. Do not require the full intrinsic matrix to be positive definite.
+Developers automating ingestion or troubleshooting driving frame/calibration rejections follow the 5 core REST endpoint contracts.
 
 
-查询 GET /v1/ingest-jobs/{job_id}。PARTIAL_FAILED 保留成功行；从 GET /v1/ingest-jobs/{job_id}/errors 按行号和业务键修正失败行，另起提交。
+核心端点路径与 SDK 指南 1:1 对应：`POST /v1/datasets/{id}/drafts`、`POST /v1/uploads/init`、`POST /v1/datasets/{id}/versions/{vid}/ingest-jobs`（携带 `Idempotency-Key`）、`GET /v1/jobs/{job_id}` 与 `GET /v1/jobs/{job_id}/errors`；所有请求须携带 `Authorization: Bearer $TARS_API_TOKEN`。
 
-Poll GET /v1/ingest-jobs/{job_id}. Keep successes on PARTIAL_FAILED. Read GET /v1/ingest-jobs/{job_id}/errors and resubmit corrected failures by line and external key.
+Core REST endpoints map 1:1 with the SDK guide: `POST /v1/datasets/{id}/drafts`, `POST /v1/uploads/init`, `POST /v1/datasets/{id}/versions/{vid}/ingest-jobs` (with `Idempotency-Key`), `GET /v1/jobs/{job_id}`, and `GET /v1/jobs/{job_id}/errors`, all authenticated with `Authorization: Bearer $TARS_API_TOKEN`.
+
+
+驾驶序列要求同一 `sequence_id` 时间戳严格递增、焦距为正、内参可逆且旋转矩阵正交；失败行可通过错误端点下载 NDJSON 修正重传。
+
+Driving sequences require strictly increasing timestamps per `sequence_id`, positive focal lengths, invertible intrinsics, and orthogonal rotation; failed rows download as NDJSON from the errors endpoint.
 
 **关联需求 / Related requirements**
 
@@ -13534,14 +13492,19 @@ If zero members are checked, no destination is chosen, or every selected member 
 入口动作 / Entry action
 
 
-比例不合法、未选目标划分、已选模式没有成员时，给出原因而不计算可提交预览；查看预览不改成员。
+生成并核对划分分配预览，确认各划分目标数、实际数、类别平衡分布与逐条去向后再落盘。
 
-Invalid percentages, missing destinations or an empty selection in Selected mode must produce an explanation rather than a committable preview. Preview changes no membership.
+Generates and reviews the split allocation preview—including target vs actual counts, stratified category breakdown, and per-item destinations—before saving.
 
 
-实际数始终汇总保存后的全子集；手选未动成员计回原划分，待解决冲突另计。比例模式逐划分比较原数、目标、实际、差值，并列出受影响数、空集及可搜索的逐成员去向。能唯一识别测试集时，列出移入和移出条数；即使移入和移出各一张、总数不变，也需核对是否更换了验收样本。取消预览不动草稿。
+预览卡片包含子集总数/将移动数/完整分组数摘要、测试集锁定或变更警告、划分前后与目标差值表（Counts）、分层类别×划分分布表（Strata）、来源视图摘要（如有）及可展开搜索分页的逐条成员去向表；支持「重新预览」与「取消预览」。
 
-After counts cover the entire subset. Unselected members stay in their original splits and unresolved conflicts are listed separately. For ratios compare before, target, after and differences, inspect the moved count, empty splits and searchable per-member destinations. Where the test split is unambiguous, show entries and exits. Even a one-for-one swap changes the benchmark. Cancelling changes no draft data.
+Shows total/moving/intact-group summary, test-lock notices, before/target/after Counts table, Category × split Strata table, optional Sources, and searchable paginated individual destinations, with Preview again and Cancel preview actions.
+
+
+预览期间不写入草稿；若底稿数据或权限在预览后发生变化，预览自动标为过期并要求重新预览。
+
+Previewing writes nothing to the draft; if rows or permissions change afterward, the preview becomes stale and must be regenerated.
 
 **关联需求 / Related requirements**
 
@@ -13588,21 +13551,21 @@ Submits `version`, `subset`, `expected_draft_revision`, `moved_ids[]`, `initiali
 
 **用户故事 / User Story**
 
-当训练负责人发现某次比例划分后验证集实际条数与目标百分比略有偏差，或审计人员需要追溯测试集何时被锁定、当时使用了哪一个随机种子和同源分组列时，在数据划分页底部展开「已保存的分配规则」逐条回看历史回执。
+展开「已保存的分配规则」回看历史每次划分分配的规则、算法参数、数量分布与当时成员去向。
 
-When a training lead notices slight variance between target and actual validation counts—or an auditor needs to trace when the test set was locked and which seed and grouping column were used—they expand "Saved Allocation Rules" to inspect past allocation receipts.
+Expand Saved allocation rules to audit past split allocation runs, parameters, count tables, and historical member destinations.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-按提交时间倒序展示历次分配记录：包括分配方式（比例切分 / 手选）、提交时间与草稿修订号、总成员数与实际移动条数、目标数与实际分布对比；比例模式额外保留算法版本（`split-v2`）、各划分权重、随机种子、测试集锁状态、分组列、分层列与类别平衡统计；手选模式保留选中成员与目标划分。历史早期基于视图创建的旧分配记录仍保留只读查阅，不再用于新建分配。
+仅存在至少 1 条分配记录时渲染；顶部下拉按时间倒序切换不同历史记录，展示版本/子集、预览修订、模式（按比例/手动选择/历史按视图）、权重与随机种子、同组/分层字段、前后分布表（Counts/Strata）及当时逐条成员去向折叠表。
 
-Lists committed allocations newest-first: mode (ratio vs. manual), timestamp, draft revision, total vs. moved counts, and target-vs.-actual distributions. Ratio records retain `split-v2`, weights, seed, test-lock flag, grouping/stratification columns, and stratum stats; manual records retain selected IDs and destination. Legacy view-based history remains readable in read-only mode.
+Rendered when at least 1 saved record exists. A newest-first dropdown switches runs, showing version/subset, revision, mode, weights/seed, grouping/stratification, Counts/Strata tables, and expandable member destinations.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-历史记录完全只读不可篡改，展开或查阅历史绝不触发任何重新分配；若草稿尚无分配历史，显示清晰空态提示而非伪造默认规则。
+历史记录严格只读；早期按视图创建的分配仍可查阅，新建分配不再提供视图模式。
 
-History entries are strictly read-only and inspecting them triggers no reallocation. Drafts with no saved allocations show a clean empty state rather than fabricating defaults.
+Strictly read-only; legacy view-based runs remain readable though new allocations use ratio or manual selection.
 
 **关联需求 / Related requirements**
 
@@ -14178,21 +14141,21 @@ Expand to open the affected list in B by subset. Releases are read-only. A manag
 
 **用户故事 / User Story**
 
-当算法或数据负责人需要明确回答“从 `V1.0` 升级到 `V1.1` 新增了哪些图、删掉了哪些错例”时，在版本对比弹窗顶部选定「基准版本 A」与「目标版本 B」，确立单向差异计算方向。
+在版本对比抽屉顶部选择任意两个可读版本作为基准版本 A 与对比版本 B，查看成员、结构、标签与质量差异。
 
-When an ML or data lead needs to answer "which images were added or removed moving from `V1.0` to `V1.1`?", they choose "Baseline Version A" and "Target Version B" at the top of the Version Diff modal to establish comparison direction.
+Select any two readable versions as Baseline A and Target B at the top of Version Diff to compare membership, schema, labels, and quality.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-所有增删改结论均以 A 为参照、以 B 为结果，按稳定 `item_id` 精确对齐：仅在 B 出现计为「新增」，仅在 A 出现计为「移除」，两端共有但所属划分改变计为「划分迁移」；支持一键互换 A/B 方向并实时重算所有子集差异表。
+提供基准版本 A 与对比版本 B 两个下拉框（无一键互换按钮）；允许同选同一版本但会在下方弹出提示条提醒切换 A 或 B；切换任一版本实时重算全部差异区块。
 
-All deltas are computed strictly from A toward B by stable `item_id`: present only in B = Added, only in A = Removed, present in both with a different split = Split Moved. A swap control reverses A and B and recomputes every subset table immediately.
+Provides Baseline A and Target B dropdowns (no swap button). Selecting the same version on both sides displays an inline notice prompting a change; changing either side recomputes all diff sections immediately.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-A 与 B 必须同属当前数据集且互不相同；若用户权限仅覆盖已发布版本，两端选择器均隐藏草稿。版本切换触发异步重算时清空旧差异表与下钻链接，避免将旧对的结果误当成新对结论。
+从发布预检点击「查看差异」跳转对比时会关闭预检弹窗并清空未提交的发布确认勾选。
 
-A and B must belong to the same dataset and cannot be identical; Readers see only published releases in both pickers. While recomputing after a change, stale tables and drill-down links are cleared so prior diff results cannot be misread.
+Opening Version Diff from Release Preflight closes the preflight modal and resets any unconfirmed publication checkbox.
 
 **关联需求 / Related requirements**
 
@@ -14250,19 +14213,19 @@ Compute membership changes separately from lineage. itm_000001 → new-ok counts
 指标与展示 / Metric
 
 
-对比版本时列出每份封存目录中的子集、字段、结果版本、运行号。目录缺失说明当时没有记载；已存空数组才是已记录为空。草稿的当前结果单列。
+展开版本对比中的「派生结果版本目录」，逐版核对草稿或封存快照记录的派生运行身份与成员值。
 
-Show the subset, field, result version and run ID from each sealed catalog. A missing catalog means no record was kept; only a stored empty catalog is known to be empty. Keep draft results separate.
-
-
-同一 itm_000012 的两份封存结果是 11、27，活动草稿是 99；查看历史始终展示当时保存的值。另点“打开原作业”，按数据集、版本、子集与运行号读取实际作业记录，可与任务列表中同一 ID 的名称及阶段核对。只有目录值不能充当作业记录。
-
-One member, itm_000012, has two sealed results of 11 and 27; the active draft has 99. Reading history shows the retained values. Choose Open original job to read the actual job by dataset, version, subset and run ID; compare its recorded name and phase with the same ID in Jobs. A catalog value is not a job record.
+Expand Result catalogs by version in Version Diff to inspect sealed or draft derived run identities and recorded values.
 
 
-原作业不存在、上下文不符、身份不唯一或当前无权时，不显示其他作业的信息，不用活动运行补齐。返回原版本、原条目；旧值不改写，不激活和重算。
+对每个版本列出派生运行按钮（运行 ID 缺失或不唯一时禁用并标注「运行身份缺失或不唯一」）；展开已封存版本的有效运行后提供「打开原作业」按钮只读查看来源任务上下文，不以当前运行结果替代历史缺值。
 
-If the original job is missing, mismatched, ambiguous or inaccessible, reveal no other job details and do not substitute an active run. Return to the same version and entry without modifying, activating or recomputing a result.
+Lists derived runs per version (disabling entries with missing or ambiguous run identity). Expanding a sealed run offers Open original job to inspect source run context without substituting newer values for missing historical entries.
+
+
+历史快照未记录目录时明确标注「历史快照未记录目录」或「已记录为空」。
+
+Explicitly distinguishes unrecorded historical catalogs from catalogs recorded as empty.
 
 **关联需求 / Related requirements**
 
@@ -14274,21 +14237,21 @@ If the original job is missing, mismatched, ambiguous or inaccessible, reveal no
 
 **用户故事 / User Story**
 
-当数据负责人对比 `V1.0` 和 `V1.1` 的图片模糊率、音频静音占比或文档 OCR 置信度时，需要确认两版使用的是同一计算公式、同一单位与有效分母，防止把不同算法版本测出来的分数直接相减得出误导性结论。
+在版本对比第 4 节横向比较两版生效的数值型质量派生指标（`quality.*`）均值、覆盖数与异常占比。
 
-When a data owner compares image blur rates, audio silence ratios, or document OCR confidence between `V1.0` and `V1.1`, they check the quality comparison panel to verify identical formulas, units, and denominators before subtracting numbers.
+Section 4 of Version Diff compares active numeric quality derived metrics (`quality.*`) across versions by mean, coverage, and outlier share.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-对比面板按模态指标注册表逐项匹配 `(field_id, metric_key, unit, rule_version, formula_version)`：五元组完全一致时并行展示 A、B 两版的覆盖率分母、命中数、命中率及差值；若任一版本调整了阈值规则或公式版本，并列展示两版原始值并标示「口径变更 · 不可直接相减」，隐藏差值列。
+自动汇总两版生效的 `quality.*` 数值列，展示 A/B 均值、覆盖样本数变化及固定阈值异常占比（`.sharpness < 35`、`.length < 10`，其余指标显示「未设置阈值」），并提供异常样本按版本/子集下钻浏览入口。
 
-Matches metrics strictly on the 5-tuple `(field_id, metric_key, unit, rule_version, formula_version)`. When all five align, displays coverage denominators, hit counts, hit rates, and deltas side by side; when rules or formulas differ, shows both raw figures marked "Definition changed · Not directly comparable" and suppresses the delta.
+Aggregates active numeric `quality.*` fields, showing A/B means, coverage shifts, and outlier shares for built-in thresholds (`.sharpness < 35`, `.length < 10`; otherwise No threshold) with drill-down links to outlier samples.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-若其中一版从未执行该项质量扫描，明确标示「未扫描（无回执）」而非记作 0% 异常率；可测样本分母与不可测/缺件样本数始终分开列示。
+仅当 A 或 B 任一版本存在生效的 `quality.*` 数值列时渲染本节。
 
-If either version lacks a scan receipt for a metric, displays "Not scanned" instead of 0% anomaly rate. Measurable denominators and unmeasurable/missing items are always reported separately.
+Rendered only when at least one active numeric `quality.*` derived column exists in A or B.
 
 **关联需求 / Related requirements**
 
@@ -14301,21 +14264,21 @@ If either version lacks a scan receipt for a metric, displays "Not scanned" inst
 
 **用户故事 / User Story**
 
-当标注负责人检查新版本是否补足了稀有类别（如夜间骑行者、罕见病灶或特定客服投诉意图）时，在版本对比的类别分布表中同时查看“多了多少个标注框/实体”以及“实际覆盖了多少张去重样本”，避免一张图里 20 个框让人误以为收集了 20 张新图。
+在版本对比第 3 节比较两版在选定标注字段（或全部标注字段汇总）上的类别实例数变化。
 
-When a labeling lead checks whether a new release increased rare-class coverage (such as night cyclists, rare lesions, or specific support intents), they inspect the per-class diff table showing both object/instance counts and distinct sample counts so 20 boxes on one image are never mistaken for 20 new images.
+Section 3 of Version Diff compares annotation category instance counts between A and B for all annotation fields combined or a single chosen field.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-表格按版本、子集与类别逐行并列展示 A/B 两版的「对象实例数（occurrences）」与「去重成员数（distinct items）」及对应净变化；点击任意类别的成员数可直接展开并跳转至对应版本的数据浏览，精准复核该类别的新增或移除样本。
+按两版实例数差值绝对值降序展示最多前 12 个类别的 A/B 横向条形对比与增减量（`a → b (±diff)`），每行可展开「类别样本名单」按版本与子集一键下钻到数据浏览查看对应样本。
 
-For each version, subset, and class, reports both object occurrences and distinct member counts side by side with net changes. Clicking any class member count drills into Browse on the corresponding version with the exact deduplicated member IDs.
+Shows up to the top 12 categories ordered by absolute instance delta with A/B horizontal bars (`a → b (±diff)`) and expandable per-version/per-subset sample drill-down links.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-明确隔离真值标注列与模型预测列，绝不把未确认的模型预测框混入真值类别增量；合法空标注样本单独统计，不计入任何前景类别对象数。
+多标注字段时可通过标题右侧下拉切换对比字段；此处统计标注对象实例总数，不单独拆分子集或去重成员数列。
 
-Strictly separates ground-truth columns from model prediction layers so unreviewed predictions never inflate reference class counts. Valid empty annotations are tracked separately and never added to foreground class totals.
+Use the top-right dropdown to switch fields when multiple annotation columns exist; counts total annotation occurrences per class.
 
 **关联需求 / Related requirements**
 
@@ -14971,19 +14934,24 @@ Clear stale paths and preflight results after switching. Block pending or disabl
 - IMP-USE-CONN · 用这条连接继续选文件 / Use this connection to choose files [触发目标 / Opens]：比较卡片后选用其中一条连接。 / Compare the cards and use one connection.
 - IMP-ADD-CONN · 在导入途中登记新的对象连接 / Register another object connection during import [口径联动 / Related behavior]：没有合适的授权时查看新增入口。 / If no grant is suitable, inspect the registration action.
 
-### FLD-SCHEMA-INDUSTRY · 行业专用字段类型与查看器自动路由契约 / Specialized industry field types and viewer routing contract
+### FLD-SCHEMA-INDUSTRY · 行业字段徽章与查看器 / Industry field badges and viewers
 
 指标与展示 / Metric
 
 
-行业字段需保存 field_type、schema_version 与资源修订。影像保留空间信息，具身保留时间基准，智驾保留传感器和标定引用。
+面对医疗影像、具身智能与自动驾驶客户，普通 image/video/json 列无法表达体素间距、多通道对齐时序与相机标定外参。平台在子集 Schema 中定义三类专用字段类型：MedicalVolume（承接 DICOM / NIfTI 3D 影像体序列）、TimeSeries（承接 LeRobot / MCAP 对齐时序轨迹）以及 PointCloud + Calibration（承接 nuScenes / OpenLABEL 3D 点云与多传感器标定）。
 
-Keep field_type, schema_version and resource revision. Preserve volume geometry, telemetry timebase and driving sensor and calibration references.
+Generic image, video and JSON columns cannot express voxel spacing, video-aligned robot telemetry or camera extrinsics. Tars defines three specialized schema types: MedicalVolume (DICOM / NIfTI volumetric series), TimeSeries (LeRobot / MCAP aligned telemetry) and PointCloud + Calibration (nuScenes / OpenLABEL 3D sweeps and sensor calibration).
 
 
-数据集目录卡片、紧凑列表、子集表头与样本查看器统一展示规范字段类型徽章；任何经显式行业格式导入或 SDK 创建的子集只要包含上述字段类型，点击样本即可自动路由至对应的行业专用查看器。
+画廊和列表只汇总统计版本中可见子集的字段。管理者有草稿时取草稿，否则只取最新发布快照。草稿新增的字段在发布前不会显示给读者。没有行业字段则隐藏摘要。
 
-Catalog cards, list views, subset schemas and sample viewers display consistent type badges. Any subset created via industry format intake or the SDK containing these field types automatically opens in its dedicated viewer.
+Gallery and List summarize fields from visible subsets of the counted version. Managers see a draft when present. Otherwise use only the latest release snapshot. Draft additions stay hidden from readers until publication. Omit the summary if no specialized fields exist.
+
+
+按字段 schemaType（缺省取 type）识别别名并去重，依次显示 MedicalVolume、TimeSeries、PointCloud 和 Calibration。后两种都存在时合为 PointCloud + Calibration。徽章不代表所有样本都含该字段；打开样本后按实际字段选择查看器。
+
+Normalize aliases from schemaType or, when absent, type. Show each type once in order: MedicalVolume, TimeSeries, PointCloud, Calibration. Combine the last two as PointCloud + Calibration when both occur. Badges do not guarantee coverage on every sample. Viewer selection depends on the actual fields.
 
 **关联需求 / Related requirements**
 
@@ -15003,9 +14971,9 @@ When reviewing chest CT scans and flipping repeatedly between Lung window (nodul
 
 **交互与业务规则 / Interaction & Business Rules**
 
-打开体序列时默认从当前序列元数据登记的 `default_window` 初始化；点击任意预设（如肺窗 `WW 1500 / WL −600`、纵隔窗 `WW 350 / WL 40`、骨窗 `WW 2000 / WL 400`）立即联动更新窗宽滑条、窗位滑条、角标数值与画面灰阶，同时完整保留当前所在切片号、缩放平移状态与病灶图层显隐。
+速查规则：CT 模态提供 4 档临床预设——肺窗（WW 1500 / WL -600）、纵隔窗（WW 350 / WL 40）、骨窗（WW 1800 / WL 400）、脑窗（WW 80 / WL 40），并支持滑块微调与画布拖拽调窗；非 CT 模态（如 MRI）隐藏 CT HU 预设，滑块仅作相对灰阶对比度/亮度查看调节，绝不修改原始体素值。
 
-Initializes from the series’ `default_window` metadata. Clicking any preset (e.g., Lung `1500/−600`, Mediastinal `350/40`, Bone `2000/400`) updates WW/WL sliders, corner badges, and grayscale mapping together while preserving current slice index, zoom/pan, and ROI visibility.
+Quick rules: CT offers four clinical presets—Lung (WW 1500 / WL -600), Mediastinum (WW 350 / WL 40), Bone (WW 1800 / WL 400), and Brain (WW 80 / WL 40)—plus sliders and drag W/L; non-CT modalities (e.g., MRI) hide CT HU presets and treat sliders as relative display contrast/brightness without altering voxel values.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -15030,9 +14998,9 @@ When a medical reviewer reads "8.4 mm ground-glass nodule in right upper lobe" i
 
 **交互与业务规则 / Interaction & Business Rules**
 
-支持在画布工具栏开关病灶 ROI 与物理卡尺叠层（参考标注实线、模型预测虚线区分显示）；点击侧栏或报告中的关联病灶条目按 `roi_id` 精确跳转至登记的中心切片号并居中高亮该病灶，反向点击画面上的 ROI 同步滚动高亮对应报告关联段落与性状属性。
+速查规则：支持双向联动——点击右侧病灶列表或报告引用立即跳转对应层并高亮 ROI，反向点击影像画布上的病灶 ROI 同样高亮该病灶并同步滚动高亮右侧关联报告段落；切换层时仅显示落在该层范围内的病灶标注。
 
-Toggles ROI and caliper overlays (solid lines for reference truth, dashed for model predictions). Clicking a linked finding jumps by `roi_id` to its recorded center slice and highlights the ROI; clicking an ROI highlights the matching report text and attributes.
+Quick rules: supports bidirectional linking—clicking a lesion item or report citation jumps to its slice and highlights the ROI, while clicking an ROI on canvas highlights the lesion and scrolls to the linked report passage; only ROIs on the active slice are rendered.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -15149,9 +15117,9 @@ When a perception reviewer sees a slightly shifted 2D projection on a surround c
 
 **交互与业务规则 / Interaction & Business Rules**
 
-面板分两块只读展示：① 当前选中 3D 目标的精确中心坐标 `(cx, cy, cz)`、长宽高 `(l, w, h)`、航向角 `yaw`、所属坐标系（`lidar` / `ego`）与对象 ID；② 当前场景引用的传感器标定修订号（`calibration_ref`）、相机内参焦距/主点矩阵、外参旋转矩阵与平移向量以及重投影/正交误差检查摘要。默认折叠以最大化画布空间。
+速查规则：点击「标定参数」打开抽屉逐路查看 6 路相机的内参矩阵、外参旋转/平移矩阵及坐标系说明，并提供「一键复制标定 JSON」按钮复制完整标定结构；纯只读核对，不修改标定文件。
 
-Displays two read-only sections: (1) selected 3D target center `(cx, cy, cz)`, dimensions `(l, w, h)`, `yaw`, coordinate frame (`lidar` / `ego`), and object ID; (2) active `calibration_ref` revision, camera intrinsics, extrinsic rotation/translation, and reprojection/orthogonality health summary. Collapsed by default to maximize stage space.
+Quick rules: opens the Calibration drawer listing per-camera intrinsics, extrinsic rotation/translation matrices and coordinate frames with a one-click Copy Calibration JSON button; strictly read-only.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -17259,19 +17227,24 @@ Release preview resources without deleting snapshots or rerunning jobs.
 
 - ANALYSIS-PROFILE · 按任务查看结果分布 / Read results by task [口径联动 / Related behavior]：继续分析当前运行。 / Continue analyzing the current run.
 
-### ACC-IMPORT · 道路批次能否写入这个草稿？ / Can the road batch write to this draft?
+### ACC-IMPORT · 程序化导入帮助（Python SDK / CLI / REST API） / Programmatic Import Guide (Python SDK / CLI / REST API)
 
 核心业务流 / Workflow
 
 
-道路采集应用引用道路连接内已授权的前缀，指定道路数据集、草稿和 day 子集。prepare 检查固定输入、字段、权限与容量，不写样本；确认后重新检查，成功才返回导入任务号。
+为自动化采集流水线和脚本导入提供与当前数据集、草稿版本、子集、来源及写入模式绑定的 SDK、CLI 与 REST API 示例。
 
-Road collection refers to an authorized prefix on the road connection and selects the road dataset, draft and day subset. Prepare validates fixed inputs, schema, authorization and capacity without writing items. Confirmation checks again before returning an import job ID.
+Provides ready-to-copy Python SDK, CLI, and REST API import examples parameterized with the current dataset, draft version, subset, source, and write mode.
 
 
-连接停用、路径越界、目标已发布、空间或数据集不符、缺导入权均不写入。拒绝留请求及原因，不伪造执行任务。Web 与程序化提交在同一任务中心回看，分别记录来源、应用或人、渠道与实际执行结果。
+提供 SDK / CLI / API 三个切换页签、凭据获取说明（`tars login` / 设备码或 OAuth Client Credentials）、代码「复制示例」按钮、API 页签专属「下载接口摘要 JSON」与「返回 Web 导入，保留原配置」按钮；外部精标标注回件需返回本地上传核验。
 
-A disabled connection, out-of-scope path, published target, wrong workspace or dataset, or missing import permission blocks the write. Record the failed request and reason without inventing a job. Web and programmatic submissions share task history; record source, acting application or person, channel and actual execution result.
+Offers SDK, CLI, and API tabs, auth instructions (`tars login`/device code or OAuth Client Credentials), Copy example, Download endpoint summary JSON (API tab), and Back to web import with settings intact. External annotation returns require local upload verification.
+
+
+页面仅展示调用示意，不会在浏览器中直接执行命令；未确认的新建目标以占位符呈现。
+
+Examples are read-only and execute no commands in the browser; unconfirmed targets appear as placeholders.
 
 **关联需求 / Related requirements**
 
@@ -17315,7 +17288,7 @@ left and right are examples, not required names. A pill selects a view immediate
 **关联需求 / Related requirements**
 
 - BRW-CAM-01 · 为全部画廊卡片选择当前视角 / Change Image View for all gallery cards [口径联动 / Related behavior]：四列起用顶栏「当前视角」统一切图。 / From four columns onward, use Image View to switch all cards.
-- BRW-BOX-01 · 数据浏览字段展示规则与主图真值检测框 / Browse Field Display Rules & Primary Image Reference Boxes [口径联动 / Related behavior]：主图真值框 gt_detections 仅在「前视（screenshot）」叠加，切到「右侧」时自动隔离。 / gt_detections renders only on Front (screenshot) and stays isolated when switching to Right.
+- BRW-BOX-01 · 主图真值检测框（gt_detections） / Primary Image Ground-Truth Boxes (gt_detections) [口径联动 / Related behavior]：主图真值框 gt_detections 仅在「前视（screenshot）」叠加，切到「右侧」时自动隔离。 / gt_detections renders only on Front (screenshot) and stays isolated when switching to Right.
 - BRW-BOX-03 · 多视角右侧相机真值框与跨视角隔离 / Right-Camera Reference Boxes & Cross-View Isolation [口径联动 / Related behavior]：若子集包含右侧真值层 gt_right，切到「右侧（screenshot_right）」时自动叠加该层。 / When gt_right exists in the subset, switching to Right overlays it on screenshot_right.
 
 ### BRW-DEL-01 · 从当前草稿确认移除已勾选的样本成员 / Confirm Removing Selected Samples from Active Draft
@@ -17336,9 +17309,9 @@ The confirmation modal displays the draft version, subset scope, exact count to 
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-仅可写草稿且具备管理写权的成员可见并提交（已发布版本与只读成员隐藏该按钮）；提交时校验草稿修订号、当前无活跃写入冲突，并禁止跨页未选或隐藏成员被误删。确认完成后刷新命中总数与分页，并清空已删除项的勾选状态。
+校验与权限规则：仅在可写草稿且当前成员具备数据集管理权限时允许提交；已发布版本与只读成员保持按钮可见但置灰禁用并展示原因提示；删除仅移出当前草稿成员，保留历史发布快照与底层存储原件。
 
-Visible and executable only for Managers on a writable draft. Commit checks draft revision CAS and active-write locks, deleting strictly the listed IDs without touching unselected rows, then refreshes hit counts, pagination, and selection.
+Validation & permission rules: executable only by dataset managers on writable drafts; published versions and read-only members keep the button visible in a disabled state with an explanatory reason; removal affects only draft membership while preserving published snapshots and original files.
 
 **关联需求 / Related requirements**
 
@@ -17351,23 +17324,21 @@ Visible and executable only for Managers on a writable draft. Commit checks draf
 
 **用户故事 / User Story**
 
-当复核人以一条典型难例样本发起“找相似数据”后，希望扩大观察范围看排在后面的第 50–200 名近邻，或者调高最低余弦分数快速筛出高度疑似重复样本时，在相似条件条上直接微调 Top-K 与最低相似度。
+以参考样本查找相似数据时，复核人可微调返回条数与最低相似度门槛。默认 Top-K 为 50、最低相似度为 0.50；Top-K 须为 1–10,000 的整数，最低相似度可留空或填 0 到 1 之间的实数。有效调整仅在当前检索范围重排，不修改原始样本。
 
-After launching "Find Similar" from a reference sample, a reviewer expands Top-K to inspect ranks 50–200 or raises the minimum cosine score to isolate near-duplicates directly from the similarity filter bar.
+When finding neighbors of a reference sample, reviewers can tune Top-K and minimum similarity. Defaults are Top-K = 50 and minScore = 0.50. Top-K must be an integer from 1 to 10,000 and minimum similarity is optional within 0 to 1. Valid edits rerank only the current scope.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-Top-K 接受 `1` 到 `10,000` 的整数，最低相似度可留空或填 `−1` 到 `1` 之间的实数（覆盖完整余弦值域，含端点）；参数确认生效后仅在当前已选版本、子集、划分与字段筛选范围内重新截断与排序，绝不丢失参考样本锚点或重新编码向量。
+速查规则：滑块与数字框统一限定最低相似度区间为 0–1（默认 0.50），默认 Top-K = 50；输入越界或非法值时阻止提交，保留上次有效检索结果并提供一键恢复有效值。
 
-Top-K accepts integers `1–10,000`; minimum similarity is optional or any float in `[−1, 1]` inclusive (the full cosine range). Valid edits re-rank and slice strictly within the current version, subset, split, and field filters without losing the anchor sample or re-encoding vectors.
+Quick rules: slider and numeric input enforce minimum similarity in [0, 1] (default 0.50) with default Top-K = 50; out-of-range inputs block submission, preserve the last valid results and offer one-click restore.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
 输入越界或非法字符时阻断刷新，保持当前已生效列表不变，并提供一键「恢复上次有效值」快捷动作避免用户反复删改。
-先应用结构化条件，按帧与查询的余弦相似度筛选。同一样本同一视频列内，间隔不超过 1 秒的连续命中聚合成片段。每条视频保留最高分帧，再按视频排 Top-K。表格和画廊显示命中画面与时间；点开后将 target_field 和 timestamp_ms 传入详情，等播放器可定位后按毫秒除以 1000 跳帧。离线示例只查随包的稀疏画面。
 
 Out-of-range or invalid input blocks reranking, preserves the active result list, and offers a one-click "Restore last valid value" action.
-Apply structured filters and score frames by cosine similarity. Merge consecutive hits up to one second apart into clips within a single sample and video field. Rank the best frame per video before Top-K. Show its thumbnail and time in table and gallery. Open details with target_field and timestamp_ms, then seek to timestamp_ms / 1000 once metadata is available. The offline demo searches only the bundled sparse frames.
 
 **关联需求 / Related requirements**
 
@@ -17411,7 +17382,7 @@ Seek the shared timeline for valid timed objects. Flag mismatched targets or hid
 **关联需求 / Related requirements**
 
 - VWR-LAYERS-06 · 详情侧栏按标注图层显隐切换 / Toggle annotation layer visibility in detail inspector [口径联动 / Related behavior]：需保持对应图层可见，高亮效果才会在画布上呈现。 / Keep the layer visible so the highlight appears on canvas.
-- BRW-BOX-01 · 数据浏览字段展示规则与主图真值检测框 / Browse Field Display Rules & Primary Image Reference Boxes [上游数据 / Data source]：真值层对象行读取 Sample.gt_detections 的类别与归一化坐标。 / Ground-truth rows read labels and normalized coordinates from Sample.gt_detections.
+- BRW-BOX-01 · 主图真值检测框（gt_detections） / Primary Image Ground-Truth Boxes (gt_detections) [上游数据 / Data source]：真值层对象行读取 Sample.gt_detections 的类别与归一化坐标。 / Ground-truth rows read labels and normalized coordinates from Sample.gt_detections.
 
 ### VWR-LIST-01 · 多附件列表字段项切换（图 1..N / 音频 1..N） / Switch item within a multi-attachment list field
 
@@ -17680,9 +17651,9 @@ With a limited human labeling budget, a labeling lead uses the "Prediction Hard 
 
 **交互与业务规则 / Interaction & Business Rules**
 
-支持两种互补筛选维度：① 低置信度筛选——选定一个预测层并设定置信度门槛，召回包含低于阈值对象的样本；② 多模型分歧筛选——选定绑定同一 `targetField` 的两个独立预测层，自动比对对象数量差异、类别冲突、转写文本差异或 2D 框 IoU 重叠度（框重叠低于 `0.50` 即标示为位置分歧提示复核）。同时支持一键排除「已有确认真值」或「已在送标途中」的样本，避免重复花钱送标。
+速查规则：提供「低置信度」与「多模型分歧」两种模式：① 低置信度支持选定单个预测层或全层最小置信度配合 0–1 门槛滑块；② 多模型分歧校验 Layer A 与 Layer B 绑定同一 target_field 后筛选结论不一致样本；③ 支持勾选「排除已有参考真值」聚焦待核查样本，并可一键加入待复核集合、外发精标或发起预标注。
 
-Supports two complementary modes: (1) Low Confidence—select one prediction layer and score cutoff to surface uncertain objects; (2) Multi-Model Disagreement—compare two independent prediction layers bound to the same `targetField` across object count, class label, transcript text, or 2D box IoU (< `0.50` flags localization disagreement). Includes one-click toggles to exclude already ground-truth-labeled or in-handoff items.
+Quick rules: offers Low Confidence and Model Disagreement modes: (1) Low Confidence filters by one selected prediction layer or minimum across layers under a 0–1 threshold; (2) Model Disagreement compares Layer A and Layer B targeting the same target_field; (3) supports Exclude Labeled and routes hits to Review Set, Labeling Export or Pre-label Run.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -17845,9 +17816,9 @@ Before sending thousands of support dialogues to an LLM judge, a data engineer r
 
 **交互与业务规则 / Interaction & Business Rules**
 
-文本格式检查 text-check/v1 只需指定文本列、输出列和通过线；这里不选裁判模型或语种。试跑看到的 format_score 表示格式符合程度，语义评分另存 rubric_score，两列可以并排查看。
+【操作速查】本规则专指确定性文本格式检查（text-check/v1），本地按字段齐全、有效长度、字符多样性与异常字符计分（1–5 分 format_score），无需选择大模型、零外部 API 调用。若需调用大模型按自定义 Rubric 语义打分，请使用 1–5 分 LLM Rubric 评分配置。
 
-For text-check/v1 select text input, output column and cutoff. No judge model or language setting is needed. The trial’s format_score measures format; semantic judgments use rubric_score so both remain visible.
+Quick ref: Covers deterministic local text format checks (text-check/v1, scoring 1–5 format_score by presence, length, diversity, and clean characters) with zero LLM calls. Semantic LLM grading uses the separate 1–5 LLM Rubric scoring control.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -17858,6 +17829,7 @@ Blocks selection if no readable text/dialogue column exists. Records the exact r
 **关联需求 / Related requirements**
 
 - EVL-OPENGEN-01 · 开放生成、多轮对话与图文后训练评测 / Open-Gen, dialogue, and multimodal post-training evaluation [口径联动 / Related behavior]：评估面板严格区分 text-check/v1 的格式分与大模型裁判的语义维度分。 / Evaluation cleanly separates deterministic format_score from semantic LLM rubric_score.
+- PRE-LLM-RUBRIC-01 · LLM 1–5 分 Rubric 评分维度与裁判提示词 / 1–5 Scale LLM Rubric Dimensions & Judge Prompt [口径联动 / Related behavior]：需要大模型语义裁判打分时切换至 LLM Rubric 评分配置。 / Use LLM Rubric scoring when semantic model grading is needed.
 
 ### PRE-SCORE-DRILL-01 · 质量打分结果写回与低分/边界分一键下钻 / Score Write-Back & Low/Borderline Review Drill-Down
 
@@ -18219,27 +18191,21 @@ Strictly holds two utilities: (1) "Random Sample" drawing without replacement fr
 
 **用户故事 / User Story**
 
-当一个数据集历经多次质量扫描、去重、策展打分或预标注后，同一版本下出现多个派生列（例如「质量分」「PII 脱敏文本」「聚类簇号」），数据负责人需要在概览的字段定义抽屉里一眼追查每个派生字段的计算来源、生成时间与当前生效版本，避免同名列跨版本混淆。
+两版都有同名派生列时，负责人可从概览「派生字段管理」或子集字段抽屉按当前版本核对每个生效派生列的来源任务与运行 ID。
 
-After multiple quality scans, deduplication runs, curation tasks, or pre-labeling jobs add derived columns (such as quality scores, redacted text, or cluster IDs), a data owner opens the field schema panel in Overview to trace each derived column’s source run, timestamp, and active revision without confusing identically named columns across versions.
+Managers can inspect active derived columns and their source runs for the current version from Overview or the Schema drawer.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-抽屉按当前版本与子集区分「原始字段」与「派生字段」两类：每个派生字段展示稳定 `field_id`、数据类型、产生该值的 `source_run_id`、计算方法/模型版本、生效状态及历史版本列表；具备管理权的用户可在草稿中切换同一派生字段的生效历史运行，或一键下钻数据浏览核对具体样本值。
+抽屉集中列出当前版本处于生效态的派生列（字段名、所属子集、类型、来源任务、运行 ID），多子集时支持按子集筛选，每行提供「在数据浏览中查看」快捷跳转；无生效列时展示空态引导提示。
 
-Separates "Source Fields" from "Derived Fields" for the active version and subset. Each derived field displays its stable `field_id`, data type, `source_run_id`, method/model version, active flag, and run history. Managers can switch the active run revision in a draft or drill directly into Browse to inspect member values.
+Lists active derived columns for the active version (name, subset, type, source run, run ID) with a subset filter when multiple subsets exist and a View in Browse action per row; shows an empty notice when none exist.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-派生字段严格按 `(dataset_id, version, subset_id, field_id)` 隔离，即使两个版本存在同名列也不允许跨版本静默复用数值；已发布快照中的派生字段目录永久只读，禁用生效版本切换操作。
+仅展示当前版本生效派生列，不混用其他版本数值，也不在抽屉内修改历史运行生效状态。
 
-Derived fields are strictly isolated by `(dataset_id, version, subset_id, field_id)`—matching column names never share values across versions. Published snapshots seal their derived catalog as read-only and disable active-version switching.
-
-**关键数据与接口契约 / Data & Contract**
-
-派生元数据注册表记录 `field_id`、`display_name`、`source_task_type`（`quality` | `dedup` | `pii` | `curation` | `prelabel` | `cluster`）；`source_run_id`、`result_version`、`is_active` 与 `created_at`；发布版本时一并封存至 `sealed_derived_catalog`。
-
-The derived column registry stores `field_id`, `display_name`, `source_task_type` (`quality` | `dedup` | `pii` | `curation` | `prelabel` | `cluster`), `source_run_id`, `result_version`, `is_active`, and `created_at`, sealed into `sealed_derived_catalog` upon publication.
+Read-only view of active derived columns for the active version; values never mix across versions.
 
 **关联需求 / Related requirements**
 
@@ -18474,9 +18440,9 @@ ML leads measure how closely a judge model aligns with human preference truth, s
 
 **首选一致率、全序匹配、Kendall τ 与正反序一致率 / Winner Agreement, Exact Rank, Kendall τ & Position Consistency**
 
-评估引擎仅对同时具备有效真值与预测排序的配对样本实时运行纯函数：计算首选一致率（Winner Agreement）、全序完全匹配率（Exact Rank Match）、平均排序相关性（Kendall τ）与正反序位置一致率（Position Consistency）。
+【操作速查】公式口径：正反序一致率 = 正序 (A,B) 与反序 (B,A) 判出同一胜者（含双平局）的样本数 / 全部互换评测样本数；位置偏置率 = 正反序均判第 1 位胜或均判第 2 位胜的样本数 / 全部互换评测样本数（分母为全部互换样本）；分歧样本数 = 裁判结论与参考真值不一致的样本数。点击分歧下钻按钮或明细行通过 `?dataset=...&panel=detail&sample=<id>` 或 `filters=` 跳转数据浏览与偏好排序查看器核对。
 
-Computes pure real-data metrics exclusively across validly paired samples: Winner Agreement, Exact Rank Match, mean Kendall τ, and Position Consistency.
+Quick ref: Swap Consistency = items where forward (A,B) and reversed (B,A) pick the same winner (double ties count as consistent) / total swapped items. Position Bias Rate = items picking slot 1 both times or slot 2 both times / total swapped items. Divergence count = items disagreeing with reference truth. Clicking drill-down navigates via `?dataset=...&panel=detail&sample=<id>` or `filters=` straight to the Preference Ranking Viewer.
 
 **按业务域与胜出模型分桶及分歧下钻 / Domain/Model Buckets & Divergence Drill-Down**
 
@@ -18573,9 +18539,9 @@ Autonomous driving and video-understanding engineers play native clips, step fra
 
 **逐帧真实叠框与 GT/Pred 标签防重叠 / Real Frame-Matched Boxes & Anti-Overlap Labels**
 
-顶部为原生 video 画布叠加 SVG 逐帧框层（真值实线、预测虚线），GT 标签默认贴框上沿外侧、Pred 标签默认贴框下沿外侧并执行二维防碰撞避让，确保相近框 0 叠字；32px 等高控制栏提供播放/暂停、上一帧/下一帧（←/→ 快捷键）、倍速与图层显隐。
+速查规则：面向含 video_tracks 或 temporal_detections 的视频样本自动路由，提供逐帧播控（按 1/fps 秒步进，缺 fps 时采用安全默认帧步进）、时间片段条点击跳起点（区间左闭右开）、跨帧轨迹 ID 实线/虚线独立开关与逐帧定位；视频断链时仍保留片段与轨迹只读核对。
 
-Overlays a real frame-matched SVG box layer (solid GT, dashed Pred) on native video; GT labels anchor above the top edge while Pred labels anchor below the bottom edge with 2D collision avoidance for zero overlap, paired with a 32px transport bar supporting ←/→ stepping and speed control.
+Quick rules: routes automatically for samples with video_tracks or temporal_detections, offering 1/fps stepping (with safe fallback when fps is missing), half-open [start, end) temporal bars, independent GT/Pred track overlays and per-frame seek; retains read-only tables if video fails to load.
 
 **时间片段与跨帧轨迹同步时间轴 / Synchronized Temporal & Track Lifespan Timelines**
 
@@ -18672,9 +18638,9 @@ Perception and tracking engineers evaluate trackers quantitatively against frame
 
 **MOTA、IDF1、ID Switches 与帧级精召 / MOTA, IDF1, ID Switches & Frame Precision/Recall**
 
-纯函数评估器按帧索引对同类别真值框与预测框执行贪心 IoU 匹配，实时计算 MOTA（1 − (FN + FP + IDSW) / GT）、基于全局 1:1 轨迹关联的 IDF1、总 ID 切换次数（ID Switches）及帧级检测精度与召回率。
+【操作速查】公式口径：MOTA = 1 − (FN + FP + IDSW) / GT（当误检与切换总数大于 GT 时合法为负值，GT = 0 显示 —）；IDF1 = 2×IDTP / (2×IDTP + IDFP + IDFN)（分母为 0 显示 —）；ID Switches 统计跨帧身份跳变总次数。点击「下钻轨迹切换视频」或单条切换事件通过 `?dataset=...&panel=detail&sample=<clipId>` 直达视频跨帧目标跟踪查看器定位对应片段。
 
-Matches same-class GT and predicted boxes per frame via greedy IoU matching to compute real MOTA, global 1:1 assignment IDF1, total ID Switches, and frame-level precision and recall.
+Quick ref: MOTA = 1 − (FN + FP + IDSW) / GT (legitimately negative when FN+FP+IDSW > GT; displays — when GT = 0). IDF1 = 2×IDTP / (2×IDTP + IDFP + IDFN) (— when denominator is 0). ID Switches counts total cross-frame identity flips. Clicking any switch event or drill button opens the Video Tracking Viewer via `?dataset=...&panel=detail&sample=<clipId>`.
 
 **轨迹切换事件明细与视频查看器下钻 / ID Switch Event Ledger & Video Viewer Drill-Down**
 
@@ -18906,27 +18872,21 @@ Never hashes thumbnails, re-encoded frames, or URI strings as original fingerpri
 
 **用户故事 / User Story**
 
-当数据工程师要把一批新采集的样本追加进草稿，或者把上游数仓产出的业务属性、对象桶新到的音频/视频列、外包团队交回的分类或检测框标注精准回填到已有样本时，在导入向导第 1 步先明确目标可写草稿、目标子集和写入模式，彻底避免“补标错建成重复样本”或“新样本覆盖旧数据”。
+导入第 1 步在两种写入模式间二选一：新增样本（`add`）或按 ID 补充字段或标注（`columns`，旧深链 `labels` 自动映射到此模式）。
 
-When a data engineer needs to append newly collected records into a draft—or backfill business attributes from SQL, attach newly arrived media from object storage, or merge returned classification/detection labels onto existing items—they select the target writable draft, subset, and write mode in Step 1 to prevent accidental duplicates or overwrites.
+Choose between two Step 1 write modes: Add new items (`add`) or Update fields or annotations by ID (`columns`; legacy `labels` deep links map to `columns`).
 
 **交互与业务规则 / Interaction & Business Rules**
 
-向导统一收口为两大清晰写入模式，且**本地文件上传、对象存储原位接入、数据库 SQL 只读查询三端全开**：①「新增样本（`add`）」向已有子集追加新成员或在当前草稿新建子集；②「按 ID 补充字段或标注（`supplement`）」严格按文本样本 ID 精确匹配目标子集已有成员（`001` 与 `1` 视为两条不同记录），支持补充普通业务列、新增媒体/分段列或写入标注新列，绝不新增样本行也不替换原件。进入第 2 步后顶部只读回显模式、版本与子集；返回第 1 步时保留当前已选来源，仅在用户确认切换来源、目标子集或写入模式后才清空已解析草稿。
+`add` 模式可写入已有子集或新建子集；`columns` 模式要求目标子集已有成员，本地上传、对象存储与数据库 SQL 三端均可用，可补属性、离线特征或新增独立标注列，存在待回收外部交接清单时按需勾选清单核对（不阻断普通标注导入）。
 
-Consolidates ingestion into two clear write modes **available across all three intake channels (Local Files, Object Storage, and Read-Only SQL)**: (1) "Add Samples" (`add`) appends new members to an existing subset or creates a new subset in the draft; (2) "Supplement Fields or Annotations by ID" (`supplement`) matches existing subset members by literal string ID (`001` ≠ `1`) to backfill business fields, attach new media/segment columns, or write annotation columns without ever creating new rows or replacing originals. Step 2 displays mode, version, and subset read-only; going back keeps parsed inputs until a source, target, or mode change is confirmed.
+`add` writes to an existing or new subset. `columns` requires an existing populated subset and works across Local, Object Storage, and SQL for attributes, offline features, or new annotation columns, with optional handoff verification when open handoffs exist.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-仅可写草稿且具备数据集管理写权时可发起导入（新建数据集流程自动锁定「新增样本」模式）。选择「按 ID 补充字段或标注」时，要求目标子集至少已存在 1 条有效成员，否则禁用该模式并提示先新增样本；涉及外发精标检测框回件且携带交接批次号时，按需触发交接清单校验，普通属性回填与通用分类标注不强制要求交接清单。
+第 2 步只读展示已选模式、版本与子集；返回修改来源或模式前会弹窗确认清空当前预览。
 
-Requires an active writable draft and dataset write access (dataset creation locks "Add Samples"). "Supplement Fields or Annotations by ID" requires at least one existing member in the target subset; otherwise it is disabled with a prompt to add samples first. Handoff manifest checks are triggered on demand only for batch-tracked bounding-box returns—never blocking ordinary attribute or classification backfills.
-
-**关键数据与接口契约 / Data & Contract**
-
-向导上下文维护 `{ dataset_id, version, draft_revision, subset_id, write_mode: "add" | "supplement", source_channel: "local" | "storage" | "sql" }`；提交时服务端校验 `draft_revision` 乐观锁与写入模式语义一致性。
-
-Wizard state tracks `{ dataset_id, version, draft_revision, subset_id, write_mode: "add" | "supplement", source_channel: "local" | "storage" | "sql" }`; commit enforces `draft_revision` CAS and mode invariants server-side.
+Step 2 shows mode, version, and subset read-only; changing mode or source after staging prompts for confirmation.
 
 **关联需求 / Related requirements**
 
@@ -18973,21 +18933,21 @@ Locks writes by `(dataset_id, version, subset_id, member_id, target_field, resou
 
 **用户故事 / User Story**
 
-当清单中部分样本引用的副机位图像或附件音频在上传目录或对象桶中找不到时，导入人需要按字段是否为必填项决定是跳过问题行还是保留记录并将可选媒体列留空，保证主批次顺利入库且缺件记录可逐条追踪补传。
+当清单或标注包引用的本地或云端文件在本次批次中找不到时，第 2 步弹出醒目告警并由用户显式决定阻断还是留空导入。
 
-When some rows in a manifest reference an auxiliary camera image or audio attachment that is absent or unreadable in the upload or bucket, the importer configures whether optional missing references leave null cells or skip the row while keeping required fields strictly protected.
+When manifest or package file references are missing from the batch, Step 2 alerts the user to choose between blocking or leaving those fields empty.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-策略按字段约束分级执行：① 目标字段标记为「必填」且引用资源不存在或无读权时，强制阻断该行（不可强行写入空值，也不得以同目录同名首个文件冒充代替）；② 目标字段为「可空/选填」时，允许导入人在「留空继续写入」与「跳过该行」之间二选一，回执分别统计正常写入、留空写入与跳过条数。
+告警条列出缺失总数与前 2 处具体行号/列名/路径，并在右侧提供全局二选一按钮：「缺文件时停止导入」（阻断提交，默认严格）与「缺文件时保留该行，引用字段留空」（放行并在状态列标「留空」）；当前为整批统一策略，不按单列必填属性分别切换。
 
-Applies tiered enforcement by schema constraint: (1) missing or unreadable resources in a **required** field strictly block that row (never writing null or substituting the first matching basename); (2) for **optional** fields, users choose between "Write row with null cell" or "Skip row", with separate counts reported in the import receipt.
+Reports total missing references and the first 2 line/column/path examples with a batch-wide toggle: Stop the import if a file is missing (blocks submit) vs Keep the row and leave its file reference empty (allows submit with Partial badge).
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-所有缺失引用行均附带原始行号、来源键、字段名与缺失路径并支持一键导出缺失清单；若整批全部行均因必填缺件被阻断，禁用提交按钮。
+如需补齐缺失文件，可点击「上一步」补充文件后重新进入预览。
 
-Every row with a missing reference records its line number, source key, field, and missing path for export. If all rows are blocked by missing required assets, Commit is disabled.
+Click Back to add missing files and re-run preview if strict completeness is required.
 
 **关联需求 / Related requirements**
 
@@ -19250,10 +19210,8 @@ When a natural-language semantic search returns noisy tail matches, a curator ti
 **交互与业务规则 / Interaction & Business Rules**
 
 参数规则明确：① `Top-K` 必须为 `1` 到 `10,000` 之间的正整数（限制经字段筛选与阈值过滤后最终返回的近邻上限）；② `最低相似度` 为选填项，留空表示不设分数下限，填写时须落在 `[0, 1]` 闭区间（含边界，`score >= threshold` 保留，比较基于未四舍五入的原始浮点余弦分数）。
-先应用结构化条件，按帧与查询的余弦相似度筛选。同一样本同一视频列内，间隔不超过 1 秒的连续命中聚合成片段。每条视频保留最高分帧，再按视频排 Top-K。表格和画廊显示命中画面与时间；点开后将 target_field 和 timestamp_ms 传入详情，等播放器可定位后按毫秒除以 1000 跳帧。离线示例只查随包的稀疏画面。
 
 Parameter bounds: (1) `Top-K` must be an integer from `1` to `10,000` capping results after field filters and thresholding; (2) `Minimum Similarity` is optional—blank disables thresholding, while a number must lie in `[0, 1]` inclusive (`score >= threshold` compared on unrounded cosine scores).
-Apply structured filters and score frames by cosine similarity. Merge consecutive hits up to one second apart into clips within a single sample and video field. Rank the best frame per video before Top-K. Show its thumbnail and time in table and gallery. Open details with target_field and timestamp_ms, then seek to timestamp_ms / 1000 once metadata is available. The offline demo searches only the bundled sparse frames.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -19377,9 +19335,9 @@ When a reviewer notices an extracted contract amount disagrees with the original
 
 **交互与业务规则 / Interaction & Business Rules**
 
-联动规则双向对称：① 点击左侧原页上的任意 OCR 框或表格框，右侧平滑滚动并高亮对应的解析块（`block_id`）及归属切片；② 点击右侧任意解析块或 RAG 切片，系统按该切片携带的 `block_ids[]` 在左侧高亮全部关联版面框——当所选切片引用位于其他页码或跨多页时，自动翻至首个实际引用页并标明跨页引用页码列表。
+速查规则：左侧渲染文档原页与 OCR 检测框，右侧展示结构化解析块、RAG 切片与 Gold QA 引用并支持双向点击高亮与跨页跳转；无原件仅有 docPages 解析结果时自动进入只读解析视图并隐藏下载按钮，原件可读且获授权时开放「下载原件」。
 
-Symmetrical bidirectional sync: (1) clicking any OCR or table box on the left smoothly scrolls and highlights its `block_id` and owning chunk on the right; (2) clicking any parsed block or RAG chunk highlights all of its `block_ids[]` on the left, automatically jumping to the actual cited page (and listing spanned pages for cross-page chunks).
+Quick rules: renders document pages with OCR boxes on the left and parsed blocks, RAG chunks and Gold QA citations on the right with bidirectional highlight and cross-page jump; parsed-only rows without original files hide Download Original and stay read-only.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -19468,9 +19426,9 @@ When a perception reviewer suspects a vehicle jumped between sweeps due to a tra
 
 **交互与业务规则 / Interaction & Business Rules**
 
-时间轴按当前 `scene_id` 内有效扫帧时间戳严格递增排列，支持播放/暂停、点击时间轴跳步与键盘 `← / →` 单扫帧步进（不切换至下一条数据集样本；切换样本仍使用 `J / K`），同步刷新所有已对齐环视相机画面、点云帧与同 `track_id` 历史位置尾迹。
+速查规则：存在多帧连续扫帧序列时支持按有效时间顺序播放、暂停与逐帧步进；若当前样本仅为单帧关键帧（无连续扫帧序列），保留扫帧条但置灰禁用全部播控并明确标注「单帧关键帧（无连续扫帧序列）」；演示序列若基于速度外推展示相邻位移，在界面显著标注状态不冒充真实多帧采集。
 
-Orders sweeps strictly by ascending timestamps within `scene_id`, supporting play/pause, timeline clicks, and `← / →` single-sweep stepping (staying inside the sample while `J / K` advances samples), synchronizing surround cameras, LiDAR, and `track_id` trajectory trails.
+Quick rules: replays and steps consecutive sweeps in timestamp order when multi-sweep data exists; for single keyframes, keeps the sweep bar visible with transport disabled and an explicit "Single keyframe (no continuous sweep sequence)" badge; any velocity-extrapolated preview is labeled explicitly.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -19495,9 +19453,9 @@ After verifying planar distances in top-down BEV, a perception engineer switches
 
 **交互与业务规则 / Interaction & Business Rules**
 
-支持在「BEV 俯视」与「3D 透视」间一键切换并保留当前选中目标与扫帧时刻；着色模式仅列当前点云文件实际携带的通道属性（如高程 `Z`、反射强度 `intensity`、语义标签或纯色）；点云底图、真值 3D 框、预测 3D 框与轨迹尾迹均可独立勾选显隐。
+速查规则：① 提供 4 档 3D 视角预设（3D 透视 / BEV 鸟瞰 / 车尾跟拍 / 侧视）；② 提供 3 档点云着色（高度 Z / 强度 / 距离；缺强度通道时自动禁用或隐藏「强度」选项）；③ 支持 FOV 视锥开关与按目标类别过滤 3D 框及 2D 投影框。
 
-Switches cleanly between BEV and 3D Perspective while retaining active sweep and selected target. Color modes list only attributes actually present in the point cloud (`Z` elevation, `intensity`, semantic class, or solid). Point cloud, ground-truth 3D boxes, predicted 3D boxes, and trails toggle independently.
+Quick rules: (1) four 3D camera presets (3D Perspective, BEV Top-Down, Chase, Side); (2) three point-cloud color modes (Height Z, Intensity, Distance; Intensity disables when no intensity channel exists); (3) FOV frustum toggle and per-class filtering synced across 3D and 2D projections.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -19564,9 +19522,9 @@ Enforces unit and dimension alignment between state and action channels before c
 To check a mark from another direction, a reviewer switches from axial inspection to MPR. Axial, coronal and sagittal slices are computed deterministically from one 3D HU volume. Dragging a crosshair updates the other two slices and physical coordinates (X, Y, Z mm) in real time.
 
 
-轴位精阅提供左键「拖拽调窗（W/L）」与「平移（Pan）」工具切换、滚轮/方向键（↑↓/←→）逐层切层、Cine 连续阅片、反色、一键复位、右侧 HU 灰度标尺、底部物理比例尺（mm）及悬停实时像素坐标与 HU 组织读数。
+速查规则：支持逐层播放（Cine）、滑块与滚轮/↑↓ 切层；仅当样本具备原始 3D 体素数据（hasRaw3dVoxels === true）时开放 MPR 三平面联动，否则隐藏 MPR 按钮并标明「预览切片视图（非原始体素）」；仅当为 CT 且含原始 HU（hasRawHu && isCt）时启用 HU 探针与标尺。
 
-Single Axial mode provides left-drag Window/Level vs Pan tool switching, wheel/arrow slice stepping, Cine playback, Invert, Reset, a right-side HU grayscale calibration ramp, physical mm scale bar, and live hover pixel/HU tissue probe.
+Quick rules: supports cine playback, scrubber and wheel/↑↓ slice stepping; enables MPR tri-planar sync only when raw 3D voxels exist (otherwise hides MPR and labels Preview Slice View); enables HU probe and ramp strictly when isCt && hasRawHu.
 
 **关联需求 / Related requirements**
 
@@ -19602,9 +19560,9 @@ When a speech QA reviewer investigates a misattributed customer line or loops a 
 
 **交互与业务规则 / Interaction & Business Rules**
 
-工作台同步提供四项核心能力：① 按实际录音声道渲染高 DPI 分轨波形（支持水平放大与区间拖选循环播放）；② 说话人与声道严格解耦记录（绝不凭左右声道默认推断客户/坐席身份，仅显示显式映射的角色）；③ 点击任意转写分段或错分标记按浮点秒精确跳听；④ 支持开启参考层与指定预测运行的逐字/逐词 Diff 高亮，一键区分正确、替换、多报与漏听。
+速查规则：支持选中任意切分段开启「单句循环」精听回放、切换 0.75×–2× 倍速与静音，按 source_run_id 和转写层定位秒级区间；真实双声道 PCM 才拆绘 CH0/CH1，单声道绝不伪造立体声波形；不支持无切分边界的任意拖拽区间循环。
 
-Combines four capabilities: (1) per-channel high-DPI waveform rendering with zoom and region looping; (2) strict separation of physical channel ID and speaker identity (never guessing roles from left/right channels); (3) click-to-seek in floating-point seconds across transcript rows and speaker bars; and (4) character/word Diff highlighting between reference and a selected prediction run.
+Quick rules: supports selected-segment single-utterance looping, 0.75×–2× playback speed and mute, seeking in seconds by source_run_id and transcript layer; splits CH0/CH1 only for genuine stereo PCM without faking stereo on mono recordings.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -19628,14 +19586,19 @@ All segments use half-open floating-point seconds `[start_sec, end_sec)`, preser
 角色与权限 / Roles and permissions
 
 
-控制数据集分享策略中的「禁止被分享成员导出原件（`forbid_export`）」开关，仅数据集负责人或空间管理员可修改，变更即时写入 `dataset_sharing_policies` 与审计日志。
+面向外包评审或合规敏感数据集，管理员可开启「允许在线浏览但禁止导出 / 下载原件」保护开关。
 
-Controls the `forbid_export` switch on dataset sharing policies; editable only by dataset owners or workspace admins, persisting to `dataset_sharing_policies` and audit logs.
+Protects sensitive or review-only datasets by allowing online browsing while blocking all file exports and downloads.
 
 
-后端在发起导出任务（`POST /exports`）与生成预签名下载链接前强制对「成员角色权限 ∩ 数据集分享禁导出策略」取交集校验：若命中禁导出直接返回 `403 EXPORT_FORBIDDEN_BY_POLICY`，同时阻止 API/SDK 绕过前端隐藏按钮。
+开启并保存后，在数据导出页、逐文件交付、片段清单导出、外部训练对接抽屉及失败清单导出中对全员（含数据集负责人与空间管理员）统一阻断；如需恢复导出，须由数据集管理员回到本弹窗关闭此开关并保存。
 
-Backend enforces `role_permission ∩ dataset_forbid_export` on both `POST /exports` and presigned URL issuance, returning `403 EXPORT_FORBIDDEN_BY_POLICY` to prevent API/SDK bypass.
+Once saved, blocks all export paths (Export page, File Delivery, Moment References, External Training Handoff, and failure exports) for every member including owners and admins. A dataset manager must disable and save this switch to export again.
+
+
+版本血缘抽屉的「合规与质检快照」卡片会同步显示「仅在线浏览 · 禁止导出」状态徽标。
+
+The Version Lineage Compliance card reflects this policy with an Online Only · Export Blocked badge.
 
 **关联需求 / Related requirements**
 
@@ -19737,9 +19700,9 @@ Show redacted phone numbers and addresses by default in support tickets. Apply t
 
 **交互与业务规则 / Interaction & Business Rules**
 
-凡存在只读 `*_redacted` 脱敏衍生列的字段，查看器默认渲染脱敏态（如 `[PHONE_1]`、`[EMAIL_2]`），且同一策略穿透覆盖「展开原始 JSON」「页内查找」「复制字段值」三大动作；仅当用户具备 `pii:view_raw` 权限并主动切换为明文态（触发审计日志）后，当前会话视口才临时显示明文并在关闭样本后自动复位回脱敏态。
+速查规则：支持三种脱敏展示模式切换——标签占位（tag，如 [PHONE]）、星号遮蔽（mask，如 138****1234）与假名替换（pseudonym，保持同实体一致代号）；切换仅影响当前界面渲染，绝不改写原始样本字段。
 
-Whenever a read-only `*_redacted` column exists, Viewer defaults to redacted tokens across formatted text, Raw JSON, in-pane search, and Copy Field. Only users holding `pii:view_raw` can explicitly toggle plaintext (writing an audit event), and closing the sample automatically resets back to redacted mode.
+Quick rules: switches between three display redaction modes—entity tags (e.g., [PHONE]), masked characters (mask), and consistent pseudonyms—affecting UI rendering only without altering underlying sample text.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -19901,6 +19864,11 @@ Union overlapping speech intervals. Missing and failed tracks are unknown, never
 ### ACC-MATRIX · 工作空间、资产与版本权限表 / Workspace, asset and version policy
 
 角色与权限 / Roles and permissions
+
+
+只有空间 Owner 可新建数据集。Owner 或在当前空间有数据集管理权和执行权的成员可进入回收站；仅列出有权管理的回收项。Member 的单集管理权不含新建权，Viewer 无这两个入口。
+
+Only workspace Owners can create datasets. Owners and members with execution and dataset management rights in this workspace can open Trash. List only trashed assets they manage. A Member’s dataset grant cannot confer creation rights. Viewers have neither entry.
 
 
 读：有效会话与工作空间角色允许读，再验数据集 ACL。Managers 可看草稿，Readers 只读已发布版本。回收、撤权或无可见版本即拒绝。写：角色具备动作且在管理范围内，Viewer 加入名单也不能写。
@@ -20367,9 +20335,9 @@ When an engineer working inside Overview, Browse, Pre-labeling, or Evaluation wa
 
 **交互与业务规则 / Interaction & Business Rules**
 
-点面包屑中的名称，在当前空间按名称或 ID 搜索可读数据集。同名时以 ID 区分。再选当前项只收起列表；切到另一项，按目标数据集重载版本和子集，不带旧筛选或选择。
+【操作速查】点击面包屑当前数据集名展开非模态搜索列表，支持按名称、ID 或模态实时过滤及 ↑↓/Enter/Esc 键盘操作。切换数据集时若当前处于「概览 / 数据浏览 / 批量预标注 / 模型评估 / 任务记录」则保留同类子页路由，其余子页自动回退至目标数据集「概览」。
 
-Select the dataset name in the breadcrumb to search readable datasets in this workspace by name or ID. Use the ID for namesakes. Picking the current dataset closes the list. Switching reloads the target version and subset without old filters or picks.
+Quick ref: Opens a non-modal searchable dataset list supporting name/ID/modality filtering and arrow/Enter/Esc navigation. Switching preserves overview, browse, preannotations, evaluation, and tasks routes; other subviews fall back cleanly to the target dataset overview.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -20499,9 +20467,9 @@ During RLHF, DPO, and GRPO curation, reviewers compare multiple candidate respon
 
 **交互与业务规则 / Interaction & Business Rules**
 
-采用统一全幅工作台与右侧可收起属性栏布局。顶栏呈现候选数量徽章、真值与裁判一致/分歧状态、正反序位置一致性标识（`position_consistent`）、并排对照 / 单栏阅读切换及复制原始 JSON；主舞台按顺序高亮胜出候选、完整排序名次与裁判理由。
+速查规则：面向含 candidates 或 preference_ranking 的样本自动路由，支持并排/单列对照、参考 vs 裁判及位置一致徽标、展开/复制原始 JSON；草稿态就地改判仅对可写草稿且具备管理权成员开放，只读成员或已发布版本置灰禁用并提示原因。
 
-Uses the unified full-bleed viewer shell with a collapsible right inspector. The top toolbar surfaces candidate count, GT-vs-Judge agreement/disagreement, swap-order position consistency (`position_consistent`), side-by-side vs single-column toggle, and raw JSON copy; the main stage displays the prompt, ranked candidate cards, winner badges, and rationale.
+Quick rules: routes automatically for samples with candidates or preference_ranking, providing side-by-side/single-column layouts, GT-vs-Judge and position consistency badges, and Raw JSON copy; draft inline re-adjudication is gated by writable draft plus manager permission and disables with reason otherwise.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -20526,27 +20494,27 @@ Explicitly consumes typed `candidates` and `preference_ranking` columns bound vi
 
 **用户故事 / User Story**
 
-交付人从概览的发布版行打开溯源。四张卡依次列本版导入批次、预标注运行、隐私与导出检查，以及导出和训练清单记录。
+点击概览已发布版本行的「溯源」，打开右侧只读血缘抽屉，按固定顺序核查导入批次、合规与质检快照、预标注与模型溯源、导出与训练清单记录。
 
-Open Lineage on a release row in Overview. Four cards cover its import batches, pre-label runs, privacy and export checks, and recorded exports and training manifests.
+Click Lineage on any published version in Overview to inspect its ingestion batches, compliance & quality snapshot, pre-labeling provenance, and export/training manifest deliveries in order.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-隐私卡分别列扫描、标记含个人信息条数和脱敏列。未找到本版 PII 扫描记录时显示未找到；已扫描、未检出才显示零命中。医疗影像列「来源声明已脱敏 / 未声明」，不据此给出独立核验结论。数据集导出策略与本次合规检查分行。
+按 4 张卡片依次展示：1.数据来源批次；2.合规与质检快照（含禁导出状态徽标、脱敏列、PII 扫描、医学影像脱敏声明与质检任务）；3.预标注与模型溯源；4.导出与训练清单记录；无记录卡片明确显示空态文案，底部提供「关闭」按钮。
 
-List scan evidence, the count of samples flagged for PII and redacted columns separately. Distinguish no scan record for this version from a completed scan with no hits. For medical images count source-declared and undeclared cases without implying independent verification. Separate export policy from compliance findings.
+Renders four cards in order: 1. Ingestion Batches, 2. Compliance & Quality Snapshot (export policy badge, redacted columns, PII scan, medical PHI declaration counts, QA task), 3. Pre-labeling & Model Provenance, and 4. Exports and Training Manifests, with empty states and Close button.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-导入卡只列明确关联本版的批次，即使其他版有记录也不借用。第四张卡按交付实体合并重复日志，逐条显示状态、记录中的目标和条数；失败记录保留，记录数不是成功交付次数。
+草稿不显示溯源。仅列明确关联本版的导入批次。扫描读取失败时提示失败；未找到本版 PII 扫描记录时显示未找到，只有已扫描、未检出才显示零命中。分列标记含个人信息条数和脱敏列。医学影像的“来源声明已脱敏 / 未声明”不表示独立核验结果。
 
-Only import batches explicitly linked to this version appear, even when another version has records. The fourth card merges duplicate events per delivery and shows its status, recorded destination and count. Failed records remain; the record count is not the number of successful deliveries.
+Hide lineage on drafts. Include only imports explicitly linked to this release. Distinguish a failed scan lookup from a missing scan. Only a completed scan without findings means zero hits. Show flagged row counts and redacted columns separately. A medical source declaration is not an independent verification.
 
 **关键数据与接口契约 / Data & Contract**
 
-打开或关闭抽屉只读取选中版本的血缘。缺少批次、运行、目标或状态时保留缺失提示，不从相邻版本或操作时间推算。
+数据集导出策略与本次合规检查分行。按交付实体合并重复日志，保留失败记录并显示状态、目标和条数。记录数不等于成功交付次数。抽屉只读，不修改快照、策略或交付记录。
 
-Opening and closing the drawer only reads lineage for the selected release. Leave missing batches, runs, destinations or states marked as such instead of inferring them from another version or event time.
+Separate the dataset export policy from this compliance check. Deduplicate logs by delivery entity, retaining failures and showing status, destination and row count. Records do not equal successful deliveries. The drawer never changes snapshots, policy or deliveries.
 
 **关联需求 / Related requirements**
 
@@ -20862,15 +20830,15 @@ When downstream training clusters or annotation tools already have read access t
 
 **交互与业务规则 / Interaction & Business Rules**
 
-FileRef 是平台内部存储记录结构。导入或索引时平台自动生成并维护 canonical_uri（定位原件）、locator_kind（读取方式）、connection_id（实时复核授权）和 sha256（校验与去重）。用户无需填写，日常页面隐藏这四项。导出默认脱壳：COCO、YOLO、Parquet、WebDataset 和外部精标包使用相对路径或媒体字节，HF Parquet 可内嵌图片。JSONL、CSV、Parquet 索引中的 standalone 文件只给原桶 URI 或按需签发的临时 HTTPS 地址。tar_range 和 parquet_cell 默认物化或重打包，零拷贝流读由 Tars SDK 透明完成。禁止外发 connection_id、locator_kind 和 canonical_uri 键。只有勾选「附带文件校验和（Checksum）」才单列附带 sha256。
+导出片段引用清单前核对五重门禁：未启用禁止导出、无缺声明医学影像、草稿需显式勾选确认、父资产 URI 不含查询或片段符、片段与当前版本一致。
 
-FileRef is an internal storage record. At import or indexing, the platform automatically maintains canonical_uri for location, locator_kind for reading, connection_id for access checks and sha256 for integrity and deduplication. Users neither enter nor see these fields in daily use. Exports strip FileRef by default. COCO, YOLO, Parquet, WebDataset and labeling packages use relative paths or media bytes. HF Parquet can embed images. JSONL, CSV and Parquet indexes expose only a bucket URI or a freshly signed HTTPS URL for each standalone file. Materialize or repack tar_range and parquet_cell by default. Tars SDK handles zero-copy streaming transparently. Never emit connection_id, locator_kind or canonical_uri keys. Only an explicit Checksum selection adds a separate sha256 column.
+Before downloading moment references, pass five checks: export not forbidden, no undeclared medical scans, draft acknowledged, clean parent URI without query/fragment characters, and spans unchanged in this version.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-下载前服务端强制执行五重门禁：① 校验导出权限与 `forbid_export`；② 校验无已删除/受限/未授权或测试集语料混入（否则返回 `RESELECT_SCOPE`）；③ 校验私有域不出域限制（`OUT_OF_DOMAIN`）；④ 逐文件复核当前连接授权状态；⑤ **凭据泄露扫描（`UNSAFE_METADATA`）**严禁任何预签名参数、Access Key、Bearer Token 或 Base64 内联数据写入清单。接收人后续读取原件仍需对应对象存储权限。
+FileRef 是平台内部存储记录结构。导入或索引时平台自动生成并维护 canonical_uri（定位原件）、locator_kind（读取方式）、connection_id（实时复核授权）和 sha256（校验与去重）。用户无需填写，日常页面隐藏这四项。导出默认脱壳：COCO、YOLO、Parquet、WebDataset 和外部精标包使用相对路径或媒体字节，HF Parquet 可内嵌图片。JSONL、CSV、Parquet 索引中的 standalone 文件只给原桶 URI 或按需签发的临时 HTTPS 地址。tar_range 和 parquet_cell 默认物化或重打包，零拷贝流读由 Tars SDK 透明完成。禁止外发 connection_id、locator_kind 和 canonical_uri 键。只有勾选「附带文件校验和（Checksum）」才单列附带 sha256。
 
-Enforces five pre-download gates: (1) export rights & `forbid_export`; (2) no deleted, restricted, unlicensed, or test-holdout leakage (`RESELECT_SCOPE`); (3) private residency boundaries (`OUT_OF_DOMAIN`); (4) live per-file storage authorization; and (5) **secret scrubbing (`UNSAFE_METADATA`)** rejecting presigned tokens, Access Keys, Bearer headers, or inline base64. Recipients still need storage access to read originals.
+FileRef is an internal storage record. At import or indexing, the platform automatically maintains canonical_uri for location, locator_kind for reading, connection_id for access checks and sha256 for integrity and deduplication. Users neither enter nor see these fields in daily use. Exports strip FileRef by default. COCO, YOLO, Parquet, WebDataset and labeling packages use relative paths or media bytes. HF Parquet can embed images. JSONL, CSV and Parquet indexes expose only a bucket URI or a freshly signed HTTPS URL for each standalone file. Materialize or repack tar_range and parquet_cell by default. Tars SDK handles zero-copy streaming transparently. Never emit connection_id, locator_kind or canonical_uri keys. Only an explicit Checksum selection adds a separate sha256 column.
 
 **关键数据与接口契约 / Data & Contract**
 
@@ -20895,15 +20863,15 @@ When copying is permitted, labelers can unzip the bundle and use its relative pa
 
 **交互与业务规则 / Interaction & Business Rules**
 
-FileRef 是平台内部存储记录结构。导入或索引时平台自动生成并维护 canonical_uri（定位原件）、locator_kind（读取方式）、connection_id（实时复核授权）和 sha256（校验与去重）。用户无需填写，日常页面隐藏这四项。导出默认脱壳：COCO、YOLO、Parquet、WebDataset 和外部精标包使用相对路径或媒体字节，HF Parquet 可内嵌图片。JSONL、CSV、Parquet 索引中的 standalone 文件只给原桶 URI 或按需签发的临时 HTTPS 地址。tar_range 和 parquet_cell 默认物化或重打包，零拷贝流读由 Tars SDK 透明完成。禁止外发 connection_id、locator_kind 和 canonical_uri 键。只有勾选「附带文件校验和（Checksum）」才单列附带 sha256。
+点击「下载交付包」触发逐文件校验与打包；仅在无全局禁导出、草稿已确认且全部原件可读时签发完整 ZIP，缺件时保留缓存并切换为「仅重试失败件」。
 
-FileRef is an internal storage record. At import or indexing, the platform automatically maintains canonical_uri for location, locator_kind for reading, connection_id for access checks and sha256 for integrity and deduplication. Users neither enter nor see these fields in daily use. Exports strip FileRef by default. COCO, YOLO, Parquet, WebDataset and labeling packages use relative paths or media bytes. HF Parquet can embed images. JSONL, CSV and Parquet indexes expose only a bucket URI or a freshly signed HTTPS URL for each standalone file. Materialize or repack tar_range and parquet_cell by default. Tars SDK handles zero-copy streaming transparently. Never emit connection_id, locator_kind or canonical_uri keys. Only an explicit Checksum selection adds a separate sha256 column.
+Click Download package to verify access and build the ZIP. Complete bundles require export permission, draft acknowledgment, and every original readable; missing files preserve cache and switch the button to Retry failed files.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-全流程执行四项铁律：① 严格校验复制导出许可、配额上限（`OVER_QUOTA`）与 `forbid_export`；② 打包开始与结束双重复核原件访问权限（中途撤权立即终止返回 `ACCESS_CHANGED`）；③ 读取时逐文件比对 `digest` 与 `size_bytes`（上游原件中途被篡改立即报错 `SOURCE_CHANGED`）；④ 若存在任何缺失或读取失败的文件，**严禁标记为“交付完整”**，仅返回失败件 `ref_id` 列表供局部重试。
+FileRef 是平台内部存储记录结构。导入或索引时平台自动生成并维护 canonical_uri（定位原件）、locator_kind（读取方式）、connection_id（实时复核授权）和 sha256（校验与去重）。用户无需填写，日常页面隐藏这四项。导出默认脱壳：COCO、YOLO、Parquet、WebDataset 和外部精标包使用相对路径或媒体字节，HF Parquet 可内嵌图片。JSONL、CSV、Parquet 索引中的 standalone 文件只给原桶 URI 或按需签发的临时 HTTPS 地址。tar_range 和 parquet_cell 默认物化或重打包，零拷贝流读由 Tars SDK 透明完成。禁止外发 connection_id、locator_kind 和 canonical_uri 键。只有勾选「附带文件校验和（Checksum）」才单列附带 sha256。
 
-Enforces four strict invariants: (1) verifies copy permission, quota (`OVER_QUOTA`), and `forbid_export`; (2) rechecks access before and after packaging (`ACCESS_CHANGED` on mid-run revocation); (3) validates every file’s `digest` and `size_bytes` (`SOURCE_CHANGED` on upstream mutation); (4) **never marks a bundle complete if any file is missing**, returning failed `ref_id`s for targeted retry only.
+FileRef is an internal storage record. At import or indexing, the platform automatically maintains canonical_uri for location, locator_kind for reading, connection_id for access checks and sha256 for integrity and deduplication. Users neither enter nor see these fields in daily use. Exports strip FileRef by default. COCO, YOLO, Parquet, WebDataset and labeling packages use relative paths or media bytes. HF Parquet can embed images. JSONL, CSV and Parquet indexes expose only a bucket URI or a freshly signed HTTPS URL for each standalone file. Materialize or repack tar_range and parquet_cell by default. Tars SDK handles zero-copy streaming transparently. Never emit connection_id, locator_kind or canonical_uri keys. Only an explicit Checksum selection adds a separate sha256 column.
 
 **关键数据与接口契约 / Data & Contract**
 
@@ -20928,15 +20896,15 @@ When delivering multi-camera, multi-track, or multi-attachment samples to traini
 
 **交互与业务规则 / Interaction & Business Rules**
 
-FileRef 是平台内部存储记录结构。导入或索引时平台自动生成并维护 canonical_uri（定位原件）、locator_kind（读取方式）、connection_id（实时复核授权）和 sha256（校验与去重）。用户无需填写，日常页面隐藏这四项。导出默认脱壳：COCO、YOLO、Parquet、WebDataset 和外部精标包使用相对路径或媒体字节，HF Parquet 可内嵌图片。JSONL、CSV、Parquet 索引中的 standalone 文件只给原桶 URI 或按需签发的临时 HTTPS 地址。tar_range 和 parquet_cell 默认物化或重打包，零拷贝流读由 Tars SDK 透明完成。禁止外发 connection_id、locator_kind 和 canonical_uri 键。只有勾选「附带文件校验和（Checksum）」才单列附带 sha256。
+在 Mode A（引用清单：支持 JSONL / CSV / Parquet，独立原件保留原桶 URI，分片或表内媒体自动物化）与 Mode B（实体包：复制原件至 objects/）之间切换；可按需勾选「附带文件校验和（Checksum）」写入 SHA-256。
 
-FileRef is an internal storage record. At import or indexing, the platform automatically maintains canonical_uri for location, locator_kind for reading, connection_id for access checks and sha256 for integrity and deduplication. Users neither enter nor see these fields in daily use. Exports strip FileRef by default. COCO, YOLO, Parquet, WebDataset and labeling packages use relative paths or media bytes. HF Parquet can embed images. JSONL, CSV and Parquet indexes expose only a bucket URI or a freshly signed HTTPS URL for each standalone file. Materialize or repack tar_range and parquet_cell by default. Tars SDK handles zero-copy streaming transparently. Never emit connection_id, locator_kind or canonical_uri keys. Only an explicit Checksum selection adds a separate sha256 column.
+Switch between Mode A (manifest in JSONL, CSV or Parquet keeping bucket URIs for standalone files while materializing shard or table media) and Mode B (physical file bundle under objects/). Enable Checksum to include SHA-256 digests.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-若数据集受 `forbid_export`、私有驻留不出域或缺少复制许可限制，Mode B 选项自动禁用并说明合规原因；若样本中存在未通过 `fileRefs` 校验的裸媒体路径或必填文件缺失，预检返回 `UNVERIFIED` 阻断打包。
+FileRef 是平台内部存储记录结构。导入或索引时平台自动生成并维护 canonical_uri（定位原件）、locator_kind（读取方式）、connection_id（实时复核授权）和 sha256（校验与去重）。用户无需填写，日常页面隐藏这四项。导出默认脱壳：COCO、YOLO、Parquet、WebDataset 和外部精标包使用相对路径或媒体字节，HF Parquet 可内嵌图片。JSONL、CSV、Parquet 索引中的 standalone 文件只给原桶 URI 或按需签发的临时 HTTPS 地址。tar_range 和 parquet_cell 默认物化或重打包，零拷贝流读由 Tars SDK 透明完成。禁止外发 connection_id、locator_kind 和 canonical_uri 键。只有勾选「附带文件校验和（Checksum）」才单列附带 sha256。
 
-Disables Mode B with explicit compliance reasons when `forbid_export`, strict residency, or copy restrictions apply. Unverified raw media strings or missing required files fail preflight with `UNVERIFIED`.
+FileRef is an internal storage record. At import or indexing, the platform automatically maintains canonical_uri for location, locator_kind for reading, connection_id for access checks and sha256 for integrity and deduplication. Users neither enter nor see these fields in daily use. Exports strip FileRef by default. COCO, YOLO, Parquet, WebDataset and labeling packages use relative paths or media bytes. HF Parquet can embed images. JSONL, CSV and Parquet indexes expose only a bucket URI or a freshly signed HTTPS URL for each standalone file. Materialize or repack tar_range and parquet_cell by default. Tars SDK handles zero-copy streaming transparently. Never emit connection_id, locator_kind or canonical_uri keys. Only an explicit Checksum selection adds a separate sha256 column.
 
 **关键数据与接口契约 / Data & Contract**
 
@@ -20976,7 +20944,3324 @@ Diagnostic evidence is strictly for review—never auto-mutating test splits or 
 - R2-ALLOC-GROUP · 配置按同源字段分组防泄漏（同组不拆） / Configure Group-Aware Split Anti-Leakage (Keep Groups Together) [口径联动 / Related behavior]：在草稿数据划分阶段开启「同源不拆」可从源头防止同组样本跨划分。 / Enable group-aware split allocation in drafts to prevent cross-split leakage at the source.
 - EXT-TRAIN-01 · 选择发布版并交付外训样本 / Choose a release and hand off training samples [触发目标 / Opens]：在外部训练对接前核对发布快照并强制排除 test 评估集。 / Verify the published snapshot and exclude test splits in External Training Handoff.
 
-## 本体管理（48）
+### OVW-KPI-05 · 查看纯文本数据集覆盖语种与脱敏状态 / View text dataset language coverage and PII status
+
+指标与展示 / Metric
+
+
+纯文本数据集在概览第四张指标卡不展示外部媒体地址，而是直接汇报覆盖语种数与个人隐私信息脱敏进展。
+
+For text-only datasets, the fourth Overview metric card replaces external media counts with language coverage and PII redaction status.
+
+
+统计本版全部可读子集与划分中未删除文本样本的不同 language 取值去重个数（均为空时显示 1 语种）；副行优先显示「已生成脱敏衍生列」（存在生效的 *_redacted 派生列），其次显示 pii_detected 为真的样本条数，均无时列出前 4 个语种或「纯文本语料」。
+
+Counts distinct non-empty language values across live nondeleted text samples in readable subsets and splits (falling back to 1 when unset). The subtitle shows Redacted column ready if an active *_redacted derived column exists, otherwise the count of samples flagged pii_detected, or up to 4 languages / Text corpus.
+
+
+该指标基于当前版本全量有效样本计算，不受数据浏览筛选条件影响；软删样本不计入语种或 PII 命中数。
+
+Computed over all live members of the active version regardless of Browse filters; soft-deleted samples are excluded from both counts.
+
+**关联需求 / Related requirements**
+
+- OVW-KPI-01 · 本版数据 / Version sample count [口径联动 / Related behavior]：同一版本范围下的样本总数口径 / Total sample count in the same version scope
+
+### OVW-LEAD-01 · 查看当前版本标题、名称与版本说明 / Inspect active version heading, name and notes
+
+指标与展示 / Metric
+
+
+概览顶部引导区突出显示当前正在查看的数据集版本号、自定义名称与版本说明，便于快速辨认草稿或快照。
+
+The Overview lead banner highlights the active version number, optional display name, and notes so teams immediately recognize the draft or release.
+
+
+始终展示当前版本号；当版本元数据存在非空名称时以斜杠拼接展示，存在非空说明时在其下方展示；名称或说明为空时不渲染占位符。
+
+Always displays the version number. Appends the custom version name with a slash only when nonempty, and renders the notes paragraph only when present; empty values render no placeholder.
+
+
+版本名称与说明可通过右侧「编辑版本信息」修改，不改变版本状态、样本成员或已发布快照内容。
+
+Use Edit Version to update display name and notes without altering version state, membership, or sealed release contents.
+
+**关联需求 / Related requirements**
+
+- OVW-EDIT-01 · 打开版本资料编辑 / Edit version display information [触发目标 / Opens]：编辑当前版本的名称与说明 / Edit this version’s name and notes
+
+### OVW-CARD-DESC · 查看数据集卡正文说明 / View dataset card description
+
+指标与展示 / Metric
+
+
+数据集卡正文向空间成员说明数据采集来源、适用场景与注意事项。
+
+The dataset card description summarizes provenance, scope, and usage guidance for workspace members.
+
+
+展示当前版本对应数据卡的说明文本（已发布版本读封存快照，草稿读实时编辑值）；内容为空时回退显示「暂无说明」。
+
+Shows the description from the active version’s card (sealed snapshot for releases, live metadata for drafts); displays No description when blank.
+
+
+具备数据集管理权的成员可在「编辑信息」抽屉更新说明，最多支持 10,000 字符。
+
+Dataset managers can update the description (up to 10,000 characters) from Edit Info.
+
+**关联需求 / Related requirements**
+
+- OVW-META-02 · 编写数据集说明 / Describe a dataset [口径联动 / Related behavior]：在编辑信息弹窗中修改说明文本 / Edit the description in Edit Dataset Info
+
+### OVW-ACT-LIST · 查看概览最近 3 条操作动态 / View the 3 latest activity events in Overview
+
+指标与展示 / Metric
+
+
+概览右侧栏展示数据集最近发生的关键变更，帮助协作者无需跳转即可掌握草稿最新编辑动态。
+
+The Overview sidebar lists the latest dataset changes so collaborators can track recent edits without opening the full log.
+
+
+按事件发生时间倒序从数据集操作日志截取最多 3 条（不按任务去重，单次导入或处理任务可能占多条），每条展示动作、目标、范围与结果状态、时间及操作者；旧导入汇总若无结果时间则明确显示「提交时间 / 结果时间：未记录」。
+
+Takes up to 3 dataset activity entries in descending event-time order without deduplicating by job. Each row shows action, target, scope, outcome, timestamp, and actor; legacy import summaries without a result time explicitly show Submitted time and Result time: Not recorded.
+
+
+点击下方「查看完整操作记录」可按版本、类型、操作者、结果和日期范围筛选全部历史事件。
+
+Use View Full Activity below to filter the full history by version, type, actor, outcome, and date range.
+
+**关联需求 / Related requirements**
+
+- OVW-ACT-02 · 查看此数据集的完整操作记录 / Open the full dataset activity history [触发目标 / Opens]：打开完整操作记录抽屉查看全部日志 / Open the full Activity Log drawer
+
+### OVW-ACT-FILTER · 筛选与搜索完整操作记录 / Filter and search the full activity log
+
+筛选与视图 / Filter or view
+
+
+操作记录抽屉顶部提供多维筛选与搜索工具栏，帮助管理员快速定位特定版本或成员的历史操作。
+
+The Activity Log drawer provides multi-facet filters and search so managers can locate specific version or user events quickly.
+
+
+支持按版本（全部 / 数据集级 / 指定版本号）、操作类型、操作者、结果状态、关键词（匹配 ID、动作、对象、操作者、任务号和摘要）及起止日期组合取交集筛选；任一条件变化自动回到第 1 页并收起已展开行；开始日期晚于结束日期时提示报错；全为默认条件时「重置筛选」置灰禁用。
+
+Intersects version (All, Dataset-level, or a version), action type, actor, outcome, keyword (matching ID, action, target, actor, job ID, and summary), and date range. Changing any filter resets to page 1 and collapses open details. Inverted date ranges show an inline alert, and Reset filters is disabled when all filters are default.
+
+
+筛选仅作用于当前数据集的操作日志，列表上方实时播报总条数与当前匹配条数。
+
+Filtering scopes strictly to this dataset’s log; the live status line reports total and matching record counts.
+
+**关联需求 / Related requirements**
+
+- OVW-ACT-TABLE · 查看操作记录表格、行变更详情与分页 / Inspect activity table, change details and pagination [口径联动 / Related behavior]：筛选结果展示于下方操作记录表 / Matching entries render in the activity table below
+
+### OVW-ACT-TABLE · 查看操作记录表格、行变更详情与分页 / Inspect activity table, change details and pagination
+
+指标与展示 / Metric
+
+
+操作记录表按时间倒序分页呈现每条治理与数据变更事件，支持按行展开审计明细。
+
+The activity table lists governance and data events newest first with pagination and expandable audit details.
+
+
+展示操作时间、操作与对象、操作者、关联范围、结果徽标与「查看 / 收起」操作列，每页固定 10 条，首末页分别禁用「上一页」「下一页」；展开行后显示记录 ID、修订号、影响条数、字段前后变更对比表与「影响的数据 ID」折叠列表；无匹配结果时显示空态与「重置筛选」按钮。
+
+Shows Time, Action & Target, Actor, Scope, Outcome badge, and Inspect/Hide toggle at 10 rows per page, disabling Previous/Next at boundaries. Expanding a row reveals event ID, revision, affected count, before/after change table, and affected item IDs. Empty matches show an empty state with Reset filters.
+
+
+所有时间按当前工作空间界面时区格式化展示；旧导入汇总若缺少结果时间则原样标注未记录，不凭空补算。
+
+Timestamps follow the active timezone; legacy import summaries missing a result timestamp label it as Not recorded without fabrication.
+
+**关联需求 / Related requirements**
+
+- OVW-ACT-FILTER · 筛选与搜索完整操作记录 / Filter and search the full activity log [口径联动 / Related behavior]：通过顶部筛选条件缩小表格范围 / Narrow rows with the top filter bar
+
+### OVW-API-LOCK · 核对 API 与 SDK 读取的版本锁定要求 / Review version pinning rules for API & SDK reads
+
+指标与展示 / Metric
+
+
+开发者复制读取代码前，需明确草稿版本与已发布版本在参数锁定上的不同要求。
+
+Before copying read snippets, developers need to know how draft revisions and sealed releases are pinned in API requests.
+
+
+当前为草稿版本时，请求必须显式传 allow_draft 并锁定当前修订号 revision，草稿变更后须重新确认修订；当前为已发布版本时直接锁定版本号且不传 allow_draft 或 revision；未选定具体子集时隐藏代码并提示先选择具体子集。
+
+Draft reads require explicit allow_draft and the pinned revision (reconfirm after edits). Published releases pin only the version number and omit allow_draft and revision. If no concrete subset is selected, code is hidden with a prompt to choose one.
+
+
+请求始终需使用管理员提供的可信 HTTPS 服务根地址与短期 OAuth 访问令牌，严禁填入应用密钥。
+
+Requests always require the trusted HTTPS base URL and a short-lived OAuth access token rather than client secrets.
+
+**关联需求 / Related requirements**
+
+- BRW-READAPI-01 · 生成当前数据集版本与子集的程序化读取代码（Python SDK / HTTP） / Generate Programmatic Read Code (Python SDK / HTTP) for Active Version & Subset [口径联动 / Related behavior]：读取范围不继承浏览筛选或勾选 / Read scope excludes Browse filters and selections
+
+### OVW-API-COPY · 复制 API 或 SDK 读取示例代码 / Copy API or SDK read example
+
+入口动作 / Entry action
+
+
+一键将当前页签（HTTP OpenAPI 或 Python SDK）生成的只读请求代码复制到剪贴板。
+
+Copies the generated read-only request snippet for the active tab (HTTP OpenAPI or Python SDK) to the clipboard.
+
+
+点击后立即写入剪贴板并在按钮旁播报「已复制」或失败提示；切换 HTTP / SDK 页签时自动清空上次复制状态。
+
+Writes the code to clipboard and announces Copied or a manual-copy fallback inline; switching between HTTP and SDK tabs clears the previous status.
+
+
+复制代码不会触发网络请求或消耗配额，实际执行前需自行注入 TARS_API_URL 与 TARS_API_TOKEN 环境变量。
+
+Copying runs no requests; set TARS_API_URL and TARS_API_TOKEN in your runtime before executing.
+
+**关联需求 / Related requirements**
+
+- OVW-API-LOCK · 核对 API 与 SDK 读取的版本锁定要求 / Review version pinning rules for API & SDK reads [口径联动 / Related behavior]：核对请求中的版本与修订锁定参数 / Check pinned version and revision parameters
+
+### OVW-API-LOGS · 查看外部调用记录与响应错误码说明 / Open external request logs and inspect response format
+
+入口动作 / Entry action
+
+
+提供查看本数据集外部 API 调用审计记录的快捷入口，并在抽屉内展示分页响应结构与常见状态码处理指引。
+
+Provides a shortcut to external API call records alongside an illustrative response payload and status-code handling guide.
+
+
+点击「查看外部调用记录」跳转到本数据集的外部访问日志页签；下方响应示例取材自当前范围首条有效样本，明确标注游标仅示意；错误码说明覆盖 401 刷新令牌、403 核对授权、409 重确认修订并从首页重读、429/超时退避重试并按 item_id 去重。
+
+View external request records navigates to the external access log tab. The example response uses the first live item in scope with an illustrative cursor, followed by 401/403/409/429 retry and item_id deduplication rules.
+
+
+响应中标注与原文件独立鉴权，获取资源引用不自动授予原文件下载权。
+
+Annotations and originals are authorized separately; receiving a reference does not grant download rights.
+
+**关联需求 / Related requirements**
+
+- RUN-TAB-04 · 查看外部访问请求 / Inspect external requests [触发目标 / Opens]：在外部访问记录中核查调用明细 / Inspect caller records in External Access logs
+
+### OVW-STORAGE-KV · 查看数据集只读存储位置配置 / Inspect read-only dataset storage settings
+
+指标与展示 / Metric
+
+
+在存储设置弹窗中只读核对数据集创建时绑定的存储方式与落盘路径。
+
+Displays the storage mode and target path locked when the dataset was created.
+
+
+托管存储（或私有部署内网主存储）展示保存方式、存储区域、存储桶与数据集目录；客户自有存储（BYOS）展示保存方式、目标连接与目标路径；存储配置创建后不可修改，底部提供「关闭」按钮。
+
+Managed (or on-prem primary) storage shows Storage Mode, Region, Bucket, and Dataset Path; BYOS shows Storage Mode, Connection, and Target Path. Settings are immutable after creation with a Close action below.
+
+
+如需更换或排查外部只读对象存储连接，请前往集成管理的数据源页面。
+
+To manage or troubleshoot external object storage connections, open Integrations → Data Sources.
+
+**关联需求 / Related requirements**
+
+- OVW-STORAGE-01 · 查看当前数据集的默认写入存储与引用分布 / Inspect Dataset Default Storage & External Reference Summary [口径联动 / Related behavior]：从概览或更多菜单打开数据集存储设置 / Opened from Overview or More menu
+
+### OVW-DERIVED-FILTER · 按子集筛选并查看本版生效派生字段表 / Filter and inspect active derived columns by subset
+
+筛选与视图 / Filter or view
+
+
+集中展示当前版本由质量扫描、重复检测与批量预标注写回的生效派生列及其来源任务。
+
+Lists active derived columns produced by quality scans, duplicate checks, and batch pre-labeling for the current version.
+
+
+存在多个子集时顶部提供按子集筛选下拉（默认「全部子集」）；表格展示派生字段名、所属子集、类型、来源任务、运行 ID 与操作列；无生效派生列时显示空态引导提示。
+
+When multiple subsets exist, a subset filter (default All subsets) narrows the table showing Derived Field, Subset, Type, Source Run, Run ID, and Action. Displays an empty notice when no active derived fields exist.
+
+
+仅展示当前版本处于生效态的派生列，同名派生列跨版本相互独立，不混用其他版本数值。
+
+Displays only active derived columns belonging to the current version; identical names never mix values across versions.
+
+**关联需求 / Related requirements**
+
+- OVW-DERIVED-BROWSE · 在数据浏览中查看指定派生字段 / Open a derived field in Browse [触发目标 / Opens]：在数据浏览中查看目标派生列 / Open the derived column in Browse
+
+### OVW-DERIVED-BROWSE · 在数据浏览中查看指定派生字段 / Open a derived field in Browse
+
+入口动作 / Entry action
+
+
+从派生字段管理列表一键定位到该派生列所属子集的数据浏览页面。
+
+Jumps directly from the Derived Fields list to Browse scoped to the derived column’s subset.
+
+
+点击后切换至目标子集与全部分割、清空当前临时勾选与关键词筛选、关闭抽屉并进入数据浏览页，同时弹出切换提示。
+
+Switches to the derived column’s subset and all splits, clears selection and search text, closes the drawer, navigates to Browse, and shows a toast confirmation.
+
+
+该操作纯只读导航，不会修改派生字段生效状态或历史运行记录。
+
+Read-only navigation that never alters derived-column state or run history.
+
+**关联需求 / Related requirements**
+
+- OVW-DERIVED-01 · 在概览管理子集派生字段与生效来源版本 / Manage Derived Fields and Active Run Lineage in Overview [口径联动 / Related behavior]：返回派生字段管理总览 / Return to Derived Fields overview
+
+### OVW-VER-MISSING · 版本不存在或不可访问时的回退引导 / Fallback recovery when a requested version is unavailable
+
+核心业务流 / Workflow
+
+
+当用户通过旧书签或失效链接访问已不存在或无权查看的版本时，页面提供安全回退入口，避免白屏或越权展示。
+
+When a bookmark or link targets a nonexistent or unauthorized version, the page shows a safe recovery notice instead of a blank screen or leaked data.
+
+
+提示条列出当前账号可读的版本列表，提供「切换到最新版本」主按钮（自动切换到可读列表首项并同步更新 URL）与「返回数据集目录」次按钮；仅当存在至少一个可读版本时出现，无任何可读版本时走整体无权拦截提示。
+
+Lists readable versions for the current account and provides a Switch to latest primary button (updates state and URL to the first readable version) alongside Back to datasets. Shown only when at least one version is readable; otherwise shows the access-denied notice.
+
+
+切换版本会重置未提交的浏览筛选和临时勾选，确保新版本范围干净准确。
+
+Switching clears transient Browse filters and selections so the target version loads cleanly.
+
+**关联需求 / Related requirements**
+
+- OVW-VER-01 · 切换数据集版本（草稿与历史发布快照） / Switch Active Dataset Version (Draft vs. Published Snapshots) [口径联动 / Related behavior]：正常情况下的版本切换器 / Standard version switcher
+
+### OVW-FREEZE-RULES · 发布预检：核对字段与划分规则无冲突 / Release preflight: verify field and split rules
+
+指标与展示 / Metric
+
+
+发布预检表格第 2 行专门核验本版草稿的必填字段、标注绑定、样本编号、测试集保护及文件可读性规则。
+
+Row 2 of the release preflight table validates required fields, annotation bindings, item identity, split purposes, and file access rules.
+
+
+当规则检查返回零问题时显示「通过」与「必填值、编号和用途已核对」；存在任意冲突时显示「阻断」并列出前 8 条问题明细，同时禁用「确认发布」按钮。
+
+Shows Pass when all field, identity, and split checks succeed; otherwise shows Blocked with up to 8 issue details and disables Confirm publication.
+
+
+须先回到子集字段定义、划分设置或导入流程修复问题后，再重新打开「检查并发布」。
+
+Resolve flagged issues in Schema, Splits, or Import before re-running Review & Publish.
+
+**关联需求 / Related requirements**
+
+- OVW-RELEASE-02 · 确认发布并冻结不可变数据集快照 / Confirm Publication and Seal Immutable Release Snapshot [口径联动 / Related behavior]：全部检查通过后启用确认发布 / Confirm publication enables once all checks pass
+
+### OVW-FREEZE-DIFF · 发布预检：查看相对上一发布版的成员变动摘要 / Release preflight: member diff summary against previous release
+
+指标与展示 / Metric
+
+
+当数据集已有历史发布版时，发布预检顶部直接给出本草稿相对最近已发布版的新增、移除与划分迁移汇总。
+
+When a prior release exists, the preflight modal summarizes additions, removals, and split moves against the latest release.
+
+
+展示「与上一版对比：新增 +X 条，移除 -Y 条，划分迁移 Z 条」；首次发布（无上一发布版）时不显示该提示条。
+
+Displays added, removed, and split-moved counts relative to the most recent published version; omitted on the very first release.
+
+
+下方同步汇总共有成员的标注变化、其他值变化与结构变化子集数，并可点击「查看差异」跳转至完整版本对比抽屉（跳转会关闭当前预检并清空未提交勾选）。
+
+Followed by shared-member change counts and an Inspect changes button that opens Version Diff (closing preflight and resetting unconfirmed acknowledgment).
+
+**关联需求 / Related requirements**
+
+- VER-PAIR · 指定版本差异对比的基准版本 A 与目标版本 B / Select Directed Baseline A and Target B for Version Diff [触发目标 / Opens]：打开完整版本对比抽屉查看明细 / Open Version Diff for full details
+
+### OVW-FREEZE-PURPOSE · 发布预检：核对各子集划分用途与用途变更 / Release preflight: review split purposes and changes
+
+指标与展示 / Metric
+
+
+发布前逐子集列明语料/独立评估/监督训练定位及各划分用途，防止测试集误用于训练。
+
+Lists each subset’s data use and split purposes before sealing so holdout splits cannot silently change role.
+
+
+逐子集展示数据用途标签（语料条数 / 独立评估 / 监督训练）与每个划分的用途名称；若某划分相对上一发布版发生用途变化，以加粗「原用途 → 新用途」醒目标示。
+
+Shows each subset’s data use and split purpose labels; any split whose purpose changed since the previous release is highlighted in bold as previous → current.
+
+
+封存发布后，划分用途将写入版本不可变快照元数据，供目录汇总与外部训练防泄漏锁读取。
+
+Sealed split purposes persist in immutable snapshot metadata used by Catalog summaries and External Training anti-leakage locks.
+
+**关联需求 / Related requirements**
+
+- OVW-SUBSET-04 · 子集内各划分的成员数 / Subset membership by split [口径联动 / Related behavior]：概览子集行中的划分成员数 / Split member counts in Overview
+
+### OVW-FREEZE-DERIVED · 发布预检：展开核对随本版封存的派生结果清单 / Release preflight: inspect derived results to be sealed
+
+指标与展示 / Metric
+
+
+发布快照时会将当前草稿的派生结果目录一并封存，预检页提供折叠清单供发布前逐项确认。
+
+Publication seals the active derived-result catalog alongside members; this collapsible list lets publishers verify each entry beforehand.
+
+
+仅当存在待封存派生结果时显示，标题标注总条数；展开后逐条列出子集、派生字段名、版本号、运行 ID、活动状态、来源任务、方法及成员值快照（无逐成员值时提示「未记录成员值」）。
+
+Rendered only when derived results exist, showing the total count. Expanding displays each entry’s subset, name, version, run ID, active flag, source task, method, and stored values (or Member values not recorded).
+
+
+封存后的派生结果目录不可更改，历史版本读取时按快照还原而非混用后续草稿重算值。
+
+Sealed derived catalogs are immutable so historical releases never mix in newer draft recomputations.
+
+**关联需求 / Related requirements**
+
+- OVW-DERIVED-01 · 在概览管理子集派生字段与生效来源版本 / Manage Derived Fields and Active Run Lineage in Overview [口径联动 / Related behavior]：在派生字段管理查看草稿生效列 / View active draft columns in Derived Fields
+
+### VER-COLDIFF · 查看两版本字段级值变化明细表 / Inspect column-level value changes between versions
+
+指标与展示 / Metric
+
+
+在共有成员范围内，按子集与字段维度拆分对比两版本的新增值、清空、改值与未提供条数。
+
+Breaks down field-level fills, clears, edits, and missing counts across shared members per subset and column.
+
+
+仅当存在任意字段值变化或 B 版新增字段时显示；表格包含子集、字段、新增值（A 空 B 有值）、清空（A 有值 B 空）、改值（值或 FileRef 变化）和未提供（两版均空）6 列。
+
+Shown when any field changed or was added in B. Columns report Subset, Column, Filled (empty→nonempty), Cleared (nonempty→empty), Changed (value or FileRef differs), and Missing (empty in both).
+
+
+仅统计两版本共有且未删除的成员，不包含仅在一版存在的新增或移除样本。
+
+Counts only live members shared by both versions, excluding added or removed items.
+
+**关联需求 / Related requirements**
+
+- VER-CONTENT · 区分标注、字段值和结构变化 / Separate annotation, value and schema changes [口径联动 / Related behavior]：共有成员标注与值变化汇总 / Summary of shared-member annotation and value changes
+
+### VER-LABEL-FIELD · 选择版本对比的标注字段 / Select the annotation field to compare
+
+筛选与视图 / Filter or view
+
+
+当版本中存在多个标注字段时，允许在「全部标注字段汇总」与单个标注字段之间切换标签分布条形图。
+
+When versions contain multiple annotation columns, switches the label distribution bars between all annotation fields combined and a single column.
+
+
+仅在两版并集含 2 个及以上标注字段时显示；默认选中「全部标注字段汇总」，切换后实时重算前 12 个差值最大的类别实例数与下方样本名单下钻范围。
+
+Appears only when at least 2 annotation fields exist across A and B. Defaults to All annotation fields and immediately recomputes the top category deltas and drill-down sample rosters.
+
+
+单标注字段数据集直接展示该字段名称，无需额外下拉切换。
+
+Datasets with one annotation column show its name directly without a dropdown.
+
+**关联需求 / Related requirements**
+
+- VER-LABELS · 按类别对比跨版本标注对象数与涉及样本数 / Compare Per-Class Annotation Object Counts vs. Sample Counts Across Versions [口径联动 / Related behavior]：查看所选字段的类别分布对比 / Compare label distributions for the chosen field
+
+### VER-REV-JUMP · 在版本修订记录中定位来源样本或后继样本 / Jump to source or successor item from revision pairs
+
+入口动作 / Entry action
+
+
+版本对比的「已修订」折叠区支持一键跳转到来源版本原样本或目标版本修订后样本的数据浏览视图。
+
+Within the Explicit revisions disclosure, jumps directly to Browse filtered to either the predecessor item in the source version or the revised item in the target version.
+
+
+点击「查看来源样本」切至来源版本按原 ID 筛选，点击「查看后继样本」切至目标版本按新 ID 筛选，同时关闭版本对比弹窗；自指、来源缺失或来源不唯一的异常引用仅文字告警，不提供跳转按钮。
+
+Open source item drills into the source version by predecessor ID; Open successor item opens the target version by revised ID and closes Version Diff. Self-referencing, missing, or ambiguous references display text warnings without jump buttons.
+
+
+该操作不修改任何版本内容，仅通过只读筛选定位目标样本。
+
+Strictly read-only navigation via an ID filter in Browse.
+
+**关联需求 / Related requirements**
+
+- VER-REVISION · 识别有明确来源的样本修订 / Identify explicitly linked sample revisions [口径联动 / Related behavior]：核对显式修订对的校验规则 / Review explicit revision verification rules
+
+### OVW-LINEAGE-CARD · 核对版本血缘四张明细卡（来源、合规质检、预标注、交付） / Inspect the four version lineage cards (intake, compliance, pre-label, deliveries)
+
+指标与展示 / Metric
+
+
+版本血缘抽屉将单版本的全链路证据拆分为四张结构化卡片，便于发布验收与合规审计逐项核查。
+
+Structures single-version provenance into four audit cards covering intake, compliance/QA, pre-labeling, and external deliveries.
+
+
+按固定顺序展示：1.数据来源批次（批号、子集、文件名、写入/跳过数）；2.合规与质检快照（禁导出策略徽标、脱敏列、PII 扫描结果、医学影像脱敏声明计数、最近质检/去重任务）；3.预标注与模型溯源（模型、写回列、覆盖数）；4.导出与训练清单记录。任一卡片无记录时显示明确空态文案。
+
+Ordered as: 1. Ingestion Batches (job ID, subset, filename, written/skipped); 2. Compliance & Quality Snapshot (export policy badge, redacted columns, latest PII scan, medical PHI counts, latest QA/dedup task); 3. Pre-labeling & Model Provenance; 4. Exports and Training Manifests. Empty cards show explicit empty copy.
+
+
+所有卡片均为只读快照汇总；若 PII 扫描存储读取失败，会在对应行提示「无法读取本版扫描记录」而不静默隐瞒。
+
+Read-only aggregation; if scan storage fails to load, the PII scan row explicitly reports the read failure instead of hiding it.
+
+**关联需求 / Related requirements**
+
+- OVW-LINEAGE-01 · 版本血缘与合规溯源抽屉 / Version lineage and compliance provenance drawer [口径联动 / Related behavior]：从概览版本列表打开版本血缘抽屉 / Open Version Lineage from Overview
+
+### OVW-SHARE-TAB-LINK · 切换至「分享链接」页签 / Switch to the Share Link tab
+
+入口动作 / Entry action
+
+
+在分享与权限弹窗中切换到「分享链接」视图，查看并复制指向当前定位的内部链接。
+
+Switches the Share & Permissions modal to the Share Link panel to inspect and copy the view URL.
+
+
+默认打开时选中本页签，不展示底部「保存」按钮；链接携带当前数据集、版本、子集、划分与运行路由参数，不携带临时勾选或筛选条件，且复制不会修改任何权限。
+
+Selected by default when opening the modal; hides the footer Save button. The URL pins dataset, version, subset, split, and run parameters without transient filters, and copying changes no grants.
+
+
+非数据集管理员打开分享时仅呈现分享链接面板，不显示权限设置页签。
+
+Non-managers see only the Share Current View modal without the Permissions tab.
+
+**关联需求 / Related requirements**
+
+- OVW-SHARE-03 · 复制当前定位链接 / Copy a link to this location [口径联动 / Related behavior]：一键复制当前定位链接 / Copy the current view link
+
+### OVW-SHARE-TAB-ACL · 切换至「权限设置」页签 / Switch to the Permissions tab
+
+入口动作 / Entry action
+
+
+在分享与权限弹窗中切换到「权限设置」视图，配置数据集管理范围、访问范围与禁导出保护策略。
+
+Switches the Share & Permissions modal to the Permissions panel to configure managers, readers, and export protection.
+
+
+仅具备数据集管理权的成员可见；切入后显示底部「取消 / 保存」操作栏，存在未保存改动时关闭弹窗会弹出二次确认防止误丢配置。
+
+Visible only to dataset managers. Reveals the Cancel/Save footer and prompts before discarding unsaved edits on close.
+
+
+所有权限设置作用于整个数据集（跨全部版本与子集），保存后立即生效。
+
+Permission rules apply across all versions and subsets of the dataset immediately upon saving.
+
+**关联需求 / Related requirements**
+
+- OVW-SHARE-02 · 保存数据集共享权限与导出限制策略 / Save Dataset Sharing Scope and Export Restrictions [触发目标 / Opens]：保存当前权限与导出保护策略 / Save access and export protection settings
+
+### OVW-SHARE-MANAGERS · 选择指定管理用户列表 / Select assigned dataset managers
+
+表单配置 / Form field
+
+
+当管理范围设为「指定用户」时，逐一勾选有权管理该数据集版本、子集与草稿的工作空间成员。
+
+When Management Scope is Assigned Users, selects specific workspace members permitted to manage versions, subsets, and drafts.
+
+
+展示当前负责人、已授权管理成员及工作空间其他成员的多选列表；当前负责人固定勾选且禁用取消，防止出现无主数据集；被选成员仍须在空间角色上具备执行/写入权限。
+
+Lists the owner, existing managers, and workspace members as checkboxes. The current owner is checked and locked disabled to prevent orphaned datasets; selected members still require workspace write/run rights.
+
+
+未勾选成员无法编辑草稿、发布版本或修改权限设置。
+
+Unselected members cannot edit drafts, publish versions, or change permissions.
+
+**关联需求 / Related requirements**
+
+- OVW-SHARE-04 · 分享时设置管理范围 / Set management access when sharing [口径联动 / Related behavior]：管理范围切换为指定用户时展开本多选区 / Shown when Management Scope is Assigned Users
+
+### OVW-SHARE-READERS · 选择指定访问用户列表 / Select assigned dataset readers
+
+表单配置 / Form field
+
+
+当访问范围设为「指定成员」时，逐一勾选允许浏览该数据集已发布版本的工作空间成员。
+
+When Access Scope is Assigned Members, selects specific workspace members allowed to read published versions.
+
+
+当前负责人固定勾选且不可取消；仅选中的指定成员与管理者可查看已发布版本，未发布草稿始终仅对管理者可见。
+
+The current owner stays checked and disabled. Only selected members and managers can read published releases; drafts remain visible exclusively to managers.
+
+
+平台不支持对外部公网匿名开放访问，候选成员仅限当前工作空间内有效成员。
+
+Public anonymous access is disabled; candidates are limited to active members of this workspace.
+
+**关联需求 / Related requirements**
+
+- OVW-SHARE-05 · 分享时设置工作空间内阅读范围 / Set workspace readership scope when sharing [口径联动 / Related behavior]：访问范围切换为指定成员时展开本多选区 / Shown when Access Scope is Assigned Members
+
+### OVW-OWNER-EMPTY · 转移负责人无可用接管人空态引导 / Empty-state guidance when no successor is eligible
+
+指标与展示 / Metric
+
+
+当数据集当前没有除原负责人以外的其他有效管理成员时，明确告知如何先补充管理员再移交。
+
+Explains how to grant another member dataset management rights when no eligible successor exists yet.
+
+
+当候选接管人列表为空时在下拉框下方展示提示，说明需先在「分享与权限」中为其他具备执行权的工作空间成员授予管理权，同时禁用「确认转移」按钮。
+
+Shown below the successor selector when the candidate list is empty, instructing the owner to add another active workspace member as manager in Share & Permissions while keeping Confirm Transfer disabled.
+
+
+纯 Viewer 角色、已停用账号以及未获得本数据集管理权的成员不会出现在候选列表中。
+
+Viewers, disabled accounts, and members without management access on this dataset are excluded.
+
+**关联需求 / Related requirements**
+
+- OVW-OWNER-04 · 选择接管当前数据集的新负责人 / Select a Successor Dataset Owner [口径联动 / Related behavior]：接管人下拉框的筛选门槛 / Eligibility criteria for the successor dropdown
+
+### OVW-SUBSET-COPY · 复制子集（菜单入口与来源/复制方式配置） / Duplicate subset (menu action, source and copy mode)
+
+入口动作 / Entry action
+
+
+在可写草稿中从当前或历史可读版本复制已有子集的字段规则，或连同全部样本与划分一起复制为新子集。
+
+Duplicates an existing subset from any readable version into the active draft, copying schema only or schema plus all rows and splits.
+
+
+仅可写草稿可用，已发布版本置灰禁用；弹窗内配置「来源版本」「来源子集」「复制方式（仅字段规则默认 / 字段规则及全部数据）」与唯一新名称（1–64 字符）；复制含数据时生成独立数据 ID 并拒绝复制锁定测试样本或无效文件引用；点击「确认复制」提交并记入任务日志。
+
+Requires a writable draft (disabled on releases). Configures Source Version, Source Subset, Copy Mode (Schema only by default, or Schema and all rows), and a unique 1–64 character name. Copying rows assigns new item IDs and rejects locked test items or invalid file references.
+
+
+选择「仅字段规则」时创建待首次确认的空子集，可在后续导入数据时再锁表。
+
+Schema-only mode creates an empty pending subset whose schema locks on first confirmation or import.
+
+**关联需求 / Related requirements**
+
+- OVW-SUBSET-06 · 打开子集操作菜单 / Open the subset actions menu [口径联动 / Related behavior]：在子集行更多菜单中触发复制子集 / Triggered from the subset row More menu
+
+### OVW-SUBSET-REMOVE · 从当前草稿移出子集与重指派默认子集 / Remove subset from draft and reassign default subset
+
+入口动作 / Entry action
+
+
+从当前草稿移除不再需要的子集，若目标为默认子集则强制指定新的默认子集承接。
+
+Removes a subset from the active draft and requires picking a new default subset if removing the current default.
+
+
+仅可写草稿且本版至少存在 2 个子集时可用（仅剩 1 个子集时禁用）；移除默认子集时必须先在「指定新的默认子集 *」下拉框选定其他子集才启用「确认移出」；移出只影响本版草稿，保留原始数据身份、文件与历史发布快照。
+
+Requires a writable draft with at least 2 subsets. When removing the default subset, selecting a replacement in New default subset * is mandatory before Confirm Remove enables. Preserves original item IDs, files, and prior releases.
+
+
+移出操作同时清空浏览临时勾选，防止残留无效样本引用。
+
+Clears active Browse selections to prevent stale item references.
+
+**关联需求 / Related requirements**
+
+- OVW-SUBREMOVE-01 · 确认从当前草稿移除子集并保护历史版本 / Confirm Removing a Subset from the Active Draft [口径联动 / Related behavior]：确认移出子集的提交校验 / Confirmation checks for removing a subset
+
+### OVW-SUBSET-EVAL · 新建子集时标记「仅评估（禁止用于训练）」 / Mark new subset as Evaluation only (no training)
+
+表单配置 / Form field
+
+
+新建子集时提供二态用途保护开关，用于声明独立评估集并阻断后续混入训练交付。
+
+Provides a binary toggle when creating a subset to mark it as evaluation-only and protect it from training use.
+
+
+不勾选为普通子集（ordinary），勾选为仅评估子集（evaluation，禁止用于训练且不可与不同用途子集合并）；仅在「新建子集」弹窗展示，编辑或复制时沿用原用途保护规则。
+
+Unchecked creates an ordinary subset; checked marks it evaluation-only (blocked from training handoff and from merging with different-use subsets). Shown only on New Subset; edit and copy preserve original use rules.
+
+
+用途标记会在发布预检的「划分用途」区块与版本对比的结构差异中显式呈现。
+
+The data-use classification surfaces in Release Preflight and Version Diff structural checks.
+
+**关联需求 / Related requirements**
+
+- OVW-SUBSET-07 · 在当前草稿发起新建子集 / Start Creating a New Subset in the Active Draft [口径联动 / Related behavior]：新建子集的完整流程 / Full New Subset creation flow
+
+### OVW-SCHEMA-FIELDS · 查看子集业务与标注字段表及待复核记录 / Inspect subset business/annotation schema table and pending review records
+
+指标与展示 / Metric
+
+
+在字段定义抽屉中查看当前子集的固定字段结构、标注绑定关系与外部回件待复核记录。
+
+Displays the subset’s locked schema columns, annotation bindings, and any pending review records inside the Schema drawer.
+
+
+「业务与标注字段（N）」页签展示字段总数；已确认子集以 4 列表格展示「字段名称」「字段类型」「字段用途」「标注对象字段 / 用途」（标注列标出绑定目标、冲突告警或真值绑定状态）；草稿且有管理权且存在待复核记录时顶部可展开查看请求 ID、输入 ID 与校准分。
+
+The Business & Annotation Fields tab displays field count. Locked subsets render a 4-column table (Field Name, Type, Role, Annotation Target / Use showing target, conflict, or truth status). Draft managers also see a collapsible Pending review records section when present.
+
+
+已确认的字段名称、类型和用途保持只读，追加新字段请通过「新增字段并按 ID 补值」或导入向导完成。
+
+Locked field names, types, and roles stay immutable; add new columns via Add fields and backfill by ID or Import.
+
+**关联需求 / Related requirements**
+
+- OVW-SUBEDIT-02 · 查看与核对子集字段结构规则（Schema） / Inspect and Verify Subset Field Schema Rules [口径联动 / Related behavior]：字段规则页签与子集配置切换 / Schema tab inside Subset Settings
+
+### OVW-SCHEMA-EDIT · 编辑并首次确认未锁定子集的字段规则 / Edit and lock schema for an unconfirmed subset
+
+表单配置 / Form field
+
+
+在空子集或尚未锁表的草稿子集中逐项定义字段名称、类型、用途及标注对象绑定，确认后固定规则。
+
+Defines field names, types, roles, and annotation bindings for an unconfirmed draft subset, then locks the schema on confirmation.
+
+
+支持「添加字段」「移除字段」（移除被标注依赖的媒体列时会弹出告警且不静默改绑）、选择字段类型与标注对象/用途（存在多兼容媒体列时必须显式选择 target_field）；须全部字段名非空唯一、所有标注绑定无冲突且勾选底部确认框后，才启用「首次确认字段规则」按钮。
+
+Supports Add Field, Remove Field (warns if annotations depend on a removed media field without silently rebinding), field type selection, and explicit target_field + purpose binding. Confirm Schema enables only when names are nonempty and unique, bindings have no conflicts, and the confirmation checkbox is checked.
+
+
+只读态或发布版隐藏编辑控件并仅提供「关闭」按钮。
+
+Read-only views and published releases hide editing controls and show only Close.
+
+**关联需求 / Related requirements**
+
+- OVW-SCHEMA-FIELDS · 查看子集业务与标注字段表及待复核记录 / Inspect subset business/annotation schema table and pending review records [口径联动 / Related behavior]：锁表后转为只读 4 列字段表 / Transitions to the read-only 4-column schema table once locked
+
+### OVW-SCHEMA-BACKFILL · 从字段定义抽屉跳转「新增字段并按 ID 补值」 / Jump to Add fields and backfill by ID from Schema drawer
+
+入口动作 / Entry action
+
+
+为已锁定字段规则的草稿子集提供快捷入口，直接进入导入向导的按 ID 补充模式追加新字段或离线特征。
+
+Shortcuts directly from a draft subset’s Schema drawer to the Import wizard’s Update by ID mode for adding new fields or offline features.
+
+
+仅在当前为可写草稿且具备管理权时显示；点击后关闭抽屉并携带当前子集 ID 打开导入向导「按 ID 补充字段或标注」流程。
+
+Visible only on writable drafts for managers. Closes the drawer and opens Import in Update by ID mode pre-targeted to this subset.
+
+
+补充过程按精确文本 ID 匹配，不新增样本也不覆盖已有真值列。
+
+Matches existing items by exact text ID without creating new items or silently overwriting ground truth.
+
+**关联需求 / Related requirements**
+
+- IMP-MAPCOL-01 · 按文本 ID 精确匹配并补充字段或标注列 / Match Literal Sample IDs to Supplement Columns or Annotations [触发目标 / Opens]：进入按 ID 补充字段或标注第 2 步配置 / Open Update by ID mapping step
+
+### OVW-COLUMNS-SET · 配置当前子集表格列显隐 / Configure visible columns for the current subset table
+
+表单配置 / Form field
+
+
+允许用户按当前子集 Schema 逐列勾选或隐藏表格列，提升宽表浏览效率。
+
+Lets users toggle visibility of individual columns defined in the active subset schema.
+
+
+按子集 Schema 顺序展示勾选框、字段名、类型/角色及展示方式（数据编号与选择列固定不可隐藏）；支持「全部显示」一键恢复所有列与「完成」关闭弹窗，设置仅作用于当前数据集与子集。
+
+Lists each schema column with a visibility checkbox, name, type/role, and renderer description while keeping item number and selection pinned. Show All restores hidden columns and Done closes; settings scope to this dataset and subset.
+
+
+列显隐仅改变表格展示，不影响导出范围、筛选条件或样本成员。
+
+Column visibility affects only table display and never alters export scope, filters, or membership.
+
+**关联需求 / Related requirements**
+
+- BRW-DISPLAY-01 · 在表格视图配置显示列与原始/派生列显隐 / Configure Visible Columns and Source vs. Derived Column Toggles in Table View [口径联动 / Related behavior]：浏览页表格显示设置入口 / Table display settings entry in Browse
+
+### SPLIT-TABLE · 查看子集划分列表并执行重命名或移除/合并 / Inspect subset splits table and confirm rename or remove/merge
+
+指标与展示 / Metric
+
+
+在划分设置弹窗中集中展示当前子集的全部划分及其本版样本数，并提供重命名与移除/合并操作。
+
+Lists all splits in the subset with live item counts plus rename and remove/merge actions.
+
+
+表格包含「Split 名称」「本版样本数」「操作」3 列；「重命名」允许管理员修改划分展示名（1–64 字符且不与同子集现有键或展示名重复），「移除 / 合并」仅在可写草稿且划分数大于 1 时可用（有样本时须指定同子集另一目标划分承接）；确认弹窗底部的「保存」提交变更。
+
+Columns show Split, Items in Version, and Actions. Rename updates the display label (1–64 unique chars) for managers; Remove / Merge requires a writable draft with at least 2 splits and a destination split when non-empty. The confirmation modal Save button commits the change.
+
+
+每个子集至少保留 1 个划分，已发布版本下移除操作置灰禁用。
+
+Every subset keeps at least one split; removal stays disabled on published versions.
+
+**关联需求 / Related requirements**
+
+- OVW-SUBEDIT-03 · 管理子集划分列表与用途配置 / Manage Subset Splits and Split Purposes [口径联动 / Related behavior]：子集配置中的划分管理页签 / Splits tab in Subset Settings
+
+### SPLIT-DIRTY-REMOVE · Owner 专属：测试集脏样本受控移除 / Owner-only controlled removal of dirty test samples
+
+核心业务流 / Workflow
+
+
+为极少数误入测试集的损坏文件或未脱敏敏感样本提供强审计软删通道，同时守住「测试集绝不回流训练集」红线。
+
+Provides a strictly audited soft-removal path for corrupted or sensitive samples that entered the test split while forbidding movement into train or val.
+
+
+仅当前为可写草稿、操作者为 Owner 且本子集存在非删除 test 样本时渲染；须同时选择脏样本 ID（最多列出前 50 条）、填写至少 4 字符的移除原因并勾选确认声明后，才启用「确认受控移除」按钮；执行软删并强制写入审计日志，严禁将样本移入 train 或 val。
+
+Visible only on writable drafts to the Owner when live test samples exist. Requires selecting a test item ID (up to 50 listed), entering a reason of at least 4 characters, and checking the confirmation box before Confirm Controlled Removal enables. Soft-deletes the item with an audit log entry and never moves it to train/val.
+
+
+非 Owner 成员、已发布快照或无 test 样本的子集均不展示此折叠区。
+
+Hidden for non-Owners, published snapshots, and subsets with no test items.
+
+**关联需求 / Related requirements**
+
+- R2-ALLOC-LOCK · 锁定已建立的独立测试集以防止评估数据泄漏 / Lock Existing Test Split to Prevent Evaluation Leakage [口径联动 / Related behavior]：测试集常规划分锁定保护规则 / Standard test-split immutability guard
+
+### R2-ALLOC-PICK · 手选分配模式：搜索、勾选与分页浏览候选样本 / Manual split assignment: search, select and paginate candidates
+
+筛选与视图 / Filter or view
+
+
+在划分分配页切换为手选模式时，支持按 ID 检索非测试成员并跨页勾选目标样本。
+
+In manual split allocation mode, lets managers search non-test items by ID and select candidates across pages.
+
+
+自动过滤已锁定的测试成员，标题实时展示「已选数 / 子集总数」；提供按成员 ID 模糊搜索框、每页 10 条成员表及「上一页 / 下一页」分页按钮，搜索变更自动回到第 1 页；顶部返回按钮可离开划分页返回概览。
+
+Excludes locked test items automatically and displays selected/total counts. Provides an ID search input, 10-row paginated table, and Previous/Next controls (resetting to page 1 on search); the header back button returns to Overview.
+
+
+手选仅修改已勾选样本的划分，未勾选样本与锁定测试成员保持原位不变。
+
+Manual assignment moves only checked items while leaving unchecked and locked test items intact.
+
+**关联需求 / Related requirements**
+
+- R2-ALLOC-DEST · 在手选分配模式下指定目标划分 / Select Target Split in Manual Assignment Mode [口径联动 / Related behavior]：为勾选样本指定非测试目标划分 / Choose a non-test destination split
+
+### IMP-TARGET-SUBSET · 选择导入目标子集、新建子集名或暂不导入直接建集 / Choose target subset, new subset name, or create empty dataset
+
+表单配置 / Form field
+
+
+在导入第 1 步确定写入哪个现有子集或新建子集；新建数据集引导流也支持返回基本信息或跳过导入直接建空集。
+
+Selects an existing subset or creates a new one in Step 1; during Create Dataset, also lets users go back to details or create an empty dataset without importing.
+
+
+切换目标子集若已有已选文件会先弹窗确认放弃；「新增样本」模式下允许选择「新建子集」并填写名称；新建数据集流程中未选文件时底部展示「返回基本信息」与「暂不导入，创建数据集」按钮（已提交时防重复禁用）。
+
+Changing the target subset confirms before discarding staged files. Add new items allows choosing New subset with a custom name. During dataset creation without files selected, the footer offers Back to details and Create Empty Dataset (disabled once submitted).
+
+
+按 ID 补充模式仅允许选择已有成员的现有子集，不可新建子集。
+
+Update by ID requires an existing subset with members and hides New subset.
+
+**关联需求 / Related requirements**
+
+- IMP-WRITE-MODE · 第一步：选择目标子集与写入模式（新增样本 / 按 ID 补充字段或标注） / Step 1: Choose Target Subset and Write Mode (Add Samples vs. Supplement by ID) [口径联动 / Related behavior]：目标子集选项随写入模式动态变化 / Subset options depend on the selected write mode
+
+### IMP-HANDOFF-OPT · 按 ID 补充时可选启用外部精标交接清单核对 / Optional external labeling handoff verification in Update by ID
+
+表单配置 / Form field
+
+
+当目标子集存在待回收的外部精标交接清单时，支持按需勾选清单核对以校验完整性与修订号。
+
+When open external labeling handoffs exist for the target subset, optionally enables manifest verification for completeness and revision checks.
+
+
+仅在「按 ID 补充字段或标注」模式且存在未关闭交接清单时显示勾选框；勾选后自动切至本地上传并展开「交接清单」下拉选择具体批次；不勾选则按常规按 ID 补列流程执行，绝不阻断普通标注导入。
+
+Shown only in Update by ID mode when open handoffs exist. Checking it switches to local upload and reveals the Handoff selector; leaving it unchecked proceeds with standard column/annotation backfill without blocking.
+
+
+切换勾选状态或交接批次前若已有已选文件会提示确认清空当前输入。
+
+Toggling verification or changing handoff confirms before clearing staged input.
+
+**关联需求 / Related requirements**
+
+- HX-RETURN-PREVIEW · 按外发交接清单接收并校验外部精标检测框回件 / Receive and validate external labeling box returns against a handoff manifest [触发目标 / Opens]：进入第 2 步按外发名单接收检测框 / Proceed to Step 2 handoff return verification
+
+### IMP-SQL-CONN · 选择 SQL 数据库连接与跳转数据源管理 / Select SQL database connection and open Data Sources
+
+表单配置 / Form field
+
+
+在数据库 SQL 导入渠道下选择当前空间可用的数据库/数仓连接，并供管理员快速前往集成管理维护连接。
+
+Selects an authorized SQL database or warehouse connection for import, with an admin shortcut to Integrations.
+
+
+下拉框列出当前工作空间状态为「可用」的 SQL 类型连接（空列表时需联系管理员先配置）；管理员在进入后续步骤时可通过顶栏「去数据源管理」暂存当前向导草稿并跳往集成管理。
+
+Lists enabled SQL connections in the current workspace. Admins can use Manage Sources in the header to stash the wizard draft and open Integrations → Data Sources.
+
+
+切换连接会重置此前已预览或锁定的 SQL 查询结果。
+
+Changing connections clears any previously previewed or locked SQL query result.
+
+**关联需求 / Related requirements**
+
+- IMP-SQL-QUERY · 构建 SQL 只读查询、关联媒体位置并锁定结果 / Build read-only SQL query, bind media location and lock results [触发目标 / Opens]：选定连接后展开只读表与筛选条件构建器 / Opens the read-only table query builder
+
+### IMP-SQL-QUERY · 构建 SQL 只读查询、关联媒体位置并锁定结果 / Build read-only SQL query, bind media location and lock results
+
+核心业务流 / Workflow
+
+
+从已授权 SQL 连接选择只读表或视图，组合条件预览记录并可选绑定对象存储媒体路径后带入第 2 步。
+
+Selects a read-only table or view, builds filter conditions, previews rows, optionally binds an authorized media location, and locks the result for Step 2.
+
+
+包含「只读表或视图」下拉、「添加条件 / 移除」筛选行、「预览查询」按钮、媒体存储位置关联下拉（仅非补列模式且表含媒体列时显示）与「锁定查询结果」主按钮（结果为空时禁用）；预览后若连接修订或条件变更会提示预览过期并阻止锁定。
+
+Includes table/view selector, Add/Remove filter clauses, Preview query, optional media storage binding (add mode when table has a media column), and Use query results (disabled when empty). Re-validates against stale previews before locking.
+
+
+仅执行只读参数化查询，不在导入前修改源数据库表。
+
+Executes read-only parameterized queries without mutating source tables.
+
+**关联需求 / Related requirements**
+
+- IMP-SQL-01 · 按数据表字段构建只读 SQL 筛选查询并锁定一致快照 / Build Read-Only SQL Schema Filters and Pin a Consistent Snapshot [口径联动 / Related behavior]：SQL 只读查询与安全边界总览 / SQL read-only query contract overview
+
+### IMP-LOCAL-CLEAR · 本地选件清空、云 URI 拦截切换对象存储与解析报错重试 / Clear local files, switch cloud URIs to Object Storage and retry parse errors
+
+入口动作 / Entry action
+
+
+处理本地文件选择后的清空、云路径误传本地的拦截引导、WebDataset 分片示例入口及读取失败后的重试/展开。
+
+Handles clearing selected local files, intercepting cloud URIs in local manifests, opening WebDataset examples, and retrying or toggling read errors.
+
+
+已选文件状态条提供「清空选择」；清单命中 s3://、oss://、gs:// 等云路径时弹出拦截条并提供「切换到对象存储接入 →」（自动携带该清单文件）与「清除文件」；读取出错时在告警条提供「重试」与「收起 / 详情」切换；压缩包说明中提供「WebDataset 分片示例」抽屉入口。
+
+Offers Clear on selected files; intercepts cloud URIs in manifests with Switch to Object Storage → (carrying the manifest) and Clear; shows Retry and Hide/Details on read errors; and opens WebDataset shard examples from archive help.
+
+
+本地上传正式单批上限为 2 GB / 5,000 文件（浏览器原型持久化本地媒体每批限 2 MiB，大体积媒体请切换对象存储）。
+
+Local upload caps batches at 2 GB / 5,000 files (browser local media persistence is capped at 2 MiB per batch; use Object Storage for larger media).
+
+**关联需求 / Related requirements**
+
+- IMP-SRC-01 · 从本地文件、文件夹或归档开始导入 / Start an import from local files, a folder or an archive [口径联动 / Related behavior]：返回本地上传来源区 / Return to local upload source
+
+### IMP-OBJ-SYNC · 配置对象存储单次导入或增量同步策略与去重水位 / Configure object storage one-time vs incremental sync and dedup watermark
+
+表单配置 / Form field
+
+
+在对象存储接入第 1 步决定本次是一次性导入还是按对象键自动去重的持续增量同步。
+
+Chooses between a one-time batch import and automatic object-key deduplicated incremental sync in Step 1 of Object Storage intake.
+
+
+「接入模式」单选支持「单次导入」与「增量同步（按对象键自动去重）」；切至增量同步后展开去重键（bucket + key + version）、已同步对象水位计数（再次拉取自动跳过已入库对象键）及「触发策略」下拉（手动 / 每 1 小时 / 每 6 小时 / 每 24 小时）；仅在新增样本模式下展示。
+
+Switches between One-time Import and Incremental Sync. Incremental mode displays dedup key (bucket + key + version), ingested watermark count, and Sync schedule (manual, 1h, 6h, 24h). Shown only in Add new items mode.
+
+
+配合下方「桶事件日志」可直接导入 Webhook 增量事件清单。
+
+Pairs with Bucket Event Log below for direct Webhook incremental JSONL ingestion.
+
+**关联需求 / Related requirements**
+
+- IMP-BUCKET-EVENTS · 导入桶事件日志（Webhook JSONL 增量清单） / Ingest Bucket Event Log (Webhook JSONL incremental manifest) [触发目标 / Opens]：在增量同步面板内导入桶事件日志 / Import Webhook JSONL logs inside Incremental Sync
+
+### IMP-BUCKET-EVENTS · 导入桶事件日志（Webhook JSONL 增量清单） / Ingest Bucket Event Log (Webhook JSONL incremental manifest)
+
+核心业务流 / Workflow
+
+
+解析对象存储 Webhook 产出的 JSONL 增量事件文件，自动过滤已入库的重复对象版本后进入第 2 步映射。
+
+Parses verified Webhook JSONL event logs, skips already-ingested object versions, and stages new objects for Step 2 mapping.
+
+
+每行 JSON 须含非空字符串字段 bucket、key 与 version（缺失时立即报错并清空待入库列表）；按三元组与当前草稿已有 object_version_key 去重并播报「新增 N 项，跳过 M 项」；存在新增项时启用「带入增量对象字段映射」按钮进入第 2 步。
+
+Validates non-empty string bucket, key, and version on every JSONL line (reporting errors on failure), deduplicates against existing object_version_key entries, announces added/skipped counts, and enables Stage incremental objects when new items exist.
+
+
+重复投递的同一事件日志不会产生重复样本。
+
+Re-uploading the same event log never creates duplicate samples.
+
+**关联需求 / Related requirements**
+
+- IMP-OBJ-SYNC · 配置对象存储单次导入或增量同步策略与去重水位 / Configure object storage one-time vs incremental sync and dedup watermark [口径联动 / Related behavior]：位于对象存储增量同步卡片内 / Nested inside the Incremental Sync policy card
+
+### IMP-OBJ-FILTER · 配置对象存储前缀/Glob 过滤、相对路径解析与不出域连接说明 / Configure object prefix/glob filter, relative ./ path resolution and no-egress notice
+
+表单配置 / Form field
+
+
+在对象存储接入时按前缀或通配符精确收敛文件范围，并控制清单内相对路径的解析基准及公网连接隔离说明。
+
+Narrows object storage scans via prefix/glob patterns, controls ./ relative path resolution, and explains strict no-egress hiding of public connections.
+
+
+「前缀 / Glob 过滤」实时过滤浏览目录可见文件；勾选「以所选授权目录解析 ./ 路径」后清单中的 ./ 相对路径自动以当前授权位置前缀展开；开启严格不出域策略时，连接选择器底部折叠列出被隐藏的外部公网连接及策略路径。
+
+Prefix/Glob filters listed files in real time; Resolve ./ paths expands relative manifest paths against the selected authorized prefix; under strict no-egress, the connection picker folds hidden public cloud connections with policy guidance.
+
+
+过滤与相对路径解析仅限定当前授权位置前缀之内，绝不越权读取未授权目录。
+
+Filtering and relative resolution stay strictly inside the authorized prefix boundary.
+
+**关联需求 / Related requirements**
+
+- IMP-OBJECT-PATHS · 在对象存储导入中配置授权路径、基目录与多桶清单校验 / Configure Authorized Paths, Base Directory & Multi-Bucket Manifest Resolution [口径联动 / Related behavior]：对象存储文件范围选择主入口 / Main object storage file scope selector
+
+### IMP-INVALID-ROWS · 导入第 2 步错行告警、下载错行清单与忽略错行放行 / Step 2 invalid-row alert, rejected download and skip-invalid toggle
+
+核心业务流 / Workflow
+
+
+当第 2 步校验发现部分记录存在字段类型或格式错误时，集中展示错行明细并允许下载修正或忽略错行继续导入有效样本。
+
+Surfaces row-level validation failures in Step 2 with a rejected-row download and an opt-in toggle to import only the valid rows.
+
+
+顶部横幅列出错误行数、有效样本数与前 3 条错行定位（行号/字段/原因），提供「下载错误行清单」导出 JSON 明细；勾选「忽略这 N 条错行，仅导入其余 M 条有效样本」后才允许提交（有效样本为 0 时勾选框禁用）。
+
+Displays invalid vs valid counts and top 3 line/field/reason diagnostics, offers Download rejected rows (JSON), and requires checking Ignore invalid rows before submitting (disabled when 0 valid rows remain).
+
+
+未勾选忽略错行前，主提交按钮保持禁用以防误丢数据。
+
+The primary submit button stays disabled until errors are fixed or explicitly skipped.
+
+**关联需求 / Related requirements**
+
+- IMP-COMMIT-01 · 按已核对的范围提交导入 / Submit a reviewed import batch [口径联动 / Related behavior]：解除错行阻断后启用开始导入 / Unblocks Start Import once acknowledged
+
+### IMP-SOURCE-SPLIT · 导入第 2 步将来源 split 列映射为系统划分 / Map source split column to system splits in Step 2
+
+表单配置 / Form field
+
+
+当导入表或清单自带 split 列时，允许在第 2 步显式选择是否直接沿用来源划分值落库。
+
+When an imported table or manifest includes a split column, lets the user opt into mapping its values directly to dataset splits.
+
+
+仅在新增样本且源列包含 split 时显示；勾选后自动将 val / validation 归一化为 validation，保留 train 与 test，其余值原样写入划分；取消勾选则全部导入当前目标默认划分，后续可在概览「数据划分」独立按比例或手选切分。
+
+Shown in Add new items mode when a split column is present. When checked, normalizes val/validation to validation and preserves train/test; when unchecked, loads into the default split for later allocation in Overview → Split data.
+
+
+勾选此项不会执行随机比例切分，仅忠实映射源列值。
+
+Maps source values directly without performing random ratio splitting.
+
+**关联需求 / Related requirements**
+
+- IMP-TARGET-01 · 确认导入目标草稿与目标子集 / Confirm Target Draft Version and Subset for Import [口径联动 / Related behavior]：与第 1 步写入目标摘要联动 / Linked to Step 1 target summary
+
+### IMP-KITTI-CHECK · 查看 KITTI 首帧 3D→2D 投影校验结果 / Inspect KITTI first-frame 3D→2D projection verification
+
+指标与展示 / Metric
+
+
+解析 KITTI 驾驶数据包时自动用标定矩阵将首帧 3D 边界框投影至 2D 相机平面，提前发现标定参数错配。
+
+Projects first-frame 3D boxes onto the 2D camera plane using calibration matrices during KITTI import to catch calibration mismatches early.
+
+
+校验通过时以信息条展示帧号、对齐框数/总检框数、平均 2D IoU、LiDAR 系 {center, size, yaw} 转换状态及 DontCare 保留数；IoU 未达标时以告警条提示核对 calib/*.txt 中的 P2 / R0_rect / Tr_velo_to_cam。
+
+On pass, reports frame ID, matched/checked boxes, mean 2D IoU, LiDAR coordinate conversion, and DontCare count; on warning, alerts the user to verify P2, R0_rect, and Tr_velo_to_cam in calib/*.txt.
+
+
+该校验为预检提示，不修改原始标定文件。
+
+Non-destructive preflight check that never alters source calibration files.
+
+**关联需求 / Related requirements**
+
+- IMP-PLUGIN-01 · 按行业格式核对导入字段与查看方式 / Check imported fields and viewers by domain format [口径联动 / Related behavior]：按行业格式核对导入字段与查看器 / Review domain format fields and viewers
+
+### IMP-STEP2-FIX · 第 2 步识别纠偏与跨模态快捷动作 / Step 2 detection override and cross-modal quick actions
+
+入口动作 / Entry action
+
+
+在自动识别遇到行业扩展名、杂项文件、未引用媒体或跨模态字段不匹配时，提供就地一键纠偏按钮。
+
+Provides inline one-click recovery buttons in Step 2 for industry format hints, skipped misc files, unreferenced media, and cross-modal mismatches.
+
+
+包括：「切换为指定行业格式」、「查看文件 / 改按 JSON 或表文件导入 / 按单文件导入」、「不按清单，直接导全部图片或媒体 / 改回按清单导入」、以及跨模态冲突时的「新建子集导入」与「新增剩余 N 列」批量映射按钮；每次切换都会基于同一批源文件即时重算预览条数与字段。
+
+Covers switching to a suggested industry format, viewing or forcing skipped JSON/table files, ignoring or restoring manifests, creating a matching subset on cross-modal mismatch, and bulk-adding remaining unmapped columns. Every toggle immediately recomputes counts from the same batch.
+
+
+批量新增列仅作用于尚未决定去向的列，不覆盖已手动映射或跳过的列。
+
+Bulk-add affects only undecided columns without overwriting manual mappings or skips.
+
+**关联需求 / Related requirements**
+
+- IMP-FMT-02 · 手动切换导入格式并按所选协议重跑文件校验 / Manually Select Import Format and Revalidate Required Files [口径联动 / Related behavior]：手动更改文件解析方式 / Manually switch parser format
+
+### IMP-COORD-TARGET · 配置空间标注坐标制式、目标媒体绑定与标注写入列 / Configure spatial coordinate format, target media binding and annotation output column
+
+表单配置 / Form field
+
+
+在第 2 步预览表头与底部按需栏中精确声明空间框坐标制式、标注所属原媒体列以及标准标注包的落库列名。
+
+Specifies coordinate format, target media binding, and destination annotation column directly in Step 2 headers and bottom options.
+
+
+空间标注列在表头提供「坐标制式」下拉（norm_xywh 归一化 / pixel_xyxy 像素对角点 / pixel_xywh 像素宽高，图集列提醒从 0 起填 media_index）；多兼容媒体时表头强制弹出「标注对应媒体（target_field）」必选下拉（单兼容媒体自动预选并标可更改）；含标准标注协议时底部提供「标注写入列」在真值 ground_truth 与预标注 predictions 间切换。
+
+Spatial columns expose Coordinates (norm_xywh, pixel_xyxy, pixel_xywh; noting zero-based media_index for albums). Multiple compatible media columns require explicit target_field selection (single candidate auto-selects as changeable). Standard annotation packages expose Annotation target (ground_truth vs predictions) at bottom.
+
+
+pixel 坐标按 target_field 原图宽高归一化；缺尺寸或越界会按行号报错。
+
+Pixel coordinates normalize against target_field dimensions; missing sizes or out-of-range boxes flag by line.
+
+**关联需求 / Related requirements**
+
+- IMP-INLINE-MAP-01 · 在预览表头按兼容类型选择目标字段 / Choose Compatible Field Types & Destinations in Preview Headers [口径联动 / Related behavior]：表头字段映射与类型校验总规则 / Header column mapping and type validation rules
+
+### IMP-BACKFILL-OVERWRITE · 按 ID 补充列配置、草稿覆盖开关与提交写入 / Update-by-ID column mapping, draft overwrite toggle and commit
+
+表单配置 / Form field
+
+
+在「按 ID 补充字段或标注」第 2 步选择 ID 匹配列、各补充列的数据类型/标注目标，并按需开启草稿已有列覆盖后提交有效行。
+
+Configures the ID column, per-column types/annotation targets, optional draft overwrite, and commits valid rows in Update by ID Step 2.
+
+
+支持「ID 列 → item_id」选择、仅未发布草稿可见的「覆盖草稿中已有列的对应行（overwrite_draft_column）」确认勾选（锁定 test 与已发布版本始终只读）、逐列选择普通属性/衍生媒体（可选 derived_from）/多候选/向量声明/标注新列（含列名、类型、target_field、坐标制式、用途）、本地附件选取、「下载错误行清单」与「仅写入有效行」主按钮。
+
+Includes ID column selector, draft-only overwrite_draft_column toggle (locked test items and releases remain read-only), per-column kind/derived_from/annotation settings, local attachment picker, rejected-row download, and Apply valid rows commit button.
+
+
+提交时按文本 ID 精确匹配并仅更新有效行，拒绝重复 ID 整组且绝不新增样本。
+
+Matches exact text IDs, rejects duplicate ID groups, updates valid rows only, and never adds new items.
+
+**关联需求 / Related requirements**
+
+- IMP-MAPCOL-01 · 按文本 ID 精确匹配并补充字段或标注列 / Match Literal Sample IDs to Supplement Columns or Annotations [口径联动 / Related behavior]：按 ID 补充字段与标注核心口径 / Core Update-by-ID policy and boundaries
+
+### IMP-RESULT-NEXT · 查看导入结果指标、闭环流转入口、错行重传与运行诊断 / Inspect import receipt KPIs, next-step actions, failed-row repair and diagnostics
+
+入口动作 / Entry action
+
+
+导入完成或查看历史导入详情时，集中展示写入/跳过/失败统计、阶段进度条与质检/预标注/重传等下一步闭环动作。
+
+Displays written/skipped/failed KPIs, stage progress, follow-up QA/pre-label/requery actions, failed-row repair banner, and failure diagnostics.
+
+
+结果页提供「总计处理」「成功写入」「跳过与失败」3 张 KPI 卡、进度条及「对本批新增运行质检」「对本批新增发起预标注」「按相同参数再次查询（仅 SQL）」「下载报告 JSON」「修正已排除条目」按钮；错行重传模式展示 `repair-panel` 修正清单上传区；历史详情页提供「打开来源版本」与失败成员/诊断明细表；单条 JSON 修正、查看原始行、放弃选择与退出确认弹窗均明确取消与确认语义。
+
+Shows Total, Written, and Skipped & Failed KPIs, progress bar, and Run QA, Pre-label, Repeat query (SQL), Download report, and Edit excluded actions. Includes failed-row repair upload, RunDetail Open source version and failure diagnostics, plus edit/raw/discard/exit dialogs.
+
+
+所有后续流转动作仅作用于本次成功写入的有效成员集合，不重复触发导入。
+
+Follow-up actions operate strictly on the newly written member set without re-running the import.
+
+**关联需求 / Related requirements**
+
+- IMP-READBACK · 从导入回执一键跳转浏览本次实际写入的样本名单 / Jump from Import Receipt to Browse Written Samples [口径联动 / Related behavior]：在数据浏览中查看本次写入样本 / Inspect written items in Browse
+
+### IMP-DRAWER-ACTIONS · 操作上传结构说明与 SDK/API 指南抽屉（切换视图、复制与下载模板） / Use Schema Guide and SDK/API Drawer tabs, copy and template downloads
+
+入口动作 / Entry action
+
+
+在上传结构抽屉与 Python SDK / REST OpenAPI 指南抽屉内切换示例场景、复制代码或下载可直接运行的模板与接口摘要。
+
+Switches layout or ingestion scenario tabs, copies snippets, and downloads starter templates or OpenAPI endpoint summaries inside the guide drawers.
+
+
+支持布局/字段类型对照 Tab 切换、Python SDK 与 REST OpenAPI 视图切换、业务场景 Tab 切换、代码/请求一键复制、「下载 .py 模板」与「下载接口摘要 JSON」；顶栏关闭按钮统一按关闭规范退出抽屉。
+
+Supports layout and field-view tabs, Python SDK vs REST OpenAPI view switching, scenario tabs, one-click Copy, Download .py, and Download endpoint summary JSON, with standard Close buttons.
+
+
+抽屉内仅展示示例与下载本地模板，不执行真实写入或服务端调用。
+
+Guide drawers only display examples and download local templates without running server calls.
+
+**关联需求 / Related requirements**
+
+- IMP-SDK-01 · 按批量规模选用 SDK 直传（units[]）或千万级清单（manifest_uri） / Use Python SDK Direct Units vs. Large-Scale Manifest Ingestion [口径联动 / Related behavior]：查看 Python SDK 与 REST API 接入规范 / Inspect SDK & REST API ingestion spec
+
+### EXT-TRAIN-COLDSTART · 外部训练对接：冷启动引导、防泄漏锁与合规阻断横幅 / External training handoff: cold-start card, anti-leakage lock and compliance gates
+
+核心业务流 / Workflow
+
+
+在外部训练抽屉顶部明确呈现不可变版本门槛、独立测试集自动排除状态与禁导出/医疗合规阻断原因。
+
+Surfaces release prerequisites, automatic test-split exclusion, and export/PHI compliance blocks at the top of the External Training drawer.
+
+
+尚无已发布版本时显示冷启动引导卡（展示草稿条数、推荐交付形态，有管理权时提供「检查并发布版本」主按钮，否则提示联系负责人）；从草稿打开且已有发布版时自动切至最新发布版并显示提示条；存在防泄漏锁时常驻显示已选训练/验证条数与排除测试集条数；触发禁导出或医学影像缺脱敏声明时显示阻断红条并提供「前往分享策略」快捷按钮。
+
+Without a published release, renders a cold-start card with draft count, recommended format, and Review & Publish (for managers) or owner contact hint. Opening from a draft auto-selects the latest release with a notice. Always displays selected vs excluded test counts, and renders hard-block alerts with Open Share Policy when forbid-export or PHI blocks apply.
+
+
+独立测试集无论勾选何种范围都不会进入外部训练清单。
+
+Independent test splits are unconditionally excluded from training manifests.
+
+**关联需求 / Related requirements**
+
+- EXT-TRAIN-01 · 选择发布版并交付外训样本 / Choose a release and hand off training samples [口径联动 / Related behavior]：外部训练集群对接抽屉总入口 / External Training Handoff drawer overview
+
+### EXT-TRAIN-CONFIG · 配置外部训练对接的发布版本、交付形态与数据范围 / Configure release version, delivery format and scope for external training
+
+表单配置 / Form field
+
+
+通过 3 项精简配置固定训练所使用的不可变快照、最适配模态的交付格式以及验证集或评估短板切片范围。
+
+Configures the immutable release snapshot, modality-adapted delivery format, and validation or weak-slice training scope in 3 controls.
+
+
+1.「目标发布版本」仅列出已发布快照；2.「交付形态」按模态自动推荐并标注「推荐」徽标，支持按需切换；3.「训练数据范围」默认锁定勾选 train、提供「包含验证用途的样本」复选框，从模型评估短板进入时额外提供「仅导出本次评估短板/错题切片」开关并自动剔除落入测试集的错例。
+
+1. Target Release lists published snapshots only; 2. Delivery Format highlights the modality-recommended option with a Recommended badge; 3. Training Data Scope pins train, toggles Include validation samples, and offers Export weak slice / hard cases when launched from Evaluation (excluding any test-split errors).
+
+
+导出 DPO 偏好对时同步统计跳过的平局数与无效偏好对数。
+
+For DPO pairs, reports skipped ties and invalid preference pairs inline.
+
+**关联需求 / Related requirements**
+
+- EXT-TRAIN-ACTIONS · 外部训练对接代码复制、清单下载与训练后回流闭环跳转 / Copy snippets, download training manifest and jump to post-train eval loop [口径联动 / Related behavior]：配置变更实时刷新代码卡与清单下载内容 / Updates code snippets and manifest download immediately
+
+### EXT-TRAIN-ACTIONS · 外部训练对接代码复制、清单下载与训练后回流闭环跳转 / Copy snippets, download training manifest and jump to post-train eval loop
+
+入口动作 / Entry action
+
+
+提供 Python SDK / CLI / 回传预测代码一键复制、本地下载训练清单及跳转模型广场/模型评估/高级导出的闭环动作。
+
+Provides one-click copy for SDK/CLI/backfill snippets, local training manifest download, and navigation to Model Connections, Evaluation, and Advanced Export.
+
+
+每个代码卡右上角提供「复制」按钮（受合规阻断时禁用，复制成功切换「已复制」）；「训练后回流评测」页签内提供「前往模型广场接入端点」与「前往模型评估做 A/B 对比」按钮；底部提供「前往导出页高级配置」「下载训练清单」（受阻断时禁用，下载后写入审计日志）与「关闭」按钮。
+
+Each code card has a Copy button (disabled when blocked). The Post-Train Eval Loop tab links to Open Model Connections and Open Model Evaluation. The footer provides Advanced Export, Download Manifest (disabled when blocked; audited on download), and Close.
+
+
+下载的训练清单严格遵循上方所选发布版本、交付形态与防泄漏范围。
+
+Downloaded manifests strictly match the chosen release, format, and anti-leakage scope.
+
+**关联需求 / Related requirements**
+
+- EXT-TRAIN-02 · 回传外部预测并比较两次评估 / Return external predictions and compare two runs [口径联动 / Related behavior]：训练后预测回传与 A/B 评估规范 / Post-train backfill and A/B evaluation contract
+
+### BRW-FIELD-RULES · 数据浏览 34 类规范字段展示总则 / Browse Table Display Rules for All 34 Canonical Field Types
+
+指标与展示 / Metric
+
+
+数据集支持自定义列名导入，浏览表必须按 34 类规范字段类型（基础与结构化 10 类、多模态与行业素材 15 类、标准标注 9 类）统一决定单元格摘要、表头微图与详情路由，不依赖写死的示例列名。
+
+Datasets may import arbitrary column names. The Browse table must render cell summaries, header micro-distributions and detail routing by the 34 canonical field types across three groups (10 basic/structured, 15 media/domain, 9 annotation) rather than hardcoded demo column names.
+
+
+速查规则：① 空值（null/undefined/空串）一律展示留空或「未上传/未标注」，绝不硬编 0、false 或借用相邻行值；② 9 类标注列按真实类型展示可读单位（框、掩码、转写段、时间片段、跟踪轨迹、偏好排序、3D 框），严禁在单元格悬停弹出原始 JSON；③ 多媒体与行业素材点击单元格直达样本详情并聚焦对应字段。
+
+Quick rules: (1) Missing values (null/undefined/empty) render empty or missing badges and never fabricate zeros, false, or sibling values; (2) all 9 annotation types render typed human-readable summaries (boxes, masks, segments, intervals, tracks, preference rankings, 3D boxes) with zero raw JSON hover tooltips; (3) media and domain cells open Sample Detail focused on that field.
+
+
+字段表头优先匹配业务列专属说明，其余所有用户自定义列与新增规范列自动按字段类型回落到 34 类通用类型说明；列管理按「原始列 / 标注列 / 派生运行列」三组归类。
+
+Table headers bind domain-specific column specs when present and automatically fall back to the 34 canonical field-type specs for any custom or newly imported column. Column management groups columns into Original, Annotation, and Derived Run groups.
+
+**关联需求 / Related requirements**
+
+- BRW-DISPLAY-01 · 在表格视图配置显示列与原始/派生列显隐 / Configure Visible Columns and Source vs. Derived Column Toggles in Table View [口径联动 / Related behavior]：列管理面板按三组管理 34 类字段的可见性与核心列折叠。 / Column settings manage visibility and core-column folding across the three groups.
+- BRW-OBJECTS-01 · 表格标注列按类型人类可读摘要（严禁原生 JSON 悬停） / Typed Human-Readable Annotation Summaries in Browse Table (Zero Raw JSON Hover) [口径联动 / Related behavior]：9 类标注列遵循类型化人类可读摘要规则。 / All 9 annotation types follow typed human-readable summary rules.
+
+### BRW-FTYPE-STRING · 文本字段列（string） / Text Column (string)
+
+指标与展示 / Metric
+
+
+展示单行或多行自然语言文本、标识码或备注原文，保留原始字符供关键词检索与人工核对。
+
+Displays single-line or multi-line plain text, codes or notes verbatim for keyword lookup and review.
+
+
+速查规则：按原字符字面渲染（含 HTML 标签也不执行），超长自动折行并按需提供「展开/收起」；点击表头支持按字典序排序、字段条件筛选与字符/词数分布微图；空值留空不借用同行其他文本。
+
+Quick rules: renders literal characters (never executes HTML), wraps overflow with an on-demand Expand/Collapse control, supports lexicographic sorting, field filtering and length histograms, and leaves missing values blank without borrowing sibling fields.
+
+
+支持在单元格悬停时触发文本语义找相似（当当前范围存在兼容文本向量索引时）；修改界面语言不会改写底层文本值。
+
+Supports field-level text similarity when a compatible text vector index exists in scope. Changing UI locale never alters stored strings.
+
+**关联需求 / Related requirements**
+
+- BRW-EXPAND-01 · 展开或收起单元格全文 / Expand or collapse a cell’s full text [口径联动 / Related behavior]：超长文本单元格按需显示展开与收起。 / Overflowing text cells show Expand and Collapse on demand.
+
+### BRW-FTYPE-CATEGORY · 单选分类字段列（category） / Category Column (category)
+
+指标与展示 / Metric
+
+
+展示低基数离散枚举属性（如场景、语言、工位或来源类别），用于快速切片筛选与分布统计。
+
+Displays discrete low-cardinality categorical attributes such as scene, language, workcell or source for fast slicing and distribution checks.
+
+
+速查规则：渲染单值胶囊，点击胶囊立即按该精确值添加或取消等值筛选；表头微图展示前若干高频取值占比柱状条；缺失值单独留空，绝不归入「其他」或默认选项。
+
+Quick rules: renders a value pill that toggles an exact-equality filter on click; header micro-bars summarize top category frequencies; missing values stay blank and are never bucketed into Other or a default.
+
+
+若字段配置了业务字典，则按字典显示可读标签并保留底层编码用于精确比对；筛选操作纯前端生效，不修改样本属性。
+
+When a dictionary is attached, displays localized labels while filtering by the exact underlying code. Filtering never mutates sample data.
+
+**关联需求 / Related requirements**
+
+- BRW-FILT-02 · 用单元格的值筛选 / Filter by the value of a cell [口径联动 / Related behavior]：点击分类胶囊直接切换该列等值筛选条件。 / Clicking a category pill toggles an equality filter on this column.
+
+### BRW-FTYPE-TAGS · 多选标签字段列（tags） / Multi-Tag Column (tags)
+
+指标与展示 / Metric
+
+
+展示每条样本关联的多个离散标签（字符串数组），支撑按任意标签组合检索与切片复核。
+
+Displays multiple discrete tags (string array) attached to each sample for tag-based filtering and slice review.
+
+
+速查规则：逐枚展示标签胶囊，超出单行宽度时折行或折叠显示剩余个数；空数组表示「显式无标签」，与缺失字段（null）分开处理；表头微图统计高频标签出现样本数。
+
+Quick rules: renders tag pills with overflow count when needed; distinguishes an explicit empty array from a missing field (null); header micro-chart counts rows per frequent tag.
+
+
+同一条样本带多个标签时，表格命中行数仍按 1 条样本计，不按标签个数展开重复行。
+
+Samples with multiple tags still count as one matching row and are never exploded into duplicate rows.
+
+**关联需求 / Related requirements**
+
+- BRW-FACET-01 · 选择用于筛选的类别字段 / Choose a categorical filter field [口径联动 / Related behavior]：可在筛选浮层的类别与标签区按标签快速过滤。 / Filter rows quickly by tags inside the Filter & Sort popover.
+
+### BRW-FTYPE-INTEGER · 整数字段列（integer） / Integer Column (integer)
+
+指标与展示 / Metric
+
+
+展示离散整数计数、序号或等级（如优先级、轨迹编号、轮次或说话人数），按数值语义而非文本字典序比较。
+
+Displays discrete integer counts, indices or ranks such as priority, episode index or speaker count using numeric comparison.
+
+
+速查规则：保留完整整数显示（含合法值 0），支持表头数值升降序排序、区间筛选与直方图分桶；空值留空，绝不显示为 0。
+
+Quick rules: displays exact integers including valid zero, supports numeric sort, range filters and histogram buckets, and leaves missing values blank instead of showing 0.
+
+
+带有展示前缀（如工单优先级 P1–P5）的整数列在排序与筛选时始终比较底层整数值。
+
+Columns with display prefixes (such as priority P1–P5) always sort and filter by their underlying integer values.
+
+**关联需求 / Related requirements**
+
+- BRW-SORT-01 · 按当前数据列排序 / Sort by this sample column [口径联动 / Related behavior]：整数列按数值大小而非字符串字典序排序。 / Integer columns sort numerically rather than lexicographically.
+
+### BRW-FTYPE-NUMBER · 浮点数值字段列（number） / Number Column (number)
+
+指标与展示 / Metric
+
+
+展示连续度量值（如时长、信噪比、结节直径、置信度、Rubric 评分或相似度），用于数值排序与区间下钻。
+
+Displays continuous numeric measurements such as duration, SNR, diameter, confidence, Rubric score or similarity for sorting and range drill-down.
+
+
+速查规则：按字段精度展示数值（允许 0 与负值如负 dB），表头微图展示数值分布直方图并支持按区间筛选；空值或 NaN 显示缺失占位，绝不替换为 0。
+
+Quick rules: displays numbers at field precision (allowing zero and negatives such as negative dB), shows a header histogram with range filtering, and marks null/NaN as missing rather than zero.
+
+
+统计均值、最小/最大值和直方图分桶时自动排除缺失行，不把空值计入分母。
+
+Header statistics and histogram buckets exclude missing rows from denominators.
+
+**关联需求 / Related requirements**
+
+- BRW-HIST-01 · 从数值直方图筛选区间 / Filter by a numeric histogram bin [口径联动 / Related behavior]：数值列头直方图按连续区间统计有效数值分布。 / Numeric column histograms bin valid measurements by range.
+
+### BRW-FTYPE-BOOLEAN · 布尔开关字段列（boolean） / Boolean Column (boolean)
+
+指标与展示 / Metric
+
+
+展示二元状态标记（如是否确认、是否含 PII、是否存在叠话），严格区分「否」与「未知/缺失」。
+
+Displays binary flags such as confirmed, PII detected or speech overlap while separating explicit false from unknown/missing.
+
+
+速查规则：以「是 / 否」胶囊呈现，点击胶囊直接按底层布尔值 true/false 切换筛选（不会触发状态修改）；空值留空，绝不默认当作「否」。
+
+Quick rules: renders Yes/No pills that filter by exact true/false on click without mutating state; missing values remain blank and never default to No.
+
+
+表头微图按「是 / 否」两档统计有效样本占比，支持直接点击微图分栏过滤。
+
+Header micro-chart breaks down true vs false counts and supports click-to-filter.
+
+**关联需求 / Related requirements**
+
+- BRW-FILT-02 · 用单元格的值筛选 / Filter by the value of a cell [口径联动 / Related behavior]：布尔胶囊按底层布尔值精确筛选，不受界面语言影响。 / Boolean pills filter by exact true/false regardless of interface language.
+
+### BRW-FTYPE-DATETIME · 时间戳字段列（datetime） / Timestamp Column (datetime)
+
+指标与展示 / Metric
+
+
+展示带时区的采样、创建或事件时刻，确保按真实时间轴而非字符串格式进行排序与时间窗口筛选。
+
+Displays zoned capture, creation or event timestamps so sorting and date filtering follow real chronological instants.
+
+
+速查规则：格式化展示日期与时间并保留原时区语义，支持表头按时间先后升降序排序与区间条件筛选；缺失时间留空，绝不用当前打开页面的时刻填充。
+
+Quick rules: formats date and time while preserving timezone semantics, supports chronological sorting and range filtering, and leaves missing timestamps blank rather than substituting current wall-clock time.
+
+
+筛选与导出不改写源时间戳，不同时区偏移在比较前统一换算至同一 UTC 基准。
+
+Filtering and exports never rewrite source timestamps; offsets normalize to a shared UTC instant for comparisons.
+
+**关联需求 / Related requirements**
+
+- BRW-SORT-01 · 按当前数据列排序 / Sort by this sample column [口径联动 / Related behavior]：时间列按统一时刻排序，不改变命中样本数。 / Datetime sorting orders by real instant without changing match count.
+
+### BRW-FTYPE-CONVERSATION · 多轮对话字段列（conversation） / Conversation Column (conversation)
+
+指标与展示 / Metric
+
+
+展示由多轮角色消息（system/user/assistant/tool）组成的有序对话记录，适配客服、指令微调与 Agent 语料审阅。
+
+Displays ordered multi-turn role messages (system/user/assistant/tool) for support, instruction-tuning and agent corpora.
+
+
+速查规则：单元格显示首尾轮摘要与总轮数（如「首轮 → 末轮 · 共 N 轮」），绝不渲染 [object Object]；表头微图按轮数分桶（2 轮 / 3–5 轮 / 6+ 轮）；点击样本编号进入结构化对话查看器。
+
+Quick rules: cells show a compact first-to-last turn preview with turn count (never [object Object]); header micro-chart buckets turns into 2 / 3–5 / 6+ turns; opening the row launches the structured conversation viewer.
+
+
+空数组记为 0 轮，字段缺失留空；进入详情支持按需展开更多轮次、单轮复制与 PII 脱敏展示切换。
+
+Empty arrays report zero turns while missing fields stay blank; detail view provides incremental turn loading, per-turn copy and PII redaction display modes.
+
+**关联需求 / Related requirements**
+
+- VWR-TEXT-TURNS · 多轮对话单轮复制、长内容展开与分批加载 / Conversation Turn Copy, Long Content Expand & Load More [触发目标 / Opens]：在详情查看器中逐轮展开、复制与脱敏核对多轮对话。 / Expand, copy and inspect redacted turns inside the detail viewer.
+
+### BRW-FTYPE-CANDIDATES · 多候选回复字段列（candidates） / Candidate Responses Column (candidates)
+
+指标与展示 / Metric
+
+
+承载同一提示词下的多个模型候选回复（如 A/B 或多路采样输出），为 RLHF 与偏好排序评审提供原文对照。
+
+Holds multiple candidate model responses for the same prompt (e.g., A/B or best-of-N outputs) for RLHF and preference ranking review.
+
+
+速查规则：单元格按候选个数与首条摘录紧凑摘要，不弹原始 JSON 悬停；点击进入样本详情自动路由至多候选偏好排序查看器并排对比全部候选正文。
+
+Quick rules: renders candidate count and concise excerpt with zero raw JSON hover tooltips; opening the sample routes to the Preference Ranking viewer for side-by-side comparison.
+
+
+各候选保留原始序号、模型标识与正文内容；空数组与字段缺失分开显示，不自动补空候选。
+
+Preserves candidate index, model label and full text; distinguishes empty arrays from missing fields without synthesizing blank candidates.
+
+**关联需求 / Related requirements**
+
+- VWR-PREF-STAGE · 多候选偏好排序全幅对比工作台 / Multi-candidate preference ranking full-bleed comparison stage [触发目标 / Opens]：打开样本详情并排对照多个候选回复与偏好判定。 / Open Sample Detail to compare candidate responses and preference rankings side by side.
+
+### BRW-FTYPE-JSON · 结构化对象字段列（json） / Structured JSON Column (json)
+
+指标与展示 / Metric
+
+
+展示嵌套上下文、自定义元数据字典或上游扩展载荷，在保留结构层次的同时避免表格行高失控。
+
+Displays nested context, custom metadata objects or upstream payloads while keeping table row height compact.
+
+
+速查规则：表格默认单行紧凑摘要，存在非空键值时在右下角提供「展开/收起」按钮原地查看格式化结构；缺失字段留空，空对象 {} 与 null 区分显示。
+
+Quick rules: shows a compact summary by default with an in-cell Expand/Collapse button for non-empty objects or arrays; leaves null blank and distinguishes {} from missing.
+
+
+表头微图统计序列化后的字符长度分布；如需复制完整载荷，可点开样本详情使用「原始 JSON」展开并一键复制。
+
+Header micro-chart measures serialized character length; open Sample Detail to inspect and copy full raw JSON.
+
+**关联需求 / Related requirements**
+
+- BRW-EXPAND-01 · 展开或收起单元格全文 / Expand or collapse a cell’s full text [口径联动 / Related behavior]：点击 JSON 单元格展开按钮可原地切换完整嵌套结构。 / Use the in-cell Expand button to toggle full nested JSON structure.
+
+### BRW-FTYPE-IMAGE · 单张图像字段列（image） / Single Image Column (image)
+
+指标与展示 / Metric
+
+
+承载单张图片或单路相机画面（含主相机、右侧相机或界面截图），作为视觉检测、分割与图文对的宿主媒体。
+
+Holds a single image or camera frame (primary, side camera or screenshot) serving as the target media for detections, segmentation or captions.
+
+
+速查规则：原件可读时展示缩略图，点击直达样本详情并聚焦本图像字段（同时自动叠加 target_field 匹配的标注层）；无原件时按「未上传 / 无附件」留空且不可点，绝不借用同卡其他视角补图。
+
+Quick rules: shows a clickable thumbnail when readable that opens Sample Detail focused on this image with target_field-matched overlays; missing or unready assets display Missing or No File without borrowing sibling cameras.
+
+
+画廊自动布局只统计当前子集 Schema 原始 image 列（排除派生缓存与渲染掩码），按 1 列 / 2–3 列 / ≥4 列三档自动决定单卡或顶栏切换形态。
+
+Gallery Auto layout counts only original schema image columns (excluding derived caches and masks) and applies the 1 / 2–3 / 4+ column view rules.
+
+**关联需求 / Related requirements**
+
+- BRW-MEDIA-01 · 从媒体单元格预览原件 / Preview a media field [触发目标 / Opens]：点击可读图像缩略图打开样本详情并聚焦该图像字段。 / Click a readable image thumbnail to open Sample Detail focused on this field.
+
+### BRW-FTYPE-AUDIO · 单条音频字段列（audio） / Single Audio Column (audio)
+
+指标与展示 / Metric
+
+
+承载单条语音录音或单句 TTS 合成音频，与说话人分段转写和质量指标分开保存。
+
+Holds a single audio recording or single-utterance TTS clip stored separately from speaker segments and quality metrics.
+
+
+速查规则：可读时展示音频预览卡与时长，点击打开音频/TTS 核对工作台（不自动播放）；不可读或未上传时显示状态提示，绝不借用其他样本录音代播。
+
+Quick rules: displays an audio preview card when readable that opens the audio/TTS workbench without autoplaying; missing or unreadable recordings show explicit empty state and never substitute another row.
+
+
+真实时长、采样率与声道数来自音频媒体本身；存在多段转写时按秒级时间轴与波形严格对齐。
+
+Duration, sample rate and channel count come from the audio asset itself, synchronized in seconds with transcript segments.
+
+**关联需求 / Related requirements**
+
+- VWR-AUDIO-STAGE · 多轨声学波形、说话人分离时间条与转写工作台 / Multi-Track Acoustic Waveform, Speaker Diarization & Transcript Stage [触发目标 / Opens]：打开音频波形与转写/TTS 核对工作台。 / Open the audio waveform and transcript/TTS review workbench.
+
+### BRW-FTYPE-VIDEO · 单段视频字段列（video） / Single Video Column (video)
+
+指标与展示 / Metric
+
+
+承载单段视频片段或相机流（如行车视频、机器人机位流或监控片段），用于时序检索、时间片段与跨帧跟踪审阅。
+
+Holds a single video clip or camera stream (dashcam, robot view or surveillance clip) for frame search, temporal intervals and object tracking.
+
+
+速查规则：可读时展示视频封面预览，点击进入样本详情并聚焦本视频字段；若由「文搜视频画面」命中，点击命中画面自动携带 target_field 与 timestamp_ms 跳帧定位。
+
+Quick rules: renders a clickable poster preview that opens Sample Detail focused on this video; hits from text-to-video frame search pass target_field and timestamp_ms to seek automatically.
+
+
+缺原件或不可播放时提示无附件，绝不用静态封面冒充可播放视频；按文件计 1 个资源而非按帧数计样本数。
+
+Unavailable clips show No File without pretending a poster is playable; each file counts as one resource rather than inflating sample count by frames.
+
+**关联需求 / Related requirements**
+
+- VWR-VIDEO-STAGE · 视频连续帧画布、胶片缩略图轨与时间戳精准联动 / Video Frame Stage, Filmstrip Scrubbing & Timestamp-Accurate Overlays [触发目标 / Opens]：进入详情按真实时间戳播放并叠加匹配帧框或轨迹。 / Open Detail to play by real timestamps with matched frame boxes or tracks.
+
+### BRW-FTYPE-DOCUMENT · 文档 / PDF 字段列（document） / Document / PDF Column (document)
+
+指标与展示 / Metric
+
+
+承载 PDF、扫描件或长文档资产，支撑版面解析块、公式/表格抽取、切片检索与 Gold QA 引用核验。
+
+Holds PDF, scanned or long-document assets supporting layout OCR blocks, table/formula extraction, chunk retrieval and Gold QA citation verification.
+
+
+速查规则：有原件时点击进入文档双栏查看器；仅有解析产物无原件时单元格标明「解析预览（无原件）」，仍可通过样本编号打开解析视图只读核对。
+
+Quick rules: opens the two-pane Document viewer when readable; when only parsed pages exist without an original file, displays Parsed preview (no original) while keeping parsed inspection accessible via the item ID.
+
+
+文档页码与解析块通过 block_ids 双向联动；未上传且无解析产物时显示「未上传」。
+
+Document pages and parsed blocks stay bidirectionally linked via block_ids; rows with neither file nor parsed pages display Missing.
+
+**关联需求 / Related requirements**
+
+- VWR-DOC-SYNC · 复杂文档原页版面框与结构化块/RAG 切片双向联动定位 / Bidirectional Highlighting & Cross-Page Jump Between PDF Boxes and Parsed Chunks [触发目标 / Opens]：在文档查看器中核对原页框、解析块与切片引用。 / Inspect original page boxes, parsed blocks and chunk citations in the Document viewer.
+
+### BRW-FTYPE-POINT-CLOUD · 3D 点云字段列（point_cloud） / 3D Point Cloud Column (point_cloud)
+
+指标与展示 / Metric
+
+
+承载 LiDAR 或深度点云帧（如 PCD / BIN / LAS），与 6 路环视图像及 3D 检测框共同构成自动驾驶或三维感知样本。
+
+Holds LiDAR or depth point-cloud frames (PCD/BIN/LAS) paired with surround cameras and 3D boxes for autonomous driving and 3D perception.
+
+
+速查规则：表格以专项入口卡片展示，点击直接进入 3D 点云 BEV 查看器；支持 3D 透视 / BEV 鸟瞰 / 车尾跟拍 / 侧视 4 档视角与高度 Z / 强度 / 距离着色。
+
+Quick rules: renders a specialized viewer trigger opening the 3D Point Cloud BEV viewer with four camera presets (3D, BEV, Chase, Side) and Height Z, Intensity, and Distance color modes.
+
+
+缺字段或空值显示空态徽标；无真实反射强度通道时禁用或隐藏强度着色，不伪造强度读数。
+
+Missing values render an empty badge; intensity coloring is unavailable when no intensity channel exists rather than fabricating values.
+
+**关联需求 / Related requirements**
+
+- VWR-BEV-STAGE · 自动驾驶 3D 点云 / BEV 与多路环视双向联动工作台 / Autonomous Driving 3D Point Cloud / BEV & Multi-Camera Sync Workbench [触发目标 / Opens]：进入 6 路环视与 3D 点云 BEV 联动查看器。 / Open the 6-camera surround and 3D Point Cloud BEV viewer.
+
+### BRW-FTYPE-MEDICAL-VOLUME · 医学 3D 体数据字段列（medical_volume） / Medical 3D Volume Column (medical_volume)
+
+指标与展示 / Metric
+
+
+承载 DICOM 序列或 NIfTI 3D 影像体数据（CT / MRI），用于逐层切片精阅、窗宽窗位调节与病灶核查。
+
+Holds DICOM series or NIfTI 3D imaging volumes (CT/MRI) for slice-by-slice review, window/level adjustment and lesion verification.
+
+
+速查规则：表格展示专项影像入口，点击打开医学影像查看器；存在原始体素时开放 MPR 三平面联动，存在原始 HU 时开放 HU 探针；PHI 核验失败（failed）强制阻断影像展示。
+
+Quick rules: opens the Medical Volume viewer; enables MPR tri-planar sync only when raw 3D voxels exist and HU probe only for CT with raw HU; blocks image display when PHI verification fails.
+
+
+缺失体数据时留空，绝不借用相邻病例切片补位；三期数字病理 WSI 属独立专版规划，不由本字段承载。
+
+Missing volumes stay blank without borrowing neighboring cases; Phase-3 digital pathology WSI is a separate roadmap module not carried by this field.
+
+**关联需求 / Related requirements**
+
+- VWR-CT-01 · 使用医学 3D 体序列查看器精阅 DICOM / NIfTI 切片与窗宽窗位 / Inspect DICOM / NIfTI Volumetric Series in Medical 3D Viewer [触发目标 / Opens]：打开医学影像切片与窗宽窗位查看器。 / Open the medical slice and window/level viewer.
+
+### BRW-FTYPE-TIME-SERIES · 多通道时序轨迹字段列（time_series） / Multi-Channel Time Series Column (time_series)
+
+指标与展示 / Metric
+
+
+承载机器人关节角、速度、力矩、动作指令或传感器高频采样序列，与多机位视频共享秒级时间轴。
+
+Holds robot joint angles, velocities, torques, action commands or high-rate sensor traces sharing a second-based clock with multi-camera videos.
+
+
+速查规则：表格展示专项轨迹入口，点击进入具身智能多视角同步轨迹查看器，支持 0.25×/0.5×/1×/2× 倍速回放、单帧步进与 ΔAction 残差带诊断。
+
+Quick rules: opens the Embodied Multimodal Timeline viewer with 0.25×/0.5×/1×/2× playback speeds, frame stepping and ΔAction residual band inspection.
+
+
+缺轨迹数据时进入只读降级提示，绝不生成虚假曲线或借用相邻轨迹帧。
+
+Missing trace data renders a read-only fallback without synthesizing curves or borrowing frames from adjacent episodes.
+
+**关联需求 / Related requirements**
+
+- VWR-CLOCK-01 · 同步播放或暂停当前样本 / Play or pause a sample in sync [触发目标 / Opens]：进入具身多视角与时序曲线共享时间轴工作台。 / Open the shared-clock embodied video and time-series workbench.
+
+### BRW-FTYPE-CALIBRATION · 传感器标定参数字段列（calibration） / Sensor Calibration Column (calibration)
+
+指标与展示 / Metric
+
+
+保存相机内参矩阵、外参刚体变换与传感器坐标对齐参数，支撑 3D 框向 2D 相机画面精确投影。
+
+Stores camera intrinsics, extrinsic rigid transforms and sensor alignment parameters powering 3D-to-2D camera projection.
+
+
+速查规则：表格展示标定摘要入口，进入智驾查看器后可在标定抽屉逐路核对内外参并一键复制标定 JSON；缺失标定时不强行绘制伪投影框。
+
+Quick rules: summarizes calibration status and opens the calibration drawer inside the driving viewer with per-sensor matrices and one-click JSON copy; missing calibration suppresses bogus projections.
+
+
+标定数据按帧/场景绑定，绝不跨车辆或跨标定批次混用外参矩阵。
+
+Calibration binds to the sample’s scene/frame and is never reused across vehicles or mismatched calibration batches.
+
+**关联需求 / Related requirements**
+
+- VWR-BEV-CALIB · 展开可折叠标定面板核对 3D 目标几何与传感器内外参修订 / Inspect 3D Object Geometry and Multi-Sensor Calibration Revision Panel [触发目标 / Opens]：在智驾查看器标定抽屉查看内外参并复制标定 JSON。 / Inspect intrinsics/extrinsics and copy calibration JSON in the driving viewer.
+
+### BRW-FTYPE-OTHER-FILE · 通用附件字段列（other_file） / Generic File Attachment Column (other_file)
+
+指标与展示 / Metric
+
+
+承载除常见音视频/图像/文档外的二进制或领域附件（如日志包、MCAP、仿真配置或原始传感器归档）。
+
+Holds domain or binary attachments beyond standard media/documents (such as log bundles, MCAP files or simulation configs).
+
+
+速查规则：可读时展示文件名与大小入口，点击进入详情查看来源与元信息；不可读或未上传时按「未上传 / 无附件」留空。
+
+Quick rules: displays filename and metadata entry when readable and opens Detail for source inspection; missing or unreadable files show Missing or No File.
+
+
+日常界面不暴露内部 FileRef 的 canonical_uri、locator_kind、connection_id 与 sha256 键。
+
+Daily views hide internal FileRef keys (canonical_uri, locator_kind, connection_id, sha256).
+
+**关联需求 / Related requirements**
+
+- BRW-INFO-04 · 在详情侧栏「来源与血缘」核对原件连接、文件版本与撤权降级 / Inspect Asset Lineage, Storage Connections & Per-File Revocation in Viewer Sidebar [口径联动 / Related behavior]：在样本详情「来源与血缘」核对附件连接与版本归属。 / Verify attachment connections and version provenance in the Source & Lineage tab.
+
+### BRW-FTYPE-LIST-IMAGE · 图像列表字段列（list<image>） / Image List Column (list<image>)
+
+指标与展示 / Metric
+
+
+承载同一条样本附带的多张有序图像（如工单多图、多页扫描图集或同场景连拍），保持单一样本身份不拆行。
+
+Holds an ordered list of images attached to one sample (e.g., ticket photos or bursts) while keeping a single sample identity.
+
+
+速查规则：表格最多显示前 3 张缩略图及剩余张数（+N），画廊首图右下角标 1/N；进入详情按原顺序逐张浏览，且仅绘制 media_index 匹配当前图的标注。
+
+Quick rules: table shows up to 3 thumbnails plus remaining count (+N), gallery badges 1/N at bottom-right, and Detail steps in source order while drawing only annotations matching current media_index.
+
+
+区分字段缺失、空数组（0 张）与单项不可读三种状态；两张以上图片仍按 1 条样本计命中数。
+
+Distinguishes missing field, empty list (0 images) and unreadable individual items; multiple photos still count as one sample row.
+
+**关联需求 / Related requirements**
+
+- VWR-LIST-01 · 多附件列表字段项切换（图 1..N / 音频 1..N） / Switch item within a multi-attachment list field [触发目标 / Opens]：在详情窗格按顺序切换 list<image> 图集项。 / Step through list<image> items in order inside the detail pane.
+
+### BRW-FTYPE-LIST-AUDIO · 音频列表字段列（list<audio>） / Audio List Column (list<audio>)
+
+指标与展示 / Metric
+
+
+承载同一条样本随附的多段独立音频（如多条语音留言或分段录音），保留原始顺序。
+
+Holds multiple separate audio clips attached to one sample (such as ticket voicemails) in source order.
+
+
+速查规则：表格按有效音频段数摘要展示，点击进入详情逐条切换试听；空数组记为 0 段，单段不可读单独提示，不以其他音频替代。
+
+Quick rules: summarizes clip count in the table and lets Detail step through clips one by one; empty arrays show 0 and unreadable clips report errors independently without substitution.
+
+
+命中条数按样本行计，不按列表内音频段数倍增。
+
+Matching counts are per sample row and never multiply by clip count.
+
+**关联需求 / Related requirements**
+
+- VWR-LIST-01 · 多附件列表字段项切换（图 1..N / 音频 1..N） / Switch item within a multi-attachment list field [触发目标 / Opens]：在详情窗格顺序切换同条样本的多段音频附件。 / Step through multiple audio attachments on the same sample in Detail.
+
+### BRW-FTYPE-LIST-VIDEO · 视频列表字段列（list<video>） / Video List Column (list<video>)
+
+指标与展示 / Metric
+
+
+承载同一条样本关联的多段视频切片或补充视角录屏，避免把附件数误算为样本数。
+
+Holds multiple video clips or supplementary recordings attached to a single sample without inflating sample counts.
+
+
+速查规则：表格显示视频数量与首段预览入口，点击打开详情按序切换播放各段视频；缺失与空数组明确区分，不可播放项独立报错。
+
+Quick rules: shows clip count and first preview in the table and steps clips in Detail; distinguishes missing vs empty arrays and reports unplayable items per clip.
+
+
+每段视频保留独立资源引用与时长元数据，互不混用时间轴。
+
+Each clip retains its own asset reference and duration metadata with independent timelines.
+
+**关联需求 / Related requirements**
+
+- VWR-LIST-01 · 多附件列表字段项切换（图 1..N / 音频 1..N） / Switch item within a multi-attachment list field [触发目标 / Opens]：在样本详情内按原顺序切换多段视频。 / Switch between video clips in source order inside Sample Detail.
+
+### BRW-FTYPE-LIST-DOCUMENT · 文档列表字段列（list<document>） / Document List Column (list<document>)
+
+指标与展示 / Metric
+
+
+承载单条样本关联的多份文档附件（如合同正文加补充协议、多份病历单或参考资料）。
+
+Holds multiple document files attached to one sample (e.g., contracts, addenda or multi-report packets).
+
+
+速查规则：表格摘要展示文档份数与首份文件名，点击打开详情按序切换审阅；空数组显示 0 份，缺失留空，单份缺件单独标注。
+
+Quick rules: summarizes document count and lead filename in the table and switches documents in Detail; distinguishes 0 items from missing and flags individual unreadable files.
+
+
+多份文档共享同一样本身份，不因附件份数增加列表命中样本数。
+
+All attached documents share one sample identity without expanding match counts.
+
+**关联需求 / Related requirements**
+
+- BRW-MEDIA-01 · 从媒体单元格预览原件 / Preview a media field [触发目标 / Opens]：打开样本详情逐份查看文档附件与来源状态。 / Open Sample Detail to inspect each document attachment and source state.
+
+### BRW-FTYPE-LIST-POINT-CLOUD · 点云序列字段列（list<point_cloud>） / Point Cloud Sequence Column (list<point_cloud>)
+
+指标与展示 / Metric
+
+
+承载单条驾驶或三维场景样本下的连续多帧 LiDAR 扫帧点云列表，用于时序运动核对。
+
+Holds a sequence of consecutive LiDAR sweep frames attached to one driving or 3D scene sample for temporal motion inspection.
+
+
+速查规则：表格按点云帧数展示专项入口，进入智驾查看器后按有效时间戳顺序回放连续扫帧；仅 1 帧或空列表时标明无连续扫帧序列。
+
+Quick rules: shows frame count and opens the driving viewer to replay sweeps in valid timestamp order; single-frame or empty lists explicitly state no continuous sweep sequence.
+
+
+按帧保留各自时间戳与传感器坐标，不把相邻帧强行合并为单一静态点云。
+
+Preserves per-frame timestamps and sensor coordinates without collapsing distinct sweeps into one frame.
+
+**关联需求 / Related requirements**
+
+- VWR-BEV-SWEEP · 自动驾驶 3D 连续扫帧播放、历史轨迹尾迹与时间轴步进 / Driving 3D Continuous Sweep Playback, Trajectory Trails & Timeline Stepping [触发目标 / Opens]：在智驾查看器按时间顺序回放或步进连续点云扫帧。 / Replay or step consecutive point-cloud sweeps in timestamp order.
+
+### BRW-FTYPE-LIST-OTHER-FILE · 通用附件列表字段列（list<other_file>） / Generic File List Column (list<other_file>)
+
+指标与展示 / Metric
+
+
+承载同条样本附带的多个二进制或领域文件集合，保持原始顺序与单条样本归属。
+
+Holds an ordered collection of generic domain or binary files attached to one sample.
+
+
+速查规则：表格展示附件总数与首项名称，进入详情逐项核对文件可读性与存储连接；区分缺失、空数组和单项失效。
+
+Quick rules: displays attachment count and lead filename in the table and inspects per-file readability and storage connection in Detail; separates missing, empty array and broken items.
+
+
+不暴露内部 FileRef 定位键，按样本行统计命中数。
+
+Hides internal FileRef locator keys and counts matches strictly by sample row.
+
+**关联需求 / Related requirements**
+
+- BRW-INFO-04 · 在详情侧栏「来源与血缘」核对原件连接、文件版本与撤权降级 / Inspect Asset Lineage, Storage Connections & Per-File Revocation in Viewer Sidebar [口径联动 / Related behavior]：在详情「来源与血缘」查看各附件存储连接与状态。 / Review per-attachment storage connections and status in Source & Lineage.
+
+### BRW-FTYPE-CLASSIFICATION · 单标签分类标注列（classification） / Single-Label Classification Column (classification)
+
+指标与展示 / Metric
+
+
+承载人工核准真值或模型预测的单标签分类结果（含 label 及可选 0–1 confidence），支持分歧高亮与评估切片。
+
+Holds human ground-truth or model-predicted single-label classification ({label, confidence?}) supporting disagreement highlights and evaluation slices.
+
+
+速查规则：以单枚语义彩色胶囊显示类别名（预测层附置信度小数，去除冗余 ×1），与同行真值冲突时标「≠ 参考」；空值标「未标注」，绝不悬停弹出原始 JSON。
+
+Quick rules: displays one semantic pill with label (plus confidence on prediction layers, never ×1) and highlights mismatches against row truth as ≠ Ref; empty shows Unlabeled with zero raw JSON hover.
+
+
+表头微图按类别频次分布统计，点击表头筛选器可按类别或置信度过滤。
+
+Header micro-chart plots class distribution and supports filtering by label or confidence.
+
+**关联需求 / Related requirements**
+
+- BRW-OBJECTS-01 · 表格标注列按类型人类可读摘要（严禁原生 JSON 悬停） / Typed Human-Readable Annotation Summaries in Browse Table (Zero Raw JSON Hover) [口径联动 / Related behavior]：遵循类型化标注摘要规范，禁止悬停原始 JSON。 / Follows typed annotation summary rules with zero raw JSON hover.
+
+### BRW-FTYPE-CLASSIFICATIONS · 多标签分类标注列（classifications） / Multi-Label Classifications Column (classifications)
+
+指标与展示 / Metric
+
+
+承载同一目标或样本的多个并列分类标签（如多属性审核、多意图或多个画面标签），保留各自置信度与来源。
+
+Holds multiple concurrent classification labels for a sample or target (multi-attribute moderation, multi-intent or scene tags) with per-label scores and provenance.
+
+
+速查规则：按标签胶囊紧凑列示（超出折叠显示 +N），清晰区分「已标注 0 个标签（空数组）」与「未标注（缺失）」；表头微图按标签频次统计。
+
+Quick rules: renders compact label pills with +N overflow, separating an explicit empty annotation array from Unlabeled (missing); header micro-chart tracks label frequencies.
+
+
+不把多标签拆成多行样本，且预测层绝不自动覆写人工参考层。
+
+Never splits multi-label rows into multiple samples, and predictions never overwrite reference layers.
+
+**关联需求 / Related requirements**
+
+- BRW-OBJECTS-01 · 表格标注列按类型人类可读摘要（严禁原生 JSON 悬停） / Typed Human-Readable Annotation Summaries in Browse Table (Zero Raw JSON Hover) [口径联动 / Related behavior]：多标签标注列在表格与详情中保留各自来源与置信度。 / Multi-label columns retain provenance and confidence in table and detail views.
+
+### BRW-FTYPE-DETECTIONS · 2D 目标检测框标注列（detections） / 2D Bounding Box Detections Column (detections)
+
+指标与展示 / Metric
+
+
+承载绑定到指定图像（target_field）的 2D 边界框集合（类别、归一化 xywh 坐标及可选置信度）。
+
+Holds 2D bounding boxes (label, normalized xywh, optional confidence) bound to a specific image target_field.
+
+
+速查规则：表格按「N 框 · 类别摘要」可读呈现（无原始 JSON 悬停）；画廊与详情中真值用实线、预测用虚线，仅叠加在 target_field 匹配的图像上；空数组计「0 框」，缺失标「未标注」。
+
+Quick rules: table summarizes as N boxes + classes with zero raw JSON hover; gallery and detail draw solid truth vs dashed predictions strictly on matching target_field images; empty array shows 0 boxes while missing shows Unlabeled.
+
+
+子集含 detections 字段且处于草稿态时，批量栏额外开放「外发精标」入口。
+
+When a draft subset includes a detections column, the batch bar exposes the Send for labeling action.
+
+**关联需求 / Related requirements**
+
+- BRW-OVERLAY-02 · 选择参考或预测图层 / Select reference or prediction layers [口径联动 / Related behavior]：按 target_field 严格匹配绘制真值实线与预测虚线框。 / Renders solid truth and dashed prediction boxes strictly on matching target_field views.
+
+### BRW-FTYPE-SEGMENTATION · 2D 语义 / 实例分割标注列（segmentation） / 2D Segmentation Column (segmentation)
+
+指标与展示 / Metric
+
+
+承载绑定到目标图像的像素掩码或多边形轮廓集合，用于实例分割与区域精细标注核验。
+
+Holds pixel masks or polygon contours bound to a target image for instance and semantic segmentation verification.
+
+
+速查规则：表格按「N 掩码 · 类别摘要」展示，画廊与详情中按半透明填充加轮廓线叠加到匹配图像（真值实线轮廓、预测虚线轮廓），并受置信度阈值滑块控制。
+
+Quick rules: table summarizes as N masks + classes; gallery and detail overlay translucent fills and outlines (solid truth, dashed prediction) on the matched target image with confidence filtering.
+
+
+严格区分合法空掩码集合与缺层未跑，绝不跨视角投射到其他相机图像。
+
+Distinguishes an empty segmentation collection from an absent layer and never projects masks onto a different camera.
+
+**关联需求 / Related requirements**
+
+- VWR-LAYERS-02 · 按标注字段切换叠加图层 / Toggle an annotation field’s overlay [口径联动 / Related behavior]：在画布图层菜单控制分割掩码显隐及与检测框的同屏叠加。 / Toggle segmentation visibility and co-layering with boxes in the canvas layer menu.
+
+### BRW-FTYPE-SEGMENTS · 语音分段转写标注列（segments） / Audio Transcript Segments Column (segments)
+
+指标与展示 / Metric
+
+
+承载绑定到音频的时间分段与转写台词（start_sec / end_sec / speaker / text / confidence），服务 ASR 与说话人分离评估。
+
+Holds timed audio transcript segments (start_sec, end_sec, speaker, text, confidence) targeting an audio recording for ASR and diarization review.
+
+
+速查规则：单元格顶部显示「N 段 · K 说话人 · 时长」并附 2 行可读台词摘录（零 ×1、零原始 JSON 悬停）；表头微图统计段数与说话人数；点开样本在音频工作台同步波形核对。
+
+Quick rules: cell header shows N segs · K speakers · duration plus a 2-line readable excerpt (zero ×1, zero raw JSON hover); header charts segment counts; Detail syncs segments against the waveform.
+
+
+时间戳统一使用浮点秒且区间左闭右开，说话人与声道号分开记录。
+
+Timestamps use floating-point seconds with half-open intervals [start, end), keeping speaker labels independent from channel numbers.
+
+**关联需求 / Related requirements**
+
+- VWR-AUDIO-01 · 多声道音频声学工作台（双轨高 DPI 波形、区间循环与逐字 Diff） / Multi-Channel Audio Acoustic Workbench (High-DPI Waveforms, Loop & Char Diff) [触发目标 / Opens]：进入音频工作台同步波形、说话人轨道与逐段转写对照。 / Open the Audio workbench to inspect synchronized waveforms, speaker lanes and transcripts.
+
+### BRW-FTYPE-TEMPORAL-DETECTIONS · 视频时间片段标注列（temporal_detections） / Video Temporal Detections Column (temporal_detections)
+
+指标与展示 / Metric
+
+
+承载绑定到视频的动作、事件或阶段时间区间（label、start_sec、end_sec 与可选置信度），用于时序动作定位与抓拍核查。
+
+Holds temporal action, event or phase intervals (label, start_sec, end_sec, optional confidence) targeting a video stream.
+
+
+速查规则：单元格以「N 片段 · 类别摘要」呈现，点击进入视频/轨迹查看器时间轴高亮全部区间，点击任意片段直接跳至起点秒数回放；空数组显示 0 片段，缺失标未标注。
+
+Quick rules: table shows N intervals + labels; Detail plots intervals along the video timeline where clicking any bar seeks to its start second; distinguishes 0 intervals from Unlabeled.
+
+
+区间须满足 start_sec < end_sec 且落于视频有效时长内；视频不可播放时仍保留片段列表只读核对。
+
+Requires start_sec < end_sec within clip duration; retains read-only interval listing even if video playback fails.
+
+**关联需求 / Related requirements**
+
+- VWR-VTRK-OVERLAY · 视频时间片段与跨帧轨迹叠加及逐帧定位 / Video Temporal Segments & Track Overlay / Frame Seek [触发目标 / Opens]：在视频跟踪查看器按时间片段条快速跳转定位。 / Jump directly to temporal detection bars in the Video Tracking viewer.
+
+### BRW-FTYPE-VIDEO-TRACKS · 视频跨帧目标跟踪列（video_tracks） / Video Multi-Frame Tracks Column (video_tracks)
+
+指标与展示 / Metric
+
+
+承载跨多帧持续追踪的目标轨迹（track_id、label 与按时间/帧索引的轨迹框序列），用于排查 ID 跳变与遮挡漏跟。
+
+Holds multi-frame tracked object trajectories (track_id, label and timestamp/frame-indexed box sequences) for auditing ID switches and occlusion drops.
+
+
+速查规则：单元格按「N 轨迹 · 类别摘要」呈现（绝不叫「N 处标注」或弹 JSON）；进入详情自动路由至视频跟踪查看器，按当前帧时间戳实时叠加轨迹 ID 框并支持点轨迹跳帧。
+
+Quick rules: table summarizes as N tracks + labels (never generic annotations or raw JSON); Detail launches the Video Tracking viewer overlaying live track IDs by timestamp with click-to-seek frames.
+
+
+支持真值轨迹实线与预测轨迹虚线独立开关，变帧率素材按真实时间戳而非固定帧号匹配。
+
+Supports independent solid GT vs dashed prediction track toggles and timestamp-based frame matching for variable-rate video.
+
+**关联需求 / Related requirements**
+
+- VWR-VIDEO-TRACK-STAGE · 原生视频时间片段与跨帧跟踪双轨查看器 / Native Video Temporal & Cross-Frame Tracking Viewer [触发目标 / Opens]：打开视频跨帧目标跟踪与时间片段专用查看器。 / Open the dedicated Video Tracking & Temporal Detections viewer.
+
+### BRW-FTYPE-PREFERENCE-RANKING · 多候选偏好排序标注列（preference_ranking） / Preference Ranking Column (preference_ranking)
+
+指标与展示 / Metric
+
+
+记录人工或 LLM 裁判对同一提示词下多个候选回复的胜负、平局或排序结论及评判理由，用于 DPO / RLHF 数据筛选。
+
+Records human or LLM-judge winner, tie or ranking verdicts plus rationale across candidate responses for DPO/RLHF curation.
+
+
+速查规则：单元格展示胜出方/平局/排序摘要与裁判一致状态（零原始 JSON 悬停）；点开样本自动路由至偏好排序查看器，草稿态下具备管理权时可就地改判。
+
+Quick rules: table shows winner/tie/ranking summary and judge agreement (zero raw JSON hover); Detail routes to the Preference Ranking viewer with draft inline re-adjudication for managers.
+
+
+预测裁判层与人工参考层分离保存，就地改判写回草稿修订层并保留记录，绝不改写已发布快照。
+
+Keeps judge predictions separate from human truth; inline edits write to the active draft revision without altering published releases.
+
+**关联需求 / Related requirements**
+
+- VWR-PREF-STAGE · 多候选偏好排序全幅对比工作台 / Multi-candidate preference ranking full-bleed comparison stage [触发目标 / Opens]：打开多候选对比与偏好排序复核查看器。 / Open the multi-candidate comparison and preference ranking viewer.
+
+### BRW-FTYPE-DETECTIONS-3D · 3D 目标检测框标注列（detections_3d） / 3D Object Detections Column (detections_3d)
+
+指标与展示 / Metric
+
+
+承载点云坐标系下的三维有向包围盒（中心 xyz、长宽高 lwh、偏航角 yaw、类别与可选 track_id/速度），用于自动驾驶三维感知评审。
+
+Holds oriented 3D bounding boxes in LiDAR space (center xyz, size lwh, yaw, label, optional track_id/velocity) for 3D perception review.
+
+
+速查规则：表格按「N 个 3D 框 · 类别摘要」展示，点开样本在 3D BEV 点云与 6 路环视图像间联动投影高亮；真值与预测图层可按类别独立过滤。
+
+Quick rules: table summarizes as N 3D boxes + classes; Detail highlights selected boxes synchronously in 3D BEV and projected 6-camera views with per-class filtering.
+
+
+2D 相机投影严格依赖同条样本标定参数（calibration）；缺标定时仅在 3D 点云空间绘制，不伪造相机框。
+
+2D camera projections strictly require the row’s calibration matrices; without calibration, boxes render only in 3D space.
+
+**关联需求 / Related requirements**
+
+- VWR-BEV-STAGE · 自动驾驶 3D 点云 / BEV 与多路环视双向联动工作台 / Autonomous Driving 3D Point Cloud / BEV & Multi-Camera Sync Workbench [触发目标 / Opens]：在 6 路环视与 3D BEV 查看器联动核对 3D 检测框。 / Inspect 3D bounding boxes synchronously in 6-cam surround and 3D BEV.
+
+### BRW-ANALYZE-QUALITY · 质量检测菜单项 / Quality Check Menu Item
+
+入口动作 / Entry action
+
+
+数据策展人需要直接从浏览页对当前可写草稿发起坏图、文本异常、PII 或分布异常扫描，结果作为派生列回写并支持下钻复核。
+
+Curators need to launch corrupt-media, text-anomaly, PII or distribution quality scans directly from Browse on the active writable draft, writing derived columns back for triage.
+
+
+速查规则：位于工具栏「质量与去重」下拉菜单首项；前置条件：仅可写草稿且具备数据集管理权限可用，已发布版本或只读成员置灰禁用并展示原因；点击以内嵌面板打开质量检测，保留当前浏览范围。
+
+Quick rules: first item in the Quality & Dedup menu; enabled only on writable drafts for dataset managers (disabled with reason on published versions or for read-only members); opens embedded Quality Check preserving current scope.
+
+
+退出内嵌面板返回数据浏览时保持原有子集、划分与搜索条件；不会自动修改原始样本字段。
+
+Returning to Browse preserves subset, split and query state and never mutates source fields automatically.
+
+**关联需求 / Related requirements**
+
+- BRW-ANALYZE-01 · 从数据浏览发起内嵌「质量检测与重复检测」面板 / Launch Embedded Quality Scan & Duplicate Detection from Browse [口径联动 / Related behavior]：隶属于数据浏览「质量与去重」统一分析入口。 / Part of the unified Browse Quality & Dedup entry menu.
+
+### BRW-ANALYZE-DUP · 重复检测菜单项 / Duplicate Detection Menu Item
+
+入口动作 / Entry action
+
+
+清洗团队需要从浏览页快速排查精确重复或近似重复样本，进入重复组复核后再决定保留代表项或移出草稿。
+
+Cleaning teams launch exact or near-duplicate scans from Browse to inspect duplicate groups before selecting representatives or removing redundant draft rows.
+
+
+速查规则：位于「质量与去重」下拉菜单第二项；前置条件与权限门槛同质量检测（仅可写草稿 + 管理权可用，其余置灰提示）；点击以内嵌模式打开重复检测工作台。
+
+Quick rules: second item in the Quality & Dedup menu with the same writable-draft and manager permission gate (disabled with reason otherwise); opens embedded Duplicate Detection.
+
+
+判重运行结果以只读派生列记录分组编号与代表项，不经人工确认绝不自动删除样本。
+
+Duplicate runs store group IDs and representatives in derived columns and never delete samples without explicit human confirmation.
+
+**关联需求 / Related requirements**
+
+- BRW-ANALYZE-01 · 从数据浏览发起内嵌「质量检测与重复检测」面板 / Launch Embedded Quality Scan & Duplicate Detection from Browse [口径联动 / Related behavior]：与质量检测共用顶栏「质量与去重」菜单入口。 / Shares the top Quality & Dedup menu with Quality Check.
+
+### BRW-SEARCH-CLOSE · 关闭搜索浮层与清空检索条件 / Close Search Overlay & Clear Query
+
+入口动作 / Entry action
+
+
+用户在跨模态搜索浮层调整查询中途，需要一键清空当前输入/检索态或收起浮层回到样本列表，避免误提交未完成条件。
+
+While composing a query in the multimodal search overlay, users need quick controls to clear the current search or close the overlay without accidentally submitting incomplete criteria.
+
+
+速查规则：点击右上角「关闭」或按 Esc 收起搜索浮层且不改动已生效结果；点击「清空」立即清除当前输入框文本与已激活的跨模态/关键词检索条件，保留子集、划分与结构化字段条件。
+
+Quick rules: Close or Esc dismisses the search overlay without altering active results; Clear resets input text and active keyword/semantic search while preserving subset, split and structured field filters.
+
+
+收起态搜索条右侧同样提供快捷清空按钮，清除后结果列表自动恢复当前范围默认排序。
+
+The collapsed search bar also offers a quick clear button that restores default ordering within the active scope.
+
+**关联需求 / Related requirements**
+
+- BRW-QUERY-01 · 切换数据浏览检索方式（关键词 / 语义文本 / 以图或样本检索） / Switch Browse Search Mode (Keyword / Semantic Text / Media-Example Query) [口径联动 / Related behavior]：控制跨模态搜索浮层的展开、收起与清空态。 / Controls opening, dismissing and clearing the multimodal search overlay.
+
+### BRW-SEARCH-DIRECTION · 选择跨模态检索方向与目标字段 / Choose Cross-Modal Search Direction & Target Field
+
+筛选与视图 / Filter or view
+
+
+多模态子集同时包含文本、多路图像或视频列，检索前必须明确检索方向与被检目标字段，确保相似度打分作用于正确模态。
+
+Multimodal subsets contain text, multiple image columns or videos; selecting direction and target field ensures similarity scoring runs on the intended modality.
+
+
+速查规则：当前开放「以文搜图」「以文搜视频画面」「以文搜文」三类无预标注跨模态方向，以及外部媒体「按引用文字查找」（仅比对引用文字，不下载或提取外部原图/音频特征）；切换方向自动联动可选目标字段。
+
+Quick rules: currently supports Text-to-Image, Text-to-Video Frame, Text-to-Text, and External Reference Text Match (text-only comparison without fetching external media); changing direction updates compatible target fields automatically.
+
+
+若当前子集缺少对应模态列或可用索引，下拉仅列出受支持方向并提示先构建或载入索引；暂不提供音频跨模态检索。
+
+Unsupported modalities are omitted and missing indexes prompt index creation/loading; audio cross-modal search is not enabled in this release.
+
+**关联需求 / Related requirements**
+
+- BRW-QUERY-01 · 切换数据浏览检索方式（关键词 / 语义文本 / 以图或样本检索） / Switch Browse Search Mode (Keyword / Semantic Text / Media-Example Query) [口径联动 / Related behavior]：限定无预标注跨模态检索的真实支持方向与目标列。 / Restricts cross-modal search to supported directions and compatible target columns.
+
+### BRW-SEARCH-INDEX · 检索索引切换、构建与本地索引载入 / Search Index Selection, Build & Local Load
+
+入口动作 / Entry action
+
+
+无预标注图文或文本语义检索依赖对应字段与版本的特征索引，用户需在同一浮层切换已有索引、触发建索引或载入离线图文索引文件。
+
+Zero-prelabel image/video/text search requires a compatible index for the scope; users need to switch indexes, trigger builds or load local index JSON directly in the search overlay.
+
+
+速查规则：可从当前范围兼容索引下拉切换，或点击「新建索引 / 构建向量索引 / 构建像素颜色索引 / 下载建索引脚本 / 载入图文索引」补齐检索能力；载入格式非法时保持原索引并报错。
+
+Quick rules: switch among scope-compatible indexes or use New Index, Build Vector Index, Build Pixel Color Index, Download Script or Load Image-Text Index; invalid uploads report an error without corrupting existing indexes.
+
+
+索引严格按数据集版本、子集与目标字段匹配，跨版本或跨机位索引不会静默混用。
+
+Indexes bind strictly to version, subset and target field and are never silently mixed across versions or cameras.
+
+**关联需求 / Related requirements**
+
+- BRW-QUERY-02 · 展开放大搜索浮层录入检索词或粘贴参考素材 / Open Expanded Search Popover to Enter Query or Paste Reference Media [口径联动 / Related behavior]：为跨模态查询提供范围一致的有效索引依据。 / Supplies scope-aligned indexes required for cross-modal retrieval.
+
+### BRW-SEARCH-SORT · 语义检索排序方式与恢复按相似度排序 / Search Result Order & Restore Similarity Sort
+
+筛选与视图 / Filter or view
+
+
+执行语义或相似检索后，用户可能先按相似度从高到低复核，再临时切某业务列排序，随后需要一键切回相似度排序。
+
+After running semantic or similarity search, users may sort temporarily by a metadata column and then restore similarity ranking in one click.
+
+
+速查规则：搜索参数区可切换「最相似优先（降序）」或「最不相似优先（升序）」；若在表格列头触发自定义排序，命中计数条右侧立即显示「按相似度排序」快捷按钮，点击清除列排序并恢复相似度序。
+
+Quick rules: choose Most Similar (desc) or Least Similar (asc) in search settings; when a table column sort overrides it, the summary bar exposes Sort by Similarity to clear custom sort and restore relevance order.
+
+
+调整排序仅重排当前命中列表，不改变命中总数或已勾选样本集合。
+
+Changing result order re-sorts active hits without changing match count or selection.
+
+**关联需求 / Related requirements**
+
+- BRW-ORDER-01 · 在筛选浮层指定样本排序 / Choose sample order from the filter menu [口径联动 / Related behavior]：与常规字段排序协同，并支持从列排序一键切回相似度序。 / Coordinates with table column sorting and restores similarity order in one click.
+
+### BRW-SEARCH-EXAMPLES · 检索快捷示例词与参考样本胶囊 / Quick Search Examples & Reference Sample Chips
+
+入口动作 / Entry action
+
+
+首次探索陌生数据集时，快捷示例词与已选参考样本胶囊可帮助用户一键填入合法查询或核对多参考样本列表。
+
+When exploring a dataset, quick example chips and reference sample chips let users populate valid queries or inspect active reference rows immediately.
+
+
+速查规则：点击示例词胶囊立即填入当前搜索框（支持继续编辑后再提交）；在「找相似」模式下展示参考样本编号胶囊，支持核对参与相似计算的源样本。
+
+Quick rules: clicking an example chip populates the search box for immediate review or submission; in Find Similar mode, reference chips display the exact source sample IDs driving neighbor scoring.
+
+
+示例词仅基于当前子集真实模态提供，不伪造不存在的字段或结果。
+
+Example chips reflect the active subset’s real modality without fabricating fields or results.
+
+**关联需求 / Related requirements**
+
+- BRW-QUERY-02 · 展开放大搜索浮层录入检索词或粘贴参考素材 / Open Expanded Search Popover to Enter Query or Paste Reference Media [口径联动 / Related behavior]：辅助快速填充检索输入并核对参考样本来源。 / Assists query entry and verifies reference sample identity.
+
+### BRW-HARDCASE-CONTROLS · 预测难例筛选栏内参数与处置操作 / Prediction Hard-Case Filter Controls & Actions
+
+筛选与视图 / Filter or view
+
+
+打开「预测难例」后，策展人需要在低置信度与多模型分歧两种模式间切换、限定预测层/置信度门槛、排除已有参考真值，并将命中难例直接加入待复核集合、外发精标或发起预标注。
+
+With Prediction Hard Cases active, curators switch between Low Confidence and Model Disagreement, pick layers or threshold, exclude already-labeled rows, and route hits to a review set, labeling export or pre-labeling.
+
+
+速查规则：① 低置信模式支持选定单个预测层（或全部预测层）与 0–1 置信度滑块；② 多模型分歧模式自动校验 Layer A 与 Layer B 同属同一 target_field 才可比对；③「排除已有真值」勾选只过滤已存在参考标注的样本；④ 栏右侧「加入待复核集合 / 外发精标 / 发起预标注」仅作用于当前命中难例。
+
+Quick rules: (1) Low Confidence lets users pick one prediction layer (or All layers) plus a 0–1 threshold; (2) Model Disagreement enforces matching target_field between Layer A and Layer B; (3) Exclude labeled filters out rows with existing reference annotations; (4) right-side actions act only on matched hard cases.
+
+
+非草稿或无管理权时，「发起预标注」入口自动隐藏或禁用；筛选参数变更立即刷新命中条数，不修改原数据。
+
+Pre-labeling entry is hidden or disabled without draft manager rights; tuning filter controls updates hit counts live without mutating data.
+
+**关联需求 / Related requirements**
+
+- BRW-HARDCASE-01 · 按低置信度或跨模型分歧一键筛选高价值预测难例 / Filter High-Value Prediction Hard Cases by Low Confidence or Model Disagreement [口径联动 / Related behavior]：承接顶栏「预测难例」展开后的全部子参数与下游处置动作。 / Implements all inner controls and downstream actions opened by Prediction Hard Cases.
+
+### BRW-SAVED-OPS · 已保存视图打开、重命名、更新与删除 / Saved View Open, Rename, Update & Delete Actions
+
+入口动作 / Entry action
+
+
+在「管理已保存的视图」弹窗中，成员需要切换视图、修改名称、用当前浏览条件覆盖旧视图或删除废弃视图。
+
+Inside Manage Saved Views, members open saved views, rename them, overwrite an existing view with current browse filters or delete obsolete views.
+
+
+速查规则：「打开视图」立即恢复该视图保存的条件与排序；「更新当前视图」用当前浏览查询覆写该视图定义；「删除」永久移出视图条目（不可恢复）且不删除任何样本数据；「取消」关闭弹窗不保存草稿修改。
+
+Quick rules: Open applies saved filters and sort; Update overwrites the view definition with current filters; Delete permanently removes the saved view without deleting samples; Cancel closes without saving edits.
+
+
+存在未应用的字段筛选草稿时，切换视图会先提示应用或取消草稿，防止条件丢失。
+
+Switching views warns if unapplied field filter drafts exist so work is not silently lost.
+
+**关联需求 / Related requirements**
+
+- BRW-SAVED-01 · 应用已保存视图 / Apply a saved browse view [口径联动 / Related behavior]：管理已保存视图的生命周期与覆盖/删除副作用。 / Manages saved view lifecycle, overwrite and deletion behavior.
+
+### BRW-RULE-GROUPS · 字段筛选条件组取反、删组与单步撤销 / Field Filter Group Negation, Removal & Undo
+
+筛选与视图 / Filter or view
+
+
+复杂数据排查常需组合多个「且/或」条件组并对整组取反（排除符合某类特征的数据），同时在误删条件时能一键撤销。
+
+Complex triage requires combining multiple AND/OR condition groups, negating an entire group to exclude matches, and undoing accidental filter edits.
+
+
+速查规则：「排除此组」勾选后对该条件组整体取逻辑非（NOT）；「组内添加条件」在当前组追加行；「删除条件组」移除整组；「撤销上次筛选」回退至上一次已应用条件；顶部条件胶囊点击 × 移除单条条件。
+
+Quick rules: Exclude this group applies logical NOT to the group; Add condition appends a clause inside the group; Remove group deletes the group; Undo last filter reverts to the prior applied state; clicking × on a chip removes that clause.
+
+
+条件草稿修改后须点击「应用筛选」生效，未应用前会在计数条提示「条件草稿待应用」。
+
+Draft filter edits take effect only after Apply, with a pending-draft indicator shown on the result summary bar.
+
+**关联需求 / Related requirements**
+
+- BRW-RULE-01 · 展开字段筛选编辑器 / Open the field filter editor [口径联动 / Related behavior]：扩展字段筛选构建器的多组取反与撤销能力。 / Extends the field filter builder with group negation and single-step undo.
+
+### BRW-STRIP-NAV · 范围下钻提示条清除筛选与返回上游 / Drill-Down Strip Clear Filter & Return Navigation
+
+入口动作 / Entry action
+
+
+从评估、预标注运行详情、标注统计或固定名单下钻到数据浏览后，用户需随时查看下钻来源、一键清除该上下文筛选或返回上游页面，或从内嵌分析面板返回数据列表。
+
+After drilling into Browse from Evaluation, Pre-label Runs, Annotation Analytics or a fixed roster, users need clear controls to remove the drill filter or return upstream, or exit embedded analysis panels.
+
+
+速查规则：点击「退出名单 / 清除这些条件 / 清除标注统计筛选 / 移除此条件」仅清除对应上下文条件并恢复当前子集列表；点击「返回运行详情 / 返回统计 / 返回标注结果分析 / 返回数据浏览列表」保留上下文跳转回来源页。
+
+Quick rules: Exit list / Clear filters / Remove filter clears only that drill-down constraint within the current subset; Return buttons navigate back to the originating run, analytics or browse list preserving context.
+
+
+退出固定名单或清除下钻条件不会删除已保存的视图或上游评估报告。
+
+Exiting a roster or clearing drill filters never deletes saved views or upstream evaluation reports.
+
+**关联需求 / Related requirements**
+
+- BRW-LIST-01 · 当前命中数据量 / Matching sample count [口径联动 / Related behavior]：清除下钻上下文后命中数立即按剩余范围重算。 / Clearing a drill context immediately recomputes the matching row count.
+
+### BRW-MOMENT-BAR · 多模态片段策展条与片段失效告警 / Multimodal Moment Curation Bar & Stale Moment Alert
+
+核心业务流 / Workflow
+
+
+在视频、音频或文档按时间片段/块策展时，策展人需要决定相邻片段是否合并、逐段跳转详情核对、固化片段名单或直接按片段导出，并在片段因筛选变化失效时收到阻断提示。
+
+When curating video, audio or document moments/chunks, curators toggle span merging, jump to each moment in Detail, freeze a moment roster or export slices, and receive alerts if active filters invalidate selected moments.
+
+
+速查规则：提供合并相邻片段开关、单段跳转详情（自动携带 field_id 与 segment/chunk/frame 定位）、固化片段名单与按片段导出；若部分片段已变更或落出当前筛选范围，顶部出现红色告警条并阻断导出直到清除筛选或重选。
+
+Quick rules: provides span-merge toggle, jump-to-detail carrying field_id and segment/chunk/frame focus, freeze moment list and slice export; displays an alert banner and blocks export if moments fall outside active filters.
+
+
+片段导出按去重父样本编号与片段边界双重校验，确保不交付越界或失效片段。
+
+Slice exports validate both deduplicated parent item IDs and moment bounds so stale spans are never exported.
+
+**关联需求 / Related requirements**
+
+- BRW-LIST-01 · 当前命中数据量 / Matching sample count [口径联动 / Related behavior]：片段总数同步体现在命中计数条的「· N 段/块」提示中。 / Active moment count is also reflected as "· N moments" on the result summary bar.
+
+### BRW-COLUMN-SEARCH · 列管理面板按列名搜索 / Search Columns in Column Settings
+
+筛选与视图 / Filter or view
+
+
+宽表数据集常包含数十个原始列、标注列与派生列，列管理面板提供实时关键词过滤，方便快速定位目标列开关。
+
+Wide datasets often contain dozens of original, annotation and derived columns; instant search inside Column Settings lets users locate and toggle target columns quickly.
+
+
+速查规则：输入字段原始名或业务展示名实时过滤三大分组（「原始列 / 标注列 / 派生运行列」）下的列清单，仅影响面板展示列表，不改列显隐状态；清空输入恢复全部分组。
+
+Quick rules: filters columns across all three groups (Original, Annotation, Derived Run) by raw or display name without altering column visibility; clearing restores all groups.
+
+
+搜索结果为空时提示无匹配列名，不隐藏「全显 / 恢复核心列」快捷按钮。
+
+Shows an empty-match note when nothing matches while keeping Show All and Restore Core Columns accessible.
+
+**关联需求 / Related requirements**
+
+- BRW-DISPLAY-01 · 在表格视图配置显示列与原始/派生列显隐 / Configure Visible Columns and Source vs. Derived Column Toggles in Table View [口径联动 / Related behavior]：位于表格「显示列」浮层顶部的列名搜索输入框。 / Located at the top of the Table Column Settings popover.
+
+### BRW-GALLERY-META · 画廊卡片角标、悬浮元数据与相似度徽标 / Gallery Card Badges, Hover Metadata & Similarity Score
+
+指标与展示 / Metric
+
+
+画廊巡检时，卡片需在不遮挡主体画面的前提下呈现子集元数据胶囊、图集计数（1/N）、按标注类型区分的对象计数、相似度分数以及悬停文件名与分辨率。
+
+During gallery scanning, cards surface subset/metadata chips, album counts (1/N), typed annotation counts, similarity scores and hover filename/resolution without cluttering the preview.
+
+
+速查规则：① 标注角标按 9 类标注真实类型显示单位（如「N 框 / N 掩码 / N 片段 / N 轨迹 / N 3D 框」），告别笼统「N 处标注」；② list<image> 显示 1/N；③ 语义检索态显示相似度分数；④ 悬停展示原文件名与有效宽高，缺失字段不伪造尺寸。
+
+Quick rules: (1) annotation badges use typed units (boxes, masks, intervals, tracks, 3D boxes) instead of generic annotations; (2) list<image> shows 1/N; (3) semantic search displays similarity score; (4) hover reveals filename and valid dimensions without fabricating missing sizes.
+
+
+角标数字随当前视角与置信度阈值滑块实时重算，点击卡片主体进入详情不因角标阻断。
+
+Badge counts recompute live with active camera view and confidence cutoff without blocking card click-through.
+
+**关联需求 / Related requirements**
+
+- BRW-GALLERY-01 · 配置画廊卡片布局、尺寸与参考/预测标注叠加层 / Configure Gallery Card Layout, Size & Annotation Overlay Layers [口径联动 / Related behavior]：画廊预览设置与叠层阈值直接驱动卡片角标刷新。 / Gallery display settings and overlay thresholds drive card badge counts live.
+
+### BRW-UNDO-01 · 撤销上次批量修改 / Undo Last Batch Change
+
+入口动作 / Entry action
+
+
+管理员执行批量移动子集或改划分后若发现误操作，需要能在数据尚未被其他操作修改前一键回滚到上一次草稿修订。
+
+If a manager mistakenly moves samples across subsets or splits, they need one-click rollback to the prior draft revision before subsequent edits occur.
+
+
+速查规则：仅在当前为可写草稿且存在最近一次批量变更快照（batchUndo）时出现；点击前校验草稿版本号与修订号是否一致，一致则回滚行成员与子集分配并递增修订号；若期间数据已变更则拒绝撤销并提示原因。
+
+Quick rules: shown only on writable drafts with a recent batch snapshot (batchUndo); verifies version and revision match before restoring rows/subsets and bumping revision; rejects undo with a notice if data has changed since.
+
+
+撤销操作只支持单步回滚，成功撤销后清空 batchUndo 记录，不影响已发布版本快照。
+
+Supports single-step rollback only, clears batchUndo once applied, and never touches published snapshots.
+
+**关联需求 / Related requirements**
+
+- BRW-MOVE-01 · 将已勾选草稿样本批量移动至同子集其他划分或兼容子集 / Move Selected Draft Samples to Another Split or Compatible Subset [口径联动 / Related behavior]：批量移动子集或划分后生成单步撤销快照。 / Created immediately after a draft batch move or split change.
+
+### BRW-TAG-01 · 批量打标签 / Batch Tag Selected Draft Samples
+
+入口动作 / Entry action
+
+
+数据策展人在草稿中筛选并勾选一批样本后，需要快速追加业务复核标签以便后续检索或筛选追踪。
+
+After selecting a batch of draft samples, curators need to append a review tag in bulk for downstream filtering and tracking.
+
+
+速查规则：位于勾选后的批量操作条；权限门槛与其他写操作一致——仅可写草稿且具备数据集管理权限可用，只读成员或已发布版本置灰禁用并提示原因；确认输入非空标签后批量写入选中行的标签集合并递增草稿修订号。
+
+Quick rules: located in the batch selection toolbar with the same write gate as Move and Delete (writable draft + dataset manager required; disabled with reason otherwise); appends a non-empty tag across selected rows and increments draft revision.
+
+
+重复标签自动去重，取消或输入空白不触发写入；不影响已发布版本中的历史记录。
+
+Deduplicates repeated tags, ignores blank or canceled input, and never modifies published snapshots.
+
+**关联需求 / Related requirements**
+
+- BRW-MOVE-01 · 将已勾选草稿样本批量移动至同子集其他划分或兼容子集 / Move Selected Draft Samples to Another Split or Compatible Subset [口径联动 / Related behavior]：与批量移动共用草稿写权校验与修订号乐观并发检查。 / Shares draft write permission checks and revision concurrency guards with Batch Move.
+
+### BRW-LABEL-SEND · 批量外发精标（标注任务交付） / Send Selected Samples for Labeling Export
+
+入口动作 / Entry action
+
+
+当草稿子集包含 2D 检测框标注列且复核人挑出一批难例或待精标样本时，需一键带入选定名单进入精标导出流程。
+
+When a draft subset includes a detections column and reviewers select hard cases for human refinement, they need a direct shortcut into labeling export.
+
+
+速查规则：前置条件：当前为可写草稿、当前子集 Schema 含 detections 类型字段且至少勾选 1 条样本；点击携带 labelIntent 与勾选样本快照跳转至导出页预选标注交付包，不直接修改草稿数据。
+
+Quick rules: appears when on a writable draft whose subset schema includes a detections column and at least 1 row is selected; navigates to Export pre-configured with labelIntent and the selected row snapshot without mutating the draft.
+
+
+若勾选包含多划分或筛选条件，导出页仍以显式勾选样本 ID 名单为准并再次校验权限。
+
+Export binds strictly to the explicit selected sample IDs and re-validates access before package generation.
+
+**关联需求 / Related requirements**
+
+- BRW-EXP-01 · 从数据浏览按勾选、命中或下钻名单发起受控导出 / Launch Controlled Export from Browse Selection, Filtered Hits, or Drill-Down Roster [触发目标 / Opens]：复用受控导出流程并预置外发精标意图。 / Opens the controlled Export workflow pre-selected for external labeling handoff.
+
+### BRW-MOVE-CREATE · 移动弹窗内新建子集 / 划分及跳转目标 / Create Target Subset/Split & Navigate in Move Modal
+
+入口动作 / Entry action
+
+
+批量移动草稿样本时，若目标子集或自定义划分尚不存在，管理员需能在弹窗内直接新建目标并在移动完成后一键查看目标范围。
+
+When moving draft samples, managers need to create a missing target subset or split inline inside the Move modal and optionally jump straight to the destination scope afterward.
+
+
+速查规则：「新建子集」基于当前子集兼容 Schema 创建新子集（名称非空且不重名）；「新建划分」在目标子集新增划分名；移动成功后可点「查看目标数据」切换至目标范围或点「返回结果」留在本页；「取消」关闭弹窗不改动数据。
+
+Quick rules: New Subset clones a compatible schema under a unique non-empty name; New Split adds a split in the destination subset; after success, View Target switches scope while Back keeps current view; Cancel discards without writes.
+
+
+新建子集与移动提交受同一草稿写权与修订号门禁保护，已发布版本不可操作。
+
+Inline creation and move submission enforce the same draft write permission and revision guard.
+
+**关联需求 / Related requirements**
+
+- BRW-MOVE-01 · 将已勾选草稿样本批量移动至同子集其他划分或兼容子集 / Move Selected Draft Samples to Another Split or Compatible Subset [口径联动 / Related behavior]：扩展批量移动弹窗的现场建目标与结果跳转交互。 / Extends the Batch Move modal with inline destination creation and post-move navigation.
+
+### VWR-JSON-RAW · 查看与复制原始 JSON 载荷 / Toggle & Copy Raw JSON Payload
+
+入口动作 / Entry action
+
+
+虽然表格与查看器默认呈现人类可读摘要，但算法与研发排查坐标精度、时间戳或扩展字段时，仍需在详情页按需展开并一键复制完整原始 JSON。
+
+While tables and viewers default to human-readable summaries, engineers debugging coordinate precision, timestamps or custom keys need on-demand raw JSON inspection and one-click copy in Detail.
+
+
+速查规则：默认折叠以保持界面清爽；点击「原始 JSON」原地展开格式化只读代码块，点击「复制 JSON」复制完整底层 JSON（不受折叠截断影响）并给出已复制反馈；纯只读查看，不修改样本。
+
+Quick rules: starts collapsed to keep review clean; clicking Raw JSON toggles a formatted read-only code block, and Copy JSON copies the complete underlying payload regardless of folding with visual feedback; strictly read-only.
+
+
+若字段缺失或为空数组，展开区如实展示空值结构，绝不省略或补写伪造字段。
+
+Missing or empty structures display verbatim without omitting keys or synthesizing placeholder values.
+
+**关联需求 / Related requirements**
+
+- BRW-INFO-01 · 查看样本字段信息 / Inspect sample field information [口径联动 / Related behavior]：与样本属性及标注面板配合提供按需底层结构核对。 / Pairs with Sample Info and Annotation panels for on-demand raw inspection.
+
+### VWR-BOX-TOOL · 2D 检测 / 分割画布工具栏与重叠选框 / 2D Detection / Segmentation Canvas Toolbar & Overlap Picker
+
+入口动作 / Entry action
+
+
+复核密集目标图像（如百框街景或重叠掩码）时，复核人需要快速适应画布、精简标签防遮挡、切换叠层，并在点击重叠区域时精准选中被遮盖的对象。
+
+When reviewing dense scenes or overlapping masks, reviewers need Fit-to-Canvas, compact labels, layer toggles and an overlap candidate picker to select occluded objects accurately.
+
+
+速查规则：①「适应画布」重置缩放与平移使整图居中适配；②「标签/精简」切换框上文字详略（仅显示类别或完整类别+置信度）；③「叠加层」展开该图像绑定图层开关；④ 点击多个重叠框交点时弹出候选对象列表供精准高亮并联动右侧检查器。
+
+Quick rules: (1) Fit Canvas resets zoom/pan to frame the full image; (2) Labels/Compact toggles verbose vs minimal box labels; (3) Overlays opens layers bound to this image; (4) clicking overlapping boxes opens a candidate picker synced with the sidebar inspector.
+
+
+所有操作为纯前端查看状态，不改动原始标注坐标或类别；图像与所有 2D 检测框/分割掩码共享同一缩放平移矩阵。
+
+All controls are read-only viewing state; image, 2D boxes and segmentation masks share one zoom/pan transform matrix.
+
+**关联需求 / Related requirements**
+
+- VWR-LAYERS-01 · 在样本查看器画布工具栏打开当前素材的标注叠加控制面板 / Open Annotation Overlay Controls for the Active Media Pane [口径联动 / Related behavior]：画布叠加层开关与右侧标注图层侧栏保持双向同步。 / Canvas overlay controls stay synced with the sidebar annotation layer inspector.
+
+### VWR-OBJ-FILTER · 侧栏对象检查器筛选与检索 / Sidebar Object Inspector Filter & Search
+
+筛选与视图 / Filter or view
+
+
+单张图片或帧包含数十至上百个对象时，复核人需要在侧栏紧凑模式下展开筛选器，按类别、来源层或关键词快速定位目标对象。
+
+When a single image or frame holds dozens or hundreds of objects, reviewers expand the compact inspector filter to locate targets by class, source layer or keyword.
+
+
+速查规则：点击「筛选」展开/收起侧栏搜索与过滤条；支持按类别名、对象 ID 或来源筛选列表，仅收窄侧栏展示行，不删除画布对象；点击命中对象行即在画布高亮该框。
+
+Quick rules: Filter toggles the compact inspector search bar; filters the sidebar list by class, object ID or layer without removing canvas objects; clicking a row highlights that box on canvas.
+
+
+清空筛选条件立即恢复当前样本的全部可见图层对象。
+
+Clearing the filter immediately restores all visible-layer objects on the sample.
+
+**关联需求 / Related requirements**
+
+- VWR-LAYERS-07 · 详情侧栏按对象行高亮定位标注 / Highlight or seek to an annotation object from inspector [口径联动 / Related behavior]：过滤后点击任意对象行同步高亮画布目标。 / Clicking any filtered object row highlights its target on canvas.
+
+### VWR-VTRK-PLAY · 视频跟踪播放器播控与逐帧步进 / Video Tracking Player Playback & Frame Stepping
+
+入口动作 / Entry action
+
+
+排查跨帧目标跟踪 ID 跳变或漏检瞬间时，复核人需要播放/暂停、调速、拖动进度条并按单帧前后微调。
+
+To inspect track ID switches or missed frames, reviewers need play/pause, playback rate control, timeline scrubbing and single-frame stepping.
+
+
+速查规则：提供播放/暂停（Space）、上一帧 / 下一帧（← / →，按 1/fps 秒步进；缺 fps 元数据时兜底默认帧步进）、倍速切换与时间进度条；切条请使用全局安全快捷键 K / J 避免与帧步进冲突。
+
+Quick rules: offers Play/Pause (Space), Prev/Next Frame (←/→ stepping by 1/fps seconds with safe fallback when fps is absent), speed selector and scrubber; use global K/J shortcuts to switch samples without colliding with frame stepping.
+
+
+若视频流加载失败，播控自动禁用但右侧时间片段与轨迹明细仍保留只读核对。
+
+If video playback fails, transport controls disable while temporal segments and track tables remain readable.
+
+**关联需求 / Related requirements**
+
+- VWR-VIDEO-TRACK-STAGE · 原生视频时间片段与跨帧跟踪双轨查看器 / Native Video Temporal & Cross-Frame Tracking Viewer [口径联动 / Related behavior]：驱动视频跟踪查看器的主时钟与帧叠加同步。 / Drives the main clock and live frame overlays in the Video Tracking viewer.
+
+### VWR-VTRK-OVERLAY · 视频时间片段与跨帧轨迹叠加及逐帧定位 / Video Temporal Segments & Track Overlay / Frame Seek
+
+筛选与视图 / Filter or view
+
+
+核对视频动作片段（temporal_detections）与跨帧目标轨迹（video_tracks）时，复核人需独立开关真值/预测层、点击片段条或轨迹逐帧行精准跳帧，并在通用查看器视频窗格一键开关帧框叠加。
+
+When reviewing temporal_detections and video_tracks, reviewers toggle GT/Pred layers independently, click segment bars or track-frame rows to seek, and toggle frame box overlays in generic video panes.
+
+
+速查规则：① 真值层实线、预测层虚线，各自独立开关；② 点击时间片段条跳至该片段 start_sec，点击轨迹行或逐帧表行跳至对应时刻并高亮该 track_id，点「清除高亮」恢复全部轨迹显示；③ 通用视频窗格提供「帧框叠加」开关。
+
+Quick rules: (1) toggle solid GT vs dashed prediction tracks independently; (2) clicking a temporal bar seeks to start_sec, clicking a track or frame row seeks and isolates that track_id, and Clear Highlight restores all tracks; (3) generic video panes offer a Frame Boxes toggle.
+
+
+区间匹配采用左闭右开 [start_sec, end_sec)，严格按当前时间戳渲染，不跨视频列混叠。
+
+Uses half-open [start_sec, end_sec) interval matching by live timestamp without cross-field bleed.
+
+**关联需求 / Related requirements**
+
+- VWR-VIDEO-TRACK-STAGE · 原生视频时间片段与跨帧跟踪双轨查看器 / Native Video Temporal & Cross-Frame Tracking Viewer [口径联动 / Related behavior]：与视频播控共享同一时间戳时钟并实时刷新画布叠层。 / Shares the video playback clock and updates canvas overlays in real time.
+
+### VWR-PREF-LAYOUT · 多候选偏好排序布局切换与一致性徽标 / Preference Ranking Layout Toggle & Consistency Badges
+
+筛选与视图 / Filter or view
+
+
+对照长篇多候选回复时，复核人需在「并排对照」与「单列通读」间灵活切换，并一眼核对人工参考与 LLM 裁判是否一致以及是否存在位置偏置。
+
+When comparing long candidate responses, reviewers switch between Side-by-Side and Single-Column layouts while checking Human-vs-Judge agreement and position-swap consistency badges.
+
+
+速查规则：①「并排 / 单列」切换仅改变候选卡片排布，不改候选顺序或判定；②「参考 vs 裁判」徽标标明人工与模型结论一致或冲突；③「位置一致」徽标反映正反序双评结果是否稳定，缺双评数据时隐藏不伪造。
+
+Quick rules: (1) Side-by-Side vs Single-Column changes layout only without altering candidate order or verdicts; (2) GT vs Judge badge flags agreement or conflict; (3) Position-Consistent badge reflects swap-test stability and hides when absent.
+
+
+各候选卡片保留模型名与完整原文，可展开查看原始 JSON 结构。
+
+Each candidate card preserves model name and full text with on-demand Raw JSON inspection.
+
+**关联需求 / Related requirements**
+
+- VWR-PREF-STAGE · 多候选偏好排序全幅对比工作台 / Multi-candidate preference ranking full-bleed comparison stage [口径联动 / Related behavior]：服务多候选偏好排序查看器的版面对比与一致性核验。 / Supports layout comparison and consistency auditing inside the Preference Ranking viewer.
+
+### VWR-PREF-REVIEW · 偏好排序草稿就地改判与剔除 / Preference Ranking Draft Inline Re-Adjudication
+
+入口动作 / Entry action
+
+
+发现裁判误判、平局或双方回复均不合格时，管理员需要在当前草稿详情页直接改判胜出方、确认平局或标记为待剔除，无需导出后再回传。
+
+When a judge misranks candidates or both responses fail quality bars, managers re-adjudicate winner, confirm tie or mark the row for removal directly in the draft viewer.
+
+
+速查规则：前置条件：仅可写草稿且具备数据集管理权限可用，已发布版本或只读成员置灰禁用并提示原因；点击「改判 X 胜 / 确认平局 / 标记为待剔除」立即写回草稿偏好复核结果并递增修订号，不影响已发布快照。
+
+Quick rules: enabled only on writable drafts for dataset managers (disabled with reason on published versions or for read-only members); clicking Pick Winner, Confirm Tie or Flag Discard writes back to the active draft and increments revision without touching published snapshots.
+
+
+改判后卡片胜出徽标与「参考 vs 裁判」状态实时刷新，支持继续切换下一条样本连续复核。
+
+Winner badges and GT-vs-Judge status update immediately after saving so reviewers can proceed straight to the next item.
+
+**关联需求 / Related requirements**
+
+- VWR-PREF-STAGE · 多候选偏好排序全幅对比工作台 / Multi-candidate preference ranking full-bleed comparison stage [口径联动 / Related behavior]：在偏好排序查看器内提供受权限门禁保护的草稿写回动作。 / Provides permission-gated draft write-back actions inside the Preference Ranking viewer.
+
+### VWR-TEXT-TURNS · 多轮对话单轮复制、长内容展开与分批加载 / Conversation Turn Copy, Long Content Expand & Load More
+
+入口动作 / Entry action
+
+
+长对话常包含数十轮与大段工具返回，为避免首屏卡顿，查看器默认先展示前 12 轮并对超长轮次折叠，同时支持逐轮复制。
+
+Long conversations may span dozens of turns and verbose tool outputs; the viewer shows the first 12 turns with long-turn folding while keeping per-turn copy instant.
+
+
+速查规则：①「复制本轮」复制该轮完整原文（不受折叠截断影响）；②「展开长内容 / 收起」按需切换超长轮次全文；③「展开更多轮次」分批加载剩余对话，不改变样本状态或筛选条件。
+
+Quick rules: (1) Copy Turn copies the full underlying turn text even when collapsed; (2) Expand/Collapse toggles overflowing turn bodies; (3) Load More Turns reveals remaining turns incrementally without mutating sample state.
+
+
+所有轮次保留原始角色徽标（system/user/assistant/tool）与先后顺序；若开启 PII 脱敏展示，复制仍提示脱敏态与原文边界。
+
+Preserves original role badges and ordering across all turns while clearly respecting PII display mode boundaries.
+
+**关联需求 / Related requirements**
+
+- VWR-TEXT-FOLD · 结构化字段折叠与展开 / Collapse and expand structured fields [口径联动 / Related behavior]：落实 12 轮首屏加载与长内容按需展开策略。 / Implements the 12-turn initial load and on-demand long-content expansion policy.
+
+### VWR-TTS-REVIEW · 单句 TTS 原文/回译对照与就地人工复核 / Single-Utterance TTS Transcript Alignment & Inline Review
+
+入口动作 / Entry action
+
+
+在单句语音合成（TTS）或短语音质检子集中，审核人需要把目标原文、ASR 回译转写与当前单句音频并排试听，并就地给出通过、错译待修或脏样本剔除结论。
+
+In single-utterance TTS or short-speech QA subsets, reviewers compare target text, ASR back-transcription and audio side by side and record pass, fix-needed or discard verdicts inline.
+
+
+速查规则：当样本进入 tts_single 模式时渲染「单句原文核对」「回译转写对照」与三态人工复核按钮（「确认音频与文本一致」「标记错译待修」「标记脏样本剔除」）；写入操作仅在可写草稿且具备管理权时可用，已发布版本或只读成员置灰禁用并提示原因。
+
+Quick rules: in tts_single mode renders source text, ASR back-transcript comparison and three review buttons (Confirm Match, Flag Mistranslation, Mark Dirty Discard); write-back requires a writable draft and manager permission and disables with reason otherwise.
+
+
+复核结论写入草稿审核状态字段，绝不覆盖原始音频或参考文本，空回译时清晰提示暂无回译结果。
+
+Verdicts write to the draft review status without overwriting source audio or reference text; absent back-transcripts display an explicit empty notice.
+
+**关联需求 / Related requirements**
+
+- VWR-AUDIO-STAGE · 多轨声学波形、说话人分离时间条与转写工作台 / Multi-Track Acoustic Waveform, Speaker Diarization & Transcript Stage [口径联动 / Related behavior]：音频工作台面向单句 TTS 样本的专属核对与复核工作区。 / Dedicated single-utterance TTS verification and review pane inside the Audio workbench.
+
+### VWR-AUDIO-PLAYLINE · 转写分段单句试听、说话人筛选与差异布局切换 / Segment Quick-Listen, Speaker Filter & Diff Layout Toggle
+
+入口动作 / Entry action
+
+
+逐句核对长录音转写时，审核人既需要点击时间戳静默定位，也需要一键从该句起播试听，并按说话人过滤或在上下/并排差异视图间切换。
+
+When auditing long audio transcripts, reviewers need silent timestamp seeking alongside one-click segment play, speaker filtering and stacked vs side-by-side diff layouts.
+
+
+速查规则：① 点击行内「从该句开始试听」立即定位至 start_sec 并开始播放（区别于左侧时间戳仅定位不自动播）；② 说话人胶囊按所选说话人筛选分段并联动波形降暗非目标时段；③「上下对照 / 并排对照」切换参考与预测差异排布，纯视图态不改数据。
+
+Quick rules: (1) inline Play-from-segment button seeks to start_sec and starts playback immediately (unlike the adjacent timestamp which seeks silently); (2) speaker pills filter rows and dim non-matching waveform regions; (3) Stacked vs Side-by-Side toggles diff layout read-only.
+
+
+取消说话人筛选（选「全部」）恢复全部波形亮度与分段列表。
+
+Selecting All speakers restores full waveform brightness and all transcript segments.
+
+**关联需求 / Related requirements**
+
+- BRW-AUDIO-10 · 通过转写时间戳跳段 / Seek using a transcript timestamp [口径联动 / Related behavior]：与静默定位时间戳互补，提供单句即时起播与说话人过滤。 / Complements silent timestamp seeking with instant segment playback and speaker filtering.
+
+### VWR-AUDIO-WAVE-TOOLS · 音频播放器静音、全切分段叠加与说话人轨道悬浮卡 / Wave Player Mute, All-Segments Overlay & Speaker Lane Hovercard
+
+入口动作 / Entry action
+
+
+在多说话人波形工作台中，审核人需要快速静音、叠加全部切分段边界检查漏切/过切，并在悬停说话人轨道色块时核对时间与台词。
+
+In the multi-speaker waveform workbench, reviewers need quick mute, an all-segments boundary overlay to spot missed/split cuts, and hovercards over speaker lane blocks.
+
+
+速查规则：①「静音」开关在保留当前音量前提下切换静音态；②「显示全部切分段」在波形画布叠加全部段起止竖线与色带；③ 悬停说话人轨道显示该段起止秒、说话人及台词摘录；④ 真实双声道 PCM 才分绘 CH0/CH1 与真实 RMS 能量核，单声道绝不伪造立体声。
+
+Quick rules: (1) Mute toggles audio output while keeping volume level; (2) Show all segments draws every segment boundary across the waveform; (3) speaker lane hovercards show timestamps, speaker and text; (4) CH0/CH1 dual tracks and RMS cores render only from authentic decoded stereo/RMS PCM, never faked.
+
+
+全部为纯前端播放辅助控件，不改写音频或切分标注。
+
+All controls are read-only playback helpers and never edit source audio or segment annotations.
+
+**关联需求 / Related requirements**
+
+- VWR-AUDIO-01 · 多声道音频声学工作台（双轨高 DPI 波形、区间循环与逐字 Diff） / Multi-Channel Audio Acoustic Workbench (High-DPI Waveforms, Loop & Char Diff) [口径联动 / Related behavior]：增强波形画布的静音、全分段边界与真实 PCM 渲染透明度。 / Enhances waveform playback with mute, boundary overlays and authentic PCM transparency.
+
+### VWR-DOC-CONTROLS · 文档 / PDF 页码切换、块高亮、引用跳转与原件下载 / Document Page Tabs, Block Highlight, Citation Jump & Download
+
+入口动作 / Entry action
+
+
+审阅多页 PDF 解析与 RAG 切片时，复核人需按缩略图切页、取消块高亮、一键复制抽取表格/公式/切片、点击 Gold QA 引用跨页跳转并在具备原件权限时下载原件。
+
+When auditing multi-page PDF parses and RAG chunks, reviewers switch pages via thumbnails, clear highlights, copy tables/formulas/chunks, jump via Gold QA citations and download originals when permitted.
+
+
+速查规则：① 左侧页码缩略图切页（快捷键 ← / → 翻页，切样本用 K / J）；② 点击解析块、Chunk 卡片或 Gold QA 引用胶囊双向高亮对应原页框并在跨页时自动跳页，点「取消高亮」清除选中；③ 表格/公式/切片右上角提供一键复制；④ 仅当原件可读且授权允许时展示「下载原件」，无原件时保持只读解析视图。
+
+Quick rules: (1) page thumbnails switch pages (←/→ step pages, K/J switch samples); (2) clicking blocks, chunk cards or Gold QA citations highlights linked page boxes and jumps across pages, cleared by Clear Highlight; (3) mini-copy buttons copy tables/formulas/chunks; (4) Download Original appears only when the asset is readable and permitted.
+
+
+解析视图绝不篡改原始 PDF 页序；缺失 OCR 块时如实展示纯页图或空解析提示。
+
+Never alters source PDF page ordering; pages without OCR blocks honestly render plain pages or an empty-parse notice.
+
+**关联需求 / Related requirements**
+
+- VWR-DOC-SYNC · 复杂文档原页版面框与结构化块/RAG 切片双向联动定位 / Bidirectional Highlighting & Cross-Page Jump Between PDF Boxes and Parsed Chunks [口径联动 / Related behavior]：覆盖文档双栏查看器内所有翻页、双向高亮、复制与下载控件。 / Covers all page switching, bidirectional highlight, copy and download controls in the Document viewer.
+
+### VWR-CT-TOOLS · 医学影像工具栏（调窗/平移、卡尺、反色、缩放、层导航与 UID 复制） / Medical Viewer Toolbar (W/L Pan, Caliper, Invert, Zoom, Slice Nav & UID Copy)
+
+入口动作 / Entry action
+
+
+阅片医生或医学数据复核人需要在不改变底层影像的前提下切换拖拽调窗/平移、用卡尺测径、反色观察低密度灶、缩放复位、逐层翻片并复制合法脱敏的 SeriesInstanceUID。
+
+Clinical reviewers need drag window/level vs pan tools, diameter calipers, grayscale inversion, zoom/reset, slice stepping and safe SeriesInstanceUID copying without altering source DICOM/NIfTI data.
+
+
+速查规则：①「拖拽调窗 / 平移」互斥切换鼠标左键行为；②「直径卡尺」仅在存在物理像素间距（PixelSpacing）时换算毫米，缺间距时仅报像素或提示不可换算；③「反色 / 复位 / 缩放 - + / 上一层 下一层」控制当前视图（滚动滚轮或 ↑/↓ 切层，切样本用 K/J）；④「复制 SeriesInstanceUID」在 PHI 核验未通过（!isPhiScrubbed）时禁用。
+
+Quick rules: (1) Drag W/L and Pan toggle left-drag behavior; (2) Diameter Caliper converts to mm only when PixelSpacing exists (never fabricating mm); (3) Invert, Reset, Zoom -/+ and Prev/Next Slice adjust view only (wheel or ↑/↓ steps slices, K/J switch samples); (4) Copy SeriesInstanceUID is disabled when PHI scrubbing is unverified.
+
+
+若 PHI 核验状态为 failed，影像主画布触发阻断遮罩，工具栏与 UID 复制同步锁定以防隐私外泄。
+
+When PHI verification_status is failed, the main viewport blocks image rendering and locks toolbar and UID copy actions.
+
+**关联需求 / Related requirements**
+
+- VWR-CT-01 · 使用医学 3D 体序列查看器精阅 DICOM / NIfTI 切片与窗宽窗位 / Inspect DICOM / NIfTI Volumetric Series in Medical 3D Viewer [口径联动 / Related behavior]：与医学影像安全准入与窗宽窗位体系协同工作。 / Works alongside medical viewer access gates and window/level controls.
+
+### VWR-EMB-TOOLS · 具身智能轨迹诊断工具（ΔAction 残差带、通道重置、异常循环与降级视图） / Embodied Trace Tools (ΔAction Residual, Channel Reset, Anomaly Loop & Fallback)
+
+入口动作 / Entry action
+
+
+机器人算法工程师排查抓取失败轨迹时，需要叠加目标动作与实际关节的 ΔAction 残差带、一键恢复全部通道、循环回放异常窗口、按阶段/异常事件跳转，并在缺少时序数据时明确降级。
+
+Robotics engineers debugging failed grasps toggle ΔAction residual bands (commanded vs observed), reset channel filters, loop anomaly intervals, jump to phase/anomaly events and inspect a clear fallback when timeSeries is absent.
+
+
+速查规则：①「ΔAction 残差带」在轨迹图叠加动作指令与实际状态的误差包络；②「全部通道」一键恢复隐藏的关节曲线；③「异常循环」优先按事件显式 [start_sec, end_sec] 循环，仅点事件缺区间时兜底事件时刻 ±0.85s；④「-1s / -1f / +1f / +1s」按共享秒时钟与 1/fps 步进；⑤ 缺 timeSeries 时显示只读视频降级视图，绝不伪造关节曲线。
+
+Quick rules: (1) ΔAction residual band overlays commanded-vs-observed deltas; (2) All Channels restores hidden joint curves; (3) Loop Event loops explicit [start_sec, end_sec] intervals and falls back to ±0.85s only for point events; (4) -1s/-1f/+1f/+1s step by shared clock and 1/fps; (5) missing timeSeries renders an honest fallback without fabricated curves.
+
+
+按 ? 按钮切换快捷键帮助；全局切样本请使用 K / J。
+
+Use the ? button to toggle shortcut help and K/J to switch episodes safely.
+
+**关联需求 / Related requirements**
+
+- VWR-CLOCK-01 · 同步播放或暂停当前样本 / Play or pause a sample in sync [口径联动 / Related behavior]：基于具身共享秒级时钟提供残差诊断、异常循环与降级兜底。 / Builds residual diagnostics, anomaly looping and missing-trace fallback on the shared embodied clock.
+
+### VWR-BEV-TOOLS · 自动驾驶 6 路环视与 3D BEV 交互工具（FOV、类别过滤、缩放与重试） / Driving 6-Cam & 3D BEV Tools (FOV, Class Filter, Zoom & Camera Retry)
+
+入口动作 / Entry action
+
+
+审阅自动驾驶多传感器场景时，复核人需在 6 路环视中点击相机头联动 FOV 视锥、按目标类别过滤 3D 框、局部缩放点云、在放大态通过缩略图条快速换机位，并在单路相机加载失败时点击重试。
+
+When inspecting autonomous driving scenes, reviewers click camera headers to link FOV frustums, filter 3D boxes by class, zoom the BEV canvas, switch cameras via the expanded thumb strip and retry failed camera images.
+
+
+速查规则：① 相机标题点击高亮对应 FOV 视锥；②「FOV」开关控制视锥扇区显隐；③ 类别过滤胶囊同时作用于 3D 点云框与 2D 相机投影框；④ 悬浮「- / + / 复位」控制 BEV 缩放，? 切换快捷键说明；⑤ 单路相机加载失败显示「重试」按钮，仅重载该路图像不刷新整条样本。
+
+Quick rules: (1) clicking a camera header highlights its FOV frustum; (2) FOV toggle shows/hides frustum wedges; (3) class filter pills filter both 3D BEV boxes and 2D camera projections; (4) floating -/+/Reset zoom BEV and ? toggles help; (5) per-camera Retry reloads only that failed image.
+
+
+放大单路相机后底部缩略图条保留全部 6 路快捷切换并保持右侧 BEV 选中态同步。
+
+Expanded single-camera view keeps a 6-camera thumb strip synced with the right-hand BEV selection.
+
+**关联需求 / Related requirements**
+
+- VWR-BEV-LAYERS · 切换 3D 点云视角（BEV 俯视 / 3D 透视）、着色模式与图层显隐 / Toggle 3D Point-Cloud View (BEV / Perspective), Color Mode & Layer Filters [口径联动 / Related behavior]：与 3D 点云 4 档视角预设和 3 档着色模式配合使用。 / Complements the 4 point-cloud camera presets and 3 color modes.
+
+### PRE-LLM-RUBRIC-01 · LLM 1–5 分 Rubric 评分维度与裁判提示词 / 1–5 Scale LLM Rubric Dimensions & Judge Prompt
+
+表单配置 / Form field
+
+
+质量负责人需要对文本、多轮对话或图文生成结果做语义打分，而不是仅做字符格式核验。选择质量打分范式后，在此配置评分维度、通过阈值、低分难例线与裁判提示词，按所选大模型执行 1–5 分语义打分。
+
+Quality leads need semantic grading of text, dialogue, or multimodal outputs rather than deterministic string checks. Under the LLM scoring paradigm, configure scoring dimensions, pass/low cutoffs, and the judge prompt to run 1–5 scale rubric evaluation with the selected model.
+
+
+【操作速查】执行协议为 llm-rubric/v1，必须先选择已启用的兼容大模型；至少保留 1 个评分维度，达标阈值 Pass 与低分线 Low 均须在 1.0–5.0 之间且满足 Pass >= Low；裁判提示词不能为空。结果写回独立评分派生列（1.0–5.0，失败为 null 不记零），仅草稿版本且具备运行权限的成员可提交。
+
+Quick ref: Uses llm-rubric/v1 and requires an enabled compatible LLM. Keep at least one rubric dimension; Pass and Low cutoffs must lie in 1.0–5.0 with Pass >= Low; judge prompt must be non-empty. Outputs write to a derived score column (1.0–5.0; failed items stay null, never zero) and require draft version + run permission.
+
+
+修改评分维度、阈值或提示词后，已有试跑结果自动失效并提示重新试跑 1–3 条小样；提交作业后完整快照写入本次运行记录，后续改动不影响历史运行。
+
+Editing dimensions, cutoffs, or prompt invalidates any prior 1–3 sample trial and prompts a fresh preview. Submitted jobs freeze the exact rubric configuration in the run receipt without affecting historical runs.
+
+**关联需求 / Related requirements**
+
+- PRE-RUBRIC-01 · 文本格式规则检查（无需调用大模型） / Deterministic Text Format Check (No LLM Required) [口径联动 / Related behavior]：与无需调用大模型的确定性文本格式检查区分。 / Distinct from deterministic no-LLM text format checking.
+- PRE-TRIAL-01 · 预标注提交前 1–3 条小样试跑预览 / Pre-Submit 1–3 Sample Trial Preview [触发目标 / Opens]：修改 Rubric 参数后需先执行 1–3 条试跑核验。 / Run a 1–3 item trial after modifying rubric parameters.
+
+### PRE-FUSE-01 · BYOK API 调用次数预估与熔断上限 / BYOK API Request Estimate & Call-Cap Fuse
+
+表单配置 / Form field
+
+
+使用外部商业模型批量预标注时，团队需要提前看到预计请求量并设定硬上限，避免高倍率任务（如偏好正反序互换或开放词表逐词调用）在无人值守时触发超额账单。
+
+When pre-labeling with external BYOK APIs, teams need upfront request volume estimates and a hard call cap to prevent runaway billing on high-multiplier jobs such as swap-order judging or multi-label open-vocab detection.
+
+
+【操作速查】默认熔断上限 = max(1000, 目标样本数 × 2)；开启正反序互换核验按 2× 计次，开放词表按每个目标词独立计次。支持手动修改正整数上限；当预计 API 请求总次超过上限时熔断标红并阻断提交，需缩小样本范围、关闭高倍选项或显式调高上限后方可入队。
+
+Quick ref: Default cap = max(1000, target samples × 2). Swap-order verification multiplies calls by 2×; open-vocab prompts multiply by label count. Users may enter a positive integer cap; when estimated requests exceed the cap, submission is blocked with a red fuse alert until scope is narrowed or the cap is raised.
+
+
+熔断上限随作业配置写入运行回执（max_api_calls）；平台仅按 BYOK 外部密钥执行调用保护，不收取或预扣任何平台点数。
+
+The configured cap is recorded in the run receipt (max_api_calls). It protects external BYOK API usage only and involves zero platform credit reservations.
+
+**关联需求 / Related requirements**
+
+- PRE-SUBMIT-01 · 提交批量预标注作业 / Submit Batch Pre-Labeling Job [口径联动 / Related behavior]：预计调用次超限时阻断批量作业提交。 / Blocks batch submission when estimated calls exceed the fuse cap.
+
+### PRE-SCOPE-01 · 预标注样本范围切换与切回子集全量 / Pre-label Scope Selection & Reset to Full Subset
+
+表单配置 / Form field
+
+
+从数据浏览勾选样本或携带预设名单进入批量预标注时，操作者可先核对锁定条数，必要时一键放弃勾选名单并切回当前子集全量样本执行预标注。
+
+When entering batch pre-labeling with selected samples or a preset roster from Browse, operators verify the locked item count and can reset to the entire active subset with one click.
+
+
+【操作速查】范围选择器切换子集或划分时实时更新目标样本条数；当携带勾选名单时显示「已选范围 · N 条」及「切回当前子集全部」按钮，点击清空本次预标注勾选集合并切回子集全部未删除样本（同步失效旧试跑结果），不修改数据集已有标注。
+
+Quick ref: Changing subset or split updates the target item count immediately. When launched with checked items, Selected · N items and Use Full Subset appear; clicking clears the active selection roster, switches to all live subset rows, invalidates prior trial output, and mutates no existing labels.
+
+**关联需求 / Related requirements**
+
+- PRE-WORKBENCH-01 · 批量预标注统一工作台 / Unified Batch Pre-labeling Workspace [口径联动 / Related behavior]：位于单页批量预标注工作台顶部范围栏。 / Located in the top scope bar of the batch pre-labeling workbench.
+
+### PRE-COMPLY-01 · 合规阻断引导跳转（模型连接与分享策略） / Compliance Gate Jump Links (Model & Share Policy)
+
+入口动作 / Entry action
+
+
+当所选外部模型未完成连接配置，或当前数据集受「严格数据不出域」策略约束禁止调用公网模型时，工作台顶部弹出阻断横幅并提供直达修复入口。
+
+When the selected external model lacks verified credentials or the dataset strict no-egress policy blocks public cloud models, an inline compliance banner offers direct links to resolve the blocker.
+
+
+【操作速查】「前往模型连接配置」跳至模型广场已配置服务页签（编辑凭据仅管理员可用）；「前往分享策略」打开当前数据集分享与出域策略设置（仅数据集管理员可修改）。跳转前不会提交任何预标注作业。
+
+Quick ref: Model Connections navigates to Model Hub configured endpoints (credential editing requires admin role); Share Policy opens dataset egress/share settings (dataset manager required). Navigating away submits no pre-labeling job.
+
+**关联需求 / Related requirements**
+
+- PRE-MODEL-01 · 选择预标注模型、能力元数据声明与轻量确定性 Adapter / Choose Pre-label Model, Capability Metadata Declarations & Deterministic Adapter [口径联动 / Related behavior]：模型连通或合规未通过时触发本阻断横幅。 / Triggered when model readiness or egress policy blocks execution.
+- SET-EGRESS-01 · 私有化严格数据不出域总开关 / Private Deployment Strict Data No-Egress Switch [权限约束 / Access policy]：受空间与数据集数据不出域开关约束。 / Governed by workspace and dataset strict no-egress policy.
+
+### PRE-DOMAIN-CFG-01 · 领域专有模型与 VLM 输出参数配置 / Domain Model & VLM Output Parameters
+
+表单配置 / Form field
+
+
+视觉检测、OCR、语音转写以及多模态 VLM 开放理解各自需要不同的输出列名与推理参数。步骤 02 依据所选模型范式动态呈现对应的结果写回列名、置信度门限、语种或提示词配置。
+
+Vision detection, OCR, ASR, and multimodal VLM tasks each require distinct output columns and inference parameters. Step 02 dynamically renders the output field name, confidence cutoff, language, or prompt controls for the active paradigm.
+
+
+【操作速查】写回结果列名须为非空合法标识符且不得覆盖只读原始列；最小 OCR 置信度范围 0–1（默认 0.5）；文本语种支持自动检测或指定语种代码；VLM 提示词非空时随输入图/文本一并下发。所有参数仅对当前草稿运行生效。
+
+Quick ref: Output column name must be a non-empty valid identifier and cannot overwrite read-only source columns. Minimum OCR confidence ranges 0–1 (default 0.5); language supports auto-detect or explicit code; VLM prompt is sent per item when non-empty. Changes apply to this draft run only.
+
+**关联需求 / Related requirements**
+
+- PRE-MODEL-01 · 选择预标注模型、能力元数据声明与轻量确定性 Adapter / Choose Pre-label Model, Capability Metadata Declarations & Deterministic Adapter [上游数据 / Data source]：所选模型的范式决定本步骤展示的参数集合。 / The selected model paradigm determines which fields appear here.
+- PRE-SUBMIT-01 · 提交批量预标注作业 / Submit Batch Pre-Labeling Job [触发目标 / Opens]：参数校验通过后用于试跑与批量作业提交。 / Validated parameters feed both trial preview and batch submission.
+
+### PRE-PII-SWITCH-01 · 外部模型送审 PII 脱敏列切换 / Outbound PII Redacted Column Switch
+
+表单配置 / Form field
+
+
+数据集包含已识别敏感信息并生成脱敏衍生列时，送往外部商业模型前应一键改用脱敏列，防止手机号、身份证或邮箱等明文隐私出域。
+
+When a dataset contains detected PII and has generated a redacted derived column, operators can switch outbound payloads to the redacted column with one click so raw personal data never leaves the workspace.
+
+
+【操作速查】仅当当前版本存在生效的 *_redacted 派生列时显示切换按钮；开启后本次试跑与批量推理自动读取 *_redacted 列作为模型输入，再次点击「恢复原列」切回原始输入列。切换状态写入运行回执以供合规审计。
+
+Quick ref: Visible when an active *_redacted derived column exists on the current version. Toggling ON routes both trial and batch inputs from *_redacted instead of raw text; clicking Use Raw restores the source column. The choice is recorded in the run receipt for audit.
+
+**关联需求 / Related requirements**
+
+- PRE-LLM-PROMPT-01 · LLM 提示词配置与外部送审 PII 脱敏切换 / LLM Prompt & Outbound PII Redaction Switch [口径联动 / Related behavior]：与外部大模型送审提示词和 PII 合规策略联动。 / Works together with outbound LLM prompt and PII compliance controls.
+
+### PRE-CLIPS-EXP-01 · 导出预标注时间片段清单（JSON） / Export Pre-label Clip Manifest (JSON)
+
+入口动作 / Entry action
+
+
+对音视频完成时间片段切分预标注后，算法或剪辑下游往往需要标准 JSON 清单，以便批量拉取起止时间区间与关联样本 ID。
+
+After running temporal clip segmentation pre-labeling on audio or video, downstream pipelines need a structured JSON manifest mapping sample IDs to valid clip start/end ranges.
+
+
+【操作速查】仅在片段类任务存在至少一条有效切分结果，且当前账号具备当前草稿运行管理权限时显示。点击即时生成并下载 `<任务ID>-clips.json`，只包含 state=valid 的片段记录，不修改数据集内容。
+
+Quick ref: Shown only for clip-segmentation runs with at least one valid clip result when the user has run/manage permission on the draft. Downloads `<runId>-clips.json` containing valid clips only; makes no dataset mutations.
+
+**关联需求 / Related requirements**
+
+- PRE-DETAIL-01 · 查看单次预标注运行详情与结果抽查 / Inspect Batch Pre-Labeling Run Details & Results [口径联动 / Related behavior]：归属单次预标注任务的结果导出操作。 / Belongs to single pre-labeling run result exports.
+
+### RUN-PRE-BANNER-01 · 刚提交预标注作业快捷引导条 / Post-Submit Pre-label Quick Actions Banner
+
+入口动作 / Entry action
+
+
+提交批量预标注后回到运行列表，操作者希望一步直达刚创建任务的详情页，或在确认产出后立即用该预测列发起模型评估。
+
+Right after submitting a batch pre-labeling job and returning to the runs list, operators need one-click shortcuts to inspect the new run or launch an evaluation against its prediction column.
+
+
+【操作速查】仅在本次会话刚提交新任务后展示。「查看结果详情」直接打开该次运行详情视图；「用此结果新建模型评估」跳转到模型评估并自动预填本次运行预测来源与范围；「收起」仅隐藏当前引导条，不影响后台作业执行。
+
+Quick ref: Appears immediately after submitting a new run in the current session. Inspect Results opens the run detail view; New Evaluation routes to Model Evaluation prefilled with this run scope and prediction source; Dismiss hides the banner without affecting execution.
+
+**关联需求 / Related requirements**
+
+- PRE-DETAIL-01 · 查看单次预标注运行详情与结果抽查 / Inspect Batch Pre-Labeling Run Details & Results [触发目标 / Opens]：点击查看结果详情进入单次运行详情页。 / Inspect Results opens the run detail page.
+- OVW-TAB-04 · 切换至当前数据集的「模型评估」运行台 / Switch to Dataset Model Evaluation Tab [触发目标 / Opens]：点击新建评估进入模型评估并预填预测来源。 / New Evaluation opens Model Evaluation with prefilled source.
+
+### RUN-PRE-FILTER-01 · 按任务类型与运行状态筛选预标注记录 / Filter Pre-label Runs by Task Type & Status
+
+筛选与视图 / Filter or view
+
+
+同一数据集累积多轮检测、转写与质量评分运行后，需要按任务类型和状态快速定位失败任务或特定模态运行。
+
+When a dataset accumulates detection, transcription, and quality scoring runs, operators filter by task type and run status to isolate failed jobs or a specific modality.
+
+
+【操作速查】任务类型下拉、运行状态下拉与关键词搜索三条件按交集（AND）实时过滤本地历史列表；无命中结果时显示空态提示及「清除筛选」按钮，点击一次性恢复全部类型、全部状态与空关键词。
+
+Quick ref: Task type, status, and keyword search combine with logical AND in real time. When zero rows match, an empty state with Reset Filters restores all types, all statuses, and an empty query in one click.
+
+**关联需求 / Related requirements**
+
+- RUN-PRE-01 · 查找预标注运行 / Find a pre-labeling run [口径联动 / Related behavior]：与预标注记录关键词搜索框联合过滤列表。 / Combines with the pre-labeling history search box.
+
+### RUN-PRE-SUMMARY-01 · 预标注进度与多模态产出摘要 / Pre-label Progress & Multimodal Output Summary
+
+指标与展示 / Metric
+
+
+在历史列表中，需要一眼看清每次作业已处理多少样本、是否存在失败项，以及不同任务类型产出了多少标注对象或平均分。
+
+In the pre-labeling runs table, teams need an at-a-glance summary of processed volume, failure count, and modality-specific outputs such as boxes, transcript segments, or average rubric score.
+
+
+【操作速查】展示「已处理 / 总样本数」进度及按任务类型归一化的产出摘要（检测显示目标框总数、转写显示分段数、评分显示均分与低分数、失败项红标提示）；尚无产出时显示「等待执行」或「—」。与相邻的「状态 / 创建时间」列口径独立。
+
+Quick ref: Displays processed/total volume plus modality-specific output summary (box count for detection, segment count for ASR, mean/low score for scoring, plus red failure count). Shows Pending or — before outputs exist, separate from the Status / Created column.
+
+**关联需求 / Related requirements**
+
+- RUN-PRE-05 · 预标注状态及已处理规模 / Pre-label status and processed volume [口径联动 / Related behavior]：相邻列展示标准状态徽章与创建时间。 / Adjacent column displays status badge and creation timestamp.
+
+### PRE-DETAIL-NAV-01 · 预标注详情顶栏与结果浏览跳转 / Pre-label Run Detail Header & Browse Jump
+
+入口动作 / Entry action
+
+
+查看单次预标注运行详情时，操作者需要核对本次作业固定的 6 项核心元数据，并在列表返回、数据浏览抽查与完整分布分析之间快速跳转。
+
+Inside a pre-labeling run detail view, operators verify the six frozen metadata capsules and jump smoothly between the runs list, sample-level Browse inspection, and full distribution analytics.
+
+
+【操作速查】「返回预标注列表」回到当前数据集预标注历史；「在数据浏览中查看结果」携带本次运行的范围与结果筛选打开数据浏览；「完整分布 ↗」打开该次运行的标注统计分析页。顶栏 6 项元数据胶囊（范围、模型、范式、输出列、创建时间、耗时）均读取本次作业冻结快照，缺值显示「—」。
+
+Quick ref: Back to Runs returns to dataset pre-labeling history; View in Browse opens Browse scoped to this run; Full stats opens annotation distribution analytics. All six header metadata capsules read the frozen run snapshot and display — when absent.
+
+**关联需求 / Related requirements**
+
+- PRE-DETAIL-01 · 查看单次预标注运行详情与结果抽查 / Inspect Batch Pre-Labeling Run Details & Results [口径联动 / Related behavior]：归属单次预标注运行详情页的顶部导航与摘要区。 / Header navigation and summary strip of the run detail view.
+
+### PRE-DETAIL-MAP-01 · 类别映射配置快照与失败明细表 / Class Mapping Snapshot & Failure Diagnostics Table
+
+指标与展示 / Metric
+
+
+复盘漏标或错标时，需先确认本次运行到底把模型标签映射到了哪些本体类别，并逐条查看失败样本的错误码与可重试标记。
+
+When auditing missed or mislabeled outputs, reviewers inspect the exact class-mapping snapshot used by the run alongside per-item failure diagnostics and retryability flags.
+
+
+【操作速查】「运行概览与失败诊断」展示类别映射只读快照（上游模型类 -> 目标本体类，无映射时不显示）及失败明细表（样本 ID、失败阶段、错误原因、是否瞬时可重试）；仅瞬时失败支持按原配置重试，格式或权限类非瞬时失败需调整配置后新建运行。
+
+Quick ref: Overview & Failure Diagnostics displays a read-only class mapping snapshot (upstream model class -> target ontology class) and a failures table (sample ID, stage, reason, transient retryable flag). Only transient failures are retryable in place; schema or permission errors require a new run.
+
+**关联需求 / Related requirements**
+
+- PRE-DETAIL-01 · 查看单次预标注运行详情与结果抽查 / Inspect Batch Pre-Labeling Run Details & Results [口径联动 / Related behavior]：细化运行详情页的映射快照与失败诊断明细口径。 / Details the mapping snapshot and failure diagnostics inside Run Detail.
+- RUN-PRERETRY-01 · 仅重试可恢复的瞬时失败成员 / Retry transient failed members only [触发目标 / Opens]：仅针对诊断为瞬时失败的成员发起幂等重试。 / Idempotent retry targets transient failures identified here.
+
+### DEC-STRIP-01 · 决策打分快捷筛选芯片与回执摘要 / Decision Scoring Quick Filter Chips & Receipt
+
+筛选与视图 / Filter or view
+
+
+质量评分或决策推理完成后，数据浏览页顶部会提供快捷筛选芯片，帮助审核员一键聚焦待核对、低置信度、高分或质量异常样本，并在任务详情页展示结构化评分回执。
+
+After decision or quality scoring finishes, Browse surfaces quick filter chips to isolate pending-review, low-confidence, high-score, or anomaly samples, while Task Detail renders the structured decision receipt.
+
+
+【操作速查】「待核对样本」过滤仍需人工复核的成员 ID 集合；「低置信度 / 高分样本 / 质量异常」按对应衍生字段条件追加筛选；「清除字段条件」仅清空当前决策芯片写入的字段过滤，不改动子集或版本。回执区只读展示评分模式、样本覆盖与待核对计数。
+
+Quick ref: Pending Review filters to queued item IDs; Low Conf., High Score, and Quality Anomaly apply derived-field filters; Clear removes only these field filters without changing subset or version. The receipt card displays read-only mode, coverage, and pending count.
+
+**关联需求 / Related requirements**
+
+- PRE-LLM-RUBRIC-01 · LLM 1–5 分 Rubric 评分维度与裁判提示词 / 1–5 Scale LLM Rubric Dimensions & Judge Prompt [上游数据 / Data source]：由质量评分或决策模型运行产出对应的衍生分数字段。 / Populated by derived score columns from quality or decision runs.
+
+### EVL-AP-SMALL-01 · 小目标平均精度（AP_small） / Small-Object Mean Average Precision (AP_small)
+
+指标与展示 / Metric
+
+
+远景行人、交通锥桶或微小缺陷在整图 mAP 中常被大目标掩盖，需要独立的小目标平均精度指标来衡量模型对微小实例的检出能力。
+
+Distant pedestrians, cones, or small defects are often masked by large objects in overall mAP; AP_small isolates detector precision/recall on small instances.
+
+
+【操作速查】遵循 COCO 尺度定义：仅统计原图像素面积 < 32² px²（即 < 1,024 平方像素）的真实标注目标，在 IoU 0.50:0.05:0.95 区间计算平均精度（保留 3 位小数）。当评估范围内无任何小目标真值时返回 null 并显示「—」，不得显示 0.000。
+
+Quick ref: Follows COCO scale rules: computes mean AP over IoU 0.50:0.05:0.95 strictly on ground-truth objects with original pixel area < 32² px² (< 1,024 px²), formatted to 3 decimals. Returns null and displays — (never 0.000) when zero small GT objects exist.
+
+**关联需求 / Related requirements**
+
+- EVL-AP-02 · 平均精度：交并比 0.50 至 0.95 / Mean average precision across overlap thresholds [口径联动 / Related behavior]：与全尺度 mAP@0.5:0.95 采用相同 IoU 步长，但限定小目标面积子集。 / Shares IoU thresholds with overall mAP@0.5:0.95, restricted to small-area objects.
+- EVL-SCALE-SLICE-01 · 目标尺度切片表（小/中/大目标面积分桶） / Object Scale Slice Table (Small / Medium / Large) [触发目标 / Opens]：在下方尺度切片表中可对照小/中/大目标完整指标。 / Compare Small, Medium, and Large scale rows in the scale slice table below.
+
+### EVL-LIST-FILT-01 · 评估历史搜索与类型/状态筛选 / Evaluation History Search & Type/Status Filters
+
+筛选与视图 / Filter or view
+
+
+一个数据集往往沉淀多轮检测、分类、开放生成、偏好排序和语音评估记录，评测人需要按名称、Eval ID、评估类型和状态快速筛选并勾选两条同口径报告做 A/B 对比。
+
+Datasets accumulate runs across detection, classification, open-gen, preference ranking, and ASR. Evaluators filter by keyword, task type, and status, and check two compatible runs for A/B comparison.
+
+
+【操作速查】关键词搜索匹配评估名称、Eval ID、参考真值列与预测来源列；类型下拉与状态下拉与搜索词取交集过滤。A/B 多选框最多勾选 2 条已完成报告（超选自动替换或提示）；空态区分「无匹配筛选」与「暂无评估记录」，已发布只读快照同样允许具备查看/评估权限的成员新建只读评估。
+
+Quick ref: Search matches name, Eval ID, ground-truth column, and prediction source; type and status dropdowns intersect via AND. Checkboxes pick up to two completed reports for A/B compare. Empty state distinguishes filter misses from zero runs; published read-only versions still allow creating read-only evaluations.
+
+**关联需求 / Related requirements**
+
+- EVL-AB-COMPARE-01 · 模型评估 A/B 同口径对比与胜负切片分析 / Model Evaluation A/B Comparison & Win/Loss Slice Analysis [触发目标 / Opens]：勾选两条同口径已完成评估后启用 A/B 对比入口。 / Selecting two compatible completed runs enables A/B comparison.
+- OVW-TAB-04 · 切换至当前数据集的「模型评估」运行台 / Switch to Dataset Model Evaluation Tab [口径联动 / Related behavior]：位于数据集模型评估运行台列表页顶部。 / Top filter bar of the Dataset Model Evaluation tab.
+
+### EVL-LIST-ROW-01 · 评估列表展示列、查看报告与重跑入口 / Evaluation Table Columns, Report View & Re-run
+
+入口动作 / Entry action
+
+
+评估列表每一行汇总单次冻结评估的核心身份、版本范围、主指标摘要与状态，并提供直达报告与基于原配置快速重跑的入口。
+
+Each row in the evaluation history table summarizes run identity, frozen scope, primary KPI digest, and status, with direct actions to open the frozen report or clone settings for a re-run.
+
+
+【操作速查】表格列依次为：选择框、评估名称/类型、版本与范围（含样本数）、真值/预测配对、核心指标摘要（缺值显示 —）、状态/创建时间、操作。「查看报告」打开冻结报告快照；「重跑」打开新建评估抽屉并预填原配置（名称自动追加「· 重跑」，支持修改参数后生成新 Eval ID，不覆盖原报告）。
+
+Quick ref: Columns show selector, Name/Type, Version/Scope (sample count), Truth/Prediction pair, Primary Metric digest (— if unavailable), Status/Time, and Actions. View Report opens the frozen snapshot; Re-run opens the create drawer prefilled with prior settings and appends Re-run to the name without mutating the original report.
+
+**关联需求 / Related requirements**
+
+- EVL-REPORT-01 · 查看不可变模型评估诊断报告 / Inspect Immutable Model Evaluation Report [触发目标 / Opens]：点击行名称或查看报告进入冻结评估详情页。 / Row title or View Report opens the frozen report view.
+
+### EVL-REPORT-BAR-01 · 冻结评估报告顶栏、离线快照标识与对比报告切换 / Frozen Report Header, Offline Snapshot & Report B Picker
+
+入口动作 / Entry action
+
+
+进入单次评估报告后，顶栏清晰标明该报告基于冻结快照计算，并允许直接挑选同口径候选报告 B 发起 A/B 对比，或一键复刻配置重跑。
+
+Inside an evaluation report, the top bar confirms that metrics reflect a frozen snapshot, lets evaluators pick a compatible Report B for A/B comparison, or launches a prefilled re-run.
+
+
+【操作速查】「离线快照」徽章表示评估结果基于提交时的范围与预测快照冻结，后续草稿增删改不会回写历史报告；「选择报告 B」仅列出同数据集、同评估类型的其他已完成报告，无候选时隐藏或禁用对比按钮；「重跑」以当前配置预填新建抽屉；元数据条展示版本、子集、真值列、预测列与样本数。
+
+Quick ref: Offline Snapshot confirms metrics are frozen at evaluation time and unaffected by later draft edits. Report B picker lists only completed runs on the same dataset and evaluation mode; Re-run prefills the create drawer; the metadata strip shows version, subset, truth, prediction, and sample count.
+
+**关联需求 / Related requirements**
+
+- EVL-AB-COMPARE-01 · 模型评估 A/B 同口径对比与胜负切片分析 / Model Evaluation A/B Comparison & Win/Loss Slice Analysis [触发目标 / Opens]：选定候选报告 B 后点击 A/B 对比进入同口径交集对比。 / Choosing Report B enables same-protocol A/B comparison.
+
+### EVL-DRAWER-META-01 · 评估名称与冻结样本范围配置 / Evaluation Name & Frozen Scope
+
+表单配置 / Form field
+
+
+创建评估的第一步需要命名本次评估并锁定参与评测的子集、划分或传入的固定样本名单，确保后续指标可复算、可横向对比。
+
+Step 01 of evaluation creation names the run and locks the subset, split, or inherited sample roster so metrics remain reproducible and comparable.
+
+
+【操作速查】「评估名称」必填，长度 1–80 字符（默认按任务与预测来源自动生成，手动编辑后不再被覆盖）；范围选择器切换子集与划分后实时刷新「参与评估 N 条」徽章，N=0 时阻断提交；「取消」关闭抽屉且不保存任何评估记录。
+
+Quick ref: Evaluation Name is required (1–80 chars, auto-suggested until manually edited). Changing subset or split immediately recalculates the in-scope item badge; submission blocks at 0 items. Cancel closes the drawer without persisting anything.
+
+**关联需求 / Related requirements**
+
+- EVL-RANGE-02 · 选择分析或评价样本范围 / Choose the analysis or evaluation population [口径联动 / Related behavior]：当携带特定样本批进入时可一键在批次名单与整个子集之间切换。 / Pairs with batch-vs-subset scope toggle when launched from a batch.
+
+### EVL-DRAWER-PARAM-01 · 评估参数与分数阈值配置（IoU / 置信度 / 达标线 / 切片维度） / Evaluation Thresholds & Slice Parameters
+
+表单配置 / Form field
+
+
+不同评估任务依赖各自的判定门槛与默认分组切片：检测关注 IoU 与置信度，开放生成关注分数列及达标/低分线，语音转写关注声学切片维度。
+
+Each evaluation mode relies on task-specific thresholds and default slices: IoU and confidence for detection, score column and pass/low cutoffs for open-gen, and acoustic slice dimensions for ASR.
+
+
+【操作速查】检测模式：IoU 匹配阈值须在 0.10–0.95（步长 0.05），置信度下限须在 0–1（步长 0.05），越界实时报错并禁用提交；开放生成模式：须选定有效数值分数列，达标阈值与低分难例线均在 1.0–5.0 且建议达标线 >= 低分线；ASR 模式支持按噪声/口音、场景渠道或说话人设默认切片。
+
+Quick ref: Detection requires IoU in 0.10–0.95 and confidence in 0–1 (out-of-range values show an inline error and block submit). Open-gen requires a numeric score column with Pass and Low cutoffs in 1.0–5.0. ASR picks default acoustic slice (accent_noise, scenario, or speaker).
+
+**关联需求 / Related requirements**
+
+- EVL-MODE-01 · 选择评价任务类型 / Choose the evaluation task [上游数据 / Data source]：所选评估任务类型决定展示哪组参数与校验规则。 / Selected evaluation mode controls which parameters and validations appear.
+
+### EVL-CLS-F1-01 · 多分类 Micro F1、Weighted F1 与各类别柱图下钻 / Classification Micro F1, Weighted F1 & Per-Class Bar Drill-Down
+
+指标与展示 / Metric
+
+
+类别极度不平衡时，仅看 Macro F1 或总体准确率容易产生偏差；需要同时核对 Micro F1、按支持度加权的 Weighted F1，并直接点击各类别横向柱条下钻定位混淆样本。
+
+Under class imbalance, Macro F1 or accuracy alone can mislead. Reviewers inspect Micro F1 and support-weighted Weighted F1 alongside clickable per-class F1 bars to drill straight into confused examples.
+
+
+【操作速查】单标签多分类下 Micro F1 = 总正确数 / 总可评样本数（与整体 Accuracy 数值一致）；Weighted F1 = Σ(各类别 F1 × 该类真实支持度) / 总支持度（保留 3 位小数，总支持度为 0 显示 —）。点击横向柱图任意类别行立即聚焦该类别混淆与错分样本。
+
+Quick ref: For single-label multiclass, Micro F1 = total correct / total evaluable (equals Accuracy); Weighted F1 = sum(class F1 × class support) / total support (3 decimals, — at zero support). Clicking any horizontal class bar drills into misclassified samples for that class.
+
+**关联需求 / Related requirements**
+
+- EVL-CLASS-01 · 评价类别与命中样本 / Evaluated class and supporting samples [口径联动 / Related behavior]：与逐类别精确率/召回率/F1 明细表口径一致。 / Consistent with the per-class precision, recall, and F1 table.
+
+### EVL-COV-BAR-01 · 评估样本覆盖率诊断与预测任务状态入口 / Evaluation Coverage Diagnostic & Prediction Job Link
+
+指标与展示 / Metric
+
+
+评估结果可能并非覆盖范围里全部样本（例如部分样本缺真值或预测任务部分失败），需要先核对覆盖率再解读总体分数。
+
+Evaluation metrics only reflect evaluable samples (those with both ground truth and valid predictions); reviewing coverage first prevents misinterpreting partial runs.
+
+
+【操作速查】有效覆盖率 = 同时具备参考真值与有效预测的样本数 / 冻结范围总样本数。点击「覆盖明细」展开缺真值、缺预测、预测失败三类排除计数；点击「查看预测任务状态」跳转到产生该预测列的预标注任务详情。
+
+Quick ref: Coverage = samples with both ground truth and valid prediction / total frozen scope items. Clicking Coverage Details reveals missing-truth, missing-prediction, and failed-prediction counts; View Prediction Job opens the originating pre-labeling run.
+
+**关联需求 / Related requirements**
+
+- EVL-REPORT-01 · 查看不可变模型评估诊断报告 / Inspect Immutable Model Evaluation Report [口径联动 / Related behavior]：位于评估报告顶部，用于前置校验指标分母可靠性。 / Displayed at the top of evaluation reports to validate metric denominators.
+
+### EVL-ASR-VIZ-01 · 语音转写 SDI 误差分解与声学切片对比（含单句 TTS 空态） / ASR/TTS SDI Error Composition & Acoustic Slice Comparison
+
+指标与展示 / Metric
+
+
+语音评测需要拆清错误究竟来自替换（S）、删除（D）还是插入（I），以及在不同噪声/口音切片下的 CER/WER 退化；同时要正确区分单句 TTS/ASR 与多说话人会议场景的 DER 适用性。
+
+Speech evaluation breaks errors into Substitutions (S), Deletions (D), and Insertions (I) across acoustic slices while distinguishing single-utterance TTS/ASR from multi-speaker diarization (DER).
+
+
+【操作速查】单句 TTS/ASR 优先核对字符错误率 CER = (S+D+I)/参考总字数（参考为 0 显示 —），词错误率 WER 仅对支持词边界语言展示；误差条按 S/D/I 占比堆叠（总错误为 0 且参考 > 0 呈满绿，参考为 0 显示空态）。当无说话人分段参考时长（referenceSec <= 0，如单句 TTS）时不渲染伪 100% 绿色 DER 条，明确提示「单句无说话人参考 · 不适用 DER」。
+
+Quick ref: Single-utterance TTS/ASR evaluates CER = (S+D+I)/ref_chars (— if ref=0) and WER where word boundaries apply. SDI bars stack S/D/I shares (solid green only when errors=0 and ref>0). When referenceSec <= 0 (e.g., single-utterance TTS), the DER bar is NOT shown as a misleading 100% green bar and instead displays an N/A empty state.
+
+**关联需求 / Related requirements**
+
+- EVL-CHAR-01 · 语音转写字符错误率（CER） / Speech Character Error Rate (CER) [口径联动 / Related behavior]：与字符错误率 CER 计算规则一致。 / Follows character error rate (CER) calculation rules.
+- EVL-DER-01 · 说话人分离错误率（DER）与声学切片下钻 / Diarization Error Rate (DER) & acoustic slice drill-down [口径联动 / Related behavior]：多说话人参考时长大于零时展示 DER 误差分解。 / Renders DER breakdown only when multi-speaker reference duration > 0.
+
+### EVL-SPAN-BAR-01 · 实体/片段评测堆叠分布条与难例下钻 / Entity & Span Evaluation Stacked Bar Drill-Down
+
+指标与展示 / Metric
+
+
+命名实体识别或时间片段定位评测中，每个类别的精确匹配、边界偏移、漏检与误报比例通过可交互堆叠条直观呈现，并支持点击直接定位对应错误类型样本。
+
+In NER or temporal span evaluation, interactive stacked bars break each class into exact matches, boundary shifts, misses, and false alarms, letting reviewers drill directly into each error bucket.
+
+
+【操作速查】堆叠条内每个非零分段均为键盘可达、无障碍可见的可点击按钮（严禁外层 aria-hidden 遮蔽）；点击任意分段回调筛选或下钻该类别对应错误类型样本。总计为 0 时渲染空态占位。
+
+Quick ref: Every non-zero segment is a focusable, screen-reader-accessible clickable button (never wrapped in aria-hidden). Clicking a segment filters or drills into samples of that class and error bucket. Zero totals render an empty placeholder.
+
+**关联需求 / Related requirements**
+
+- EVL-CLASS-01 · 评价类别与命中样本 / Evaluated class and supporting samples [口径联动 / Related behavior]：与各类别 F1 与支持度统计同源。 / Uses the same per-class TP/FP/FN counts as the class metrics table.
+
+### EVL-OPENGEN-FILT-01 · 开放生成切片、低分难例与双列分歧筛选（Δ ≥ 1.0） / Open-Gen Slice, Low-Score & Disagreement Filters (Δ ≥ 1.0)
+
+筛选与视图 / Filter or view
+
+
+开放生成与后训练评测中，审核员需要按业务切片对比均分，快速切出低于低分线的难例样本或双裁判分歧显著（差值 ≥ 1.0 分）的争议样本，并一键带入数据浏览复核。
+
+In open-generation and post-training evaluation, reviewers slice scores by metadata, filter to low-scoring hard cases or dual-judge disagreements (delta >= 1.0), and open the low-score set in Browse.
+
+
+【操作速查】切片下拉即时重算各分组样本数与达标率；视图切换支持「全部 / 低分难例（分数 <= 低分线）/ 双列分歧（两评分列均非空且 |scoreA - scoreB| >= 1.0）」；「在数据浏览中打开低分集」将当前低分样本 ID 集合带入数据浏览，无低分样本时禁用。
+
+Quick ref: Slice selector recalculates per-group means and pass rates. Mode buttons filter All, Low-Score (score <= lowCutoff), or Disagreements (both score columns non-null and |scoreA - scoreB| >= 1.0). Open Low-Score Set drills low-scoring IDs into Browse and disables when count is zero.
+
+**关联需求 / Related requirements**
+
+- EVL-OPENGEN-01 · 开放生成、多轮对话与图文后训练评测 / Open-Gen, dialogue, and multimodal post-training evaluation [口径联动 / Related behavior]：细化开放生成评测页内部的切片与分歧筛选交互。 / Details slice and disagreement filtering inside Open-Gen Evaluation.
+
+### EVL-SCALE-SLICE-01 · 目标尺度切片表（小/中/大目标面积分桶） / Object Scale Slice Table (Small / Medium / Large)
+
+指标与展示 / Metric
+
+
+目标检测除按天气、场景等元数据切片外，还按 COCO 目标像素面积将真值框切分为小、中、大三档，定位模型在远近尺度上的精确率与召回率短板。
+
+Alongside metadata slices, object detection buckets ground-truth boxes by COCO pixel area into Small, Medium, and Large tiers to expose scale-specific precision and recall gaps.
+
+
+【操作速查】面积分界固定为原图像素面积：小目标 < 32²（1,024 px²）、中目标 32²–96²（1,024–9,216 px²）、大目标 > 96²（> 9,216 px²）。表格列依次展示尺度桶、真值框数、TP、FP、FN、精确率、召回率与下钻操作；某尺度真值数为 0 时指标显示「—」并禁用下钻。
+
+Quick ref: Buckets split original pixel area at Small (< 32² = 1,024 px²), Medium (32²–96² = 1,024–9,216 px²), and Large (> 96² = 9,216 px²). Columns list Scale Bucket, GT Count, TP, FP, FN, Precision, Recall, and Drill-Down; zero-GT buckets display — and disable drill-down.
+
+**关联需求 / Related requirements**
+
+- EVL-AP-SMALL-01 · 小目标平均精度（AP_small） / Small-Object Mean Average Precision (AP_small) [口径联动 / Related behavior]：与小目标平均精度采用一致的 32² px² 边界。 / Shares the exact 32² px² boundary with AP_small.
+- EVL-SLICE-MODE · 检测评估切片模式切换（按元数据 vs 按目标尺度 S/M/L） / Detection evaluation slice mode (Metadata vs Target Scale S/M/L) [口径联动 / Related behavior]：与元数据切片表共用同一套匹配阈值与预测结果。 / Uses the same IoU/confidence thresholds as metadata slices.
+
+### EVL-AB-ACTIONS-01 · A/B 对比交换、退化/改善样本下钻与切片 Δ 分析 / A/B Swap, Regressed/Improved Drill-Down & Slice Delta
+
+入口动作 / Entry action
+
+
+在同口径交集 N 上完成 A/B 指标重算后，算法工程师需要快速调换基准方向、展开原始覆盖明细，并把整体或单切片的退化/改善样本直接下钻到数据浏览逐条核对。
+
+After recomputing A/B metrics on the common evaluable overlap N, engineers swap baseline direction, expand raw metric coverage, and drill regressed or improved samples into Browse.
+
+
+【操作速查】「交换 A / B」互换基准与候选报告并即时反转 Δ 正负号与退化/改善名单；「下钻退化样本 / 下钻改善样本」仅包含交集内指标严格变差（如 B < A）或变优（B > A）的样本 ID，计数为 0 时禁用；「查看指标数值与覆盖数」折叠展示 A/B 原始值与交集 N；切片表「退化 (N)」按钮下钻该切片退化样本。
+
+Quick ref: Swap A/B reverses baseline vs candidate and flips delta signs and regressed/improved rosters. Drill Regressed/Improved opens Browse on strictly worse (B < A) or better (B > A) overlap items and disables at 0. Metric Values & Coverage unfolds raw A/B counts; slice Regressed (N) drills that slice only.
+
+**关联需求 / Related requirements**
+
+- EVL-AB-COMPARE-01 · 模型评估 A/B 同口径对比与胜负切片分析 / Model Evaluation A/B Comparison & Win/Loss Slice Analysis [口径联动 / Related behavior]：细化 A/B 对比视图内部的交换、覆盖折叠与下钻动作。 / Details swap, coverage disclosure, and drill-down actions in A/B Compare.
+
+## 本体管理（54）
 
 ### SHL-NAV-02 · 进入本体管理中心 / Open Ontology Management
 
@@ -22009,7 +25294,145 @@ Stop removal if a reference was added and request a refresh without identifying 
 **关联需求 / Related requirements**
 
 
-## 模型广场（81）
+### ONT-FIND-DATASET · 按数据集筛选本体并查看全空间统计 / Filter ontologies by dataset and inspect workspace counts
+
+筛选与视图 / Filter or view
+
+
+在本体库列表页按指定数据集缩小范围，快速找出已被该数据集引用或模态兼容的本体。
+
+Narrows the Ontology library to ontologies referenced by or modality-compatible with a chosen dataset.
+
+
+下拉框默认「全工作空间」，可选当前空间内任意未删除数据集；选中后展示引用该数据集或模态兼容的本体，并在右侧状态条实时播报范围、匹配数与「引用数按全空间统计」提示；无匹配结果时显示空态与「清除筛选」按钮一键重置搜索、模态与数据集筛选。
+
+Defaults to Whole workspace or any live dataset in the workspace, showing referenced or modality-compatible ontologies. The status badge reports scope, count, and workspace-wide reference counting; empty states provide a Reset button clearing search, modality, and dataset filters.
+
+
+与关键词搜索、数据类型筛选取交集，不修改本体定义或引用关系。
+
+Intersects with search and modality filters without modifying definitions or references.
+
+**关联需求 / Related requirements**
+
+- ONT-FIND-02 · 按标注数据类型筛选本体列表 / Filter Ontologies by Annotation Data Type [口径联动 / Related behavior]：配合按数据类型下拉组合筛选 / Combine with the modality filter dropdown
+
+### ONT-BIND-INPUT · 配置预标注默认本体的输入字段与预览可用定义 / Select input field and preview definitions for default ontology binding
+
+表单配置 / Form field
+
+
+在子集「预标注默认配置」弹窗中为选定任务类型指定输入字段，并核对当前本体版本下可用定义。
+
+Selects the target input column for the chosen task type in Pre-label defaults and previews the active definitions.
+
+
+输入字段下拉仅列出当前子集中与任务模态兼容的字段（无兼容字段时提示切换任务并保留原绑定）；支持点击「管理 / 新建本体」暂存草稿跳至本体库并在返回时恢复；配置有效时下方只读展示「本任务可用定义」表；取消按钮关闭弹窗并清空临时草稿。
+
+Lists only subset fields compatible with the task modality (showing a notice while preserving existing bindings if none qualify). Manage / create ontology stashes the draft and returns here afterward; valid bindings preview the Definitions for this task table.
+
+
+保存默认配置仅预选后续新建预标注任务的版本，不影响已启动的历史任务。
+
+Saved defaults preselect versions for future pre-labeling runs without changing past runs.
+
+**关联需求 / Related requirements**
+
+- ONT-BIND-PIN · 将已发布本体版本固定为子集默认定义 / Pin Published Ontology Version to Dataset Subset [口径联动 / Related behavior]：保存固定后的默认本体版本 / Save the pinned default ontology version
+
+### ONT-USAGE-01 · 查看本体使用情况、版本信息与编辑版本说明 / Inspect ontology usage, version metadata and edit version note
+
+指标与展示 / Metric
+
+
+在本体详情页底部折叠展示本体元数据、工作空间默认绑定引用与预标注任务引用，帮助评估修改或归档影响。
+
+Shows ontology metadata, workspace default bindings, and pre-labeling task references in a collapsible section to assess change impact.
+
+
+展示本体 ID、数据类型、版本说明 KV 以及「默认配置引用」「任务引用」两张表（无引用时各显空态文案，任务名可点击跳转至对应预标注运行）；草稿且具备管理权时提供「本体版本说明」输入框（最多 1,000 字符）实时保存至草稿。
+
+Displays Ontology ID, Modality, Version note, Default configuration references, and Task references (clickable to jump to the pre-labeling run; explicit empty messages when none). Editable drafts also provide a Version note input up to 1,000 chars.
+
+
+该区域仅反映当前工作空间内可见数据集的引用，不执行字段绑定写操作。
+
+Reflects references across visible datasets in this workspace and performs no field-binding writes.
+
+**关联需求 / Related requirements**
+
+- ONT-INSPECT-01 · 查看本体的指定版本 / Inspect a specific ontology revision [口径联动 / Related behavior]：返回本体详情与版本切换 / Return to ontology details and version switcher
+
+### ONT-PRELABEL-GO · 使用当前已发布本体版本一键发起预标注 / Launch pre-labeling with this published ontology version
+
+入口动作 / Entry action
+
+
+在查看兼容的已发布本体版本时，直接携带该本体版本与任务类型跳转至当前数据集的批量预标注创建抽屉。
+
+Shortcuts from a compatible published ontology version directly into Batch Pre-labeling creation for the current dataset.
+
+
+仅同时满足三项条件时显示：当前查看的本体版本为已发布（非草稿）、本体数据类型与当前数据集兼容、当前账号具备数据集管理权；点击后按本体任务类型或模态映射打开预标注创建抽屉并自动预选该本体版本。
+
+Shown only when the viewed ontology version is published (not draft), compatible with the current dataset’s modality, and the user can manage the dataset. Opens the pre-labeling drawer preselected with this version.
+
+
+草稿本体必须先完成「检查并发布」后才能用于预标注任务。
+
+Draft ontologies must be published via Review & Publish before launching pre-labeling.
+
+**关联需求 / Related requirements**
+
+- ONT-CHECK-01 · 本体发布前检查与正式发版 / Pre-Publish Ontology Validation & Release [口径联动 / Related behavior]：先发布草稿本体再发起预标注 / Publish a draft ontology before pre-labeling
+
+### ONT-DEF-MANAGE · 管理本体草稿内的对象与分类定义（新增、排序与发布检查） / Manage ontology draft definitions (add, reorder and publish checks)
+
+表单配置 / Form field
+
+
+在本体草稿表单视图中新增对象类别或分类问题、调整同组定义顺序并核对发布前检查项。
+
+Adds object classes or classification questions, reorders items within each group, and reviews pre-publish checks in an ontology draft.
+
+
+草稿且有管理权时显示「添加对象 / 添加分类问题」按钮与每行「上移 ↑ / 下移 ↓」排序按钮（首末项分别禁用）；每行按状态展示「已归档」「必答」徽标；点击「检查并发布」后弹窗展示数据类型、对象/问题数量、校验结果与「返回编辑」取消按钮。
+
+Editable drafts show Add Object / Add Classification buttons and Up/Down reorder buttons (disabled at first/last positions). Rows display Archived and Required badges. The publish modal shows modality, counts, validation status, and Back to editing.
+
+
+已发布本体版本隐藏新增与排序按钮，仅允许只读查看定义详情。
+
+Published revisions hide add and reorder buttons and allow read-only inspection only.
+
+**关联需求 / Related requirements**
+
+- ONT-DEF-EDIT-01 · 编辑本体草稿类别、属性和分类题 / Edit Ontology Draft Classes, Attributes and Questions [口径联动 / Related behavior]：打开单条定义的编辑弹窗 / Open the editor for a single definition
+
+### ONT-OBJ-FORM · 编辑本体对象名称、显示颜色与嵌套属性问题 / Edit ontology object name, color and nested attribute questions
+
+表单配置 / Form field
+
+
+在对象定义弹窗中配置识别类别的名称、画布叠框颜色及挂在该对象下的可选属性与追问结构。
+
+Configures an object class’s name, overlay color, and nested per-object attribute or conditional follow-up questions.
+
+
+「对象名称 *」必填且最多 64 字符（同版本不可重名）；「显示颜色」采用原生取色器并回显色值；草稿态可点击「添加属性问题」挂载单选/多选/文本属性，也可随时点击「移除」删除属性问题或选项下的「移除问题」删除后续追问；只读发布版全部置灰不可编辑。
+
+Object name * is required (1–64 unique chars); Display color uses a color picker with hex readout. Drafts support Add attribute question, Remove attribute, and Remove follow-up question; published versions disable all inputs.
+
+
+保存前会执行草稿校验，不合法时在弹窗底部内联报错而不丢失已填内容。
+
+Validates draft constraints before saving and displays inline errors without discarding edits.
+
+**关联需求 / Related requirements**
+
+- ONT-SAVE-01 · 保存本体草稿变更 / Save Ontology Draft Changes [口径联动 / Related behavior]：保存对象定义至当前本体草稿 / Save the object definition to the draft
+
+## 模型广场（86）
 
 ### SHL-NAV-03 · 进入模型广场 / Open Model Hub
 
@@ -22180,7 +25603,7 @@ Workspace Owners and members with workspace security access can open Model servi
 
 **关联需求 / Related requirements**
 
-- INT-NAV-02 · 查看与管理模型服务连接列表 / Browse & Manage Model Service Connections [触发目标 / Opens]：目标页签只列模型连接，避免误把数据源连接当作推理端点。 / The destination lists model connections so data sources are not mistaken for inference endpoints.
+- INT-NAV-02 · 模型服务连接管理（统一收口至模型广场） / Model Service Connections (Unified in Model Hub) [触发目标 / Opens]：目标页签只列模型连接，避免误把数据源连接当作推理端点。 / The destination lists model connections so data sources are not mistaken for inference endpoints.
 
 ### MOD-TASK-01 · 按标准任务类型筛选模型 / Filter Models by Standard Task
 
@@ -22710,9 +26133,9 @@ Before launching a batch pre-labeling job, an ML engineer or labeling lead runs 
 
 **交互与业务规则 / Interaction & Business Rules**
 
-试用页按任务接收图片、录音、文本或文本对。有可用端点和凭据时提交一次推理并显示响应；缺凭据只提供预设样例。要处理自己的素材，由空间 Owner 配置服务后再运行。
+【操作速查】权限要求空间执行权且模型处于启用态。已配置凭据时直接发起推理并展示结果与耗时；未配置凭据的目录模型：① 使用内置默认样例返回静态样例预览（顶部标注「样例预览 · 未调用真实接口」）；② 上传自定义文件或编辑文本输入时拦截返回 `credentials_required` 并弹出凭据配置引导。试用结果均为瞬态展示，不写入任何数据集。
 
-The trial accepts images, recordings, text or text pairs by task. With an available endpoint and credentials, run one inference and show its response. Without credentials only presets are available; a workspace Owner must configure the service before using custom input.
+Quick ref: Requires workspace run permission and an enabled model. Configured endpoints execute live inference; unconfigured presets (1) return a labeled static preview on built-in examples, or (2) block custom uploads/edits with `credentials_required` and a credential setup prompt. Outputs are transient and never write to datasets.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -23477,9 +26900,9 @@ When connecting custom vision weights, ASR endpoints, embeddings, or general LLM
 
 **按模态声明与结构化展示 / Modality-Specific Declaration & Card Display**
 
-能力声明按任务模态按需展示：视觉检测/分割在「闭集固定类别」与「开放词表」中二选一，闭集支持粘贴或上传 data.yaml / classes.txt 解析；语音转写默认启用多语种自动识别，并提供可搜索的 ISO / BCP-47 语种标签输入以及中英混说、说话人分离、多声道与热词上限开关；非 ASR 模型不展示语种表单。目录卡片与列表行直接按这些真实字段带标签前缀呈现（词表 / 音频能力 / 向量维度 / 输出协议 / 接口协议），彻底停止把自由备注当作能力摘要。
+【操作速查】模型卡片展示模态图标、数据驻留地、语种自动识别状态及优先级最高的能力徽章（优先顺序：多声道 > 说话人分离 > 语码切换 > 其他扩展能力，完整能力列表在详情页展开）。视觉模型支持固定类别表与开放词表声明，ASR 能力声明直接联动下游转写参数与 DER 评测可用性。
 
-Declarations render strictly by modality: vision detection/segmentation chooses closed-set weights (supporting pasted lists or data.yaml / classes.txt) vs. open vocabulary; ASR defaults to auto-detect with searchable ISO/BCP-47 language tags plus code-switching, diarization, multichannel, and hotword toggles; non-ASR models omit language selectors. Catalog cards and list rows render labeled values directly from these fields (Vocabulary, Audio, Dimensions, Output, Protocol) instead of free-form notes.
+Quick ref: Catalog cards show modality icon, data residency, auto language detection status, and the highest-priority capability trait badge (priority: multichannel > diarization > code_switching > other; full list in model details). Vision vocabulary mode and ASR traits directly gate downstream pre-labeling and DER evaluation.
 
 **校验与保存门禁 / Validation & Save Gates**
 
@@ -23625,9 +27048,9 @@ Before saving a new external API connection, an Owner verifies that the API key 
 
 **交互与业务规则 / Interaction & Business Rules**
 
-先检查端点地址、协议和凭据配置。配置检查通过不代表模型已经响应；只有收到与本次配置对应的探测回执，才可报告鉴权及协议验证结果。
+【操作速查】生产环境由服务端使用所填 Base URL、密钥与上游 Model ID 发起轻量协议握手，校验鉴权、模型存在性与响应延迟（不暴露密钥明文）；前端离线配置阶段先行执行本地格式、URL 与 Model ID 正则校验（按钮提示「校验本地配置」），校验通过后方可保存启用。
 
-Check endpoint address, protocol and credential settings first. A valid configuration does not establish a model response. Report authentication and protocol outcomes only with a probe receipt for that configuration.
+Quick ref: In production, the backend performs a lightweight protocol handshake using Base URL, API key, and upstream Model ID to verify auth, model availability, and latency without echoing secrets. Frontend pre-validation checks URL, key format, and Model ID syntax locally before enabling Save.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -23658,9 +27081,9 @@ After entering details for a private vLLM or Triton server, an engineer verifies
 
 **交互与业务规则 / Interaction & Business Rules**
 
-点击「检查服务器连接」依次校验地址规范、QPS/超时/批大小、自定义 PEM 证书格式及能力声明完整性，随后由服务端按登记的自定义 CA 证书向内网地址与健康检查路径发起探活与最小协议检查。全部通过后解锁保存按钮。
+【操作速查】生产环境由服务端从内网工作负载向私有推理端点发起健康检查与最小协议探活（校验 vLLM/SGLang/Triton 接口可达性与模型加载态）；前端配置阶段先行校验内网端点格式、端口与超时/QPS 范围，通过后允许保存连接。
 
-Clicking Test server connection checks URL syntax, QPS/timeout/batch bounds, PEM CA format, and capability declarations, then probes the internal server and health-check path from the backend using the supplied CA certificate. Passing unlocks Save.
+Quick ref: In production, the backend probes the private inference server health and protocol endpoint (vLLM/SGLang/Triton) inside the VPC. Frontend pre-validation checks endpoint URL, port, timeout, and QPS bounds locally before enabling Save.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -24060,7 +27483,98 @@ Blank lines, surrounding whitespace, and comments are stripped during parsing. U
 - MDL-CAPS-01 · 模型能力元数据声明与卡片渲染规范 / Model Capability Metadata Declaration & Card Rendering [口径联动 / Related behavior]：闭集类别表作为视觉模型能力元数据的核心组成部分随连接保存。 / Saved as part of the vision model’s capability metadata record.
 - PRE-CLASSMAP-01 · 闭集视觉模型类别覆盖检查与本体映射 / Closed-Set Vision Class Coverage Check & Ontology Mapping [触发目标 / Opens]：在批量预标注中按此处登记的类别表与项目本体逐项建立映射。 / Used during batch pre-labeling to map model output indices to ontology classes.
 
-## 集成管理（109）
+### MDL-CUSTOM-PROV-01 · 自定义模型服务提供方名称 / Custom Model Provider Name
+
+表单配置 / Form field
+
+
+接入非内置列表中的 OpenAI 兼容或区域模型服务商时，管理员需显式登记服务提供方名称，用于模型卡片展示、审计追踪与连接目录检索。
+
+When connecting an OpenAI-compatible or regional provider outside the built-in list, administrators enter a custom provider name for catalog cards, audit logs, and endpoint search.
+
+
+【操作速查】仅在商业 API 接入模式下选择「自定义提供方」时显示且必填（去首尾空白后非空），否则阻断校验与保存；支持中英文与常见品牌符号，不影响上游鉴权头与 Base URL 路由。
+
+Quick ref: Shown and required only when Provider is set to Custom in Commercial API mode (non-empty after trim); blocks validation and save if blank. Display/audit metadata only—does not alter upstream auth headers or Base URL routing.
+
+**关联需求 / Related requirements**
+
+- MDL-ALIAS-01 · 登记模型名称与上游 Model ID / Name the connection and record the upstream Model ID [口径联动 / Related behavior]：与连接名称和上游 Model ID 共同构成模型服务身份。 / Combines with connection alias and upstream Model ID to identify the service.
+
+### MDL-REF-PRICE-01 · BYOK 外部 API 参考单价（仅作估算，不计平台费用） / BYOK Reference Unit Price (Estimate Only, No Platform Billing)
+
+表单配置 / Form field
+
+
+团队使用自有外部 API Key 跑大批量预标注时，可自愿登记服务商参考单价，用于内部成本核算参考；平台本身不代扣或结算外部模型费用。
+
+Teams running batch pre-labeling with their own external API keys may optionally record the vendor reference price per 1K requests for internal cost visibility; Tars never bills or deducts platform credits.
+
+
+【操作速查】可选非负数值（单位：$/千次请求，允许小数与 0，留空表示不记录参考单价）；输入负数时校验拦截。该字段仅供配置备忘与成本参考，不参与任何平台配额扣减或额度门禁。
+
+Quick ref: Optional non-negative number ($ per 1K requests, decimals and 0 allowed; blank omits estimate); negative values fail validation. Informational reference only—never triggers platform credit charges or billing gates.
+
+**关联需求 / Related requirements**
+
+- PRE-FUSE-01 · BYOK API 调用次数预估与熔断上限 / BYOK API Request Estimate & Call-Cap Fuse [口径联动 / Related behavior]：批量调用保护由 BYOK 请求次数熔断上限控制，而非平台扣点。 / Batch spend protection relies on the BYOK call-cap fuse rather than platform credits.
+
+### MDL-TRY-PARAMS-01 · 单条试用模态专属参数与凭据配置引导 / Playground Modality Parameters & Credential Setup Prompt
+
+表单配置 / Form field
+
+
+不同模态模型在 Playground 试用时需要各自的临时推理参数（如视频跟踪丢失帧缓冲、ASR 语种、文本最大输出长度、重排候选文档与向量对比文本），未配置凭据时提供直达凭据配置入口。
+
+Each modality in Playground accepts transient inference controls (video track_buffer, ASR language, max output chars, rerank candidate docs, embedding comparison text) and surfaces a direct credential setup link when unconfigured.
+
+
+【操作速查】视频跟踪 track_buffer 为非负整数帧数；ASR 识别语种默认自动检测或选 BCP-47 代码；最大输出字符为正整数；重排每行一条候选文档；向量对比输入对比文本 B 计算余弦相似度。「配置凭据」按钮跳转接入配置弹窗（仅管理员可保存凭据，非管理员只读查看）。所有试用结果均为瞬态预览，不写入数据集。
+
+Quick ref: Video track_buffer accepts non-negative frame integers; ASR language defaults to auto-detect or BCP-47 code; max output chars requires a positive integer; Rerank takes one candidate per line; Embedding compares Text B via cosine similarity. Configure Credentials opens the setup form (admin required to save). Playground outputs are transient and never mutate datasets.
+
+**关联需求 / Related requirements**
+
+- MDL-TRY-05 · 执行单条素材模型试用 / Run Single-Sample Model Trial [口径联动 / Related behavior]：作为单条模型试用执行前的参数与凭据配置区。 / Provides modality parameters and credential prompts for single-sample trials.
+
+### MDL-ENDPOINT-OPS-01 · 已配置模型服务行内操作与数据驻留地标签 / Configured Endpoint Row Actions & Residency Badge
+
+入口动作 / Entry action
+
+
+在模型广场「模型连接配置」页签及模型详情页中，管理员需要核对端点的数据驻留地并执行编辑校验、立即试用或停用操作，目录筛选为空时可一键清除条件。
+
+In the Model Hub Configured Endpoints tab and model detail header, teams verify data residency, edit/re-verify endpoints, launch a trial, cancel disablement, or reset empty catalog filters.
+
+
+【操作速查】列表仅展示已接入配置的服务（不含未配置的官方目录占位模型）。「编辑与校验配置」仅管理员可用；「试用」跳转单条 Playground；详情页数据驻留地徽章与空间不出域策略联动；停用确认弹窗「取消」保留原启用状态；目录空态「清除筛选」重置搜索与模态/能力过滤。
+
+Quick ref: Endpoints table lists configured connections only (excluding unconfigured catalog presets). Edit & Verify requires admin access; Try opens Playground; detail Residency badge interacts with no-egress policy; Disable modal Cancel preserves enabled state; empty-state Clear Filters resets search and facet chips.
+
+**关联需求 / Related requirements**
+
+- MOD-TAB-01 · 浏览与筛选可用模型目录 / Browse & Filter Model Catalog [口径联动 / Related behavior]：归属模型广场目录与已配置服务页签的行内与空态操作。 / Row actions and filter reset controls inside Model Hub.
+- MDL-RECONFIG-01 · 编辑模型端点配置与凭据轮换 / Edit Model Endpoint & Rotate Credentials [触发目标 / Opens]：点击编辑与校验配置打开模型连接编辑抽屉。 / Edit & Verify opens the model connection reconfiguration drawer.
+
+### MDL-FORM-HELPERS-01 · 接入表单示例填充、视觉词表导入与 ASR 能力细项 / Connect Form Example Fill, Vision Vocabulary Upload & ASR Details
+
+表单配置 / Form field
+
+
+登记视觉或语音模型时，管理员既可通过示例按钮快速了解字段格式，也需要声明固定/开放词表、导入 YOLO data.yaml 或 classes.txt，以及配置 ASR 语种范围与热词上限。
+
+When registering vision or speech models, administrators can load an example configuration, choose fixed vs open-vocab mode, upload data.yaml or classes.txt, and declare ASR language scope and hotword limits.
+
+
+【操作速查】「填入示例」将典型格式填入空白/演示字段并覆盖当前草稿输入；视觉类别模式区分「固定类别表」与「开放词表」，「上传 data.yaml / classes.txt」解析每行一类或 YAML names 列表并去重（解析失败保留原文本并提示）；ASR 能力细项（多声道、说话人分离、语码切换、热词上限非负整数）决定下游预标注与评估（如 DER）的可用选项。
+
+Quick ref: Use Example fills standard template values into the current form draft. Vision mode toggles Fixed vs Open Vocabulary; Upload data.yaml / classes.txt parses one class per line or YAML names with deduplication. ASR capability checkboxes (multichannel, diarization, code-switching) and non-negative Max Hotwords gate downstream pre-labeling and DER evaluation.
+
+**关联需求 / Related requirements**
+
+- MDL-CAPS-01 · 模型能力元数据声明与卡片渲染规范 / Model Capability Metadata Declaration & Card Rendering [口径联动 / Related behavior]：补充模型能力元数据声明中的视觉词表与 ASR 细项约束。 / Extends capability metadata declaration with vision vocabulary and ASR details.
+
+## 集成管理（114）
 
 ### SHL-NAV-05 · 进入集成管理中心（数据源 / API 访问） / Open Integrations (Data Sources and API Access)
 
@@ -24087,7 +27601,7 @@ Create, inspect, edit, disable or delete connections. A referenced connection ca
 **关联需求 / Related requirements**
 
 - INT-NAV-01 · 查看与管理数据源连接目录 / Browse & Manage Data Source Connections [触发目标 / Opens]：默认定位至「数据源」页签管理对象存储、SQL 数仓与外部仓库连接。 / Defaults to Data Sources for object buckets, SQL warehouses, and repositories.
-- INT-NAV-02 · 查看与管理模型服务连接列表 / Browse & Manage Model Service Connections [触发目标 / Opens]：切换至「模型服务」页签统一排查推理端点连接与授权状态。 / Switches to Model Services to audit inference endpoint connections and grants.
+- INT-NAV-02 · 模型服务连接管理（统一收口至模型广场） / Model Service Connections (Unified in Model Hub) [触发目标 / Opens]：切换至「模型服务」页签统一排查推理端点连接与授权状态。 / Switches to Model Services to audit inference endpoint connections and grants.
 
 ### INT-NAV-01 · 查看与管理数据源连接目录 / Browse & Manage Data Source Connections
 
@@ -24101,9 +27615,9 @@ Before importing a batch from a customer S3 bucket, read-only SQL warehouse, or 
 
 **交互与业务规则 / Interaction & Business Rules**
 
-列表按连接类型（对象存储 / SQL 数仓 / Hugging Face 仓库）统一呈现连接名称、唯一连接 ID、服务地址与授权前缀/库表范围、读写权限等级、最近验证状态与活跃数据集引用数。点击任意连接查看完整配置与引用明细。
+【操作速查】数据源连接目录按工作空间隔离，列表展示数据源名称与唯一连接 ID、数据源类型、授权范围与活跃数据集引用数、状态及行内操作（详情/编辑/停用/删除）；管理操作仅限具备安全或基础设施权限的管理员，对象存储管理已统一收口至此目录。
 
-Lists object buckets, SQL warehouses, and Hugging Face repos with name, stable connection ID, endpoint/prefix or database scope, read/write mode, latest verification status, and active reference count.
+Quick ref: Workspace-scoped data source directory lists Connection Name & unique ID, Source Type, Authorized Scope & active dataset reference count, Status, and Actions (Details/Edit/Toggle/Delete). Management requires security/infra admin rights; object storage management is unified here.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -24116,21 +27630,21 @@ Strictly workspace-scoped. Suspended or unhealthy connections display warning ba
 - INT-SAVE-01 · 保存已验证的数据源集成连接 / Save Verified Data Source Connection [触发目标 / Opens]：空间负责人可新增或更新经过校验的数据源连接供授权数据集选用。 / Owners can register or update verified data source connections for authorized datasets.
 - STG-ADD-01 · 新增对象存储连接与服务端 SSRF / 不出域校验 / Create Object Storage Connection with SSRF & Egress Guards [触发目标 / Opens]：新增对象存储桶连接时打开统一存储配置与安全校验表单。 / Opens the unified object-storage connection and security validation form.
 
-### INT-NAV-02 · 查看与管理模型服务连接列表 / Browse & Manage Model Service Connections
+### INT-NAV-02 · 模型服务连接管理（统一收口至模型广场） / Model Service Connections (Unified in Model Hub)
 
 入口动作 / Entry action
 
 **用户故事 / User Story**
 
-批量预标注突然报上游鉴权失败，管理员需要立刻进入「模型服务」连接目录核对是哪个端点出了问题、是否凭据过期或超出并发限额，并可直接发起重新验证、轮换密钥或紧急停用。
+为避免外部模型凭据与模型目录分散维护，所有商业 API（BYOK）与内网私有推理服务连接已统一收口至「模型广场 -> 模型连接配置」单一入口，集成管理页不再重复展示模型服务页签。
 
-When batch pre-labeling hits upstream auth errors, an administrator opens Model Services to inspect failing endpoints, verify grants, rotate credentials, or suspend broken connections immediately.
+To avoid split management between credentials and the model catalog, all commercial BYOK API and private inference connections are unified under Model Hub -> Configured Endpoints rather than duplicated in Integrations.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-集中呈现当前工作空间全部已接入的商业 API（BYOK）与内网私有推理服务，展示模型别名、接入方式、支持任务、脱敏端点地址（仅 Owner 可见）、验证与启停状态以及快捷操作（编辑与校验配置 / 打开单条试用）。
+【操作速查】管理模型服务请进入模型广场切换至「模型连接配置」页签；仅管理员可新增、编辑密钥、校验连通与启停模型服务，普通成员只读查看可用状态并在预标注/试用中按授权调用。
 
-Lists all workspace-connected BYOK APIs and private inference servers with alias, mode, supported tasks, Owner-only endpoint URL, availability status, and quick actions (Edit & validate / Playground).
+Quick ref: Manage all model endpoints in Model Hub -> Configured Endpoints. Only administrators can add endpoints, rotate write-only keys, probe connectivity, or toggle status; regular members view availability read-only.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -25360,7 +28874,7 @@ Count distinct matching connections within the workspace and access scope before
 
 **关联需求 / Related requirements**
 
-- INT-NAV-02 · 查看与管理模型服务连接列表 / Browse & Manage Model Service Connections [口径联动 / Related behavior]：切换模型服务页签会改用模型连接集合。 / Switching to model services selects the model-connection population.
+- INT-NAV-02 · 模型服务连接管理（统一收口至模型广场） / Model Service Connections (Unified in Model Hub) [口径联动 / Related behavior]：切换模型服务页签会改用模型连接集合。 / Switching to model services selects the model-connection population.
 
 ### INT-ROWOPS-01 · 连接清单的逐行操作 / Actions for a connection row
 
@@ -26437,9 +29951,9 @@ List granted locations in this workspace. Reviewing registration sends no remote
 Show the workspace connection alias and read or write grant for its location. Inspect scope through the name.
 
 
-同名连接按 ID 区分。只读可作导入源，不可作交付目标。
+同名连接按 ID 区分。只读可作导入源，不可作交付目标。（注：原独立存储页已重定向并统一收口至「集成管理 -> 数据源连接」对象存储分组。）
 
-Distinguish aliases by ID. Read-only locations support intake but not delivery.
+Distinguish aliases by ID. Read-only locations support intake but not delivery. (Note: Legacy standalone Storage routes now redirect to Integrations -> Data Sources -> Object Storage.)
 
 **关联需求 / Related requirements**
 
@@ -26455,9 +29969,9 @@ Distinguish aliases by ID. Read-only locations support intake but not delivery.
 Identifies the storage protocol and provider (AWS S3, GCS, Azure Blob, Aliyun OSS, or S3-compatible MinIO / Ceph) alongside the read-only endpoint URL for network boundary verification.
 
 
-私有化不出域模式下，公网域名连接会被连通性策略标记拦截，确保大体积数据仅经内网 VPC 或自建对象存储流转。
+私有化不出域模式下，公网域名连接会被连通性策略标记拦截，确保大体积数据仅经内网 VPC 或自建对象存储流转。（注：原独立存储页已重定向并统一收口至「集成管理 -> 数据源连接」对象存储分组。）
 
-Under On-Prem no-egress mode, public-domain endpoints are flagged and blocked by connectivity policy so assets stay inside private VPC or intranet storage.
+Under On-Prem no-egress mode, public-domain endpoints are flagged and blocked by connectivity policy so assets stay inside private VPC or intranet storage. (Note: Legacy standalone Storage routes now redirect to Integrations -> Data Sources -> Object Storage.)
 
 **关联需求 / Related requirements**
 
@@ -26473,9 +29987,9 @@ Under On-Prem no-egress mode, public-domain endpoints are flagged and blocked by
 Lists all authorized bucket/container and prefix grants (e.g. `customer-ref / drive_lake/`); zero-copy imports and controlled exports cannot access paths outside this allowlist.
 
 
-任意清单或 SDK 请求引用越出本列授权范围的路径时，服务端预检一律返回 `403 ERR_STORAGE_UNTRUSTED` 拦截。
+任意清单或 SDK 请求引用越出本列授权范围的路径时，服务端预检一律返回 `403 ERR_STORAGE_UNTRUSTED` 拦截。（注：原独立存储页已重定向并统一收口至「集成管理 -> 数据源连接」对象存储分组。）
 
-Any manifest or SDK URI escaping the listed bucket/prefix grant fails preflight with `403 ERR_STORAGE_UNTRUSTED`.
+Any manifest or SDK URI escaping the listed bucket/prefix grant fails preflight with `403 ERR_STORAGE_UNTRUSTED`. (Note: Legacy standalone Storage routes now redirect to Integrations -> Data Sources -> Object Storage.)
 
 **关联需求 / Related requirements**
 
@@ -26492,9 +30006,9 @@ Any manifest or SDK URI escaping the listed bucket/prefix grant fails preflight 
 Available, pending and disabled reflect local registration. Reviewing grants cannot refresh a remote status.
 
 
-状态为待核对或已停用时，导入与导出向导自动拦截该连接的新任务提交，但保留历史已归档任务的只读溯源记录。
+状态为待核对或已停用时，导入与导出向导自动拦截该连接的新任务提交，但保留历史已归档任务的只读溯源记录。（注：原独立存储页已重定向并统一收口至「集成管理 -> 数据源连接」对象存储分组。）
 
-Pending or disabled connections cannot start new import/export jobs while retaining read-only provenance for historical runs.
+Pending or disabled connections cannot start new import/export jobs while retaining read-only provenance for historical runs. (Note: Legacy standalone Storage routes now redirect to Integrations -> Data Sources -> Object Storage.)
 
 **关联需求 / Related requirements**
 
@@ -26510,15 +30024,106 @@ Pending or disabled connections cannot start new import/export jobs while retain
 Review counts locations by capability. Inspect prefixes in Details. Editing requires administrator access.
 
 
-普通成员或只读访客仅可查看连接详情与测试结果，禁止修改凭据或授权前缀范围。
+普通成员或只读访客仅可查看连接详情与测试结果，禁止修改凭据或授权前缀范围。（注：原独立存储页已重定向并统一收口至「集成管理 -> 数据源连接」对象存储分组。）
 
-Non-admin members and read-only viewers cannot modify credentials or authorized prefix grants.
+Non-admin members and read-only viewers cannot modify credentials or authorized prefix grants. (Note: Legacy standalone Storage routes now redirect to Integrations -> Data Sources -> Object Storage.)
 
 **关联需求 / Related requirements**
 
 - STG-TEST-01 · 核对已登记的对象存储范围 / Review registered storage grants [触发目标 / Opens]：查看登记范围。 / Review registered grants.
 
-## 文件与导出（46）
+### INT-DOWNSTREAM-01 · 下游数据交付与同步配置入口 / Downstream Data Delivery & Sync Entry
+
+核心业务流 / Workflow
+
+
+将已发布数据集交付至外部对象存储、评测系统或下游消费管道时，需要在一个集中区块中核对目标连接、版本快照与导出范围。
+
+When delivering a published dataset to external object storage, evaluation pipelines, or downstream consumers, teams review the target connection, version snapshot, and export scope in one dedicated block.
+
+
+【操作速查】仅允许选择具备写权限的对象存储连接或已授权下游目标；交付内容严格锁定所选数据集版本与子集快照，不会自动拉取后续草稿改动；无导出权限或受「禁止导出」策略限制时阻断提交。
+
+Quick ref: Only writable object-storage connections or authorized downstream targets may be selected. Deliveries lock strictly to the chosen version and subset snapshot without pulling later draft edits, and are blocked when export permission is absent or dataset policy forbids export.
+
+**关联需求 / Related requirements**
+
+- INT-NAV-01 · 查看与管理数据源连接目录 / Browse & Manage Data Source Connections [上游数据 / Data source]：目标对象存储连接来自集成管理数据源目录。 / Target storage connections come from the Integrations data source directory.
+
+### INT-S3-ADV-01 · S3 兼容存储高级网络与 TLS 安全配置 / S3-Compatible Storage Engine, Path-Style & TLS/mTLS Config
+
+表单配置 / Form field
+
+
+私有化或混合云环境接入 MinIO、Ceph RGW 等 S3 兼容对象存储时，往往无泛域名解析且使用企业自签 CA 或双向 TLS，需要精细控制寻址、浏览器直连模式与证书配置。
+
+Connecting MinIO, Ceph RGW, or on-prem S3-compatible storage often lacks wildcard DNS and relies on private CAs or mutual TLS, requiring explicit addressing, browser access, and certificate controls.
+
+
+【操作速查】存储引擎标识（MinIO/Ceph/自定义）用于生成兼容签名与诊断提示；Force Path-Style 无泛域名时必选；浏览器访问模式支持预签名直连或服务端代理；启用 mTLS 须提供有效客户端证书；上传 CA 证书仅接受 .pem 格式，可清除重传；允许内网 HTTP 仅限受信内网并触发安全提示；密钥支持临时明文「显示/隐藏」切换，保存后不再回显明文；「移除」删除单条授权目录前缀（至少保留 1 条）。
+
+Quick ref: Storage Engine (MinIO/Ceph/Custom) guides compatibility hints; Force Path-Style is required without wildcard DNS; Browser Access selects presigned direct vs server proxy; mTLS requires valid client certs; CA upload accepts .pem only and can be cleared; Allow Intranet HTTP triggers a security warning; Secret Show/Hide toggles local input visibility (never echoed after save); Remove deletes one prefix row while keeping at least one.
+
+**关联需求 / Related requirements**
+
+- INT-NAV-01 · 查看与管理数据源连接目录 / Browse & Manage Data Source Connections [口径联动 / Related behavior]：归属集成管理 S3 兼容对象存储连接新增与编辑表单。 / Advanced network and TLS settings inside the S3-compatible connection form.
+
+### INT-SRC-DETAIL-01 · 对象存储连接详情核对与停用/删除二次确认 / Object Storage Details & Disable/Delete Confirmation
+
+入口动作 / Entry action
+
+
+修改或下线对象存储连接前，管理员需在详情弹窗中核对唯一连接 ID、服务商、授权前缀及服务端点，并通过二次确认防止误删正在被引用的存储。
+
+Before disabling or deleting an object storage connection, administrators verify its unique connection ID, provider, authorized prefixes, and endpoint in Details and complete an explicit confirmation step.
+
+
+【操作速查】详情键值区只读展示连接 ID、存储类型/服务商、授权引用（Bucket/Prefix）与服务端点（非管理员隐藏敏感端点细节）；「确认操作」切换启用/停用状态（停用后不可新建导入/导出，但保留历史引用元信息）；「确认删除连接」先在服务端事务校验活跃数据集及在途任务引用，存在引用时阻断删除并列出受影响项；「关闭」直接退出弹窗无副作用。
+
+Quick ref: Details display read-only Connection ID, Storage Type/Provider, Authorization Reference (bucket/prefix), and Endpoint. Confirm toggles enable/disable (blocking new jobs while keeping historical metadata). Confirm Delete runs a transactional reference check and blocks if active datasets or running jobs reference the connection. Close exits with no side effects.
+
+**关联需求 / Related requirements**
+
+- OBJ-DELETE-01 · 删除对象存储连接前的活跃引用事务保护 / Active-Reference Transaction Guard Before Deleting Storage Connection [权限约束 / Access policy]：删除前强制执行活跃数据集与在途作业引用校验。 / Enforces active dataset and in-flight job reference checks before deletion.
+
+### INT-AUX-OPS-01 · 集成列表合规折叠区、导入返回与会话凭证清理 / No-Egress Folded Connections, Return to Import & Clear Session
+
+入口动作 / Entry action
+
+
+当用户从数据导入中途跳来配置数据源，或空间开启「严格数据不出域」折叠外部公网连接，以及临时输入 HuggingFace 会话 Token 后，需要清晰的返回、过滤重置与凭证清理控制。
+
+When users jump from Import to add a source, view external connections folded under strict no-egress, or clear a temporary HuggingFace session token, explicit controls keep navigation and credential hygiene predictable.
+
+
+【操作速查】「返回原导入草稿」仅在由导入流跳转进入时出现，返回后保留原导入步骤与已选参数；「外部连接（受严格数据不出域策略隐藏）」折叠展示被策略阻断的公网源，仅供审计不可被新任务选用；「清除会话凭证」立即擦除当前浏览器会话内暂存的 HuggingFace Token（不影响已入库样本，未提交导入需重填凭证）；空态「清除筛选」重置关键词、分组与状态。
+
+Quick ref: Back to Import Draft appears only when navigated from Import and restores the draft state. The No-Egress folded panel lists blocked external cloud connections for visibility only (unselectable for jobs). Clear Session Credential wipes the browser-held HuggingFace token immediately without affecting stored datasets. Reset Filters clears query, group, and status.
+
+**关联需求 / Related requirements**
+
+- INT-NAV-01 · 查看与管理数据源连接目录 / Browse & Manage Data Source Connections [口径联动 / Related behavior]：归属集成管理数据源目录页的辅助操作与策略展示。 / Auxiliary navigation, policy foldout, and session cleanup in Integrations.
+- SET-EGRESS-01 · 私有化严格数据不出域总开关 / Private Deployment Strict Data No-Egress Switch [权限约束 / Access policy]：外部公网连接折叠逻辑受空间严格数据不出域策略驱动。 / External connection folding is driven by the workspace strict no-egress policy.
+
+### ACC-LIST-COLS-01 · API 访问应用列表列与弹窗取消操作 / API Access Apps Table Columns & Modal Cancel
+
+指标与展示 / Metric
+
+
+通过 SDK/CLI 访问数据集前，管理员在「API 访问凭证」页签查看每个应用的名称、授权数据集范围、权限等级、凭证状态与最近调用时间，并可在新建或撤销弹窗随时安全取消。
+
+In the API Access tab, administrators inspect each app name, dataset scope, granted operations, credential status, and last-used timestamp, and can safely cancel creation or revocation dialogs.
+
+
+【操作速查】列表各列展示：应用名称/ID、授权数据集范围（全空间或指定数据集）、允许操作（读/写/导出）、状态（启用/已撤销）、最近调用时间（未调用显示「从未调用」）、操作。新建/撤销确认弹窗点击「取消」立即关闭且不签发新密钥、不撤销既有凭证；撤销一经确认立即失效且不可恢复。
+
+Quick ref: Columns show App Name/ID, Dataset Scope (workspace or specific datasets), Granted Operations (Read/Write/Export), Status (Active/Revoked), Last Used (Never used when unused), and Actions. Modal Cancel closes without issuing or revoking keys; confirmed revocation takes effect immediately and is irreversible.
+
+**关联需求 / Related requirements**
+
+- ACC-APPS · 夜间作业在用谁的身份？ / Whose identity runs the overnight job? [口径联动 / Related behavior]：细化 API 访问应用列表各列定义与弹窗取消行为。 / Details table columns and cancel safety for API Access apps.
+
+## 文件与导出（53）
 
 ### SHL-NAV-06 · 进入文件与导出交付中心 / Open Files & Exports Delivery Center
 
@@ -26555,27 +30160,21 @@ Visible only to members with export read/execute permissions in the workspace; d
 
 **用户故事 / User Story**
 
-数据交付负责人既可能需要把几百条难例打包成 ZIP 直接下载发给精标供应商，也可能需要把数百万条训练数据直接推送到客户指定的 S3/OSS/MinIO 对象存储桶里并附带校验和文件供训练集群高速拉取。
+导出页顶部提供两种互斥投递目标：本地浏览器下载 ZIP，或直推至已授权的对象存储前缀。
 
-A delivery lead either downloads a compact ZIP bundle for external annotators or pushes a large training package directly to an authorized customer S3/OSS/MinIO bucket with checksums for fast cluster ingestion.
+Chooses between two mutually exclusive delivery targets at the top of Export: Download local ZIP or Object storage delivery.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-两条投递路径（直接下载 ZIP 与推送至授权对象存储）严格共用同一套格式转换器、脱敏规则、冻结样本名单和清单打包器，确保无论选择哪种投递方式，产出的 `manifest.json`、子集 JSONL、外发模板及 `.sha256` 校验摘要完全一致。推送至对象存储后服务端执行按路径回读校验（验证对象存在与 SHA-256 匹配）才标记投递成功。
+默认选中「下载到本地 ZIP」；选择「对象存储投递」时展开目标连接与前缀路径配置区并切换底部主按钮为对象存储投递（外发精标交接意图下禁用对象存储投递，强制走本地交付包）；切换目标自动重置草稿确认勾选与上次交付回执。
 
-Both delivery targets (direct ZIP download and authorized object-storage push) share the exact same format converter, PII redaction rules, frozen roster, and packer—producing identical manifest.json, subset JSONL, handoff files, and .sha256 checksums. Bucket pushes pass readback checksum verification before marking Succeeded.
+Defaults to Download local ZIP. Selecting Object storage delivery reveals connection and prefix settings and updates the submit button (disabled during external labeling handoff). Switching resets draft acknowledgment and prior receipts.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-提交前校验导出权限、目标数据集与版本可读性、导出格式对脱敏字段的支持度以及目标对象存储连接的写权限与前缀白名单；若目标桶无写权、超出前缀白名单或空间开启严格不出域却选择公网桶，立即阻断提交并提示原因。
+两种投递共用同一导出范围、格式、标注源列与 PII 脱敏配置。
 
-Validates export permission, source read access, PII policy compliance, and target bucket write grants/prefix allowlist. Blocks unauthorized prefixes or public buckets under strict no-egress mode.
-
-**关键数据与流转 / Data & Flow**
-
-每次交付生成唯一 `export_id`，冻结 `dataset_id`、`version`、`revision`、有序样本 ID 列表及 `rowsSha256` 摘要，生成同步或异步作业并落盘交付回执，支持按原快照精准重试或审计追踪。
-
-Mints a unique export_id freezing dataset_id, version, revision, ordered sample IDs, and rowsSha256 digest, persisting a full delivery receipt for auditing or exact-snapshot retry.
+Both delivery targets share the same scope, format, annotation source, and PII settings.
 
 **关联需求 / Related requirements**
 
@@ -26881,21 +30480,21 @@ A published version needs no draft acknowledgment; an unacknowledged draft is re
 
 **用户故事 / User Story**
 
-下游训练团队或外部标注方收包后反馈“怎么好像少了 12 条样本”，交付人需要有一份自包含的权威清单，能从包内直接查出这份包来自哪个数据集、哪一版、哪次修订，并按精确顺序逐条核对每个子集的样本记录。
+配置完范围、格式与脱敏选项后，点击底部主提交按钮生成导出包或投递至对象存储，并同步记录到「文件与导出」。
 
-When a recipient reports 12 missing samples, the delivery lead uses the self-contained manifest.json inside the archive to verify exact dataset_id, version, revision, and ordered per-subset JSONL membership.
+Generates the local ZIP archive or delivers to object storage using the configured scope, format, and redaction options, syncing to Files & Exports.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-每次打包自动在根目录写入 `manifest.json`（含 `dataset_id`、`version`、`revision`、导出配置、筛选来源、`rowsSha256` 与各子集行数汇总）及按子集拆分、严格保持导出顺序的 JSONL 记录文件；同时附带 `.sha256` 校验文件。
+受禁导出策略、未确认草稿、缺少医学影像脱敏声明、对象存储连接只读或预计输出为 0 时按钮置灰并提示具体原因；本地 ZIP 将逐文件 SHA-256 写入包内 `manifest.json`，对象存储投递额外生成独立 `.sha256` 校验文件；完成后原地展示回执并支持再次下载或查看任务。
 
-Every package includes a root manifest.json (dataset_id, version, revision, export settings, filter origin, rowsSha256, and per-subset row counts), ordered per-subset JSONL files, and a .sha256 checksum file.
+Disabled with an explicit reason when export is forbidden, draft unacknowledged, PHI undeclared, storage read-only, or output count is 0. Local ZIP embeds per-file SHA-256 in `manifest.json`; object storage also writes a separate `.sha256` file.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-若打包中途读取某条样本原件失败或序列化校验不通过，整体导出作业标记失败并保留失败原因，绝不交付残缺不全或清单行数与实际 JSONL 不一致的半成品压缩包。
+导出清单同时记录本次导出时刻的许可证备注、版本修订与未复核预测列标记（如有）。
 
-If any media read or serialization check fails mid-pack, the export job fails cleanly rather than delivering a partial archive whose manifest counts disagree with its JSONL rows.
+Records current license notes, version revision, and unverified prediction flags in `manifest.json`.
 
 **关联需求 / Related requirements**
 
@@ -26946,10 +30545,8 @@ Check references and derived copies after removing answers. Explain and block mi
 
 
 表格数据按选定列导出 CSV / JSONL / Parquet；视觉标注须选定标签层与对应媒体字段，外发精标支持 CVAT XML 1.1 与 Label Studio JSON 并保留精确匹配键。
-FileRef 是平台内部存储记录结构。导入或索引时平台自动生成并维护 canonical_uri（定位原件）、locator_kind（读取方式）、connection_id（实时复核授权）和 sha256（校验与去重）。用户无需填写，日常页面隐藏这四项。导出默认脱壳：COCO、YOLO、Parquet、WebDataset 和外部精标包使用相对路径或媒体字节，HF Parquet 可内嵌图片。JSONL、CSV、Parquet 索引中的 standalone 文件只给原桶 URI 或按需签发的临时 HTTPS 地址。tar_range 和 parquet_cell 默认物化或重打包，零拷贝流读由 Tars SDK 透明完成。禁止外发 connection_id、locator_kind 和 canonical_uri 键。只有勾选「附带文件校验和（Checksum）」才单列附带 sha256。
 
 Tabular formats export selected columns as CSV, JSONL, or Parquet; vision formats require choosing an annotation layer and target media, supporting CVAT XML 1.1 and Label Studio JSON with exact match keys for external labeling.
-FileRef is an internal storage record. At import or indexing, the platform automatically maintains canonical_uri for location, locator_kind for reading, connection_id for access checks and sha256 for integrity and deduplication. Users neither enter nor see these fields in daily use. Exports strip FileRef by default. COCO, YOLO, Parquet, WebDataset and labeling packages use relative paths or media bytes. HF Parquet can embed images. JSONL, CSV and Parquet indexes expose only a bucket URI or a freshly signed HTTPS URL for each standalone file. Materialize or repack tar_range and parquet_cell by default. Tars SDK handles zero-copy streaming transparently. Never emit connection_id, locator_kind or canonical_uri keys. Only an explicit Checksum selection adds a separate sha256 column.
 
 
 音频清单以浮点秒 `start_sec` / `end_sec` 与 `source_run_id` 追踪切点，声道与说话人分别裁剪，存在单位矛盾时拒绝导出。
@@ -26995,11 +30592,19 @@ Inspect label_field in the manifest. If the field or its media relationship is u
 External labeling includes handoff.json and return-template.jsonl. Supply boxes using the original item_id, handoff_id and target_field. Reject incomplete or mismatched returns.
 
 
-普通导出按格式处理媒体。多列偏好排序或视频轨迹须选定源列；DPO 可排除 position_consistent === false 的成员，回执另列跳过数。
+展示当前投递方式、媒体处理策略（仅路径引用 / 打包可读原件 / 内嵌字节）及必带元数据文件清单；支持原件打包的格式下方提供「打包可读取的媒体原文件」复选框，右侧摘要同步给出文件地址示例。
+
+Summarizes delivery target, media handling mode (references, bundled originals, or embedded bytes), and required metadata files. Eligible formats show Include readable original media files, paired with an example path in Export summary.
+
+
 FileRef 是平台内部存储记录结构。导入或索引时平台自动生成并维护 canonical_uri（定位原件）、locator_kind（读取方式）、connection_id（实时复核授权）和 sha256（校验与去重）。用户无需填写，日常页面隐藏这四项。导出默认脱壳：COCO、YOLO、Parquet、WebDataset 和外部精标包使用相对路径或媒体字节，HF Parquet 可内嵌图片。JSONL、CSV、Parquet 索引中的 standalone 文件只给原桶 URI 或按需签发的临时 HTTPS 地址。tar_range 和 parquet_cell 默认物化或重打包，零拷贝流读由 Tars SDK 透明完成。禁止外发 connection_id、locator_kind 和 canonical_uri 键。只有勾选「附带文件校验和（Checksum）」才单列附带 sha256。
 
-Use the selected format for ordinary media exports. Choose a source when several ranking or track columns qualify. DPO can exclude position_consistent === false; record that skip count separately.
 FileRef is an internal storage record. At import or indexing, the platform automatically maintains canonical_uri for location, locator_kind for reading, connection_id for access checks and sha256 for integrity and deduplication. Users neither enter nor see these fields in daily use. Exports strip FileRef by default. COCO, YOLO, Parquet, WebDataset and labeling packages use relative paths or media bytes. HF Parquet can embed images. JSONL, CSV and Parquet indexes expose only a bucket URI or a freshly signed HTTPS URL for each standalone file. Materialize or repack tar_range and parquet_cell by default. Tars SDK handles zero-copy streaming transparently. Never emit connection_id, locator_kind or canonical_uri keys. Only an explicit Checksum selection adds a separate sha256 column.
+
+
+有多个偏好排序列或视频轨迹列时，先选定源列。DPO 导出可排除 position_consistent === false 的成员，回执单列因位置偏差跳过的数量。
+
+Select a source column when multiple preference rankings or video tracks exist. DPO exports may exclude members with position_consistent === false. Report skips due to position bias separately in the receipt.
 
 **关联需求 / Related requirements**
 
@@ -27311,19 +30916,19 @@ Viewers may export a readable release with an export grant when forbidExport is 
 表单配置 / Form field
 
 
-复查导出权、资产锁、目标前缀及写后读权。只接受相对目录，拒绝绝对路径、空段和越界。更换目标重新确认。
+将大体积数据集直接投递到已授权对象存储（S3 / GCS / OSS / MinIO）指定前缀，并按任务号生成 ZIP 与 `.sha256` 校验文件。
 
-Check export rights, asset lock, target prefix and read-back rights. Accept relative folders only. Reject absolute paths, empty segments and traversal. Reconfirm target changes.
-
-
-以任务号隔离文件，按请求键去重。写后读回并核对 SHA-256，校验通过才允许取件。
-
-Isolate files by job ID and deduplicate requests. Read back and verify SHA-256 before retrieval.
+Delivers export archives directly to an authorized object storage prefix with a ZIP archive and `.sha256` verification digest.
 
 
-中断时只补缺失对象。同键不同摘要禁止覆盖，需另建任务。
+仅当投递目标选中「对象存储投递」时展开；包含「目标对象存储连接」下拉（只读连接会弹出阻断提示）、「目标前缀路径」输入框、管理员专属「新增对象存储连接」与「在集成管理中管理连接」入口，以及投递完成后的校验结果、目标路径、SHA-256 摘要与「在文件与导出查看」按钮（无 7 天预签名清单选项）。
 
-Resume only missing objects. A conflicting digest at the same key requires a new job.
+Shown when Object storage delivery is selected. Includes Target storage connection (warns on read-only connections), Target prefix path, admin shortcuts to add/manage connections, and a verified delivery receipt with path, SHA-256, and Open in Files & Exports (no 7-day presigned manifest toggle).
+
+
+投递过程中若部分对象失败，保留已完成校验并在主按钮切换为「仅重试失败对象」。
+
+If an object write fails mid-delivery, preserves verification state and switches the submit button to Retry failed objects only.
 
 **关联需求 / Related requirements**
 
@@ -27462,21 +31067,21 @@ Select the source if several video_tracks or temporal_segments columns exist. Ke
 
 **用户故事 / User Story**
 
-客服团队要把一批对话工单导出给外部供应商做质检或训练，里面包含客户手机号、身份证号和银行卡号。交付人在导出前需要逐列确认哪些文本列已替换为只读脱敏衍生列（`*_redacted`），并清楚知道脱敏规则覆盖与未覆盖的边界。
+向外部团队交付含文本、对话或候选响应的数据集前，可启用一键隐私信息脱敏，避免泄露个人敏感信息。
 
-Before exporting support tickets containing phone numbers or national IDs to an external vendor, the data owner verifies per column that redacted derived columns (*_redacted) are selected and understands exactly what automated redaction covers and excludes.
+Applies one-click text PII redaction before exporting text, conversations, candidates, or rationales to external teams.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-导出配置页列出全部候选导出列，明确标示哪些文本列存在对应 `*_redacted` 脱敏列及所依据的规则修订；开启外发脱敏保护后，导出投影强制按字段白名单替换原文列为脱敏列，并把最终导出的字段投影清单写入导出审计日志。
+提供单一复选框「替换可识别的文本隐私信息（覆盖文本、对话、候选响应与理由）」；勾选后导出时实时对文本字段执行标签式脱敏替换（并在右侧摘要标示「已启用脱敏替换」），切换勾选会重置草稿确认与历史回执。
 
-Displays candidate columns alongside available *_redacted columns and rule revisions. With redaction enforcement enabled, export projection substitutes redacted columns by allowlist and logs the exact exported column list to the audit trail.
+Single checkbox that applies real-time tag redaction across text, conversations, candidates, and rationales during export (reflected in Export summary). Toggling resets draft acknowledgment and previous receipts.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-系统诚实提示脱敏覆盖边界：文本脱敏规则仅覆盖受支持的文本与对话字段，无法自动涂抹图像/PDF 原件画面中的敏感文字、语音原件中的口述隐私或外部 RAG 附件；若外发策略禁止明文导出但所选列缺少有效脱敏列，直接阻断导出并列出缺失列。
+仅处理结构化文本字段，原始图片/音频/医学影像脱敏需在采集或源数据阶段另行处理。
 
-Explicitly warns that text redaction covers supported text/dialogue fields only—not burned-in text in images/PDFs, spoken audio PII, or external RAG attachments. Blocks export if policy forbids raw PII while selected text columns lack valid redaction.
+Applies to supported text fields only; raw images, audio, and medical scans require separate upstream de-identification.
 
 **关联需求 / Related requirements**
 
@@ -27544,7 +31149,168 @@ Download access does not grant package deletion. Block deletion without the dele
 
 - SET-USAGE-KPI-01 · 云端版资源用量与托管存储分类指标卡（BYOK） / Cloud BYOK Resource Usage & Managed Storage KPI Cards [口径联动 / Related behavior]：删除托管导出包后可在空间用量 KPI 中核实已释放的临时包空间。 / Reclaimed temporary bundle storage reflects immediately in workspace usage KPIs.
 
-## 任务监控（13）
+### HX-POLICY-JUMP · 导出受阻时跳转分享策略或集成管理连接 / Jump to Share & Permissions or Integrations when export is blocked
+
+入口动作 / Entry action
+
+
+当数据集启用禁导出策略或对象存储连接需要调整时，为管理员提供原地一键跳转入口。
+
+Gives managers direct shortcuts to adjust export policy or object storage connections when export is blocked.
+
+
+禁导出横幅中的「打开分享与权限设置」仅对具备管理权成员展示，点击直接打开当前数据集的分享与权限弹窗；对象存储投递区中的「在集成管理中管理连接」仅对管理员展示，点击跳转集成管理对象存储页。
+
+Open Share & Permissions appears on the block banner only for managers and opens the dataset’s Share modal; Manage connections in Integrations appears for admins in Object Storage delivery and opens Integrations.
+
+
+调整策略或连接后返回导出页会实时重新校验，无需手动刷新整页。
+
+Returning to Export re-evaluates policy and connection eligibility automatically.
+
+**关联需求 / Related requirements**
+
+- OVW-SHARE-EXPORT · 分享策略与禁导出交集控制 / Sharing Policy & Export Restriction Intersection [口径联动 / Related behavior]：查看或修改禁止导出原件策略 / Inspect or change the forbid-export policy
+
+### HX-MOT-COORD · 选择视频轨迹导出的 MOT 坐标体系 / Choose MOT coordinate space for video track exports
+
+表单配置 / Form field
+
+
+导出视频跨帧轨迹（MOT 格式）时，让用户按训练框架要求选择归一化坐标或像素坐标。
+
+Lets users choose normalized [0–1] or pixel (px) bounding box coordinates when exporting video tracks in MOT format.
+
+
+仅在导出格式为视频轨迹类格式时显示；支持「归一化坐标 [0–1] (x, y, w, h)」（默认）与「像素坐标 (px · 按视频分辨率换算)」，并在右侧导出摘要实时同步所选坐标系。
+
+Shown only for video-tracks export formats. Switches between Normalized [0–1] (default) and Pixel coordinates (px, converted by video resolution), mirrored live in Export summary.
+
+
+坐标体系选择会写入导出包 manifest.json 供下游解析核对。
+
+The chosen coordinate space is recorded in manifest.json for downstream parsers.
+
+**关联需求 / Related requirements**
+
+- HX-FORMAT · 确定下游可读取的文件格式 / Choose a format the recipient can read [口径联动 / Related behavior]：在导出格式中选用视频轨迹格式后展开 / Shown when a video-tracks format is selected
+
+### HX-UNVERIFIED-WARN · 导出未复核模型预测列风险警示 / Warning when exporting an unverified model prediction column
+
+指标与展示 / Metric
+
+
+当所选标注来源列为尚未经人工复核的模型预测结果时，显式提示质量风险并写入清单标记。
+
+Warns users when the selected annotation source column contains unverified model predictions and tags the export manifest.
+
+
+仅当选中未复核预测列作为导出标注源时渲染告警横幅，明确列出该列名并告知将在 manifest.json 中写入 unverified_prediction_export: true；该警示为风险提示，不阻断导出执行。
+
+Renders an alert banner whenever an unverified prediction column is chosen as the export annotation source, naming the column and noting manifest.json records unverified_prediction_export: true. Non-blocking warning.
+
+
+若需导出经确认的评估参考答案，请将标注来源列切换为真值列。
+
+Switch Annotation source column to a ground-truth column when exporting verified references.
+
+**关联需求 / Related requirements**
+
+- HX-LABEL · 指定视觉格式的标签来源 / Select the vision label source [口径联动 / Related behavior]：在标注来源列中选择真值或预测列 / Switch between ground truth and prediction source columns
+
+### HX-LOCAL-RECEIPT · 查看本地导出完成回执与 DPO 过滤明细 / Inspect local export receipt and DPO filtering summary
+
+指标与展示 / Metric
+
+
+本地 ZIP 导出完成后在页面原地展示回执卡片，汇报实际产出条数、DPO 过滤跳过明细与包内文件清单。
+
+Displays an inline completion receipt after local ZIP export showing output counts, DPO filtering details, and package files.
+
+
+展示实际导出格式、条数、ZIP 文件名与包内文件表（manifest.json、dataset_card.md 及标准格式数据）；导出 DPO 偏好对时额外列出自动跳过的平局样本数/ID 及正反序位置偏置冲突样本数/ID；顶部操作栏同步提供「在文件与导出查看」按钮跳转全局导出记录。
+
+Shows format, count, ZIP filename, and package file table. For DPO pair exports, also lists skipped tied sample counts/IDs and position-drift filtered counts/IDs. The toolbar offers Open Files & Exports to view the synced record.
+
+
+回执与文件中心记录保持同步，可随时在「文件与导出」再次下载。
+
+Synced with Files & Exports for later re-download.
+
+**关联需求 / Related requirements**
+
+- HX-GENERATE · 交付包 manifest.json 清单与子集 JSONL 顺序校验 / Delivery Manifest.json & Subset JSONL Ordering Integrity [口径联动 / Related behavior]：由本地 ZIP 生成按钮产出本回执 / Produced by Generate and download ZIP
+
+### MC-DELIVERY-OPTS · 配置逐文件交付模式、清单格式与 Checksum 校验和 / Configure file delivery mode, manifest format and SHA-256 checksums
+
+表单配置 / Form field
+
+
+在逐文件交付区独立选择 Mode A 引用清单或 Mode B 实体包、清单格式以及是否附带 SHA-256 文件校验和。
+
+Configures Mode A vs Mode B delivery, manifest serialization format, and optional SHA-256 file checksums.
+
+
+「交付模式」可在 A·引用清单与 B·实体包间切换（切换自动清空缓存并重置重试状态；受禁导出或不出域限制时阻断在「下载交付包」提交按钮）；Mode A 下展开「清单格式」（JSONL / CSV / Parquet）；勾选「附带文件校验和（Checksum）」后，导出清单单列附带每个文件的 sha256 字段，不勾选则不附带。
+
+Delivery mode toggles between A · Manifest and B · File bundle (clearing cache/retries; export blocks disable the Download package button). Mode A reveals Manifest format (JSONL, CSV, Parquet). Checking Include file checksums (SHA-256) adds per-file sha256 columns to the output manifest.
+
+
+默认不输出内部 connection_id、locator_kind 与 canonical_uri 字段。
+
+Internal connection_id, locator_kind, and canonical_uri fields are always stripped.
+
+**关联需求 / Related requirements**
+
+- MC-FILE · 在引用清单（Mode A）与整件物理交付（Mode B）间选择及双表契约 / Choose Reference Manifest (Mode A) vs. Physical Files (Mode B) & Relational Schema [口径联动 / Related behavior]：逐文件交付契约与边界说明 / File delivery contract and boundaries
+
+### HX-RETURN-PREVIEW · 按外发交接清单接收并校验外部精标检测框回件 / Receive and validate external labeling box returns against a handoff manifest
+
+核心业务流 / Workflow
+
+
+导入外部精标团队交回的检测框文件时，按原交接清单严格核对批次、子集、目标字段与完整度后再写入新标注列。
+
+Validates returned detection boxes against the original handoff manifest for batch ID, subset, target field, and completeness before writing a new annotation column.
+
+
+提供「选择交接清单」下拉（无有效清单时告警提示重新导出）；选中后展示新列名、待复核条数与缺件列表（存在缺件时阻止写入并提示补齐）；无批次号的旧格式回件需勾选人工核对确认框；全部校验通过后启用「写入新标注列」提交并跳至数据浏览。
+
+Provides a Select handoff dropdown (alerting if stale). Shows destination column, pending count, and missing IDs (blocking writes until complete). Legacy files without a batch ID require checking the manual verification box before Write to new annotation column enables.
+
+
+回件始终写入独立新标注列，保留原有标注列与划分不变。
+
+Always writes to a new annotation column while keeping original annotations and splits intact.
+
+**关联需求 / Related requirements**
+
+- HX-RETURN-REVIEW · 在子集字段抽屉逐条复核精标回件并绑定已复核真值 / Review returned annotations item by item and bind verified truth in Schema drawer [触发目标 / Opens]：写入后在子集字段抽屉逐条复核并绑定真值 / Review returned items and bind truth in Schema drawer
+
+### HX-RETURN-REVIEW · 在子集字段抽屉逐条复核精标回件并绑定已复核真值 / Review returned annotations item by item and bind verified truth in Schema drawer
+
+核心业务流 / Workflow
+
+
+外部精标回件写入新列后，在子集字段定义抽屉内逐条对比原框与回件框，全部批准后才允许切换为真值列。
+
+Lets reviewers compare original vs returned boxes item by item in the Schema drawer and bind the column as ground truth only once every item is approved.
+
+
+按回件列展示「已批准 / 预期总数」与回件占子集比例；展开每条样本可并排预览图像叠框与原始 JSON 差异，具备复核权时可点击「批准」（自动聚焦下一待复核项）或「退回」；仅当全部预期样本均批准且具备 review 权时启用「绑定已复核真值」；可补值字段同步提供「按 ID 补充字段」与无依赖时的「启用 / 停用」按钮。
+
+Shows approved/expected counts per returned column. Expanding an item renders side-by-side image overlays and JSON diff with Approve (auto-focusing the next pending item) and Reject buttons. Use reviewed truth enables only when every expected item is approved and the user holds review rights. Backfillable fields also expose Backfill by ID and Enable/Disable (blocked when dependents exist).
+
+
+草稿修订变更或权限不足时拒绝提交，防止未复核回件误升格为评估真值。
+
+Rejects commits on revision drift or missing rights so unverified returns never become evaluation ground truth.
+
+**关联需求 / Related requirements**
+
+- HX-RETURN · 外包精标分批回流逐条校验与异常隔离 / Per-Record Validation & Isolation for External Labeling Returns [口径联动 / Related behavior]：外部精标回件验收总规则 / External labeling return acceptance policy
+
+## 任务监控（15）
 
 ### JOB-PAGE-01 · 全局任务监控台与作业进度实时追踪 / Global Jobs Monitor Page & Live Progress Tracking
 
@@ -27833,9 +31599,9 @@ Of 5,000 pre-label items, 4,980 succeeded, 18 were rate-limited and marked retry
 
 **交互与业务规则 / Interaction & Business Rules**
 
-写入作业只补原失败回执中 retryable=true 的成员，新尝试保留原任务号及旧回执。曾成功或有效空的成员不再写入。评估和导出按冻结快照重建；已取消任务按原配置新建尝试，旧记录仍是 CANCELLED。
+有目标数据集运行权限才可重试。写入作业要求草稿可写，只补原失败回执中 retryable=true 的成员，跳过已成功或有效空的成员，保留原任务号和旧回执。评估和导出按冻结快照重建；已取消任务按原配置新建尝试，旧记录保留 CANCELLED。字段映射或权限错误须先修正，再新建作业。
 
-For write jobs replay only failed members marked retryable=true on the original receipt. Keep the job ID and prior receipts; skip successful and valid-empty members. Rebuild evaluation and export from frozen snapshots. Restart a cancelled job as a new attempt with its original configuration and leave the old attempt CANCELLED.
+Retry requires run access to the target dataset. Writes require a writable draft. Retry only failures marked retryable=true, skipping successful and valid empty results. Keep the original job ID and receipt. Rebuild evaluation and export from frozen snapshots. Start a fresh attempt from the original settings after cancellation, preserving the CANCELLED record. Fix mapping or permission errors before creating a new job.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -27859,9 +31625,9 @@ If job parameters are wrong, an authorized operator can cancel from details. Che
 
 **交互与业务规则 / Interaction & Business Rules**
 
-有 dataset:run 才能从任务详情或源页取消 QUEUED、RUNNING 作业。服务确认停止后记 CANCELLED，保留已完成成员和未执行计数。取消失败时继续显示源回执状态。
+【操作速查】仅对「运行中 / 排队中 / 等待资源」任务生效，且要求当前账号对目标数据集具备运行权限（无权限时按钮禁用并悬浮提示原因）。取消后保留已完成成员结果，未开始成员标记已取消，取消任务仅计入任务监控总计而不计入失败数。
 
-With dataset:run, request cancellation of a QUEUED or RUNNING job in either the drawer or source page. Record CANCELLED only on confirmation and retain completed and unprocessed counts. A failed cancellation leaves the source state visible.
+Quick ref: Available only for Running, Queued, or Waiting-Resource jobs when the user holds run permission on the target dataset (disabled with tooltip otherwise). Preserves already completed items, marks remaining items canceled, and counts canceled jobs in Total only.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -27899,7 +31665,44 @@ Keep the failing stage and lookup IDs in diagnostics. Remove keys, authorization
 
 - JOB-DETAIL-01 · 任务监控右侧详情抽屉与回执核查 / Jobs Monitor Detail Drawer & Receipt Inspection [上游数据 / Data source]：内嵌展示于任务监控右侧详情抽屉的故障诊断区块。 / Displayed inside the diagnostics section of the Jobs Monitor detail drawer.
 
-## 空间设置（118）
+### JOB-TABLE-COLS-01 · 任务监控列表字段、状态徽章与耗时口径 / Jobs Monitor Table Columns, Status Badges & Duration Rules
+
+指标与展示 / Metric
+
+
+全局任务监控页汇总当前工作空间内所有数据集的导入、预标注、模型评估与导出作业，需要统一各列含义、状态徽章映射与无命中空态重置规则。
+
+Global Jobs aggregates import, pre-labeling, evaluation, and export runs across workspace datasets with consistent column definitions, status badges, and empty-state filter resets.
+
+
+【操作速查】列口径：任务 ID/名称、类型（导入/预标注/评估/导出）、所属数据集与版本、范围（子集/划分）、进度（已完成/总量，缺值显示 —）、状态徽章（运行中/排队中/部分失败/失败/已完成/已取消）、耗时与创建时间（排队中耗时显示 —）。空态「重置筛选」一键清空数据集、类型、状态、搜索词并同步清除 URL 查询参数。
+
+Quick ref: Columns display Job ID/Name, Type (Import/Pre-label/Eval/Export), Dataset/Version, Scope, Progress (done/total or —), Status Badge (Running/Queued/Partial/Failed/Completed/Canceled), and Duration/Time (— while queued). Empty-state Reset Filters clears all four filters and URL hash params together.
+
+**关联需求 / Related requirements**
+
+- JOB-KPI-01 · 任务监控状态统计指标带与去重计数口径 / Jobs Monitor Status KPI Strip & Distinct Counting Rules [口径联动 / Related behavior]：与顶部去重状态 KPI 指标带共用同一筛选结果集。 / Shares the exact filtered dataset/type/query scope with the top KPI strip.
+- JOB-FILTER-DATASET-01 · 按所属数据集筛选任务并同步可分享 URL / Filter Jobs by Dataset with Shareable URL Sync [口径联动 / Related behavior]：筛选条件实时双向同步 URL 查询参数。 / Filter state syncs bidirectionally with URL hash query parameters.
+
+### JOB-DRAWER-NAV-01 · 任务详情抽屉跳转数据集任务页与关闭 / Job Drawer Navigate to Dataset Run & Close
+
+入口动作 / Entry action
+
+
+在全局任务抽屉核对完摘要与失败成员后，操作者常需跳入对应数据集的原生任务页（如预标注详情、评估报告或导出记录）做进一步排查或复核。
+
+After checking job summary and failed members in the Global Jobs drawer, operators jump directly into the owning dataset subpage (pre-labeling detail, evaluation report, or export history) for deep inspection.
+
+
+【操作速查】「进入数据集任务页」按任务类型路由：预标注跳至该数据集预标注详情、模型评估跳至对应冻结报告、导入跳至导入回执/任务详情、导出跳至文件与导出记录；若目标数据集已无权或被移入回收站则禁用并提示。「关闭」仅关闭抽屉，保留当前列表筛选与滚动位置。
+
+Quick ref: Open Dataset Run routes by job type—pre-labeling to run detail, evaluation to frozen report, import to task receipt, export to Exports list—and disables if the dataset is unavailable. Close dismisses the drawer while preserving filters and scroll position.
+
+**关联需求 / Related requirements**
+
+- JOB-RETRY-01 · 核验可重试瞬时失败成员与幂等重试 / Verify Retryable Transient Failures & Idempotent Retry [口径联动 / Related behavior]：与抽屉内的幂等重试/取消操作并列于底栏。 / Sits alongside retry and cancel actions in the job detail drawer footer.
+
+## 空间设置（122）
 
 ### SET-SPACE-01 · 当前空间名称 / Active workspace name
 
@@ -29329,7 +33132,7 @@ Show the dataset name and identifier. Click or press Enter to close search and o
 
 **关联需求 / Related requirements**
 
-- CAT-CARD-03 · 数据集标识 / Dataset identifier [上游数据 / Data source]：副标题和跳转参数使用目录的同一资产标识。 / The subtitle and navigation target use the same catalog identity.
+- CAT-CARD-03 · 数据集标识 / Dataset ID [上游数据 / Data source]：副标题和跳转参数使用目录的同一资产标识。 / The subtitle and navigation target use the same catalog identity.
 
 ### SHL-FIND-04 · 打开检索到的模型 / Open a model search result
 
@@ -29436,9 +33239,9 @@ Stack cards vertically and wrap titles, status and actions. Dismiss on close, Es
 Separate notices requiring different responses, such as completed runs, failed runs, sharing events, and system announcements.
 
 
-首次显示全部。单选类型立即回到第一页，仅改变列表；未读总数仍统计全部可见类型。无匹配时保留选择器并显示该类暂无消息。
+【操作速查】通知抽屉与通知中心全页均支持按标准业务类别筛选，并将「运行完成」与「运行失败」拆分为独立分类（另有全部、系统/授权等），便于值班人一键聚焦失败告警；筛选不修改通知已读状态。
 
-Start with All. Selecting a category resets to page one and filters the list only; the unread count still spans all accessible categories. Keep the selector and show an empty notice if nothing matches.
+Quick ref: Both the notification drawer and full Notifications page filter by standard business categories with separate Run Completed and Run Failed filters so operators can isolate failure alerts immediately without altering read state.
 
 
 Notification.type 标准枚举为：run_complete（运行完成）、run_failed（运行失败）、dataset_shared（数据集共享）、announcement（系统公告）。服务端先按工作空间、收件人身份与可见权限过滤，再执行精确类型匹配。
@@ -30462,9 +34265,9 @@ Shows a renewal notice within 30 days of expiry while preserving read/export acc
 Filters the append-only audit table by UTC range (`occurred_at BETWEEN start AND end`) with 7d/30d/90d presets and custom dates capped at 180 days per query.
 
 
-时间筛选条件与操作人/事件类型筛选联动，并同步传入审计 CSV/JSONL 导出接口，保证导出结果与屏幕所见 100% 一致。
+【操作速查】提供「近 7 天 / 近 30 天 / 近 90 天 / 自定义起止日期」四档筛选；选择自定义时须满足起始日期 <= 结束日期且跨度不超过 180 天，越界实时阻断并提示修正。与操作人、动作类别筛选取交集过滤审计日志。
 
-Combines with actor/action filters and passes directly to audit CSV/JSONL export so exported records match the filtered view identically.
+Quick ref: Provides 7d, 30d, 90d, and Custom Date Range presets. Custom ranges validate start <= end and a maximum 180-day span, showing an inline error when exceeded. Combines via AND with actor and action category filters.
 
 **关联需求 / Related requirements**
 
@@ -30492,6 +34295,78 @@ Slash focuses search. J/K cycle through eligible entries and Enter opens one. Vi
 
 **关联需求 / Related requirements**
 
+
+### SET-SPACE-NEW-01 · 新建工作空间弹窗表单（名称、部署区域与说明） / Create Workspace Modal Form (Name, Region & Description)
+
+表单配置 / Form field
+
+
+拥有建空间权限的账号可在顶栏工作空间切换器或空间设置中发起创建，为不同业务线或合规域建立相互隔离的新工作空间。
+
+Accounts with workspace-creation rights can launch this modal from the topbar workspace switcher or Settings to create an isolated workspace for a separate business unit or residency domain.
+
+
+【操作速查】「空间名称」必填且长度 1–64 字符（同账号下不可与已有空间重名）；「部署区域」在仅有一个可用区域时自动锁定禁用，创建后数据驻留区域不可直接变更；「说明」选填。「创建并进入」提交后初始化隔离空间并自动切换上下文进入目录页；「取消」关闭弹窗且不产生任何空间记录。
+
+Quick ref: Workspace Name is required (1–64 chars, unique). Region disables when only one deployment region exists and cannot be casually changed after creation. Description is optional. Create & Enter provisions the isolated space and switches directly to its catalog; Cancel closes with zero side effects.
+
+**关联需求 / Related requirements**
+
+- SHL-SPACE-01 · 新建隔离工作空间与选择数据驻留区域 / Create Isolated Workspace & Select Data Residency Region [口径联动 / Related behavior]：承接顶栏工作空间切换器与设置页的「+ 新建空间」入口。 / Modal form opened by the + New Workspace action in topbar and Settings.
+
+### SET-ASSOC-NAV-01 · 用量与配额页关联管理快捷跳转 / Usage & Quotas Related Management Shortcuts
+
+入口动作 / Entry action
+
+
+查看空间存储用量、对象存储连接数或外部模型端点数后，管理员常需立刻前往新增自有对象存储以分流托管空间，或前往模型广场核对已接入端点。
+
+After reviewing managed storage usage, object-storage count, or external model endpoints, administrators need direct shortcuts to add BYO object storage or inspect Model Hub endpoints.
+
+
+【操作速查】「对象存储连接」跳转集成管理 -> 数据源连接（对象存储分组）；「模型接入」跳转模型广场 -> 模型连接配置页签。两入口均为只读导航跳转，不改动当前用量统计或配额配置。
+
+Quick ref: Object Storage jumps to Integrations -> Data Sources (object storage group); Model Hub jumps to Model Hub -> Configured Endpoints. Both are read-only navigation shortcuts with no mutations.
+
+**关联需求 / Related requirements**
+
+- SET-USAGE-KPI-01 · 云端版资源用量与托管存储分类指标卡（BYOK） / Cloud BYOK Resource Usage & Managed Storage KPI Cards [口径联动 / Related behavior]：位于云端与私有化用量/授权页底部的关联治理入口。 / Related management shortcuts inside the Usage & License settings tab.
+
+### SHL-FIND-EXT-01 · 快速检索跳转本体、最近运行任务与快捷系统动作 / Quick Find Jump to Ontologies, Recent Runs & Quick Actions
+
+入口动作 / Entry action
+
+
+除了搜索数据集、模型和功能页外，`⌘K` 快速检索还支持直接定位当前空间的本体定义、最近运行任务记录，以及执行切换语言、切换主题和查看快捷键等高频动作。
+
+Beyond datasets, models, and pages, the Command-K Quick Find palette jumps directly to workspace ontologies, recent run records, and system actions such as language switch, theme switch, and keyboard shortcuts.
+
+
+【操作速查】命中「本体」项跳至本体管理并定位该本体 ID；命中「最近运行任务」项直接打开对应数据集的该次运行详情（自动核验数据集可读权限）；命中系统快捷动作（切换语言/查看快捷键）即时生效并关闭检索面板。与「新建数据集」独立区分，不再误归同一入口。
+
+Quick ref: Selecting an Ontology opens Ontology Management focused on that ID; selecting a Recent Run jumps to the run detail after verifying dataset access; system actions (toggle language, open shortcuts) apply immediately and close the palette—distinct from Create Dataset.
+
+**关联需求 / Related requirements**
+
+- SHL-FIND-01 · 工作空间全局快捷检索（Cmd/Ctrl + K） / Workspace Global Quick Search (Cmd/Ctrl + K) [口径联动 / Related behavior]：归属 ⌘K 命令面板的扩展分组结果项。 / Covers extended result groups inside the Command-K Quick Find dialog.
+
+### SHL-DEPT-SIGNOUT-01 · 退出私有化映射部门身份 / Sign Out Mapped Department Identity
+
+入口动作 / Entry action
+
+
+私有化内网部署启用部门身份映射进入特定空间视图时，顶栏会提供「退出部门身份」按钮，便于操作者清除临时部门会话并回到标准账号上下文。
+
+In on-prem deployments using a mapped department identity session, the topbar shows Sign Out Dept so operators can clear the temporary department mapping and return to standard account context.
+
+
+【操作速查】仅在存在活跃映射部门身份时显示。点击后清除当前浏览器会话中的部门身份与空间映射键（sessionStorage），自动重定向回数据集目录并刷新上下文；不影响账号本身及已保存的数据集更改。
+
+Quick ref: Visible only while a mapped department identity session is active. Clicking clears department identity and space mapping keys in sessionStorage and reloads to the dataset catalog without affecting saved data.
+
+**关联需求 / Related requirements**
+
+- SHL-LOGOUT-01 · 退出当前登录 / Sign out of the current session [口径联动 / Related behavior]：仅退出部门映射会话，与完全退出账号登录区分。 / Clears the mapped department session only, distinct from full account sign-out.
 
 ## 全 34 类字段类型与三视图展示总表 / Complete Reference: All 34 Field Types & Three-View Rendering
 
