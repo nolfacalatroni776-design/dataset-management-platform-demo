@@ -90,7 +90,7 @@
         "MODEL"
       ],
       "summary": "算法团队要用自己的集群训练，需要可复用的发布版数据范围。",
-      "operation": "在评估报告打开外部训练对接，下载训练清单；独立测试用途的样本不进入清单。客户在自有集群训练，把预测按样本编号写到获授权的可写目标。",
+      "operation": "从评估报告导出可训练样本，下载清单；独立测试用途的样本不进入清单。客户在自有集群训练，使用导入按 ID 回填草稿预测列。",
       "handoff": "Tars 固定数据范围并比较回传预测。评估员选择同数据集、版本、子集和真值列，在两侧共同可评的样本上重算差值。"
     },
     {
@@ -1729,8 +1729,8 @@
     },
     {
       "id": "OVW-SHARE-01",
-      "name": "打开数据集分享与访问权限面板",
-      "englishName": "Open Dataset Sharing & Permissions Panel",
+      "name": "数据集权限与导出",
+      "englishName": "Dataset access and export",
       "reading": "reference.html#OVW-SHARE-01"
     },
     {
@@ -5509,8 +5509,8 @@
     },
     {
       "id": "EXT-TRAIN-01",
-      "name": "选择发布版并交付外训样本",
-      "englishName": "Choose a release and hand off training samples",
+      "name": "从导出下载训练清单",
+      "englishName": "Download a training manifest from Export",
       "reading": "reference.html#EXT-TRAIN-01"
     },
     {
@@ -5953,20 +5953,20 @@
     },
     {
       "id": "EXT-TRAIN-COLDSTART",
-      "name": "外部训练对接：冷启动引导、防泄漏锁与合规阻断横幅",
-      "englishName": "External training handoff: cold-start card, anti-leakage lock and compliance gates",
+      "name": "导出训练清单前的版本与权限检查",
+      "englishName": "Release and access checks before export",
       "reading": "reference.html#EXT-TRAIN-COLDSTART"
     },
     {
       "id": "EXT-TRAIN-CONFIG",
-      "name": "配置外部训练对接的发布版本、交付形态与数据范围",
-      "englishName": "Configure release version, delivery format and scope for external training",
+      "name": "选择发布版、清单格式与训练范围",
+      "englishName": "Choose a release, format and scope",
       "reading": "reference.html#EXT-TRAIN-CONFIG"
     },
     {
       "id": "EXT-TRAIN-ACTIONS",
-      "name": "外部训练对接代码复制、清单下载与训练后回流闭环跳转",
-      "englishName": "Copy snippets, download training manifest and jump to post-train eval loop",
+      "name": "下载清单并按 ID 导入预测",
+      "englishName": "Download and import predictions by ID",
       "reading": "reference.html#EXT-TRAIN-ACTIONS"
     },
     {

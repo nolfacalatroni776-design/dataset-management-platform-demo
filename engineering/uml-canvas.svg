@@ -305,7 +305,7 @@
 <text x="14" y="140" font-size="11.5" fill="#1e293b"><title>空预测、预测缺失和预测无效不等价。</title>FK · predLayer <tspan fill="#64748b">— 空预测、预测缺失和预测无效不等价。</tspan></text>
 <text x="14" y="162" font-size="11.5" fill="#1e293b"><title>双预测比较才配置，两侧独立检查覆盖与绑定。</title>FK · predictionSourceA / pred… <tspan fill="#64748b">— 双预测比较才配置，两…</tspan></text>
 <text x="14" y="184" font-size="11.5" fill="#1e293b"><title>半难阈值、质检门禁根据任务启用；暂无证据不能抹掉其他已确认命中。</title>DAT · qualityGate / semiHard <tspan fill="#64748b">— 半难阈值、质检门禁根据任务…</tspan></text>
-<text x="14" y="206" font-size="11.5" fill="#1e293b"><title>按模态固化的评估指标与匹配阈值配置（2D/3D 检测、ASR WER/CER/DER、LLM/VLM 裁判与 RAG 忠实度），支持一键对接外部训练集群并回流评测。</title>DAT · config <tspan fill="#64748b">— 按模态固化的评估指标与匹配阈值配置（2D/3D…</tspan></text>
+<text x="14" y="206" font-size="11.5" fill="#1e293b"><title>按模态固化的评估指标与匹配阈值配置（2D/3D 检测、ASR WER/CER/DER、LLM/VLM 裁判与 RAG 忠实度），可导出训练清单并按 ID 回填预测后评估。</title>DAT · config <tspan fill="#64748b">— 按模态固化的评估指标与匹配阈值配置（2D/3D…</tspan></text>
 <a id="R-43" href="#ANN"><text x="14" y="232" font-size="11.5" fill="#be123c"><title>固定评估使用的标注依据</title>R-43 · N:M（取决于评估模式） → ANN (固定评估使用的…</text></a>
 <a id="R-44" href="#HARD"><text x="14" y="254" font-size="11.5" fill="#be123c"><title>提供可复核的候选信号与证据</title>R-44 · 1:0..N → HARD (提供可复核的候选信号与证据)</text></a>
 <a id="W2-2" href="#EvaluationRun"><text x="14" y="276" font-size="11.5" fill="#be123c"><title>冻结评估</title>W2-2 · 1:N → EvaluationRun (冻结评估)</text></a>
@@ -551,9 +551,9 @@
 <text x="14" y="184" font-size="11.5" fill="#1e293b"><title>固定参考层、预测层及输入输出字段。</title>DAT · locked_layers <tspan fill="#64748b">— 固定参考层、预测层及输入输出字段。</tspan></text>
 <a id="W2-3" href="#RunRecord"><text x="14" y="210" font-size="11.5" fill="#be123c"><title>引用预测</title>W2-3 · N:M → RunRecord (引用预测)</text></a>
 </g></g>
-<g id="ExternalTrainingHandoff" class="node" transform="translate(926 6022)"><rect width="440" height="408" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#b45309"/><g clip-path="url(#clip-uml-ExternalTrainingHandoff)"><text x="14" y="29" font-size="14.5" font-weight="700" fill="#0f172a">ExternalTrainingHandoff · 外部…</text><text x="426" y="28" font-size="10.5" font-weight="650" text-anchor="end" fill="#b45309">T2 · 域 D</text>
+<g id="ExternalTrainingHandoff" class="node" transform="translate(926 6022)"><rect width="440" height="408" rx="10" fill="#ffffff" stroke="#cbd5e1"/><rect width="440" height="5" rx="3" fill="#b45309"/><g clip-path="url(#clip-uml-ExternalTrainingHandoff)"><text x="14" y="29" font-size="14.5" font-weight="700" fill="#0f172a">ExternalTrainingHandoff · 训练…</text><text x="426" y="28" font-size="10.5" font-weight="650" text-anchor="end" fill="#b45309">T2 · 域 D</text>
 <text x="14" y="52" font-size="11.5" fill="#1e293b"><title>按不可变空间标识和部署域隔离。</title>FK · workspace <tspan fill="#64748b">— 按不可变空间标识和部署域隔离。</tspan></text>
-<text x="14" y="74" font-size="11.5" fill="#1e293b"><title>外部训练对接记录主键。</title>PK · handoff_id <tspan fill="#64748b">— 外部训练对接记录主键。</tspan></text>
+<text x="14" y="74" font-size="11.5" fill="#1e293b"><title>训练清单交付证据主键；复用导出、导入和评估。</title>PK · handoff_id <tspan fill="#64748b">— 训练清单交付证据主键；复用导出、导入和…</tspan></text>
 <text x="14" y="96" font-size="11.5" fill="#1e293b"><title>所属数据集标识。</title>FK · dataset_id <tspan fill="#64748b">— 所属数据集标识。</tspan></text>
 <text x="14" y="118" font-size="11.5" fill="#1e293b"><title>仅允许绑定不可变已发布快照，拒绝草稿。</title>FK · version_ref <tspan fill="#64748b">— 仅允许绑定不可变已发布快照，拒绝草稿。</tspan></text>
 <text x="14" y="140" font-size="11.5" fill="#1e293b"><title>目标子集标识。</title>FK · subset_id <tspan fill="#64748b">— 目标子集标识。</tspan></text>

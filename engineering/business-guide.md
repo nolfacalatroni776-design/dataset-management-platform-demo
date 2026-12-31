@@ -286,9 +286,9 @@ Creating a new pre-labeling batch requires an active writable draft plus dataset
 
 **用户故事 / User Story**
 
-同一数据集存在多个可读版本时，用户可在页头版本下拉器或概览右侧版本列表中随时切换查看不同快照或草稿。
+实时工作集直接读写，不显示发布和切换入口；已发布快照始终只读。开启版本管理后，用户可在页头版本下拉器或概览右侧版本列表中随时切换查看不同快照或草稿。
 
-Switch between readable releases and the active draft from the header version dropdown or the Overview Versions list.
+A live working set has no publish or switch controls. Released snapshots remain immutable. With versioning enabled, switch between readable releases and the active draft from the header version dropdown or the Overview Versions list.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -6252,21 +6252,21 @@ Inspect individual media columns in Browse or run full reference validation duri
 - OVW-KPI-01 · 本版数据 / Version sample count [上游数据 / Data source]：资源引用数必然小于等于「本版数据」有效成员总数。 / External reference count is always a subset of total active version members.
 - OVW-STORAGE-01 · 查看当前数据集的默认写入存储与引用分布 / Inspect Dataset Default Storage & External Reference Summary [触发目标 / Opens]：点击存储设置可进一步核对这些引用所绑定的具体外部连接与授权前缀。 / Open Storage Settings to inspect the exact external connections and authorized prefixes behind these references.
 
-### OVW-SHARE-01 · 打开数据集分享与访问权限面板 / Open Dataset Sharing & Permissions Panel
+### OVW-SHARE-01 · 数据集权限与导出 / Dataset access and export
 
 入口动作 / Entry action
 
 **用户故事 / User Story**
 
-当数据负责人需要把当前数据集开放给项目组同事协作维护或只读评估，或者复核人想把当前所看版本、子集与划分的直达定位链接发给队友核对时，点击数据集页头右侧的「分享」按钮。
+负责人在数据集页头打开权限面板，设置谁能维护草稿、谁能读取发布版，以及能否导出。
 
-When a data owner needs to grant teammates edit or read access to a dataset, or a reviewer wants to send a colleague a direct link to the exact version, subset, and split they are inspecting, they click "Share" on the right side of the dataset header.
+Open dataset access to manage draft editors, release readers and export restrictions.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-点击后打开「分享与权限」抽屉，自动带入当前数据集的生效管理范围（Managers）、发布版读取范围（Readers）、禁导出原件策略以及当前浏览路由（含版本号、子集、划分及运行号）。具备管理权的成员可在「访问权限」与「复制直达链接」两项功能间操作；只读成员仅看到「复制当前定位链接」功能，不可编辑任何授权策略。
+检查管理员、读取者与禁导开关，保存后生效。可用的分享链接只定位内容，收件人仍须有读取权限。
 
-Opens the "Sharing & Permissions" drawer pre-populated with active Managers, published-version Readers, export-restriction policy, and the current route context (version, subset, split, and run ID). Managers can edit permissions and copy links; read-only members only see "Copy Direct Link" and cannot alter policies.
+Check managers, readers and the export switch, then save. When available, links only locate content; recipients still need read access.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -17962,7 +17962,7 @@ Reports are strictly immutable. If predictions were later rerun, the report stay
 
 - EVL-AB-COMPARE-01 · 模型评估 A/B 同口径对比与胜负切片分析 / Model Evaluation A/B Comparison & Win/Loss Slice Analysis [触发目标 / Opens]：在报告页可直接选择同协议基线报告发起 A/B 指标对比。 / Allows launching an A/B comparison directly against a compatible baseline report.
 - BRW-EVAL-REVIEW · 在数据浏览中按评估错题下钻上下文执行逐条复核与路由 / Inspect & Route Evaluation Error Slices via Browse Review Bar [触发目标 / Opens]：点击报告内的误检、漏检或弱势切片可带入错题名单下钻到数据浏览复核。 / Drills down from false positives, misses, or weak slices into Browse with the exact error roster.
-- EXT-TRAIN-01 · 选择发布版并交付外训样本 / Choose a release and hand off training samples [触发目标 / Opens]：从评估报告打开「外部训练对接」抽屉，自动带入发布快照与短板错题切片。 / Opens External Training Handoff carrying the published release and weak-slice context.
+- EXT-TRAIN-01 · 从导出下载训练清单 / Download a training manifest from Export [触发目标 / Opens]：从评估报告导出可训练的错题交集。 / Export eligible errors from the evaluation report.
 
 ### EVL-AB-COMPARE-01 · 模型评估 A/B 同口径对比与胜负切片分析 / Model Evaluation A/B Comparison & Win/Loss Slice Analysis
 
@@ -17998,7 +17998,7 @@ Computes comparisons read-only by exact inner join on sample IDs across the two 
 
 - EVL-REPORT-01 · 查看不可变模型评估诊断报告 / Inspect Immutable Model Evaluation Report [上游数据 / Data source]：A/B 对比的两侧数据分别读取自两份已冻结的不可变评估报告快照。 / Reads both sides directly from two frozen, immutable evaluation report snapshots.
 - EVL-SLICE-01 · 选择切片对比维度 / Choose a dimension for slice comparison [口径联动 / Related behavior]：对比视图沿用同一多维切片口径展示候选与基线在各细分场景的胜负差异。 / Applies the same slicing definitions to surface per-scenario wins and regressions.
-- EXT-TRAIN-01 · 选择发布版并交付外训样本 / Choose a release and hand off training samples [触发目标 / Opens]：从 A/B 退化切片打开「外部训练对接」，定向导出非测试集增训清单。 / Opens External Training Handoff from A/B regressed slices with test strictly excluded.
+- EXT-TRAIN-01 · 从导出下载训练清单 / Download a training manifest from Export [触发目标 / Opens]：导出退化样本与训练范围的交集。 / Export the intersection of regressions and training members.
 
 ### PRE-RUNLIST-01 · 查看批量预标注运行历史列表 / View Batch Pre-Labeling Run History
 
@@ -19591,9 +19591,9 @@ All segments use half-open floating-point seconds `[start_sec, end_sec)`, preser
 Protects sensitive or review-only datasets by allowing online browsing while blocking all file exports and downloads.
 
 
-开启并保存后，在数据导出页、逐文件交付、片段清单导出、外部训练对接抽屉及失败清单导出中对全员（含数据集负责人与空间管理员）统一阻断；如需恢复导出，须由数据集管理员回到本弹窗关闭此开关并保存。
+开启并保存后，全员均不能导出数据包、文件、片段、训练清单和失败清单。管理员须关闭策略并保存后才能恢复导出。
 
-Once saved, blocks all export paths (Export page, File Delivery, Moment References, External Training Handoff, and failure exports) for every member including owners and admins. A dataset manager must disable and save this switch to export again.
+Saving the restriction blocks packages, files, clips, training manifests and failure lists for everyone. A manager must clear and save it to restore exports.
 
 
 版本血缘抽屉的「合规与质检快照」卡片会同步显示「仅在线浏览 · 禁止导出」状态徽标。
@@ -20562,7 +20562,7 @@ Populated locked `test` splits cannot be relabeled to `train` or `validation`. I
 - R2-ALLOC-LOCK · 锁定已建立的独立测试集以防止评估数据泄漏 / Lock Existing Test Split to Prevent Evaluation Leakage [口径联动 / Related behavior]：标记为独立测试用途的划分在首次分配后自动启用防篡改锁定。 / Splits marked as Test automatically engage immutability locks after initial assignment.
 - OVW-RELEASE-01 · 打开发布预检清单并核查草稿可发布性 / Open Release Preflight Checklist for Current Draft [口径联动 / Related behavior]：发布预检会对照各划分用途核查变更与监督训练隔离规则。 / Release preflight displays purpose changes and validates supervised split isolation.
 
-### EXT-TRAIN-01 · 选择发布版并交付外训样本 / Choose a release and hand off training samples
+### EXT-TRAIN-01 · 从导出下载训练清单 / Download a training manifest from Export
 
 核心业务流 / Workflow
 
@@ -20570,28 +20570,28 @@ Populated locked `test` splits cannot be relabeled to `train` or `validation`. I
 
 **用户故事 / User Story**
 
-算法团队从概览、评估报告或导出页打开外部训练对接，选择一个发布版。Tars 提供读取示例和训练清单，客户在自己的集群提交训练。
+从概览或评估打开导出，选择训练清单。训练在自己的集群完成，回到原数据集按样本 ID 导入预测，再用模型评估核对漏检。
 
-Open External Training from Overview, an evaluation report or Export. Choose a release for its read example and manifest. Submit training on the customer cluster.
+Open Export from the overview or a report. Download a training manifest, train on your cluster, import predictions by item ID and review misses in Model Evaluation.
 
 **配置与防泄漏规则 / Configuration & Anti-Leakage Rules**
 
-清单取发布版的 splitPurpose，只含 train 和勾选加入的 validation。city_holdout 若为 test 仍排除，analysis 也不交付，unset 先核对。选 DPO 时逐行提供 prompt、chosen、rejected；平局和无有效偏好对分别列出跳过数。
+从草稿进入时使用最新发布版。清单固定训练集，可选验证集，排除测试和分析用途；错题切片只取可训练交集，交集为空时停止。按用途识别 city_holdout，不依赖名称。偏好清单排除平局后写入 prompt、chosen、rejected。
 
-Use the release’s splitPurpose: include train and optionally validation. Exclude city_holdout if marked test and exclude analysis; resolve unset first. In DPO each row has prompt, chosen and rejected. Count skipped ties separately from unusable pairs.
+A draft opens the latest release. Include train and optionally validation. Exclude test and analysis. An empty intersection with the selected error slice blocks export. Use the purpose of city_holdout, not its name. Preference exports skip ties and write prompt, chosen and rejected.
 
 **合规门禁与阻断处理 / Compliance Gates & Blocking**
 
-交付人要能读这个发布版并有导出权。forbidExport 开启或所选影像缺来源脱敏声明时，读取代码和下载入口均提示原因。DPO 筛选后没有可用对时，请改选范围，不生成空文件。
+未发布时请负责人先发版。禁导（forbidExport）、来源修订变化或医学脱敏声明不足时，停止复制和下载，回到权限与来源设置核对。
 
-The operator needs read and export access to this release. If forbidExport is enabled or a selected image lacks a source de-identification declaration, explain why code and download are unavailable. When no DPO pairs qualify, offer scope changes rather than an empty file.
+Ask the owner to publish first. Export restrictions (forbidExport), a changed source revision or missing medical de-identification evidence block copying and download.
 
 **SDK / CLI 交付契约 / SDK / CLI Delivery Contract**
 
-SDK 与 CLI 示例固定 dataset_id、version、subset、truth_field，并列出入选与排除的划分编号。选择评估切片时还要带上 slice_filter。下载回执记录实际输出条数。
+下载按字符串保留 item_id 和来源引用。SDK 或 CLI 按发布版读取，短期访问凭据不写入清单。
 FileRef 是平台内部存储记录结构。导入或索引时平台自动生成并维护 canonical_uri（定位原件）、locator_kind（读取方式）、connection_id（实时复核授权）和 sha256（校验与去重）。用户无需填写，日常页面隐藏这四项。导出默认脱壳：COCO、YOLO、Parquet、WebDataset 和外部精标包使用相对路径或媒体字节，HF Parquet 可内嵌图片。JSONL、CSV、Parquet 索引中的 standalone 文件只给原桶 URI 或按需签发的临时 HTTPS 地址。tar_range 和 parquet_cell 默认物化或重打包，零拷贝流读由 Tars SDK 透明完成。禁止外发 connection_id、locator_kind 和 canonical_uri 键。只有勾选「附带文件校验和（Checksum）」才单列附带 sha256。
 
-Pin dataset_id, version, subset and truth_field in the SDK and CLI examples. List included and excluded split IDs and pass slice_filter for a selected evaluation slice. Record the actual output count.
+The manifest preserves string item_id values and source references. SDK or CLI reads the release without storing temporary credentials in the file.
 FileRef is an internal storage record. At import or indexing, the platform automatically maintains canonical_uri for location, locator_kind for reading, connection_id for access checks and sha256 for integrity and deduplication. Users neither enter nor see these fields in daily use. Exports strip FileRef by default. COCO, YOLO, Parquet, WebDataset and labeling packages use relative paths or media bytes. HF Parquet can embed images. JSONL, CSV and Parquet indexes expose only a bucket URI or a freshly signed HTTPS URL for each standalone file. Materialize or repack tar_range and parquet_cell by default. Tars SDK handles zero-copy streaming transparently. Never emit connection_id, locator_kind or canonical_uri keys. Only an explicit Checksum selection adds a separate sha256 column.
 
 **关联需求 / Related requirements**
@@ -20609,33 +20609,33 @@ FileRef is an internal storage record. At import or indexing, the platform autom
 
 **用户故事 / User Story**
 
-客户跑完训练，要查新模型修正了哪些错题。先把预测写回可写草稿，发布后把两次评估的版本、子集和真值列对齐。
+集群推理完毕后，在导入中选择按 ID 补列，将标注用途设为模型预测，绑定原媒体（CLI 用 --target-field）。评估已有预测无需推理端点。
 
-To find which errors a new model corrected, return its predictions to a writable draft. Publish it, then match the version, subset and reference column for both evaluations.
+Use import by ID, choose model prediction and bind the original media (--target-field in CLI). Existing predictions require no inference endpoint.
 
 **回传方式 / Prediction return paths**
 
-在线预测先登记推理端点，再对草稿运行预标注。已有预测文件时用 tars ingest 按 item_id 补列，--column 指定新预测列，--target-field 指定预测关联的输入字段。普通补列只接受目标草稿子集中可写且非受保护测试集的成员。
+编号按文本匹配，001 和 1 不相等。重复编号整组拒绝，未知编号不新建样本。提交后核对成功数和失败原因。
 
-Register an inference endpoint for online predictions and run pre-labeling on the draft. For a file, use tars ingest by item_id: --column names the new prediction column and --target-field binds its input field. Ordinary backfill accepts writable members of the draft subset outside protected test splits.
+IDs are literal: 001 differs from 1. Reject all occurrences of duplicate IDs. Unknown IDs never create rows. Review accepted counts and errors.
 
 **目标草稿与真值保护 / Draft target and truth protection**
 
-未知 ID 不创建样本，列名与人工真值冲突或预测结构不符时，返回出错行供修正。已发布版本保持只读；没有可写草稿时先建草稿，回传成功后再做评估。
+默认新建草稿预测列。仅确认后可覆盖同类型同目标的可写预测列并记录审计。禁止覆盖真值、平台派生列、锁定测试成员和发布快照。
 
-Unknown IDs create no samples. Report rows with incompatible predictions or conflicts with reviewed truth for correction. Releases remain read-only; create a writable draft if needed and evaluate after the return succeeds.
+Create a draft prediction by default. Confirm and audit replacements with matching type and target. Protect truth, platform results, locked tests and releases.
 
 **比较范围与基线 / Comparison scope and baseline**
 
-从报告进入且有基线运行编号时，比较命令带 --baseline-run；从概览进入没有编号时先选基线。仅比较同数据集、版本、子集和真值列。分别显示 A 可评数、B 可评数和共同 N，在交集上重算差值。没有共同可评样本时阻断对比。
+读回成功后点「去模型评估」。核对预选预测列与真值，按原编号下钻错题。指定基线（--baseline-run）才比较共同 N；没有共同可评样本不报差值。
 
-Include --baseline-run when the source report supplies a baseline run ID; when Overview has none, select a baseline first. Match dataset, version, subset and truth field. Show evaluable A, evaluable B and common N and recompute deltas on their intersection. An empty intersection blocks comparison.
+After verification, choose Evaluate predictions. Check the selected prediction and reference, then open errors by ID. Only compare shared rows with a baseline (--baseline-run). No shared rows means no delta.
 
 **关联需求 / Related requirements**
 
-- EXT-TRAIN-01 · 选择发布版并交付外训样本 / Choose a release and hand off training samples [上游数据 / Data source]：从交付记录核对原发布版和当时选定的范围。 / Check the release and selected scope in the handoff record.
+- EXT-TRAIN-01 · 从导出下载训练清单 / Download a training manifest from Export [上游数据 / Data source]：从交付记录核对原发布版和当时选定的范围。 / Check the release and selected scope in the handoff record.
 - IMP-PAIR-01 · 核对第 2 步数据格式与媒体路径自动配对 / Verify Step 2 Format Detection and Media Path Pairing [口径联动 / Related behavior]：CLI 回传预测列复用按 ID 补列与真值保护策略。 / CLI prediction backfill reuses by-ID backfill and ground-truth protection rules.
-- MDL-RECONFIG-01 · 编辑模型端点配置与凭据轮换 / Edit Model Endpoint & Rotate Credentials [触发目标 / Opens]：私有推理端点方式通过模型广场登记并校验连通性与数据驻留边界。 / The private endpoint path registers and probes endpoints in Model Hub under residency rules.
+- IMP-MAPCOL-01 · 按文本 ID 精确匹配并补充字段或标注列 / Match Literal Sample IDs to Supplement Columns or Annotations [触发目标 / Opens]：按 ID 导入模型预测。 / Import predictions by ID.
 - EVL-AB-COMPARE-01 · 模型评估 A/B 同口径对比与胜负切片分析 / Model Evaluation A/B Comparison & Win/Loss Slice Analysis [触发目标 / Opens]：选择基线，在两份报告共同可评的样本上比较。 / Choose a baseline and compare the items evaluable in both reports.
 
 ### SHL-CRUMB-SWITCH · 数据集面包屑快速切换器 / Dataset breadcrumb quick switcher
@@ -20834,7 +20834,7 @@ Separate the dataset export policy from this compliance check. Deduplicate logs 
 **关联需求 / Related requirements**
 
 - OVW-VER-01 · 切换数据集版本（草稿与历史发布快照） / Switch Active Dataset Version (Draft vs. Published Snapshots) [上游数据 / Data source]：挂载于数据集概览右侧的已发布版本列表行。 / Launched from published version rows in the Dataset Overview sidebar.
-- EXT-TRAIN-01 · 选择发布版并交付外训样本 / Choose a release and hand off training samples [口径联动 / Related behavior]：外训清单下载与交付记录自动汇入本抽屉第 4 卡供合规追溯。 / External training manifest downloads record into Card 4 for compliance traceability.
+- EXT-TRAIN-01 · 从导出下载训练清单 / Download a training manifest from Export [口径联动 / Related behavior]：外训清单下载与交付记录自动汇入本抽屉第 4 卡供合规追溯。 / External training manifest downloads record into Card 4 for compliance traceability.
 - OVW-SHARE-05 · 分享时设置工作空间内阅读范围 / Set workspace readership scope when sharing [权限约束 / Access policy]：合规快照同步反映数据集「仅在线浏览 · 禁止导出」策略状态。 / Compliance snapshot mirrors the dataset’s online-only forbidExport policy.
 
 ### MC-SRC · 多模态多存储原件的逐文件版本校验与失权精准降级 / Per-File Version Verification & Granular Access Degradation Across Stores
@@ -21250,14 +21250,14 @@ Runs Union-Find over shared `parent_asset_id` and `session_group_id` links to gr
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-此处诊断证据仅供复核排查，绝不在发现冲突时私自移出测试片段或自动改写已发布版本；正确闭环是回到草稿修正冲突样本归属、重新发布新版本，再在外部训练对接页面核对排除测试集后的训练交付范围。
+此处诊断证据仅供复核排查，绝不在发现冲突时私自移出测试片段或自动改写已发布版本；正确闭环是回到草稿修正冲突样本归属、重新发布新版本，再在训练清单导出核对排除测试集后的训练交付范围。
 
-Diagnostic evidence is strictly for review—never auto-mutating test splits or altering published releases. Users remediate conflicts in a draft, publish a clean version, and verify the non-test scope in External Training Handoff.
+Diagnostic evidence is strictly for review—never auto-mutating test splits or altering published releases. Users remediate conflicts in a draft, publish a clean version, and verify the non-test scope in Training manifest export.
 
 **关联需求 / Related requirements**
 
 - R2-ALLOC-GROUP · 配置按同源字段分组防泄漏（同组不拆） / Configure Group-Aware Split Anti-Leakage (Keep Groups Together) [口径联动 / Related behavior]：在草稿数据划分阶段开启「同源不拆」可从源头防止同组样本跨划分。 / Enable group-aware split allocation in drafts to prevent cross-split leakage at the source.
-- EXT-TRAIN-01 · 选择发布版并交付外训样本 / Choose a release and hand off training samples [触发目标 / Opens]：在外部训练对接前核对发布快照并强制排除 test 评估集。 / Verify the published snapshot and exclude test splits in External Training Handoff.
+- EXT-TRAIN-01 · 从导出下载训练清单 / Download a training manifest from Export [触发目标 / Opens]：从导出下载训练清单，按编号导入预测后评估。 / Export a manifest, import predictions by ID, then evaluate.
 
 ### OVW-KPI-05 · 查看纯文本数据集覆盖语种与脱敏状态 / View text dataset language coverage and PII status
 
@@ -22396,9 +22396,9 @@ Pixel coordinates normalize against target_field dimensions; missing sizes or ou
 Configures the ID column, per-column types/annotation targets, optional draft overwrite, and commits valid rows in Update by ID Step 2.
 
 
-支持「ID 列 → item_id」选择、仅未发布草稿可见的「覆盖草稿中已有列的对应行（overwrite_draft_column）」确认勾选（锁定 test 与已发布版本始终只读）、逐列选择普通属性/衍生媒体（可选 derived_from）/多候选/向量声明/标注新列（含列名、类型、target_field、坐标制式、用途）、本地附件选取、「下载错误行清单」与「仅写入有效行」主按钮。
+默认新建草稿预测列。仅确认后可覆盖同类型同目标的可写预测列并记录审计。禁止覆盖真值、平台派生列、锁定测试成员和发布快照。
 
-Includes ID column selector, draft-only overwrite_draft_column toggle (locked test items and releases remain read-only), per-column kind/derived_from/annotation settings, local attachment picker, rejected-row download, and Apply valid rows commit button.
+Create a draft prediction by default. Confirm and audit replacements with matching type and target. Protect truth, platform results, locked tests and releases.
 
 
 提交时按文本 ID 精确匹配并仅更新有效行，拒绝重复 ID 整组且绝不新增样本。
@@ -22455,19 +22455,19 @@ Guide drawers only display examples and download local templates without running
 
 - IMP-SDK-01 · 按批量规模选用 SDK 直传（units[]）或千万级清单（manifest_uri） / Use Python SDK Direct Units vs. Large-Scale Manifest Ingestion [口径联动 / Related behavior]：查看 Python SDK 与 REST API 接入规范 / Inspect SDK & REST API ingestion spec
 
-### EXT-TRAIN-COLDSTART · 外部训练对接：冷启动引导、防泄漏锁与合规阻断横幅 / External training handoff: cold-start card, anti-leakage lock and compliance gates
+### EXT-TRAIN-COLDSTART · 导出训练清单前的版本与权限检查 / Release and access checks before export
 
 核心业务流 / Workflow
 
 
-在外部训练抽屉顶部明确呈现不可变版本门槛、独立测试集自动排除状态与禁导出/医疗合规阻断原因。
+未发布时请负责人先发版。禁导、来源修订变化或医学脱敏声明不足时，停止复制和下载，回到权限与来源设置核对。
 
-Surfaces release prerequisites, automatic test-split exclusion, and export/PHI compliance blocks at the top of the External Training drawer.
+Ask the owner to publish first. Export restrictions, a changed source revision or missing medical de-identification evidence block copying and download.
 
 
-尚无已发布版本时显示冷启动引导卡（展示草稿条数、推荐交付形态，有管理权时提供「检查并发布版本」主按钮，否则提示联系负责人）；从草稿打开且已有发布版时自动切至最新发布版并显示提示条；存在防泄漏锁时常驻显示已选训练/验证条数与排除测试集条数；触发禁导出或医学影像缺脱敏声明时显示阻断红条并提供「前往分享策略」快捷按钮。
+从草稿进入时使用最新发布版。清单固定训练集，可选验证集，排除测试和分析用途；错题切片只取可训练交集，交集为空时停止。
 
-Without a published release, renders a cold-start card with draft count, recommended format, and Review & Publish (for managers) or owner contact hint. Opening from a draft auto-selects the latest release with a notice. Always displays selected vs excluded test counts, and renders hard-block alerts with Open Share Policy when forbid-export or PHI blocks apply.
+A draft opens the latest release. Include train and optionally validation. Exclude test and analysis. An empty intersection with the selected error slice blocks export.
 
 
 独立测试集无论勾选何种范围都不会进入外部训练清单。
@@ -22476,9 +22476,9 @@ Independent test splits are unconditionally excluded from training manifests.
 
 **关联需求 / Related requirements**
 
-- EXT-TRAIN-01 · 选择发布版并交付外训样本 / Choose a release and hand off training samples [口径联动 / Related behavior]：外部训练集群对接抽屉总入口 / External Training Handoff drawer overview
+- EXT-TRAIN-01 · 从导出下载训练清单 / Download a training manifest from Export [口径联动 / Related behavior]：训练清单导出步骤 / Manifest export steps
 
-### EXT-TRAIN-CONFIG · 配置外部训练对接的发布版本、交付形态与数据范围 / Configure release version, delivery format and scope for external training
+### EXT-TRAIN-CONFIG · 选择发布版、清单格式与训练范围 / Choose a release, format and scope
 
 表单配置 / Form field
 
@@ -22488,32 +22488,32 @@ Independent test splits are unconditionally excluded from training manifests.
 Configures the immutable release snapshot, modality-adapted delivery format, and validation or weak-slice training scope in 3 controls.
 
 
-1.「目标发布版本」仅列出已发布快照；2.「交付形态」按模态自动推荐并标注「推荐」徽标，支持按需切换；3.「训练数据范围」默认锁定勾选 train、提供「包含验证用途的样本」复选框，从模型评估短板进入时额外提供「仅导出本次评估短板/错题切片」开关并自动剔除落入测试集的错例。
+从草稿进入时使用最新发布版。清单固定训练集，可选验证集，排除测试和分析用途；错题切片只取可训练交集，交集为空时停止。
 
-1. Target Release lists published snapshots only; 2. Delivery Format highlights the modality-recommended option with a Recommended badge; 3. Training Data Scope pins train, toggles Include validation samples, and offers Export weak slice / hard cases when launched from Evaluation (excluding any test-split errors).
+A draft opens the latest release. Include train and optionally validation. Exclude test and analysis. An empty intersection with the selected error slice blocks export.
 
 
-导出 DPO 偏好对时同步统计跳过的平局数与无效偏好对数。
+如需扩大范围，请主动取消错题限制并重新核对数量。
 
-For DPO pairs, reports skipped ties and invalid preference pairs inline.
+To broaden the selection, clear the error filter and check the count again.
 
 **关联需求 / Related requirements**
 
-- EXT-TRAIN-ACTIONS · 外部训练对接代码复制、清单下载与训练后回流闭环跳转 / Copy snippets, download training manifest and jump to post-train eval loop [口径联动 / Related behavior]：配置变更实时刷新代码卡与清单下载内容 / Updates code snippets and manifest download immediately
+- EXT-TRAIN-ACTIONS · 下载清单并按 ID 导入预测 / Download and import predictions by ID [口径联动 / Related behavior]：配置变更实时刷新代码卡与清单下载内容 / Updates code snippets and manifest download immediately
 
-### EXT-TRAIN-ACTIONS · 外部训练对接代码复制、清单下载与训练后回流闭环跳转 / Copy snippets, download training manifest and jump to post-train eval loop
+### EXT-TRAIN-ACTIONS · 下载清单并按 ID 导入预测 / Download and import predictions by ID
 
 入口动作 / Entry action
 
 
-提供 Python SDK / CLI / 回传预测代码一键复制、本地下载训练清单及跳转模型广场/模型评估/高级导出的闭环动作。
+下载按字符串保留 item_id 和来源引用。SDK 或 CLI 按发布版读取，短期访问凭据不写入清单。
 
-Provides one-click copy for SDK/CLI/backfill snippets, local training manifest download, and navigation to Model Connections, Evaluation, and Advanced Export.
+The manifest preserves string item_id values and source references. SDK or CLI reads the release without storing temporary credentials in the file.
 
 
-每个代码卡右上角提供「复制」按钮（受合规阻断时禁用，复制成功切换「已复制」）；「训练后回流评测」页签内提供「前往模型广场接入端点」与「前往模型评估做 A/B 对比」按钮；底部提供「前往导出页高级配置」「下载训练清单」（受阻断时禁用，下载后写入审计日志）与「关闭」按钮。
+集群推理完毕后，在导入中选择按 ID 补列，将标注用途设为模型预测，绑定原媒体。评估已有预测无需推理端点。
 
-Each code card has a Copy button (disabled when blocked). The Post-Train Eval Loop tab links to Open Model Connections and Open Model Evaluation. The footer provides Advanced Export, Download Manifest (disabled when blocked; audited on download), and Close.
+Use import by ID, choose model prediction and bind the original media. Existing predictions require no inference endpoint.
 
 
 下载的训练清单严格遵循上方所选发布版本、交付形态与防泄漏范围。
@@ -31747,9 +31747,9 @@ Switch Annotation source column to a ground-truth column when exporting verified
 指标与展示 / Metric
 
 
-本地 ZIP 导出完成后在页面原地展示回执卡片，汇报实际产出条数、DPO 过滤跳过明细与包内文件清单。
+实时工作集默认排除 split=test；取消勾选只影响导出，不解锁测试集。生成本地 ZIP 后，回执与 manifest.json 显示一致的 manifest_id 和 64 位 SHA-256 content_hash。
 
-Displays an inline completion receipt after local ZIP export showing output counts, DPO filtering details, and package files.
+Live working sets exclude split=test by default. Including test items for export never unlocks them. The local ZIP receipt and manifest.json share a manifest_id and a 64-character SHA-256 content_hash.
 
 
 展示实际导出格式、条数、ZIP 文件名与包内文件表（manifest.json、dataset_card.md 及标准格式数据）；导出 DPO 偏好对时额外列出自动跳过的平局样本数/ID 及正反序位置偏置冲突样本数/ID；顶部操作栏同步提供「在文件与导出查看」按钮跳转全局导出记录。
@@ -35056,9 +35056,9 @@ Quick ref: Visible only while a mapped department identity session is active. Cl
 
 ## 全 34 类字段类型与三视图展示总表 / Complete Reference: All 34 Field Types & Three-View Rendering
 
-每列数据由「来源轴 × 类型轴」两个正交维度共同刻画，标注类再叠加「标注用途」：① 来源轴（数据从哪来）分为原始导入列（随原数据一起进入的素材、属性或随包真值）、平台派生列（在 Tars 内由预标注、质检打分、评估或相似检索算出的新列，带 run_id 与生效版本，重跑新版本时旧运行保留可回看，且不自动抢占画廊主图）与外部回流列（外部人工精标回件或外部训练集群回传的预测列，按文本 item_id 精确对齐）；② 类型轴（存什么格式）全平台统一 34 种，分为核心素材与模态内容（17）、基础属性与元信息（8）、标注与预测类型（9）；③ 标注用途标记（仅针对 9 种标注类型）区分人工真值、预标注待复核与模型预测，并显式绑定 target_field。例如：gt_boxes = 原始导入或外部精标回流 × detections × 人工真值；pred_yolo26s = 平台派生列 × detections × 模型预测；quality_score = 平台派生列 × number；ext_pred_v2 = 外部训练回流列 × detections × 模型预测。不原地覆盖边界：无论是外部训练回传预测，还是人工精标团队基于平台预标注修订后回传结果，一律写入独立新列，绝不原地覆盖已有的平台派生列或历史真值列。
+每列数据由「来源轴 × 类型轴」两个正交维度共同刻画，标注类再叠加「标注用途」：① 来源轴（数据从哪来）分为原始导入列（随原数据一起进入的素材、属性或随包真值）、平台派生列（在 Tars 内由预标注、质检打分、评估或相似检索算出的新列，带 run_id 与生效版本，重跑新版本时旧运行保留可回看，且不自动抢占画廊主图）与外部回流列（外部人工精标回件或外部训练集群回传的预测列，按文本 item_id 精确对齐，预测仅确认后覆盖同绑定可写列）；② 类型轴（存什么格式）全平台统一 34 种，分为核心素材与模态内容（17）、基础属性与元信息（8）、标注与预测类型（9）；③ 标注用途标记（仅针对 9 种标注类型）区分人工真值、预标注待复核与模型预测，并显式绑定 target_field。例如：gt_boxes = 原始导入或外部精标回流 × detections × 人工真值；pred_yolo26s = 平台派生列 × detections × 模型预测；quality_score = 平台派生列 × number；ext_pred_v2 = 外部训练回流列 × detections × 模型预测。默认写入独立新列；草稿同绑定可写预测列可在显式确认并记录审计后覆盖，平台派生列、人工真值与锁定测试集永不可覆盖。
 
-Every column is defined along two orthogonal axes—Source × Field Type—plus Annotation Use for the 9 annotation types: (1) Source Axis covers Original Intake Columns (raw assets, attributes, or delivered ground truth), Platform Derived Columns (computed inside Tars by pre-labeling, quality scoring, evaluation, or similarity runs with run_id and active revision; reruns keep prior runs inspectable and never hijack the gallery cover), and External Return Columns (human-labeled returns or external-training predictions aligned by exact string item_id); (2) Field Type Axis uses one unified 34-type catalog (17 Core Assets, 8 Basic Attributes, 9 Annotations & Predictions); (3) Annotation Use tags the 9 annotation types as Human Ground Truth, Pre-label Pending Review, or Model Prediction with explicit target_field binding. Examples: gt_boxes = Original/Human Return × detections × Ground Truth; pred_yolo26s = Platform Derived × detections × Model Prediction; quality_score = Platform Derived × number; ext_pred_v2 = External Training Return × detections × Model Prediction. No-in-place-overwrite boundary: both external-training predictions and human revisions of platform pre-labels always write into a new standalone column—never overwriting existing platform derived columns or prior ground-truth columns.
+Every column is defined along two orthogonal axes—Source × Field Type—plus Annotation Use for the 9 annotation types: (1) Source Axis covers Original Intake Columns (raw assets, attributes, or delivered ground truth), Platform Derived Columns (computed inside Tars by pre-labeling, quality scoring, evaluation, or similarity runs with run_id and active revision; reruns keep prior runs inspectable and never hijack the gallery cover), and External Return Columns (human-labeled returns or external-training predictions aligned by exact string item_id); (2) Field Type Axis uses one unified 34-type catalog (17 Core Assets, 8 Basic Attributes, 9 Annotations & Predictions); (3) Annotation Use tags the 9 annotation types as Human Ground Truth, Pre-label Pending Review, or Model Prediction with explicit target_field binding. Examples: gt_boxes = Original/Human Return × detections × Ground Truth; pred_yolo26s = Platform Derived × detections × Model Prediction; quality_score = Platform Derived × number; ext_pred_v2 = External Training Return × detections × Model Prediction. Create a draft prediction by default. Confirm and audit replacements with matching type and target. Protect truth, platform results, locked tests and releases.
 
 全平台统一维护这一套 34 种数据集字段类型，按业务角色归入三大分组：核心素材与模态内容（17 种）、基础属性与元信息（8 种）、标注与预测结果（9 种）。导入第 2 步预览表头按当前列的数据形态兼容度与当前开放行业范围，按这三大业务分组列出所有可合法转换的类型（隐藏不可能转换的行业二进制如 DICOM / 点云）；批量预标注时，不同模型厂商的原始返回格式由「模型网关适配层」统一归一化后，直接写入对应的字段类型列。
 

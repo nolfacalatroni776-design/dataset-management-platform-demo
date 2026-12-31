@@ -803,7 +803,7 @@
 <header class="eng-bar">
     <div class="brand"><span>Tars 研发参考</span><span class="pill">全链路可视化说明（9 章）</span></div>
     <nav aria-label="研发参考导航">
-      <a href="lifecycle-guide.html" aria-current="page">全链路可视化说明（9 章）</a><a href="reference.html">研发参考与架构动图</a><a href="index.html#list">3 期 37 项功能清单</a><a href="uml-reading.html">全局 UML 浏览器</a><a href="stage1-navigation.html">7 大导航入口</a><a href="access-spec.html">访问与权限规范</a>
+      <a href="lifecycle-guide.html" aria-current="page">全链路可视化说明（9 章）</a><a href="reference.html">研发参考与架构动图</a><a href="index.html#list">4 期 37 项功能清单</a><a href="uml-reading.html">全局 UML 浏览器</a><a href="stage1-navigation.html">7 大导航入口</a><a href="access-spec.html">访问与权限规范</a>
       <a href="../index.html" target="_blank" rel="noopener">返回主应用 ↗</a>
     </nav>
   </header>
@@ -901,7 +901,7 @@
           <rect class="n-box" x="14" y="116" width="206" height="72" rx="9" fill="var(--pg-soft-rose)" stroke="var(--pg-rose)" stroke-width="1.5"/>
           <text x="28" y="139" font-size="12.5" font-weight="700" fill="var(--foreground, #171717)">8. 找难例并送去精标/训练</text>
           <text x="28" y="157" font-size="11" fill="var(--muted-foreground, #475569)">评估错题 + 低置信/模型分歧</text>
-          <text x="28" y="174" font-size="10.5" fill="var(--muted-foreground, #64748b)">导包精标、发版导出给外部训练</text>
+          <text x="28" y="174" font-size="10.5" fill="var(--muted-foreground, #64748b)">导出清单、按 ID 回填预测并评估</text>
         </g>
 
         <path d="M 117 116 L 117 100 L 601 100 L 601 88" fill="none" stroke="var(--pg-rose)" stroke-dasharray="4 3" stroke-width="1.2" opacity="0.75" marker-end="url(#pa)"/>
@@ -1061,7 +1061,7 @@
           </tbody>
         </table>
         <div class="pg-boundary-box">
-          <strong>不原地覆盖边界：</strong>无论是外部训练集群回传的新预测，还是人工精标团队基于平台预标注修订后回传的结果，<strong>一律写入独立新列，绝不原地覆盖已有的平台派生列或历史真值列</strong>，确保每次运行与版本快照全程可追溯。
+          <strong>不原地覆盖边界：</strong>无论是外部训练集群回传的新预测，还是人工精标团队基于平台预标注修订后回传的结果，<strong>默认写入独立新列；草稿同绑定可写预测列可在显式确认并记录审计后覆盖，平台派生列、人工真值与锁定测试集永不可覆盖</strong>，确保每次运行与版本快照全程可追溯。
         </div>
       </div>
 
@@ -1725,7 +1725,7 @@
           <line x1="550" y1="47" x2="572" y2="47" stroke="var(--muted-foreground, #64748b)" stroke-width="1.4" marker-end="url(#pa4)"/>
 
           <rect x="574" y="12" width="168" height="70" rx="8" fill="var(--pg-soft-blue)" stroke="var(--pg-blue)" stroke-width="1.4"/>
-          <text x="584" y="35" font-size="11.5" font-weight="700" fill="var(--foreground, #171717)">4. 发快照对接外部训练</text>
+          <text x="584" y="35" font-size="11.5" font-weight="700" fill="var(--foreground, #171717)">4. 导出训练清单</text>
           <text x="584" y="54" font-size="10.3" fill="var(--muted-foreground, #475569)">发布只读版本，自动排除</text>
           <text x="584" y="70" font-size="10.3" fill="var(--muted-foreground, #475569)">test 集导出 SDK/CLI 清单</text>
 

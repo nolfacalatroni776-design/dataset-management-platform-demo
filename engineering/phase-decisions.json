@@ -3,20 +3,26 @@
   "phases": [
     {
       "phase": 1,
-      "title": "范围 1 · 基础功能",
-      "incremental": 33,
-      "cumulative": 33
+      "title": "范围 1 · 开源核心",
+      "incremental": 21,
+      "cumulative": 21
     },
     {
       "phase": 2,
-      "title": "范围 2 · 行业扩展",
-      "incremental": 2,
-      "cumulative": 35
+      "title": "范围 2 · 具身与评估",
+      "incremental": 8,
+      "cumulative": 29
     },
     {
       "phase": 3,
-      "title": "范围 3 · 高级专业",
-      "incremental": 2,
+      "title": "范围 3 · 医疗智驾与交付",
+      "incremental": 4,
+      "cumulative": 33
+    },
+    {
+      "phase": 4,
+      "title": "范围 4 · 后训练、文档与治理",
+      "incremental": 4,
       "cumulative": 37
     }
   ],
@@ -43,7 +49,7 @@
     },
     {
       "id": "F06",
-      "phase": 1,
+      "phase": 4,
       "name": "SQL 数据库与数仓只读查询导入"
     },
     {
@@ -73,12 +79,12 @@
     },
     {
       "id": "F12",
-      "phase": 1,
+      "phase": 2,
       "name": "不可变发布版本与版本 Diff"
     },
     {
       "id": "F13",
-      "phase": 1,
+      "phase": 2,
       "name": "空间成员权限、受控分享与回收站"
     },
     {
@@ -88,7 +94,7 @@
     },
     {
       "id": "F15",
-      "phase": 1,
+      "phase": 3,
       "name": "合规操作审计日志（5 列精简）与 CSV / JSONL 导出"
     },
     {
@@ -114,7 +120,7 @@
     {
       "id": "F20",
       "phase": 3,
-      "name": "医学影像三视图、具身动作片段、连续帧点云追踪（链接仅示例具身动作片段）"
+      "name": "医学影像三视图、具身动作片段、连续帧点云追踪"
     },
     {
       "id": "F21",
@@ -158,7 +164,7 @@
     },
     {
       "id": "F29",
-      "phase": 1,
+      "phase": 4,
       "name": "LLM 裁判打分 / 多候选偏好裁判（正反序防偏置校验）"
     },
     {
@@ -168,42 +174,42 @@
     },
     {
       "id": "F31",
-      "phase": 1,
+      "phase": 2,
       "name": "工作空间级全局任务监控与数据集筛选"
     },
     {
       "id": "F32",
-      "phase": 1,
+      "phase": 2,
       "name": "定量评估（2D 检测 / 偏好裁判 / ASR·单句 TTS / 跨帧跟踪 MOTA·IDF1）与错题下钻"
     },
     {
       "id": "F33",
-      "phase": 1,
+      "phase": 2,
       "name": "数据浏览预测难例（低置信度 / 多模型预测分歧）"
     },
     {
       "id": "F34",
-      "phase": 3,
+      "phase": 4,
       "name": "子集合并与子集复制"
     },
     {
       "id": "F35",
-      "phase": 1,
+      "phase": 3,
       "name": "对象存储桶授权连通性配置（S3/GCS/OSS/MinIO）与空间只读用量"
     },
     {
       "id": "F36",
-      "phase": 1,
+      "phase": 3,
       "name": "数据不出域公网熔断与内网隔离"
     },
     {
       "id": "F41",
-      "phase": 1,
+      "phase": 4,
       "name": "空间用量配额（BYOK）、角色权限与只读 License 状态"
     },
     {
       "id": "F51",
-      "phase": 1,
+      "phase": 2,
       "name": "外部训练：导出清单，在自有集群训练后回传预测并评估"
     }
   ]

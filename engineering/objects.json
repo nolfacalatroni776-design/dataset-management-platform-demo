@@ -2481,7 +2481,7 @@
         "name": "config",
         "group": "DAT",
         "type": "类型化规则配置",
-        "constraint": "按模态固化的评估指标与匹配阈值配置（2D/3D 检测、ASR WER/CER/DER、LLM/VLM 裁判与 RAG 忠实度），支持一键对接外部训练集群并回流评测。"
+        "constraint": "按模态固化的评估指标与匹配阈值配置（2D/3D 检测、ASR WER/CER/DER、LLM/VLM 裁判与 RAG 忠实度），可导出训练清单并按 ID 回填预测后评估。"
       }
     ],
     "operations": [
@@ -4146,7 +4146,7 @@
   },
   {
     "id": "ExternalTrainingHandoff",
-    "name": "外部训练对接与回流闭环",
+    "name": "训练清单交付记录",
     "domain": "D",
     "identity": "按 handoff_id 定位；锁定不可变发布快照 VER(datasetId,version) 与子集 SUB，强制排除 test 评估集，复用 forbidExport 与医疗 PHI 门禁，支持外部集群拉取与预测列回流 A/B 评测。",
     "type": "实体",
@@ -4168,7 +4168,7 @@
       {
         "name": "handoff_id",
         "type": "UUID",
-        "constraint": "外部训练对接记录主键。",
+        "constraint": "训练清单交付证据主键；复用导出、导入和评估。",
         "group": "PK"
       },
       {

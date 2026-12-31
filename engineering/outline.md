@@ -68,7 +68,7 @@
 - **ExportFile · 导出文件** [T2]（5 字段）：id
 - **AuditEntry · 审计事件** [T3]（3 字段）：id
 - **RunRecord · 运行记录** [T2]（4 字段）：run_id
-- **ExternalTrainingHandoff · 外部训练对接与回流闭环** [T2]（11 字段）：按 handoff_id 定位；锁定不可变发布快照 VER(datasetId,version) 与子集 SUB，强制排除 test 评估集，复用 forbidExport 与医疗 PHI 门禁，支持外部集群拉取与预测列回流 A/B 评测。
+- **ExternalTrainingHandoff · 训练清单交付记录** [T2]（11 字段）：按 handoff_id 定位；锁定不可变发布快照 VER(datasetId,version) 与子集 SUB，强制排除 test 评估集，复用 forbidExport 与医疗 PHI 门禁，支持外部集群拉取与预测列回流 A/B 评测。
 
 ## 域 E · 检索、画布、评估与线上回流（5）
 

@@ -37,25 +37,20 @@
 <header class="eng-bar">
     <div class="brand"><span>Tars 研发参考</span><span class="pill">7 大导航入口</span></div>
     <nav aria-label="研发参考导航">
-      <a href="lifecycle-guide.html">全链路可视化说明（9 章）</a><a href="reference.html">研发参考与架构动图</a><a href="index.html#list">3 期 37 项功能清单</a><a href="uml-reading.html">全局 UML 浏览器</a><a href="stage1-navigation.html" aria-current="page">7 大导航入口</a><a href="access-spec.html">访问与权限规范</a>
+      <a href="lifecycle-guide.html">全链路可视化说明（9 章）</a><a href="reference.html">研发参考与架构动图</a><a href="index.html#list">4 期 37 项功能清单</a><a href="uml-reading.html">全局 UML 浏览器</a><a href="stage1-navigation.html" aria-current="page">7 大导航入口</a><a href="access-spec.html">访问与权限规范</a>
       <a href="../index.html" target="_blank" rel="noopener">返回主应用 ↗</a>
     </nav>
   </header>
 <main class="eng-wrap">
   <h1 style="margin:0 0 6px;font-size:22px">Tars 平台 7 大一级导航与核心工作台入口</h1>
-  <p style="margin:0 0 18px;color:var(--ink2)">左侧有 7 个一级菜单。「外部训练对接」位于数据集内：打开概览或评估报告，再点开抽屉。模型广场管理模型目录与连接配置（商业 API BYOK 与已有私有推理端点）；集成管理仅管理对象存储、数据库数据源与 API 访问凭证。</p>
+  <p style="margin:0 0 18px;color:var(--ink2)">左侧有 7 个一级菜单。从概览或评估报告进入导出。模型广场管理模型目录与连接配置（商业 API BYOK 与已有私有推理端点）；集成管理仅管理对象存储、范围3数据库与 API 访问凭证。</p>
   <table>
     <thead><tr><th style="width:240px">菜单与模块</th><th style="width:220px">真实应用路由</th><th>核心能力职责</th><th style="width:140px">研发规格</th></tr></thead>
     <tbody>
       <tr>
         <td><strong>数据集管理 / Datasets</strong></td>
         <td><a href="../index.html#catalog" target="_blank" rel="noopener"><code>#catalog</code> ↗</a></td>
-        <td>打开数据集，选择版本和子集，导入样本或检查已有数据。</td>
-        <td><a href="reference.html#SHL-NAV-01">查阅模块规格 →</a></td>
-      </tr><tr class="sub-entry">
-        <td><div class="sub-indent"><span class="sub-badge">↳ 二级子入口（抽屉）</span><strong>数据集内：外部训练对接 / External Training</strong></div></td>
-        <td><a href="../index.html#e_eval?dataset=ds_road_202611" target="_blank" rel="noopener"><code>#e_eval?dataset=ds_road_202611</code> ↗</a></td>
-        <td>先到评估报告或概览，再打开外部训练对接抽屉，选择发布版并下载训练清单。</td>
+        <td>打开数据集，导出训练清单，按 ID 导入预测并评估。</td>
         <td><a href="reference.html#EXT-TRAIN-01">查阅模块规格 →</a></td>
       </tr><tr>
         <td><strong>本体管理 / Ontology</strong></td>
@@ -70,12 +65,12 @@
       </tr><tr>
         <td><strong>集成管理 / Integrations</strong></td>
         <td><a href="../index.html#integrations" target="_blank" rel="noopener"><code>#integrations</code> ↗</a></td>
-        <td>配置对象存储与只读数据库，在 API 访问中管理应用凭证。</td>
+        <td>配置四云对象存储和范围3只读 SQL，在 API 访问中管理应用凭证。</td>
         <td><a href="reference.html#SHL-NAV-05">查阅模块规格 →</a></td>
       </tr><tr>
         <td><strong>文件与导出 / Files &amp; Exports</strong></td>
         <td><a href="../index.html#exports" target="_blank" rel="noopener"><code>#exports</code> ↗</a></td>
-        <td>导出中心、CVAT / Label Studio 精标送标包、Mode A 引用清单 / Mode B 物理包交付与按尝试重试</td>
+        <td>训练清单归档、范围3机器人打包与 A9、CVAT / Label Studio 精标送标包、Mode A 引用清单 / Mode B 物理包交付与按尝试重试</td>
         <td><a href="reference.html#SHL-NAV-06">查阅模块规格 →</a></td>
       </tr><tr>
         <td><strong>任务监控 / Jobs Monitor</strong></td>
@@ -85,12 +80,12 @@
       </tr><tr>
         <td><strong>空间设置 / Workspace Settings</strong></td>
         <td><a href="../index.html#settings" target="_blank" rel="noopener"><code>#settings</code> ↗</a></td>
-        <td>管理成员和角色，查看存储用量与审计记录。私有部署可限制公网请求。</td>
+        <td>管理成员和角色，范围3查看存储用量与审计记录。私有部署可限制公网请求。</td>
         <td><a href="reference.html#SHL-NAV-07">查阅模块规格 →</a></td>
       </tr>
     </tbody>
   </table>
-  <p style="margin-top:16px;font-size:13px;color:var(--muted)">更多规范：<a href="access-spec.html">个人设备登录与应用 API 访问规范</a> · <a href="uml-reading.html">全局 UML 实体浏览器</a> · <a href="index.html#list">3 期 37 项功能清单</a></p>
+  <p style="margin-top:16px;font-size:13px;color:var(--muted)">更多规范：<a href="access-spec.html">个人设备登录与应用 API 访问规范</a> · <a href="uml-reading.html">全局 UML 实体浏览器</a> · <a href="index.html#list">4 期 37 项功能清单</a></p>
 </main>
 </body>
 </html>

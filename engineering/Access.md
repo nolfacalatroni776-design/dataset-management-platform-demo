@@ -47,6 +47,8 @@
 
 ## 5. /v1/ 接口与审计
 
+授权与访问事件持续写入；范围 3 开放审计日志查询与导出。
+
 ### 5.1 身份与记录
 
 每次请求独立 request_id。actor_type 为 person 时记 account_id、device_session_id；application 记 app_id、operator_id = null。管理操作另记本人 operator_id 和受影响 app_id。日志不存密钥、令牌或签名地址。

@@ -47,7 +47,7 @@
 <header class="eng-bar">
     <div class="brand"><span>Tars 研发参考</span><span class="pill">访问与权限规范</span></div>
     <nav aria-label="研发参考导航">
-      <a href="lifecycle-guide.html">全链路可视化说明（9 章）</a><a href="reference.html">研发参考与架构动图</a><a href="index.html#list">3 期 37 项功能清单</a><a href="uml-reading.html">全局 UML 浏览器</a><a href="stage1-navigation.html">7 大导航入口</a><a href="access-spec.html" aria-current="page">访问与权限规范</a>
+      <a href="lifecycle-guide.html">全链路可视化说明（9 章）</a><a href="reference.html">研发参考与架构动图</a><a href="index.html#list">4 期 37 项功能清单</a><a href="uml-reading.html">全局 UML 浏览器</a><a href="stage1-navigation.html">7 大导航入口</a><a href="access-spec.html" aria-current="page">访问与权限规范</a>
       <a href="../index.html" target="_blank" rel="noopener">返回主应用 ↗</a>
     </nav>
   </header>
@@ -91,6 +91,7 @@
 <div class="tbl-scroll"><table><thead><tr><th>动作</th><th>个人 CLI / SDK</th><th>入库应用 import</th><th>交付应用 manifest + annotations</th></tr></thead><tbody><tr><td>管理应用或成员</td><td>Owner 且在可授范围</td><td>拒绝</td><td>拒绝</td></tr><tr><td>提交入库</td><td>执行权和目标集管理权</td><td>可写草稿及已授权存储连接</td><td>拒绝</td></tr><tr><td>导出清单</td><td>版本读权和导出权</td><td>拒绝</td><td>固定发布版，限获准划分</td></tr><tr><td>附标注</td><td>另验标注层读权</td><td>拒绝</td><td>锁定任务与结果版本，缺 annotations 拒绝整次请求</td></tr><tr><td>下载原件</td><td>文件读权、下载权和来源授权</td><td>拒绝</td><td>缺 raw 则拒绝，清单不签发原件地址</td></tr><tr><td>查询作业</td><td>可见所属空间和数据集</td><td>重检授权</td><td>重检授权</td></tr><tr><td>下载既有产物</td><td>复查来源版本及文件权</td><td>job_id 不授予下载权</td><td>复查当前授权</td></tr></tbody></table></div>
 <p>越权或存储路径越界返回 403 ERR_PERMISSION_DENIED / ERR_STORAGE_UNTRUSTED；不可见作业返回 404 ERR_JOB_NOT_FOUND，不泄露名称。forbidExport 返回 403 ERR_EXPORT_FORBIDDEN，医疗影像缺脱敏声明拒绝交付。撤权立即停止新签发，既有短链接可能有效至到期。</p>
 <h2 id="sec-5">5. /v1/ 接口与审计</h2>
+<p>授权与访问事件持续写入；范围 3 开放审计日志查询与导出。</p>
 <h3 id="sub-1">5.1 身份与记录</h3>
 <p>每次请求独立 request_id。actor_type 为 person 时记 account_id、device_session_id；application 记 app_id、operator_id = null。管理操作另记本人 operator_id 和受影响 app_id。日志不存密钥、令牌或签名地址。</p>
 <p>LoginRequest 记录账号、空间、模式、设备、权限上限、TTL 和消费标记：PENDING → APPROVED / REJECTED / EXPIRED。DeviceSession 记录授权及最近活跃时间：ACTIVE → LOGGED_OUT / REVOKED。</p>
