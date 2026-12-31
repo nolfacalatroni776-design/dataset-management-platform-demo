@@ -1,8 +1,8 @@
 # Tars 产品研发需求审阅稿
 
-本稿收录 1526 条逐点手写的需求，按平台 7 大一级导航模块分组。编号用于定位同一条中英文规格。
+本稿收录 1530 条逐点手写的需求，按平台 7 大一级导航模块分组。编号用于定位同一条中英文规格。
 
-## 数据集管理（1072）
+## 数据集管理（1076）
 
 ### SHL-NAV-01 · 进入数据集管理目录 / Open the Dataset Catalog
 
@@ -20025,6 +20025,113 @@ Reconcile opaque request keys per shard. Reordered or repeated responses never r
 - PRE-MODEL-01 · 选择预标注模型、能力元数据声明与轻量确定性 Adapter / Choose Pre-label Model, Capability Metadata Declarations & Deterministic Adapter [口径联动 / Related behavior]：检查端点 / Check endpoint
 - PRE-ENVELOPE-01 · 结果信封与尝试键 / CanonicalEnvelope and attempts [口径联动 / Related behavior]：核对尝试记录 / Review attempts
 
+### VWR-FRAMESIM-01 · 在本条找相似画面 / Find similar frames in this item
+
+入口动作 / Entry action
+
+> 关联核心业务流程图：`FLOW-03-VECTOR` · 图 3 · 向量索引增量构建 + 混合/语义检索 + 语义画布圈选回流 / Fig 3 · Incremental Vector Index, Hybrid Search & Semantic Canvas Lasso Loop
+
+
+在回放中暂停后，按当前主激活机位的整帧画面或框选区域检索本条内再次出现的相似画面。默认采用颜色与布局基线编码；目标列缺少帧索引时先引导构建。
+
+Pause playback to search the active camera full frame or a drawn region for recurring stills within this item. Uses the declared color and layout baseline encoder; build a frame index first when missing.
+
+
+【操作速查】默认排除查询时刻前后各 2 秒，相隔不超过 1.5 秒的命中合并为一处区间。多机位默认仅查同机位，可切任意机位；点击热区或列表跳到该区间最相似帧。
+
+Quick ref: Excludes two seconds before and after the query time and merges hits up to 1.5 seconds apart into one range. Multi-camera viewers default to the same camera with an option for any camera; select a range to jump to its peak frame.
+
+
+距离已有关键帧不超过 0.5 秒且无选区时直接复用库内帧向量；超出距离或框选区域时按同一向量空间实时编码。单关键帧样本不生成条内热区，连续动作检索请使用事件片段。
+
+Reuses indexed keyframe vectors within 0.5 seconds when no region is drawn; encodes live in the identical vector space otherwise. Single-keyframe items disable within-item ranges; use Events for continuous motion.
+
+**关联需求 / Related requirements**
+
+- VEC-PLAN · 在向量构建计划中核对可复用向量与待新建计算量 / Review Reusable vs. Newly Computed Embeddings in Vector Preparation Plan [口径联动 / Related behavior]：查看帧索引构建计划 / Review frame index build plan
+- VWR-FRAMESIM-02 · 查找含相似画面的其他数据 / Find other items with similar frames [口径联动 / Related behavior]：查看其他数据中的相似画面 / Review matches in other items
+
+### VWR-FRAMESIM-02 · 查找含相似画面的其他数据 / Find other items with similar frames
+
+核心业务流 / Workflow
+
+> 关联核心业务流程图：`FLOW-03-VECTOR` · 图 3 · 向量索引增量构建 + 混合/语义检索 + 语义画布圈选回流 / Fig 3 · Incremental Vector Index, Hybrid Search & Semantic Canvas Lasso Loop
+
+
+在当前已授权浏览范围内检索包含相似画面的其他样本，自动排除当前样本的全部机位。每条样本仅列一张结果卡，展示最高相似度、峰时刻与命中处数。
+
+Searches other authorized items in the current browse scope while excluding all cameras of the active item. Lists each matching item once with its best score, peak timestamp and matched range count.
+
+
+【操作速查】点击卡片直接打开目标样本并定位到最高匹配帧。勾选多条命中结果后，可直接移动到子集或划分、发起批量预标注或导出已选样本。
+
+Quick ref: Select a card to open the target item at its best matching frame. Check multiple items to move them to a subset or split, start batch pre-labeling or export the selected list.
+
+
+移动操作会改变草稿中的子集或划分归属，不复制原数据。跨条勾选名单独立于外层浏览勾选，版本、修订或权限变更时自动失效并阻止越权操作。
+
+Moving updates draft subset or split membership without copying items. Cross-item selection stays isolated from outer browse checkboxes and invalidates when version, revision or access changes.
+
+**关联需求 / Related requirements**
+
+- BRW-MOVE-01 · 将已勾选草稿样本批量移动至同子集其他划分或兼容子集 / Move Selected Draft Samples to Another Split or Compatible Subset [口径联动 / Related behavior]：移动到子集或划分 / Move to subset or split
+- BRW-AI-01 · 从数据浏览直接对勾选或筛选命中样本发起批量预标注 / Launch Batch Pre-labeling Directly from Browse Selection or Filtered Hits [口径联动 / Related behavior]：发起批量预标注 / Start batch pre-labeling
+- BRW-EXP-01 · 从数据浏览按勾选、命中或下钻名单发起受控导出 / Launch Controlled Export from Browse Selection, Filtered Hits, or Drill-Down Roster [口径联动 / Related behavior]：导出已选样本 / Export selected items
+
+### IMP-CALIB-01 · 核对首帧投影 / Check the first frame projection
+
+指标与展示 / Metric
+
+> 关联核心业务流程图：`FLOW-01-IMPORT` · 图 1 · 两模式三端全开、媒体按值识别、合规门禁与草稿落库 / Fig 1 · Two Modes Across 3 Channels, Value-Based Media Detection, Compliance Gate & Draft Commit
+
+
+在导入第 2 步对来源中首个包含标定映射的样本首帧执行全机位体检，逐路核对刚体矩阵、图像尺寸、空间落图与多传感器同步差。
+
+Runs an all-camera check in Import Step 2 on the first frame of the first mapped sample, verifying rigid-body matrices, image dimensions, spatial projection and multi-sensor timing skew.
+
+
+【操作速查】展示实际抽检帧号、可测机位数与最严重异常原因。按受影响机位修正非法旋转矩阵、缩放后未更新的内参或缺失字段，缺少独立对应点时不显示像素误差。
+
+Quick ref: Displays the inspected frame ID, measurable camera count and most severe reason. Fix invalid rotation matrices, stale scaled intrinsics or missing fields per camera; pixel error stays blank without independent correspondences.
+
+
+预览结论仅代表所示首帧，不推断整批通过，也不跳过坏帧寻找通过项。严重标定错误阻断该配对以已标定数据提交，允许未标定导入时保持明确降级提示。
+
+Preview results cover only the displayed frame, never infer batch-wide pass status and never skip broken frames. Severe calibration errors block calibrated commit while allowing explicit uncalibrated fallback when supported.
+
+**关联需求 / Related requirements**
+
+- IMP-KITTI-CHECK · 查看 KITTI 首帧 3D→2D 投影校验结果 / Inspect KITTI first-frame 3D→2D projection verification [口径联动 / Related behavior]：查看 KITTI 专属投影细节 / Review KITTI projection details
+- QUAL-CALIB-01 · 多传感器外参一致性体检 / Check multi-sensor calibration [口径联动 / Related behavior]：了解全量多传感器标定体检 / Review full multi-sensor calibration audit
+
+### QUAL-CALIB-01 · 多传感器外参一致性体检 / Check multi-sensor calibration
+
+核心业务流 / Workflow
+
+> 关联核心业务流程图：`FLOW-01-IMPORT` · 图 1 · 两模式三端全开、媒体按值识别、合规门禁与草稿落库 / Fig 1 · Two Modes Across 3 Channels, Value-Based Media Detection, Compliance Gate & Draft Commit
+
+
+对范围内每条多传感器样本的全部帧对统一执行刚体正交性、行列式右手系、内参分辨率匹配、空间落图、重投影偏移与时间同步体检，任一机位异常即记该样本异常一次，缺测单独统计。
+
+Audits every frame pair per multi-sensor item for rotation orthogonality, right-handed determinant, intrinsic resolution match, spatial projection, reprojection error and timing skew. Counts each item once if any camera fails and reports missing evidence separately.
+
+
+【操作速查】在数据质量扫描中勾选该规则后，可按异常原因筛选分布并下钻对应样本与出错机位。在多视角查看器中开启验证投影开关，直接核对重投影像素偏移、同步差与正交误差。
+
+Quick ref: Select this check in Data Quality Scan to filter anomalies by reason and drill directly into the affected item and camera. Enable Verify projection in the multi-camera viewer to inspect reprojection offset, sync skew and orthogonality.
+
+
+重投影误差大于 1.5 像素、同步差大于 15 毫秒或正交误差不小于 0.001 时触发告警或阻断；单指标保留真实零值，缺参照时不填充示例数值。已发布版本仅生成独立只读报告，不修改快照行。
+
+Flags reprojection error above 1.5 px, sync skew above 15 ms or orthogonality error at or above 0.001. Preserves true zero readings and leaves missing references unmeasured. Published versions store standalone read-only reports without mutating snapshot rows.
+
+**关联需求 / Related requirements**
+
+- VWR-BEV-CALIB · 展开可折叠标定面板核对 3D 目标几何与传感器内外参修订 / Inspect 3D Object Geometry and Multi-Sensor Calibration Revision Panel [口径联动 / Related behavior]：查看多视角标定参数面板 / Inspect multi-camera calibration panel
+- QUAL-REPROJ · 重投影误差 / Reprojection error [口径联动 / Related behavior]：核对重投影误差口径 / Review reprojection error definition
+- QUAL-SYNC · 传感器同步差 / Sensor skew [口径联动 / Related behavior]：核对传感器同步差口径 / Review sensor sync skew definition
+- QUAL-ORTHO · 旋转正交误差 / Rotation orthogonality [口径联动 / Related behavior]：核对旋转正交误差口径 / Review rotation orthogonality definition
+
 ### PRE-ENVELOPE-01 · 结果信封与尝试键 / CanonicalEnvelope and attempts
 
 核心业务流 / Workflow
@@ -20293,9 +20400,9 @@ orthoErr 取外参旋转子矩阵 R 的 ‖RᵀR−I‖F，排除平移。
 orthoErr computes the Frobenius norm of R transpose times R minus identity, excluding translation.
 
 
-超过 0.01 复核。矩阵缺失或非有限时返回不可测。
+达到 0.001 时拦截。缺失不可测，非有限矩阵拒绝投影。
 
-Review above 0.01. Missing or nonfinite matrices are unmeasurable.
+Block at or above 0.001. Missing matrices are unmeasurable; nonfinite entries prevent projection.
 
 **关联需求 / Related requirements**
 
@@ -22225,9 +22332,9 @@ Projects first-frame 3D boxes onto the 2D camera plane using calibration matrice
 On pass, reports frame ID, matched/checked boxes, mean 2D IoU, LiDAR coordinate conversion, and DontCare count; on warning, alerts the user to verify P2, R0_rect, and Tr_velo_to_cam in calib/*.txt.
 
 
-该校验为预检提示，不修改原始标定文件。
+该校验不修改原始标定文件。通用自检覆盖首帧各机位，整批漂移请运行数据质量扫描。
 
-Non-destructive preflight check that never alters source calibration files.
+Source calibration stays intact. The general check covers first-frame cameras; scan Data Quality for batch drift.
 
 **关联需求 / Related requirements**
 

@@ -5352,6 +5352,30 @@
       "reading": "reference.html#PRE-BATCH-01"
     },
     {
+      "id": "VWR-FRAMESIM-01",
+      "name": "在本条找相似画面",
+      "englishName": "Find similar frames in this item",
+      "reading": "reference.html#VWR-FRAMESIM-01"
+    },
+    {
+      "id": "VWR-FRAMESIM-02",
+      "name": "查找含相似画面的其他数据",
+      "englishName": "Find other items with similar frames",
+      "reading": "reference.html#VWR-FRAMESIM-02"
+    },
+    {
+      "id": "IMP-CALIB-01",
+      "name": "核对首帧投影",
+      "englishName": "Check the first frame projection",
+      "reading": "reference.html#IMP-CALIB-01"
+    },
+    {
+      "id": "QUAL-CALIB-01",
+      "name": "多传感器外参一致性体检",
+      "englishName": "Check multi-sensor calibration",
+      "reading": "reference.html#QUAL-CALIB-01"
+    },
+    {
       "id": "PRE-ENVELOPE-01",
       "name": "结果信封与尝试键",
       "englishName": "CanonicalEnvelope and attempts",

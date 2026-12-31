@@ -1229,6 +1229,7 @@
         </div>
         <a class="t4429-ref-cta" href="reference.html#industry-import-recognition">查阅行业数据导入识别逻辑 →</a>
       </div>
+    <p class="pg-note">导入第 2 步：矿卡清单按传感器 ID 配对点云、相机与标定。多传感器外参投影自检只看首帧各机位；镜像矩阵或分辨率不符时，修正后再提交。</p>
     </section>
 
     <!-- 4 -->
@@ -1342,6 +1343,7 @@
       <div class="pg-note">
         <strong>把两种「空」严格分开：</strong>字段值是 <code>null</code> 或缺列，代表<strong>「还没标过 / 缺标注」</strong>；字段值是 <code>{"objects": []}</code>，代表<strong>「人工确认这张图里确实没有目标（空真值）」</strong>。如果模型在空真值图上画了框，评估时会如实记成误检（FP）。
       </div>
+    <p class="pg-note">回放暂停后点「找相似帧」。本条跳到热区峰值，其他数据按样本合并；默认同机位，可切任意机位或框选局部。缺帧索引先构建。颜色与布局只比较静态画面，连续动作请用事件片段。</p>
     </section>
 
     <!-- 5 -->
@@ -1459,6 +1461,7 @@
       <div class="pg-note">
         <strong>四个落地保障：</strong>① <strong>索引准备计划</strong>按「样本 ID + 字段 + 原件摘要 + 模型版本」算清可复用数、新增编码数和跳过数，确认再算，增量入库不重算旧图；② <strong>覆盖不全透明交代</strong>（如提示「已覆盖 80,000 / 100,000 条」并可一键补建），参考样本缺向量时不乱排；③ <strong>索引级轻量 ASR 与业务标注彻底隔离</strong>，绝不污染真值列；④ <strong>已保存视图（Saved Views）</strong>只存查询条件和列布局、不复制数据，新增样本后自动生效。
       </div>
+    <p class="pg-note">数据质量：选择标定列，运行多传感器外参一致性体检（calibrationAudit）。每条只计一次异常，按原因回看最差机位与帧。同步差超过 15 ms 或重投影超过 1.5 px 时告警，缺独立参照不报像素误差。</p>
     </section>
 
     <!-- 6 -->
