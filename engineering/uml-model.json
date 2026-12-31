@@ -6991,8 +6991,8 @@
     },
     {
       "id": "OVW-SHARE-01",
-      "name": "数据集权限与导出",
-      "englishName": "Dataset access and export",
+      "name": "数据集权限",
+      "englishName": "Dataset access",
       "reading": "reference.html#OVW-SHARE-01"
     },
     {
@@ -8893,32 +8893,32 @@
     },
     {
       "id": "R2-ALLOC-RATIO",
-      "name": "配置比例切分权重与可复现随机种子",
-      "englishName": "Configure Proportional Split Weights and Deterministic Seed",
+      "name": "配置划分比例与高级选项（可选）",
+      "englishName": "Split percentages and advanced options (optional)",
       "reading": "reference.html#R2-ALLOC-RATIO"
     },
     {
       "id": "R2-ALLOC-STANDARD",
-      "name": "处理子集缺少的标准划分（仅用现有 / 保存时自动补齐）",
-      "englishName": "Handle Missing Standard Splits (Use Existing vs. Create on Save)",
+      "name": "添加划分：常用名或自定义名称",
+      "englishName": "Add a split with a standard or custom name",
       "reading": "reference.html#R2-ALLOC-STANDARD"
     },
     {
       "id": "R2-ALLOC-LOCK",
-      "name": "锁定已建立的独立测试集以防止评估数据泄漏",
-      "englishName": "Lock Existing Test Split to Prevent Evaluation Leakage",
+      "name": "核对比例与来源分组，防止数据泄漏",
+      "englishName": "Check percentages and source groups to avoid leakage",
       "reading": "reference.html#R2-ALLOC-LOCK"
     },
     {
       "id": "R2-ALLOC-GROUP",
-      "name": "配置按同源字段分组防泄漏（同组不拆）",
-      "englishName": "Configure Group-Aware Split Anti-Leakage (Keep Groups Together)",
+      "name": "同字段样本不拆散",
+      "englishName": "Keep same-value rows together",
       "reading": "reference.html#R2-ALLOC-GROUP"
     },
     {
       "id": "R2-ALLOC-STRATA",
-      "name": "分层划分：按 weather 等类别字段平衡各划分",
-      "englishName": "Stratified allocation: balance splits by weather or another category",
+      "name": "按字段保持占比一致",
+      "englishName": "Match field distribution",
       "reading": "reference.html#R2-ALLOC-STRATA"
     },
     {
@@ -11107,8 +11107,8 @@
     },
     {
       "id": "SPLIT-DIRTY-REMOVE",
-      "name": "Owner 专属：测试集脏样本受控移除",
-      "englishName": "Owner-only controlled removal of dirty test samples",
+      "name": "从当前数据集删除所选样本",
+      "englishName": "Delete selected samples from the dataset",
       "reading": "reference.html#SPLIT-DIRTY-REMOVE"
     },
     {
@@ -14083,8 +14083,8 @@
     },
     {
       "id": "SET-CUSTOM-01",
-      "name": "工作空间内置角色范围说明（暂不启用自定义角色）",
-      "englishName": "Built-in workspace roles scope (custom roles inactive)",
+      "name": "内置角色与自定义角色",
+      "englishName": "Built-in and custom roles",
       "reading": "reference.html#SET-CUSTOM-01"
     },
     {

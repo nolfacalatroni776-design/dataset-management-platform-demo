@@ -43,15 +43,15 @@
   </header>
 <main class="eng-wrap">
   <h1 style="margin:0 0 6px;font-size:22px">Tars 平台 7 大一级导航与核心工作台入口</h1>
-  <p style="margin:0 0 18px;color:var(--ink2)">左侧有 7 个一级菜单。从概览或评估报告进入导出。模型广场管理模型目录与连接配置（商业 API BYOK 与已有私有推理端点）；集成管理仅管理对象存储、范围3数据库与 API 访问凭证。</p>
+  <p style="margin:0 0 18px;color:var(--ink2)">左侧一期有 6 个一级菜单，二期起增加任务监控，共 7 项。二期起可从概览或评估报告<a href="reference.html#EXT-TRAIN-01">导出训练清单</a>，在外部训练后按 ID 导入预测并评估。模型广场管理模型目录与连接配置，一期支持外部 BYOK，三期起可接入已有私有推理端点。集成管理负责对象存储、范围4数据库与 API 访问凭证。</p>
   <table>
     <thead><tr><th style="width:240px">菜单与模块</th><th style="width:220px">真实应用路由</th><th>核心能力职责</th><th style="width:140px">研发规格</th></tr></thead>
     <tbody>
       <tr>
         <td><strong>数据集管理 / Datasets</strong></td>
         <td><a href="../index.html#catalog" target="_blank" rel="noopener"><code>#catalog</code> ↗</a></td>
-        <td>打开数据集，导出训练清单，按 ID 导入预测并评估。</td>
-        <td><a href="reference.html#EXT-TRAIN-01">查阅模块规格 →</a></td>
+        <td>浏览目录、概览与样本，管理划分、预标注与模型评估。二期起支持发布版本与外部训练清单。</td>
+        <td><a href="reference.html#SHL-NAV-01">查阅模块规格 →</a></td>
       </tr><tr>
         <td><strong>本体管理 / Ontology</strong></td>
         <td><a href="../index.html#ontology" target="_blank" rel="noopener"><code>#ontology</code> ↗</a></td>
@@ -60,12 +60,12 @@
       </tr><tr>
         <td><strong>模型广场 / Model Hub</strong></td>
         <td><a href="../index.html#studio" target="_blank" rel="noopener"><code>#studio</code> ↗</a></td>
-        <td>可用模型目录（含单条试用 Playground）与模型连接配置（商业外部 BYOK API 与组织自有私有推理端点接入）</td>
+        <td>可用模型目录（含单条试用 Playground）与模型连接配置（外部 BYOK，三期加私有推理端点）</td>
         <td><a href="reference.html#SHL-NAV-03">查阅模块规格 →</a></td>
       </tr><tr>
         <td><strong>集成管理 / Integrations</strong></td>
         <td><a href="../index.html#integrations" target="_blank" rel="noopener"><code>#integrations</code> ↗</a></td>
-        <td>配置四云对象存储和范围3只读 SQL，在 API 访问中管理应用凭证。</td>
+        <td>配置四云对象存储和范围4只读 SQL，在 API 访问中管理应用凭证。</td>
         <td><a href="reference.html#SHL-NAV-05">查阅模块规格 →</a></td>
       </tr><tr>
         <td><strong>文件与导出 / Files &amp; Exports</strong></td>
@@ -80,7 +80,7 @@
       </tr><tr>
         <td><strong>空间设置 / Workspace Settings</strong></td>
         <td><a href="../index.html#settings" target="_blank" rel="noopener"><code>#settings</code> ↗</a></td>
-        <td>管理成员和角色，范围3查看存储用量与审计记录。私有部署可限制公网请求。</td>
+        <td>管理成员和角色，范围3查看审计记录，范围4查看存储用量。私有部署可限制公网请求。</td>
         <td><a href="reference.html#SHL-NAV-07">查阅模块规格 →</a></td>
       </tr>
     </tbody>

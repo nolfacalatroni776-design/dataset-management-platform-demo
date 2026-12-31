@@ -4,13 +4,13 @@
     {
       "phase": 1,
       "title": "范围 1 · 开源核心",
-      "incremental": 21,
-      "cumulative": 21
+      "incremental": 23,
+      "cumulative": 23
     },
     {
       "phase": 2,
-      "title": "范围 2 · 具身与评估",
-      "incremental": 8,
+      "title": "范围 2 · 具身与外训",
+      "incremental": 6,
       "cumulative": 29
     },
     {
@@ -75,7 +75,7 @@
     {
       "id": "F11",
       "phase": 1,
-      "name": "标准 train / val / test 比例切分与防泄漏分组"
+      "name": "自定义划分、按比例或手选分配与同组防泄漏"
     },
     {
       "id": "F12",
@@ -85,7 +85,7 @@
     {
       "id": "F13",
       "phase": 2,
-      "name": "空间成员权限、受控分享与回收站"
+      "name": "多工作空间与数据集禁导策略"
     },
     {
       "id": "F14",
@@ -179,12 +179,12 @@
     },
     {
       "id": "F32",
-      "phase": 2,
+      "phase": 1,
       "name": "定量评估（2D 检测 / 偏好裁判 / ASR·单句 TTS / 跨帧跟踪 MOTA·IDF1）与错题下钻"
     },
     {
       "id": "F33",
-      "phase": 2,
+      "phase": 1,
       "name": "数据浏览预测难例（低置信度 / 多模型预测分歧）"
     },
     {

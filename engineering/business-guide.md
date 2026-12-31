@@ -47,7 +47,7 @@ Catalog queries pass `workspace_id`, `scope` (`all` | `managed`), `q`, and pagin
 Dataset managers use the header Import button to load new batches or backfill fields into the active draft.
 
 
-仅在当前查看可写草稿且具备数据集管理权限时启用；查看已发布版本时按钮置灰并提示「已发布版本为只读快照，请切换到草稿版本操作」，无管理权时置灰并提示联系数据集管理员。
+仅在当前查看可写草稿且具备数据集管理权限时启用；查看已发布版本时按钮置灰并提示「已发布版本仅支持查看，请切换到草稿版本操作」，无管理权时置灰并提示联系数据集管理员。
 
 Enabled only when viewing a writable draft with dataset management rights. Disabled on published versions with a read-only snapshot hint, and disabled for non-managers with a permission hint.
 
@@ -67,15 +67,15 @@ Opens the two-step Import flow (Choose Source → Preview & Import) for adding i
 
 **用户故事 / User Story**
 
-项目交接、核对存储位置或回收数据集时，用户可从数据集页头右上角「更多」打开「数据集设置」弹窗。
+在数据集页头点击「更多」，查看当前可用的数据集设置。
 
-Opens the Dataset Settings modal from the dataset header More button for ownership transfer, storage inspection, and dataset deletion.
+Open More in the dataset header to see the available dataset settings.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-所有角色均可见「更多」按钮并打开包含「转移负责人」「存储设置」「删除数据集」3 项的弹窗；无权操作项保持可见但置灰禁用，并附带具体禁用原因提示（存储设置始终可查看）。
+一期仅显示存储设置，二期起增加转移负责人，四期增加删除数据集。无权执行的操作置灰并说明原因。
 
-Visible to all roles and opens a 3-item modal (Transfer Ownership, Storage Settings, Delete Dataset). Unauthorized actions stay visible but disabled with explicit reasons; Storage Settings is always viewable.
+Phase 1 shows only Storage Settings. Phase 2 adds Transfer Ownership and phase 4 adds Delete Dataset. Unavailable actions are disabled with a reason.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -286,9 +286,9 @@ Creating a new pre-labeling batch requires an active writable draft plus dataset
 
 **用户故事 / User Story**
 
-实时工作集直接读写，不显示发布和切换入口；已发布快照始终只读。开启版本管理后，用户可在页头版本下拉器或概览右侧版本列表中随时切换查看不同快照或草稿。
+未开启版本管理时直接读写当前数据，不显示发布和切换入口。开启后可在页头或概览右侧切换版本。已发布版本仅支持查看。
 
-A live working set has no publish or switch controls. Released snapshots remain immutable. With versioning enabled, switch between readable releases and the active draft from the header version dropdown or the Overview Versions list.
+Without versioning, edit current data directly. Publish and switch controls appear only with versioning. Switch in the header or Overview. Published versions are view-only.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -2871,9 +2871,9 @@ Local tables, object manifests, and SQL queries update existing items by exact t
 
 **交互与业务规则 / Interaction & Business Rules**
 
-精确文本 ID 匹配，普通列默认只填空值并保留 0 与 false；仅未发布草稿可勾选 `overwrite_draft_column` 覆盖命中行并记审计日志，锁定 test 划分与已发布版本始终只读；重复 ID 整组拒绝，冲突整行跳过；衍生媒体支持 FileRef 与 `derived_from`，向量/张量仅存路径或结构声明，新标注列须显式绑定兼容 `target_field`。
+精确文本 ID 匹配，普通列默认只填空值并保留 0 与 false；仅未发布草稿可勾选 `overwrite_draft_column` 覆盖命中行并记审计日志，已发布版本始终只读；重复 ID 整组拒绝，冲突整行跳过；衍生媒体支持 FileRef 与 `derived_from`，向量/张量仅存路径或结构声明，新标注列须显式绑定兼容 `target_field`。
 
-Matches exact text IDs; regular fields fill blanks only while preserving 0 and false. Only unpublished drafts may enable `overwrite_draft_column` (audited), while locked test items and releases remain read-only. Duplicate ID groups reject, conflicts skip the row, derived media uses FileRef/`derived_from`, vectors/tensors stay declaration-only, and new annotation columns require an explicit compatible `target_field`.
+Matches exact text IDs; regular fields fill blanks only while preserving 0 and false. Only unpublished drafts may enable `overwrite_draft_column` (audited), while releases remain read-only. Duplicate ID groups reject, conflicts skip the row, derived media uses FileRef/`derived_from`, vectors/tensors stay declaration-only, and new annotation columns require an explicit compatible `target_field`.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -2883,9 +2883,9 @@ Shows live valid, unchanged, rejected counts and column coverage before commit, 
 
 **关键数据与接口契约 / Data & Contract**
 
-按 ID 补列默认只补空值，标注另写新列。仅未发布草稿可勾选 overwrite_draft_column，按 item_id 覆盖命中行，记录操作者、列名和行数。锁定 test 和已发布版本只读。
+按 ID 补列默认只补空值，标注另写新列。仅未发布草稿可勾选 overwrite_draft_column，按 item_id 覆盖命中行，记录操作者、列名和行数。已发布版本只读。
 
-Fill blanks or create a separate annotation column by default. Enable overwrite_draft_column only on an unpublished draft. Match item_id and log the actor, columns and affected rows. Locked test items and published versions stay read-only.
+Fill blanks or create a separate annotation column by default. Enable overwrite_draft_column only on an unpublished draft. Match item_id and log the actor, columns and affected rows. Published versions stay read-only.
 
 **关联需求 / Related requirements**
 
@@ -3980,9 +3980,9 @@ Count live version members matching both subset and split identifiers. Report ac
 A manager opens Split data on a draft subset row. Ratio allocation uses every active member of that subset. Clicking its train count only opens the existing training rows for browsing.
 
 
-例如道路 V1.1 的 day 共 240 条。原有 48 条测试记录固定后，训练和验证按 8:2 分配剩余 192 条，预览为 154 / 38 / 48。确认前不改归属，确认后也不改 night 的 120 条或 V1.0 快照。
+道路 day 的 240 张图按 80%、10%、10% 重分为 192、24、24 张；也可分出 bench_q1。
 
-For example, day in road V1.1 has 240 members. Locking 48 test rows and dividing the other 192 at 8:2 previews 154 / 38 / 48. Nothing moves before confirmation. The 120 night members and V1.0 snapshot remain intact.
+Reassign 240 day images at 80/10/10 to obtain 192, 24 and 24 images, or allocate a share to bench_q1.
 
 **关联需求 / Related requirements**
 
@@ -4173,9 +4173,9 @@ Manages splits in the subset: view live counts, add empty splits, rename display
 
 **交互与业务规则 / Interaction & Business Rules**
 
-展示「Split 名称」「本版样本数」「操作」3 列表格，支持「重命名」（更新展示名）与「移除 / 合并」（至少保留 1 个划分，非空时须选同子集承接划分）；下方提供「新增空 Split」与底部「按比例切分 / 划入样本」主按钮；Owner 在含测试样本的草稿上还可见「测试集脏样本受控移除」折叠区。
+查看划分名称和样本数，重命名或移除、合并划分。至少保留一个划分；移除非空划分时需选择同子集的目标划分。可新增空划分，或按比例切分、手动划入样本。
 
-Renders a 3-column table (Split, Items in Version, Actions) with Rename and Remove / Merge (keeping >=1 split; non-empty requires a destination), plus Add Empty Split, Split by Ratio / Assign, and the Owner-only dirty test removal disclosure.
+Review split names and counts, rename or merge splits, or add an empty split. Keep at least one split. To remove a populated split, select another in this subset. Use ratios or assign selected samples.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -6252,21 +6252,21 @@ Inspect individual media columns in Browse or run full reference validation duri
 - OVW-KPI-01 · 本版数据 / Version sample count [上游数据 / Data source]：资源引用数必然小于等于「本版数据」有效成员总数。 / External reference count is always a subset of total active version members.
 - OVW-STORAGE-01 · 查看当前数据集的默认写入存储与引用分布 / Inspect Dataset Default Storage & External Reference Summary [触发目标 / Opens]：点击存储设置可进一步核对这些引用所绑定的具体外部连接与授权前缀。 / Open Storage Settings to inspect the exact external connections and authorized prefixes behind these references.
 
-### OVW-SHARE-01 · 数据集权限与导出 / Dataset access and export
+### OVW-SHARE-01 · 数据集权限 / Dataset access
 
 入口动作 / Entry action
 
 **用户故事 / User Story**
 
-负责人在数据集页头打开权限面板，设置谁能维护草稿、谁能读取发布版，以及能否导出。
+一期管理者在权限面板维护管理者与可读成员。二期增加企业禁导，四期增加受控分享。
 
-Open dataset access to manage draft editors, release readers and export restrictions.
+Manage dataset managers and readers in phase 1. Enterprise export controls start in phase 2 and controlled links in phase 4.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-检查管理员、读取者与禁导开关，保存后生效。可用的分享链接只定位内容，收件人仍须有读取权限。
+保存后生效。可用的分享链接只定位内容，收件人仍须有读取权限。
 
-Check managers, readers and the export switch, then save. When available, links only locate content; recipients still need read access.
+Save to apply. A link locates content and never grants read access.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -6285,9 +6285,9 @@ No unauthenticated public URLs or QR codes are issued; opening the panel or copy
 
 **用户故事 / User Story**
 
-数据集管理员在「权限设置」页签完成管理范围、访问范围与禁导出保护调整后，点击底部「保存」立即写入生效。
+一期只保存 managers 和 readers，不修改 forbidExport。二期起禁止导出仍受企业许可校验。
 
-Dataset managers click Save on the Permissions tab to commit management scope, access scope, and export protection policy.
+Save only managers and readers in phase 1, preserving forbidExport. From phase 2, export restrictions require an enterprise license.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -6746,9 +6746,9 @@ Pressing `Escape` closes the panel and restores focus to the trigger. Unapplied 
 Show how many samples match before acting on a batch.
 
 
-速查规则：结果列表上方展示「命中条数 / 范围内有效总条数」、当前版本、草稿或发布状态与修订号；存在多模态片段策展或帧命中时追加展示「· N 段/块」片段计数（样本行数不因片段数重复膨胀）；未应用筛选草稿时附「条件草稿待应用」提示，翻页不改变命中总数。
+速查规则：结果列表上方展示「命中条数 / 范围内有效总条数」，启用版本管理后显示版本、状态与修订号；存在多模态片段策展或帧命中时追加展示「· N 段/块」片段计数（样本行数不因片段数重复膨胀）；修改筛选条件后、应用前提示「筛选未应用」，翻页不改变命中总数。
 
-Quick rules: displays matched vs total live rows, version, draft/published state and revision above the list; appends "· N moments" when multimodal spans are active without inflating row count; flags pending filter drafts and keeps match totals stable across pagination.
+Quick rules: displays matched vs total live rows, plus version, status and revision when versioning is enabled; appends "· N moments" when multimodal spans are active without inflating row count; shows “Unapplied filters” before applying edits and keeps match totals stable across pagination.
 
 
 对所选版本、子集、划分中满足已应用字段条件及检索范围的成员计数。未提交的筛选草稿、每页大小和复选框勾选数均不参与。
@@ -10458,9 +10458,9 @@ Sample.has_overlap is true if any reference segment carries a true overlap flag.
 指标与展示 / Metric
 
 
-显示模型在本条录音上最不确定的一段，用于找出虽整体可读但局部难辨的样本。
+右侧「标注」显示本条录音的预测置信度覆盖与最低分，用于找出虽整体可读但局部难辨的样本。
 
-Expose the least certain predicted interval so local recognition problems remain visible even in a readable transcript.
+The Labels tab in the right sidebar shows confidence coverage and the lowest segment score so local recognition problems remain visible even in a readable transcript.
 
 
 以 0–1 小数显示；没有带有效分数的预测段时显示缺失，不用 0 代替。例如 [null, 0, 0.94, null] 只有 2/4 段有分，最低 0；四段全缺时显示 —。
@@ -11511,9 +11511,9 @@ When an ASR engineer investigates a recording with high error rates, they inspec
 
 **交互与业务规则 / Interaction & Business Rules**
 
-元数据徽标严格读取音频文件头或解码探针产出的原始封装/编码格式（如 `WAV / PCM`、`FLAC`、`MP3`）、原始采样率（如 `8 kHz` / `16 kHz` / `48 kHz`）与物理声道数（`1 ch` / `2 ch`）；与说话人标注数量彻底分开展示。
+右侧「信息」中的音频属性读取音频文件头或解码探针产出的原始封装/编码格式（如 `WAV / PCM`、`FLAC`、`MP3`）、原始采样率（如 `8 kHz` / `16 kHz` / `48 kHz`）与物理声道数（`1 ch` / `2 ch`）；与说话人标注数量彻底分开展示。
 
-Reads container/codec (`WAV/PCM`, `FLAC`, `MP3`), original sample rate (`8 kHz`, `16 kHz`, `48 kHz`), and physical channel count (`1 ch`, `2 ch`) strictly from the source file header/decoder, separated clearly from annotated speaker counts.
+The Info tab in the right sidebar reads container/codec (`WAV/PCM`, `FLAC`, `MP3`), original sample rate (`8 kHz`, `16 kHz`, `48 kHz`), and physical channel count (`1 ch`, `2 ch`) strictly from the source file header/decoder, separated clearly from annotated speaker counts.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -13314,15 +13314,15 @@ At generation, compare the saved value with the actual eligible population. It m
 
 **用户故事 / User Story**
 
-当数据负责人在可写草稿中需要一次性把整批新入库样本按 `70% / 15% / 15%` 切分为训练、验证与测试集，或者只想把手工挑出的几条非测试样本调整到验证集时，在数据划分页顶部切换「切分方式」。
+要给 240 张图重新划分，选按比例切分；只纠正一张测试图，勾选该图再指定目标。
 
-When a data owner wants to partition an entire draft subset by ratio (e.g., 70% / 15% / 15% across train/val/test) or move specific hand-picked non-test samples into validation, they choose the allocation mode at the top of the Split Allocation workbench.
+Split 240 images by ratio or select a single test image and choose its new destination.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-提供两种互斥模式：①「按比例切分（train / val / test）」针对当前子集全部可分配成员，支持随机种子复现、同源分组防泄漏与按属性分层平衡；②「勾选样本划入目标 Split」仅列示非锁定的可移动成员与现有非测试目标划分，精确微调局部成员归属。普通无划分语料子集可保持不划分直接发布。
+按比例切分覆盖整个子集；勾选样本划入目标划分只改所选项。两种方式均可添加划分。
 
-Offers two mutually exclusive modes: (1) "Split by Ratio" partitions all eligible subset members with deterministic seed, group anti-leakage, and stratification; (2) "Assign Selected Samples" lists only movable non-test members and existing non-test destinations for targeted adjustments. Ordinary corpus subsets may remain unsplit.
+Split by ratio covers the subset. Assign selected samples moves only checked items. Both modes allow new splits.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -13333,89 +13333,89 @@ Switching modes immediately clears any unsaved preview so stale plans cannot be 
 **关联需求 / Related requirements**
 
 - R2-ALLOC-PRE · 预览划分成员数 / Preview split membership counts [触发目标 / Opens]：配置完切分方式与参数后先生成并核对成员去向预览，再决定是否保存。 / Generate and inspect a non-destructive preview of member counts before saving.
-- R2-ALLOC-RATIO · 配置比例切分权重与可复现随机种子 / Configure Proportional Split Weights and Deterministic Seed [口径联动 / Related behavior]：选择按比例切分时配置百分比/相对权重与随机种子。 / Proportional mode configures percentages or relative weights and random seed.
+- R2-ALLOC-RATIO · 配置划分比例与高级选项（可选） / Split percentages and advanced options (optional) [口径联动 / Related behavior]：配置各划分比例，按需调整随机种子。 / Set percentages and optionally change the seed.
 
-### R2-ALLOC-RATIO · 配置比例切分权重与可复现随机种子 / Configure Proportional Split Weights and Deterministic Seed
+### R2-ALLOC-RATIO · 配置划分比例与高级选项（可选） / Split percentages and advanced options (optional)
 
 表单配置 / Form field
 
 **用户故事 / User Story**
 
-当算法工程师首次为新子集建立 `train / validation / test` 三划分，或后续补充新样本后希望在保持既有测试集不动的前提下把剩余样本按比例重分给训练与验证集时，在此输入各划分比例权重与随机种子。
+道路 day 的 240 张图按 80%、10%、10% 重分为 192、24、24 张；也可分出 bench_q1。
 
-When an ML engineer initializes `train / validation / test` splits for a new subset—or later redistributes newly added non-test samples across train and validation while keeping existing test members frozen—they enter weights and a deterministic random seed here.
+Reassign 240 day images at 80/10/10 to obtain 192, 24 and 24 images, or allocate a share to bench_q1.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-两种输入模式自动适配：当子集尚无测试集成员时，各目标划分填写百分比且总和必须严格等于 `100%`（首次分入测试集后该批测试成员自动锁定）；当子集已存在锁定测试成员时，测试集显示只读固定条数与占比，其余可移动成员按「相对权重」在训练与验证划分间切分。随机种子（0 至 2,147,483,647 整数，默认 42）保证同成员集合下切分结果 100% 可复现。
+全部划分含 test 都可填非负比例，合计 100%。高级选项默认收起。随机种子默认 42；相同输入和数字每次切分结果完全一致。
 
-Adapts automatically: when no test members exist yet, percentages must sum to exactly `100%` (and the initial test allocation locks those members); once test members are locked, test displays read-only fixed count/share while remaining members split by relative weights across train and validation. An integer seed (`0–2,147,483,647`, default `42`) guarantees deterministic reproducibility.
+Set nonnegative percentages totaling 100% across all splits including test. Advanced options start collapsed. Random Seed defaults to 42; the same inputs and number reproduce the exact same split.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-存在负数、非数值、首次分配百分比总和不等于 100%，或相对权重全为 0 时阻止生成预览并给出精确行内报错；修改任意权重或种子立即失效旧预览，必须重新预览确认后才可提交。
+比例最多两位小数，种子为 0 到 2147483647 的整数。修改后须重新预览。
 
-Negative or non-numeric values, initial percentages not summing to 100%, or all-zero relative weights block preview generation with inline errors. Any weight or seed change invalidates prior previews.
+Use up to two decimal places and an integer seed from 0 to 2147483647. Preview again after edits.
 
 **关联需求 / Related requirements**
 
-- R2-ALLOC-LOCK · 锁定已建立的独立测试集以防止评估数据泄漏 / Lock Existing Test Split to Prevent Evaluation Leakage [口径联动 / Related behavior]：已有测试成员时，测试集自动转为只读固定且不参与比例重分。 / Existing test members become read-only and excluded from ratio redistribution.
+- R2-ALLOC-LOCK · 核对比例与来源分组，防止数据泄漏 / Check percentages and source groups to avoid leakage [口径联动 / Related behavior]：核对比例及来源分组，避免同组跨划分。 / Check percentages and keep each source group intact.
 - R2-ALLOC-PRE · 预览划分成员数 / Preview split membership counts [触发目标 / Opens]：核验权重与种子合法后点击生成预览查看目标数与实际分配偏差。 / Generates a preview showing target vs. actual member counts per split.
 
-### R2-ALLOC-STANDARD · 处理子集缺少的标准划分（仅用现有 / 保存时自动补齐） / Handle Missing Standard Splits (Use Existing vs. Create on Save)
+### R2-ALLOC-STANDARD · 添加划分：常用名或自定义名称 / Add a split with a standard or custom name
 
 表单配置 / Form field
 
 **用户故事 / User Story**
 
-当一个仅含 `default` 或仅含 `train` 的草稿子集准备按比例切分出验证集与测试集时，负责人决定是只在现有划分间分配，还是在最终保存分配时同步创建缺少的标准划分（`train` / `validation` / `test`）。
+只有 train 时，可一键添加 validation，或输入 bench_q1 并指定用途。
 
-When a draft subset currently has only `default` or `train` and needs validation and test splits via ratio allocation, the owner decides whether to allocate across existing splits only or create missing standard splits (`train` / `validation` / `test`) upon saving.
+With only train present, add validation in one click or enter bench_q1 and choose a purpose.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-当检测到标准三划分不完整时显示此选择器：选「只用现有」时仅对当前已注册的标准划分分配比例；选「创建缺少项」时预览会提前计入待创建的标准划分并在点击「确认保存分配」的同一事务中创建划分与用途标记，取消预览不产生任何空划分。
+两种模式下点「+ 添加划分」。自定义默认仅分析，可选训练、验证或测试。确认保存时把名称和用途写入 subset.splits 与 splitPurposes。
 
-Appears whenever standard splits are incomplete: "Use existing only" allocates strictly across already-registered splits; "Create missing splits" includes absent standard splits in preview and creates them atomically inside the final commit transaction—canceling preview creates nothing.
+Use + Add split in either mode. Custom splits default to analysis; training, validation and test are optional. Confirm to write names and purposes to subset.splits and splitPurposes.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-若现有子集没有任何可用的标准目标划分（例如仅有未指定用途的 `default`）且用户仍停留在「只用现有」，生成预览时立即阻断并明确提示切换为「创建缺少项」。
+名称限 1–64 位字母、数字、下划线或短横线，空名、重名及保留名不可用。取消预览不写入。
 
-If no usable standard destination exists yet (e.g., only an unspecified `default` split) and "Use existing only" is chosen, preview blocks with a clear prompt to switch to "Create missing splits".
+Use 1–64 letters, digits, underscores or hyphens. Reject empty, duplicate or reserved names. Canceling the preview writes nothing.
 
 **关联需求 / Related requirements**
 
-- R2-ALLOC-COMMIT · 提交并原子保存草稿的划分分配结果 / Commit and Atomically Persist Draft Split Allocation [触发目标 / Opens]：待补齐的标准划分与成员迁移在确认保存分配时于同一事务内落库。 / Missing standard splits and member moves commit together in one draft transaction.
+- R2-ALLOC-COMMIT · 提交并原子保存草稿的划分分配结果 / Commit and Atomically Persist Draft Split Allocation [触发目标 / Opens]：保存时同时写入划分和成员。 / Save splits and membership together.
 
-### R2-ALLOC-LOCK · 锁定已建立的独立测试集以防止评估数据泄漏 / Lock Existing Test Split to Prevent Evaluation Leakage
+### R2-ALLOC-LOCK · 核对比例与来源分组，防止数据泄漏 / Check percentages and source groups to avoid leakage
 
 表单配置 / Form field
 
 **用户故事 / User Story**
 
-当团队已为道路或客服数据集建立了 48 条独立测试集并在历次版本迭代中以此作为模型验收基准时，系统强制锁定已有测试成员，确保后续比例重分或手工调整都不会把测试样本挪进训练集或把训练样本掺入测试集，守住评估公正性。
+校正误划的测试样本时，可将同一视频的帧一起移动。
 
-Once a team establishes a holdout test split (e.g., 48 road samples) as its recurring acceptance benchmark across releases, the system locks those test members so future proportional redistributions or manual moves can never leak test samples into training or contaminate test.
+Correct test assignments by moving frames from one video together.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-首次对无测试成员的子集执行比例分配并保存后，系统自动激活测试集锁：此后的比例分配将测试集栏锁定为只读，仅在训练与验证之间按相对权重分配剩余成员；手选分配模式下既不列出已锁定的测试成员，也不提供测试集作为移入目标。
+工作集和草稿可重分 train、validation、test。按来源分组避免同组跨划分。常规导出默认排除测试用途，评估可复用只读清单或不可变发布版。
 
-After the first ratio allocation populates `test`, test locking engages automatically: subsequent ratio runs lock the test box read-only and distribute only remaining members across train/val; manual mode hides locked test members from selection and excludes `test` from destination pickers.
+Reassign train, validation and test in working sets and drafts. Group by source. Standard working-set exports exclude test by default. Reuse a frozen manifest or immutable release for evaluation.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-若启用了「按字段分组防泄漏（同源不拆）」且检测到同一来源分组（如同一段采集录像）同时横跨已锁定测试集与其他划分，系统立即阻断预览与保存并报出冲突来源组，严禁通过移动测试成员来强行消解冲突。
+同一母体横跨测试与非测试用途时停止提交，需整组调整。
 
-If group anti-leakage detects a source group (such as one continuous recording) spanning both the locked test set and another split, preview and commit both block with the conflicting group IDs—never moving test members to resolve the conflict.
+Move the whole source group if it would span test and non-test purposes.
 
 **关联需求 / Related requirements**
 
-- R2-ALLOC-GROUP · 配置按同源字段分组防泄漏（同组不拆） / Configure Group-Aware Split Anti-Leakage (Keep Groups Together) [口径联动 / Related behavior]：同源分组校验与测试集锁协同拦截跨划分同源泄漏。 / Group anti-leakage works together with the test lock to block cross-split source leakage.
-- SPL-PURPOSE · 配置划分用途（训练 / 验证 / 独立测试）与防泄漏边界 / Configure Split Purpose (Train / Validation / Test) and Leakage Guard [口径联动 / Related behavior]：仅划分用途标记为 `test` 的划分适用此不可变测试集保护规则。 / This immutability guard applies specifically to splits whose purpose is `test`.
+- R2-ALLOC-GROUP · 同字段样本不拆散 / Keep same-value rows together [口径联动 / Related behavior]：按字段分组可保留完整来源组。 / Group by a field to preserve source groups.
+- SPL-PURPOSE · 配置划分用途（训练 / 验证 / 独立测试）与防泄漏边界 / Configure Split Purpose (Train / Validation / Test) and Leakage Guard [口径联动 / Related behavior]：测试用途不进入训练清单。 / Training manifests omit test splits.
 
-### R2-ALLOC-GROUP · 配置按同源字段分组防泄漏（同组不拆） / Configure Group-Aware Split Anti-Leakage (Keep Groups Together)
+### R2-ALLOC-GROUP · 同字段样本不拆散 / Keep same-value rows together
 
 表单配置 / Form field
 
@@ -13433,23 +13433,23 @@ Lists eligible scalar metadata columns in the active subset (e.g., `session_grou
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-分组列与分层列（Stratify By）不可选择同一字段；若某组既有样本在已锁定的测试集又有样本在训练/验证集，立即阻断预览并提示先核查来源数据归属，禁止拆组或动测试集。
+默认不限制。选 video_id，同一段视频的帧会整组分进同一划分。分组和占比字段不能相同。
 
-The grouping column cannot be identical to the stratification column. If any group spans both locked test members and non-test splits, preview blocks and reports the crossing group rather than splitting it or moving test items.
+No limit by default. For example, video_id keeps all frames from one video in the same split. Use a separate distribution field.
 
 **关联需求 / Related requirements**
 
 - R2-ALLOC-PRE · 预览划分成员数 / Preview split membership counts [触发目标 / Opens]：在预览表中核查整组分配后的各划分实际样本数与目标比例偏差。 / Inspect group-induced count variance against target percentages in the preview table.
-- R2-ALLOC-LOCK · 锁定已建立的独立测试集以防止评估数据泄漏 / Lock Existing Test Split to Prevent Evaluation Leakage [口径联动 / Related behavior]：跨测试集边界的同源组将被测试集锁直接拦截。 / Any source group crossing the locked test boundary is blocked immediately.
+- R2-ALLOC-LOCK · 核对比例与来源分组，防止数据泄漏 / Check percentages and source groups to avoid leakage [口径联动 / Related behavior]：预览核对同源样本去向。 / Review related items together before saving.
 
-### R2-ALLOC-STRATA · 分层划分：按 weather 等类别字段平衡各划分 / Stratified allocation: balance splits by weather or another category
+### R2-ALLOC-STRATA · 按字段保持占比一致 / Match field distribution
 
 表单配置 / Form field
 
 
-从本子集实际标量字段选一列，尽量让不同划分覆盖其类别。可另选同组字段，但两个字段不能相同。已经固定的测试名单不因类别分布而变动。
+默认不限制。选 weather，各划分中晴天/雨夜的占比尽量保持一致。分组字段和占比字段须不同。
 
-Choose one scalar column to balance category coverage. A different grouping field may be combined with it. The frozen test list does not change to satisfy category balance.
+No limit by default. For example, weather keeps sunny/rainy shares balanced across splits. Use a separate grouping field.
 
 
 道路 day 选 weather，预览逐行列出晴天、阴天、雨天，各行显示该天气总数与每个划分实际数。兼顾完整来源组或遇到少数类时不承诺严格均匀；以实际交叉统计为准。
@@ -13472,9 +13472,9 @@ When a QA lead wants to move a handful of edge-case samples from `default` or `t
 
 **交互与业务规则 / Interaction & Business Rules**
 
-目标下拉框仅列示当前子集内已存在且用途非 `test` 的划分；下方样本勾选清单仅显示非锁定的可移动成员。执行保存后，仅被勾选且原划分不同于目标划分的成员发生迁移，未勾选成员及全部已锁定测试成员原封不动。
+可选择全部已有划分（包括 test），也可新建划分。未勾选样本不动。
 
-The destination dropdown lists only existing non-`test` splits in the subset, and the checklist lists only unlocked movable members. On save, only checked items whose split actually changes are moved; unchecked and locked test members remain untouched.
+Choose any split including test, or add a new one. Unchecked rows stay put.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -13484,7 +13484,7 @@ If zero members are checked, no destination is chosen, or every selected member 
 
 **关联需求 / Related requirements**
 
-- R2-ALLOC-MODE · 选择数据划分分配方式（按比例自动切分 / 手选划入目标） / Choose Split Allocation Mode (Proportional Ratio vs. Manual Selection) [口径联动 / Related behavior]：此目标划分选择器仅在切分方式切换为「勾选样本划入目标 Split」时显示。 / Shown exclusively when allocation mode is set to manual selection.
+- R2-ALLOC-MODE · 选择数据划分分配方式（按比例自动切分 / 手选划入目标） / Choose Split Allocation Mode (Proportional Ratio vs. Manual Selection) [口径联动 / Related behavior]：选择勾选样本划入目标划分时显示。 / Shown when assigning selected samples.
 - R2-ALLOC-COMMIT · 提交并原子保存草稿的划分分配结果 / Commit and Atomically Persist Draft Split Allocation [触发目标 / Opens]：确认目标与勾选样本并生成预览后，通过提交动作原子写回草稿。 / Previewed manual moves persist atomically when Confirm Allocation runs.
 
 ### R2-ALLOC-PRE · 预览划分成员数 / Preview split membership counts
@@ -13497,9 +13497,9 @@ If zero members are checked, no destination is chosen, or every selected member 
 Generates and reviews the split allocation preview—including target vs actual counts, stratified category breakdown, and per-item destinations—before saving.
 
 
-预览卡片包含子集总数/将移动数/完整分组数摘要、测试集锁定或变更警告、划分前后与目标差值表（Counts）、分层类别×划分分布表（Strata）、来源视图摘要（如有）及可展开搜索分页的逐条成员去向表；支持「重新预览」与「取消预览」。
+预览卡片包含子集总数/将移动数/完整分组数摘要、测试成员变动、划分前后与目标差值表（Counts）、分层类别×划分分布表（Strata）、来源视图摘要（如有）及可展开搜索分页的逐条成员去向表；支持「重新预览」与「取消预览」。
 
-Shows total/moving/intact-group summary, test-lock notices, before/target/after Counts table, Category × split Strata table, optional Sources, and searchable paginated individual destinations, with Preview again and Cancel preview actions.
+Shows total/moving/intact-group summary, test membership changes, before/target/after Counts table, Category × split Strata table, optional Sources, and searchable paginated individual destinations, with Preview again and Cancel preview actions.
 
 
 预览期间不写入草稿；若底稿数据或权限在预览后发生变化，预览自动标为过期并要求重新预览。
@@ -13524,21 +13524,21 @@ After verifying target counts, actual counts, group statistics, and any new stan
 
 **交互与业务规则 / Interaction & Business Rules**
 
-事务内仅更新划分发生变化的成员记录（未变动成员保持原样），同步创建选中的缺失标准划分及其用途标记，并在 `splitAllocationHistory` 追加一条完整分配回执；保存成功后清空临时预览与当前勾选，通知用户可展开「已保存的分配规则」核对。
+只迁移归属改变的成员，同步创建新增划分、用途并记入 splitAllocationHistory。
 
-Updates only members whose split actually changed, creates requested missing standard splits with their purposes, and appends an immutable entry to `splitAllocationHistory`. Clears preview and temporary selection on success.
+Move only changed members, create new splits and purposes, and record splitAllocationHistory.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-预览后若同事移动了一条样本，提交时修订不符返回 409，不保存这份分配；重新预览后再确认。没有管理与运行权或目标草稿已不可写时停止。锁定测试成员和送修中的成员须留在原位，先调整名单。
+修订变化需重新预览。无权限、已发布或仍在送修的成员不可提交。
 
-If a colleague moves a sample after preview, submission returns 409 for the stale revision. Save no allocation; preview again. Stop if management or run access was lost or the draft is no longer writable. Adjust the list to leave locked test and in-review members in place.
+Preview a new revision again. Reject unauthorized writes, published versions and items held for correction.
 
 **关键数据与接口契约 / Data & Contract**
 
-提交载荷携带 `version`、`subset`、`expected_draft_revision`、`moved_ids[]`、`initialize_test` 标记与完整 `rule` 快照（算法版本 `split-v2`、权重、种子、分组列、分层列；实际分布与逐条去向），成功后递增 `draft_revision`。
+提交版本、子集、预期修订、变动成员、划分与规则；失败时整批回滚。
 
-Submits `version`, `subset`, `expected_draft_revision`, `moved_ids[]`, `initialize_test`, and the full `rule` snapshot (`split-v2`, weights, seed, grouping, stratification, counts, and per-member destinations), incrementing `draft_revision` on commit.
+Submit version, subset, expected revision, moved IDs, splits and rules atomically.
 
 **关联需求 / Related requirements**
 
@@ -18764,15 +18764,15 @@ When an administrator finds pilot shots placed in `train`—or 20 night images a
 
 **交互与业务规则 / Interaction & Business Rules**
 
-弹窗呈现所选样本条数、当前所在子集与划分，支持「移至本子集其他划分」或「移至同草稿兼容子集（并指定目标划分）」两类目标；系统实时扫描每个候选目标的字段 Schema 兼容性与测试集锁定约束，无法接收的目标直接置灰禁选并在行旁展示**第一处阻断冲突原因**（如「缺少必填字段 `camera_right`」或「目标划分 `test` 已锁定」）。
+可在本子集内移动，也可选字段兼容的目标子集及划分，含 test。
 
-Shows selected count, current subset/split, and destination pickers for either another split in this subset or another compatible subset in the active draft. Automatically checks schema compatibility and test-lock guards, disabling incompatible destinations with the **first concrete conflict** shown inline (e.g., "Missing required field `camera_right`" or "Target split `test` is locked").
+Move within the subset or choose a compatible subset and split, including test.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-仅可写草稿且具备数据集管理权的成员可执行移动；已锁定 `test` 成员不可被移出、不可向锁定 `test` 移入、处于精标送修锁的成员禁止迁移。提交时校验草稿修订号（CAS）与去重名单，移动后保留每个成员的稳定 `item_id` 与历史版本追溯关系，并清空勾选状态刷新列表。
+管理者可移入移出测试成员。校验可写状态、修订、重复项、同源组与送修占用。
 
-Requires manager write access on an active draft. Locked `test` members cannot leave or enter `test`, and repair-locked items are blocked. Commit verifies draft revision CAS, preserves stable `item_id` lineage across versions, and clears selection on completion.
+Managers may move items into or out of test. Check writability, revision, duplicates, source groups and correction holds.
 
 **关键数据与接口契约 / Data & Contract**
 
@@ -18783,7 +18783,7 @@ Submits `{ dataset_id, version, expected_draft_revision, member_ids[], target_su
 **关联需求 / Related requirements**
 
 - BRW-PICK-01 · 勾选单条样本 / Select an individual sample [上游数据 / Data source]：移动操作仅作用于数据浏览中当前有效勾选的草稿成员名单。 / Moves strictly the draft member IDs currently checked in Browse.
-- R2-ALLOC-LOCK · 锁定已建立的独立测试集以防止评估数据泄漏 / Lock Existing Test Split to Prevent Evaluation Leakage [口径联动 / Related behavior]：涉及独立测试集锁定的移入与移出阻断遵循测试集防泄漏规则。 / Test-split move blocks enforce the holdout anti-leakage policy.
+- R2-ALLOC-LOCK · 核对比例与来源分组，防止数据泄漏 / Check percentages and source groups to avoid leakage [口径联动 / Related behavior]：保留来源完整性。 / Keep source groups intact.
 
 ### IMP-SQL-01 · 按数据表字段构建只读 SQL 筛选查询并锁定一致快照 / Build Read-Only SQL Schema Filters and Pin a Consistent Snapshot
 
@@ -19822,19 +19822,19 @@ Preserve order and masking policy across both states.
 表单配置 / Form field
 
 
-质检员在样本详情核对模型来源，避免把两个运行的转写和分数放在一起。
+在右侧「标注」查看这条录音使用的预测列。
 
-Check the model source before comparing transcripts and scores from different runs.
-
-
-【操作速查】显示 predLayer 列名，未指定时用 pred_paraformer_vad。从评估报告下钻沿用该运行的预测列；切换来源后重新打开样本。此处只读。
-
-Quick ref: Show predLayer, defaulting to pred_paraformer_vad. Drill-down uses the report run’s prediction column. Reopen the sample after changing the source. The label is read-only.
+Open Labels in the right sidebar to see which prediction column this recording uses.
 
 
-缺少预测段时按空列表展示，置信度覆盖为 0/0，最低分为 —。不借用其他运行的预测或分数。
+【操作速查】从报告打开样本时，沿用该次评估的预测列。在同一张卡片核对错误率和置信度。
 
-With no segments, show 0/0 confidence coverage and — for the minimum. Never reuse predictions or scores from another run.
+Quick ref: Opening a sample from a report keeps that run’s prediction column. Review error rates and confidence in the same card.
+
+
+未指定列名但有预测段时显示实际分段列 pred_paraformer_vad。没有预测段时隐藏错误率和置信度，不借用其他运行的结果。
+
+For unnamed predictions, show the segment column pred_paraformer_vad. Without segments, hide rates and confidence. Never use another run’s results.
 
 **关联需求 / Related requirements**
 
@@ -19845,9 +19845,9 @@ With no segments, show 0/0 confidence coverage and — for the minimum. Never re
 指标与展示 / Metric
 
 
-听到漏词时，先核对这条录音的参考转写与当前预测层。wer_pct 是单条百分比，不是整批平均值。
+右侧「标注」：听到漏词时，先核对这条录音的参考转写与当前预测层。wer_pct 是单条百分比，不是整批平均值。
 
-Compare the reference transcript and active prediction for this recording. The wer_pct percentage is not a batch average.
+Right sidebar · Labels: Compare the reference transcript and active prediction for this recording. The wer_pct percentage is not a batch average.
 
 
 【操作速查】分别拼接参考段和预测段，按空白切词。WER =（替换词数 + 删除词数 + 插入词数）÷ 参考词数 × 100%。例如参考 10 词、漏 1 词，显示 10%。
@@ -19868,9 +19868,9 @@ Show — for zero reference words, a missing score or unsupported non-Latin lett
 指标与展示 / Metric
 
 
-中文等没有空格分词的转写优先核对 cer_pct。查看器用当前录音的参考文本作分母。
+右侧「标注」：中文等没有空格分词的转写优先核对 cer_pct。查看器用当前录音的参考文本作分母。
 
-Use cer_pct for transcripts without word separators, such as Chinese. The denominator comes from this recording alone.
+Right sidebar · Labels: Use cer_pct for transcripts without word separators, such as Chinese. The denominator comes from this recording alone.
 
 
 【操作速查】拼接两侧文本，转小写并只保留字母和数字。CER =（字符替换、删除和插入次数之和）÷ 参考字符数 × 100%。
@@ -19891,9 +19891,9 @@ Show — when the reference count is zero or the value is unavailable. Single-ut
 指标与展示 / Metric
 
 
-两人同时说话时，der_pct 衡量说话人归属错误，参考时长按活跃说话人分别累计。
+右侧「标注」：两人同时说话时，der_pct 衡量说话人归属错误，参考时长按活跃说话人分别累计。
 
-During overlap, der_pct measures attribution errors and counts reference time separately for each active speaker.
+Right sidebar · Labels: During overlap, der_pct measures attribution errors and counts reference time separately for each active speaker.
 
 
 【操作速查】合并参考与预测所有起止边界，默认按固定角色、匿名评估按全录音一对一映射计算漏报、多报与错配秒数。错误说话人秒数之和除以参考说话人秒数，显示百分比。
@@ -19914,9 +19914,9 @@ One second of two-speaker overlap contributes two reference speaker-seconds. Sho
 表单配置 / Form field
 
 
-审核人对照一句合成语音和原文，无需按多人会话拆段。
+右侧「信息」：审核人对照一句合成语音和原文，无需按多人会话拆段。
 
-Review a synthesized utterance against its source without splitting it into turns.
+Right sidebar · Info: Review a synthesized utterance against its source without splitting it into turns.
 
 
 【操作速查】singleUtterance 为真，或没有参考分段但有原文时，显示“单句原文核对”。原文依次取 text、transcript_text，显式单句还可取 transcript。
@@ -19937,9 +19937,9 @@ Without a flag or source text use the segmented view. Missing pred_transcript su
 表单配置 / Form field
 
 
-用样本附带的音色标识核对同一说话人的多条录音。
+右侧「信息」：用样本附带的音色标识核对同一说话人的多条录音。
 
-Match recordings by the voice identifier supplied with the sample.
+Right sidebar · Info: Match recordings by the voice identifier supplied with the sample.
 
 
 【操作速查】从当前样本读取 speaker_id，以等宽文本原样展示，保留前导零和大小写。
@@ -19960,9 +19960,9 @@ Hide a missing or empty ID. Never infer one from filenames, channels or prior sa
 表单配置 / Form field
 
 
-按样本登记的风格试听，核对语气是否符合采集要求。
+右侧「信息」：按样本登记的风格试听，核对语气是否符合采集要求。
 
-Listen for the requested tone using the sample’s recorded style.
+Right sidebar · Info: Listen for the requested tone using the sample’s recorded style.
 
 
 【操作速查】读取 emotion，按当前界面语言显示已知风格名称，未收录的标签保留原文。
@@ -19983,9 +19983,9 @@ Hide empty or missing values. Do not assume a neutral tone or infer a style from
 指标与展示 / Metric
 
 
-MOS 用来核对这条语音已有的听感评分，与回译 CER、WER 分开阅读。
+右侧「信息」：MOS 用来核对这条语音已有的听感评分，与回译 CER、WER 分开阅读。
 
-Review this utterance’s listening score separately from transcription error rates.
+Right sidebar · Info: Review this utterance’s listening score separately from transcription error rates.
 
 
 【操作速查】读取样本的 mos_score，有限数值固定显示两位小数。例如 4.2 显示 4.20，不附百分号。
@@ -20553,13 +20553,13 @@ External training reads splitPurpose from the release. Include train for fitting
 
 **前置校验与异常处理 / Validation & Error Handling**
 
-已锁定含成员的 `test` 划分禁止被改为 `train` 或 `validation`；同一子集在按比例自动分配前，若多个划分共用相同标准用途，系统会阻断自动分配并提示先指定唯一目标用途或改用手选分配。
+多个划分可共用同一用途。分配按划分名分别计数，训练导出按用途筛选。
 
-Populated locked `test` splits cannot be relabeled to `train` or `validation`. If multiple splits share the same standard purpose, proportional auto-allocation blocks with a prompt to resolve ambiguity or use manual assignment.
+Several splits can share a purpose. Allocate by name and filter training exports by purpose.
 
 **关联需求 / Related requirements**
 
-- R2-ALLOC-LOCK · 锁定已建立的独立测试集以防止评估数据泄漏 / Lock Existing Test Split to Prevent Evaluation Leakage [口径联动 / Related behavior]：标记为独立测试用途的划分在首次分配后自动启用防篡改锁定。 / Splits marked as Test automatically engage immutability locks after initial assignment.
+- R2-ALLOC-LOCK · 核对比例与来源分组，防止数据泄漏 / Check percentages and source groups to avoid leakage [口径联动 / Related behavior]：测试用途可调整，训练清单不含测试成员。 / Test assignments are editable and excluded from training manifests.
 - OVW-RELEASE-01 · 打开发布预检清单并核查草稿可发布性 / Open Release Preflight Checklist for Current Draft [口径联动 / Related behavior]：发布预检会对照各划分用途核查变更与监督训练隔离规则。 / Release preflight displays purpose changes and validates supervised split isolation.
 
 ### EXT-TRAIN-01 · 从导出下载训练清单 / Download a training manifest from Export
@@ -20621,9 +20621,9 @@ IDs are literal: 001 differs from 1. Reject all occurrences of duplicate IDs. Un
 
 **目标草稿与真值保护 / Draft target and truth protection**
 
-默认新建草稿预测列。仅确认后可覆盖同类型同目标的可写预测列并记录审计。禁止覆盖真值、平台派生列、锁定测试成员和发布快照。
+默认新建草稿预测列。仅确认后可覆盖同类型同目标的可写预测列并记录审计。禁止覆盖真值、平台派生列和发布快照。
 
-Create a draft prediction by default. Confirm and audit replacements with matching type and target. Protect truth, platform results, locked tests and releases.
+Create a draft prediction by default. Confirm and audit replacements with matching type and target. Protect truth, platform results and releases.
 
 **比较范围与基线 / Comparison scope and baseline**
 
@@ -21256,7 +21256,7 @@ Diagnostic evidence is strictly for review—never auto-mutating test splits or 
 
 **关联需求 / Related requirements**
 
-- R2-ALLOC-GROUP · 配置按同源字段分组防泄漏（同组不拆） / Configure Group-Aware Split Anti-Leakage (Keep Groups Together) [口径联动 / Related behavior]：在草稿数据划分阶段开启「同源不拆」可从源头防止同组样本跨划分。 / Enable group-aware split allocation in drafts to prevent cross-split leakage at the source.
+- R2-ALLOC-GROUP · 同字段样本不拆散 / Keep same-value rows together [口径联动 / Related behavior]：在草稿数据划分阶段开启「同源不拆」可从源头防止同组样本跨划分。 / Enable group-aware split allocation in drafts to prevent cross-split leakage at the source.
 - EXT-TRAIN-01 · 从导出下载训练清单 / Download a training manifest from Export [触发目标 / Opens]：从导出下载训练清单，按编号导入预测后评估。 / Export a manifest, import predictions by ID, then evaluate.
 
 ### OVW-KPI-05 · 查看纯文本数据集覆盖语种与脱敏状态 / View text dataset language coverage and PII status
@@ -21563,7 +21563,7 @@ Switching clears transient Browse filters and selections so the target version l
 指标与展示 / Metric
 
 
-发布预检表格第 2 行专门核验本版草稿的必填字段、标注绑定、样本编号、测试集保护及文件可读性规则。
+发布预检表格第 2 行专门核验本版草稿的必填字段、标注绑定、样本编号、划分用途及文件可读性规则。
 
 Row 2 of the release preflight table validates required fields, annotation bindings, item identity, split purposes, and file access rules.
 
@@ -21867,9 +21867,9 @@ Viewers, disabled accounts, and members without management access on this datase
 Duplicates an existing subset from any readable version into the active draft, copying schema only or schema plus all rows and splits.
 
 
-仅可写草稿可用，已发布版本置灰禁用；弹窗内配置「来源版本」「来源子集」「复制方式（仅字段规则默认 / 字段规则及全部数据）」与唯一新名称（1–64 字符）；复制含数据时生成独立数据 ID 并拒绝复制锁定测试样本或无效文件引用；点击「确认复制」提交并记入任务日志。
+仅可写草稿可用，已发布版本置灰禁用；弹窗内配置「来源版本」「来源子集」「复制方式（仅字段规则默认 / 字段规则及全部数据）」与唯一新名称（1–64 字符）；复制含数据时生成独立数据 ID 并拒绝复制无效文件引用；点击「确认复制」提交并记入任务日志。
 
-Requires a writable draft (disabled on releases). Configures Source Version, Source Subset, Copy Mode (Schema only by default, or Schema and all rows), and a unique 1–64 character name. Copying rows assigns new item IDs and rejects locked test items or invalid file references.
+Requires a writable draft (disabled on releases). Configures Source Version, Source Subset, Copy Mode (Schema only by default, or Schema and all rows), and a unique 1–64 character name. Copying rows assigns new item IDs and rejects invalid file references.
 
 
 选择「仅字段规则」时创建待首次确认的空子集，可在后续导入数据时再锁表。
@@ -22023,14 +22023,14 @@ Column visibility affects only table display and never alters export scope, filt
 指标与展示 / Metric
 
 
-在划分设置弹窗中集中展示当前子集的全部划分及其本版样本数，并提供重命名与移除/合并操作。
+在划分设置弹窗中集中展示当前子集的全部划分及其样本数，并提供重命名与移除/合并操作。
 
 Lists all splits in the subset with live item counts plus rename and remove/merge actions.
 
 
-表格包含「Split 名称」「本版样本数」「操作」3 列；「重命名」允许管理员修改划分展示名（1–64 字符且不与同子集现有键或展示名重复），「移除 / 合并」仅在可写草稿且划分数大于 1 时可用（有样本时须指定同子集另一目标划分承接）；确认弹窗底部的「保存」提交变更。
+表格包含「Split 名称」「样本数」（启用版本后为「本版样本数」）「操作」3 列；「重命名」允许管理员修改划分展示名（1–64 字符且不与同子集现有键或展示名重复），「移除 / 合并」仅在可写且划分数大于 1 时可用（有样本时须指定同子集另一目标划分承接）；确认弹窗底部的「保存」提交变更。
 
-Columns show Split, Items in Version, and Actions. Rename updates the display label (1–64 unique chars) for managers; Remove / Merge requires a writable draft with at least 2 splits and a destination split when non-empty. The confirmation modal Save button commits the change.
+Columns show Split, Items (Items in Version with versioning), and Actions. Rename updates the display label (1–64 unique chars) for managers; Remove / Merge requires write access with at least 2 splits and a destination split when non-empty. The confirmation modal Save button commits the change.
 
 
 每个子集至少保留 1 个划分，已发布版本下移除操作置灰禁用。
@@ -22041,51 +22041,51 @@ Every subset keeps at least one split; removal stays disabled on published versi
 
 - OVW-SUBEDIT-03 · 管理子集划分列表与用途配置 / Manage Subset Splits and Split Purposes [口径联动 / Related behavior]：子集配置中的划分管理页签 / Splits tab in Subset Settings
 
-### SPLIT-DIRTY-REMOVE · Owner 专属：测试集脏样本受控移除 / Owner-only controlled removal of dirty test samples
+### SPLIT-DIRTY-REMOVE · 从当前数据集删除所选样本 / Delete selected samples from the dataset
 
 核心业务流 / Workflow
 
 
-为极少数误入测试集的损坏文件或未脱敏敏感样本提供强审计软删通道，同时守住「测试集绝不回流训练集」红线。
+在数据浏览中勾选要删除的样本，核对样本数、编号和所属划分。
 
-Provides a strictly audited soft-removal path for corrupted or sensitive samples that entered the test split while forbidding movement into train or val.
-
-
-仅当前为可写草稿、操作者为 Owner 且本子集存在非删除 test 样本时渲染；须同时选择脏样本 ID（最多列出前 50 条）、填写至少 4 字符的移除原因并勾选确认声明后，才启用「确认受控移除」按钮；执行软删并强制写入审计日志，严禁将样本移入 train 或 val。
-
-Visible only on writable drafts to the Owner when live test samples exist. Requires selecting a test item ID (up to 50 listed), entering a reason of at least 4 characters, and checking the confirmation box before Confirm Controlled Removal enables. Soft-deletes the item with an audit log entry and never moves it to train/val.
+Select samples in Browse and verify the count, IDs and splits.
 
 
-非 Owner 成员、已发布快照或无 test 样本的子集均不展示此折叠区。
+有管理权限时可确认删除所选样本，保留原始文件。训练、验证、测试和自定义划分适用相同规则。
 
-Hidden for non-Owners, published snapshots, and subsets with no test items.
+Managers can confirm deletion of the selected samples. Source files stay intact. The same rules apply to train, validation, test and custom splits.
+
+
+未选择样本时不可提交，已发布版本仅支持查看。
+
+Select at least one sample to continue. Published versions are view-only.
 
 **关联需求 / Related requirements**
 
-- R2-ALLOC-LOCK · 锁定已建立的独立测试集以防止评估数据泄漏 / Lock Existing Test Split to Prevent Evaluation Leakage [口径联动 / Related behavior]：测试集常规划分锁定保护规则 / Standard test-split immutability guard
+- R2-ALLOC-LOCK · 核对比例与来源分组，防止数据泄漏 / Check percentages and source groups to avoid leakage [口径联动 / Related behavior]：划分与同源防泄漏 / Keep sources together
 
 ### R2-ALLOC-PICK · 手选分配模式：搜索、勾选与分页浏览候选样本 / Manual split assignment: search, select and paginate candidates
 
 筛选与视图 / Filter or view
 
 
-在划分分配页切换为手选模式时，支持按 ID 检索非测试成员并跨页勾选目标样本。
+按 ID 搜索任意划分的成员并跨页勾选。
 
-In manual split allocation mode, lets managers search non-test items by ID and select candidates across pages.
-
-
-自动过滤已锁定的测试成员，标题实时展示「已选数 / 子集总数」；提供按成员 ID 模糊搜索框、每页 10 条成员表及「上一页 / 下一页」分页按钮，搜索变更自动回到第 1 页；顶部返回按钮可离开划分页返回概览。
-
-Excludes locked test items automatically and displays selected/total counts. Provides an ID search input, 10-row paginated table, and Previous/Next controls (resetting to page 1 on search); the header back button returns to Overview.
+Search all splits by ID and select across pages.
 
 
-手选仅修改已勾选样本的划分，未勾选样本与锁定测试成员保持原位不变。
+显示勾选数、总数和分页表。
 
-Manual assignment moves only checked items while leaving unchecked and locked test items intact.
+Show the selection count, total and paged rows.
+
+
+可选择全部已有划分（包括 test），也可新建划分。未勾选样本不动。
+
+Choose any split including test, or add a new one. Unchecked rows stay put.
 
 **关联需求 / Related requirements**
 
-- R2-ALLOC-DEST · 在手选分配模式下指定目标划分 / Select Target Split in Manual Assignment Mode [口径联动 / Related behavior]：为勾选样本指定非测试目标划分 / Choose a non-test destination split
+- R2-ALLOC-DEST · 在手选分配模式下指定目标划分 / Select Target Split in Manual Assignment Mode [口径联动 / Related behavior]：为勾选样本指定目标划分 / Choose a destination split
 
 ### IMP-TARGET-SUBSET · 选择导入目标子集、新建子集名或暂不导入直接建集 / Choose target subset, new subset name, or create empty dataset
 
@@ -22396,9 +22396,9 @@ Pixel coordinates normalize against target_field dimensions; missing sizes or ou
 Configures the ID column, per-column types/annotation targets, optional draft overwrite, and commits valid rows in Update by ID Step 2.
 
 
-默认新建草稿预测列。仅确认后可覆盖同类型同目标的可写预测列并记录审计。禁止覆盖真值、平台派生列、锁定测试成员和发布快照。
+默认新建草稿预测列。仅确认后可覆盖同类型同目标的可写预测列并记录审计。禁止覆盖真值、平台派生列和发布快照。
 
-Create a draft prediction by default. Confirm and audit replacements with matching type and target. Protect truth, platform results, locked tests and releases.
+Create a draft prediction by default. Confirm and audit replacements with matching type and target. Protect truth, platform results and releases.
 
 
 提交时按文本 ID 精确匹配并仅更新有效行，拒绝重复 ID 整组且绝不新增样本。
@@ -23552,9 +23552,9 @@ Complex triage requires combining multiple AND/OR condition groups, negating an 
 Quick rules: Exclude this group applies logical NOT to the group; Add condition appends a clause inside the group; Remove group deletes the group; Undo last filter reverts to the prior applied state; clicking × on a chip removes that clause.
 
 
-条件草稿修改后须点击「应用筛选」生效，未应用前会在计数条提示「条件草稿待应用」。
+修改筛选条件后点击「应用筛选」生效，生效前计数条显示「筛选未应用」。
 
-Draft filter edits take effect only after Apply, with a pending-draft indicator shown on the result summary bar.
+Click Apply to update results. Until then the summary shows “Unapplied filters”.
 
 **关联需求 / Related requirements**
 
@@ -26839,9 +26839,9 @@ Store the industry on the model registration for catalog filtering and display.
 Distinguish the model developer from the provider serving this connection when reviewing data transfers.
 
 
-商业接口要求非空服务方；不要用模型别名充当服务方。私有端点按内网地址和推理框架识别服务来源。
+默认 OpenAI。可选 Anthropic、Google Gemini、AWS、Google Cloud 或自定义服务。切换服务后核对建议地址，重新填写模型与凭据。内置模型无需接入。
 
-Require a nonblank provider for a commercial API; do not use its model alias as provider. For a private endpoint, check the network address and inference runtime.
+OpenAI is the default. Choose Anthropic, Google Gemini, AWS, Google Cloud or a custom provider. After switching, check the suggested endpoint and enter the model and credentials again. Built-in models need no connection.
 
 
 将服务商和具体端点区域一同登记，同一服务方的不同区域端点保留独立身份。
@@ -26857,9 +26857,9 @@ Register provider and endpoint location together. Connections in different regio
 表单配置 / Form field
 
 
-在数据交付前说明端点实际所在具体云区域或客户内网 VPC，供空间管理员核对数据驻留合规边界。
+一、二期填写外部 API 的云区域，三期起可选客户内网 VPC，供空间管理员核对数据驻留合规边界。
 
-Identify the specific cloud region or On-Prem VPC where the endpoint serves requests so administrators can verify data-residency boundaries before dispatch.
+Specify a cloud region in phases 1 and 2, or an On-Prem VPC from phase 3 so administrators can verify data-residency boundaries before dispatch.
 
 
 从标准化云区域（如 US-East (Virginia)、EU-Central (Frankfurt)、AP-Southeast (Singapore)）或 On-Prem VPC 单选；选择 On-Prem VPC 或填写内网地址时，底部自动切换为“私有内网端点 · 样本数据不出域”提示。变更区域须重新测试连接。
@@ -26995,9 +26995,9 @@ Persist the deadline on the revision used for invocation. Associate timeout outc
 表单配置 / Form field
 
 
-将客户私有端点（vLLM、Triton、SGLang 等）接入工作空间，支持内网自签 CA 证书与并发/QPS 限流配置，无需复制模型权重或新购算力。
+三期起可接入 vLLM、SGLang、NVIDIA Triton 或自定义 HTTP 私有服务，支持内网自签 CA 证书与并发/QPS 限流配置，无需复制模型权重或新购算力。
 
-Connect a private inference endpoint (vLLM, Triton, SGLang, etc.) with optional private CA certificates and concurrency/QPS throttling without copying weights or provisioning compute.
+From phase 3, connect vLLM, SGLang, NVIDIA Triton or custom HTTP with optional private CA certificates and concurrency/QPS throttling without copying weights or provisioning compute.
 
 
 接受完整 HTTP 或 HTTPS 地址，禁止内嵌凭证、查询或片段；严格内网部署只接受组织允许的内网端点。填写自定义 CA 证书时校验 PEM 头部格式。
@@ -27023,9 +27023,9 @@ Persist the server address, runtime, optional CA certificate, concurrency limit 
 Identify the inference runtime so maintainers can check which protocols the endpoint accepts.
 
 
-从可选框架或自定义 HTTP 服务中选择；切换意味着先前探测不再有效，并不自动在客户服务器安装软件。
+默认 vLLM，也可选 SGLang、NVIDIA Triton 或自定义 HTTP；切换意味着先前探测不再有效，并不自动在客户服务器安装软件。
 
-Choose a supported runtime or custom HTTP. A change invalidates the previous check and does not install software on a customer server.
+Use vLLM by default or choose SGLang, NVIDIA Triton or custom HTTP. A change invalidates the previous check and does not install software on a customer server.
 
 
 保存推理框架名称，配合服务器地址解释运行环境；实际请求仍以验证通过的协议配置为准。
@@ -27144,9 +27144,9 @@ When a team wants to call OpenAI, Anthropic, Google Gemini, Deepgram, Alibaba Cl
 
 **交互与业务规则 / Interaction & Business Rules**
 
-选择「API 服务接入」后，依次填写服务提供方、模型名称、上游 Model ID、HTTPS API Endpoint、API Key 或密钥库引用、服务区域及适用行业；标准服务商自动匹配接口协议与已知能力，自定义服务商可手选接口协议（OpenAI 兼容 / Tars 标准协议等）并勾选支持任务。表单同时提供并发 QPS、超时秒数、外发数据边界开关与 cURL 请求预览。
+外部 API 服务接入默认 OpenAI。切换提供方后核对建议地址、模型 ID 和凭据；自定义服务需填写地址。
 
-Selecting API Service displays fields for Provider, Model Name, Upstream Model ID, HTTPS Endpoint URL, API Key or vault reference, Deploy Region, and Industry. Known providers auto-fill protocol and catalog capabilities; custom providers let the Owner choose a supported wire protocol and declare tasks, alongside QPS, timeout, egress restriction toggle, and cURL preview.
+External API intake defaults to OpenAI. Check the suggested endpoint, model ID and credential. Custom services need an endpoint.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -27210,9 +27210,9 @@ An infrastructure engineer maintaining an internal model cluster registers its l
 
 **交互与业务规则 / Interaction & Business Rules**
 
-支持主流开源推理服务协议（OpenAI 兼容接口或 Tars 标准预测协议），覆盖 vLLM、NVIDIA Triton、TensorRT-LLM、ONNX Runtime、SGLang、Ollama 及自定义 HTTP 服务。并发/QPS 限流默认 16、超时默认 60 秒，均可在接入与编辑时按集群容量调优。
+第三期起可接入内网 vLLM、SGLang、NVIDIA Triton 或自定义 HTTP，默认 vLLM。
 
-Supports OpenAI-compatible and Tars standard prediction protocols across vLLM, NVIDIA Triton, TensorRT-LLM, ONNX Runtime, SGLang, Ollama, and custom HTTP gateways. Defaults to 16 QPS and 60 s timeout, tunable to cluster capacity at registration or edit time.
+Phase 3 adds private vLLM (default), SGLang, NVIDIA Triton and custom HTTP endpoints.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -31747,9 +31747,9 @@ Switch Annotation source column to a ground-truth column when exporting verified
 指标与展示 / Metric
 
 
-实时工作集默认排除 split=test；取消勾选只影响导出，不解锁测试集。生成本地 ZIP 后，回执与 manifest.json 显示一致的 manifest_id 和 64 位 SHA-256 content_hash。
+常规导出默认排除 split=test；取消勾选仅影响本次导出范围。生成本地 ZIP 后，回执与 manifest.json 显示一致的 manifest_id 和 64 位 SHA-256 content_hash。
 
-Live working sets exclude split=test by default. Including test items for export never unlocks them. The local ZIP receipt and manifest.json share a manifest_id and a 64-character SHA-256 content_hash.
+Standard exports exclude split=test by default. Unchecking changes only this export. The local ZIP receipt and manifest.json share the same manifest_id and 64-character SHA-256 content_hash.
 
 
 展示实际导出格式、条数、ZIP 文件名与包内文件表（manifest.json、dataset_card.md 及标准格式数据）；导出 DPO 偏好对时额外列出自动跳过的平局样本数/ID 及正反序位置偏置冲突样本数/ID；顶部操作栏同步提供「在文件与导出查看」按钮跳转全局导出记录。
@@ -31868,9 +31868,9 @@ Map unknown placeholders manually. After a timeout check upload history, both ke
 Draft writers with column management rights reconcile the batch, record IDs and delivery revision against the ledger.
 
 
-【操作速查】验收单和每条记录均须验收通过。逐字匹配交接号与样本号，核齐整单后一次新增分段、指令、成败和评分列。测试集禁止写入。
+【操作速查】验收单和每条记录均须验收通过。逐字匹配交接号与样本号，核齐整单后一次新增分段、指令、成败和评分列。各划分均可写入草稿。
 
-Quick ref: Require acceptance for the report and every record. Match handoff and sample IDs as text. Add segments, instructions, outcomes and scores atomically for the complete set. Test rows are locked.
+Quick ref: Require acceptance for the report and every record. Match handoff and sample IDs as text. Add segments, instructions, outcomes and scores atomically for the complete set. All draft splits are writable.
 
 
 两条只回一条时整单不写，补齐后重验。重复提交相同交付修订不得覆盖已有列。
@@ -32404,9 +32404,9 @@ Owner-only; disabling requires an explicit high-risk confirmation modal and emit
 Under Members, compare Owner governance, Member execution, and Viewer read-only browsing and download scope.
 
 
-内置角色只供查阅。可维护的角色另列，入口随当前空间能力和管理权限显示。隐藏入口时保留原有角色、成员关系和邀请。
+一期单空间内置 Owner、Member、Viewer。Viewer 只读，不得写入或管理。四期起可设置自定义角色。
 
-Built-in roles are read-only. Separately list editable roles when the workspace and permissions allow it. Hiding controls preserves existing roles, memberships and invites.
+One workspace starts with Owner, Member and Viewer. Viewers cannot write or manage. Phase 4 adds custom roles.
 
 **关联需求 / Related requirements**
 
@@ -32705,15 +32705,15 @@ Only workspace Owners can edit workspace details and security toggles; Members a
 
 **用户故事 / User Story**
 
-一批外部质检复核人下周要加入项目，管理员打开「成员与角色」页签，先确认当前空间剩余席位数，按姓名/邮箱/角色查重避免重复发邀请，核对待接受邀请队列，再发出新邀请或原地调整已有成员的 Owner / Member / Viewer 角色。
+一期管理员可增删成员、分配三种固定角色，必须保留最后一位 Owner。二期起可切换空间，三期查看审计，四期配置自定义角色。
 
-Before onboarding external reviewers, an administrator opens Members & Roles to check remaining seat capacity, search existing members by name or role, inspect pending invitations, send new invites, or update existing roles inline.
+Manage members and assign three roles in phase 1. Keep at least one Owner. Switch workspaces in phase 2, review audits in phase 3 and customize roles in phase 4.
 
 **交互与业务规则 / Interaction & Business Rules**
 
-页面顶部汇总已用席位（活跃成员 + 已预留席位的有效待接受邀请）与总额度；成员表支持搜索过滤、行内切换 `Owner / Member / Viewer` 角色及移除成员；待接受邀请区支持展开查看邀请号、状态、过期时间及撤销/重发操作。
+核对成员与邀请状态，只有具备管理权限的用户能更改角色。
 
-Summarizes active seats plus reserved pending invitations against quota, provides searchable member rows with inline Owner/Member/Viewer switching and removal, and expands pending invitations with ID, expiry, revoke, and resend actions.
+Review membership and invitations. Only authorized managers can change roles.
 
 **前置校验与异常处理 / Validation & Error Handling**
 
@@ -33317,19 +33317,19 @@ Verify the account and pending status, mark the invitation declined and create n
 
 - PRF-TAB-04 · 个人中心核对并接受待处理空间邀请 / Review & Accept Pending Workspace Invitations [口径联动 / Related behavior]：拒绝结果仍在本人邀请记录中可见。 / The recipient can still see the declined invitation in their history.
 
-### SET-CUSTOM-01 · 工作空间内置角色范围说明（暂不启用自定义角色） / Built-in workspace roles scope (custom roles inactive)
+### SET-CUSTOM-01 · 内置角色与自定义角色 / Built-in and custom roles
 
 入口动作 / Entry action
 
 
-空间使用 Owner、Member、Viewer 三个内置角色。管理员在成员行选择角色；角色定义不可编辑，也没有创建自定义角色的入口。
+空间提供 Owner、Member、Viewer 三个固定角色。管理员可在成员行改派角色，不能修改内置角色定义。
 
-Use three built-in roles: Owner, Member and Viewer. Administrators select a role on the member row; role definitions are not editable and custom roles cannot be created.
+Owner, Member and Viewer are fixed roles. Administrators can reassign members without changing the built-in definitions.
 
 
-成员管理与角色矩阵严格以三类内置角色叠加数据集级 Managers / Readers 授权执行访问控制，避免权限碎片化与越权隐患。
+四期起，角色管理者可创建自定义角色。成员仍须满足相应的数据集管理者或可读成员授权。
 
-Membership and access control operate strictly on the three built-in roles combined with dataset-level Managers / Readers grants.
+From phase 4, role managers can create custom roles. Dataset manager and reader grants still apply.
 
 **关联需求 / Related requirements**
 
@@ -33345,13 +33345,13 @@ Viewer 可读获授权发布版，有导出权且 forbidExport 未开启时也�
 Viewers may read authorized releases and export them with an export grant when forbidExport is off. They cannot write drafts, cancel jobs or retry. Workspace roles do not extend dataset or file grants.
 
 
-权限集合遵循前置依赖不变量：执行、复核、导出与成员管理均依赖数据读权；空间安全与集成管理依赖管理员资格。该约束为只读内置契约，不开放前端勾选自定义角色。
+权限集合遵循前置依赖不变量：执行、复核、导出与成员管理均依赖数据读权；空间安全与集成管理依赖管理员资格。内置角色权限固定，四期起可创建自定义角色，仍须满足前置依赖。
 
-Permission sets obey prerequisite invariants (execution, review, export, and member administration require read access; security and integration management require Owner status). This is a read-only built-in contract without custom role editing.
+Permission sets obey prerequisite invariants (execution, review, export, and member administration require read access; security and integration management require Owner status). Built-in roles are fixed. Custom roles start in phase 4 and follow the same prerequisites.
 
 **关联需求 / Related requirements**
 
-- SET-CUSTOM-01 · 工作空间内置角色范围说明（暂不启用自定义角色） / Built-in workspace roles scope (custom roles inactive) [口径联动 / Related behavior]：查看当前 3 期内置角色范围说明。 / Review the active 3-phase built-in roles scope.
+- SET-CUSTOM-01 · 内置角色与自定义角色 / Built-in and custom roles [口径联动 / Related behavior]：查看四期开放的自定义角色。 / Review custom roles available from phase 4.
 
 ### SET-SEATS-01 · 查看成员与席位 / Inspect members and seat usage
 
@@ -35056,9 +35056,9 @@ Quick ref: Visible only while a mapped department identity session is active. Cl
 
 ## 全 34 类字段类型与三视图展示总表 / Complete Reference: All 34 Field Types & Three-View Rendering
 
-每列数据由「来源轴 × 类型轴」两个正交维度共同刻画，标注类再叠加「标注用途」：① 来源轴（数据从哪来）分为原始导入列（随原数据一起进入的素材、属性或随包真值）、平台派生列（在 Tars 内由预标注、质检打分、评估或相似检索算出的新列，带 run_id 与生效版本，重跑新版本时旧运行保留可回看，且不自动抢占画廊主图）与外部回流列（外部人工精标回件或外部训练集群回传的预测列，按文本 item_id 精确对齐，预测仅确认后覆盖同绑定可写列）；② 类型轴（存什么格式）全平台统一 34 种，分为核心素材与模态内容（17）、基础属性与元信息（8）、标注与预测类型（9）；③ 标注用途标记（仅针对 9 种标注类型）区分人工真值、预标注待复核与模型预测，并显式绑定 target_field。例如：gt_boxes = 原始导入或外部精标回流 × detections × 人工真值；pred_yolo26s = 平台派生列 × detections × 模型预测；quality_score = 平台派生列 × number；ext_pred_v2 = 外部训练回流列 × detections × 模型预测。默认写入独立新列；草稿同绑定可写预测列可在显式确认并记录审计后覆盖，平台派生列、人工真值与锁定测试集永不可覆盖。
+每列数据由「来源轴 × 类型轴」两个正交维度共同刻画，标注类再叠加「标注用途」：① 来源轴（数据从哪来）分为原始导入列（随原数据一起进入的素材、属性或随包真值）、平台派生列（在 Tars 内由预标注、质检打分、评估或相似检索算出的新列，带 run_id 与生效版本，重跑新版本时旧运行保留可回看，且不自动抢占画廊主图）与外部回流列（外部人工精标回件或外部训练集群回传的预测列，按文本 item_id 精确对齐，预测仅确认后覆盖同绑定可写列）；② 类型轴（存什么格式）全平台统一 34 种，分为核心素材与模态内容（17）、基础属性与元信息（8）、标注与预测类型（9）；③ 标注用途标记（仅针对 9 种标注类型）区分人工真值、预标注待复核与模型预测，并显式绑定 target_field。例如：gt_boxes = 原始导入或外部精标回流 × detections × 人工真值；pred_yolo26s = 平台派生列 × detections × 模型预测；quality_score = 平台派生列 × number；ext_pred_v2 = 外部训练回流列 × detections × 模型预测。默认写入独立新列；草稿同绑定可写预测列可在显式确认并记录审计后覆盖，平台派生列与人工真值永不可覆盖。
 
-Every column is defined along two orthogonal axes—Source × Field Type—plus Annotation Use for the 9 annotation types: (1) Source Axis covers Original Intake Columns (raw assets, attributes, or delivered ground truth), Platform Derived Columns (computed inside Tars by pre-labeling, quality scoring, evaluation, or similarity runs with run_id and active revision; reruns keep prior runs inspectable and never hijack the gallery cover), and External Return Columns (human-labeled returns or external-training predictions aligned by exact string item_id); (2) Field Type Axis uses one unified 34-type catalog (17 Core Assets, 8 Basic Attributes, 9 Annotations & Predictions); (3) Annotation Use tags the 9 annotation types as Human Ground Truth, Pre-label Pending Review, or Model Prediction with explicit target_field binding. Examples: gt_boxes = Original/Human Return × detections × Ground Truth; pred_yolo26s = Platform Derived × detections × Model Prediction; quality_score = Platform Derived × number; ext_pred_v2 = External Training Return × detections × Model Prediction. Create a draft prediction by default. Confirm and audit replacements with matching type and target. Protect truth, platform results, locked tests and releases.
+Every column is defined along two orthogonal axes—Source × Field Type—plus Annotation Use for the 9 annotation types: (1) Source Axis covers Original Intake Columns (raw assets, attributes, or delivered ground truth), Platform Derived Columns (computed inside Tars by pre-labeling, quality scoring, evaluation, or similarity runs with run_id and active revision; reruns keep prior runs inspectable and never hijack the gallery cover), and External Return Columns (human-labeled returns or external-training predictions aligned by exact string item_id); (2) Field Type Axis uses one unified 34-type catalog (17 Core Assets, 8 Basic Attributes, 9 Annotations & Predictions); (3) Annotation Use tags the 9 annotation types as Human Ground Truth, Pre-label Pending Review, or Model Prediction with explicit target_field binding. Examples: gt_boxes = Original/Human Return × detections × Ground Truth; pred_yolo26s = Platform Derived × detections × Model Prediction; quality_score = Platform Derived × number; ext_pred_v2 = External Training Return × detections × Model Prediction. Create a draft prediction by default. Confirm and audit replacements with matching type and target. Protect truth, platform results and releases.
 
 全平台统一维护这一套 34 种数据集字段类型，按业务角色归入三大分组：核心素材与模态内容（17 种）、基础属性与元信息（8 种）、标注与预测结果（9 种）。导入第 2 步预览表头按当前列的数据形态兼容度与当前开放行业范围，按这三大业务分组列出所有可合法转换的类型（隐藏不可能转换的行业二进制如 DICOM / 点云）；批量预标注时，不同模型厂商的原始返回格式由「模型网关适配层」统一归一化后，直接写入对应的字段类型列。
 

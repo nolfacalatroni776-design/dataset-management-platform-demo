@@ -77,11 +77,11 @@
   },
   {
     "id": "F11",
-    "name": "标准 train / val / test 比例切分与防泄漏分组",
-    "englishName": "Standard train / val / test ratio splitting and anti-leakage grouping",
+    "name": "自定义划分、按比例或手选分配与同组防泄漏",
+    "englishName": "Custom splits, ratio or manual allocation and source grouping",
     "phase": 1,
     "edition": "oss",
-    "route": "allocation?dataset=ds_road_202611&version=V1.1&subset=day&split=all"
+    "route": "allocation?dataset=ds_road_202611&subset=day&split=all"
   },
   {
     "id": "F12",
@@ -93,8 +93,8 @@
   },
   {
     "id": "F13",
-    "name": "空间成员权限、受控分享与回收站",
-    "englishName": "Workspace permissions, controlled sharing and recycle bin",
+    "name": "多工作空间与数据集禁导策略",
+    "englishName": "Multiple workspaces and dataset export restrictions",
     "phase": 2,
     "edition": "enterprise",
     "route": "settings?tab=members"
@@ -255,7 +255,7 @@
     "id": "F32",
     "name": "定量评估（2D 检测 / 偏好裁判 / ASR·单句 TTS / 跨帧跟踪 MOTA·IDF1）与错题下钻",
     "englishName": "Quantitative evaluation (2D detection, preference judge, ASR/TTS, video tracking MOTA/IDF1) and drill-down",
-    "phase": 2,
+    "phase": 1,
     "edition": "oss",
     "route": "e_eval?dataset=ds_road_202611"
   },
@@ -263,7 +263,7 @@
     "id": "F33",
     "name": "数据浏览预测难例（低置信度 / 多模型预测分歧）",
     "englishName": "Unlabeled hard-case filter in Browse (low confidence / multi-model disagreement)",
-    "phase": 2,
+    "phase": 1,
     "edition": "oss",
     "route": "browse?dataset=ds_road_202611"
   },

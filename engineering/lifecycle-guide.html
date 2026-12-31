@@ -957,7 +957,7 @@
             <li><strong>数据集（Dataset）</strong>：对应一个业务主题（如「道路场景图像集」），管理空间权限和敏感数据脱敏规则。</li>
             <li><strong>子集（Subset）</strong>：规定这一批样本有哪些字段、各自是什么类型。首次确认后已有字段类型锁定，防止后续导入把数据结构写乱。</li>
             <li><strong>版本（DatasetVersion）</strong>：草稿版可以继续加样本、补字段、写新标注；一旦发布成为快照，成员名单和选定的真值列就彻底只读锁定。</li>
-            <li><strong>划分（<code>split</code>）</strong>：样本在某个版本里属于 <code>train</code>、<code>val</code> 还是 <code>test</code>，记在版本成员表（<code>VersionMembership</code>）里，而不是写死在样本字段里。已锁定的 <code>test</code> 成员禁止补写修改，防止测试集泄漏。</li>
+            <li><strong>划分（<code>split</code>）</strong>：样本在某个版本里属于 <code>train</code>、<code>val</code> 还是 <code>test</code>，记在版本成员表（<code>VersionMembership</code>）里，而不是写死在样本字段里。草稿与工作集各划分均可调整。按来源整组分配，训练导出排除测试用途。</li>
           </ul>
         </div>
       </div>
@@ -1061,12 +1061,12 @@
           </tbody>
         </table>
         <div class="pg-boundary-box">
-          <strong>不原地覆盖边界：</strong>无论是外部训练集群回传的新预测，还是人工精标团队基于平台预标注修订后回传的结果，<strong>默认写入独立新列；草稿同绑定可写预测列可在显式确认并记录审计后覆盖，平台派生列、人工真值与锁定测试集永不可覆盖</strong>，确保每次运行与版本快照全程可追溯。
+          <strong>不原地覆盖边界：</strong>无论是外部训练集群回传的新预测，还是人工精标团队基于平台预标注修订后回传的结果，<strong>默认写入独立新列；草稿同绑定可写预测列可在显式确认并记录审计后覆盖，平台派生列与人工真值永不可覆盖</strong>，确保每次运行与版本快照全程可追溯。
         </div>
       </div>
 
       <div class="pg-card t-blue" style="margin-bottom:4px;">
-        <h4>导入第 2 步怎么选字段类型？（含 1–3 期取舍）</h4>
+        <h4>导入第 2 步怎么选字段类型？（含 1–4 期取舍）</h4>
         <p>导入第 2 步预览表头和子集共用这套 34 种字段。点开「新建字段类型」下拉时，系统按<strong>这一列当前数据的实际长相</strong>分组列出所有能合法转换的类型（隐藏明显转不了的行业二进制格式，如普通文字不列 DICOM）：</p>
         <ul>
           <li>文本列：可选 <code>string</code>、<code>category</code>、<code>datetime</code> 或路径型媒体；</li>
@@ -1074,7 +1074,7 @@
           <li>数组/对象列：可选 <code>json</code>、<code>tags</code>、媒体列表、对话、候选、分段、检测框、分割、分类、偏好排序、视频时间段与轨迹；</li>
           <li>点云、DICOM 医学体、LeRobot 时序与标定在第 1 步先选行业格式，按提示准备文件，第 2 步核对解析结果（KITTI 3D 复用现有 <code>point_cloud / image / calibration / detections_3d</code>，零新增字段类型）。</li>
         </ul>
-        <p style="margin-top:6px;">当前 1 期打穿 2D 视觉、对话与多候选偏好、语音转写与单句 TTS（复用 <code>audio + string</code>）；2 期承接视频跟踪、3D 智驾（nuScenes / OpenLABEL / KITTI）与具身；3 期承接医学 3D 与复杂文档 OCR。单图 OCR 专项、关键点扩展、旋转框 OBB 已收口去掉。</p>
+        <p style="margin-top:6px;">1 期支持 2D 视觉、语音转写 ASR、视频帧级 2D 框与时间片段；2 期增加具身与外部训练；3 期增加医学 3D、智驾 3D（nuScenes / OpenLABEL / KITTI）、单句 TTS 与跨帧跟踪；4 期增加多轮对话、偏好与复杂文档 OCR/RAG。单图 OCR 专项、关键点扩展、旋转框 OBB 已收口去掉。</p>
       </div>
 
       <div class="pg-bar">
@@ -1152,7 +1152,7 @@
           <rect x="724" y="12" width="188" height="98" rx="8" fill="var(--pg-soft-amber)" stroke="var(--pg-amber)" stroke-width="1.4"/>
           <text x="736" y="34" font-size="12" font-weight="700" fill="var(--foreground, #171717)">入库与错行处理</text>
           <text x="736" y="54" font-size="10.8" fill="var(--muted-foreground, #475569)">• 可选跳过非法行、下载错行清单</text>
-          <text x="736" y="71" font-size="10.8" fill="var(--muted-foreground, #475569)">• 补列命中已锁 test 集自动拦截</text>
+          <text x="736" y="71" font-size="10.8" fill="var(--muted-foreground, #475569)">• 测试样本也可补列</text>
           <text x="736" y="88" font-size="10.8" fill="var(--muted-foreground, #475569)">• 大批量异步进任务中心可追踪</text>
         </svg>
       </div>
@@ -1181,13 +1181,13 @@
       </div>
 
       <div class="pg-note">
-        <strong>两种写入模式怎么防误操作：</strong>选「按 ID 补充字段或标注」时，不会凭空新增样本，而是按文本 <code>item_id</code> 精确对齐。导入外部精标结果时默认写进<strong>独立新标注列</strong>，仅未发布草稿允许勾选 <code>overwrite_draft_column</code> 覆盖命中的行，审计列名和行数。锁定 test 不写。精标回件可填交接单号 <code>handoff_id</code> 做完整回件核对。按前 500 行推断，整数遇小数升级，混入文本转字符串，全空列手选。媒体按路径识别，用 <code>messages / segments / candidates</code> 这类推荐列名直接走免配识别，用自定义列名在第 2 步表头改一下类型即可。
+        <strong>两种写入模式怎么防误操作：</strong>选「按 ID 补充字段或标注」时，不会凭空新增样本，而是按文本 <code>item_id</code> 精确对齐。导入外部精标结果时默认写进<strong>独立新标注列</strong>，仅未发布草稿允许勾选 <code>overwrite_draft_column</code> 覆盖命中的行，审计列名和行数。发布快照只读。精标回件可填交接单号 <code>handoff_id</code> 做完整回件核对。按前 500 行推断，整数遇小数升级，混入文本转字符串，全空列手选。媒体按路径识别，用 <code>messages / segments / candidates</code> 这类推荐列名直接走免配识别，用自定义列名在第 2 步表头改一下类型即可。
       </div>
 
       <section class="t4427-section" id="tars4427-embodied-kitti-boundary" aria-label="具身时序两栖粒度规则与 KITTI Raw 兼容边界">
         <div class="t4427-section-head">
           <h3>行业导入边界：具身 / 时序两栖粒度规则 + KITTI Raw 兼容说明</h3>
-          <span class="pg-pill c-teal">2 期智驾 &amp; 具身工程口径</span>
+          <span class="pg-pill c-teal">2/3 期具身 &amp; 智驾工程口径</span>
         </div>
         <p class="pg-lead" style="margin-bottom:10px;">
           真实业务桶里的具身数据与智驾数据并不总按单一模板摆放。第 1 步先选行业格式核对所需目录，第 2 步再确认「按帧还是按轨迹建样本」与预览，避免入库后才发现训练切分泄漏或标定对不上。
@@ -1273,7 +1273,7 @@
           <h4>详情查看器：逐条核对</h4><p>对话每次展开 12 轮，长提示词和 JSON 可展开或复制。图集懒加载缩略图，点击或按左右键切图，只画当前 media_index 的标注。</p>
           <ul>
             <li>所有模态共用一套全宽详情视图，顶部支持键盘和按钮直接切上一条、下一条。</li>
-            <li>打开哪类样本，中间画布就自动切换成对应的专业查看器：2D 图像支持缩放和真值/预测图层开关；ASR 展示全宽音频波形并默认展开全部切分段，点哪句播哪句；多候选偏好并排展示各候选与裁判理由；视频支持时间轴片段与逐帧 <code>track_id</code> 回放；2/3 期专业模态展示真实绑定的 3D 点云、具身时间轴或医学切片。</li>
+            <li>打开哪类样本，中间画布就自动切换成对应的专业查看器：2D 图像支持缩放和真值/预测图层开关；ASR 展示全宽音频波形并默认展开全部切分段，点哪句播哪句；1 期视频展示时间片段与帧级框，3 期按 <code>track_id</code> 跨帧回放；4 期并排展示多候选偏好与裁判理由；2/3 期专业模态展示真实绑定的 3D 点云、具身时间轴或医学切片。</li>
             <li>想核对底层原始 JSON，在右侧详情栏点一下即可查看或复制。</li>
           </ul>
         </div>
@@ -1548,7 +1548,7 @@
         <div class="pg-card">
           <h4>支持的任务与模型结果怎么落盘</h4>
           <ul>
-            <li><strong>常用任务</strong>：目标检测、实例分割、图像分类、图像描述、语音转写 ASR（含单句 TTS 回译核对）、文本/记录分类、命名实体识别、质量打分/裁判、多候选偏好裁判（支持正反序互换跑两次，防位置偏置）；2 期扩展视频时间段与跨帧跟踪。</li>
+            <li><strong>常用任务</strong>：目标检测、实例分割、图像分类、图像描述、语音转写 ASR、文本/记录分类、命名实体识别。1 期支持视频时间片段，3 期增加单句 TTS 回译核对与跨帧跟踪，4 期增加质量打分和多候选偏好裁判（可正反序运行以减少位置偏置）。</li>
             <li><strong>模型接入方式</strong>：支持客户自有商业 API（BYOK，Key 加密存库不回显）与已有的私有推理端点（vLLM / Ultralytics / Triton），每次建任务由用户自己选模型，不做暗箱默认。</li>
             <li><strong>统一转成平台字段存下来</strong>：不同模型接口返回的格式千差万别（有的给像素坐标，有的给归一化坐标，大模型还可能偶发少括号）。平台模型网关先用受限 JSON 输出、坐标归一化、词表映射和最多 1 次轻量重试把结果整理干净，再统一存进第 2 章对应的字段类型列里（例如检测结果存成 <code>detections</code>，转写存成 <code>segments</code>，打分存成 <code>number</code>）。单条出错只记失败明细，整批继续跑完，事后可一键只重跑失败条。</li>
           </ul>
@@ -1640,7 +1640,7 @@
               <td>筛出裁判与人工真值不一致、以及换顺序后结论翻转的样本</td>
             </tr>
             <tr>
-              <td><strong>视频时序与跟踪（2 期）</strong></td>
+              <td><strong>视频时间片段（1 期）与跨帧跟踪（3 期）</strong></td>
               <td><code>MOTA</code>、<code>IDF1</code>、<code>HOTA</code>、ID Switch 次数、时间段 <code>tIoU</code></td>
               <td>直接定位频繁换 ID 或丢跟踪的视频片段并打开逐帧回放</td>
             </tr>
@@ -2098,22 +2098,22 @@
 
   const TYPES = [
     // 核心素材与模态内容 (17)
-    ['asset', 'conversation', '多轮对话', '1 期通用', '[{"role":"user","content":"…"}]', '推荐名 messages 自动 / 异名表头选 / SFT 包', '表：首末轮与轮数 · 廊：前两轮正文 · 详：按角色逐轮'],
-    ['asset', 'candidates', '多候选响应', '1 期通用', '[{"candidate_id":"A","text":"…"},…]', '推荐名 candidates 自动 / 表头选（≥2项）', '表：候选数 · 廊：配排序时显示胜者 · 详：并排对比'],
+    ['asset', 'conversation', '多轮对话', '4 期对话', '[{"role":"user","content":"…"}]', '推荐名 messages 自动 / 异名表头选 / SFT 包', '表：首末轮与轮数 · 廊：前两轮正文 · 详：按角色逐轮'],
+    ['asset', 'candidates', '多候选响应', '4 期对话', '[{"candidate_id":"A","text":"…"},…]', '推荐名 candidates 自动 / 表头选（≥2项）', '表：候选数 · 廊：配排序时显示胜者 · 详：并排对比'],
     ['asset', 'image', '图像', '1 期通用', 'FileRef / Parquet struct<bytes,path>', '按路径值/Parquet内嵌图魔数自动识别 / 表头 / 标注包', '表：缩略图 · 廊：单图直看，2–3 列卡内切，4 列起顶栏切 · 详：缩放叠层'],
     ['asset', 'audio', '音频', '1 期通用', 'FileRef → "call.wav"', '按路径值自动识别 / 表头 / 音频包', '表：图标与文件名 · 廊：波形试听条 · 详：全宽波形+分轨'],
-    ['asset', 'video', '视频', '1–2 期', 'FileRef → "front.mp4"', '按路径值自动识别 / 表头 / 行业包', '表：封面或播放图标 · 廊：封面与事件数 · 详：播放/轨迹'],
-    ['asset', 'document', '文档', '3 期文档', 'FileRef → "doc/001.pdf"', '表头可选 / 文档 OCR 专包', '表：文档名或解析预览 · 廊：OCR 摘要 · 详：原页/文本'],
-    ['asset', 'point_cloud', '三维点云', '2 期智驾', 'FileRef 或 {kind:"point_cloud",…}', '已有列 / nuScenes / OpenLABEL / KITTI', '表：点数与标定态 · 廊：摘要 · 详：3D 点云与 BEV'],
+    ['asset', 'video', '视频', '1/3 期', 'FileRef → "front.mp4"', '按路径值自动识别 / 表头 / 行业包', '表：封面或播放图标 · 廊：封面与事件数 · 详：播放/轨迹'],
+    ['asset', 'document', '文档', '4 期文档', 'FileRef → "doc/001.pdf"', '表头可选 / 文档 OCR 专包', '表：文档名或解析预览 · 廊：OCR 摘要 · 详：原页/文本'],
+    ['asset', 'point_cloud', '三维点云', '3 期智驾', 'FileRef 或 {kind:"point_cloud",…}', '已有列 / nuScenes / OpenLABEL / KITTI', '表：点数与标定态 · 廊：摘要 · 详：3D 点云与 BEV'],
     ['asset', 'medical_volume', '医疗体数据', '3 期医学', '{kind:"dicom_series"|"nifti_3d",…}', 'DICOM / NIfTI 专包（含脱敏核验）', '表：模态/切片/间距 · 廊：报告摘要 · 详：医学切片窗位'],
     ['asset', 'time_series', '多维时序', '2 期具身', '{kind:"lerobot_timeseries",…}', 'LeRobot / MCAP 行业专包', '表：时长/频率/通道 · 廊：摘要 · 详：具身时间轴曲线'],
-    ['asset', 'calibration', '传感器标定', '2 期智驾', '{kind:"calibration",cameras,…}', 'nuScenes / OpenLABEL / KITTI 智驾包', '表：外参路数与同步态 · 廊：摘要 · 详：3D 投影联动'],
+    ['asset', 'calibration', '传感器标定', '3 期智驾', '{kind:"calibration",cameras,…}', 'nuScenes / OpenLABEL / KITTI 智驾包', '表：外参路数与同步态 · 廊：摘要 · 详：3D 投影联动'],
     ['asset', 'other_file', '其他文件', '1 期通用', 'FileRef → "assets/extra.bin"', '表头可选 / 已有附件列', '表：图标与文件名 · 廊：文件名摘要 · 详：文件元信息'],
     ['asset', 'list<image>', '图像列表', '1 期通用', '["front.jpg","rear.jpg"]', '同类路径数组自动 / 配对 / 表头可选', '表：缩略图标条+数量 · 廊：首图 · 详：按项切换'],
     ['asset', 'list<audio>', '音频列表', '1 期通用', '["a.wav","b.wav"]', '同类路径数组自动 / 表头可选', '表：图标条+数量 · 廊：首项试听/摘要 · 详：按项切换'],
-    ['asset', 'list<video>', '视频列表', '1–2 期', '["front.mp4","rear.mp4"]', '同类路径数组自动 / 表头可选', '表：图标条+数量 · 廊：首项封面/摘要 · 详：按项切换播放'],
-    ['asset', 'list<document>', '文档列表', '3 期文档', '["a.pdf","b.pdf"]', '已有列 / Schema 明定', '表：项数摘要 · 廊：摘要 · 详：按项预览'],
-    ['asset', 'list<point_cloud>', '点云列表', '2 期智驾', '["f0.pcd","f1.pcd"]', '已有列 / Schema 明定', '表：项数摘要 · 廊：摘要 · 详：3D 查看路由'],
+    ['asset', 'list<video>', '视频列表', '1/3 期', '["front.mp4","rear.mp4"]', '同类路径数组自动 / 表头可选', '表：图标条+数量 · 廊：首项封面/摘要 · 详：按项切换播放'],
+    ['asset', 'list<document>', '文档列表', '4 期文档', '["a.pdf","b.pdf"]', '已有列 / Schema 明定', '表：项数摘要 · 廊：摘要 · 详：按项预览'],
+    ['asset', 'list<point_cloud>', '点云列表', '3 期智驾', '["f0.pcd","f1.pcd"]', '已有列 / Schema 明定', '表：项数摘要 · 廊：摘要 · 详：3D 查看路由'],
     ['asset', 'list<other_file>', '附件列表', '1 期通用', '["a.zip","b.bin"]', '已有列 / Schema 明定', '表：项数摘要 · 廊：摘要 · 详：原值列表'],
 
     // 基础属性与元信息 (8)
@@ -2132,10 +2132,10 @@
     ['annotation', 'detections', '2D 目标检测', '1 期通用', '{objects:[{label,bbox:[x,y,w,h]}]}', '标在图/视/图列；COCO/YOLO/Pascal VOC/CVAT/KITTI(2D)/表头', '表：框数与类别 · 廊：原图叠框 · 详：缩放叠层'],
     ['annotation', 'segmentation', '图像分割', '1 期通用', '{objects:[{label,polygon}]} / mask', '标在图/图列；掩码包/COCO/表头', '表：区域数或掩码尺寸 · 廊：多边形叠图 · 详：分割核对'],
     ['annotation', 'segments', '转写分段/字幕', '1 期通用', '[{start_sec,end_sec,speaker,text}]', '标在音/视；推荐名 segments 或表头', '表：段数/说话人/台词预览 · 廊：段数 · 详：波形分轨定位'],
-    ['annotation', 'temporal_detections', '时间事件区间', '2 期视频', '{segments:[{start_sec,end_sec,label}]}', '标在视/音/图列；同名或表头', '表：事件数+起止 · 廊：事件数 · 详：时间轴定位'],
-    ['annotation', 'video_tracks', '跨帧目标跟踪', '2 期视频', '{tracks:[{track_id,label,frames}]}', '标在视频；同名/表头/MOT 包', '表：轨迹数+帧框数 · 廊：轨迹数 · 详：逐帧轨迹回放'],
-    ['annotation', 'preference_ranking', '偏好排序', '1 期通用', '{"winner_id":"B","ranking":["B","A"]}', '标在 candidates；推荐名或表头', '表：胜者/排序/平局 · 廊：卡脚胜者 · 详：并排核对'],
-    ['annotation', 'detections_3d', '三维检测框', '2 期智驾', '{objects:[{label,center,size,yaw}]}', '标在点云；nuScenes / OpenLABEL / KITTI', '表：3D 框数与类别 · 廊：标注数 · 详：3D/BEV 投影']
+    ['annotation', 'temporal_detections', '时间事件区间', '1 期视频', '{segments:[{start_sec,end_sec,label}]}', '标在视/音/图列；同名或表头', '表：事件数+起止 · 廊：事件数 · 详：时间轴定位'],
+    ['annotation', 'video_tracks', '跨帧目标跟踪', '3 期视频', '{tracks:[{track_id,label,frames}]}', '标在视频；同名/表头/MOT 包', '表：轨迹数+帧框数 · 廊：轨迹数 · 详：逐帧轨迹回放'],
+    ['annotation', 'preference_ranking', '偏好排序', '4 期对话', '{"winner_id":"B","ranking":["B","A"]}', '标在 candidates；推荐名或表头', '表：胜者/排序/平局 · 廊：卡脚胜者 · 详：并排核对'],
+    ['annotation', 'detections_3d', '三维检测框', '3 期智驾', '{objects:[{label,center,size,yaw}]}', '标在点云；nuScenes / OpenLABEL / KITTI', '表：3D 框数与类别 · 廊：标注数 · 详：3D/BEV 投影']
   ];
 
   const MAP_CAT = {

@@ -59,15 +59,15 @@
     <table style="text-align:left;width:100%;min-width:700px;line-height:1.95;font-size:13px">
       <thead><tr><th>维度</th><th>开源社区版 OSS · 28 项</th><th>企业版 Enterprise · 9 项专属及增强</th></tr></thead>
       <tbody>
-        <tr><td>接入与存储</td><td>本地、单桶、行业格式</td><td>跨区授权、同步；范围3 SQL、A9与机器人打包</td></tr>
-        <tr><td>组织协作</td><td>单空间、发布回看</td><td>角色；范围3分享回收合并复制</td></tr>
-        <tr><td>合规与隔离</td><td>质检预览</td><td>禁导与PHI；范围3审计、PII与隔离</td></tr>
-        <tr><td>计算与调度</td><td>单机预标注、评估</td><td>全局队列、调度；范围3配额</td></tr>
+        <tr><td>接入与存储</td><td>本地、单桶、行业格式</td><td>跨区授权；三期 A9，四期 SQL</td></tr>
+        <tr><td>组织协作</td><td>一期单空间三角色、数据集读写</td><td>二期多空间与禁导；四期自定义角色、分享与回收</td></tr>
+        <tr><td>合规与隔离</td><td>质检预览</td><td>三期审计、PHI 与内网隔离；四期 PII</td></tr>
+        <tr><td>计算与调度</td><td>BYOK、预标注、基础评估与难例筛选</td><td>三期私有端点；四期配额</td></tr>
         <tr><td>行业处理</td><td>多模态预览、关节联动</td><td>WSI 瓦片、清洗转码</td></tr>
         <tr><td>生态与交付</td><td>LeRobot、训练回传</td><td>A9 交接、HDF5 / RLDS 打包</td></tr>
       </tbody>
     </table>
-    <p>单仓共享契约。前端 EditionGate 控制入口与提交；后端须按许可、角色和资源策略复核请求与任务。演示开关不解除禁导。</p>
+    <p>EditionGate 控制入口与提交，后端复核许可、角色与资源策略。</p>
   </section>
   <div class="arch-imgs">
     <img src="inference-engine.svg" alt="六步异步推理执行与独立修订层落库">
