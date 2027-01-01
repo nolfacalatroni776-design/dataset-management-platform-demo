@@ -2857,8 +2857,8 @@
     },
     {
       "id": "BRW-ASR-04",
-      "name": "有效语音占录音时长的比例",
-      "englishName": "Fraction of recording containing speech",
+      "name": "参考段覆盖率",
+      "englishName": "Reference coverage",
       "reading": "reference.html#BRW-ASR-04"
     },
     {

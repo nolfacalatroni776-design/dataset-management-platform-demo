@@ -2018,7 +2018,7 @@ nifti_batch/                            # NIfTI 按同名主干挂可选掩码
           <span class="key-type">float[4] [0,1]</span>
           <span class="key-req is-req">必填</span>
         </div>
-        <div class="key-note">左上角 [x,y,w,h]（x+w≤1, y+h≤1）；YOLO 像素 xyxy 除宽高、fal 中心点减半宽高，越界/非正面积隔离。</div>
+        <div class="key-note">左上角 [x,y,w,h]（x+w≤1, y+h≤1）；YOLO 像素 xyxy 除宽高、fal 中心点减半宽高，越界/非正面积隔离。目标切片限可读主图及稳定框，按自然像素以 1.2 倍长边居中等比裁窗，边缘留底。当前页单层每批至多 36 框，选择、导出按父样本去重。</div>
       </div><div class="key-row">
         <div class="key-meta">
           <code class="key-name">objects[].label</code>
@@ -2467,7 +2467,7 @@ nifti_batch/                            # NIfTI 按同名主干挂可选掩码
           <span class="key-type">str/float/bool</span>
           <span class="key-req is-req">text必填</span>
         </div>
-        <div class="key-note">转写文本、段置信度 [0,1] 与抢话叠话标记。</div>
+        <div class="key-note">转写文本、段置信度 [0,1] 与抢话叠话标记。参考段并集除以录音时长得覆盖率；不同说话人同时活跃的区间并集给出秒数及占覆盖时长比例。所有声道绝对幅值均低于 0.01 且持续至少 0.30 秒才累计低音量，总时长占比达到 65% 提示。未授权、解码失败或时长无效为未知。报告 CER 仅去空白，普通详情转小写后只保留字母数字；替换、删除回听参考段，插入回听有时间的预测段。</div>
       </div></div></div>
       </div>
     </article><article id="schema-text_category" class="schema-card">

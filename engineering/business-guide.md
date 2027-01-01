@@ -2807,9 +2807,9 @@ Divide total word substitutions, deletions and insertions by total reference wor
 指标与展示 / Metric
 
 
-质检员想知道中文转写错了多少字。去空白后按 Unicode 码点对齐，保留大小写、标点和组合字符，替换、删除与插入总次数除以参考字符总数。
+质检员想知道中文转写错了多少字。去空白后按 Unicode 码点对齐，保留大小写、标点和组合字符，替换、删除与插入总次数除以参考字符总数。下一差异按替换、删除、插入定位来源段。两侧长度乘积超过 2,000,000 时不回溯；无时间戳只显示文字。
 
-A reviewer checks character errors in a Chinese transcript. Align Unicode code points after removing whitespace, keeping case, punctuation and combining characters. Divide total substitutions, deletions and insertions by the reference character count.
+A reviewer checks character errors in a Chinese transcript. Align Unicode code points after removing whitespace, keeping case, punctuation and combining characters. Divide total substitutions, deletions and insertions by the reference character count. Next difference locates the source segment for each substitution, deletion or insertion. No traceback above a length product of 2,000,000; untimed differences are text only.
 
 
 空参考可计插入但不增加分母。总分母为零显示 —，超限和缺回件单列。
@@ -6512,9 +6512,9 @@ Quick rules: clicking a readable media or domain cell opens Sample Detail focuse
 筛选与视图 / Filter or view
 
 
-把当前行加入批量处理名单，允许在同一范围内逐条选择不相邻的样本。
+按 H 将当前样本加入临时选择，重复按不增加条数。按 Z 只撤回最近一次新增；手动勾选、切换范围或保存后不能再撤回。
 
-Build a batch from individual, nonadjacent samples in the current scope.
+Press H to add the focused sample to the temporary selection once. Z undoes only the last addition. Manual changes, a new scope or saving invalidate undo.
 
 
 复选框由稳定样本标识控制。已选再点即移除；首次勾选后浏览工具栏第二区在原位无跳动变形为分层批量操作栏（依次呈现计数与清空、相似/移动、主操作预标注与导出、及分隔线后的删除），清空或反选至 0 时平滑撤回原浏览工具并归还焦点。勾选不修改数据或开始推理；切换版本或范围会清空选择。
@@ -6999,9 +6999,9 @@ Restore all columns clears the hidden set and brings back both source and derive
 
 **用户故事 / User Story**
 
-在画廊视图顶栏展开「显示与叠加」，统一配置卡片布局、叠加层开关、最低置信度阈值与卡片尺寸（小/中/大）；卡片右下角按 9 类标注真实类型显示可读单位（如 N 框、N 掩码、N 片段、N 轨迹），不使用笼统「N 处标注」。
+画廊可调整显示与叠加。有可读主图和稳定检测框时，切到目标切片，按类别查看当前页单层，每批最多 36 框。预测可按置信度排序，缺分排末；真值不虚构分数。
 
-Open Display & Overlays in Gallery to configure card layout, overlay layers, confidence threshold and card size (Small/Medium/Large); bottom-right badges display typed annotation units (boxes, masks, intervals, tracks) rather than generic annotations.
+Adjust display and overlays in Gallery. For readable primary images with stable boxes, switch to Object patches. Filter one layer by class, up to 36 boxes per batch on this page. Sort predictions by confidence, missing last. Ground truth has no invented score.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -10384,14 +10384,14 @@ Sample.segment_count is the length of the active reference segment array. Recalc
 
 - BRW-ASR-01 · 参考说话人与转写分段展示规则 / Reference Speaker & Transcript Segment Display [口径联动 / Related behavior]：切分段数的唯一输入是当前参考层，不是模型切分结果。 / This count reads the current reference layer, not model-predicted segmentation.
 
-### BRW-ASR-04 · 有效语音占录音时长的比例 / Fraction of recording containing speech
+### BRW-ASR-04 · 参考段覆盖率 / Reference coverage
 
 指标与展示 / Metric
 
 
-区分长时间静音与连续发言录音，避免把双人叠话重复计时。
+查看录音侧栏的参考段覆盖率：有两人同时发言的 1 秒只计一次。不同说话人重叠区间取并集，同时显示秒数与占覆盖时长比例。没有可靠时间边界时显示未知。
 
-Distinguish extended silence from continuous speech without counting overlapping speakers twice.
+Inspect reference coverage in the recording sidebar. One second with two speakers counts once. Overlap is the union of intervals with distinct simultaneous speakers, shown in seconds and as a share of covered time. Invalid timing is unknown.
 
 
 按百分比显示，两位小数精度；无发言且总时长有效为 0%。录音总时长未知或为零时不能报告可比较的覆盖率。
@@ -11118,7 +11118,7 @@ Sample.duration is the nonnegative registered media length in seconds. Segment e
 
 **关联需求 / Related requirements**
 
-- BRW-ASR-04 · 有效语音占录音时长的比例 / Fraction of recording containing speech [口径联动 / Related behavior]：计算语音占比时使用整条录音时长，而非最后一段的结束时刻。 / Speech coverage uses the full recording duration rather than the last segment’s end time.
+- BRW-ASR-04 · 参考段覆盖率 / Reference coverage [口径联动 / Related behavior]：计算语音占比时使用整条录音时长，而非最后一段的结束时刻。 / Speech coverage uses the full recording duration rather than the last segment’s end time.
 
 ### BRW-ASR-13 · 录音说话人数 / Number of speakers in a recording
 
@@ -14043,9 +14043,9 @@ Corrupt containers, unsupported codecs, or frame-decode failures mark the sample
 表单配置 / Form field
 
 
-分母是整条音频长度；所有声道同时低于 −40 dBFS 且连续至少 0.3 秒的区段才进入分子。以百分比显示，不能仅用一个安静声道判定整段静音。
+在质量扫描中检查录音。所有声道同时低于 0.01（−40 dBFS）持续至少 0.30 秒才累计，除以录音总时长，达到 65% 标记低音量。任一声道有声就中断；无法解码或无有效时长显示未知。
 
-Use the full recording as denominator. Count intervals where all channels remain below −40 dBFS for at least 0.3 seconds. Display a percentage; one quiet channel does not make the recording silent.
+Scan a recording for intervals of at least 0.30 s below 0.01 (−40 dBFS) on every channel. Flag 65% or more of total duration. Any audible channel breaks the run. Failed decoding or invalid duration yields unknown.
 
 
 可用双声道一边有发言、另一边静音复测；不能把此段算作全静音。未取得音轨时不返回静音率零。
@@ -14097,9 +14097,9 @@ A size-only check need not extract all text. If bytes are unknown and the file u
 入口动作 / Entry action
 
 
-点卡片的内容区域应打开该样本详情，并定位到当前卡片代表的字段。图文对第二张卡片点图，应打开 pair_000002 的 image，而非选择首行或发起相似检索。
+点切片打开原图并定位该框；没有稳定编号的框不出切片。聚焦录音卡按空格试听，再按暂停。移出视频卡即停止预览，不能越过声明片段。
 
-Clicking the card content opens that sample with the displayed field in focus. Clicking the second pairs image should open image on pair_000002, rather than selecting the first row or searching for neighbors.
+Open a patch to locate its box on the original. Boxes without stable keys are omitted. Space plays or pauses a focused audio card. Leaving a video stops preview; frames stay inside the declared clip.
 
 
 在会议语音转写集里，点第二张卡片的波形、正文、空白处、详情或编号，打开第二条录音并停止画廊试听。播放键只试听，波形下的进度条只定位。勾选与找相似分别处理，关闭详情后保留原有筛选和勾选。
@@ -19873,9 +19873,9 @@ Show — for zero reference words, a missing score or unsupported non-Latin lett
 Right sidebar · Labels: Use cer_pct for transcripts without word separators, such as Chinese. The denominator comes from this recording alone.
 
 
-【操作速查】拼接两侧文本，转小写并只保留字母和数字。CER =（字符替换、删除和插入次数之和）÷ 参考字符数 × 100%。
+从评估进入只去空白，保留标点和大小写。普通浏览转小写后只保留字母和数字。同一句漏掉逗号，报告计一次删除，详情不计；参考长度为零时不报比例。
 
-Quick ref: Join each transcript, lowercase it and retain only letters and numbers. CER is character substitutions, deletions and insertions divided by reference characters, as a percentage.
+Reports remove only whitespace, retaining case and punctuation. Browse keeps lowercase letters and digits. A missing comma counts as a deletion only in the report. A zero reference length has no rate.
 
 
 参考字符数为 0 或无有效值时显示 —。单句回译用原文与 pred_transcript，任一为空时隐藏单句指标。批量报告需另核对标点与大小写规则。
@@ -20743,9 +20743,9 @@ Store the originating eval_run_id, dataset, version and subset so the list can r
 
 **用户故事 / User Story**
 
-审核员从检测报告打开漏检或误检记录。二维框按 IoU 和置信度判断匹配，三维框按同类目标中心距匹配；两种台账都能回到出错样本。
+审核员从检测报告打开漏检或误检记录。二维框按 IoU 和置信度判断匹配，三维框按同类目标中心距匹配；两种台账都能回到出错样本。点错类核查回到对应框。高分未匹配或类别未映射仅供复核，不代表人工漏标；没有对象键时只定位样本。
 
-Open a missed or false detection from its report. For 2D boxes use IoU and confidence at the operating point; for 3D match same-class centers by distance. Both ledgers link back to the affected sample.
+Open a missed or false detection from its report. For 2D boxes use IoU and confidence at the operating point; for 3D match same-class centers by distance. Both ledgers link back to the affected sample. Open a class conflict to inspect its box. An unmatched high score or an unmapped label warrants review, not a missing-label verdict. Without a stable object key only the sample opens.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -20992,9 +20992,9 @@ Computed centrally via `inventory(datasets, extras, workspace)` returning `{ byt
 
 **用户故事 / User Story**
 
-当策展人在数据浏览主搜索框输入“行人横穿”或“退款投诉”时，希望不必在“搜整条样本”和“搜视频/音频/PDF 片段”之间来回切换页面，一次搜索既在下方表格看到命中的父样本总数，又在上方自动展开匹配的具体时间片段、视频帧或文档页码。
+在原搜索框选择转写文本和参考层，搜“退款”只查台词。两句来自同一通电话时计一条录音、两个片段。可换有效预测层；无时间戳时只返回录音。
 
-When a curator searches Browse for "jaywalking pedestrian" or "refund complaint", they get both parent-sample results in the main table/gallery and fine-grained matched video frames, audio intervals, LiDAR sweeps, or PDF pages from the exact same search box.
+Choose Transcript and a reference in Search. Search for refund in spoken text only. Two matching turns in one call count as one recording and two segments. Switch to an available prediction; untimed text returns recordings only.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -21075,9 +21075,9 @@ Toggling merge clears active unsaved span checkboxes (since span boundaries chan
 
 **用户故事 / User Story**
 
-当策展人在片段命中列表扫到一条疑似高价值难例片段，想在决定勾选入袋前先打开原样本亲眼确认一下视频画面、点云帧、PDF 原页或亲耳听一下那几秒原声时，点击片段位置按钮直达原样本详情。
+点高亮台词定位原段，不自动出声；点听此段播放至段尾。参考段可用搜索相同说法回填原句。失效的时间窗不推算词级时间。
 
-Before deciding whether to include a matched moment in a curated list, a curator clicks its location link to open the parent sample right at that video frame, LiDAR sweep, PDF page, or audio interval for verification.
+Open a highlighted line to seek silently or play it to the segment end. Search this phrase fills Search from the reference. Invalid windows never produce inferred word times.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -21104,9 +21104,9 @@ If the parent sample was removed, revoked, or unavailable in the active version,
 
 **用户故事 / User Story**
 
-当策展人从 5 段长视频里精挑细选截出了 18 个高价值事故片段，交接给下游团队时既要清楚交代选了哪 18 个精确起止时间段，又要如实汇报它们源自 5 个去重后的原视频（而非 18 个独立视频），于是勾选片段后点击「保存片段名单」固化这份轻量化引用名单。
+在录音详情选中有稳定编号的参考段，返回片段命中保存名单。两段来自同一通电话时只选一个父样本。预测段仅供核对；没有分段时可选整条录音。
 
-When a curator selects 18 accident clips from 5 long videos and needs to report both the 18 exact time intervals and the 5 distinct parent videos—without copying gigabytes of video—they check those moments and click "Save Moment List".
+Select a stable reference segment in recording details, then save the list in Moments. Two segments in one call share one parent. Predictions are for review only. Select the recording when there are no segments.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -21139,9 +21139,9 @@ Each roster entry uses deterministic `entry_id = sha256([dataset_id, version, su
 
 **用户故事 / User Story**
 
-当下游训练集群或标注工具本身已有权直连企业对象存储（S3 / OSS / MinIO），策展人只需把挑好的 200 个视频/音频/文档片段以几百 KB 的结构化引用清单交付出去、零字节搬运原始大文件时，点击「导出所选片段」生成 Mode A 轻量化引用包。
+导出所选片段时，Mode A ZIP 只含 moments.jsonl 引用和 manifest.json 清单，不含转写正文或音频。原件修订变化或读权失效时停止导出。
 
-When downstream training clusters or annotation tools already have read access to enterprise object storage, a curator clicks "Export Selected Moments" to deliver a compact Mode A JSONL / Parquet reference package containing exact span coordinates and asset revisions with zero media byte copying.
+Export selected moments as a Mode A ZIP containing JSONL references in moments.jsonl and a manifest.json inventory. It contains no transcript text or audio. A changed asset revision or revoked access stops delivery.
 
 **交互与业务规则 / Interaction & Business Rules**
 
@@ -23956,9 +23956,9 @@ Verdicts write to the draft review status without overwriting source audio or re
 入口动作 / Entry action
 
 
-逐句核对长录音转写时，审核人既需要点击时间戳静默定位，也需要一键从该句起播试听，并按说话人过滤或在上下/并排差异视图间切换。
+点时间戳仅定位；点听此段从起点播放，到段尾自动停。连续选两句只听最后一句。浏览器阻止自动播放时停在起点，可手动按播放。
 
-When auditing long audio transcripts, reviewers need silent timestamp seeking alongside one-click segment play, speaker filtering and stacked vs side-by-side diff layouts.
+A timestamp seeks silently. Play segment starts at its boundary and stops at the end. A new request supersedes the previous one. If autoplay is blocked, press Play at the selected start.
 
 
 速查规则：① 点击行内「从该句开始试听」立即定位至 start_sec 并开始播放（区别于左侧时间戳仅定位不自动播）；② 说话人胶囊按所选说话人筛选分段并联动波形降暗非目标时段；③「上下对照 / 并排对照」切换参考与预测差异排布，纯视图态不改数据。
@@ -24489,9 +24489,9 @@ Quick ref: Coverage = samples with both ground truth and valid prediction / tota
 指标与展示 / Metric
 
 
-语音评测需要拆清错误究竟来自替换（S）、删除（D）还是插入（I），以及在不同噪声/口音切片下的 CER/WER 退化；同时要正确区分单句 TTS/ASR 与多说话人会议场景的 DER 适用性。
+语音评测需要拆清错误究竟来自替换（S）、删除（D）还是插入（I），以及在不同噪声/口音切片下的 CER/WER 退化；同时要正确区分单句 TTS/ASR 与多说话人会议场景的 DER 适用性。点录音编号按报告的目标、参考层与预测回执打开。来源缺失时显示不可用，不改用其他模型。
 
-Speech evaluation breaks errors into Substitutions (S), Deletions (D), and Insertions (I) across acoustic slices while distinguishing single-utterance TTS/ASR from multi-speaker diarization (DER).
+Speech evaluation breaks errors into Substitutions (S), Deletions (D), and Insertions (I) across acoustic slices while distinguishing single-utterance TTS/ASR from multi-speaker diarization (DER). Select a recording ID to inspect the report target, reference and prediction receipt. Missing evidence is unavailable; another model is never substituted.
 
 
 【操作速查】单句 TTS/ASR 优先核对字符错误率 CER = (S+D+I)/参考总字数（参考为 0 显示 —），词错误率 WER 仅对支持词边界语言展示；误差条按 S/D/I 占比堆叠（总错误为 0 且参考 > 0 呈满绿，参考为 0 显示空态）。当无说话人分段参考时长（referenceSec <= 0，如单句 TTS）时不渲染伪 100% 绿色 DER 条，明确提示「单句无说话人参考 · 不适用 DER」。
@@ -34975,9 +34975,9 @@ Press ? for help. Escape or ? closes it and restores focus. Respect typing, comp
 Press G then D/M/J/O/S/I for datasets, models, jobs, ontology, settings or import. Expire incomplete chords and respect unavailable destinations.
 
 
-/ 定位当前搜索框；J/K 循环聚焦可用条目，Enter 打开。查看器内按命中顺序前后移动，边界不绕回。
+在浏览列表用 J / K 沿当前排序跨页移动，到首尾停下；Enter 打开聚焦样本，关闭后回到原位。输入文字、操作按钮或打开弹窗时不接管按键。
 
-Slash focuses search. J/K cycle through eligible entries and Enter opens one. Viewer navigation follows matches and stops at the ends.
+In Browse, J and K follow the current order across pages and stop at either end. Enter opens the focused sample. Close to return. Inputs, buttons and dialogs keep their own keys.
 
 **关联需求 / Related requirements**
 
